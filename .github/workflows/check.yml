@@ -1,0 +1,19 @@
+name: check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["crates/text/**", "crates/brush/**", "crates/ui-egui/src/i18n/**", ".github/workflows/check.yml"]
+concurrency:
+  group: check
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Test text and brush crates
+        run: cargo test -p vectorcraft-text -p vectorcraft-brush --no-fail-fast 2>&1 | tail -n 120
