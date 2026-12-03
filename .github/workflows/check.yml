@@ -16,4 +16,11 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Test text and brush crates
-        run: cargo test -p vectorcraft-text -p vectorcraft-brush --no-fail-fast 2>&1 | tail -n 120
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo test -p vectorcraft-text -p vectorcraft-brush --no-fail-fast 2>&1 | tee test.log
+      - name: Summary
+        if: always()
+        run: |
+          grep -E '^test result|FAILED|panicked' test.log | tee -a "$GITHUB_STEP_SUMMARY" || true
