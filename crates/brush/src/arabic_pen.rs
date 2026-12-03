@@ -154,4 +154,47 @@ mod tests {
         };
         assert!(h(&thin) <= h(&full) + 1e-9);
     }
+
+    /// Prints sample strokes as one SVG between markers, for looking at in CI logs.
+    #[test]
+    fn render_samples() {
+        let mut svg = String::from("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400' width='1200' height='800'><rect width='600' height='400' fill='white'/>");
+        let mut put = |pen: &ArabicPen, bp: &BezPath| {
+            for n in arabic_pen(pen, bp, 1.0, &stroke()) {
+                let mut d = String::new();
+                for sp in n.path_data().into_iter().flat_map(|p| &p.subpaths) {
+                    for (i, a) in sp.anchors.iter().enumerate() {
+                        d.push_str(&format!("{}{:.1},{:.1} ", if i == 0 { "M" } else { "L" }, a.p.x, a.p.y));
+                    }
+                    d.push('Z');
+                }
+                svg.push_str(&format!("<path d='{d}' fill='black'/>"));
+            }
+        };
+        let mut horiz = BezPath::new();
+        horiz.move_to((30.0, 40.0));
+        horiz.line_to((270.0, 40.0));
+        put(&ArabicPen::default(), &horiz);
+        let mut wave = BezPath::new();
+        wave.move_to((30.0, 120.0));
+        wave.curve_to((90.0, 60.0), (150.0, 180.0), (270.0, 100.0));
+        put(&ArabicPen::default(), &wave);
+        // a nun-like bowl
+        let mut bowl = BezPath::new();
+        bowl.move_to((330.0, 40.0));
+        bowl.curve_to((330.0, 140.0), (480.0, 140.0), (480.0, 40.0));
+        put(&ArabicPen { angle_start: 45.0, angle_end: 45.0, size: 14.0, ..Default::default() }, &bowl);
+        // an alef-like downstroke
+        let mut alef = BezPath::new();
+        alef.move_to((520.0, 20.0));
+        alef.line_to((520.0, 180.0));
+        put(&ArabicPen { angle_start: 60.0, angle_end: 60.0, size: 14.0, entry_taper: 0.0, exit_taper: 0.35, ..Default::default() }, &alef);
+        // thicker, rounder pen with long tapers
+        let mut sweep = BezPath::new();
+        sweep.move_to((30.0, 300.0));
+        sweep.curve_to((150.0, 220.0), (300.0, 380.0), (560.0, 280.0));
+        put(&ArabicPen { angle_start: 70.0, angle_end: 25.0, size: 22.0, roundness: 0.2, entry_taper: 0.2, exit_taper: 0.4, hairline: 0.05 }, &sweep);
+        svg.push_str("</svg>");
+        println!("SVGBEGIN{svg}SVGEND");
+    }
 }

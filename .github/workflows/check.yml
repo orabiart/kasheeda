@@ -24,3 +24,5 @@ jobs:
         if: always()
         run: |
           grep -E '^test result|FAILED|panicked' test.log | tee -a "$GITHUB_STEP_SUMMARY" || true
+      - name: Render samples
+        run: cargo test -p vectorcraft-brush render_samples -- --nocapture 2>&1 | grep -o 'SVGBEGIN.*SVGEND' | tee -a "$GITHUB_STEP_SUMMARY" | head -c 200000
