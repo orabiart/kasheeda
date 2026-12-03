@@ -139,7 +139,7 @@ mod tests {
         let pen = ArabicPen { angle_start: 90.0, angle_end: 90.0, ..Default::default() };
         let nodes = arabic_pen(&pen, &line(200.0), 1.0, &stroke());
         assert_eq!(nodes.len(), 1);
-        let b = nodes[0].geometric_bounds();
+        let b = nodes[0].geometric_bounds().unwrap();
         assert!(b.x1 - b.x0 > 190.0);
         assert!(b.y1 - b.y0 > 1.0);
     }
@@ -149,7 +149,7 @@ mod tests {
         let thin = ArabicPen { entry_taper: 0.5, exit_taper: 0.5, hairline: 0.02, ..Default::default() };
         let full = ArabicPen { entry_taper: 0.0, exit_taper: 0.0, ..Default::default() };
         let h = |p: &ArabicPen| {
-            let b = arabic_pen(p, &line(200.0), 1.0, &stroke())[0].geometric_bounds();
+            let b = arabic_pen(p, &line(200.0), 1.0, &stroke())[0].geometric_bounds().unwrap();
             b.y1 - b.y0
         };
         assert!(h(&thin) <= h(&full) + 1e-9);
