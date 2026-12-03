@@ -60,7 +60,7 @@ impl ArabicPen {
         let f = f.clamp(0.0, 1.0);
         let hair = self.hairline.clamp(0.02, 1.0);
         let (a, b) = (self.entry_taper.clamp(0.0, 0.5), self.exit_taper.clamp(0.0, 0.5));
-        let mut s = 1.0;
+        let mut s: f64 = 1.0;
         if a > 0.0 && f < a {
             s = s.min(smooth(f / a));
         }
