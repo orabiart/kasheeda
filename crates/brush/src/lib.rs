@@ -10,6 +10,7 @@
 //! returns (caching them per node) and `object.expandBrush` inserts them as real objects.
 #![forbid(unsafe_code)]
 
+mod arabic_pen;
 mod calli;
 mod colorize;
 mod defaults;
@@ -26,6 +27,7 @@ use vectorcraft_doc::{Appearance, AppearanceItem, Document, FillLayer, Node, Nod
 use vectorcraft_geom::{BezPath, Rect};
 
 pub use colorize::{art_colors, colorize, instance_art, stain, tint_node};
+pub use arabic_pen::{ArabicPen, arabic_pen};
 pub use defaults::defaults;
 pub use serde_json;
 
