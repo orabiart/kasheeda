@@ -113,7 +113,9 @@ fn arabic_word_window_shot() {
     frames(&mut fixture, 4);
     let count = vectorcraft_engine::inspect::document(&app.borrow().session).to_string().len();
     println!("document json bytes before {before} after {count}");
-    frames(&mut fixture, 2);
+    app.borrow_mut().run("window.panel.close", serde_json::json!({"panel": "arabicWord"})).unwrap();
+    fixture.key(egui::Key::Escape, egui::Modifiers::NONE);
+    frames(&mut fixture, 4);
     let mut paint = fixture.take_paint().expect("paint");
     if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
         let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
