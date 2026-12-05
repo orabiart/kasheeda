@@ -300,6 +300,15 @@ fn wound_alike(path: BezPath) -> BezPath {
             cur.push(*el);
         }
     }
+    // A filled outline closes itself; the data's subpaths end without Z, which would leave them open objects.
+    let mut closed = BezPath::new();
+    for sub in &mut subs {
+        if !matches!(sub.elements().last(), Some(PathEl::ClosePath)) {
+            sub.close_path();
+        }
+        closed.extend(sub.elements().iter().copied());
+    }
+    let path = closed;
     let biggest = subs.iter().map(|s| s.area()).fold(0.0_f64, |m, a| if a.abs() > m.abs() { a } else { m });
     if biggest < 0.0 { path.reverse_subpaths() } else { path }
 }
