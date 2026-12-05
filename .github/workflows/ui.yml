@@ -17,11 +17,12 @@ jobs:
       CARGO_INCREMENTAL: 0
     steps:
       - uses: actions/checkout@v4
-      - name: Swap and disk
+      - name: Free disk and add swap on the big volume
         run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift || true
           sudo swapoff -a || true
-          sudo fallocate -l 10G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
-          free -m; df -h /
+          sudo fallocate -l 8G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile
+          free -m; df -h / /mnt
       - name: System libraries
         run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev libxcb1-dev libgtk-3-dev libssl-dev pkg-config mesa-vulkan-drivers libvulkan1 fonts-noto-core
       - uses: dtolnay/rust-toolchain@stable
@@ -33,7 +34,7 @@ jobs:
         run: |
           set -o pipefail
           cargo test -p vectorcraft-ui-egui --no-run -j 2 2>&1 | tail -30
-          free -m
+          free -m; df -h /
       - name: Window screenshot test
         shell: bash
         run: |
