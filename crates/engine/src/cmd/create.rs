@@ -656,6 +656,7 @@ fn star(s: &mut Session, p: &Value) -> Result<Value> {
 }
 
 /// The Qalam letterforms (private data) as one path: the word joined on one baseline.
+// Outlines come wound alike from the brush crate, so merging them into one nonzero path keeps overlaps filled.
 fn arabic_word(s: &mut Session, p: &Value) -> Result<Value> {
     let text = text_param(p, "text", "shape.arabicWord")?.ok_or_else(|| bad("shape.arabicWord", "missing string `text`"))?;
     let style = text_param(p, "style", "shape.arabicWord")?.unwrap_or("naskh");
