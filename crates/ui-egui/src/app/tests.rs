@@ -92,7 +92,8 @@ fn arabic_word_window_shot() {
     let host = app.borrow().host.clone();
     fixture.room(egui::vec2(1440.0, 900.0)).host(host);
     app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
-    let mut frames = |fixture: &mut Fixture, n: usize| {
+    fixture.record_paint();
+    let frames = |fixture: &mut Fixture, n: usize| {
         for _ in 0..n {
             app.borrow_mut().tick(fixture.ctx());
             fixture.frame(Vec::new());
@@ -112,7 +113,6 @@ fn arabic_word_window_shot() {
     frames(&mut fixture, 4);
     let count = vectorcraft_engine::inspect::document(&app.borrow().session).to_string().len();
     println!("document json bytes before {before} after {count}");
-    fixture.record_paint();
     frames(&mut fixture, 2);
     let mut paint = fixture.take_paint().expect("paint");
     if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
