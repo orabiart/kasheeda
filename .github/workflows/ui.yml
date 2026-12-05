@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["crates/ui-egui/**", ".github/workflows/ui.yml"]
+    paths: ["crates/ui-egui/**", "crates/engine/**", ".github/workflows/ui.yml"]
 concurrency:
   group: ui
   cancel-in-progress: true
@@ -22,3 +22,8 @@ jobs:
         run: |
           set -o pipefail
           cargo test -p vectorcraft-ui-egui --no-run 2>&1 | tail -40 | tee build.log
+      - name: Engine arabic word tests
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo test -p vectorcraft-engine arabicword 2>&1 | tail -30 | tee engine.log

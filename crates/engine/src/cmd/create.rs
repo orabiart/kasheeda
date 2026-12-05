@@ -8,7 +8,7 @@ use vectorcraft_geom::{Affine, Anchor, AnchorKind, FillRule, PathData, Point, Re
 use super::newart::NewArt;
 use super::{
     CommandSpec, NodeId, Result, Session, bad, bool_or, check_numbers, check_switches, cmd, color_value, f64_or, f64_req, finite_numbers, has_doc,
-    index_opt, number_or, object_param, str_param, switch_or,
+    index_opt, number_or, object_param, str_param, switch_or, text_param,
 };
 use crate::EngineError;
 
@@ -85,6 +85,15 @@ pub fn specs() -> Vec<CommandSpec> {
             "{id, subpath?=0, segment, t: 0..1, convex?=false, constantRadius?=true, anchors?: \"standard\"|\"touch\" (default standard: a live ellipse with four anchors at 0°, 90°, 180° and 270°; touch: a path with an anchor where the circle touches the path and one every 90° from there)} → {id, cx, cy, radius, nominal}: a circle with the current paint that touches path `id` at `t` on the segment and bends as the path bends there (its circle of curvature), on the side the path bends toward, or on the other side with convex; with constantRadius, a segment that is the usual cubic of a circular arc of 90° or less gives a circle of that arc's own radius (nominal: true), on the concave side the arc's own circle, and with constantRadius false the cubic's own curvature at `t`; not pixel-aligned even while Align New Objects to Pixel Grid is on; a straight stretch, a cusp, a corner anchor (t 0 or 1 where two segments meet at an angle of more than half a degree and the anchor is not marked smooth with both handles pulled out, or where they turn by 90° or more; segments of no length between them are passed over, and an anchor reached past one is treated as not marked smooth), a guide, or a circle reaching past the canvas is an error, and nothing is drawn",
             has_doc,
             curvature_circle
+        ),
+        cmd!(
+            "shape.arabicWord",
+            "Arabic Word",
+            [],
+            None,
+            "{text: Arabic word or line, style?: \"naskh\"|\"thuluth\" (default naskh), size?=100 (pt, the height of an alef is about 0.76 of it), x?=0 (left edge), y?=100 (baseline)} → {id}: the word joined on one baseline from the Qalam letterforms, as one filled path in the current fill (black when none)",
+            has_doc,
+            arabic_word
         ),
         cmd!("shape.line", "Line Segment", [], None, "{x1, y1, x2, y2, fill?: bool (Fill Line: the current fill, else none)} → {id}", has_doc, line),
         cmd!(
@@ -644,6 +653,33 @@ fn star(s: &mut Session, p: &Value) -> Result<Value> {
         shapes::star(c, r1, r2, n, rot)
     };
     add_art_turned(s, "Star", path_kind(path, None), constrained_turn(s, rot))
+}
+
+/// The Qalam letterforms (private data) as one path: the word joined on one baseline.
+fn arabic_word(s: &mut Session, p: &Value) -> Result<Value> {
+    let text = text_param(p, "text", "shape.arabicWord")?.ok_or_else(|| bad("shape.arabicWord", "missing string `text`"))?;
+    let style = text_param(p, "style", "shape.arabicWord")?.unwrap_or("naskh");
+    if style != "naskh" && style != "thuluth" {
+        return Err(bad("shape.arabicWord", "`style` must be \"naskh\" or \"thuluth\""));
+    }
+    let size = number_or(p, "size", 100.0, "shape.arabicWord")?;
+    let x = number_or(p, "x", 0.0, "shape.arabicWord")?;
+    let y = number_or(p, "y", 100.0, "shape.arabicWord")?;
+    if !(size.is_finite() && size > 0.0 && size <= 10000.0 && x.is_finite() && y.is_finite()) {
+        return Err(bad("shape.arabicWord", "`size` must be a number above 0 and at most 10000; `x` and `y` must be finite"));
+    }
+    let to_page = Affine::new([size / 50.0, 0.0, 0.0, size / 50.0, x, y]);
+    let mut all = kurbo::BezPath::new();
+    for mut outline in vectorcraft_brush::qalam::word_outlines(style, text) {
+        outline.apply_affine(to_page);
+        all.extend(outline.elements().iter().copied());
+    }
+    if all.elements().is_empty() {
+        return Err(bad("shape.arabicWord", "no letters of `text` are in the letterform data"));
+    }
+    let path = PathData::from_bezpath(&all);
+    let look = s.new_art_look(vectorcraft_color::Paint::solid(vectorcraft_color::Color::BLACK), vectorcraft_color::Paint::None, 0.0);
+    add_look(s, "Arabic Word", path_kind(path, None), look, None)
 }
 
 fn line(s: &mut Session, p: &Value) -> Result<Value> {
