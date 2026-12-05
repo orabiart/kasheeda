@@ -33,13 +33,16 @@ pub struct ArabicPen {
     pub entry_taper: f64,
     /// Share of the stroke's length over which the exit thins out to the hairline, 0..=0.5.
     pub exit_taper: f64,
-    /// Width kept at the very end of a taper as a fraction of `size`, 0.02..=1.
+    /// Width kept at the very end of the exit taper as a fraction of `size`, 0.02..=1.
     pub hairline: f64,
+    /// Width at the very start of the entry as a fraction of `size`, 0.02..=1. A reed pen lands
+    /// with its full cut, so the entry starts blunt (about 0.6) instead of pinching to a hair.
+    pub entry_floor: f64,
 }
 
 impl Default for ArabicPen {
     fn default() -> Self {
-        ArabicPen { angle_start: 60.0, angle_end: 45.0, size: 12.0, roundness: 0.15, entry_taper: 0.08, exit_taper: 0.25, hairline: 0.12 }
+        ArabicPen { angle_start: 60.0, angle_end: 45.0, size: 12.0, roundness: 0.15, entry_taper: 0.08, exit_taper: 0.25, hairline: 0.12, entry_floor: 0.6 }
     }
 }
 
@@ -55,24 +58,68 @@ impl ArabicPen {
         self.angle_start + (self.angle_end - self.angle_start) * smooth(f)
     }
 
-    /// The width scale (hairline..1) at fraction `f`: thin at the terminals, full in the body.
+    /// The width scale at fraction `f`: blunt (`entry_floor`) at the start, full in the body,
+    /// down to the `hairline` at the end.
     pub fn width_scale(&self, f: f64) -> f64 {
         let f = f.clamp(0.0, 1.0);
         let hair = self.hairline.clamp(0.02, 1.0);
+        let floor = self.entry_floor.clamp(0.02, 1.0);
         let (a, b) = (self.entry_taper.clamp(0.0, 0.5), self.exit_taper.clamp(0.0, 0.5));
-        let mut s: f64 = 1.0;
+        let mut s = 1.0;
         if a > 0.0 && f < a {
-            s = s.min(smooth(f / a));
+            s = floor + (1.0 - floor) * smooth(f / a);
         }
         if b > 0.0 && f > 1.0 - b {
-            s = s.min(smooth((1.0 - f) / b));
+            s = s.min(hair + (1.0 - hair) * smooth((1.0 - f) / b));
         }
-        hair + (1.0 - hair) * s
+        s
     }
 
     fn nib(&self, f: f64, weight: f64) -> Nib {
         Nib::new(self.angle_at(f), self.roundness.clamp(0.01, 1.0), self.size.max(0.05) * weight * self.width_scale(f))
     }
+}
+
+/// A named starting pen for a script style. The numbers are starting values to tune by eye, not
+/// canonical measurements of any hand.
+#[derive(Clone, Copy, Debug)]
+pub struct ArabicPenPreset {
+    pub id: &'static str,
+    pub name_ar: &'static str,
+    pub name_en: &'static str,
+    pub pen: ArabicPen,
+}
+
+/// The built-in presets: Naskh, Thuluth, Ruqaa, Kufi and a fine pen for dots and ornament.
+pub fn arabic_pen_presets() -> Vec<ArabicPenPreset> {
+    let base = ArabicPen::default();
+    vec![
+        ArabicPenPreset { id: "naskh", name_ar: "نسخ", name_en: "Naskh", pen: ArabicPen { angle_start: 65.0, angle_end: 55.0, size: 10.0, roundness: 0.14, ..base } },
+        ArabicPenPreset {
+            id: "thuluth",
+            name_ar: "ثلث",
+            name_en: "Thuluth",
+            pen: ArabicPen { angle_start: 55.0, angle_end: 40.0, size: 18.0, roundness: 0.10, exit_taper: 0.32, hairline: 0.06, ..base },
+        },
+        ArabicPenPreset {
+            id: "ruqaa",
+            name_ar: "رقعة",
+            name_en: "Ruqaa",
+            pen: ArabicPen { angle_start: 35.0, angle_end: 35.0, size: 8.0, roundness: 0.22, entry_taper: 0.05, exit_taper: 0.15, hairline: 0.25, ..base },
+        },
+        ArabicPenPreset {
+            id: "kufi",
+            name_ar: "كوفي",
+            name_en: "Kufi",
+            pen: ArabicPen { angle_start: 0.0, angle_end: 0.0, size: 14.0, roundness: 0.12, entry_taper: 0.0, exit_taper: 0.0, hairline: 1.0, entry_floor: 1.0 },
+        },
+        ArabicPenPreset {
+            id: "dot",
+            name_ar: "نقطة",
+            name_en: "Dot",
+            pen: ArabicPen { angle_start: 0.0, angle_end: 0.0, size: 7.0, roundness: 1.0, entry_taper: 0.0, exit_taper: 0.0, hairline: 1.0, entry_floor: 1.0 },
+        },
+    ]
 }
 
 /// The calligraphic outline of `bp` drawn with `pen`, as one filled node in the stroke's paint.
@@ -116,7 +163,7 @@ mod tests {
     #[test]
     fn terminals_are_thinner_than_the_body() {
         let p = ArabicPen::default();
-        assert!(p.width_scale(0.0) < 0.2);
+        assert!((p.width_scale(0.0) - p.entry_floor).abs() < 1e-9);
         assert!(p.width_scale(1.0) < 0.2);
         assert!((p.width_scale(0.5) - 1.0).abs() < 1e-9);
         assert!(p.width_scale(0.9) < p.width_scale(0.5));
@@ -193,8 +240,90 @@ mod tests {
         let mut sweep = BezPath::new();
         sweep.move_to((30.0, 300.0));
         sweep.curve_to((150.0, 220.0), (300.0, 380.0), (560.0, 280.0));
-        put(&ArabicPen { angle_start: 70.0, angle_end: 25.0, size: 22.0, roundness: 0.2, entry_taper: 0.2, exit_taper: 0.4, hairline: 0.05 }, &sweep);
+        put(&ArabicPen { angle_start: 70.0, angle_end: 25.0, size: 22.0, roundness: 0.2, entry_taper: 0.2, exit_taper: 0.4, hairline: 0.05, entry_floor: 0.6 }, &sweep);
         svg.push_str("</svg>");
         println!("SVGBEGIN{svg}SVGEND");
+    }
+
+    #[test]
+    fn presets_are_valid_and_distinct() {
+        let ps = arabic_pen_presets();
+        assert_eq!(ps.len(), 5);
+        for p in &ps {
+            assert!(!p.name_ar.is_empty() && !p.id.is_empty());
+            assert!(p.pen.size > 0.0 && p.pen.roundness > 0.0 && p.pen.roundness <= 1.0);
+        }
+        let ids: std::collections::HashSet<_> = ps.iter().map(|p| p.id).collect();
+        assert_eq!(ids.len(), ps.len());
+    }
+
+    fn path_d(nodes: &[Node], dx: f64, dy: f64) -> String {
+        let mut d = String::new();
+        for n in nodes {
+            for sp in n.path_data().into_iter().flat_map(|p| &p.subpaths) {
+                for (i, a) in sp.anchors.iter().enumerate() {
+                    d.push_str(&format!("{}{:.1},{:.1} ", if i == 0 { "M" } else { "L" }, a.p.x + dx, a.p.y + dy));
+                }
+                d.push('Z');
+            }
+        }
+        d
+    }
+
+    /// Isolated letters built from pen strokes: each letter is a list of (preset, path, dx, dy).
+    #[test]
+    fn render_letters() {
+        let preset = |id: &str| arabic_pen_presets().into_iter().find(|p| p.id == id).unwrap().pen;
+        let path = |pts: &[(f64, f64, f64, f64, f64, f64)]| {
+            let mut bp = BezPath::new();
+            for (i, q) in pts.iter().enumerate() {
+                if i == 0 {
+                    bp.move_to((q.0, q.1));
+                } else {
+                    bp.curve_to((q.0, q.1), (q.2, q.3), (q.4, q.5));
+                }
+            }
+            bp
+        };
+        let line = |x0: f64, y0: f64, x1: f64, y1: f64| {
+            let mut bp = BezPath::new();
+            bp.move_to((x0, y0));
+            bp.line_to((x1, y1));
+            bp
+        };
+        let dot = |x: f64, y: f64| line(x, y, x + 2.0, y);
+        let mut svg = String::from("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 420' width='1400' height='840'><rect width='700' height='420' fill='white'/>");
+        for (row, id) in ["naskh", "thuluth"].iter().enumerate() {
+            let pen = preset(id);
+            let dotpen = preset("dot");
+            let dy = 20.0 + row as f64 * 200.0;
+            // x offsets right to left: alef, ba, nun, lam, ra
+            let letters: Vec<(f64, Vec<(ArabicPen, BezPath)>)> = vec![
+                (580.0, vec![(pen, line(50.0, 10.0, 50.0, 125.0))]),
+                (
+                    440.0,
+                    vec![
+                        (pen, path(&[(95.0, 75.0, 0.0, 0.0, 0.0, 0.0), (95.0, 115.0, 80.0, 124.0, 55.0, 124.0), (30.0, 124.0, 12.0, 122.0, 5.0, 100.0)])),
+                        (dotpen, dot(48.0, 152.0)),
+                    ],
+                ),
+                (
+                    300.0,
+                    vec![
+                        (pen, path(&[(95.0, 70.0, 0.0, 0.0, 0.0, 0.0), (98.0, 130.0, 75.0, 150.0, 48.0, 150.0), (20.0, 150.0, 6.0, 128.0, 5.0, 95.0)])),
+                        (dotpen, dot(48.0, 40.0)),
+                    ],
+                ),
+                (180.0, vec![(pen, path(&[(70.0, 0.0, 0.0, 0.0, 0.0, 0.0), (70.0, 40.0, 70.0, 90.0, 70.0, 125.0), (70.0, 150.0, 50.0, 158.0, 15.0, 148.0)]))]),
+                (60.0, vec![(pen, path(&[(80.0, 70.0, 0.0, 0.0, 0.0, 0.0), (80.0, 110.0, 60.0, 140.0, 15.0, 165.0)]))]),
+            ];
+            for (dx, strokes) in letters {
+                for (p, bp) in strokes {
+                    svg.push_str(&format!("<path d='{}' fill='black'/>", path_d(&arabic_pen(&p, &bp, 1.0, &stroke()), dx, dy)));
+                }
+            }
+        }
+        svg.push_str("</svg>");
+        println!("LETTERSBEGIN{svg}LETTERSEND");
     }
 }

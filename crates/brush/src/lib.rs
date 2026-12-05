@@ -27,7 +27,7 @@ use vectorcraft_doc::{Appearance, AppearanceItem, Document, FillLayer, Node, Nod
 use vectorcraft_geom::{BezPath, Rect};
 
 pub use colorize::{art_colors, colorize, instance_art, stain, tint_node};
-pub use arabic_pen::{ArabicPen, arabic_pen};
+pub use arabic_pen::{ArabicPen, ArabicPenPreset, arabic_pen, arabic_pen_presets};
 pub use defaults::defaults;
 pub use serde_json;
 
