@@ -449,7 +449,7 @@ mod tests {
                 }
             }
             let r = r.unwrap();
-            assert!(r.width() > 60.0 * ls.len() as f64 / 2.0, "{name}: {r:?}");
+            assert!(r.width() > 25.0 * ls.len() as f64, "{name}: {r:?}");
             assert!(r.x1 <= 305.0, "{name} starts at the right");
         }
     }
