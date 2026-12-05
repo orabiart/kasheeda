@@ -11,6 +11,7 @@
 #![forbid(unsafe_code)]
 
 mod arabic_pen;
+pub mod qalam;
 mod calli;
 mod colorize;
 mod defaults;

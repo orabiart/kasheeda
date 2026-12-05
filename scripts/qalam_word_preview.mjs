@@ -11,11 +11,16 @@ const NJ='ادذرزوأإآؤةى', HZ='اأإآ';
 const dual=t=>t=='لا'?0:!NJ.includes(t);
 function pf(st,fam,key){let F=st[fam]&&st[fam][key];if(!F&&fam=='ن'&&st['ب'][key])F=st['ب'][key];
   if(!F){for(const q of {m:'mifn',i:'ifmn',f:'fnim',n:'nifm'}[key]){F=st[fam]&&st[fam][q];if(F)break}}return F}
+function pts(ds){const out=[];for(const d of ds){const t=d.match(/[A-Za-z]|-?[\d.]+(?:e-?\d+)?/g);let i=0,c,cx=0,cy=0;const n=()=>parseFloat(t[i++]);
+  while(i<t.length){if(/[A-Za-z]/.test(t[i]))c=t[i++];if(c=="M"||c=="L"){cx=n();cy=n();out.push([cx,cy])}else if(c=="C"){const a=[n(),n(),n(),n(),n(),n()];for(let k=1;k<=40;k++){const u=k/40,v=1-u;out.push([v*v*v*cx+3*v*v*u*a[0]+3*v*u*u*a[2]+u*u*u*a[4],v*v*v*cy+3*v*v*u*a[1]+3*v*u*u*a[3]+u*u*u*a[5]])}cx=a[4];cy=a[5]}else i++}}return out}
+// join points measured in the baseline band: entry = right-most ink, exit = left-most ink
+function joinX(F){if(F.jx)return F.jx;const p=pts(F.d).filter(q=>q[1]>=-6&&q[1]<=1.5);
+  F.jx={entry:p.length?Math.max(...p.map(q=>q[0])):F.w,exit:p.length?Math.min(...p.map(q=>q[0])):0};return F.jx}
 function layout(st,word,ov=1.5){const a=[...word].filter(c=>FAM[c]),t=[];
   for(let i=0;i<a.length;i++){if(a[i]=='ل'&&HZ.includes(a[i+1]||'-')){t.push('لا');i++}else t.push(a[i])}
   let cur=0,it=[];
   t.forEach((ch,i)=>{const fam=ch=='لا'?'لا':FAM[ch],pj=i>0&&dual(t[i-1]),nj=dual(ch)&&i<t.length-1,
-    key=pj&&nj?'m':pj?'f':nj?'i':'n',F=pf(st,fam,key);if(!F)return;const x=cur-F.w;it.push({F,x,ch,key});cur=x+(nj?ov:-3)});
+    key=pj&&nj?'m':pj?'f':nj?'i':'n',F=pf(st,fam,key);if(!F)return;const x=cur-(pj?joinX(F).entry:F.w);it.push({F,x,ch,key});cur=x+(nj?joinX(F).exit+ov:-3)});
   const mn=it.reduce((m,o)=>Math.min(m,o.x),0);return{it,W:-mn}}
 function dots(o,r){const sp=DOT[o.ch];if(!sp)return[];const n=+sp[1],{w,t,b}=o.F,g=3;let pts=[];
   const hx=(o.key=='n'||o.key=='f')&&'فق'.includes(o.ch)?.78*w:.5*w;

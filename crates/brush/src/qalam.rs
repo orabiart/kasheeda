@@ -1,0 +1,370 @@
+//! Joined Arabic words from the Qalam glyph data (private data, never published).
+//!
+//! The joining logic is ported from the Qalam-Portable app (forms n/i/m/f, per-letter family
+//! fallback, lam-alef ligature). Unlike Qalam's single fixed overlap, each glyph form carries its
+//! measured entry and exit points on the baseline band, so every pair of letters meets exactly.
+
+use kurbo::{Affine, BezPath, ParamCurve, PathSeg, Point};
+use serde_json::Value;
+use std::sync::OnceLock;
+
+const DATA: &str = include_str!("../data/qalam_glyphs.js");
+/// Extra overlap (in glyph units) where two joined letters meet.
+const DEFAULT_OVERLAP: f64 = 1.5;
+/// Per-pair overlap overrides `(previous letter, next letter, overlap)`; empty until needed.
+const PAIR_OVERLAPS: &[(char, char, f64)] = &[];
+const NON_JOINING: &str = "ادذرزوأإآؤةى";
+const HAMZA_ALEF: &str = "اأإآ";
+
+/// One letter form from the data, as filled outlines with measured join points.
+#[derive(Clone, Debug)]
+pub struct QalamGlyph {
+    pub paths: Vec<BezPath>,
+    pub width: f64,
+    pub top: f64,
+    pub bottom: f64,
+    /// Right-most ink on the baseline band (where the previous letter joins in).
+    pub entry: f64,
+    /// Left-most ink on the baseline band (where the next letter joins on).
+    pub exit: f64,
+}
+
+/// A glyph placed in a word. `x` is the glyph origin, measured from the left edge of the word.
+#[derive(Clone, Debug)]
+pub struct PlacedGlyph {
+    pub ch: char,
+    pub key: char,
+    pub x: f64,
+    pub glyph: QalamGlyph,
+}
+
+fn data() -> Option<&'static Value> {
+    static CELL: OnceLock<Option<Value>> = OnceLock::new();
+    CELL.get_or_init(|| {
+        let json = DATA.trim().strip_prefix("const GL=")?.trim_end_matches(';');
+        serde_json::from_str(json).ok()
+    })
+    .as_ref()
+}
+
+fn family(c: char) -> Option<char> {
+    let f = match c {
+        'ا' | 'أ' | 'إ' | 'آ' => 'ا',
+        'ب' | 'ت' | 'ث' => 'ب',
+        'ج' | 'ح' | 'خ' => 'ج',
+        'د' | 'ذ' => 'د',
+        'ر' | 'ز' => 'ر',
+        'س' | 'ش' => 'س',
+        'ص' | 'ض' => 'ص',
+        'ط' | 'ظ' => 'ط',
+        'ع' | 'غ' => 'ع',
+        'ه' | 'ة' => 'ه',
+        'و' | 'ؤ' => 'و',
+        'ي' | 'ى' | 'ئ' => 'ي',
+        'ف' | 'ق' | 'ك' | 'ل' | 'م' | 'ن' => c,
+        _ => return None,
+    };
+    Some(f)
+}
+
+fn is_dual(token: &str) -> bool {
+    token != "لا" && token.chars().next().is_some_and(|c| !NON_JOINING.contains(c))
+}
+
+/// Parse the M/L/C path strings used by the data.
+fn parse_path(d: &str) -> BezPath {
+    let mut path = BezPath::new();
+    let mut nums: Vec<f64> = Vec::new();
+    let mut cmd = ' ';
+    let mut tok = String::new();
+    let mut open = false;
+    let mut chars = d.chars().peekable();
+    let mut flush = |tok: &mut String, nums: &mut Vec<f64>| {
+        if !tok.is_empty() {
+            if let Ok(v) = tok.parse::<f64>() {
+                nums.push(v);
+            }
+            tok.clear();
+        }
+    };
+    let mut emit = |cmd: char, nums: &mut Vec<f64>, path: &mut BezPath, open: &mut bool| {
+        let need = match cmd {
+            'M' | 'L' => 2,
+            'C' => 6,
+            _ => return,
+        };
+        while nums.len() >= need {
+            let v: Vec<f64> = nums.drain(..need).collect();
+            match cmd {
+                'M' => {
+                    if *open {
+                        path.close_path();
+                    }
+                    path.move_to(Point::new(v[0], v[1]));
+                    *open = true;
+                }
+                'L' => path.line_to(Point::new(v[0], v[1])),
+                _ => path.curve_to(Point::new(v[0], v[1]), Point::new(v[2], v[3]), Point::new(v[4], v[5])),
+            }
+        }
+    };
+    while let Some(c) = chars.next() {
+        if c.is_ascii_alphabetic() && c != 'e' && c != 'E' {
+            flush(&mut tok, &mut nums);
+            emit(cmd, &mut nums, &mut path, &mut open);
+            cmd = c;
+        } else if c.is_whitespace() || c == ',' {
+            flush(&mut tok, &mut nums);
+        } else if c == '-' && !tok.is_empty() && !tok.ends_with(['e', 'E']) {
+            flush(&mut tok, &mut nums);
+            tok.push(c);
+        } else {
+            tok.push(c);
+        }
+    }
+    flush(&mut tok, &mut nums);
+    emit(cmd, &mut nums, &mut path, &mut open);
+    if open {
+        path.close_path();
+    }
+    path
+}
+
+fn sample_band(paths: &[BezPath]) -> (f64, f64) {
+    let (mut entry, mut exit) = (f64::MIN, f64::MAX);
+    for p in paths {
+        for seg in p.segments() {
+            let steps = if matches!(seg, PathSeg::Line(_)) { 2 } else { 40 };
+            for k in 0..=steps {
+                let pt = seg.eval(f64::from(k) / f64::from(steps));
+                if (-6.0..=1.5).contains(&pt.y) {
+                    entry = entry.max(pt.x);
+                    exit = exit.min(pt.x);
+                }
+            }
+        }
+    }
+    (entry, exit)
+}
+
+fn load_form(style: &str, fam: &str, key: char) -> Option<QalamGlyph> {
+    let f = data()?.get(style)?.get(fam)?.get(key.to_string())?;
+    let paths: Vec<BezPath> = f.get("d")?.as_array()?.iter().filter_map(|d| d.as_str()).map(parse_path).collect();
+    let width = f.get("w")?.as_f64()?;
+    let (mut entry, mut exit) = sample_band(&paths);
+    if entry == f64::MIN {
+        entry = width;
+    }
+    if exit == f64::MAX {
+        exit = 0.0;
+    }
+    Some(QalamGlyph { paths, width, top: f.get("t")?.as_f64()?, bottom: f.get("b")?.as_f64()?, entry, exit })
+}
+
+/// The form for a family, with Qalam's fallbacks (nun uses the ba shapes, then any other form).
+pub fn pick_form(style: &str, fam: &str, key: char) -> Option<QalamGlyph> {
+    if let Some(g) = load_form(style, fam, key) {
+        return Some(g);
+    }
+    if fam == "ن" {
+        if let Some(g) = load_form(style, "ب", key) {
+            return Some(g);
+        }
+    }
+    let order = match key {
+        'm' => "mifn",
+        'i' => "ifmn",
+        'f' => "fnim",
+        _ => "nifm",
+    };
+    order.chars().find_map(|q| load_form(style, fam, q))
+}
+
+fn tokens(word: &str) -> Vec<String> {
+    let chars: Vec<char> = word.chars().filter(|c| family(*c).is_some()).collect();
+    let mut out = Vec::new();
+    let mut i = 0;
+    while i < chars.len() {
+        if chars[i] == 'ل' && chars.get(i + 1).is_some_and(|c| HAMZA_ALEF.contains(*c)) {
+            out.push("لا".to_string());
+            i += 2;
+        } else {
+            out.push(chars[i].to_string());
+            i += 1;
+        }
+    }
+    out
+}
+
+fn pair_overlap(prev: &str, next: &str) -> f64 {
+    let (a, b) = (prev.chars().next().unwrap_or(' '), next.chars().next().unwrap_or(' '));
+    PAIR_OVERLAPS.iter().find(|(p, n, _)| *p == a && *n == b).map_or(DEFAULT_OVERLAP, |t| t.2)
+}
+
+/// Lay a word out on one baseline. Glyph `x` values are shifted so the word starts at 0.
+pub fn layout_word(style: &str, word: &str) -> Vec<PlacedGlyph> {
+    let toks = tokens(word);
+    let mut cur = 0.0_f64;
+    let mut out: Vec<PlacedGlyph> = Vec::new();
+    for (i, tok) in toks.iter().enumerate() {
+        let joined_prev = i > 0 && is_dual(&toks[i - 1]);
+        let joined_next = is_dual(tok) && i + 1 < toks.len();
+        let key = match (joined_prev, joined_next) {
+            (true, true) => 'm',
+            (true, false) => 'f',
+            (false, true) => 'i',
+            (false, false) => 'n',
+        };
+        let fam = if tok == "لا" { tok.clone() } else { tok.chars().next().and_then(family).map(String::from).unwrap_or_default() };
+        let Some(glyph) = pick_form(style, &fam, key) else { continue };
+        let x = cur - if joined_prev { glyph.entry } else { glyph.width };
+        let ov = toks.get(i + 1).map_or(DEFAULT_OVERLAP, |n| pair_overlap(tok, n));
+        cur = x + if joined_next { glyph.exit + ov } else { -3.0 };
+        out.push(PlacedGlyph { ch: tok.chars().next().unwrap_or(' '), key, x, glyph });
+    }
+    let min_x = out.iter().map(|p| p.x).fold(0.0_f64, f64::min);
+    for p in &mut out {
+        p.x -= min_x;
+    }
+    out
+}
+
+fn dot_spec(c: char) -> Option<(char, usize)> {
+    let s = match c {
+        'ب' => ('b', 1),
+        'ت' | 'ق' | 'ة' => ('a', 2),
+        'ث' | 'ش' => ('a', 3),
+        'ن' | 'خ' | 'ذ' | 'ز' | 'ض' | 'ظ' | 'غ' | 'ف' => ('a', 1),
+        'ي' => ('b', 2),
+        'ج' => ('c', 1),
+        _ => return None,
+    };
+    Some(s)
+}
+
+/// Diamond dots like Qalam's (simple; the shapes are not a pen).
+pub fn dots(p: &PlacedGlyph, r: f64) -> Vec<BezPath> {
+    let Some((kind, n)) = dot_spec(p.ch) else { return Vec::new() };
+    let g = &p.glyph;
+    let (w, t, b) = (g.width, g.top, g.bottom);
+    let edge = (p.key == 'n' || p.key == 'f') && (p.ch == 'ف' || p.ch == 'ق');
+    let hx = if edge { 0.78 * w } else { 0.5 * w };
+    let spread = |y: f64| -> Vec<(f64, f64)> {
+        match n {
+            1 => vec![(hx, y)],
+            2 => vec![(hx - 1.3 * r, y), (hx + 1.3 * r, y)],
+            _ => vec![(hx - 1.3 * r, y), (hx + 1.3 * r, y), (hx, y - 2.0 * r)],
+        }
+    };
+    let pts = match kind {
+        'a' => {
+            let nun_low = p.ch == 'ن' && (p.key == 'n' || p.key == 'f');
+            let y = if nun_low {
+                t + 0.3 * (b - t)
+            } else if p.ch == 'ظ' {
+                t + 0.4 * (b - t)
+            } else {
+                t - 3.0 - r
+            };
+            spread(y)
+        }
+        'b' => spread(b + 3.0 + r),
+        _ => vec![(hx, t + 0.58 * (b - t))],
+    };
+    pts.into_iter()
+        .map(|(x, y)| {
+            let (cx, cy) = (p.x + x, y);
+            let mut d = BezPath::new();
+            d.move_to(Point::new(cx, cy - r));
+            d.line_to(Point::new(cx + r, cy));
+            d.line_to(Point::new(cx, cy + r));
+            d.line_to(Point::new(cx - r, cy));
+            d.close_path();
+            d
+        })
+        .collect()
+}
+
+/// All outlines of a laid out word (letters, then dots), in glyph units, baseline at y = 0.
+pub fn word_outlines(style: &str, word: &str) -> Vec<BezPath> {
+    let placed = layout_word(style, word);
+    let r = if style == "thuluth" { 3.5 } else { 3.1 };
+    let mut out = Vec::new();
+    for p in &placed {
+        for path in &p.glyph.paths {
+            let mut q = path.clone();
+            q.apply_affine(Affine::translate((p.x, 0.0)));
+            out.push(q);
+        }
+    }
+    for p in &placed {
+        out.extend(dots(p, r));
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const WORDS: [&str; 7] = ["سمع", "معلم", "تشبث", "كتاب", "قلم", "مسلم", "لا"];
+
+    #[test]
+    fn data_loads_both_styles() {
+        for style in ["naskh", "thuluth"] {
+            for c in "ابتثجحخدذرزسشصضطظعغفقكلمنهوي".chars() {
+                let fam = family(c).map(String::from).unwrap_or_default();
+                for key in ['n', 'i', 'm', 'f'] {
+                    let g = pick_form(style, &fam, key);
+                    assert!(g.is_some(), "{style} {c} {key}");
+                    assert!(g.is_some_and(|g| !g.paths.is_empty() && g.width > 0.0));
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn joined_pairs_meet_on_the_baseline() {
+        for word in WORDS {
+            let placed = layout_word("naskh", word);
+            assert!(!placed.is_empty(), "{word}");
+            for pair in placed.windows(2) {
+                let (a, b) = (&pair[0], &pair[1]);
+                if b.key == 'm' || b.key == 'f' {
+                    let exit_abs = a.x + a.glyph.exit;
+                    let entry_abs = b.x + b.glyph.entry;
+                    assert!((entry_abs - exit_abs - DEFAULT_OVERLAP).abs() < 1e-6, "{word} {} {}", a.ch, b.ch);
+                    assert!(b.x < a.x + a.glyph.width, "{word}: letters must overlap in x");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn path_parser_reads_exponents_and_negatives() {
+        let p = parse_path("M1 -2C3 4 5.7e-14 6 -7 8L0 0");
+        assert_eq!(p.elements().len(), 4);
+    }
+
+    /// Words from the real glyph data as one SVG (private data, CI summary only).
+    #[test]
+    fn render_qalam_words() {
+        let (k, row_h, pad) = (3.0_f64, 230.0_f64, 30.0_f64);
+        let mut body = String::new();
+        let mut max_w = 0.0_f64;
+        let rows = ["سمع", "معلم", "تشبث", "كتاب", "قلم", "مسلم"];
+        for (i, word) in rows.iter().enumerate() {
+            let placed = layout_word("naskh", word);
+            let w = placed.iter().map(|p| p.x + p.glyph.width).fold(0.0_f64, f64::max);
+            max_w = max_w.max(w);
+            let aff = Affine::new([k, 0.0, 0.0, k, pad, pad + row_h * i as f64 + 150.0]);
+            for mut path in word_outlines("naskh", word) {
+                path.apply_affine(aff);
+                body.push_str(&format!("<path d='{}' fill='#14110d'/>", path.to_svg()));
+            }
+        }
+        let (wpx, hpx) = (max_w * k + 2.0 * pad, row_h * rows.len() as f64 + 2.0 * pad);
+        let svg = format!("<svg xmlns='http://www.w3.org/2000/svg' width='{wpx}' height='{hpx}'><rect width='100%' height='100%' fill='#faf5ea'/>{body}</svg>");
+        println!("QALAMBEGIN{svg}QALAMEND");
+    }
+}
