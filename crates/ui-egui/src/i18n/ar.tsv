@@ -2,7 +2,183 @@
 # (empty context = a plain UI string; `@id` = a command id; `@plural` = 6 CLDR forms;
 # `@msg` = a status or error message).
 #
-# Translations are maintained upstream in storytold/craft-i18n (locales/ar/vectorcraft.tsv)
-# under AGENTS.md rule 16.
+# Kasheeda fork: clean-room Arabic translations written from the plain meaning of each English
+# label, not copied from any other product's UI. Strings without a row stay in English.
 @id	language.name	العربية
 @plural	{n} commit|{n} commits	{n} إيداع|{n} إيداع|{n} إيداعين|{n} إيداعات|{n} إيداعًا|{n} إيداع
+	File	ملف
+	Edit	تحرير
+	Object	كائن
+	Type	نص
+	Select	تحديد
+	View	عرض
+	Window	نافذة
+	Help	مساعدة
+	Effect	تأثير
+	Open	فتح
+	Open…	فتح…
+	Save	حفظ
+	Save…	حفظ…
+	Save As…	حفظ باسم…
+	New	جديد
+	New…	جديد…
+	Close	إغلاق
+	Undo	تراجع
+	Redo	إعادة
+	Cut	قص
+	Copy	نسخ
+	Paste	لصق
+	Delete	حذف
+	Preferences	التفضيلات
+	Preferences…	التفضيلات…
+	Layers	الطبقات
+	Stroke	الخط الخارجي
+	Fill	التعبئة
+	Color	اللون
+	Width	العرض
+	Size	الحجم
+	Angle	الزاوية
+	Opacity	الشفافية
+	Cancel	إلغاء
+	OK	موافق
+	Apply	تطبيق
+	Reset	إعادة ضبط
+	Brushes	الفرش
+	Pen	القلم
+	Pencil	قلم الرصاص
+	Text	نص
+	Font	الخط
+	Align	محاذاة
+	Group	تجميع
+	Ungroup	فك التجميع
+	Export	تصدير
+	Export…	تصدير…
+	Import…	استيراد…
+	Print	طباعة
+	Print…	طباعة…
+	Selection	التحديد
+	Rotate	تدوير
+	Rotate…	تدوير…
+	Scale	تحجيم
+	Scale…	تحجيم…
+	Reflect	انعكاس
+	Reflect…	انعكاس…
+	Shear	إمالة
+	Shear…	إمالة…
+	Arrange	ترتيب
+	Tools	الأدوات
+	Properties	الخصائص
+	Appearance	المظهر
+	Swatches	عينات الألوان
+	Artboard	لوحة العمل
+	Artboards	لوحات العمل
+	Character	الحرف
+	Paragraph	الفقرة
+	Settings	الإعدادات
+	Settings…	الإعدادات…
+	Language	اللغة
+	Name	الاسم
+	Preview	معاينة
+	Default	الافتراضي
+	Custom	مخصص
+	Custom…	مخصص…
+	None	بدون
+	All	الكل
+	Auto	تلقائي
+	Normal	عادي
+	Smooth	ناعم
+	Smooth…	تنعيم…
+	Thickness	السماكة
+	Roundness	الاستدارة
+	Calligraphic	خطي
+	Pressure	الضغط
+	Random	عشوائي
+	Fixed	ثابت
+	Edit…	تحرير…
+	Effect…	تأثير…
+	Type…	نص…
+	About	حول
+	Actual Size	الحجم الفعلي
+	Advanced	متقدم
+	Anchor Point	نقطة ارتكاز
+	Bold	عريض
+	Bottom	أسفل
+	Bring to Front	إحضار إلى الأمام
+	Center	وسط
+	Corner	زاوية
+	Curve	منحنى
+	Dark	داكن
+	Deselect	إلغاء التحديد
+	Direct Selection Tool	أداة التحديد المباشر
+	Display	العرض
+	Document	المستند
+	Done	تم
+	Duplicate	تكرار
+	Ellipse	قطع ناقص
+	Ellipse Tool	أداة القطع الناقص
+	Eraser	ممحاة
+	Eraser Tool	أداة الممحاة
+	Expand	توسيع
+	Eyedropper	قطارة
+	Find	بحث
+	Fit in Window	ملاءمة النافذة
+	Flip	قلب
+	General	عام
+	Gradient	تدرج
+	Grid	شبكة
+	Guides	أدلة
+	Hand Tool	أداة اليد
+	Hide	إخفاء
+	History	السجل
+	Horizontal	أفقي
+	Inches	بوصة
+	Info	معلومات
+	Insert Kashidas	إدراج كشيدة
+	Italic	مائل
+	Join	وصل
+	Left	يسار
+	Libraries	المكتبات
+	Light	فاتح
+	Line	خط
+	Links	الروابط
+	Lock	قفل
+	Millimeters	ملليمتر
+	No	لا
+	Off	إيقاف
+	On	تشغيل
+	Options	خيارات
+	Outline	محيط
+	Path	مسار
+	Paths	مسارات
+	Pattern	نقش
+	Pen Tool	أداة القلم
+	Pencil Tool	أداة قلم الرصاص
+	Performance	الأداء
+	Pixels	بكسل
+	Polygon	مضلع
+	Presets	إعدادات مسبقة
+	Rectangle	مستطيل
+	Rectangle Tool	أداة المستطيل
+	Rename	إعادة تسمية
+	Replace	استبدال
+	Right	يمين
+	Rulers	المساطر
+	Search	بحث
+	Select All	تحديد الكل
+	Selection Tool	أداة التحديد
+	Send to Back	إرسال إلى الخلف
+	Show	إظهار
+	Star	نجمة
+	Symbols	رموز
+	Taper	تدقيق
+	Top	أعلى
+	Transform	تحويل
+	Underline	تسطير
+	Units	الوحدات
+	Unlock	فتح القفل
+	Vertical	عمودي
+	Yes	نعم
+	Zoom In	تكبير
+	Zoom Out	تصغير
+	Zoom Tool	أداة التكبير
+	Zoom	التكبير
