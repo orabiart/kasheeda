@@ -50,8 +50,8 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
 
     let pens = [Entry::new("naskh".to_owned(), tl!("Naskh")), Entry::new("thuluth".to_owned(), tl!("Thuluth"))];
     let pick = Select::new(tl!("Pen"), Bind::given(Mixed::Same(form.style.clone())), &pens).show(ui);
-    if let Some(style) = pick.events.committed().last() {
-        form.style = style;
+    if let Some(style) = pick.events.committed() {
+        form.style = style.clone();
     }
 
     let size = NumberField::new(tl!("Size:"), Bind::given(Some(form.size))).id_salt("arabic-word-size").range(8.0..=2000.0).show(ui);

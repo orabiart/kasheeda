@@ -78,3 +78,49 @@ fn the_close_caption_asks_about_unsaved_documents() {
     assert_eq!(close_frame(&mut app, &ctx), Some(CloseDecision::Close));
     assert!(!asks_about_unsaved(&app), "nothing unsaved, nothing asked");
 }
+
+/// Types a word in the Arabic Word panel of the whole window, places it, and saves a picture of the window when
+/// `KASHEEDA_SHOT_DIR` is set.
+#[test]
+fn arabic_word_window_shot() {
+    use craft::ui::contract::Role;
+    use egui_kittest::TestRenderer;
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    let mut frames = |fixture: &mut Fixture, n: usize| {
+        for _ in 0..n {
+            app.borrow_mut().tick(fixture.ctx());
+            fixture.frame(Vec::new());
+        }
+    };
+    frames(&mut fixture, 3);
+    let before = vectorcraft_engine::inspect::document(&app.borrow().session).to_string().len();
+    app.borrow_mut().run("window.panel", serde_json::json!({"panel": "arabicWord"})).unwrap();
+    frames(&mut fixture, 4);
+    let tree = fixture.tree();
+    let field = fixture.by_role(Role::TEXT_INPUT).into_iter().find(|t| tree.name_of(t.node) == Some("Arabic text")).expect("Arabic text field");
+    fixture.click(&field).type_text("\u{645}\u{639}\u{644}\u{645}");
+    frames(&mut fixture, 3);
+    let tree = fixture.tree();
+    let button = fixture.by_role(Role::BUTTON).into_iter().find(|t| tree.name_of(t.node) == Some("Place Word")).expect("Place Word button");
+    fixture.click(&button);
+    frames(&mut fixture, 4);
+    let count = vectorcraft_engine::inspect::document(&app.borrow().session).to_string().len();
+    println!("document json bytes before {before} after {count}");
+    fixture.record_paint();
+    frames(&mut fixture, 2);
+    let mut paint = fixture.take_paint().expect("paint");
+    if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+        let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/arabic_word_window.png")).expect("save");
+        println!("saved {}x{}", img.width(), img.height());
+    }
+    assert!(count > before, "Place Word added nothing");
+}
