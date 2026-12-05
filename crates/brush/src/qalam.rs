@@ -286,6 +286,24 @@ pub fn dots(p: &PlacedGlyph, r: f64) -> Vec<BezPath> {
 }
 
 /// All outlines of a laid out word (letters, then dots), in glyph units, baseline at y = 0.
+/// The outline wound so its biggest subpath runs the same way for every outline. The data's outlines overlap each
+/// other and wind either way; drawn together as one nonzero path, opposite windings cancel into holes. Holes inside an
+/// outline keep their opposite winding.
+fn wound_alike(path: BezPath) -> BezPath {
+    use kurbo::{PathEl, Shape};
+    let mut subs: Vec<BezPath> = Vec::new();
+    for el in path.elements() {
+        if let PathEl::MoveTo(_) = el {
+            subs.push(BezPath::new());
+        }
+        if let Some(cur) = subs.last_mut() {
+            cur.push(*el);
+        }
+    }
+    let biggest = subs.iter().map(|s| s.area()).fold(0.0_f64, |m, a| if a.abs() > m.abs() { a } else { m });
+    if biggest < 0.0 { path.reverse_subpaths() } else { path }
+}
+
 pub fn word_outlines(style: &str, word: &str) -> Vec<BezPath> {
     let placed = layout_word(style, word);
     let r = if style == "thuluth" { 3.5 } else { 3.1 };
@@ -294,11 +312,11 @@ pub fn word_outlines(style: &str, word: &str) -> Vec<BezPath> {
         for path in &p.glyph.paths {
             let mut q = path.clone();
             q.apply_affine(Affine::translate((p.x, 0.0)));
-            out.push(q);
+            out.push(wound_alike(q));
         }
     }
     for p in &placed {
-        out.extend(dots(p, r));
+        out.extend(dots(p, r).into_iter().map(wound_alike));
     }
     out
 }
@@ -308,6 +326,32 @@ mod tests {
     use super::*;
 
     const WORDS: [&str; 7] = ["سمع", "معلم", "تشبث", "كتاب", "قلم", "مسلم", "لا"];
+
+    #[test]
+    fn outlines_wind_alike() {
+        use kurbo::Shape;
+        for w in WORDS {
+            for o in word_outlines("naskh", w) {
+                let mut best = 0.0_f64;
+                let mut sub = BezPath::new();
+                let mut areas = Vec::new();
+                for el in o.elements() {
+                    if matches!(el, kurbo::PathEl::MoveTo(_)) && !sub.elements().is_empty() {
+                        areas.push(sub.area());
+                        sub = BezPath::new();
+                    }
+                    sub.push(*el);
+                }
+                areas.push(sub.area());
+                for a in areas {
+                    if a.abs() > best.abs() {
+                        best = a;
+                    }
+                }
+                assert!(best >= 0.0, "{w}: an outline winds the other way");
+            }
+        }
+    }
 
     #[test]
     fn data_loads_both_styles() {
