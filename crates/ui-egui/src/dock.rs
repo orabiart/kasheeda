@@ -23,6 +23,7 @@ pub(crate) fn panel_body(app: &mut VectorcraftApp, ui: &mut Ui, id: &str) {
                 | "character"
                 | "color"
                 | "docInfo"
+                | "arabicWord"
                 | "magicWand"
                 | "openType"
                 | "paragraph"
