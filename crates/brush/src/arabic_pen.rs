@@ -204,7 +204,7 @@ mod tests {
 
     /// Prints sample strokes as one SVG between markers, for looking at in CI logs.
     #[test]
-    fn render_samples() {
+    fn sample_strokes() {
         let mut svg = String::from("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400' width='1200' height='800'><rect width='600' height='400' fill='white'/>");
         let mut put = |pen: &ArabicPen, bp: &BezPath| {
             for n in arabic_pen(pen, bp, 1.0, &stroke()) {
@@ -325,5 +325,148 @@ mod tests {
         }
         svg.push_str("</svg>");
         println!("LETTERSBEGIN{svg}LETTERSEND");
+    }
+
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Sk {
+        Ba,
+        Nun,
+        Ya,
+    }
+
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Form {
+        Initial,
+        Medial,
+        Final,
+    }
+
+    #[derive(Clone, Copy, Debug)]
+    enum Lt {
+        B(Sk, Form),
+        Alef,
+    }
+
+    type Stroke = (ArabicPen, BezPath);
+
+    const BASE: f64 = 100.0;
+    const ADV: f64 = 34.0;
+
+    fn bez(pts: &[(f64, f64)]) -> BezPath {
+        let mut bp = BezPath::new();
+        bp.move_to(pts[0]);
+        for c in pts[1..].chunks(3) {
+            bp.curve_to(c[0], c[1], c[2]);
+        }
+        bp
+    }
+
+    fn seg(x0: f64, y0: f64, x1: f64, y1: f64) -> BezPath {
+        let mut bp = BezPath::new();
+        bp.move_to((x0, y0));
+        bp.line_to((x1, y1));
+        bp
+    }
+
+    /// Dots for a letter's skeleton, centred on `cx`: nun above, ba one below, ya two below.
+    fn dots_for(sk: Sk, cx: f64, above_y: f64, below_y: f64, dotpen: ArabicPen) -> Vec<Stroke> {
+        let d = |x: f64, y: f64| (dotpen, seg(x, y, x + 2.0, y));
+        match sk {
+            Sk::Nun => vec![d(cx, above_y)],
+            Sk::Ba => vec![d(cx, below_y)],
+            Sk::Ya => vec![d(cx - 7.0, below_y), d(cx + 7.0, below_y)],
+        }
+    }
+
+    /// One letter of a joined word, entering at `x` on the baseline. Returns its strokes and
+    /// where the next letter (to the left) enters. Provisional shapes from the pen presets, not
+    /// taken from any calligrapher's model.
+    fn letter(l: Lt, x: f64, pen: ArabicPen, dotpen: ArabicPen) -> (Vec<Stroke>, f64) {
+        match l {
+            Lt::Alef => {
+                let stem = ArabicPen { exit_taper: 0.0, ..pen };
+                (vec![(stem, seg(x, 14.0, x, BASE))], x)
+            }
+            Lt::B(sk, Form::Initial) => {
+                let body = bez(&[(x, 52.0), (x, 80.0), (x - 2.0, BASE), (x - 16.0, BASE), (x - 24.0, BASE), (x - 30.0, BASE), (x - ADV, BASE)]);
+                let mut v = vec![(pen, body)];
+                v.extend(dots_for(sk, x - 6.0, 34.0, BASE + 28.0, dotpen));
+                (v, x - ADV)
+            }
+            Lt::B(sk, Form::Medial) => {
+                let cx = x - ADV / 2.0;
+                let base = bez(&[(x, BASE), (x - 10.0, BASE), (x - 24.0, BASE), (x - ADV, BASE)]);
+                let mut v = vec![(pen, base), (pen, seg(cx, 62.0, cx, BASE))];
+                v.extend(dots_for(sk, cx, 42.0, BASE + 28.0, dotpen));
+                (v, x - ADV)
+            }
+            Lt::B(sk, Form::Final) => {
+                let pts: Vec<(f64, f64)> = if sk == Sk::Ya {
+                    vec![(x, BASE), (x - 5.0, 125.0), (x - 15.0, 138.0), (x - 35.0, 138.0), (x - 60.0, 138.0), (x - 80.0, 142.0), (x - 98.0, 126.0)]
+                } else {
+                    vec![(x, BASE), (x - 5.0, 125.0), (x - 15.0, 138.0), (x - 35.0, 138.0), (x - 55.0, 138.0), (x - 68.0, 125.0), (x - 70.0, BASE)]
+                };
+                let mut v = vec![(pen, bez(&pts))];
+                let (above, below) = if sk == Sk::Nun { (116.0, 0.0) } else { (0.0, 162.0) };
+                v.extend(dots_for(sk, x - 35.0, above, below, dotpen));
+                (v, x - 100.0)
+            }
+        }
+    }
+
+    /// A word right to left from `x0`; returns every stroke.
+    fn word(letters: &[Lt], x0: f64, pen: ArabicPen, dotpen: ArabicPen) -> Vec<Stroke> {
+        let mut x = x0;
+        let mut out = vec![];
+        for &l in letters {
+            let (v, nx) = letter(l, x, pen, dotpen);
+            out.extend(v);
+            x = nx;
+        }
+        out
+    }
+
+    fn words() -> Vec<(&'static str, Vec<Lt>)> {
+        use Form::*;
+        use Lt::*;
+        use Sk::*;
+        vec![("nabi", vec![B(Nun, Initial), B(Ba, Medial), B(Ya, Final)]), ("bani", vec![B(Ba, Initial), B(Nun, Medial), B(Ya, Final)]), ("nabina", vec![B(Nun, Initial), B(Ba, Medial), B(Ya, Medial), B(Nun, Medial), Alef])]
+    }
+
+    fn preset_pen(id: &str) -> ArabicPen {
+        arabic_pen_presets().into_iter().find(|p| p.id == id).unwrap().pen
+    }
+
+    #[test]
+    fn joined_words_span_their_letters() {
+        let pen = preset_pen("naskh");
+        let dot = preset_pen("dot");
+        for (name, ls) in words() {
+            let mut r: Option<vectorcraft_geom::Rect> = None;
+            for (p, bp) in word(&ls, 300.0, pen, dot) {
+                for n in arabic_pen(&p, &bp, 1.0, &stroke()) {
+                    r = vectorcraft_geom::union_opt(r, n.geometric_bounds());
+                }
+            }
+            let r = r.unwrap();
+            assert!(r.width() > 60.0 * ls.len() as f64 / 2.0, "{name}: {r:?}");
+            assert!(r.x1 <= 305.0, "{name} starts at the right");
+        }
+    }
+
+    /// Three joined words (provisional forms) in Naskh and one in Thuluth, as one SVG.
+    #[test]
+    fn render_joined() {
+        let mut svg = String::from("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 330 760' width='990' height='2280'><rect width='330' height='760' fill='white'/>");
+        let dot = preset_pen("dot");
+        let rows: Vec<(&str, &str)> = vec![("nabi", "naskh"), ("bani", "naskh"), ("nabina", "naskh"), ("nabina", "thuluth")];
+        for (i, (w, id)) in rows.iter().enumerate() {
+            let ls = words().into_iter().find(|(n, _)| n == w).unwrap().1;
+            for (p, bp) in word(&ls, 300.0, preset_pen(id), dot) {
+                svg.push_str(&format!("<path d='{}' fill='black'/>", path_d(&arabic_pen(&p, &bp, 1.0, &stroke()), 0.0, i as f64 * 190.0)));
+            }
+        }
+        svg.push_str("</svg>");
+        println!("JOINEDBEGIN{svg}JOINEDEND");
     }
 }

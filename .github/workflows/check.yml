@@ -27,4 +27,4 @@ jobs:
         run: |
           grep -E '^test result|FAILED|panicked' test.log | tee -a "$GITHUB_STEP_SUMMARY" || true
       - name: Render samples
-        run: cargo test -p vectorcraft-brush render_ -- --nocapture 2>&1 | grep -o -E '(SVG|LETTERS)BEGIN.*(SVG|LETTERS)END' | head -c 900000 | tee -a "$GITHUB_STEP_SUMMARY"
+        run: cargo test -p vectorcraft-brush render_ -- --nocapture 2>&1 | grep -o -E '(LETTERS|JOINED)BEGIN.*(LETTERS|JOINED)END' | head -c 900000 | tee -a "$GITHUB_STEP_SUMMARY"
