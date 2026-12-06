@@ -5271,3 +5271,98 @@ swatch	Yellow	أصفر
 swatch	Yellow Green	أصفر مخضر
 swatch	[None]	[لا شيء]
 swatch	[Registration]	[تسجيل]
+	Add Points to Segments	إضافة نقاط إلى المقاطع
+	Adjust Colors	ضبط الألوان
+	Apply Data Set	تطبيق مجموعة بيانات
+	Area Type	نص مساحة
+	Attach Objects on Path	إرفاق كائنات على المسار
+	Bloat	انتفاخ
+	Cancel Pattern Editing	إلغاء تحرير النمط
+	Copy Appearance	نسخ المظهر
+	Copy Guide	نسخ الدليل
+	Copy in Perspective	نسخ في المنظور
+	Create Slice from Selection	إنشاء شريحة من التحديد
+	Create Slices from Guides	إنشاء شرائح من الأدلة
+	Crystallize	تبلور
+	Delete All Slices	حذف كل الشرائح
+	Delete Data Sets	حذف مجموعات البيانات
+	Delete Graphic Styles	حذف أنماط الرسم
+	Delete Guide	حذف الدليل
+	Delete Guides	حذف الأدلة
+	Delete Slice	حذف الشريحة
+	Delete Style	حذف النمط
+	Delete Styles	حذف الأنماط
+	Delete Symbols	حذف الرموز
+	Delete Variables	حذف المتغيّرات
+	Delete View	حذف العرض
+	Done Editing Pattern	انتهاء تحرير النمط
+	Duplicate Rows	تكرار الصفوف
+	Edit Perspective Grid	تحرير شبكة المنظور
+	Edit SVG Filter	تحرير مرشّح SVG
+	Expand Blend	توسيع المزج
+	Expand Envelope	توسيع المغلف
+	Expand Image Trace	توسيع تتبّع الصورة
+	Expand Live Paint	توسيع التلوين الحي
+	Expand Objects on Path	توسيع الكائنات على المسار
+	Fix Issues	إصلاح المشكلات
+	Group by Column	تجميع بحسب العمود
+	Image Trace (Make and Expand)	تتبّع الصورة (إنشاء وتوسيع)
+	Live Shape	شكل حي
+	Load All Styles	تحميل كل الأنماط
+	Load Character Styles	تحميل أنماط المحارف
+	Load Paragraph Styles	تحميل أنماط الفقرات
+	Make Blend	إنشاء مزج
+	Make Dynamic	إنشاء ديناميكي
+	Make Envelope	إنشاء مغلف
+	Make Intertwine	إنشاء تشابك
+	Make Live Paint	إنشاء تلوين حي
+	Make Pattern	إنشاء نمط
+	Make Slice	إنشاء شريحة
+	Make Text Wrap	إنشاء التفاف نص
+	Mesh Point Color	لون نقطة الشبكة
+	Move Envelope Point	نقل نقطة المغلف
+	Move Plane and Copy Objects	نقل المستوى ونسخ الكائنات
+	Move Plane and Objects	نقل المستوى والكائنات
+	Move Slice	نقل الشريحة
+	Move Type on a Path	نقل النص على مسار
+	New Guide	دليل جديد
+	Place from Library	إدراج من المكتبة
+	Pucker	تجعيد
+	Rearrange Artboards	إعادة ترتيب لوحات العمل
+	Release Blend	تحرير المزج
+	Release Envelope	تحرير المغلف
+	Release Image Trace	تحرير تتبّع الصورة
+	Release Intertwine	تحرير التشابك
+	Release Live Paint	تحرير التلوين الحي
+	Release Repeat	تحرير التكرار
+	Release Slice	تحرير الشريحة
+	Release Text Wrap	تحرير التفاف النص
+	Release Threaded Text	تحرير النص المسلّك
+	Remove Effects	إزالة التأثيرات
+	Rename Design	إعادة تسمية التصميم
+	Rename Style	إعادة تسمية النمط
+	Rename View	إعادة تسمية العرض
+	Reorder Appearance	إعادة ترتيب المظهر
+	Reorder Artboards	إعادة ترتيب لوحات العمل
+	Reset Fold Angle	تصفير زاوية الطي
+	Reshape Spine	إعادة تشكيل العمود الفقري
+	Resize Artboard	تغيير حجم لوحة العمل
+	Resize Slice	تغيير حجم الشريحة
+	Resize Type Area	تغيير حجم منطقة النص
+	Role Swatches	بطاقات الدور
+	Ruby	ياقوتي
+	Scale in Perspective	قياس في المنظور
+	Scallop	تسنين
+	Shape Builder Delete	حذف باني الأشكال
+	Sort Swatches	ترتيب البطاقات
+	Symbol Screener	حجب الرمز
+	Symbol Scruncher	ضغط الرمز
+	Symbol Shifter	إزاحة الرمز
+	Symbol Sizer	تحجيم الرمز
+	Symbol Spinner	تدوير الرمز
+	Symbol Stainer	تلوين الرمز
+	Symbol Styler	تنميط الرمز
+	Text Orientation	اتجاه النص
+	Twirl	لف
+	Typing	كتابة
+	Wrinkle	تجاعيد
