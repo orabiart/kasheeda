@@ -163,7 +163,8 @@ pub fn app_bar(ui: &mut Ui, _cx: &mut BodyCx<'_>, app: &mut VectorcraftApp) {
 /// document open; in Safe Mode, followed by "(Safe Mode)". The app name is the build's own
 /// ([`crate::os_window::name`]): a nightly's window is not the stable app's.
 pub fn window_title(app: &VectorcraftApp) -> String {
-    window_title_named(app, crate::os_window::name())
+    // The title bar names the app as the interface language names it (كشيدة in Arabic).
+    window_title_named(app, tl!(crate::os_window::name()))
 }
 
 /// [`window_title`] with the app name given, so both channels' titles can be read in one build.

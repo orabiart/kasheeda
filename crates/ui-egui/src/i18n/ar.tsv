@@ -1358,7 +1358,7 @@
 	Centimeters	سنتيمترات
 	Feet & Inches	أقدام وبوصات
 	Meters	أمتار
-	Best of VectorCraft	أفضل ما في VectorCraft
+	Best of VectorCraft	أفضل ما في كشيدة
 	Draw and build	ارسم وابنِ
 	Apply color	طبّق اللون
 	Set type	حرّر النص
@@ -1958,7 +1958,7 @@
 	The active document changed while the screen color sampler was open	تغيّر المستند النشط بينما كان مأخذ لون الشاشة مفتوحًا
 	Reset all preferences to their defaults?	أعيد كل التفضيلات إلى افتراضياتها؟
 	The defaults are applied when you click OK in Preferences. Cancel there keeps your current preferences.	تُطبّق الافتراضيات عند الضغط على «موافق» في التفضيلات. و«إلغاء» هناك يبقي تفضيلاتك الحالية.
-	Applies the next time VectorCraft starts.	يُطبّق في التشغيل التالي لـVectorCraft.
+	Applies the next time VectorCraft starts.	يُطبّق عند التشغيل التالي لكشيدة.
 	Export Preferences…	تصدير التفضيلات…
 	If a drawing tablet's pen doesn't draw, choose an X11 (XWayland) option.	إذا لم يرسم قلم لوح الرسم، فاختر خيار X11 (XWayland).
 	Import Preferences…	استيراد التفضيلات…
@@ -1977,22 +1977,22 @@
 	Keyboard Shortcuts	اختصارات لوحة المفاتيح
 	tool shortcuts must be a single key (optionally with Shift)	اختصارات الأدوات يجب أن تكون مفتاحًا واحدًا (مع Shift اختياريًا)
 	Update check is not supported in the web browser.	فحص التحديثات غير مدعوم في متصفح الويب.
-	VectorCraft Nightly's updates come from ArtCraft Launcher.	تحديثات VectorCraft Nightly تأتي من ArtCraft Launcher.
-	VectorCraft Updates	تحديثات VectorCraft
+	VectorCraft Nightly's updates come from ArtCraft Launcher.	تحديثات كشيدة نايتلي تأتي من مشغّل كشيدة.
+	VectorCraft Updates	تحديثات كشيدة
 	Manage Workspaces	إدارة مساحات العمل
 	Artboard {n} of {total}	لوحة العمل {n} من {total}
 	Encoding and writing the file…	جارٍ ترميز الملف وكتابته…
 	File {n} of {total}	الملف {n} من {total}
 	Scroll	تمرير
-	VectorCraft	VectorCraft
+	VectorCraft	كشيدة
 	 to search every command	 للبحث في كل الأوامر
 	Help › Search Commands…	مساعدة › البحث في الأوامر…
 	Press 	اضغط 
 	Use 	استخدم 
-	Join the ArtCraft community on Discord (discord.gg/artcraft)	انضم إلى مجتمع ArtCraft على ديسكورد (discord.gg/artcraft)
+	Join the ArtCraft community on Discord (discord.gg/artcraft)	انضم إلى مجتمع كشيدة على ديسكورد (discord.gg/artcraft)
 	Graphics: {adapter}	الرسوميات: {adapter}
 	Open-source vector illustration in pure Rust.	رسم متجهي مفتوح المصدر بلغة Rust الخالصة.
-	Part of ArtCraft. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + VectorCraft.	جزء من ArtCraft. رخصة MIT أو Apache-2.0. الخطوط: Source Sans 3 وInter وJetBrains Mono ‏(OFL). الأيقونات: Lucide ‏(ISC) + VectorCraft.
+	Part of ArtCraft. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + VectorCraft.	رخصة MIT أو Apache-2.0. الخطوط: Source Sans 3 وInter وJetBrains Mono ‏(OFL). الأيقونات: Lucide ‏(ISC) + كشيدة.
 	Add Command	أضف أمرًا
 	Add Tool…	أضف أداة…
 	Duplicate Toolbar	كرّر شريط الأدوات
@@ -2064,7 +2064,7 @@
 	Write the document as a file in its own format	يكتب المستند كملف بصيغته
 	Can't export “{name}”.	تعذّر تصدير «{name}».
 	Can't save “{name}”.	تعذّر حفظ «{name}».
-	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	فتحه استبعد ما لا يستطيع VectorCraft قراءته بعد ({what})، فاستبداله يفقد ذلك نهائيًا. احفظ باسم آخر للحفاظ عليه.
+	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	فتحه استبعد ما لا يستطيع كشيدة قراءته بعد ({what})، فاستبداله يفقد ذلك نهائيًا. احفظ باسم آخر للحفاظ عليه.
 	Replace “{name}”, the file this document was opened from?	أستبدل «{name}»، الملف الذي فُتح منه هذا المستند؟
 	Choose…	اختر…
 	Edit Original with:	حرّر الأصل بـ:
@@ -2701,7 +2701,7 @@
 	Template literal not closed	قالب نصي لم يُغلق
 	Too large to check	أكبر من أن يُفحص
 	Unknown directive	توجيه غير معروف
-	VectorCraft read this script without running it.	قرأ VectorCraft هذا النص دون تشغيله.
+	VectorCraft read this script without running it.	قرأ كشيدة هذا النص دون تشغيله.
 	Writes, moves or deletes files	يكتب ملفات أو ينقلها أو يحذفها
 	XML literal not closed	XML حرفي لم يُغلق
 	line {line}	السطر {line}
@@ -2965,7 +2965,7 @@
 	Searching…	جارٍ البحث…
 	The search stopped at its limit: search a smaller folder.	توقف البحث عند حده: ابحث في مجلد أصغر.
 	These fonts aren't available. Their text shows in another font.	هذه الخطوط غير متاحة. ونصها يظهر بخط آخر.
-	VectorCraft copies the fonts to {folder}.	ينسخ VectorCraft الخطوط إلى {folder}.
+	VectorCraft copies the fonts to {folder}.	ينسخ كشيدة الخطوط إلى {folder}.
 	{folders} and {files} searched	تم البحث في {folders} و{files}
 	Crop To	اقتص إلى
 	First Page	الصفحة الأولى
@@ -3011,9 +3011,9 @@
 	No plug-ins are disabled.	لا ملحقات معطّلة.
 	Start Normally	ابدأ عاديًا
 	Start in Safe Mode	ابدأ في الوضع الآمن
-	The last launch of VectorCraft stopped while the plug-in {name} was loading. It may not be what stopped it.	توقف تشغيل VectorCraft الأخير أثناء تحميل الملحق {name}. وقد لا يكون هو السبب.
-	The last launch of VectorCraft stopped while these plug-ins were loading. Any one of them, or none, may be what stopped it.	توقف تشغيل VectorCraft الأخير أثناء تحميل هذه الملحقات. وقد يكون أحدها أو لا شيء منها هو السبب.
-	VectorCraft is in Safe Mode: no plug-ins load or run until it starts normally.	VectorCraft في الوضع الآمن: لا تُحمَّل ملحقات ولا تعمل حتى يبدأ تشغيله عاديًا.
+	The last launch of VectorCraft stopped while the plug-in {name} was loading. It may not be what stopped it.	توقف تشغيل كشيدة الأخير أثناء تحميل الملحق {name}. وقد لا يكون هو السبب.
+	The last launch of VectorCraft stopped while these plug-ins were loading. Any one of them, or none, may be what stopped it.	توقف تشغيل كشيدة الأخير أثناء تحميل هذه الملحقات. وقد يكون أحدها أو لا شيء منها هو السبب.
+	VectorCraft is in Safe Mode: no plug-ins load or run until it starts normally.	كشيدة في الوضع الآمن: لا تُحمَّل ملحقات ولا تعمل حتى يبدأ تشغيله عاديًا.
 	Add Around Object	أضف حول الكائن
 	Anti-alias	نعومة الحواف
 	Background:	الخلفية:
@@ -3351,7 +3351,7 @@
 	Keep a link to an image file instead of only embedding it	احتفظ برابط لملف الصورة بدل تضمينها فقط
 	Off: an editable copy of its art, embedded in this document.	إيقاف: نسخة قابلة للتحرير من فنه، مضمّنة في هذا المستند.
 	On: one locked object showing the document, updated when it changes.	تشغيل: كائن واحد مقفل يعرض المستند، ويُحدَّث عند تغيّره.
-	VectorCraft documents: one locked object, updated when the file changes.	مستندات VectorCraft: كائن واحد مقفل، يُحدَّث عند تغيّر الملف.
+	VectorCraft documents: one locked object, updated when the file changes.	مستندات كشيدة: كائن واحد مقفل، يُحدَّث عند تغيّر الملف.
 	Applies when the linked file is relinked or updated.	يُطبّق عندما يُعاد ربط الملف المرتبط أو يُحدَّث.
 	Clip to Bounding Box	اقتص إلى الإطار المحيط
 	Placement Options	خيارات الوضع
@@ -3505,7 +3505,7 @@
 	Hide Print Tiling	أخفِ تجزيء الطباعة
 	Hide Rulers	أخفِ المساطر
 	Hide Transparency Grid	أخفِ شبكة الشفافية
-	Hide VectorCraft	أخفِ VectorCraft
+	Hide VectorCraft	أخفِ كشيدة
 	Hide Video Rulers	أخفِ مساطر الفيديو
 	Ignore All	تجاهل الكل
 	Inflate…	تضخيم…
@@ -3858,7 +3858,7 @@ anchor	Points:	النقاط:
 	Swap Objects and Sizes	بدّل الكائنات والأحجام
 	Tangent Circle…	دائرة مماسّة…
 	Text Tweaker…	معدّل النصوص…
-	This desktop draws the window's title bar with this option on or off while VectorCraft Title Bar on Every Desktop is off.	يرسم هذا السطح شريط عنوان النافذة بهذا الخيار مفعّلًا أو معطّلًا بينما «شريط عنوان VectorCraft على كل سطح» معطّل.
+	This desktop draws the window's title bar with this option on or off while VectorCraft Title Bar on Every Desktop is off.	يرسم هذا السطح شريط عنوان النافذة بهذا الخيار مفعّلًا أو معطّلًا بينما «شريط عنوان كشيدة على كل سطح» معطّل.
 	Trim covered geometry on Expand Appearance. Live preview keeps the full surface. Transparent paints and surfaces exceeding visibility limits retain all faces.	اقصص الهندسة المغطّاة عند توسيع المظهر. تحتفظ المعاينة الحية بالسطح كاملًا. تحتفظ الألوان الشفافة والأسطح التي تتجاوز حدود الظهور بكل الأوجه.
 	Type Tools	أدوات النص
 	Unit Converter Panel	لوحة محوّل الوحدات
@@ -4652,7 +4652,7 @@ anchor	Points:	النقاط:
 	Puppet Warp Pins	دبابيس التواء الدمية
 	Puppet Warp Tool	أداة التواء الدمية
 	Quick Pen Tool	أداة القلم السريع
-	Quit VectorCraft	اخرج من VectorCraft
+	Quit VectorCraft	اخرج من كشيدة
 	RGB Images	صور RGB
 	Radar Graph Tool	أداة رسم بياني راداري
 	Radial Blur…	تمويه شعاعي…
@@ -5129,7 +5129,7 @@ anchor	Points:	النقاط:
 	Use fonts embedded in imported PDFs	استخدم الخطوط المضمّنة في ملفات PDF المستوردة
 	User Interface	واجهة المستخدم
 	Vector Packs	حزم المتجهات
-	VectorCraft Title Bar on Every Desktop	شريط عنوان VectorCraft على كل سطح
+	VectorCraft Title Bar on Every Desktop	شريط عنوان كشيدة على كل سطح
 	Vertical Area Type Tool	أداة نص المساحة الرأسي
 	Vertical Type Tool	أداة النص الرأسي
 	Vertical Type on a Path Tool	أداة النص الرأسي على مسار
@@ -5225,7 +5225,7 @@ file-filter	SVG Compressed	SVG مضغوط
 file-filter	Swatch libraries	مكتبات البطاقات
 file-filter	Templates	القوالب
 file-filter	Tracing presets	إعدادات التتبّع المسبقة
-file-filter	VectorCraft Template	قالب VectorCraft
+file-filter	VectorCraft Template	قالب كشيدة
 swatch	Amber	كهرماني
 swatch	Aqua	مائي
 swatch	Azure	أزرق سماوي
