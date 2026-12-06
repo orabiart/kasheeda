@@ -589,7 +589,7 @@
 	No document open	لا يوجد مستند مفتوح
 	Offset Path	إزاحة المسار
 	Open a document to see its properties.	افتح مستندًا لعرض خصائصه.
-	Pathfinder	Pathfinder
+	Pathfinder	دمج المسارات
 	Quick Actions	إجراءات سريعة
 	Recolor	إعادة تلوين
 	Remove Background	إزالة الخلفية
@@ -3601,3 +3601,98 @@
 	4up	4 في ورقة
 	6up	6 في ورقة
 
+	Alignment	المحاذاة
+	Caps	أطراف الخط
+	Miter limit	حد الزاوية الحادة
+	Dashed line	خط متقطع
+	Complementary	متكامل
+	Shades	ظلال
+	Brights	ألوان زاهية
+	Smooth Color	لون ناعم
+	Unite and Simplify	اتحد وبسّط
+	Center on Artboard	وسّط على لوحة العمل
+	Rotate 90° CW	أدر 90° باتجاه عقارب الساعة
+	Reflect Horizontal	اعكس أفقيًا
+	Default Actions	الإجراءات الافتراضية
+	Event	الحدث
+	JavaScript	JavaScript
+	Auto Color	لون تلقائي
+	None (Color Preview)	لا شيء (معاينة الألوان)
+	Preserve	احتفظ
+	Relative Colorimetric	نسبي لوني
+	Cyan	سماوي
+	Magenta	أرجواني
+	Yellow	أصفر
+	Grid Size	حجم الشبكة
+	Grid Colors	ألوان الشبكة
+	Flattener Preset	إعداد التسوية المسبق
+	Pattern Swatches	بطاقات الأنماط
+	Spot Color Objects	كائنات الألوان الخاصة
+	Pattern Objects	كائنات الأنماط
+	Gradient Objects	كائنات التدرجات
+	Font Details	تفاصيل الخطوط
+	Linked Images	صور مرتبطة
+	Embedded Images	صور مضمّنة
+	Repeat Objects	كائنات متكررة
+	[Normal Character Style]	[نمط المحارف العادي]
+	[Normal Paragraph Style]	[نمط الفقرات العادي]
+	Entire Font	الخط كله
+	Recently Used	المستخدمة حديثًا
+	Edit text to insert glyphs	حرّر نصًا لإدراج حروف
+	Artwork Cleanup	تنظيف العمل الفني
+	Fold Lines	خطوط الطي
+	Parametric Shape	شكل وسيطي
+	Smart Pen	القلم الذكي
+	Unit Converter	محوّل الوحدات
+	Break Text into:	قسّم النص إلى:
+	Set Alignment, Keep Position:	حاذِ مع الحفاظ على الموضع:
+	Words	كلمات
+	Split at Cursor	قسّم عند المؤشر
+	Reset Transform	صفّر التحويل
+	Combine Point Text	ادمج النص النقطي
+	Join Point Text	صِل النص النقطي
+	Remove Line Breaks	أزل فواصل الأسطر
+	Remove Paragraph Breaks	أزل فواصل الفقرات
+	Replace Missing Fonts…	استبدل الخطوط المفقودة…
+	Simplify Anchors (Keep Shape)…	بسّط المراسي (مع الحفاظ على الشكل)…
+	Rejoin Path Pieces…	أعد وصل قطع المسار…
+	Deep Ungroup…	فك تجميع عميق…
+	Cut Line	خط قطع
+	Crease Line	خط ثني
+	Partial Cut Line	خط قطع جزئي
+	Perforation Line	خط تخريم
+	Three-Quarter	ثلاثة أرباع
+	Show Fold Lines	أظهر خطوط الطي
+	Check the fold lines first.	افحص خطوط الطي أولًا.
+	In	داخل
+	Out	خارج
+	Equalize Handles	سوِّ المقابض
+	Keep Handles	أبقِ المقابض
+	Analogous 2	متجاور 2
+imageTrace	Default	افتراضي
+imageTrace	Auto Color	لون تلقائي
+imageTrace	High Fidelity Photo	صورة عالية الدقة
+imageTrace	Low Fidelity Photo	صورة منخفضة الدقة
+imageTrace	3 Colors	3 ألوان
+imageTrace	6 Colors	6 ألوان
+imageTrace	16 Colors	16 لونًا
+imageTrace	Shades of Gray	تدرجات الرمادي
+imageTrace	Black and White Logo	شعار أبيض وأسود
+imageTrace	Sketched Art	رسم تحضيري
+imageTrace	Silhouettes	صور ظلية
+imageTrace	Line Art	رسم خطي
+imageTrace	Technical Drawing	رسم هندسي
+imageTrace	Outline	محيط
+imageTrace	Flat Logo	شعار مسطح
+breakText	Lines	أسطر
+breakText	Paragraphs	فقرات
+breakText	Words	كلمات
+breakText	Glyphs	حروف
+gradient-kind	Linear	خطي
+gradient-kind	Radial	شعاعي
+axis	X	X
+axis	Y	Y
+arrowhead	None	لا شيء
+arrowhead	Arrow	سهم
+lighting	Light	ضوء
+anchor	Points:	النقاط:

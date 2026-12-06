@@ -140,7 +140,7 @@ fn plates_section(app: &mut VectorcraftApp, ui: &mut Ui) {
     let visible = |n: &str| v.separations.as_ref().is_none_or(|s| s.iter().any(|x| x == n));
     let mut rows = vec![PlateRow { shown: tl!("CMYK").to_string(), chip: None, visible: plates.iter().all(|p| visible(&p.name)) }];
     rows.extend(plates.iter().map(|p| PlateRow {
-        shown: if p.spot { crate::i18n::fmt(tl!("{name} (spot)"), &[("name", &p.name)]) } else { p.name.clone() },
+        shown: if p.spot { crate::i18n::fmt(tl!("{name} (spot)"), &[("name", &p.name)]) } else { crate::i18n::numbered_label(crate::i18n::current(), &p.name).into_owned() },
         chip: Some(chip(p.rgb)),
         visible: visible(&p.name),
     }));
