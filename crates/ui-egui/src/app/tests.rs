@@ -17,6 +17,17 @@ fn app_with_a_document() -> VectorcraftApp {
     app
 }
 
+/// One frame of a whole-window trial as the hosts run it: the app gives its real frame input first, so the fixture's
+/// root env carries the interface language and its direction and the shell mirrors as it does in a window, then the
+/// app ticks and draws.
+fn host_frame(app: &Rc<RefCell<VectorcraftApp>>, fixture: &mut Fixture) {
+    let mut held = app.borrow_mut();
+    crate::testing::fixture_input(&mut held, fixture);
+    held.tick(fixture.ctx());
+    drop(held);
+    fixture.frame(Vec::new());
+}
+
 /// The smoke trial: a debug assert or a panic anywhere in the whole frame (the shell, the dock,
 /// the canvas, the dialogs and the messages) shows only when the whole window runs, which no
 /// component trial does.
@@ -95,8 +106,7 @@ fn arabic_word_window_shot() {
     fixture.record_paint();
     let frames = |fixture: &mut Fixture, n: usize| {
         for _ in 0..n {
-            app.borrow_mut().tick(fixture.ctx());
-            fixture.frame(Vec::new());
+            host_frame(&app, fixture);
         }
     };
     frames(&mut fixture, 3);
@@ -149,8 +159,7 @@ fn arabic_menu_bar_reads_in_arabic() {
     // built in it; the recording starts before the first frame so the shot has the font's textures.
     fixture.record_paint();
     for _ in 0..3 {
-        app.borrow_mut().tick(fixture.ctx());
-        fixture.frame(Vec::new());
+        host_frame(&app, &mut fixture);
     }
     let painted: Vec<(String, f32)> = fixture.texts().iter().map(|t| (t.text.clone(), t.rect.center().x)).collect();
     let runs: Vec<&str> = painted.iter().map(|(t, _)| t.as_str()).collect();
@@ -184,8 +193,7 @@ fn arabic_interface_mirrors_and_reads_in_arabic() {
     fixture.record_paint();
     let frames = |fixture: &mut Fixture, n: usize| {
         for _ in 0..n {
-            app.borrow_mut().tick(fixture.ctx());
-            fixture.frame(Vec::new());
+            host_frame(&app, fixture);
         }
     };
     frames(&mut fixture, 4);
@@ -202,6 +210,9 @@ fn arabic_interface_mirrors_and_reads_in_arabic() {
         }
     }
     assert!(arabic_runs >= 8, "the shell reads Arabic: {arabic_runs} of {} runs: {runs:?}", runs.len());
+    // The shell mirrors: the panel group the default workspace docks at the end sits on the left in an Arabic window.
+    let panel = painted.iter().find(|(t, _)| t == "الخصائص").map(|(_, x)| *x);
+    assert!(panel.is_some_and(|x| x < 720.0), "an Arabic shell mirrors: the panel tabs sit left of the middle, الخصائص at x={panel:?}");
     for english in ["Properties", "Layers", "Libraries", "No Selection", "Document Setup"] {
         assert!(!runs.contains(&english), "{english} still reads English: {runs:?}");
     }

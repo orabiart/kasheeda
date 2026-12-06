@@ -874,14 +874,20 @@ mod tests {
         // The shell sets the interface language from the preference each frame (`VectorcraftApp::tick`), and the
         // recording starts before the first frame so the shot has the font's textures.
         fixture.record_paint();
-        for _ in 0..4 {
-            app.borrow_mut().tick(fixture.ctx());
+        // Each frame gets the app's real frame input, so the fixture's root env carries the Arabic direction.
+        let frame = |fixture: &mut Fixture| {
+            let mut held = app.borrow_mut();
+            crate::testing::fixture_input(&mut held, fixture);
+            held.tick(fixture.ctx());
+            drop(held);
             fixture.frame(Vec::new());
+        };
+        for _ in 0..4 {
+            frame(&mut fixture);
         }
         open(&mut app.borrow_mut());
         for _ in 0..6 {
-            app.borrow_mut().tick(fixture.ctx());
-            fixture.frame(Vec::new());
+            frame(&mut fixture);
         }
         let runs: Vec<String> = fixture.texts().iter().map(|t| t.text.clone()).collect();
         let arabic = |t: &str| t.chars().any(|c| ('\u{0600}'..='\u{06FF}').contains(&c));
