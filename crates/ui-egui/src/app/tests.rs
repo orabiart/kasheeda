@@ -170,7 +170,6 @@ fn arabic_menu_bar_reads_in_arabic() {
     // Which pass paints the bar: a kept view draws on the pass its inputs change and replays its shapes after, so the
     // runs are read on every pass.
     let mut best: Vec<(String, f32)> = Vec::new();
-    let mut file = None;
     for pass in 1..=3 {
         crate::testing::arabic_frame(&app, &mut fixture);
         let painted: Vec<(String, f32)> = fixture.texts().iter().map(|t| (t.text.clone(), t.rect.center().x)).collect();
