@@ -886,7 +886,7 @@ mod tests {
         for _ in 0..6 {
             crate::testing::arabic_frame(&app, &mut fixture);
         }
-        println!("dialog host language: {:?}, interface language: {:?}", app.borrow().host.lang(), crate::i18n::current().code());
+        println!("dialog host language: {:?}, interface language: {:?}", app.borrow().host.lang(), crate::i18n::current());
         let runs: Vec<String> = fixture.texts().iter().map(|t| t.text.clone()).collect();
         let arabic = |t: &str| t.chars().any(|c| ('\u{0600}'..='\u{06FF}').contains(&c));
         let arabic_runs = runs.iter().filter(|t| arabic(t)).count();
