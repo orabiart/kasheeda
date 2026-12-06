@@ -196,7 +196,7 @@
 	3-Up Layout	تخطيط ٣ صفحات
 	4-Up Layout	تخطيط ٤ صفحات
 	6-Up Layout	تخطيط ٦ صفحات
-	About VectorCraft	عن البرنامج
+	About VectorCraft	عن كشيدة
 	Add Anchor Points	إضافة نقاط ربط
 	Adjust Color Balance…	ضبط توازن الألوان…
 	Align to Artboard	محاذاة إلى لوحة العمل
@@ -539,9 +539,9 @@
 	Unselected Artwork	عمل فني غير محدد
 	Update Selection	تحديث التحديد
 	Vector Halftone…	نقطية متجهة…
-	VectorCraft Help…	مساعدة البرنامج…
-	VectorCraft on GitHub	البرنامج على GitHub
-	VectorCraft on getartcraft.com	صفحة البرنامج
+	VectorCraft Help…	مساعدة كشيدة…
+	VectorCraft on GitHub	كشيدة على GitHub
+	VectorCraft on getartcraft.com	صفحة كشيدة
 	Vertical Align Bottom	محاذاة رأسية للأسفل
 	Vertical Align Center	محاذاة رأسية للوسط
 	Vertical Align Top	محاذاة رأسية للأعلى
@@ -1054,7 +1054,7 @@
 	Bake	تثبيت
 	Turn the Contour into plain paths	تحويل الكنتور إلى مسارات عادية
 	Join our Discord	انضم إلى ديسكورد
-	Welcome to VectorCraft	مرحبًا بك في البرنامج
+	Welcome to VectorCraft	مرحبًا بك في كشيدة
 	Vector illustration — fast, open, scriptable.	رسم متجهي — سريع ومفتوح وقابل للبرمجة.
 	New file	ملف جديد
 	Quickly start a new file	ابدأ ملفًا جديدًا بسرعة
@@ -1169,7 +1169,7 @@
 	Make Visible	جعلها مرئية
 	Editable	قابل للتحرير
 	Outlines	حدود
-	VectorCraft {release} and later (version {n})	البرنامج {release} وما بعده (الإصدار {n})
+	VectorCraft {release} and later (version {n})	كشيدة {release} وما بعده (الإصدار {n})
 	Opaque	معتم
 	Type is written as glyph outlines, which need no fonts.	يُكتب النص كحدود حروف، لا تحتاج إلى خطوط.
 	A legacy .ai file holds one artboard: each artboard you check is saved as a separate file.	ملف .ai القديم يحمل لوحة عمل واحدة: كل لوحة تحددها تُحفظ في ملف منفصل.
@@ -5366,3 +5366,6 @@ swatch	[Registration]	[تسجيل]
 	Twirl	لف
 	Typing	كتابة
 	Wrinkle	تجاعيد
+	VectorCraft Generic CMYK (SWOP-like)	كشيدة CMYK عام (شبيه SWOP)
+	VectorCraft Coated CMYK (FOGRA51)	كشيدة CMYK مطلي (FOGRA51)
+	VectorCraft Uncoated CMYK (FOGRA52)	كشيدة CMYK غير مطلي (FOGRA52)
