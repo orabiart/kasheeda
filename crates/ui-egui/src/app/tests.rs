@@ -17,15 +17,15 @@ fn app_with_a_document() -> VectorcraftApp {
     app
 }
 
-/// One frame of a whole-window trial as the hosts run it: the app gives its real frame input first, so the fixture's
-/// root env carries the interface language and its direction and the shell mirrors as it does in a window, then the
-/// app ticks and draws.
-fn host_frame(app: &Rc<RefCell<VectorcraftApp>>, fixture: &mut Fixture) {
-    let mut held = app.borrow_mut();
-    crate::testing::fixture_input(&mut held, fixture);
-    held.tick(fixture.ctx());
-    drop(held);
-    fixture.frame(Vec::new());
+/// The root env the app hands the host for an Arabic interface: the direction the shell lays out in.
+#[test]
+fn an_arabic_interface_hands_the_shell_a_right_to_left_env() {
+    let mut app = app_with_a_document();
+    app.session.prefs.interface_language = "ar".to_owned();
+    let ctx = crate::testing::ui_context();
+    app.ui_ctx = Some(ctx.clone());
+    let input = app.frame_input(craft::ui::runtime::frame::take_output(&ctx));
+    assert!(input.root.direction.is_rtl(), "an Arabic interface's root env is right to left, not {:?}", input.root.direction);
 }
 
 /// The smoke trial: a debug assert or a panic anywhere in the whole frame (the shell, the dock,
@@ -39,6 +39,8 @@ fn the_whole_window_shows_for_three_frames() {
     crate::testing::install(fixture.ctx());
     let host = app.borrow().host.clone();
     fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    // The smoke trial also runs laid out from the right: an Arabic window must draw every part without a panic.
+    fixture.direction(craft::ui::runtime::env::Direction::Rtl);
     for _ in 0..3 {
         app.borrow_mut().tick(fixture.ctx());
         fixture.frame(Vec::new());
@@ -102,11 +104,14 @@ fn arabic_word_window_shot() {
     crate::testing::install(fixture.ctx());
     let host = app.borrow().host.clone();
     fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    // The root env an Arabic window runs in: the shell mirrors.
+    fixture.direction(craft::ui::runtime::env::Direction::Rtl);
     app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
     fixture.record_paint();
     let frames = |fixture: &mut Fixture, n: usize| {
         for _ in 0..n {
-            host_frame(&app, fixture);
+            app.borrow_mut().tick(fixture.ctx());
+            fixture.frame(Vec::new());
         }
     };
     frames(&mut fixture, 3);
@@ -154,12 +159,14 @@ fn arabic_menu_bar_reads_in_arabic() {
     crate::testing::install(fixture.ctx());
     let host = app.borrow().host.clone();
     fixture.room(egui::vec2(1200.0, 60.0)).host(host);
+    fixture.direction(craft::ui::runtime::env::Direction::Rtl);
     app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
     // The shell sets the interface language from the preference each frame (`VectorcraftApp::tick`), and the menus are
     // built in it; the recording starts before the first frame so the shot has the font's textures.
     fixture.record_paint();
     for _ in 0..3 {
-        host_frame(&app, &mut fixture);
+        app.borrow_mut().tick(fixture.ctx());
+        fixture.frame(Vec::new());
     }
     let painted: Vec<(String, f32)> = fixture.texts().iter().map(|t| (t.text.clone(), t.rect.center().x)).collect();
     let runs: Vec<&str> = painted.iter().map(|(t, _)| t.as_str()).collect();
@@ -189,11 +196,14 @@ fn arabic_interface_mirrors_and_reads_in_arabic() {
     crate::testing::install(fixture.ctx());
     let host = app.borrow().host.clone();
     fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    // The root env an Arabic window runs in: the shell mirrors.
+    fixture.direction(craft::ui::runtime::env::Direction::Rtl);
     app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
     fixture.record_paint();
     let frames = |fixture: &mut Fixture, n: usize| {
         for _ in 0..n {
-            host_frame(&app, fixture);
+            app.borrow_mut().tick(fixture.ctx());
+            fixture.frame(Vec::new());
         }
     };
     frames(&mut fixture, 4);
