@@ -2207,4 +2207,453 @@
 	From Selection	من التحديد
 	Open a document to convert lengths.	افتح مستندًا لتحويل الأطوال.
 	Side	الضلع
+	0.2 (quality) to 100 (speed)	0.2 (جودة) إلى 100 (سرعة)
+	All the art	كل العمل الفني
+	Artboard {number}	لوحة العمل {number}
+	Auto-Rotate (turn the paper to each artboard)	تدوير تلقائي (أدر الورق مع كل لوحة عمل)
+	Automatic flatness	تسوية تلقائية
+	Bleeds	الخروج عن القص
+	Bottom:	أسفل:
+	CMYK colours print with their own values; off, they go through the colour settings too.	ألوان CMYK تُطبع بقيمها الخاصة؛ وعند الإيقاف تمر عبر إعدادات الألوان أيضًا.
+	Can't print these settings: see the Summary	تعذّرت طباعة هذه الإعدادات: انظر الملخص
+	Collate	رتّب النسخ
+	Color Bars	أشرطة الألوان
+	Composite colours are converted to it; separations separate with it when it is a CMYK profile.	تُحوَّل الألوان المركّبة إليه؛ وتُفصل الألوان به عندما يكون ملف تعريف CMYK.
+	Convert All Spot Colors to Process	حوّل كل الألوان الخاصة إلى رباعية
+	Convert {name} to process	حوّل {name} إلى رباعي
+	Copies per Sheet (as many as fit, in a grid)	نسخ لكل ورقة (بما يتسع، في شبكة)
+	Document Ink Options	خيارات أحبار المستند
+	Download:	الخطوط المُنزّلة:
+	Each page prints as one image, at the document's raster effects resolution.	تُطبع كل صفحة كصورة واحدة، بدقة تأثيرات النقطية في المستند.
+	Emulsion:	المستحلب:
+	Every option is at its default.	كل الخيارات على قيمها الافتراضية.
+	Finding printers. PDF File and Done are available.	جارٍ البحث عن طابعات. «ملف PDF» و«تم» متاحان.
+	Flatness:	التسوية:
+	Frequencies and angles are the output device's to apply.	الترددات والزوايا يطبّقها جهاز الإخراج.
+	Frequency	التردد
+	Gutter:	المسافة بين الصفحات:
+	How colours outside the press's gamut are separated.	كيف تُفصل الألوان الخارجة عن نطاق المطبعة.
+	Ignore Artboards (all the art as one page)	تجاهل لوحات العمل (كل العمل الفني صفحة واحدة)
+	Image:	الصورة:
+	Ink	الحبر
+	Keep {name} as spot	أبقِ {name} لونًا خاصًا
+	Left:	يسار:
+	Marks	العلامات
+	Media	الوسائط
+	None.	لا شيء.
+	Nothing to print	لا شيء للطباعة
+	Offset:	الإزاحة:
+	Open a document to preview its pages	افتح مستندًا لمعاينة صفحاته
+	Overprint Black	طباعة سوداء فوقية
+	Overprint and Transparency Flattener Options	خيارات الطباعة الفوقية وتسوية الشفافية
+	Page Information	معلومات الصفحة
+	Pages	الصفحات
+	Placement	الوضع
+	Placement:	الوضع:
+	Preserve CMYK Numbers	احتفظ بأرقام CMYK
+	Print Layers:	طباعة الطبقات:
+	Print as Bitmap	اطبع كصورة نقطية
+	Printer	الطابعة
+	Printer profile:	ملف تعريف الطابعة:
+	Printer's Marks Type:	نوع علامات الطابعة:
+	Printers are ready. Selected printer: {printer}.	الطابعات جاهزة. الطابعة المحددة: {printer}.
+	Registration Marks	علامات التسجيل
+	Rendering intent:	غرض العرض:
+	Return to the original drawing to print it	ارجع إلى الرسم الأصلي لطباعته
+	Right:	يمين:
+	Scale:	التحجيم:
+	Scaling:	التحجيم:
+	Send PDF directly (bypass driver)	أرسل PDF مباشرة (تجاوز المشغّل)
+	Separations list the document's inks here: one page per ink that prints.	يسرد فصل الألوان أحبار المستند هنا: صفحة لكل حبر يُطبع.
+	Skip Blank Artboards	تجاوز لوحات العمل الفارغة
+	The Print Tiling tool placed the pages (uncheck to place them with the placement again)	أداة تجزيء الطباعة وضعت الصفحات (ألغِ التحديد لإعادة وضعها بخيار الوضع)
+	The edge of the paper the printer can't reach: the art goes inside it, and the preview shows it dashed.	حافة الورق التي لا تصلها الطابعة: يدخل العمل الفني داخلها، وتعرضها المعاينة متقطعة.
+	Tile Range:	نطاق التجزيء:
+	Tiles are numbered across, then down; leave the range empty for every tile.	تُرقَّم الأجزاء عرضًا ثم نزولًا؛ اترك النطاق فارغًا لكل الأجزاء.
+	Top:	أعلى:
+	Transverse (the page a quarter turn on the paper)	مستعرض (الصفحة بربع دورة على الورق)
+	Trim Mark Weight:	سماكة علامات القص:
+	Trim Marks	علامات القص
+	Unprintable margin:	الهامش غير القابل للطباعة:
+	Use document bleed settings	استخدم إعدادات خروج المستند عن القص
+	Warnings	التحذيرات
+	Writes the print-ready PDF to the printer's TCP/IP RAW port, for PCL-only drivers that change the custom page size.	يكتب ملف PDF الجاهز للطباعة إلى منفذ TCP/IP RAW للطابعة، لمشغّلات PCL وحدها التي تغيّر مقاس الصفحة المخصص.
+	lpi	lpi
+	spot	خاص
+	tile {number}	الجزء {number}
+	{pages} in all, {count} per copy	{pages} إجمالًا، {count} لكل نسخة
+	Add Light	أضف ضوءًا
+	Ambient Light	ضوء محيط
+	Axis side	جانب المحور
+	Bevel Inside	شطف من الداخل
+	Bevel both sides	شطف من الجانبين
+	Both sides	الجانبان
+	Cap	غطاء
+	Close the circular ends of open profiles. Partial sweeps also close their cut sides.	أغلق الأطراف الدائرية للمقاطع المفتوحة. والمسح الجزئي يغلق جوانبه المقطوعة أيضًا.
+	Delete Light	احذف الضوء
+	Diffuse	انتشار
+	Distance from Object	المسافة عن الكائن
+	Edit Bevels…	حرّر الشطبات…
+	Front	أمامي
+	Intensity	الشدة
+	Isometric Bottom	متساوي القياس: أسفل
+	Isometric Left	متساوي القياس: يسار
+	Isometric Right	متساوي القياس: يمين
+	Isometric Top	متساوي القياس: أعلى
+	Keep visible surfaces only when expanding	أبقِ الأسطح الظاهرة فقط عند التوسيع
+	Light Settings	إعدادات الضوء
+	Light behind the object	ضوء خلف الكائن
+	Lighting	الإضاءة
+	Lights	الأضواء
+	Materials	المواد
+	Off-Axis Back	خارج المحور: خلفي
+	Off-Axis Bottom	خارج المحور: سفلي
+	Off-Axis Front	خارج المحور: أمامي
+	Off-Axis Left	خارج المحور: يسار
+	Off-Axis Right	خارج المحور: يمين
+	Off-Axis Top	خارج المحور: علوي
+	Offset	الإزاحة
+	Position	الموضع
+	Reset all	صفّر الكل
+	Reset all 3D settings to their defaults.	أعد كل إعدادات ثلاثي الأبعاد إلى افتراضياتها.
+	Reset all Revolve settings to their defaults.	أعد كل إعدادات التدوير المحوري إلى افتراضياتها.
+	Revolve angle	زاوية التدوير
+	Rotation X	الدوران X
+	Rotation Y	الدوران Y
+	Rotation Z	الدوران Z
+	Segments	القطع
+	Shading	التظليل
+	Shadow Bounds	حدود الظل
+	Shadows	الظلال
+	Show axis	أظهر المحور
+	Softness	النعومة
+	Standard	قياسي
+	Twist	البرم
+	Volume	الحجم
+	{name} (document)	{name} (المستند)
+	Adjust Horizontal Diacritic Position	اضبط الموضع الأفقي للتشكيل
+	Adjust Vertical Diacritic Position	اضبط الموضع الرأسي للتشكيل
+	Advanced Character Formats	تنسيقات المحارف المتقدمة
+	Baseline Shift	إزاحة خط الأساس
+	Basic Character Formats	تنسيقات المحارف الأساسية
+	Case	حالة الأحرف
+	Character Color	لون المحرف
+	Character Rotation	دوران المحرف
+	Character Style Options	خيارات نمط المحارف
+	Fill Tint	تدرّج التعبئة
+	Font Family:	عائلة الخط:
+	Font Style:	نمط الخط:
+	Horizontal Scale	التحجيم الأفقي
+	Insert Aki Left	إدراج Aki يسارًا
+	Insert Aki Right	إدراج Aki يمينًا
+	Kerning	تقارب الأزواج
+	Leading	المسافة بين الأسطر
+	OpenType Features	ميزات OpenType
+	Stroke Tint	تدرّج الحد
+	Style Name:	اسم النمط:
+	Tate-chu-yoko Left/Right	Tate-chu-yoko يسار/يمين
+	Tate-chu-yoko Up/Down	Tate-chu-yoko أعلى/أسفل
+	Tracking	التقارب
+	Tsume	Tsume
+	Vertical Scale	التحجيم الرأسي
+	Add	أضف
+	After First:	بعد الأول:
+	Align center	محاذاة للوسط
+	Align left	محاذاة لليسار
+	Align right	محاذاة لليمين
+	Alignment:	المحاذاة:
+	Auto Leading:	المسافة التلقائية بين الأسطر:
+	Basic Paragraph Formats	تنسيقات الفقرات الأساسية
+	Before Last:	قبل الأخير:
+	Composition	التركيب
+	Desired	المطلوب
+	East Asian Composition Settings	إعدادات التركيب لشرق آسيا
+	Full Justify	ضبط كامل
+	Glyph Scaling:	تحجيم الحروف:
+	Hyphen Limit:	حدّ الشُرَط:
+	Hyphenate Capitalized Words	شَرْط الكلمات المكتوبة بحرف كبير
+	Hyphenation	الشَرْط
+	Hyphenation Zone:	نطاق الشَرْط:
+	Justification	الضبط
+	Korean Composition Settings	إعدادات التركيب الكورية
+	Letter Spacing:	تباعد الحروف:
+	Maximum	الأقصى
+	Minimum	الأدنى
+	Minimum must not exceed Desired, nor Desired Maximum.	الأدنى يجب ألا يتجاوز المطلوب، ولا المطلوب الأقصى.
+	Paragraph Style Options	خيارات نمط الفقرات
+	Right Indent	إزاحة من اليمين
+	Single Word Justification:	ضبط الكلمة الواحدة:
+	Space After Paragraph	مسافة بعد الفقرة
+	Space Before Paragraph	مسافة قبل الفقرة
+	Tab Stops	علامات الجدولة
+	Word Spacing:	تباعد الكلمات:
+	Words Longer Than:	الكلمات الأطول من:
+	Arc Segment Tool Options	خيارات أداة القوس
+	Base Along:	القاعدة على:
+	Clockwise	باتجاه عقارب الساعة
+	Concave	مقعر
+	Convex	محدب
+	Copy Width to Height	انسخ العرض إلى الارتفاع
+	Create Compound Path From Ellipses	أنشئ مسارًا مركّبًا من القطع الناقصة
+	Fill Arc	املأ القوس
+	Fill Grid	املأ الشبكة
+	Fill Line	املأ الخط
+	Length X-Axis:	الطول على المحور X:
+	Length Y-Axis:	الطول على المحور Y:
+	Line Segment Tool Options	خيارات أداة القطعة المستقيمة
+	Open a document before drawing a shape	افتح مستندًا قبل رسم شكل
+	Polar Grid	شبكة قطبية
+	Polar Grid Tool Options	خيارات أداة الشبكة القطبية
+	Rectangular Grid	شبكة مستطيلة
+	Rectangular Grid Tool Options	خيارات أداة الشبكة المستطيلة
+	Rounded Rectangle	مستطيل مستدير
+	Slope:	الميل:
+	Spiral	حلزون
+	Switch back to the document where you clicked to draw the shape	ارجع إلى المستند الذي نقرت فيه لرسم الشكل
+	The document where you clicked to draw the shape has closed	أُغلق المستند الذي نقرت فيه لرسم الشكل
+	The shape click document is missing	مستند نقرة الشكل مفقود
+	The shape click position is missing	موضع نقرة الشكل مفقود
+	Use Outside Rectangle As Frame	استخدم المستطيل الخارجي كإطار
+	Clear Selection	امسح التحديد
+	Create Sub-folders	أنشئ مجلدات فرعية
+	Download	تنزيل
+	Export Artboard	صدّر لوحة العمل
+	Export Asset	صدّر الأصل
+	Export PDFs As:	صدّر ملفات PDF كـ:
+	Export for Screens	تصدير للشاشات
+	Export to:	صدّر إلى:
+	Full Document	المستند كله
+	Grid View	عرض شبكي
+	Include Artboard Fill	ضمّن تعبئة لوحة العمل
+	Include Bleed	ضمّن الخروج عن القص
+	List View	عرض قائمة
+	Multiple Files	ملفات متعددة
+	Open Location after Export	افتح الموقع بعد التصدير
+	Prefix:	بادئة:
+	Selected: {n}, Total number of files to export: {m}	المحدد: {n}، وإجمالي الملفات للتصدير: {m}
+	Single File	ملف واحد
+	The active document changed. Review the export selection and try again.	تغيّر المستند النشط. راجع تحديد التصدير وحاول مجددًا.
+	Your browser downloads the files (several as one .zip).	متصفحك ينزّل الملفات (وعدة ملفات في .zip واحد).
+	Artboards:	لوحات العمل:
+	Code	الشيفرة
+	Decimal:	المنازل العشرية:
+	Embed Fonts (Glyphs Used)	ضمّن الخطوط (الحروف المستخدمة)
+	Encoding:	الترميز:
+	Fewer <tspan> Elements	عناصر <tspan> أقل
+	Font:	الخط:
+	Hide Code	أخفِ الشيفرة
+	Images:	الصور:
+	Include Metadata	ضمّن البيانات الوصفية
+	Include Variable Data	ضمّن بيانات المتغيرات
+	Minify	صغّر الحجم
+	Needs the desktop app	يحتاج تطبيق سطح المكتب
+	Object IDs:	معرّفات الكائنات:
+	Preserve Editing Capabilities	احتفظ بإمكانات التحرير
+	Responsive	متجاوب
+	SVG Options	خيارات SVG
+	SVG Profile:	ملف تعريف SVG:
+	Show Code	أظهر الشيفرة
+	Show in Browser	أظهر في المتصفح
+	Styling:	التنسيق:
+	The document has no artboards	لا لوحات عمل في المستند
+	Write each artboard, or the bounds of all art when off	اكتب كل لوحة عمل، أو حدود كل العمل الفني عند الإيقاف
+	Author Title:	لقب المؤلف:
+	Author:	المؤلف:
+	Choose how to merge the template first.	اختر كيف تُدمج القوالب أولًا.
+	Clear existing fields and use the template's	امسح الحقول الحالية واستخدم حقول القالب
+	Copyright	حقوق النشر
+	Copyright Info URL:	عنوان معلومات حقوق النشر:
+	Copyright Notice:	إشعار حقوق النشر:
+	Copyright Status:	حالة حقوق النشر:
+	Created:	أُنشئ:
+	Dates	التواريخ
+	Description:	الوصف:
+	Document Title:	عنوان المستند:
+	File Info	معلومات الملف
+	File Info can only change the document it was opened for.	«معلومات الملف» تغيّر فقط المستند الذي فُتحت له.
+	Import Options	خيارات الاستيراد
+	Keep existing fields, but append those the template has	أبقِ الحقول الحالية، وأضف إليها حقول القالب
+	Keep existing fields, but replace those the template has	أبقِ الحقول الحالية، واستبدل ما يقابله في القالب
+	Keywords:	الكلمات المفتاحية:
+	Modified:	عُدّل:
+	Rating:	التقييم:
+	Reopen File Info after reverting the drawing	أعد فتح «معلومات الملف» بعد إعادة الرسم
+	Save Metadata Template…	حفظ قالب البيانات الوصفية…
+	Templates	القوالب
+	Templates Folder	مجلد القوالب
+	The metadata template is larger than 8 MB.	قالب البيانات الوصفية أكبر من 8 ميغابايت.
+	XMP metadata templates	قوالب بيانات XMP الوصفية
+	Add Drop Shadow	أضف ظلًا مسقطًا
+	Add Labels	أضف تسميات
+	Add Legend Across Top	أضف مفتاحًا أعلى الرسم
+	Area Graph	رسم مساحي
+	Bar Graph	رسم أعمدة أفقية
+	Bar Width	عرض العمود الأفقي
+	Category Axis	محور الفئات
+	Cluster Width	عرض المجموعة
+	Column Graph	رسم أعمدة
+	Column Width	عرض العمود
+	Connect Data Points	صِل نقاط البيانات
+	Divisions	الأقسام
+	Draw Filled Lines	ارسم خطوطًا ممتلئة
+	Draw Tick Marks Between Labels	ارسم علامات بين التسميات
+	Edge-to-Edge Lines	خطوط من الحافة إلى الحافة
+	First Column in Front	العمود الأول في المقدمة
+	First Row in Front	الصف الأول في المقدمة
+	Graph Options	خيارات الرسم البياني
+	Graph Type	نوع الرسم البياني
+	Left Axis	المحور الأيسر
+	Legend	المفتاح
+	Line Graph	رسم خطي
+	Line Width	عرض الخط
+	Mark Data Points	ميّز نقاط البيانات
+	Maximum must be more than Minimum.	الأقصى يجب أن يكون أكبر من الأدنى.
+	Override Calculated Values	تجاوز القيم المحسوبة
+	Pie Graph	رسم دائري
+	Prefix	بادئة
+	Radar Graph	رسم راداري
+	Right Axis	المحور الأيمن
+	Scatter Graph	رسم انتشار
+	Separate Scales	مقاييس منفصلة
+	Sort	رتّب
+	Stacked Bar Graph	رسم أعمدة أفقية مكدسة
+	Stacked Column Graph	رسم أعمدة مكدسة
+	Suffix	لاحقة
+	Tick Marks	علامات المحور
+	Tick Marks per Division	علامات لكل قسم
+	Tick Values	قيم العلامات
+	Value Axis	محور القيم
+	Chop Design	اقتطع التصميم
+	Column Type	نوع العمود
+	Column Type:	نوع العمود:
+	Delete Design	احذف التصميم
+	Designs	التصاميم
+	Each Design Represents	كل تصميم يمثل
+	Each Design Represents:	كل تصميم يمثل:
+	For Fractions	للكسور
+	For Fractions:	للكسور:
+	Graph Column	عمود الرسم
+	Graph Marker	علامة الرسم
+	New Design	تصميم جديد
+	Paste Design	ألصق التصميم
+	Repeating	متكرر
+	Scale Design	حجّم التصميم
+	Select Unused	حدد غير المستخدم
+	Sliding	منزلق
+	This graph design belongs to the document that opened the dialog.	تصميم الرسم هذا يخص المستند الذي فتح الحوار.
+	Uniformly Scaled	محجّم بانتظام
+	Vertically Scaled	محجّم رأسيًا
+	Add space to fit	أضف مسافة للملاءمة
+	Approximate path	قرّب المسار
+	Art Brush Options	خيارات فرشاة الرسم
+	Auto-Between	تلقائي بين
+	Auto-Centered	تلقائي في الوسط
+	Auto-Overlap	تداخل تلقائي
+	Auto-Sliced	تقطيع تلقائي
+	Black and white stay as they are. Dark colors become shades of the stroke color and light colors become tints of it.	الأبيض والأسود يبقيان كما هما. الألوان الداكنة تصبح ظلالًا من لون الحد، والفاتحة تصبح تدرجات منه.
+	Black becomes the stroke color and white stays white. Other colors become tints of the stroke color by their lightness.	الأسود يصبح لون الحد والأبيض يبقى أبيض. والألوان الأخرى تصبح تدرجات من لون الحد حسب إضاءتها.
+	Bottom to Top	من الأسفل إلى الأعلى
+	Brightness Jitter	تذبذب الإضاءة
+	Brush Scale Options	خيارات تحجيم الفرشاة
+	Colorization	التلوين
+	Colorization Tips	نصائح التلوين
+	Direction	الاتجاه
+	End	النهاية
+	End Tile	بلاطة النهاية
+	Eyedropper: click the art to sample the key color	القطارة: انقر العمل الفني لأخذ اللون الأساسي
+	Fit	ملاءمة
+	Hue Jitter	تذبذب درجة اللون
+	Hue Shift	إزاحة درجة اللون
+	Inner Corner Tile	بلاطة الركن الداخلي
+	Key Color	اللون الأساسي
+	Original	الأصلي
+	Outer Corner Tile	بلاطة الركن الخارجي
+	Overlap	التداخل
+	Pattern Brush Options	خيارات فرشاة النمط
+	Rotation relative to	الدوران نسبةً إلى
+	Saturation Jitter	تذبذب التشبع
+	Scale Proportionately	حجّم بتناسب
+	Scale: Maximum	التحجيم: الأقصى
+	Scale: Mode	التحجيم: الوضع
+	Scatter	توزيع
+	Scatter Brush Options	خيارات فرشاة التوزيع
+	Side Tile	بلاطة الجانب
+	Start	البداية
+	Start Tile	بلاطة البداية
+	Stretch Between Guides	مدّ بين الدليلين
+	Stretch to Fit Stroke Length	مدّ ليطابق طول الحد
+	Stretch to fit	مدّ للملاءمة
+	The art keeps its own colors.	العمل الفني يحتفظ بألوانه.
+	The key color becomes the stroke color. The other colors shift their hue by the same amount and keep their saturation and brightness.	اللون الأساسي يصبح لون الحد. والألوان الأخرى تُزاح درجاتها بالمقدار نفسه وتُبقي تشبعها وإضاءتها.
+	The samples show this brush on a blue stroke.	العينات تعرض هذه الفرشاة على حد أزرق.
+	Tiles	البلاطات
+	Tints	التدرجات
+	Tints and Shades	تدرجات وظلال
+	Tips	نصائح
+	Top to Bottom	من الأعلى إلى الأسفل
+	Width: Maximum	العرض: الأقصى
+	Width: Mode	العرض: الوضع
+	Assign	إسناد
+	Click or drag across the art to pick its colors; Shift adds more	انقر أو اسحب على العمل الفني لأخذ ألوانه؛ وShift يضيف المزيد
+	Color Group:	مجموعة الألوان:
+	Color Groups	مجموعات الألوان
+	Color Theme Picker	منتقي نسق الألوان
+	Current Colors ({total})	الألوان الحالية ({total})
+	Find the selected colors in the artwork	ابحث عن الألوان المحددة في العمل الفني
+	Limit to Library	اقصر على المكتبة
+	Limit to Library:	اقصر على المكتبة:
+	Luminosity	الإضاءة
+	Merge colors into one row	ادمج الألوان في صف واحد
+	New Row	صف جديد
+	No colors to recolor (preserved colors are left out).	لا ألوان لإعادة تلوينها (الألوان المحفوظة مستبعدة).
+	Pick from Swatches	اختر من البطاقات
+	Preserve:	احفظ:
+	Randomly change color order	غيّر ترتيب الألوان عشوائيًا
+	Randomly change saturation and brightness	غيّر التشبع والإضاءة عشوائيًا
+	Recolor this row	أعد تلوين هذا الصف
+	Redo Changes	أعد التغييرات
+	Reset the rows to the artwork's colors	أعد الصفوف إلى ألوان العمل الفني
+	Save Changes	احفظ التغييرات
+	Separate colors into rows	افصل الألوان في صفوف
+	Show Color Groups	أظهر مجموعات الألوان
+	Temperature	حرارة اللون
+	Tint	تدرّج
+	Undo Changes	تراجع عن التغييرات
+	Add Guides	أضف أدلة
+	Average	توسط
+	Average & Join	توسط وصِل
+	Convert to Straight Lines	حوّل إلى خطوط مستقيمة
+	Corner Point Angle Threshold:	عتبة زاوية نقطة الركن:
+	Finish the active edit before applying Split Into Grid.	أنهِ التعديل النشط قبل تطبيق «التقسيم إلى شبكة».
+	Finish the active edit before confirming.	أنهِ التعديل النشط قبل التأكيد.
+	Open this dialog with these settings next time	افتح هذا الحوار بهذه الإعدادات في المرة القادمة
+	Return to the document where this dialog opened.	ارجع إلى المستند الذي فُتح فيه هذا الحوار.
+	Return to the opening drawing, or reopen this dialog after File Revert.	ارجع إلى الرسم الأصلي، أو أعد فتح هذا الحوار بعد «ملف › رجوع».
+	Rows:	الصفوف:
+	Show Original Path	أظهر المسار الأصلي
+	Split Into Grid	قسّم إلى شبكة
+	Split Into Grid can only change the document where it was opened.	«التقسيم إلى شبكة» يغيّر فقط المستند الذي فُتح فيه.
+	The Split Into Grid dialog is closed.	حوار «التقسيم إلى شبكة» مغلق.
+	The path dialog is closed.	حوار المسار مغلق.
+	Total:	الإجمالي:
+	Anti-Alias	نعومة الحواف
+	Bend:	الانحناء:
+	Distort Appearance	شوّه المظهر
+	Distort Linear Gradients	شوّه التدرجات الخطية
+	Distort Pattern Fills	شوّه تعبئات الأنماط
+	Distortion	التشويه
+	Edit Envelope	حرّر الغلاف
+	Envelope Mesh	شبكة الغلاف
+	Envelope Options	خيارات الغلاف
+	H:	أ:
+	Horizontal:	أفقي:
+	Maintain Envelope Shape	حافظ على شكل الغلاف
+	Preserve Shape Using:	احفظ الشكل باستخدام:
+	Rasters	الصور النقطية
+	Reset Envelope Mesh	صفّر شبكة الغلاف
+	Reset Envelope Shape	صفّر شكل الغلاف
+	Return to the original drawing to apply the envelope	ارجع إلى الرسم الأصلي لتطبيق الغلاف
+	V:	ر:
+	Vertical:	رأسي:
+	Warp Options	خيارات التشويه
 
