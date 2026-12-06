@@ -921,3 +921,121 @@
 	{width} × {height} {unit} @ {resolution}	{width} × {height} {unit} بدقة {resolution}
 	{size} · {mode}, {depth}	{size} · {mode}، {depth}
 	{title} · {size} · {mode} · {background}	{title} · {size} · {mode} · {background}
+	Convert:	تحويل:
+	Convert Selected Anchor Points to Corner	تحويل نقاط الربط المحددة إلى زوايا
+	Convert Selected Anchor Points to Smooth	تحويل نقاط الربط المحددة إلى ناعمة
+	Anchors:	نقاط الربط:
+	Connect Selected End Points	وصل نقاط النهاية المحددة
+	Cut Path at Selected Anchor Points	قطع المسار عند نقاط الربط المحددة
+	Corner Radius:	نصف قطر الزاوية:
+	Alignment Guides	دلائل المحاذاة
+	Snap to Tangent	الالتصاق بالمماس
+	Snap to Perpendicular	الالتصاق بالعمودي
+	Exit Symbol Editing Mode	الخروج من وضع تحرير الرمز
+	Isolate Selected Object	عزل الكائن المحدد
+	Global Edit Options	خيارات التحرير العام
+	Style:	النمط:
+	Recolor Artwork	إعادة تلوين العمل الفني
+	Select Similar Objects	تحديد الكائنات المشابهة
+	Select Similar Options	خيارات تحديد المشابه
+	Anchor Points	نقاط الربط
+	Tool Options	خيارات الأداة
+	Object Options	خيارات الكائن
+	Image Options	خيارات الصورة
+	Fill and Stroke	التعبئة والحدود
+	Vertical Alignment	المحاذاة الرأسية
+	Align and Distribute	المحاذاة والتوزيع
+	Artboard Options	خيارات لوحة العمل
+	Document Options	خيارات المستند
+	Dock to Top	إرساء في الأعلى
+	Dock to Bottom	إرساء في الأسفل
+	Panel menu	قائمة اللوحة
+	Linked File	ملف مرتبط
+	Embedded	مضمّن
+	No Document	لا يوجد مستند
+	Edit Path	تحرير المسار
+	Draw (Pencil)	رسم (قلم رصاص)
+	Place Image	وضع صورة
+	Fidelity:	الدقة:
+	Tool Options…	خيارات الأداة…
+	Connect	وصل
+	Cut Path	قطع المسار
+	Release Clipping Mask	تحرير قناع القص
+	Isolate	عزل
+	Release Compound Path	تحرير المسار المركب
+	Type on a Path Options	خيارات النص على مسار
+	Bar Actions	إجراءات الشريط
+	Shape Properties	خصائص الشكل
+	Lock (⌘2)	قفل (⌘2)
+	Resize	تغيير الحجم
+	Rearrange	إعادة ترتيب
+	The selected text changed. Restore the selection to continue.	تغيّر النص المحدد. أعد التحديد للمتابعة.
+	No text selected	لا يوجد نص محدد
+	Select a text object to edit its character attributes.	حدد كائن نص لتحرير خصائص حروفه.
+	Baseline	خط الأساس
+	x-height	ارتفاع x
+	Glyph Bounds	حدود الحرف
+	Proximity Guides	دلائل القرب
+	Angular Guides	دلائل الزوايا
+	Character:	الحرف:
+	Character options	خيارات الحرف
+	Left to Right	من اليسار لليمين
+	Right to Left	من اليمين لليسار
+	Roman Baseline	خط الأساس الروماني
+	Em Box Top/Right	حد مربع Em العلوي/الأيمن
+	Em Box Center	مركز مربع Em
+	Em Box Bottom/Left	حد مربع Em السفلي/الأيسر
+	ICF Top/Right	ICF أعلى/يمين
+	ICF Bottom/Left	ICF أسفل/يسار
+	Hide Snap to Glyph Options	إخفاء خيارات الالتصاق بالحرف
+	Show Snap to Glyph Options	إظهار خيارات الالتصاق بالحرف
+	Hide Font Height Options	إخفاء خيارات ارتفاع الخط
+	Show Font Height Options	إظهار خيارات ارتفاع الخط
+	All Caps	كل الحروف كبيرة
+	Strikethrough	يتوسطه خط
+	Small Caps	أحرف استهلالية صغيرة
+	Superscript	نص علوي
+	Subscript	نص سفلي
+	Character Alignment	محاذاة الحروف
+	Proportional Metrics	قياسات نسبية
+	Digits	الأرقام
+	Character Direction	اتجاه الحروف
+	Kashidas	الكشائد
+	No Break	بلا فاصل
+	Fractional Widths	عروض كسرية
+	System Layout	تخطيط النظام
+	Refresh Font List	تحديث قائمة الخطوط
+	Reset Panel	إعادة ضبط اللوحة
+	Paragraph:	الفقرة:
+	Paragraph options	خيارات الفقرة
+	Filled Dot	نقطة ممتلئة
+	Dash	شرطة
+	Hollow Circle	دائرة مفرغة
+	Filled Square	مربع ممتلئ
+	Bullets	تعداد نقطي
+	Numbered List	قائمة مرقمة
+	More Options	خيارات إضافية
+	Hyphenate	وصل الكلمات
+	Short	قصير
+	Medium	متوسط
+	Long	طويل
+	Stylistic	أسلوبي
+	Hard	صعب
+	Soft	لين
+	Regular	عادي
+	Force	إجباري
+	Push In First	دفع للداخل من البداية
+	Push Out First	دفع للخارج من البداية
+	Push Out Only	دفع للخارج فقط
+	Middle Eastern & South Asian Single-line Composer	مُنشئ السطر الواحد للشرق الأوسط وجنوب آسيا
+	Middle Eastern & South Asian Every-line Composer	مُنشئ كل سطر للشرق الأوسط وجنوب آسيا
+	Standard Single-line Composer	مُنشئ السطر الواحد القياسي
+	Standard Every-line Composer	مُنشئ كل سطر القياسي
+	Roman Hanging Punctuation	علامات الترقيم الرومانية المعلقة
+	Justification…	الضبط…
+	Hyphenation…	وصل الكلمات…
+	Top-to-Top Leading	تباعد علوي-علوي
+	Bottom-to-Bottom Leading	تباعد سفلي-سفلي
+	Korean Line Break Anywhere	فاصل أسطر كوري في أي موضع
+	Line-end Punctuation Half Width	عرض نصف لعلامات الترقيم في نهاية السطر
+	Select a text object to edit its paragraph attributes.	حدد كائن نص لتحرير خصائص فقرته.
