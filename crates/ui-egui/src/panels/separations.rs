@@ -210,7 +210,7 @@ fn settings_rows(app: &mut VectorcraftApp, ui: &mut Ui) {
             act(app, "edit.colorSettings", json!({ key: n }));
         }
     }
-    let intents = Intent::ALL.iter().enumerate().map(|(i, x)| (i, x.label().to_string())).collect();
+    let intents = Intent::ALL.iter().enumerate().map(|(i, x)| (i, tl!(x.label()).to_string())).collect();
     let current = Intent::ALL.iter().position(|i| i.id() == st.intent.id()).unwrap_or_default();
     if let Some(i) = pick(ui, tl!("Intent:"), true, true, current, intents)
         && let Some(intent) = Intent::ALL.get(i)

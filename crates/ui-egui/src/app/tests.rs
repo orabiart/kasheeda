@@ -164,6 +164,7 @@ fn arabic_panels_sweep_for_english() {
     };
     let english = |t: &str| t.chars().any(|c| c.is_ascii_alphabetic()) && !t.chars().any(|c| ('\u{0600}'..='\u{06FF}').contains(&c)) && !allowed(t);
     let mut report: Vec<String> = Vec::new();
+    let mut context: Vec<String> = Vec::new();
     for (id, name, _) in crate::state::ICON_PANELS {
         let app = Rc::new(RefCell::new(app_with_a_document()));
         app.borrow_mut().session.prefs.interface_language = "ar".to_owned();
@@ -188,9 +189,12 @@ fn arabic_panels_sweep_for_english() {
         let line = format!("SWEEP {id} ({name}): {} english of {}: {left:?}", left.len(), runs.len());
         println!("{line}");
         report.push(line);
+        // Every run in order, so a remaining English one can be read beside the text it sits with.
+        context.push(format!("CTX {id}: {}", runs.join(" | ")));
     }
     if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
         std::fs::write(format!("{dir}/sweep.txt"), report.join("\n")).expect("write the sweep");
+        std::fs::write(format!("{dir}/sweep-context.txt"), context.join("\n")).expect("write the sweep context");
     }
 }
 

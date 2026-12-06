@@ -3696,3 +3696,50 @@ arrowhead	None	لا شيء
 arrowhead	Arrow	سهم
 lighting	Light	ضوء
 anchor	Points:	النقاط:
+	Complementary 2	متكامل 2
+	Split Complementary	متكامل منقسم
+	Left Complement	مكمّل أيسر
+	Right Complement	مكمّل أيمن
+	Analogous	متجاور
+	Monochromatic	أحادي اللون
+	Triad	ثلاثي
+	Triad 2	ثلاثي 2
+	Triad 3	ثلاثي 3
+	Tetrad	رباعي
+	Tetrad 2	رباعي 2
+	Tetrad 3	رباعي 3
+	Compound	مركّب
+	Compound 2	مركّب 2
+	High Contrast	تباين عالٍ
+	High Contrast 2	تباين عالٍ 2
+	High Contrast 3	تباين عالٍ 3
+	Pentagram	خماسي
+	Absolute Colorimetric	مطلق لوني
+	Specified Steps	خطوات محددة
+	Specified Distance	مسافة محددة
+	Web Safe 216	ألوان الويب الآمنة 216
+	Grays and Neutrals	الرماديات والمحايدات
+	Earth Tones	درجات الأرض
+	Skin Tone Ramps	تدرجات ألوان البشرة
+	Pastels	ألوان باستيل
+	Metallic Gradients	تدرجات معدنية
+	Perceptual Scales	سلالم إدراكية
+	Harmony Sets	مجموعات التناغم
+	Spectrum Gradients	تدرجات الطيف
+	Sky Gradients	تدرجات السماء
+	Neutral Gradients	تدرجات محايدة
+	Organic Fades	تلاشيات عضوية
+	Holographic	هولوغرافي
+	Duotone Gradients	تدرجات ثنائية اللون
+	Radial Glows	توهجات شعاعية
+	Geometric Patterns	أنماط هندسية
+	Grit Textures	ملامس خشنة
+	Optical Effects	تأثيرات بصرية
+	Warm Gray	رمادي دافئ
+	Cool Gray	رمادي بارد
+	Neutrals	محايدات
+	Warm Grays	رماديات دافئة
+	Cool Grays	رماديات باردة
+	Light Grays	رماديات فاتحة
+	Dark Grays	رماديات داكنة
+	User Library	مكتبة المستخدم

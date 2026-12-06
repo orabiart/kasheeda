@@ -277,7 +277,7 @@ impl ItemSource<usize> for Names<'_> {}
 
 /// The index of a committed choice over `labels`.
 fn select(ui: &mut Ui, label: &'static str, current: usize, labels: &[&'static str]) -> Option<usize> {
-    let entries: Vec<Entry<usize>> = labels.iter().enumerate().map(|(i, l)| Entry::new(i, Label::from(*l))).collect();
+    let entries: Vec<Entry<usize>> = labels.iter().enumerate().map(|(i, l)| Entry::new(i, Label::from(tl!(*l).to_string()))).collect();
     Select::new(label, Bind::given(current), &entries).show(ui).events.committed().copied()
 }
 

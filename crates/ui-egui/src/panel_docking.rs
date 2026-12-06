@@ -1226,7 +1226,7 @@ impl Specs {
                 .libraries
                 .iter()
                 .find(|(library, _)| library == panel)
-                .map(|(_, label)| label.clone())
+                .map(|(_, label)| tl!(label.as_str()).to_string())
                 .or_else(|| crate::state::all_panels().find(|p| p.0 == panel).map(|p| tl!(p.1).to_string()))
                 .unwrap_or_else(|| panel.to_owned()),
         }
