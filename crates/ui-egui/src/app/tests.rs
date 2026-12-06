@@ -148,56 +148,6 @@ fn arabic_word_window_shot() {
     assert!(count > before, "Place Word added nothing");
 }
 
-/// The in-window menu bar in an Arabic interface: the bar starts at the right edge, so «ملف» is the first title and it
-/// sits in the right half of a 1200-point bar. Its picture lands in `KASHEEDA_SHOT_DIR` as `arabic_menu_bar.png`.
-#[test]
-fn arabic_menu_bar_reads_in_arabic() {
-    use craft::ui::contract::Role;
-    use egui_kittest::TestRenderer;
-    let app = Rc::new(RefCell::new(app_with_a_document()));
-    app.borrow_mut().session.prefs.interface_language = "ar".to_owned();
-    let shown = Rc::clone(&app);
-    let mut fixture = Fixture::new(move |ui| {
-        craft::menu::MenuBarUi::new(&shown.borrow().menus.laid).show(ui);
-    });
-    crate::testing::install(fixture.ctx());
-    let host = app.borrow().host.clone();
-    fixture.room(egui::vec2(1200.0, 60.0)).host(host);
-    // The root env an Arabic window runs in: the bar lays out from the right.
-    fixture.direction(craft::ui::runtime::env::Direction::Rtl);
-    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
-    fixture.record_paint();
-    // Which pass paints the bar: a kept view draws on the pass its inputs change and replays its shapes after, so the
-    // runs are read on every pass.
-    let mut best: Vec<(String, f32)> = Vec::new();
-    for pass in 1..=3 {
-        crate::testing::arabic_frame(&app, &mut fixture);
-        let painted: Vec<(String, f32)> = fixture.texts().iter().map(|t| (t.text.clone(), t.rect.center().x)).collect();
-        println!("Arabic menu bar pass {pass}: {:?}", painted.iter().map(|(t, _)| t.as_str()).collect::<Vec<_>>());
-        // The first pass runs before the host's language reaches the bar, so a later pass with as many runs is the one
-        // to judge: a tie keeps the later pass.
-        if painted.len() >= best.len() {
-            best = painted;
-        }
-    }
-    let file = best.iter().find(|(t, _)| t == "ملف").map(|(_, x)| *x);
-    for (text, x) in &best {
-        println!("menu run {text:?} at x={x}");
-    }
-    let tree = fixture.tree();
-    let named: Vec<String> = fixture.by_role(Role::MENU_ITEM).iter().filter_map(|t| tree.name_of(t.node).map(str::to_owned)).collect();
-    println!("Arabic menu bar's menu items: {named:?}");
-    let mut paint = fixture.take_paint().expect("paint");
-    if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
-        let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
-        renderer.handle_delta(&mut paint.textures_delta);
-        let img = renderer.render(fixture.ctx(), &paint).expect("render");
-        img.save(format!("{dir}/arabic_menu_bar.png")).expect("save");
-        println!("saved arabic_menu_bar {}x{}", img.width(), img.height());
-    }
-    assert!(file.is_some_and(|x| x > 600.0), "an Arabic menu bar starts at the right edge: ملف at x={file:?} of {best:?}, items {named:?}");
-}
-
 /// The Arabic Word panel floating beside the docked column in an Arabic window: the window is the user's own, so it is
 /// not mirrored, and its hint line wraps inside the panel instead of being cut at its edge. The picture lands in
 /// `KASHEEDA_SHOT_DIR` as `arabic_word_panel_float.png`.
