@@ -863,6 +863,10 @@ mod tests {
         app.session.prefs.interface_language = "ar".to_owned();
         let mut panel = Panel::new(app, crate::tests::picks::dialogs);
         panel.room(egui::vec2(1280.0, 1100.0));
+        // The shell sets the interface language from the preference each frame (`VectorcraftApp::tick`);
+        // the harness draws without it, so the test ticks once to draw the dialog in Arabic.
+        let ctx = panel.ctx().clone();
+        panel.app().tick(&ctx);
         open(&mut panel.app());
         panel.frame();
         panel.frame();

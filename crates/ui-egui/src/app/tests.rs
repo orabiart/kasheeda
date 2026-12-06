@@ -142,6 +142,10 @@ fn arabic_menu_bar_reads_in_arabic() {
     app.session.prefs.interface_language = "ar".to_owned();
     let mut panel = Panel::new(app, bar);
     panel.room(egui::vec2(1200.0, 60.0));
+    // The shell sets the interface language from the preference each frame (`VectorcraftApp::tick`);
+    // the harness draws without it, so the test ticks once to have the menus built in Arabic.
+    let ctx = panel.ctx().clone();
+    panel.app().tick(&ctx);
     panel.frame();
     panel.frame();
     let painted = panel.texts();
