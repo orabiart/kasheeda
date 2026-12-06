@@ -130,6 +130,29 @@ fn arabic_word_window_shot() {
     assert!(count > before, "Place Word added nothing");
 }
 
+/// The in-window menu bar in an Arabic interface: the File menu reads «ملف» and the bar starts at the right edge. Its
+/// picture lands in `KASHEEDA_SHOT_DIR`.
+#[test]
+fn arabic_menu_bar_reads_in_arabic() {
+    use crate::tests::panel_harness::Panel;
+    fn bar(app: &mut crate::VectorcraftApp, ui: &mut egui::Ui) {
+        craft::menu::MenuBarUi::new(&app.menus.laid).show(ui);
+    }
+    let mut app = app_with_a_document();
+    app.session.prefs.interface_language = "ar".to_owned();
+    let mut panel = Panel::new(app, bar);
+    panel.room(egui::vec2(1200.0, 60.0));
+    panel.frame();
+    panel.frame();
+    let painted = panel.texts();
+    let runs: Vec<&str> = painted.iter().map(|(t, _)| t.as_str()).collect();
+    println!("Arabic menu bar: {runs:?}");
+    let file = painted.iter().find(|(t, _)| t == "ملف").map(|(_, r)| r.center().x);
+    let file = file.unwrap_or_else(|| panic!("the File menu reads ملف: {runs:?}"));
+    assert!(file > 600.0, "an Arabic menu bar starts at the right edge: ملف at x={file}");
+    panel.shot("arabic_menu_bar");
+}
+
 /// An interface in Arabic mirrors and reads in Arabic: the menu bar starts at the right edge, the File menu says
 /// «ملف», the Arabic Word panel's labels are Arabic, and the window's shot lands in `KASHEEDA_SHOT_DIR`.
 #[test]
@@ -151,10 +174,17 @@ fn arabic_interface_mirrors_and_reads_in_arabic() {
         }
     };
     frames(&mut fixture, 4);
+    // The window's title bar (the brand mark and the menu bar in it) is the host's, not the app's
+    // `ui`: the fixture paints the panels, the canvas chrome and the status bar. Those read Arabic.
     let painted: Vec<(String, f32)> = fixture.texts().iter().map(|t| (t.text.clone(), t.rect.center().x)).collect();
-    let menu = |name: &str| painted.iter().find(|(t, _)| t == name).map(|(_, x)| *x);
-    let file = menu("ملف").unwrap_or_else(|| panic!("the File menu reads ملف; painted: {:?}", painted.iter().map(|(t, _)| t).take(40).collect::<Vec<_>>()));
-    assert!(file > 720.0, "an Arabic interface starts the menu bar at the right edge: ملف at x={file}");
+    let runs: Vec<&str> = painted.iter().map(|(t, _)| t.as_str()).collect();
+    println!("Arabic window: {} painted runs: {runs:?}", runs.len());
+    let arabic = |t: &str| t.chars().any(|c| ('\u{0600}'..='\u{06FF}').contains(&c));
+    let arabic_runs = runs.iter().filter(|t| arabic(t)).count();
+    assert!(arabic_runs >= 8, "the shell reads Arabic: {arabic_runs} of {} runs: {runs:?}", runs.len());
+    for english in ["Properties", "Layers", "Libraries", "No Selection", "Document Setup"] {
+        assert!(!runs.contains(&english), "{english} still reads English: {runs:?}");
+    }
     app.borrow_mut().run("window.panel", serde_json::json!({"panel": "arabicWord"})).unwrap();
     frames(&mut fixture, 4);
     app.borrow_mut().run("shape.arabicWord", serde_json::json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "naskh", "size": 240, "x": 150, "y": 430})).unwrap();

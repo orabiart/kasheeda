@@ -153,7 +153,11 @@ impl LangExt for Lang {
     }
 
     fn from_pref(pref: &str) -> Lang {
-        <Lang as LangExt>::from_code(pref).unwrap_or_else(system_lang)
+        // A system locale often names a region (`ar-EG`, `pt-BR`): the language's own code decides,
+        // and the bare language is tried when no catalog carries that region (`ar-EG` is Arabic).
+        <Lang as LangExt>::from_code(pref)
+            .or_else(|| pref.split(['-', '_']).next().filter(|bare| bare.len() != pref.len()).and_then(<Lang as LangExt>::from_code))
+            .unwrap_or_else(system_lang)
     }
 
     fn all() -> impl Iterator<Item = Lang> {
