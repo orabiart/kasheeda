@@ -2656,4 +2656,247 @@
 	V:	ر:
 	Vertical:	رأسي:
 	Warp Options	خيارات التشويه
+	Bracket never closed	قوس لم يُغلق
+	Changes the reference app's preferences	يغيّر تفضيلات التطبيق المرجعي
+	Check Script	افحص النص البرمجي
+	Checked	تم الفحص
+	Closing bracket with no opening one	قوس إغلاق بلا فتح
+	Comment not closed	تعليق لم يُغلق
+	Compiled or not text	ملف مُصرَّف لا نص
+	Compiled script: ask its author for the .jsx file	نص برمجي مُصرَّف: اطلب ملف .jsx من مؤلفه
+	Directives	التوجيهات
+	Document model	نموذج المستند
+	Includes	الملفات المضمّنة
+	Includes itself	يضمّ نفسه
+	Loads native code	يحمّل شيفرة أصلية
+	Menu commands	أوامر القوائم
+	Mixed line endings	نهايات أسطر مختلطة
+	Names the script builds as it runs: {count}	أسماء يبنيها النص أثناء تشغيله: {count}
+	Needs dialogs	يحتاج حوارات
+	Needs features only the reference app has	يحتاج ميزات لا توجد إلا في التطبيق المرجعي
+	Needs files	يحتاج ملفات
+	Needs menu commands	يحتاج أوامر قوائم
+	Needs nothing beyond plain JavaScript	لا يحتاج أكثر من JavaScript العادية
+	Needs the document model	يحتاج نموذج المستند
+	Needs the script language's own objects or directives	يحتاج كائنات أو توجيهات خاصة بلغة النصوص
+	Nesting too deep to follow	تداخل أعمق من أن يُتابع
+	Not a script for the reference app	ليس نصًا برمجيًا للتطبيق المرجعي
+	Not followed: outside the script's folder	لم يُتابع: خارج مجلد النص
+	Not found	غير موجود
+	Not read	لم يُقرأ
+	Not read: a limit was reached	لم يُقرأ: بلغ حدًا
+	Not valid UTF-8: unreadable bytes were replaced	ليس UTF-8 صالحًا: استُبدلت بايتات غير مقروءة
+	Object types: {names}	أنواع الكائنات: {names}
+	Opens files in other apps	يفتح ملفات في تطبيقات أخرى
+	Opens network connections	يفتح اتصالات شبكة
+	Outside the document	خارج المستند
+	Problems	المشكلات
+	Reads or sets environment variables	يقرأ متغيرات البيئة أو يضبطها
+	Regular expression not closed	تعبير نمطي لم يُغلق
+	Runs code the checker can't read	يشغّل شيفرة لا يستطيع الفاحص قراءتها
+	Sends messages to other apps	يرسل رسائل إلى تطبيقات أخرى
+	Some lists were cut short at their limit.	بعض القوائم قُصرت عند حدها.
+	String not closed	سلسلة نصية لم تُغلق
+	Syntax newer than ES3	صياغة أحدث من ES3
+	Template literal not closed	قالب نصي لم يُغلق
+	Too large to check	أكبر من أن يُفحص
+	Unknown directive	توجيه غير معروف
+	VectorCraft read this script without running it.	قرأ VectorCraft هذا النص دون تشغيله.
+	Writes, moves or deletes files	يكتب ملفات أو ينقلها أو يحذفها
+	XML literal not closed	XML حرفي لم يُغلق
+	line {line}	السطر {line}
+	lines {lines}	الأسطر {lines}
+	{file}, line {line}	{file}، السطر {line}
+	A Script Is Running	نص برمجي قيد التشغيل
+	A script can change the open documents and can write files through the commands it runs. Run only scripts you trust.	يمكن للنص البرمجي تغيير المستندات المفتوحة وكتابة ملفات عبر الأوامر التي يشغّلها. شغّل فقط نصوصًا تثق بها.
+	Allow Once	اسمح مرة واحدة
+	Always Allow This Script	اسمح دائمًا لهذا النص
+	Continue	متابعة
+	Deny	ارفض
+	Included files not listed: {count}	ملفات مضمّنة غير مسرودة: {count}
+	Picked files	الملفات المختارة
+	Run	شغّل
+	Run Script	شغّل النص البرمجي
+	Script Alert	تنبيه النص البرمجي
+	Stop the script and undo what it did? Then quit again.	أوقف النص وتراجع عمّا فعله؟ ثم اخرج مرة أخرى.
+	The script asks to print these jobs. Its changes to the documents are kept whether or not you print.	يطلب النص طباعة هذه المهام. وتُحفظ تغييراته في المستندات سواء طبعت أم لا.
+	The script asks to read a file you choose.	يطلب النص قراءة ملف تختاره.
+	The script asks to read and write a file you choose.	يطلب النص قراءة وكتابة ملف تختاره.
+	The script asks to read and write a folder you choose, with everything in it.	يطلب النص قراءة وكتابة مجلد تختاره، مع كل ما فيه.
+	The script reports an error.	يبلّغ النص عن خطأ.
+	This script has added a great many objects. Continue, or stop it and undo what it did?	أضاف هذا النص عددًا كبيرًا جدًا من الكائنات. أتابع، أم أوقفه وأتراجع عمّا فعله؟
+	Art box	إطار العمل الفني
+	Blend Steps	خطوات الدمج
+	Clear All	امسح الكل
+	Draw Hidden Faces	ارسم الأوجه المخفية
+	First Surface	السطح الأول
+	Hidden	مخفي
+	Highlight Intensity	شدة الإبراز
+	Highlight Size	حجم الإبراز
+	Invisible Geometry	هندسة غير مرئية
+	Last Surface	السطح الأخير
+	Map Art surface	سطح تعيين الرسم
+	Map Art…	تعيين الرسم…
+	Next Surface	السطح التالي
+	Preserve Spot Colors	احتفظ بالألوان الخاصة
+	Previous Surface	السطح السابق
+	Scale to Fit	حجّم للملاءمة
+	Shade Artwork	ظلّل العمل الفني
+	Shading Color	لون التظليل
+	Surface	السطح
+	Symbol	رمز
+	Diameter:	القطر:
+	Intensity:	الشدة:
+	No window to show the dialog in.	لا نافذة لعرض الحوار فيها.
+	Proportional Resizing	تحجيم متناسب
+	Reopen Symbolism Tools Options after reverting the drawing	أعد فتح «خيارات أدوات الرموز» بعد إعادة الرسم
+	Resizing Affects Density	التحجيم يؤثر في الكثافة
+	Return to the original drawing to change its symbol set density	ارجع إلى الرسم الأصلي لتغيير كثافة مجموعة رموزه
+	Screen:	الشاشة:
+	Scrunch:	الضغط:
+	Show Brush Size and Intensity	أظهر حجم الفرشاة وشدة الضغط
+	Spin:	اللف:
+	Stain:	التلوين:
+	Symbol Set Density:	كثافة مجموعة الرموز:
+	Symbol Sizer Options	خيارات محجّم الرموز
+	Symbol Sprayer Options	خيارات مرشّة الرموز
+	Symbolism Tools Options	خيارات أدوات الرموز
+	Tool:	الأداة:
+	Use Pressure Pen	استخدم قلم الضغط
+	User Defined	معرّف من المستخدم
+	Add New Color	أضف لونًا جديدًا
+	Color Picker	منتقي الألوان
+	Color bars	أشرطة الألوان
+	Color display	عرض الألوان
+	Harmony Rules	قواعد التناغم
+	Link harmony colors	اربط ألوان التناغم
+	New Color	لون جديد
+	Prominent Colors	الألوان البارزة
+	Remove Color	أزل اللون
+	Save All Colors	احفظ كل الألوان
+	Save Prominent Colors	احفظ الألوان البارزة
+	Segmented color wheel	عجلة ألوان مقسمة
+	Select Shade	اختر الظل
+	Set As Base Color	اجعله اللون الأساسي
+	Set Current Color As Base Color	اجعل اللون الحالي هو الأساسي
+	Show brightness and hue on wheel	أظهر الإضاءة ودرجة اللون على العجلة
+	Show saturation and hue on wheel	أظهر التشبع ودرجة اللون على العجلة
+	Unlink harmony colors	افصل ألوان التناغم
+	Apply to All	طبّق على الكل
+	Arrow Style	نمط السهم
+	Dimension	القياس
+	Dimension Lines	خطوط القياس
+	Dimension Text	نص القياس
+	Dimension Tool	أداة القياس
+	Dimension Tool Options	خيارات أداة القياس
+	Dimension Type	نوع القياس
+	Drawing : real size — 1:10 labels 1 unit on the page as 10.	الرسم : الحجم الحقيقي — 1:10 يعني أن وحدة على الصفحة = 10.
+	Extension Lines	خطوط الامتداد
+	Font Style	نمط الخط
+	Precision	الدقة
+	Preview (1 inch on the page)	معاينة (بوصة واحدة على الصفحة)
+	Scale Presets	إعدادات التحجيم المسبقة
+	Set as Default	اجعله الافتراضي
+	Units & Scale	الوحدات والتحجيم
+	Anti-aliasing:	نعومة الحواف:
+	Background Color:	لون الخلفية:
+	Color Model:	نموذج اللون:
+	Color Reduction:	تقليل الألوان:
+	Compression:	الضغط:
+	Dither Amount:	مقدار التنقيط:
+	Dither:	تنقيط:
+	Embed ICC Profile	ضمّن ملف تعريف ICC
+	Interlaced	متشابك
+	Matte:	الخلفية المعتمة:
+	Quality:	الجودة:
+	Resolution:	الدقة:
+	Scans:	المسحات:
+	Transparency Dither Amount:	مقدار تنقيط الشفافية:
+	Transparency Dither:	تنقيط الشفافية:
+	Constrain Ratio:	قيّد النسبة:
+	Constrain Width and Height Proportions	قيّد نسب العرض والارتفاع
+	Create Object Mosaic	أنشئ فسيفساء الكائن
+	Current Size:	الحجم الحالي:
+	Delete Raster	احذف الصورة النقطية
+	New Size:	الحجم الجديد:
+	Number of Tiles:	عدد البلاطات:
+	Options:	الخيارات:
+	Reopen Create Object Mosaic after Undo or Redo.	أعد فتح «إنشاء فسيفساء الكائن» بعد التراجع أو الإعادة.
+	Resize Using Percentages	حجّم بالنسبة المئوية
+	Result:	النتيجة:
+	Return to the original drawing to create the mosaic.	ارجع إلى الرسم الأصلي لإنشاء الفسيفساء.
+	Select the original image to create the mosaic.	حدد الصورة الأصلية لإنشاء الفسيفساء.
+	Tile Spacing:	تباعد البلاطات:
+	Use Ratio	استخدم النسبة
+	Anti-alias Rasters	نعومة الصور النقطية
+	Clip Complex Regions	اقتصص المناطق المعقدة
+	Convert All Strokes to Outlines	حوّل كل الحدود إلى مسارات
+	Convert All Text to Outlines	حوّل كل النص إلى مسارات
+	Custom Transparency Flattener Options	خيارات تسوية الشفافية المخصصة
+	Flatten Transparency	سوِّ الشفافية
+	Gradient and Mesh Resolution:	دقة التدرجات والشبكات:
+	Line Art and Text Resolution:	دقة الرسوم الخطية والنص:
+	PDF 1.3 files clip rasterized areas to their regions, and Overprint sets whether overprints are kept.	ملفات PDF 1.3 تقتص المناطق المنقطة إلى حدودها، و«الطباعة الفوقية» تحدد ما إذا كانت تُحفظ.
+	Preserve Alpha Transparency	احتفظ بشفافية ألفا
+	Preserve Overprints and Spot Colors	احتفظ بالطباعة الفوقية والألوان الخاصة
+	Raster/Vector Balance:	توازن النقطي والمتجهي:
+	Return to the original drawing to flatten its transparency	ارجع إلى الرسم الأصلي لتسوية شفافيته
+	Vectors	المتجهات
+	[Custom]	[مخصص]
+	Character Set	مجموعة المحارف
+	Characters	المحارف
+	Composite Font	خط مركّب
+	Composite Fonts	الخطوط المركّبة
+	Composite Fonts can only change the document where it was opened.	«الخطوط المركّبة» تغيّر فقط المستند الذي فُتحت فيه.
+	Composite fonts	الخطوط المركّبة
+	Direct Entry	إدخال مباشر
+	Kana	كانا
+	Kanji	كانجي
+	Numerals	الأرقام
+	Punctuation	علامات الترقيم
+	Roman	روماني
+	Scale at Center	حجّم من المركز
+	Show Sample	أظهر عينة
+	Unicode	يونيكود
+	A lower value follows the stroke closely; a higher one gives fewer points and smoother curves.	القيمة الأقل تتبع الحد عن قرب؛ والأعلى تعطي نقاطًا أقل ومنحنيات أنعم.
+	Accurate	دقيق
+	Alt key toggles to Smooth Tool	مفتاح Alt يبدّل إلى أداة التنعيم
+	Close paths when ends are within:	أغلق المسارات عندما تكون الأطراف ضمن:
+	Edit selected paths within:	حرّر المسارات المحددة ضمن:
+	Fidelity	الإخلاص
+	Fill new strokes	املأ الحدود الجديدة
+	Keep selected	أبقِ التحديد
+	Live curve fitting	ملاءمة منحنيات حية
+	Live preview	معاينة حية
+	Merge only with selection	ادمج مع التحديد فقط
+	Roundness:	الاستدارة:
+	Smoothness:	النعومة:
+	Tip	تلميح
+	Brightness:	السطوع:
+	Finish the current edit before drawing the flare	أنهِ التعديل الحالي قبل رسم الوهج
+	Flare Tool Options	خيارات أداة الوهج
+	Fuzziness:	الضبابية:
+	Growth:	النمو:
+	Halo	هالة
+	Largest:	الأكبر:
+	Longest:	الأطول:
+	Number:	العدد:
+	Path:	المسار:
+	Rays	أشعة
+	Return to the original drawing to place or edit the flare	ارجع إلى الرسم الأصلي لوضع الوهج أو تحريره
+	Rings	حلقات
+	Alter Paths for Appearance	عدّل المسارات للمظهر
+	DXF Options	خيارات DXF
+	Export Option	خيار التصدير
+	Export Selected Art Only	صدّر العمل الفني المحدد فقط
+	Include Fill Hatches	ضمّن تظليل التعبئة
+	Include Placed Images	ضمّن الصور الموضوعة
+	Number of Colors:	عدد الألوان:
+	Outline Text	حوّل النص إلى مسارات
+	Raster File Format:	صيغة الملف النقطي:
+	Scale Lineweights	حجّم أوزان الخطوط
+	True colour needs version 2004 or later: the nearest of 256 colours is written.	اللون الحقيقي يحتاج الإصدار 2004 أو أحدث: يُكتب أقرب لون من 256 لونًا.
+	Type becomes outlines, and strokes a CAD line can't draw become filled shapes.	النص يصبح مسارات، والحدود التي لا يستطيع خط CAD رسمها تصبح أشكالًا ممتلئة.
+	Type stays text, and every stroke is a line with its lineweight and dashes.	النص يبقى نصًا، وكل حد خط بسماكته وشرطاته.
+	Unit	الوحدة
 
