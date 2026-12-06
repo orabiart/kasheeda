@@ -862,3 +862,62 @@
 	CSS oklch()	CSS oklch()
 	CSS rgb()	CSS rgb()
 	Hex	Hex
+	Height	الارتفاع
+	Width Unit	وحدة العرض
+	Height Unit	وحدة الارتفاع
+	Resolution Unit	وحدة الدقة
+	Orientation	الاتجاه
+	Portrait	طولي
+	Landscape	عرضي
+	Square Pixels	بكسلات مربعة
+	Pixel Aspect Ratio	نسبة أبعاد البكسل
+	Color Profile	ملف الألوان
+	Depth	العمق
+	Background Contents	محتوى الخلفية
+	Background Color	لون الخلفية
+	Custom background color	لون خلفية مخصص
+	Transparent	شفاف
+	White	أبيض
+	Black	أسود
+	Bitmap	نقطي
+	Grayscale	تدرج رمادي
+	Lab Color	لون Lab
+	New Document	مستند جديد
+	Preset Details	تفاصيل الإعداد المسبق
+	Preset Categories	فئات الإعدادات المسبقة
+	Preset Name	اسم الإعداد المسبق
+	Save Preset	حفظ الإعداد المسبق
+	Save Document Preset	حفظ إعداد المستند المسبق
+	Saved Presets	الإعدادات المسبقة المحفوظة
+	Blank Document Presets	إعدادات المستندات الفارغة المسبقة
+	Blank Document Presets ({n})	إعدادات المستندات الفارغة المسبقة ({n})
+	Recent	الأخيرة
+	Your Recent Items ({n})	عناصرك الأخيرة ({n})
+	Default Size	الحجم الافتراضي
+	Default {app} Size	حجم {app} الافتراضي
+	Don't Color Manage	بدون إدارة ألوان
+	Working	قيد العمل
+	Working: {name}	قيد العمل: {name}
+	Clipboard	الحافظة
+	Art & Illustration	فن ورسوم توضيحية
+	Film & Video	فيلم وفيديو
+	Mobile	جوال
+	Web	ويب
+	Photo	صورة
+	Page cards	بطاقات الصفحات
+	Glyph cards	بطاقات الحروف
+	Strong names	أسماء واضحة
+	At most 256 document presets can be saved	يمكن حفظ 256 إعداد مستند مسبق كحد أقصى
+	No saved presets yet.	لا توجد إعدادات مسبقة محفوظة بعد.
+	resolution in pixels per inch	الدقة بالبكسل لكل بوصة
+	Landscape, 10 x 8	عرضي، 10 × 8
+	Landscape, 3 x 2	عرضي، 3 × 2
+	Landscape, 6 x 4	عرضي، 6 × 4
+	Landscape, 7 x 5	عرضي، 7 × 5
+	Portrait, 2 x 3	طولي، 2 × 3
+	Portrait, 4 x 6	طولي، 4 × 6
+	Portrait, 5 x 7	طولي، 5 × 7
+	Portrait, 8 x 10	طولي، 8 × 10
+	{width} × {height} {unit} @ {resolution}	{width} × {height} {unit} بدقة {resolution}
+	{size} · {mode}, {depth}	{size} · {mode}، {depth}
+	{title} · {size} · {mode} · {background}	{title} · {size} · {mode} · {background}

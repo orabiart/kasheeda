@@ -422,6 +422,21 @@ impl Panel {
         (shapes, images)
     }
 
+    /// Renders the latest frame to `<dir>/<name>.png` when `KASHEEDA_SHOT_DIR` is set, as the window shots do.
+    pub(crate) fn shot(&mut self, name: &str) {
+        use egui_kittest::TestRenderer;
+        let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") else { return };
+        self.fixture.record_paint();
+        self.take_input();
+        self.fixture.frame(Vec::new());
+        let Some(mut paint) = self.fixture.take_paint() else { return };
+        let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(self.fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/{name}.png")).expect("save");
+        println!("saved {name} {}x{}", img.width(), img.height());
+    }
+
     /// The runs of text the latest frame painted, with their rects.
     pub(crate) fn texts(&self) -> Vec<(String, Rect)> {
         self.fixture.texts().iter().map(|t| (t.text.clone(), t.rect)).collect()

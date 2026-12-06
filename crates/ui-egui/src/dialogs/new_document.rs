@@ -855,6 +855,26 @@ mod tests {
         app.ui_ctx.clone().unwrap()
     }
 
+    /// The New Document dialog in an Arabic interface: its labels read Arabic and its picture lands in
+    /// `KASHEEDA_SHOT_DIR`.
+    #[test]
+    fn arabic_new_document_dialog_reads_in_arabic() {
+        let mut app = app();
+        app.session.prefs.interface_language = "ar".to_owned();
+        let mut panel = Panel::new(app, crate::tests::picks::dialogs);
+        panel.room(egui::vec2(1280.0, 1100.0));
+        open(&mut panel.app());
+        panel.frame();
+        panel.frame();
+        let painted = panel.texts();
+        let arabic = |t: &str| t.chars().any(|c| ('\u{0600}'..='\u{06FF}').contains(&c));
+        let runs: Vec<&str> = painted.iter().map(|(t, _)| t.as_str()).collect();
+        let arabic_runs = runs.iter().filter(|t| arabic(**t)).count();
+        println!("New Document in Arabic: {arabic_runs} of {} runs read Arabic: {runs:?}", runs.len());
+        assert!(arabic_runs >= 10, "the New Document dialog reads Arabic: {arabic_runs} of {} runs: {runs:?}", runs.len());
+        panel.shot("arabic_new_document_dialog");
+    }
+
     /// The open dialog's fields, as `ui.dialog.get` lists them.
     fn fields(app: &VectorcraftApp) -> Value {
         app.dialogs().unwrap().with(|h| h.get::<Hosted>().unwrap().json_fields().unwrap())
