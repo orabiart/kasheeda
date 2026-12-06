@@ -541,7 +541,7 @@
 	Vector Halftone…	نقطية متجهة…
 	VectorCraft Help…	مساعدة البرنامج…
 	VectorCraft on GitHub	البرنامج على GitHub
-	VectorCraft on getartcraft.com	البرنامج على getartcraft.com
+	VectorCraft on getartcraft.com	صفحة البرنامج
 	Vertical Align Bottom	محاذاة رأسية للأسفل
 	Vertical Align Center	محاذاة رأسية للوسط
 	Vertical Align Top	محاذاة رأسية للأعلى
@@ -1288,7 +1288,6 @@
 	 the object to select  |  	 الكائن لتحديده  |  
 	 to select multiple objects  |  	 لتحديد عدة كائنات  |  
 	 the object to duplicate	 الكائن لاستنساخه
-
 # The hint bar's words for every tool.
 	Click again	انقر مرة أخرى
 	Click the first point	انقر على النقطة الأولى
@@ -1359,3 +1358,29 @@
 	Centimeters	سنتيمترات
 	Feet & Inches	أقدام وبوصات
 	Meters	أمتار
+	Best of VectorCraft	أفضل ما في VectorCraft
+	Draw and build	ارسم وابنِ
+	Apply color	طبّق اللون
+	Set type	حرّر النص
+	Draw and color a shape	ارسم شكلًا ولوّنه
+	Combine shapes into one	ادمج الأشكال في شكل واحد
+	Add a headline	أضف عنوانًا رئيسيًا
+	Draw paths with the Pen	ارسم مسارات بالقلم
+	Draw smooth curves	ارسم منحنيات ناعمة
+	Sketch with the Pencil	ارسم بالقلم الرصاص
+	Fill and stroke	التعبئة والحد
+	Add a gradient	أضف تدرجًا
+	Copy colors from other art	انسخ الألوان من عمل آخر
+	Flow text into a shape	أدخل النص في شكل
+	Type along a path	اكتب على مسار
+	Turn type into shapes	حوّل النص إلى أشكال
+	Source code on GitHub	الشيفرة المصدرية على GitHub
+	ArtCraft website	موقع البرنامج
+	Letter	ليتر
+	Legal	ليغال
+	Tabloid	تابلويد
+	Postcard	بطاقة بريدية
+	Web 1920×1080	ويب 1920×1080
+	Phone 390×844	هاتف 390×844
+	Social Square Post 1080×1080	منشور مربع للسوشيال ميديا 1080×1080
+

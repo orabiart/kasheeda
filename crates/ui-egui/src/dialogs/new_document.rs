@@ -288,7 +288,7 @@ impl DocumentSettings for VcNewDocument {
         let (mut turned, mut picked, mut action) = (false, None, None);
 
         let s = &mut values.settings;
-        let units: Vec<Entry<Unit>> = UNITS.iter().map(|u| Entry::new(*u, Label::from(u.label()))).collect();
+        let units: Vec<Entry<Unit>> = UNITS.iter().map(|u| Entry::new(*u, text(tl!(u.label())))).collect();
         // Each label stands above its field, and the fields fill the column, as Name above them does.
         Field::new(width.clone()).layout(FieldLayout::Above).id_salt("width").show(ui, |ui, _| {
             Row::new().show(ui, |ui, _| {

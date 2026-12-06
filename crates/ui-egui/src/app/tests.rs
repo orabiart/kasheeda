@@ -175,13 +175,13 @@ fn arabic_menu_bar_reads_in_arabic() {
         crate::testing::arabic_frame(&app, &mut fixture);
         let painted: Vec<(String, f32)> = fixture.texts().iter().map(|t| (t.text.clone(), t.rect.center().x)).collect();
         println!("Arabic menu bar pass {pass}: {:?}", painted.iter().map(|(t, _)| t.as_str()).collect::<Vec<_>>());
-        if painted.len() > best.len() {
+        // The first pass runs before the host's language reaches the bar, so a later pass with as many runs is the one
+        // to judge: a tie keeps the later pass.
+        if painted.len() >= best.len() {
             best = painted;
         }
-        if file.is_none() {
-            file = best.iter().find(|(t, _)| t == "ملف").map(|(_, x)| *x);
-        }
     }
+    let file = best.iter().find(|(t, _)| t == "ملف").map(|(_, x)| *x);
     for (text, x) in &best {
         println!("menu run {text:?} at x={x}");
     }
@@ -197,6 +197,50 @@ fn arabic_menu_bar_reads_in_arabic() {
         println!("saved arabic_menu_bar {}x{}", img.width(), img.height());
     }
     assert!(file.is_some_and(|x| x > 600.0), "an Arabic menu bar starts at the right edge: ملف at x={file:?} of {best:?}, items {named:?}");
+}
+
+/// The Arabic Word panel floating beside the docked column in an Arabic window: the window is the user's own, so it is
+/// not mirrored, and its hint line wraps inside the panel instead of being cut at its edge. The picture lands in
+/// `KASHEEDA_SHOT_DIR` as `arabic_word_panel_float.png`.
+#[test]
+fn the_floating_arabic_word_panel_shows_its_whole_hint() {
+    use egui_kittest::TestRenderer;
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    app.borrow_mut().session.prefs.interface_language = "ar".to_owned();
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    fixture.direction(craft::ui::runtime::env::Direction::Rtl);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    crate::testing::arabic_frame(&app, &mut fixture);
+    app.borrow_mut().run("window.panel.float", serde_json::json!({"panel": "arabicWord"})).expect("float the panel");
+    for _ in 0..4 {
+        crate::testing::arabic_frame(&app, &mut fixture);
+    }
+    let painted: Vec<(String, egui::Rect)> = fixture.texts().iter().map(|t| (t.text.clone(), t.rect)).collect();
+    let runs: Vec<&str> = painted.iter().map(|(t, _)| t.as_str()).collect();
+    println!("Arabic Word panel: {} painted runs: {runs:?}", runs.len());
+    for (text, rect) in &painted {
+        println!("panel run {text:?} at x={}..{}", rect.left(), rect.right());
+    }
+    assert!(painted.iter().any(|(t, _)| t == "كلمة عربية"), "the floating panel is titled in Arabic: {runs:?}");
+    let hint = painted.iter().find(|(t, _)| t == "اكتب كلمة، اختر القلم، ثم اضغط «ضع الكلمة».");
+    assert!(hint.is_some(), "the panel's hint line shows whole, not cut at the panel's edge: {runs:?}");
+    if let Some((_, rect)) = hint {
+        assert!(rect.left() >= 0.0 && rect.right() <= 1440.0, "the hint line stays inside the window: {rect:?}");
+    }
+    let mut paint = fixture.take_paint().expect("paint");
+    if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+        let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/arabic_word_panel_float.png")).expect("save");
+        println!("saved arabic_word_panel_float {}x{}", img.width(), img.height());
+    }
 }
 
 /// An interface in Arabic mirrors and reads in Arabic: the menu bar starts at the right edge, the File menu says
