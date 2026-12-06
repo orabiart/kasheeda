@@ -3743,3 +3743,13 @@ anchor	Points:	النقاط:
 	Light Grays	رماديات فاتحة
 	Dark Grays	رماديات داكنة
 	User Library	مكتبة المستخدم
+@plural	{n} step|{n} steps	{n} خطوة|{n} خطوة|{n} خطوتين|{n} خطوات|{n} خطوة|{n} خطوة
+@plural	{n} action|{n} actions	{n} إجراء|{n} إجراء|{n} إجراءين|{n} إجراءات|{n} إجراء|{n} إجراء
+@plural	{n} preset|{n} presets	{n} إعداد|{n} إعداد|{n} إعدادين|{n} إعدادات|{n} إعدادًا|{n} إعداد
+@plural	{n} glyph|{n} glyphs	{n} حرف|{n} حرف|{n} حرفين|{n} حروف|{n} حرفًا|{n} حرف
+@msg	Check the fold lines first.	افحص خطوط الطي أولًا.
+@msg	Two panels pass through each other.	لوحان يمرّان عبر بعضهما.
+@msg	Panels: {panels}, hinges: {hinges}	الألواح: {panels}، المفاصل: {hinges}
+@msg	Other blanks not shown: {count}	أشكال أخرى غير معروضة: {count}
+@msg	A joint does not close by {gap} pt.	مفصل لا يُغلق بفارق {gap} نقطة.
+	Event:	الحدث:

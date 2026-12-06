@@ -206,14 +206,14 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
     let mut refresh_now = false;
     Row::new().fill_width().wrap(true).show(ui, |ui, _| {
         refresh_now = Button::new(tl!("Refresh")).tooltip(tl!("Preview the document as it is now")).show(ui).clicked();
-        let entries = Highlight::ALL.map(|h| Entry::new(h, h.label()));
+        let entries = Highlight::ALL.map(|h| Entry::new(h, tl!(h.label())));
         let picker = Select::new(tl!("Highlight"), Bind::bound(&mut set.highlight), &entries);
         let picker = if compact { picker.sizing(Sizing::FillWidth) } else { picker };
         picker.show(ui);
     });
     Row::new().fill_width().wrap(true).show(ui, |ui, _| {
         Text::new(tl!("Overprints:")).shade(Shade::Muted).show(ui);
-        let entries = Overprints::ALL.map(|o| Entry::new(o, o.label()));
+        let entries = Overprints::ALL.map(|o| Entry::new(o, tl!(o.label())));
         let picker = Select::new(tl!("Overprints"), Bind::bound(&mut set.overprints), &entries);
         let picker = if compact { picker.sizing(Sizing::FillWidth) } else { picker };
         picker.show(ui);
