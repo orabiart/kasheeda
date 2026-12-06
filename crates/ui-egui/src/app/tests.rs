@@ -163,6 +163,7 @@ fn arabic_panels_sweep_for_english() {
             || t.trim().trim_end_matches([':', '.']).chars().all(|c| c.is_ascii_digit() || c == '.' || c == '×' || c == ' ')
     };
     let english = |t: &str| t.chars().any(|c| c.is_ascii_alphabetic()) && !t.chars().any(|c| ('\u{0600}'..='\u{06FF}').contains(&c)) && !allowed(t);
+    let mut report: Vec<String> = Vec::new();
     for (id, name, _) in crate::state::ICON_PANELS {
         let app = Rc::new(RefCell::new(app_with_a_document()));
         app.borrow_mut().session.prefs.interface_language = "ar".to_owned();
@@ -184,7 +185,12 @@ fn arabic_panels_sweep_for_english() {
         }
         let runs: Vec<String> = fixture.texts().iter().map(|t| t.text.clone()).collect();
         let left: Vec<&String> = runs.iter().filter(|t| english(t)).collect();
-        println!("SWEEP {id} ({name}): {} english of {}: {left:?}", left.len(), runs.len());
+        let line = format!("SWEEP {id} ({name}): {} english of {}: {left:?}", left.len(), runs.len());
+        println!("{line}");
+        report.push(line);
+    }
+    if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+        std::fs::write(format!("{dir}/sweep.txt"), report.join("\n")).expect("write the sweep");
     }
 }
 
