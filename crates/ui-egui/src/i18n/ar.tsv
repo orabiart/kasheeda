@@ -2899,4 +2899,562 @@
 	Type becomes outlines, and strokes a CAD line can't draw become filled shapes.	النص يصبح مسارات، والحدود التي لا يستطيع خط CAD رسمها تصبح أشكالًا ممتلئة.
 	Type stays text, and every stroke is a line with its lineweight and dashes.	النص يبقى نصًا، وكل حد خط بسماكته وشرطاته.
 	Unit	الوحدة
+	Ellipses	علامات الحذف
+	En, Em Dashes	الشرطات القصيرة والطويلة
+	Entire Document	المستند كله
+	Expert Fractions	كسور احترافية
+	Replace In	استبدل في
+	Report Results	أبلغ بالنتائج
+	Return to the original drawing to replace its punctuation	ارجع إلى الرسم الأصلي لاستبدال ترقيمه
+	Selected Text Only	النص المحدد فقط
+	Smart Punctuation	الترقيم الذكي
+	Smart Quotes	علامات الاقتباس الذكية
+	Smart Spaces	المسافات الذكية
+	ff, fi, ffi Ligatures	وصلات ff وfi وffi
+	ff, fl, ffl Ligatures	وصلات ff وfl وffl
+	An artboard selected when the dialog opened was removed.	أُزيلت لوحة عمل كانت محددة عند فتح الحوار.
+	Arrange by Column	رتّب حسب العمود
+	Arrange by Row	رتّب حسب الصف
+	Artboards: {n}	لوحات العمل: {n}
+	Change to Left-to-Right Layout	غيّر إلى تخطيط من اليسار إلى اليمين
+	Grid by Column	شبكة حسب العمود
+	Grid by Row	شبكة حسب الصف
+	Layout Order:	ترتيب التخطيط:
+	Layout:	التخطيط:
+	Rearrange Artboards can only change the document where it was opened.	«إعادة ترتيب لوحات العمل» تغيّر فقط المستند الذي فُتحت فيه.
+	Reopen Rearrange Artboards after reverting the drawing	أعد فتح «إعادة ترتيب لوحات العمل» بعد إعادة الرسم
+	Selected Artboards: {n}	لوحات العمل المحددة: {n}
+	Complexity:	التعقيد:
+	Detail:	التفصيل:
+	Global Brush Dimensions	أبعاد الفرشاة العامة
+	In Tangent Handles	مقابض المماس الداخلي
+	Out Tangent Handles	مقابض المماس الخارجي
+	Show Brush Size	أظهر حجم الفرشاة
+	Simplify:	بسّط:
+	Twirl Rate:	معدل اللف:
+	{shortcut} with the tool sizes the brush	{shortcut} مع الأداة يحدد حجم الفرشاة
+	{tool} Tool Options	خيارات أداة {tool}
+	Define a variable first	عرّف متغيرًا أولًا
+	Image	صورة
+	Kind	النوع
+	New Name	اسم جديد
+	These changes belong to the document this dialog was opened for.	هذه التغييرات تخص المستند الذي فُتح له هذا الحوار.
+	Variable	متغير
+	Visibility	الظهور
+	no data set to edit	لا مجموعة بيانات للتحرير
+	no data set to rename	لا مجموعة بيانات لإعادة التسمية
+	no document	لا مستند
+	no variable to rename	لا متغير لإعادة التسمية
+	no window	لا نافذة
+	Artboard Options can only change the document where it was opened.	«خيارات لوحة العمل» تغيّر فقط المستند الذي فُتحت فيه.
+	Fade Region Outside Artboard	بهت المنطقة خارج لوحة العمل
+	Global	عام
+	Guide Label:	تسمية الدليل:
+	Reference Point:	نقطة المرجع:
+	Show Center Mark	أظهر علامة المركز
+	Show Cross Hairs	أظهر تقاطع الشعر
+	Show Video Safe Areas	أظهر مناطق أمان الفيديو
+	This artboard was removed.	أُزيلت لوحة العمل هذه.
+	Update While Dragging	حدّث أثناء السحب
+	Video Ruler Pixel Aspect Ratio:	نسبة أبعاد بكسل مسطرة الفيديو:
+	Add Fonts	أضف خطوطًا
+	Copy only fonts you own or are licensed to install.	انسخ فقط الخطوط التي تملكها أو المرخّص لك تثبيتها.
+	Find Fonts	ابحث عن خطوط
+	Missing Fonts	الخطوط المفقودة
+	Search Fonts Folder	ابحث في مجلد الخطوط
+	Searching…	جارٍ البحث…
+	The search stopped at its limit: search a smaller folder.	توقف البحث عند حده: ابحث في مجلد أصغر.
+	These fonts aren't available. Their text shows in another font.	هذه الخطوط غير متاحة. ونصها يظهر بخط آخر.
+	VectorCraft copies the fonts to {folder}.	ينسخ VectorCraft الخطوط إلى {folder}.
+	{folders} and {files} searched	تم البحث في {folders} و{files}
+	Crop To	اقتص إلى
+	First Page	الصفحة الأولى
+	Import PDF	استيراد PDF
+	Import PDF pages as links	استورد صفحات PDF كروابط
+	Last Page	الصفحة الأخيرة
+	Linked pages show the file's own text.	الصفحات المرتبطة تعرض نص الملف نفسه.
+	Next Page	الصفحة التالية
+	Page preview	معاينة الصفحة
+	Place PDF	ضع PDF
+	Previous Page	الصفحة السابقة
+	of {count}	من {count}
+	Adjust Adjoining Width Points	اضبط نقاط العرض المتجاورة
+	Incoming	داخل
+	Keep both sides the same width	أبقِ الجانبين بالعرض نفسه
+	Outgoing	خارج
+	Side 1	الجانب 1
+	Side 2	الجانب 2
+	Single Width Only	عرض واحد فقط
+	The document was reverted. Reopen Width Point Edit.	أُعيد المستند. أعد فتح «تحرير نقطة العرض».
+	Total Width	العرض الكلي
+	Width Point Edit	تحرير نقطة العرض
+	Byte Order:	ترتيب البايتات:
+	Compress (RLE)	ضغط (RLE)
+	Depth:	العمق:
+	File Format:	صيغة الملف:
+	Flip Row Order	اعكس ترتيب الصفوف
+	LZW Compression	ضغط LZW
+	Add art with Add as Single Graphic, or drop art here.	أضف عملًا فنيًا بـ«أضف كرسم واحد»، أو أفلت العمل هنا.
+	Add as Single Graphic	أضف كرسم واحد
+	Face	الوجه
+	Graphics map onto the Plane, Extrude, Revolve and Inflate object types.	تُعيَّن الرسوم على أنواع الكائنات: مستوٍ وبثق وتدوير محوري وتضخيم.
+	Mapped graphic	رسم معيَّن
+	Mapped graphics	رسوم معيَّنة
+	Pick a graphic above to map it onto the object.	اختر رسمًا من أعلى لتعيينه على الكائن.
+	Remove Graphic	أزل الرسم
+	Select a 3D object to map the graphic onto it.	حدد كائنًا ثلاثي الأبعاد لتعيين الرسم عليه.
+	The selected objects have different graphics.	الكائنات المحددة لها رسوم مختلفة.
+	Disable Listed Plug-ins and Continue	عطّل الملحقات المسرودة وتابع
+	Disable and Continue	عطّل وتابع
+	Disabled plug-ins	الملحقات المعطّلة
+	Enable on Re-launch	شغّلها عند إعادة التشغيل
+	No plug-ins are disabled.	لا ملحقات معطّلة.
+	Start Normally	ابدأ عاديًا
+	Start in Safe Mode	ابدأ في الوضع الآمن
+	The last launch of VectorCraft stopped while the plug-in {name} was loading. It may not be what stopped it.	توقف تشغيل VectorCraft الأخير أثناء تحميل الملحق {name}. وقد لا يكون هو السبب.
+	The last launch of VectorCraft stopped while these plug-ins were loading. Any one of them, or none, may be what stopped it.	توقف تشغيل VectorCraft الأخير أثناء تحميل هذه الملحقات. وقد يكون أحدها أو لا شيء منها هو السبب.
+	VectorCraft is in Safe Mode: no plug-ins load or run until it starts normally.	VectorCraft في الوضع الآمن: لا تُحمَّل ملحقات ولا تعمل حتى يبدأ تشغيله عاديًا.
+	Add Around Object	أضف حول الكائن
+	Anti-alias	نعومة الحواف
+	Background:	الخلفية:
+	Changing these settings changes how raster effects look when exported, flattened or expanded.	تغيير هذه الإعدادات يغيّر مظهر التأثيرات النقطية عند التصدير أو التسوية أو التوسيع.
+	Create Clipping Mask	أنشئ قناع اقتصاص
+	Document Raster Effects Settings	إعدادات التأثيرات النقطية للمستند
+	Curve Tolerance:	تفاوت المنحنيات:
+	Draw Inner Paths First	ارسم المسارات الداخلية أولًا
+	Draw the Nearest Path Next	ارسم المسار الأقرب تاليًا
+	HP-GL Options	خيارات HP-GL
+	One Pen per Color	قلم لكل لون
+	Origin:	المنشأ:
+	Pen Table	جدول الأقلام
+	Pen color	لون القلم
+	Pens:	الأقلام:
+	Remove	إزالة
+	Axis Angle	زاوية المحور
+	Bevel	شطف
+	Concentric Dividers:	فواصل متحدة المركز:
+	Horizontal Dividers:	فواصل أفقية:
+	Inside	داخلي
+	Miter	زاوية حادة
+	Outside	خارجي
+	Radial Dividers:	فواصل شعاعية:
+	Skew:	الإمالة:
+	Vertical Dividers:	فواصل رأسية:
+	Encoding	الترميز
+	Join the lines of each paragraph	صِل أسطر كل فقرة
+	Line Breaks	فواصل الأسطر
+	Platform	المنصة
+	Remove blank lines between paragraphs	أزل الأسطر الفارغة بين الفقرات
+	Spaces	المسافات
+	Text Import Options	خيارات استيراد النص
+	or more spaces with a tab	أو أكثر بعلامة جدولة
+	Dynamic Symbol	رمز ديناميكي
+	Enable Guides for 9-Slice Scaling	شغّل الأدلة لتحجيم 9 شرائح
+	Export Type:	نوع التصدير:
+	Movie Clip	مقطع فيلم
+	Registration:	التسجيل:
+	Static Symbol	رمز ثابت
+	Symbol Type:	نوع الرمز:
+	The selected artwork changed. Restore the selection to continue.	تغيّر العمل الفني المحدد. أعد التحديد للمتابعة.
+	This symbol belongs to the document that opened the dialog.	هذا الرمز يخص المستند الذي فتح الحوار.
+	Every Other Column	كل عمود ثانٍ
+	Every Other Row	كل صف ثانٍ
+	Fill the Artboard	املأ لوحة العمل
+	Horizontal Gap	الفجوة الأفقية
+	Margin	الهامش
+	Rotate 180°	أدر 180°
+	Rows	الصفوف
+	Step and Repeat	التكرار المتدرج
+	Vertical Gap	الفجوة الرأسية
+	Color Swatches	بطاقات الألوان
+	Consider Open Filled Paths as Closed	اعتبر المسارات المفتوحة الممتلئة مغلقة
+	Cursor Swatch Preview	معاينة البطاقة عند المؤشر
+	Freeform	حر الشكل
+	Gap Detection	كشف الفجوات
+	Gap Length	طول الفجوة
+	In Merge Mode, Clicking Stroke Splits the Path	في وضع الدمج، النقر على الحد يقسم المسار
+	Pick Color From	خذ اللون من
+	Stroke When Editable	الحد عند التحرير
+	Add to	أضف إلى
+	Based on:	بناءً على:
+	Cannot End Line	لا ينتهي به السطر
+	Cannot Start Line	لا يبدأ به السطر
+	Categories	الفئات
+	Hanging Punctuation	الترقيم المعلّق
+	Inseparable Characters	محارف لا تفترق
+	Kinsoku Shori Settings	إعدادات Kinsoku Shori
+	Behind Object	خلف الكائن
+	Below Object	تحت الكائن
+	Black Overprint	طباعة سوداء فوقية
+	Cove	تجويف
+	No Shading	بلا تظليل
+	Ogee	قوس متعرج
+	Pathfinder Options	خيارات دمج المسارات
+	Plastic	بلاستيكي
+	Step	درجة
+	Justify all lines	اضبط كل الأسطر
+	Justify with last line aligned center	اضبط مع محاذاة السطر الأخير للوسط
+	Justify with last line aligned left	اضبط مع محاذاة السطر الأخير لليسار
+	Justify with last line aligned right	اضبط مع محاذاة السطر الأخير لليمين
+	Line Gap:	فجوة الأسطر:
+	Lines:	الأسطر:
+	Warichu Settings	إعدادات Warichu
+	Warichu Settings can only change the document where it was opened.	«إعدادات Warichu» تغيّر فقط المستند الذي فُتحت فيه.
+	Move	تحريك
+	Reflect X	انعكاس X
+	Reflect Y	انعكاس Y
+	Scale mode	وضع التحجيم
+	Transform Each	تحويل كل كائن
+	Transform Objects	حوّل الكائنات
+	Transform Patterns	حوّل الأنماط
+	Color Type:	نوع اللون:
+	Finish the current edit before changing this swatch	أنهِ التعديل الحالي قبل تغيير هذه البطاقة
+	Hex Color	لون سداسي
+	Out of Gamut Warning	تحذير الخروج عن النطاق
+	Out of Web Color Warning	تحذير الخروج عن ألوان الويب
+	Return to the original drawing to edit this swatch	ارجع إلى الرسم الأصلي لتحرير هذه البطاقة
+	Swatch Name:	اسم البطاقة:
+	+ Add Scale	+ أضف تحجيمًا
+	Delete Preset	احذف الإعداد المسبق
+	Format Presets	إعدادات الصيغ المسبقة
+	Format Settings	إعدادات الصيغة
+	Formats:	الصيغ:
+	PDF Preset:	إعداد PDF المسبق:
+	Save Preset…	حفظ الإعداد المسبق…
+	Gridline every:	خط شبكة كل:
+	Horizon Height:	ارتفاع الأفق:
+	One Point	نقطة واحدة
+	Third Vanishing Point:	نقطة التلاشي الثالثة:
+	Three Point	ثلاث نقاط
+	Two Point	نقطتان
+	Viewing Angle:	زاوية النظر:
+	Viewing Distance:	مسافة النظر:
+	Folder Name	اسم المجلد
+	Fonts whose licence doesn't allow embedding are not copied.	الخطوط التي لا يسمح ترخيصها بالتضمين لا تُنسخ.
+	Package	حزمة
+	Package can only save and collect the document where it was opened.	«الحزمة» تحفظ وتجمع فقط المستند الذي فُتحت فيه.
+	Package collects a saved document with its linked files and fonts.	«الحزمة» تجمع مستندًا محفوظًا مع ملفاته المرتبطة وخطوطه.
+	Package created	أُنشئت الحزمة
+	Save the document first?	أحفظ المستند أولًا؟
+	fonts not copied: {fonts}	خطوط لم تُنسخ: {fonts}
+	Cell Value	قيمة الخلية
+	Column Width:	عرض العمود:
+	Graph Data	بيانات الرسم البياني
+	Import Data…	استيراد البيانات…
+	Number of Decimals	عدد المنازل العشرية
+	Number of Decimals:	عدد المنازل العشرية:
+	Switch x/y	بدّل x/y
+	Transpose	قلب المصفوفة
+	Attributes Panel Options	خيارات لوحة الخصائص
+	Number of Recent URLs:	عدد العناوين الأخيرة:
+	Deselect any selected blends before applying the options for new blends.	ألغِ تحديد أي دمج محدد قبل تطبيق خيارات الدمج الجديدة.
+	Finish the current edit before applying Blend Options.	أنهِ التعديل الحالي قبل تطبيق خيارات الدمج.
+	Return to the original drawing to apply Blend Options.	ارجع إلى الرسم الأصلي لتطبيق خيارات الدمج.
+	Select the original blends before applying these options.	حدد عمليات الدمج الأصلية قبل تطبيق هذه الخيارات.
+	Steps	الخطوات
+	Delete the selected brushes?	أحذف الفرش المحددة؟
+	Remove Strokes	أزل الحدود
+	Strokes use one or more of these brushes. Take the brushes off those strokes and delete the brushes?	حدود تستخدم واحدًا أو أكثر من هذه الفرش. أزيل الفرش عن تلك الحدود وأحذف الفرش؟
+	Bristle Brush Options	خيارات فرشاة الشعيرات
+	Calligraphic Brush Options	خيارات الفرشاة الخطية
+	Options of Selected Object	خيارات الكائن المحدد
+	Return to the original drawing to edit its brush	ارجع إلى الرسم الأصلي لتحرير فرشاته
+	Variation:	التغيّر:
+	Apply to Strokes	طبّق على الحدود
+	Leave Strokes	اترك الحدود
+	Bullet Character:	محرف التعداد:
+	Bullets and Numbering can only change the document where it was opened.	«التعداد والترقيم» يغيّر فقط المستند الذي فُتح فيه.
+	Finish the active edit before applying Bullets and Numbering.	أنهِ التعديل النشط قبل تطبيق «التعداد والترقيم».
+	First Line Indent:	إزاحة السطر الأول:
+	Left Indent:	إزاحة من اليسار:
+	Level:	المستوى:
+	Number Style:	نمط الترقيم:
+	Start at:	ابدأ من:
+	Convert	تحويل
+	Reopen the color adjustment after reverting the drawing	أعد فتح ضبط الألوان بعد إعادة الرسم
+	Shifts the tints of global and spot colors; other colors stay.	يزيح تدرجات الألوان العامة والخاصة؛ والألوان الأخرى تبقى.
+	This adjustment can only apply to the document where it was opened.	هذا الضبط يُطبّق فقط على المستند الذي فُتح فيه.
+	Color Group Options	خيارات مجموعة الألوان
+	Color Guide Options	خيارات دليل الألوان
+	Less	أقل
+	More	أكثر
+	Variations	التغيّرات
+	Variations:	التغيّرات:
+	The active document changed while the Color Picker was open	تغيّر المستند النشط بينما كان منتقي الألوان مفتوحًا
+	By Columns	حسب الأعمدة
+	By Rows	حسب الصفوف
+	Text Flow	تدفق النص
+	Edit type set in fonts that aren't available?	أحرّر نصًا مضبوطًا بخطوط غير متاحة؟
+	This dialog was opened in a different document.	فُتح هذا الحوار في مستند آخر.
+	Chamfer	شطف مستقيم
+	Inverted Round	استدارة معكوسة
+	Snap Tolerance:	تفاوت الالتصاق:
+	Edit Custom Dictionary	تحرير القاموس المخصص
+	Entry:	المدخل:
+	Reset to Inverse	أعد إلى المعكوس
+	Reset to Linear	أعد إلى الخطي
+	Skip Objects with Spot Colors	تجاوز الكائنات ذات الألوان الخاصة
+	Tone 1	الدرجة 1
+	Tone 2	الدرجة 2
+	Tone 3	الدرجة 3
+	Tone 4	الدرجة 4
+	Tones	الدرجات
+	Center Artwork	وسّط العمل الفني
+	DXF Import Options	خيارات استيراد DXF
+	Merge Layers	ادمج الطبقات
+	Place DXF	ضع DXF
+	Scale to Fit Artboard	حجّم للملاءمة مع لوحة العمل
+	Scaling	التحجيم
+	Edit Selection	تحرير التحديد
+	Saved Selections	التحديدات المحفوظة
+	Add New	أضف جديدًا
+	Edit the applied effect, or add another one?	أحرّر التأثير المطبّق، أم أضيف آخر؟
+	Finish the current edit before applying the effect	أنهِ التعديل الحالي قبل تطبيق التأثير
+	Return to the original drawing to apply the effect	ارجع إلى الرسم الأصلي لتطبيق التأثير
+	{effect} is already applied	{effect} مطبّق بالفعل
+	Adjustments	الضبط
+	Channel	القناة
+	Colorize	تلوين
+	Gamma	غاما
+	Preserve Lightness	احتفظ بالإضاءة
+	Effect Gallery	معرض التأثيرات
+	Finish the current edit before applying the effects	أنهِ التعديل الحالي قبل تطبيق التأثيرات
+	Return to the original drawing to apply these effects	ارجع إلى الرسم الأصلي لتطبيق هذه التأثيرات
+	Select artwork to apply effects	حدد عملًا فنيًا لتطبيق التأثيرات
+	The Effect Gallery is closed	معرض التأثيرات مغلق
+	EPS Options	خيارات EPS
+	EPS has no alpha transparency, and Overprints sets whether overprints are kept.	EPS ليس فيه شفافية ألفا، و«الطباعة الفوقية» تحدد ما إذا كانت تُحفظ.
+	Transparency is flattened with the preset. Type is written as outlines; gradients as bands of colour.	تُسوَّى الشفافية بالإعداد المسبق. ويُكتب النص مسارات، والتدرجات كشرائح لونية.
+	Transparency is flattened with the preset. Type is written as outlines; gradients stay smooth.	تُسوَّى الشفافية بالإعداد المسبق. ويُكتب النص مسارات، وتبقى التدرجات ناعمة.
+	Expand Appearance first (Object › Expand Appearance)	وسّع المظهر أولًا (كائن › توسيع المظهر)
+	Expand Gradient To	وسّع التدرج إلى
+	Gradient Mesh	شبكة التدرج
+	Return to the original drawing to expand the artwork	ارجع إلى الرسم الأصلي لتوسيع العمل الفني
+	Specify:	حدد:
+	Export As	تصدير باسم
+	One file per artboard: <name>-<artboard>.{ext}	ملف لكل لوحة عمل: <name>-<artboard>.{ext}
+	One page per artboard.	صفحة لكل لوحة عمل.
+	Open Export As from the drawing you want to export	افتح «تصدير باسم» من الرسم الذي تريد تصديره
+	Return to the original drawing to export it	ارجع إلى الرسم الأصلي لتصديره
+	The bounds of the visible art.	حدود العمل الفني الظاهر.
+	The plug-in writes the whole document.	الملحق يكتب المستند كله.
+	Return to the original drawing to continue	ارجع إلى الرسم الأصلي للمتابعة
+	Eyedropper Applies:	القطارة تطبّق:
+	Eyedropper Options	خيارات القطارة
+	Eyedropper Picks Up:	القطارة تأخذ:
+	Raster Sample Size:	حجم عينة النقطي:
+	No plug-in failed to load	لم يفشل تحميل أي ملحق
+	Plug-ins loaded on retry: {loaded} of {count}	ملحقات حُمّلت عند إعادة المحاولة: {loaded} من {count}
+	Plug-ins that didn't load: {count}	ملحقات لم تُحمَّل: {count}
+	Retry All	أعد المحاولة للكل
+	{count} more	{count} أخرى
+	{file}: {error}	{file}: {error}
+	Copy into the document's folder	انسخ إلى مجلد المستند
+	Don't Relink	لا تعد الربط
+	Find Linked Files	ابحث عن الملفات المرتبطة
+	Relink	أعد الربط
+	Same file	الملف نفسه
+	Same size	الحجم نفسه
+	Check Hidden Layers	افحص الطبقات المخفية
+	Check Locked Layers	افحص الطبقات المقفلة
+	Search Backwards	ابحث للخلف
+	Built-in presets don't change: New makes a copy you can edit.	الإعدادات المسبقة المدمجة لا تتغير: «جديد» يصنع نسخة قابلة للتحرير.
+	Transparency Flattener Presets	إعدادات تسوية الشفافية المسبقة
+	Color mode	وضع اللون
+	The document has no colour swatches.	لا بطاقات ألوان في المستند.
+	Graphic Style Options	خيارات نمط الرسم
+	This graphic style belongs to the document that opened the dialog.	نمط الرسم هذا يخص المستند الذي فتح الحوار.
+	Clip to Art	اقتص إلى العمل الفني
+	Dot Color from Art	لون النقطة من العمل الفني
+	Invert	اعكس
+	Keep Original	أبقِ الأصل
+	Return to the original drawing to apply Vector Halftone	ارجع إلى الرسم الأصلي لتطبيق التدرج النقطي المتجهي
+	Screens	الشبكات
+	Vector Halftone	تدرج نقطي متجهي
+	Amount	المقدار
+	Convert to Indexed Color	حوّل إلى لون مفهرس
+	Finish the current edit before converting its images	أنهِ التعديل الحالي قبل تحويل صوره
+	Open a drawing to convert its images	افتح رسمًا لتحويل صوره
+	Reduction	التقليل
+	Reopen Convert to Indexed Color after reverting the drawing	أعد فتح «التحويل إلى لون مفهرس» بعد إعادة الرسم
+	Return to the original drawing to convert its images	ارجع إلى الرسم الأصلي لتحويل صوره
+	JavaScript Files	ملفات JavaScript
+	Linked files	الملفات المرتبطة
+	No JavaScript files linked	لا ملفات JavaScript مرتبطة
+	To link a script here, enter its URL.	لربط نص برمجي هنا، أدخل عنوانه.
+	Glyph Scaling	تحجيم الحروف
+	Letter Spacing	تباعد الحروف
+	Word Spacing	تباعد الكلمات
+	Dim Images to:	عتّم الصور إلى:
+	Layer Options	خيارات الطبقة
+	Layer Options can only change the document it was opened for.	«خيارات الطبقة» تغيّر فقط المستند الذي فُتحت له.
+	Layers Panel Options	خيارات لوحة الطبقات
+	Locate Selected Objects	حدد موقع الكائنات المحددة
+	Row Size:	حجم الصف:
+	Show Layers Only	أظهر الطبقات فقط
+	Thumbnails:	المصغرات:
+	Paint Fills	املأ التعبئات
+	Paint Strokes	املأ الحدود
+	Close Gaps With Paths	أغلق الفجوات بمسارات
+	Gap Options	خيارات الفجوات
+	Gap Preview Color	لون معاينة الفجوة
+	Paint Stops At	الطلاء يتوقف عند
+	Select Fills	حدد التعبئات
+	Select Strokes	حدد الحدود
+	Ignore	تجاهل
+	Linked File Not Found	الملف المرتبط غير موجود
+	Replace it with another file, or ignore it: its images keep showing the preview saved with the document.	استبدله بملف آخر أو تجاهله: صوره تبقى تعرض المعاينة المحفوظة مع المستند.
+	Update Modified Links	حدّث الروابط المعدّلة
+	Draw Dashed Lines as Solid Lines	ارسم الخطوط المتقطعة كخطوط متصلة
+	Navigator Panel Options	خيارات لوحة الملاح
+	Return to the original drawing to make the brush	ارجع إلى الرسم الأصلي لصنع الفرشاة
+	Select art to make a scatter, art or pattern brush.	حدد عملًا فنيًا لصنع فرشاة توزيع أو رسم أو نمط.
+	Convert Process to Global	حوّل الرباعي إلى عام
+	Create From:	أنشئ من:
+	Create this color group in the document that opened the dialog.	أنشئ مجموعة الألوان هذه في المستند الذي فتح الحوار.
+	Include Swatches for Tints	ضمّن بطاقات للتدرجات
+	Selected Artwork	العمل الفني المحدد
+	Selected Swatches	البطاقات المحددة
+	Return to the original drawing to create this swatch	ارجع إلى الرسم الأصلي لإنشاء هذه البطاقة
+	New Character Style	نمط محارف جديد
+	New Paragraph Style	نمط فقرات جديد
+	Pivot:	المحور:
+	Rotate:	التدوير:
+	Artboard:	لوحة العمل:
+	Save for Office Documents	حفظ لمستندات Office
+	Transparent Background	خلفية شفافة
+	Preview is paused. Return to the document this dialog was opened for.	المعاينة متوقفة مؤقتًا. ارجع إلى المستند الذي فُتح له هذا الحوار.
+	Divide and Outline Will Remove Unpainted Artwork	«التقسيم والتحديد» سيزيل العمل الفني غير الملوّن
+	Precision:	الدقة:
+	Remove Redundant Points	أزل النقاط الزائدة
+	Built-in presets are read-only: New… starts an editable copy.	الإعدادات المسبقة المدمجة للقراءة فقط: «جديد…» يبدأ نسخة قابلة للتحرير.
+	Differences from {preset}:	الفروق عن {preset}:
+	PDF Presets	إعدادات PDF المسبقة
+	1 {unit} on the artboard stands for {real} {unit} in the scene.	{unit} واحد على لوحة العمل يمثل {real} {unit} في المشهد.
+	Define Grid can only change the document where it was opened.	«تعريف الشبكة» يغيّر فقط المستند الذي فُتح فيه.
+	Anchor Point of Perspective Artwork	نقطة إرساء العمل الفني المنظوري
+	Automatic Plane Positioning	وضع المستوى تلقائيًا
+	Intersection of Gridlines	تقاطع خطوط الشبكة
+	Perspective Grid Options	خيارات الشبكة المنظورية
+	Show Active Plane Widget	أظهر عنصر التحكم بالمستوى النشط
+	Widget Position:	موضع عنصر التحكم:
+	Horizontal Plane	المستوى الأفقي
+	Left Plane	المستوى الأيسر
+	Perspective Plane Options can only change the document where it was opened.	«خيارات المستوى المنظوري» تغيّر فقط المستند الذي فُتحت فيه.
+	Right Plane	المستوى الأيمن
+	The perspective plane is missing	المستوى المنظوري مفقود
+	Pixel Snapping Options	خيارات الالتصاق بالبكسل
+	These options take effect when View › Snap to Pixel is on.	تعمل هذه الخيارات عند تشغيل عرض › الالتصاق بالبكسل.
+	Click to place each file at 100%, or drag to size it; arrow keys switch files, Esc skips one.	انقر لوضع كل ملف بحجم 100%، أو اسحب لتحديد حجمه؛ ومفاتيح الأسهم تبدّل الملفات، وEsc يتخطى واحدًا.
+	Files	الملفات
+	Images: link to the file instead of only embedding it.	الصور: اربطها بالملف بدل تضمينها فقط.
+	Keep a link to an image file instead of only embedding it	احتفظ برابط لملف الصورة بدل تضمينها فقط
+	Off: an editable copy of its art, embedded in this document.	إيقاف: نسخة قابلة للتحرير من فنه، مضمّنة في هذا المستند.
+	On: one locked object showing the document, updated when it changes.	تشغيل: كائن واحد مقفل يعرض المستند، ويُحدَّث عند تغيّره.
+	VectorCraft documents: one locked object, updated when the file changes.	مستندات VectorCraft: كائن واحد مقفل، يُحدَّث عند تغيّر الملف.
+	Applies when the linked file is relinked or updated.	يُطبّق عندما يُعاد ربط الملف المرتبط أو يُحدَّث.
+	Clip to Bounding Box	اقتص إلى الإطار المحيط
+	Placement Options	خيارات الوضع
+	Placement Options can only change the document where it was opened.	«خيارات الوضع» تغيّر فقط المستند الذي فُتحت فيه.
+	Automation asked to install this plug-in. To install it, choose Object › Plug-ins › Install Plug-in… yourself.	طلبت الأتمتة تثبيت هذا الملحق. لتثبيته، اختر كائن › الملحقات › تثبيت ملحق… بنفسك.
+	Install Plug-in	ثبّت الملحق
+	It may take minutes, so it runs in the background, where you can cancel it.	قد يستغرق دقائق، لذا يعمل في الخلفية حيث يمكنك إلغاؤه.
+	The drawing was closed while its export options were open	أُغلق الرسم بينما كانت خيارات تصديره مفتوحة
+	The drawing was reverted while its export options were open	أُعيد الرسم إلى نسخته السابقة بينما كانت خيارات تصديره مفتوحة
+	A new preset starting from the selected one	إعداد مسبق جديد يبدأ من المحدد
+	A saved copy of the selected preset	نسخة محفوظة من الإعداد المسبق المحدد
+	Save the selected preset to a file	احفظ الإعداد المسبق المحدد في ملف
+	Finish the active edit first.	أنهِ التعديل النشط أولًا.
+	Print Presets	إعدادات الطباعة المسبقة
+	[Default] is protected: New… starts an editable copy.	[الافتراضي] محمي: «جديد…» يبدأ نسخة قابلة للتحرير.
+	Paste Profile Mismatch	تعارض ملف التعريف عند اللصق
+	The drawing dragged from was reverted.	أُعيد الرسم الذي سُحب منه إلى نسخته السابقة.
+	The pasted colors come from a document whose {model} profile is “{from}”; this document's is “{to}”.	الألوان الملصقة تأتي من مستند ملف تعريف {model} فيه «{from}»؛ وهذا المستند «{to}».
+	Device to Simulate:	الجهاز للمحاكاة:
+	Load…	تحميل…
+	Preserve RGB Numbers	احتفظ بأرقام RGB
+	Simulate Black Ink	حاكِ الحبر الأسود
+	Simulate Paper Color	حاكِ لون الورق
+	There is no window to show Proof Setup in.	لا نافذة لعرض «إعداد المعاينة» فيها.
+	Convert Layers to Objects	حوّل الطبقات إلى كائنات
+	Flatten Layers to a Single Image	سوِّ الطبقات في صورة واحدة
+	Import Hidden Layers	استورد الطبقات المخفية
+	Import Slices	استورد الشرائح
+	PSD Import Options	خيارات استيراد PSD
+	Place PSD	ضع PSD
+	Flat Image	صورة مسطحة
+	Include Hidden Layers	ضمّن الطبقات المخفية
+	Maximum Editability	أقصى قابلية للتحرير
+	Write Layers	اكتب الطبقات
+	Open the original drawing to continue with Recolor with Preset.	افتح الرسم الأصلي للمتابعة مع «إعادة التلوين بإعداد مسبق».
+	All Instances	كل النسخ
+	Each Link Separately	كل رابط على حدة
+	Missing Links from This Folder	الروابط المفقودة من هذا المجلد
+	Relink can only change links in the document where it was opened.	«إعادة الربط» تغيّر الروابط فقط في المستند الذي فُتحت فيه.
+	Selected Instances	النسخ المحددة
+	One of the artboards being renamed no longer exists.	إحدى لوحات العمل التي تُعاد تسميتها لم تعد موجودة.
+	The artboards being renamed could not be found.	تعذّر العثور على لوحات العمل التي تُعاد تسميتها.
+	The document was reverted. Reopen the dialog to rename artboards.	أُعيد المستند. أعد فتح الحوار لإعادة تسمية لوحات العمل.
+	Drag a light to move it. The arrow keys move the focused light; Shift steps 15°.	اسحب ضوءًا لتحريكه. ومفاتيح الأسهم تحرّك الضوء المركّز عليه؛ وShift يحرّكه 15°.
+	Move Light to Back	حرّك الضوء إلى الخلف
+	Move Light to Front	حرّك الضوء إلى الأمام
+	Save Brush Library	حفظ مكتبة الفرش
+	Selected Brushes Only	الفرش المحددة فقط
+	A File…	ملف…
+	Return to the original drawing to save its library	ارجع إلى الرسم الأصلي لحفظ مكتبته
+	Save To:	احفظ في:
+	User Defined Libraries	مكتبات معرّفة من المستخدم
+	Save Graphic Style Library	حفظ مكتبة أنماط الرسم
+	Selected Styles Only	الأنماط المحددة فقط
+	GPL palettes keep solid colours only, as RGB.	لوحات GPL تحفظ الألوان الصلبة فقط، بصيغة RGB.
+	Save Swatch Library	حفظ مكتبة البطاقات
+	Swatch exchange files keep solid colors only.	ملفات تبادل البطاقات تحفظ الألوان الصلبة فقط.
+	Save Symbol Library	حفظ مكتبة الرموز
+	Selected Symbols Only	الرموز المحددة فقط
+	Saved names can only be edited in the document this dialog was opened for.	الأسماء المحفوظة تُحرَّر فقط في المستند الذي فُتح له هذا الحوار.
+	The document was reverted. Reopen the dialog to edit saved names.	أُعيد المستند. أعد فتح الحوار لتحرير الأسماء المحفوظة.
+	Value	القيمة
+	The slice selection changed while the dialog was open.	تغيّر تحديد الشرائح بينما كان الحوار مفتوحًا.
+	Lab Spot Colors:	ألوان Lab الخاصة:
+	Spot Colors	الألوان الخاصة
+	Apply SVG Filter…	طبّق مرشح SVG…
+	Reopen Apply SVG Filter after reverting the drawing	أعد فتح «تطبيق مرشح SVG» بعد إعادة الرسم
+	Return to the original drawing to edit its SVG filters	ارجع إلى الرسم الأصلي لتحرير مرشحات SVG
+	Select an SVG filter	اختر مرشح SVG
+	Conflict {n} of {count}	التعارض {n} من {count}
+	Pasted	ملصق
+	Swatch Conflict	تعارض بطاقات الألوان
+	This document already has a swatch named “{name}” with another color.	هذا المستند فيه بطاقة باسم «{name}» بلون آخر.
+	Delete Instances	احذف النسخ
+	Delete the selected symbol?	أحذف الرمز المحدد؟
+	Delete the selected symbols?	أحذف الرموز المحددة؟
+	Expand Instances	وسّع النسخ
+	One or more of the symbols are in use and cannot be deleted until their instances are expanded or deleted.	واحد أو أكثر من الرموز مستخدم ولا يمكن حذفه حتى تُوسَّع نسخه أو تُحذف.
+	Left/Right:	يسار/يمين:
+	Tate-chu-yoko Settings	إعدادات Tate-chu-yoko
+	Tate-chu-yoko Settings can only change the document where it was opened.	«إعدادات Tate-chu-yoko» تغيّر فقط المستند الذي فُتحت فيه.
+	Up/Down:	أعلى/أسفل:
+	Line Endings:	نهايات الأسطر:
+	Select the original artwork to export it, or reopen Text Export Options.	حدد العمل الفني الأصلي لتصديره، أو أعد فتح «خيارات تصدير النص».
+	Text Export Options	خيارات تصدير النص
+	Drag rings to rotate. Shift snaps to 15°.	اسحب الحلقات للتدوير. وShift يثبّت على 15°.
+	Drag the light, or its rings. Shift snaps to 15°.	اسحب الضوء أو حلقاته. وShift يثبّت على 15°.
+	Drag values or labels. Double-click a value to type.	اسحب القيم أو التسميات. وانقر قيمة نقرًا مزدوجًا لكتابتها.
+	Join to Open Path Ends	صِل بأطراف المسارات المفتوحة
+	Snap Where the Arc Continues a Path	التصق حيث يتابع القوس مسارًا
+	Third Point Sets Direction	النقطة الثالثة تحدد الاتجاه
+	Tile Edge Color	لون حافة البلاطة
+	Replace the saved presets that have these names?	أستبدل الإعدادات المسبقة المحفوظة بهذه الأسماء؟
+	Drag a face, an edge or the ring to rotate. Shift turns about one screen axis.	اسحب وجهًا أو حرفًا أو الحلقة للتدوير. وShift يدير حول محور شاشة واحد.
+	Track cube	مكعب التتبع
+	Copy (make a transformed copy)	نسخ (اصنع نسخة محوّلة)
+	Return to the original drawing to apply the transform	ارجع إلى الرسم الأصلي لتطبيق التحويل
+	Uniform	منتظم
+	Variation	التغيّر
+	Cap Height	ارتفاع الحرف الكبير
+	Em Box	مربع Em
+	ICF Box	مربع ICF
+	Max Ascender	أقصى صاعد
+	Max Ascent/Descent	أقصى صعود/هبوط
+	Sample	عينة
 
