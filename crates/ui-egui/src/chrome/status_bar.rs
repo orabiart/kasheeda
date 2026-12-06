@@ -291,7 +291,13 @@ fn show_navigation(p: &mut Navigation<'_>, ui: &mut Ui) {
             p.picked.send(NavigationPick::Artboard(json!(to)));
         }
     }
-    let boards: Vec<Entry<usize>> = p.artboards.iter().enumerate().map(|(i, a)| Entry::new(i, format!("{}  {}", i + 1, a.name))).collect();
+    // A default artboard is named "Artboard 1" by the engine; the navigator shows that name in the interface language.
+    let boards: Vec<Entry<usize>> = p
+        .artboards
+        .iter()
+        .enumerate()
+        .map(|(i, a)| Entry::new(i, format!("{}  {}", i + 1, crate::i18n::numbered_label(p.lang, &a.name))))
+        .collect();
     let mut go = None;
     Field::new(tl!("Artboard")).side(SideLabel::new().kind(LabelKind::Hidden)).show(ui, |ui, _| {
         // With no document the navigator shows a dash, as the info readout does.
