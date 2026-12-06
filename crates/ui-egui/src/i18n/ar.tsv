@@ -1282,9 +1282,77 @@
 	Tracing	التتبع
 	Automation	الأتمتة
 	Touch	اللمس
-	Click	اضغط
+	Click	انقر
 	Drag	اسحب
-	Click or drag	اضغط أو اسحب
+	Click or drag	انقر أو اسحب
 	 the object to select  |  	 الكائن لتحديده  |  
 	 to select multiple objects  |  	 لتحديد عدة كائنات  |  
 	 the object to duplicate	 الكائن لاستنساخه
+
+# The hint bar's words for every tool.
+	Click again	انقر مرة أخرى
+	Click the first point	انقر على النقطة الأولى
+	Double-click	انقر نقرًا مزدوجًا
+	Hold	استمر بالضغط
+	Drag a handle	اسحب المقبض
+	Click an anchor point	انقر على نقطة ارتكاز
+	 out from a highlighted edge to place its dimension  |  	 للخارج من حافة مبرزة لوضع القياس  |  
+	 two points, then move and click to place an aligned, horizontal or vertical dimension  |  	 نقطتين، ثم حرّك وانقر لوضع قياس محاذٍ أو أفقي أو رأسي  |  
+	 a path, then move and click to place its overall width or height  |  	 مسارًا، ثم حرّك وانقر لوضع عرضه أو ارتفاعه الكلي  |  
+	 cancels  |  Double-click the tool for options	 يلغي  |  انقر نقرًا مزدوجًا على الأداة للخيارات
+	 an anchor or path segment to select it  |  	 نقطة ارتكاز أو مقطع مسار لتحديده  |  
+	 to move  |  	 للتحريك  |  
+	 to add	 للإضافة
+	 an object in a group to select it  |  	 كائنًا داخل مجموعة لتحديده  |  
+	 to add the group it is in  |  	 لإضافة المجموعة التي ينتمي إليها  |  
+	 to add a corner point  |  	 لإضافة نقطة زاوية  |  
+	 to add a smooth point  |  	 لإضافة نقطة ناعمة  |  
+	 to close  |  	 للإغلاق  |  
+	 to finish	 للإنهاء
+	 to add smooth points  |  	 لإضافة نقاط ناعمة  |  
+	 to toggle corner  |  	 لتبديل الزاوية  |  
+	 to create point type  |  	 لإنشاء نص نقطي  |  
+	 to create area type  |  	 لإنشاء نص مساحي  |  
+	 to exit editing	 للخروج من التحرير
+	 to draw  |  	 للرسم  |  
+	 to constrain proportions  |  	 لتقييد النسب  |  
+	 from center  |  	 من المركز  |  
+	 for exact size	 لحجم دقيق
+	 to set the reference point  |  	 لتعيين نقطة المرجع  |  
+	 to transform  |  	 للتحويل  |  
+	 for exact values	 لقيم دقيقة
+	 to pan the view	 لتحريك العرض
+	 to zoom in  |  	 للتكبير  |  
+	 to zoom out  |  	 للتصغير  |  
+	 to zoom into an area	 للتكبير على منطقة
+	 right or left to zoom in or out  |  	 يمينًا أو يسارًا للتكبير أو التصغير  |  
+	 to keep zooming	 لمواصلة التكبير
+	 an object to copy its attributes  |  	 كائنًا لنسخ سماته  |  
+	 to apply the selection's to it  |  	 لتطبيق سمات التحديد عليه  |  
+	 to sample a color	 لأخذ عينة لون
+	 across a selected object to set the gradient direction	 عبر كائن محدد لتعيين اتجاه التدرج
+	 to select an artboard  |  	 لتحديد لوحة عمل  |  
+	 on the canvas to create one (	 على لوحة الرسم لإنشاء واحدة (
+	 selects several, or draws one inside an artboard)	 يحدد عدة، أو يرسم واحدة داخل لوحة عمل)
+	 a stroke to add a width point  |  	 حدًا لإضافة نقطة عرض  |  
+	 to change one side  |  	 لتغيير جانب واحد  |  
+	 to select more points  |  	 لتحديد نقاط أخرى  |  
+	 a point to edit it  |  	 نقطة لتحريرها  |  
+	 to remove points	 لإزالة النقاط
+	 the art to add a pin  |  	 العمل الفني لإضافة دبوس  |  
+	 to select more pins  |  	 لتحديد دبابيس أخرى  |  
+	 a pin to warp  |  	 دبوسًا لتشويهه  |  
+	 near a selected pin to rotate  |  	 قرب دبوس محدد للتدوير  |  
+	 to remove pins	 لإزالة الدبابيس
+	 across paths to push them along  |  	 عبر المسارات لدفعها  |  
+	 to size the brush (	 لتحديد حجم الفرشاة (
+	 keeps its proportions)	 يحافظ على نسبها)
+	 over paths, and hold still to keep going  |  	 فوق المسارات، وابقَ ثابتًا للمواصلة  |  
+	 over paths to roughen their outlines  |  	 فوق المسارات لتخشين حدودها  |  
+	 to move in perspective  |  	 للتحريك في المنظور  |  
+	 to copy  |  	 للنسخ  |  
+	 while dragging to move perpendicular to the plane  |  	 أثناء السحب للتحريك عموديًا على المستوى  |  
+	 to scale in perspective	 للتحجيم في المنظور
+	 an object, then another to blend them  |  	 كائنًا، ثم آخر لدمجهما  |  
+	 to blend from it  |  	 للدمج منه  |  
+	 to set spacing and orientation	 لتعيين التباعد والاتجاه
