@@ -109,19 +109,21 @@ pub fn deserialize_current_set<'de, D: Deserializer<'de>>(d: D) -> Result<Option
 
 /// Built-in actions (our own, handy defaults).
 pub fn default_sets() -> ActionsFile {
-    let set = "Default Actions";
+    // The names go through `tl!`, so the built-in set and its actions read in the UI language. A
+    // name the user renames or a recorded one is data and stays as typed.
+    let set = tl!("Default Actions");
     let action = |name: &str, steps: Vec<(&str, Value)>| Action {
         set: Some(set.to_string()),
         ..Action::new(name, steps.into_iter().map(|(command, params)| ActionStep::new(command, params)).collect())
     };
     ActionsFile::new(
         vec![
-            action("Duplicate and Offset 10 pt", vec![("object.move", json!({"dx": 10, "dy": 10, "copy": true}))]),
-            action("Unite and Simplify", vec![("object.pathfinder.unite", json!({})), ("object.path.simplify", json!({"tolerance": 0.5}))]),
-            action("Center on Artboard", vec![("object.align", json!({"horizontal": "center", "vertical": "center", "to": "artboard"}))]),
-            action("Outline Text", vec![("type.createOutlines", json!({}))]),
-            action("Rotate 90° CW", vec![("object.rotate", json!({"angle": -90}))]),
-            action("Reflect Horizontal", vec![("object.reflect", json!({"axis": "vertical", "basis": "box"}))]),
+            action(tl!("Duplicate and Offset 10 pt"), vec![("object.move", json!({"dx": 10, "dy": 10, "copy": true}))]),
+            action(tl!("Unite and Simplify"), vec![("object.pathfinder.unite", json!({})), ("object.path.simplify", json!({"tolerance": 0.5}))]),
+            action(tl!("Center on Artboard"), vec![("object.align", json!({"horizontal": "center", "vertical": "center", "to": "artboard"}))]),
+            action(tl!("Outline Text"), vec![("type.createOutlines", json!({}))]),
+            action(tl!("Rotate 90° CW"), vec![("object.rotate", json!({"angle": -90}))]),
+            action(tl!("Reflect Horizontal"), vec![("object.reflect", json!({"axis": "vertical", "basis": "box"}))]),
         ],
         vec![],
     )
