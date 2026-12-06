@@ -1210,6 +1210,56 @@ fn untranslated_report() {
     println!("{out}");
 }
 
+/// Every string the Arabic interface shows in English because no row covers it: the menus' labels,
+/// the `tl!` literals, undo step names, effect names, status and error messages, the labels drawn
+/// where a widget has no translation hook, and the default swatch names. Never fails (a missing row
+/// shows English); it writes the list to `ar-missing.txt` in `KASHEEDA_SHOT_DIR` and prints it, so
+/// a translation pass can work from the code's own scan instead of a picture.
+#[test]
+fn arabic_untranslated_report() {
+    use std::collections::BTreeSet;
+    let ar = lang("ar");
+    let catalog = shared();
+    let mut out = String::new();
+    let mut add = |out: &mut String, what: &str, missing: BTreeSet<String>| {
+        out.push_str(&format!("{what} ({}):\n", missing.len()));
+        for m in &missing {
+            out.push_str(&format!("  {}\n", m.replace('\n', "\\n")));
+        }
+        out.push('\n');
+    };
+    add(&mut out, "menu strings", crate::menus::menu_strings().iter().filter(|s| !has(ar, s)).cloned().collect());
+    add(&mut out, "tl! strings", tl_literals().iter().filter(|s| !has(ar, s)).cloned().collect());
+    let scan = undo_scan();
+    add(&mut out, "undo labels", scan.labels.iter().filter(|s| crate::panels::history::step_name(ar, s).is_none()).cloned().collect());
+    add(&mut out, "undo label templates", scan.templates.iter().filter(|t| !has(ar, t)).cloned().collect());
+    let effects: BTreeSet<String> = vectorcraft_effects::effect_catalog()
+        .iter()
+        .map(|e| e.id)
+        .filter(|id| !crate::i18n::has_effect_name(ar, id))
+        .map(str::to_string)
+        .collect();
+    add(&mut out, "effect names", effects);
+    let messages = reported_messages();
+    add(&mut out, "messages", messages.iter().filter(|m| !has_message_row(&catalog, ar, m)).cloned().collect());
+    let render_site: BTreeSet<String> =
+        RENDER_SITE_ROWS.iter().filter(|(ctx, src)| catalog.get(ar, ctx, src).is_none()).map(|(ctx, src)| format!("{ctx}: {src}")).collect();
+    add(&mut out, "render-site labels", render_site);
+    let (swatches, groups) = vectorcraft_color::default_swatches(vectorcraft_color::cms::Model::Rgb);
+    let swatch_names: BTreeSet<String> = swatches
+        .iter()
+        .map(|s| s.name.clone())
+        .chain(groups.iter().flat_map(|g| std::iter::once(g.name.clone()).chain(g.swatches.iter().map(|s| s.name.clone()))))
+        .chain([vectorcraft_color::swatch::REGISTRATION.to_string()])
+        .filter(|n| !n.starts_with("K="))
+        .collect();
+    add(&mut out, "swatch names", swatch_names.iter().filter(|n| catalog.get(ar, "swatch", n).is_none()).cloned().collect());
+    println!("{out}");
+    if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+        std::fs::write(format!("{dir}/ar-missing.txt"), &out).expect("write the Arabic report");
+    }
+}
+
 /// The status and error messages [`untranslated_report`] checks: the message literals of
 /// [`MESSAGE_CRATES`] and the phrases a parameter schema's error builds at run time
 /// ([`SCHEMA_PHRASES`]), which no literal holds.
