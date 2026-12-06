@@ -1383,4 +1383,828 @@
 	Web 1920×1080	ويب 1920×1080
 	Phone 390×844	هاتف 390×844
 	Social Square Post 1080×1080	منشور مربع للسوشيال ميديا 1080×1080
+	Absolute	مطلق
+	Bottom Left	أسفل يسار
+	Bottom Left Corner	الركن السفلي الأيسر
+	Bottom Right	أسفل يمين
+	Bottom Right Corner	الركن السفلي الأيمن
+	Color Mixer (Shift-click the chip)	خالط الألوان (Shift+نقرة على الرقاقة)
+	Corner options	خيارات الأركان
+	Default Fill and Stroke	التعبئة والحد الافتراضيان
+	Fill: click for swatches, Shift-click for the color mixer	التعبئة: انقر لبطاقات الألوان، وShift+نقرة لخالط الألوان
+	Radius	نصف القطر
+	Recent Colors	الألوان الأخيرة
+	Relative	نسبي
+	Rounding	الاستدارة
+	Single Corner Radius	نصف قطر ركن واحد
+	Stroke: click for swatches, Shift-click for the color mixer	الحد: انقر لبطاقات الألوان، وShift+نقرة لخالط الألوان
+	Swap Fill and Stroke	بدّل التعبئة والحد
+	This panel is on the roadmap (see the parity plan).	هذه اللوحة على خريطة الطريق (انظر خطة المطابقة).
+	Top Left	أعلى يسار
+	Top Left Corner	الركن العلوي الأيسر
+	Top Right	أعلى يمين
+	Top Right Corner	الركن العلوي الأيمن
+	Select Object: {note}	تحديد كائن: {note}
+	Select Path	تحديد المسار
+	Select an action to play	اختر إجراءً لتشغيله
+	Stop: {message}	إيقاف: {message}
+	Align Objects:	محاذاة الكائنات:
+	Align To	المحاذاة إلى
+	Align To:	المحاذاة إلى:
+	Align to Glyph Bounds	المحاذاة إلى حدود الحروف
+	Align to Key Anchor	المحاذاة إلى المرساة الأساسية
+	Area Text	نص مساحي
+	Cancel Key Object	إلغاء الكائن الأساسي
+	Distribute Objects:	توزيع الكائنات:
+	Distribute Spacing	توزيع المسافات
+	Distribute Spacing:	توزيع المسافات:
+	Point Text	نص نقطي
+	Use Preview Bounds	استخدم حدود المعاينة
+	Artboard Options…	خيارات لوحة العمل…
+	Delete Artboards	حذف لوحات العمل
+	Delete Empty Artboards	حذف لوحات العمل الفارغة
+	Duplicate Artboards	تكرار لوحات العمل
+	Move Artwork with Artboard	نقل العمل الفني مع لوحة العمل
+	Open a document to see its artboards.	افتح مستندًا لعرض لوحات عمله.
+	Rearrange All Artboards	إعادة ترتيب كل لوحات العمل
+	Rearrange…	إعادة ترتيب…
+	Scale Artwork with Artboard	تحجيم العمل الفني مع لوحة العمل
+	Add Selected Artwork (Alt: as one asset)	أضف العمل الفني المحدد (Alt: كأصل واحد)
+	Add Selected Artwork as Multiple Assets	أضف العمل الفني المحدد كأصول متعددة
+	Add Selected Artwork as One Asset	أضف العمل الفني المحدد كأصل واحد
+	Apply a saved preset first	طبّق إعدادًا مسبقًا محفوظًا أولًا
+	Assets	الأصول
+	Double-click to rename	انقر نقرًا مزدوجًا لإعادة التسمية
+	Drag art here, or select it and click +. Hold Alt for one asset of several objects.	اسحب العمل الفني إلى هنا، أو حدده وانقر +. اضغط Alt لصنع أصل واحد من عدة كائنات.
+	Export Asset…	تصدير الأصل…
+	Export Settings	إعدادات التصدير
+	Export the selected assets (else all of them)	صدّر الأصول المحددة (وإلا فكلها)
+	Export {count} Assets…	تصدير {count} أصول…
+	Export {count} Selected	تصدير {count} محدد
+	No assets	لا أصول
+	Remove Asset	إزالة الأصل
+	Remove Selected Assets	إزالة الأصول المحددة
+	Remove {count} Assets	إزالة {count} أصول
+	Select Artwork on Canvas	حدد العمل الفني على لوحة الرسم
+	Browser	المتصفح
+	Don't Show Center	لا تُظهر المركز
+	Fill Rule	قاعدة التعبئة
+	Hide Note	إخفاء الملاحظة
+	Image Map:	خريطة الصورة:
+	Note:	الملاحظة:
+	Open the URL in the web browser	افتح العنوان في متصفح الويب
+	Overprint Fill	تعبئة فوقية
+	Overprint Stroke	حد فوقي
+	Reverse Path Direction Off	عكس اتجاه المسار: إيقاف
+	Reverse Path Direction On	عكس اتجاه المسار: تشغيل
+	Show Center	أظهر المركز
+	Show Note	أظهر الملاحظة
+	URL:	العنوان:
+	Use Even-Odd Fill Rule	استخدم قاعدة التعبئة الزوجية-الفردية
+	Use Non-Zero Winding Fill Rule	استخدم قاعدة التعبئة غير الصفرية
+	Align to Page	المحاذاة إلى الصفحة
+	Align to Path	المحاذاة إلى المسار
+	Always	دائمًا
+	Create Spine:	إنشاء العمود الفقري:
+	Direction:	الاتجاه:
+	Distance:	المسافة:
+	Ease In	تسارع في البداية
+	Ease In Out	تسارع في البداية والنهاية
+	Ease Out	تباطؤ في النهاية
+	Ease Out In	تباطؤ في البداية وتسارع في النهاية
+	Never	أبدًا
+	Orientation:	التوجيه:
+	Ramp:	المنحدر:
+	Shift:	الإزاحة:
+	Spacing:	التباعد:
+	Steps:	الخطوات:
+	Brush Options…	خيارات الفرشاة…
+	Delete Brush	حذف الفرشاة
+	Delete Brushes	حذف الفرش
+	Duplicate Brush	تكرار الفرشاة
+	Duplicate Brushes	تكرار الفرش
+	Expand Brush Strokes	توسيع حدود الفرشاة
+	New Brush	فرشاة جديدة
+	No brushes	لا فرش
+	Open Brush Library	فتح مكتبة الفرش
+	Remove Brush Stroke	إزالة حد الفرشاة
+	Save Brushes…	حفظ الفرش…
+	Select art and use New Brush to make one.	حدد عملًا فنيًا واستخدم «فرشاة جديدة» لصنع واحدة.
+	Show {kind} Brushes	عرض فرش {kind}
+	Standard Vertical Roman Alignment	محاذاة رومانية رأسية قياسية
+	Tate-chu-yoko	Tate-chu-yoko
+	Tate-chu-yoko Settings…	إعدادات Tate-chu-yoko…
+	Warichu	Warichu
+	Warichu Settings…	إعدادات Warichu…
+	Color Guide	دليل الألوان
+	Edit or Apply Colors	حرّر الألوان أو طبّقها
+	Limit colors to swatch library	اقصر الألوان على مكتبة البطاقات
+	Limit colors to swatch library: {name}	اقصر الألوان على مكتبة البطاقات: {name}
+	Save color group to Swatch panel	احفظ مجموعة الألوان في لوحة البطاقات
+	Save selected colors as swatches	احفظ الألوان المحددة كبطاقات
+	CMYK	CMYK
+	Color Themes	أنساق الألوان
+	Delete Theme	حذف النسق
+	Delete theme	حذف النسق
+	Edit Theme	تحرير النسق
+	Edit theme	تحرير النسق
+	HSB	HSB
+	Harmony wheel	عجلة التناغم
+	Lab	Lab
+	Make a theme on Create and save it.	اصنع نسقًا في «إنشاء» ثم احفظه.
+	My Themes	أنساقي
+	New theme from the current color	نسق جديد من اللون الحالي
+	No matches.	لا نتائج.
+	No saved themes	لا أنساق محفوظة
+	RGB	RGB
+	Rule:	القاعدة:
+	Save changes to {name}	حفظ التغييرات في {name}
+	Save theme to My Themes	احفظ النسق في «أنساقي»
+	Set the current fill or stroke to the selected color	اجعل التعبئة أو الحد الحالي باللون المحدد
+	Set the selected color to the current color	اجعل اللون المحدد هو اللون الحالي
+	Theme colors	ألوان النسق
+	Absolute Position	موضع مطلق
+	CSS Properties	خصائص CSS
+	CSS code	شيفرة CSS
+	Copy All Styles	نسخ كل الأنماط
+	Copy Selected Style	نسخ النمط المحدد
+	Export All…	تصدير الكل…
+	Export Selected CSS…	تصدير CSS المحدد…
+	Generate CSS	أنشئ CSS
+	Generate CSS: the whole document's CSS while nothing is selected	أنشئ CSS: شيفرة المستند كله عندما لا يكون هناك تحديد
+	No CSS	لا CSS
+	No selection	لا تحديد
+	Notes	ملاحظات
+	Rasterize Unsupported Art	حوّل العمل غير المدعوم إلى صورة نقطية
+	Select objects to see their CSS, or Generate CSS for the whole document.	حدد كائنات لعرض خصائص CSS لها، أو «أنشئ CSS» للمستند كله.
+	The selected objects have no CSS of their own (see below).	الكائنات المحددة ليس لها CSS خاص بها (انظر أدناه).
+	Units: {units}	الوحدات: {units}
+	Unnamed Objects	كائنات بلا اسم
+	Width and Height	العرض والارتفاع
+	Back	رجوع
+	Home	الرئيسية
+	Changed since the last Refresh.	تغيّر منذ آخر تحديث.
+	Click to zoom in, Alt-click to zoom out, drag to pan, double-click to fit	انقر للتقريب، وAlt+نقرة للتبعيد، واسحب للتحريك، وانقر نقرًا مزدوجًا للملاءمة
+	Flattener Preview	معاينة التسوية
+	Flattener options	خيارات التسوية
+	Highlight	إبراز
+	Open a document to preview its flattening.	افتح مستندًا لمعاينة تسويته.
+	Overprints	الطباعة الفوقية
+	Preview the document as it is now	عاين المستند كما هو الآن
+	Refresh	تحديث
+	Save Transparency Flattener Preset…	حفظ إعداد تسوية الشفافية المسبق…
+	Break Link to Graphic Style	افصل الربط بنمط الرسم
+	Delete Graphic Style (Alt-click: without asking)	حذف نمط الرسم (Alt+نقرة: دون سؤال)
+	Delete the graphic style “{name}”?	أحذف نمط الرسم «{name}»؟
+	Duplicate Graphic Style	تكرار نمط الرسم
+	Graphic Style Options…	خيارات نمط الرسم…
+	Graphic Styles	أنماط الرسم
+	New Graphic Style (Alt-click to name it)	نمط رسم جديد (Alt+نقرة لتسميته)
+	Objects using them keep their look but are no longer linked.	الكائنات التي تستخدمها تحتفظ بمظهرها لكنها لم تعد مرتبطة.
+	Open Graphic Style Library	فتح مكتبة أنماط الرسم
+	Open a document to see its graphic styles.	افتح مستندًا لعرض أنماط رسمه.
+	Select styled art and click New Graphic Style.	حدد عملًا منسقًا وانقر «نمط رسم جديد».
+	{percent}% opacity	عتامة {percent}%
+	Clear History	مسح السجل
+	Create New Document from Current State	أنشئ مستندًا جديدًا من الحالة الحالية
+	History Options…	خيارات السجل…
+	New Document from State	مستند جديد من الحالة
+	Open a document to see its history.	افتح مستندًا لعرض سجله.
+	Set History Limit…	حدّد حد السجل…
+	Step Backward	خطوة للخلف
+	Step Forward	خطوة للأمام
+	Step to This State	انتقل إلى هذه الحالة
+	That history state is no longer available.	حالة السجل هذه لم تعد متاحة.
+	Apply Alternate	طبّق البديل
+	Click to replace	انقر للاستبدال
+	Double-click to insert	انقر نقرًا مزدوجًا للإدراج
+	Double-click to insert {base} (U+{code}) instead: a presentation form does not join, the letter does.	انقر نقرًا مزدوجًا لإدراج {base} (U+{code}) بدلًا منه: الشكل العرضي لا يتصل، أما الحرف فيتصل.
+	Double-click to replace	انقر نقرًا مزدوجًا للاستبدال
+	Figures	الأرقام
+	Fractions	الكسور
+	Glyphs	الحروف
+	Insert Glyph	إدراج حرف
+	Inserted {base} (U+{code}) instead of a presentation form: the font joins it to its neighbors by position.	أُدرج {base} (U+{code}) بدلًا من الشكل العرضي: الخط يصله بجيرانه حسب موضعه.
+	Ligatures	الوصلات
+	No OpenType feature draws this glyph here, so it replaces the character's glyph and may not join its neighbors.	لا ميزة OpenType ترسم هذا الحرف هنا، لذا يستبدل حرف المحرف وقد لا يتصل بجيرانه.
+	No alternates for the selected character.	لا بدائل للمحرف المحدد.
+	No fonts are available.	لا خطوط متاحة.
+	Ornaments	الزخارف
+	Select a character with the Type tool to see its alternates.	حدد محرفًا بأداة النص لعرض بدائله.
+	Select one character with the Type tool first.	حدد محرفًا واحدًا بأداة النص أولًا.
+	Stylistic Alternates	البدائل الأسلوبية
+	Swash	زخرفي
+	The selected character's font is not available.	خط المحرف المحدد غير متاح.
+	Use the Selected Text's Font	استخدم خط النص المحدد
+	at the end of a word	في آخر الكلمة
+	at the start of a word	في أول الكلمة
+	glyph {id}	حرف {id}
+	in the middle of a word	في وسط الكلمة
+	standing alone	منفردًا
+	{glyph} belongs to {base} (U+{base_code}) {place}; your selection is {sel} (U+{code}).	{glyph} يخص {base} (U+{base_code}) {place}؛ وتحديدك هو {sel} (U+{code}).
+	{glyph} is a glyph of {font}, not of the font the selected text is set in ({text_font}).	{glyph} حرف من {font}، لا من خط النص المحدد ({text_font}).
+	{glyph} is not an alternate of {sel} (U+{code}) as it stands in its word.	{glyph} ليس بديلًا لـ{sel} (U+{code}) كما هو في كلمته.
+	Black and White	أبيض وأسود
+	Divider	الفاصل
+	Document Library	مكتبة المستند
+	Enhanced	محسّن
+	Full Tone	تدرج كامل
+	High Color	ألوان كثيرة
+	Limited	محدود
+	Low Color	ألوان قليلة
+	Outlines with Source Image	الحدود مع الصورة الأصلية
+	Paths: {paths}    Anchors: {anchors}    Colors: {colors}	المسارات: {paths}    المراسي: {anchors}    الألوان: {colors}
+	Press and hold to view the source image	اضغط باستمرار لعرض الصورة الأصلية
+	Reset to Default	أعد إلى الافتراضي
+	Select an image to trace	حدد صورة لتتبعها
+	Source Image	الصورة الأصلية
+	Split View	عرض مقسوم
+	Trace	تتبّع
+	Trace the image with the Default preset	تتبّع الصورة بالإعداد المسبق الافتراضي
+	Tracing Presets	إعدادات التتبع المسبقة
+	Tracing Result	نتيجة التتبع
+	Tracing Result with Outlines	نتيجة التتبع مع الحدود
+	Abutting	متلاصق
+	Auto Grouping	تجميع تلقائي
+	Colors:	الألوان:
+	Create:	إنشاء:
+	Eyedropper: click the source image to sample the ignored color	القطارة: انقر الصورة الأصلية لأخذ اللون المتجاهل
+	Fills	التعبئات
+	Grays	الرماديات
+	Ignore Color	تجاهل اللون
+	Library:	المكتبة:
+	Mode:	الوضع:
+	Noise	التشويش
+	Overlapping	متداخل
+	Palette:	اللوحة اللونية:
+	Shapes	الأشكال
+	Snap Curves To Lines	حوّل المنحنيات إلى خطوط مستقيمة
+	Strokes	الحدود
+	Threshold	العتبة
+	Tracing Settings	إعدادات التتبع
+	Size: {size}  Tracking: {tracking}	الحجم: {size}  التقارب: {tracking}
+	Select art of {row}	حدد عمل {row}
+	Target appearance: not targeted, additional appearance or transparency	استهداف المظهر: غير مستهدف، مظهر إضافي أو شفافية
+	Target appearance: not targeted, basic appearance	استهداف المظهر: غير مستهدف، مظهر أساسي
+	Target appearance: targeted, additional appearance or transparency	استهداف المظهر: مستهدف، مظهر إضافي أو شفافية
+	Target appearance: targeted, basic appearance	استهداف المظهر: مستهدف، مظهر أساسي
+	Target {row}	استهدف {row}
+	Back to skills	رجوع إلى المهارات
+	Finish tutorial	أنهِ الدرس
+	Finished	مكتمل
+	For you	لك
+	Get started	ابدأ
+	Next Up	التالي
+	Reset progress	صفّر التقدم
+	Short hands-on tutorials for the essential tools, grouped by skill. Choose a skill to see its tutorials.	دروس عملية قصيرة للأدوات الأساسية، مجمّعة حسب المهارة. اختر مهارة لعرض دروسها.
+	Show where this tool is	أظهر مكان هذه الأداة
+	Skills	المهارات
+	View more	عرض المزيد
+	You finished the last tutorial in this skill.	أنهيت آخر درس في هذه المهارة.
+	Locate Library…	حدّد موقع المكتبة…
+	Missing: {path}	مفقود: {path}
+	Next Library	المكتبة التالية
+	Previous Library	المكتبة السابقة
+	This library is empty.	هذه المكتبة فارغة.
+	Color Space	فضاء اللون
+	Copy Location	انسخ الموقع
+	Created	أُنشئ
+	Dimensions	الأبعاد
+	Effective PPI	الدقة الفعلية
+	File › Place… brings in an image, linked or embedded.	ملف › وضع… يجلب صورة، مرتبطة أو مضمّنة.
+	Format	الصيغة
+	Graph Design	تصميم الرسم البياني
+	Link	رابط
+	Link Info	معلومات الرابط
+	Linked	مرتبط
+	Missing	مفقود
+	Modified	عُدّل
+	Modified since it was read: {path}	عُدّل بعد قراءته: {path}
+	No images	لا صور
+	No matching images	لا صور مطابقة
+	Nothing matches the Show filter.	لا شيء يطابق مرشح العرض.
+	Page	الصفحة
+	Select an image to see its Link Info.	حدد صورة لعرض معلومات رابطها.
+	Show Link Info	أظهر معلومات الرابط
+	Status	الحالة
+	Transparent, or overlaps transparent objects: check its separations	شفافة أو تتداخل مع كائنات شفافة: تحقق من فصل ألوانها
+	Tolerance:	التفاوت:
+	Navigator	الملاح
+	Open a document to navigate it.	افتح مستندًا للتنقل فيه.
+	View Artboard Contents Only	اعرض محتويات لوحة العمل فقط
+	Contextual Alternates	البدائل السياقية
+	Discretionary Ligatures	الوصلات الاختيارية
+	Figure:	الأرقام:
+	H or V Style	نمط أفقي أو رأسي
+	Ligatures are off while the text is tracked.	الوصلات معطّلة ما دام النص متقاربًا.
+	Ordinals	الأعداد الترتيبية
+	Position:	الموضع:
+	Reset OpenType Features	صفّر ميزات OpenType
+	Roman Italics	مائل روماني
+	Select text to set its OpenType features.	حدد نصًا لضبط ميزات OpenType له.
+	Set {n}	المجموعة {n}
+	Standard Ligatures	الوصلات القياسية
+	Stylistic Sets	المجموعات الأسلوبية
+	Titling Alternates	بدائل العناوين
+	Turn Off	أوقف
+	Turn On	شغّل
+	Bunri-Kinshi	Bunri-Kinshi
+	Burasagari	Burasagari
+	GyomatsuYakumonoHankaku	GyomatsuYakumonoHankaku
+	GyomatsuYakumonoZenkaku	GyomatsuYakumonoZenkaku
+	Kinsoku Set	مجموعة Kinsoku
+	Kinsoku Shori Type	نوع Kinsoku Shori
+	Kurikaeshi Moji Shori	Kurikaeshi Moji Shori
+	Mojikumi Set	مجموعة Mojikumi
+	YakumonoHankaku	YakumonoHankaku
+	YakumonoZenkaku	YakumonoZenkaku
+	Expand Compound Shape	وسّع الشكل المركّب
+	Pathfinders:	أدوات دمج المسارات:
+	Select two or more objects, or a group	حدد كائنين أو أكثر، أو مجموعة
+	Shape Modes:	أنماط الأشكال:
+	Trap…	المصيدة…
+	Brick Offset:	إزاحة الطوب:
+	Copies:	النسخ:
+	Dim Copies to:	عتّم النسخ إلى:
+	H Spacing:	التباعد الأفقي:
+	Height:	الارتفاع:
+	Move Tile with Art	حرّك البلاطة مع العمل الفني
+	Open a document to edit its patterns.	افتح مستندًا لتحرير أنماطه المتكررة.
+	Overlap:	التداخل:
+	Pattern Options	خيارات النمط المتكرر
+	Pattern options are available in pattern editing mode.	خيارات النمط متاحة في وضع تحرير الأنماط.
+	Select art and choose Object › Pattern › Make.	حدد عملًا فنيًا واختر كائن › نمط متكرر › إنشاء.
+	Show Swatch Bounds	أظهر حدود البطاقة
+	Show Tile Edge	أظهر حافة البلاطة
+	Size Tile to Art	اجعل البلاطة بحجم العمل الفني
+	Tile Type:	نوع البلاطة:
+	V Spacing:	التباعد الرأسي:
+	Width:	العرض:
+	Active Artboard Only	لوحة العمل النشطة فقط
+	Checks update after edits. Linked files are rechecked every two seconds.	تتحدث الفحوص بعد التعديلات. تُفحص الملفات المرتبطة كل ثانيتين.
+	Findings	النتائج
+	Fonts	الخطوط
+	Image Resolution	دقة الصور
+	Image resolution is below the minimum	دقة الصورة أقل من الحد الأدنى
+	Linked Files	الملفات المرتبطة
+	Linked file changed; update it before delivery	تغيّر الملف المرتبط؛ حدّثه قبل التسليم
+	Linked file is missing	الملف المرتبط مفقود
+	Minimum PPI:	أدنى دقة:
+	Missing font style; closest style will be used	نمط الخط مفقود؛ سيُستخدم أقرب نمط
+	Missing font; fallback will be used	الخط مفقود؛ سيُستخدم خط بديل
+	Needs attention	يحتاج انتباهًا
+	Not checked	لم يُفحص
+	Open a document to check it before delivery.	افتح مستندًا لفحصه قبل التسليم.
+	Output:	الإخراج:
+	Passed	اجتاز
+	Preflight Options	خيارات الفحص المسبق
+	Preflight could not complete	لم يكتمل الفحص المسبق
+	Preflight updates when the edit finishes.	يتحدث الفحص المسبق عند انتهاء التعديل.
+	Production Preflight	فحص الإنتاج المسبق
+	Recheck	أعد الفحص
+	Relink…	أعد الربط…
+	Resolution inside resource art or placed documents is not checked.	الدقة داخل الأعمال المضمّنة أو المستندات الموضوعة لا تُفحص.
+	Screen	الشاشة
+	Select and Zoom	حدد وقرّب
+	Some affected artwork could not be selected. Unlock it or its artboard, or leave isolation mode, then try again.	تعذّر تحديد بعض الأعمال المتأثرة. أزل قفلها أو قفل لوحة عملها، أو اخرج من وضع العزل، ثم حاول مجددًا.
+	Text Overflow	فيضان النص
+	Text past the frame will be left out	النص الذي يتجاوز الإطار سيُستبعد
+	These checks do not certify an exported file.	هذه الفحوص لا تعتمد ملفًا مصدَّرًا.
+	Update Link	حدّث الرابط
+	Find Matching Fonts	ابحث عن خطوط مطابقة
+	Find more font matches	ابحث عن مزيد من الخطوط المطابقة
+	Matching fonts	الخطوط المطابقة
+	No font matches the selected shapes.	لا خط يطابق الأشكال المحددة.
+	Select outlined text, then Find Matching Fonts.	حدد نصًا محوّلًا إلى مسارات، ثم «ابحث عن خطوط مطابقة».
+	Shapes past the first 2,048, or more than 16 groups deep, were not compared.	الأشكال بعد أول 2,048، أو الأعمق من 16 مجموعة، لم تُقارن.
+	Type your text to preview	اكتب نصك للمعاينة
+	Copy All	نسخ الكل
+	Copy Selected	نسخ المحدد
+	Ended at a host limit	انتهى عند حد المضيف
+	Ended at a limit	انتهى عند حد
+	Ended by an internal fault	انتهى بخلل داخلي
+	Ended with an error	انتهى بخطأ
+	Out of fuel	نفد الرصيد
+	Script Console	طرفية النصوص البرمجية
+	Stopped	متوقف
+	slowest: {commands}	الأبطأ: {commands}
+	time unavailable	الوقت غير متاح
+	{dropped}, {cut}	{dropped}، {cut}
+	{ms} ms	{ms} م.ث
+	{time}, {calls}	{time}، {calls}
+	Ask When Opening	اسأل عند الفتح
+	Ask When Pasting	اسأل عند اللصق
+	Assign:	إسناد:
+	CMYK Policy:	سياسة CMYK:
+	Color Settings	إعدادات الألوان
+	Convert to Working Space	حوّل إلى فضاء العمل
+	Don't Color Manage This Document	لا تُدِر ألوان هذا المستند
+	Gamut Check	فحص النطاق اللوني
+	Intent:	الغرض:
+	Load Profile…	تحميل ملف تعريف…
+	Loading color profiles requires a desktop file picker.	تحميل ملفات تعريف الألوان يحتاج منتقي ملفات سطح المكتب.
+	Missing Profiles:	ملفات التعريف المفقودة:
+	No document open.	لا مستند مفتوح.
+	Overprint Preview (separations)	معاينة الطباعة الفوقية (الفصل)
+	Plates	الألواح
+	Preserve Embedded Profiles	احتفظ بملفات التعريف المضمّنة
+	Preserve Numbers	احتفظ بالأرقام
+	Profile Mismatches:	تعارض ملفات التعريف:
+	Profile:	ملف التعريف:
+	RGB Policy:	سياسة RGB:
+	Separations Preview	معاينة فصل الألوان
+	Show All Plates	أظهر كل الألواح
+	Show all plates	أظهر كل الألواح
+	Show/hide plate (Alt-click: only this plate; Alt-click again: all plates)	أظهر/أخفِ اللوح (Alt+نقرة: هذا اللوح وحده؛ Alt+نقرة مرة أخرى: كل الألواح)
+	Simulate Paper	حاكِ الورق
+	Use Black Point Compensation	استخدم تعويض النقطة السوداء
+	Working CMYK: {name}	CMYK العامل: {name}
+	Working RGB: {name}	RGB العامل: {name}
+	{name} (spot)	{name} (لون خاص)
+	Events	الأحداث
+	Link JavaScript Files…	اربط ملفات JavaScript…
+	Remove Selected Entry	أزل المدخل المحدد
+	Removed SVG event {event}	أُزيل حدث SVG ‏{event}
+	Break Link to Symbol	افصل الربط بالرمز
+	Delete Symbol	حذف الرمز
+	Edit Symbol	تحرير الرمز
+	New Symbol	رمز جديد
+	No symbols in this document	لا رموز في هذا المستند
+	No unused symbols	لا رموز غير مستخدمة
+	Open Symbol Library	فتح مكتبة الرموز
+	Place Symbol Instance	ضع نسخة من الرمز
+	Replace:	استبدل:
+	Reset Transformation	صفّر التحويل
+	Select art and click New Symbol to make one.	حدد عملًا فنيًا وانقر «رمز جديد» لصنع واحد.
+	Symbol Options	خيارات الرمز
+	{w} × {h} pt	{w} × {h} pt
+	Above Text	فوق النص
+	Align On:	المحاذاة على:
+	Bottom-Justified Tab	علامة جدولة سفلية
+	Center-Justified Tab	علامة جدولة وسطية
+	Clear All Tabs	امسح كل علامات الجدولة
+	Click to add a tab stop, drag to move it, drag it off the ruler to delete it	انقر لإضافة علامة جدولة، واسحبها لتحريكها، واسحبها خارج المسطرة لحذفها
+	Decimal-Justified Tab	علامة جدولة عشرية
+	Delete Tab	حذف علامة الجدولة
+	First-line Left Indent	إزاحة السطر الأول من اليسار
+	Leader:	الخط الدليلي:
+	Left Indent	إزاحة من اليسار
+	Left-Justified Tab	علامة جدولة يسارية
+	Position Panel Above Text	ضع اللوحة فوق النص
+	Repeat Tab	علامة جدولة متكررة
+	Right-Justified Tab	علامة جدولة يمنية
+	Select a text object to set its tab stops.	حدد كائن نص لضبط علامات جدولته.
+	Tabs	علامات الجدولة
+	Top-Justified Tab	علامة جدولة علوية
+	X:	X:
+	Y:	Y:
+	3D and Materials	ثلاثي الأبعاد والمواد
+	Expand as Wireframes	وسّع كإطارات سلكية
+	Export 3D Object	صدّر الكائن ثلاثي الأبعاد
+	Extrude	بثق
+	Inflate	تضخيم
+	Object type	نوع الكائن
+	Plane	مستوٍ
+	Render Settings	إعدادات العرض
+	Replace the selected 3D objects with the edges of their faces, as stroked paths.	استبدل الكائنات ثلاثية الأبعاد المحددة بحواف أوجهها، كمسارات بحدود.
+	Revolve	تدوير محوري
+	Select objects, then pick an object type to give them a 3D effect.	حدد كائنات، ثم اختر نوع كائن لتطبيق تأثير ثلاثي الأبعاد عليها.
+	Wireframe	إطار سلكي
+	Graphic	رسم
+	Graphic handles	مقابض الرسم
+	Align to Pixel Grid	حاذِ إلى شبكة البكسل
+	Flip Horizontal	اقلب أفقيًا
+	Flip Vertical	اقلب رأسيًا
+	Measure Type by Glyph Bounds	قِس النص بحدود الحروف
+	Shape Properties:	خصائص الشكل:
+	Show on Shape Creation	أظهر عند إنشاء الشكل
+	Transform Both	حوّل الاثنين
+	Transform Object Only	حوّل الكائن فقط
+	Transform Pattern Only	حوّل النمط فقط
+	Transform options	خيارات التحويل
+	Use Registration Point for Symbol	استخدم نقطة التسجيل للرمز
+	Constrain Pie Angle	قيّد زاوية القطاع
+	Ellipse Properties:	خصائص القطع الناقص:
+	Invert Pie	اعكس القطاع
+	Line Angle	زاوية الخط
+	Line Length	طول الخط
+	Line Properties:	خصائص الخط:
+	Make Sides Equal	اجعل الأضلاع متساوية
+	Pie End Angle	زاوية نهاية القطاع
+	Pie Start Angle	زاوية بداية القطاع
+	Polygon Properties:	خصائص المضلع:
+	Rectangle Properties:	خصائص المستطيل:
+	Side Length	طول الضلع
+	Sides	الأضلاع
+	Blend Mode	نمط الدمج
+	Clip	اقتصاص
+	Disable Opacity Mask	عطّل قناع العتامة
+	Enable Opacity Mask	شغّل قناع العتامة
+	Hide Thumbnails	أخفِ المصغرات
+	Invert Mask	اعكس القناع
+	Isolate Blending	اعزل الدمج
+	Knockout Group	مجموعة تفريغ
+	Link Opacity Mask	اربط قناع العتامة
+	Link the mask	اربط القناع
+	Make Mask	اصنع قناعًا
+	Make Opacity Mask	اصنع قناع عتامة
+	Opacity & Mask Define Knockout Shape	العتامة والقناع يحددان شكل التفريغ
+	Opacity mask thumbnails	مصغرات قناع العتامة
+	Release Opacity Mask	أطلق قناع العتامة
+	Select the art (and, on top of it, the mask object)	حدد العمل الفني (ومعه كائن القناع فوقه)
+	Show Thumbnails	أظهر المصغرات
+	Unlink Opacity Mask	افصل قناع العتامة
+	Unlink the mask	افصل القناع
+	A data set needs a name	مجموعة البيانات تحتاج اسمًا
+	Capture Data Set	التقط مجموعة البيانات
+	Data Set	مجموعة بيانات
+	Data Sets	مجموعات البيانات
+	Delete Data Set	حذف مجموعة البيانات
+	Delete Variable	حذف المتغير
+	Edit Data Set…	تحرير مجموعة البيانات…
+	Export Data Sets…	تصدير مجموعات البيانات…
+	Import Data Sets…	استيراد مجموعات البيانات…
+	Load Variable Library…	تحميل مكتبة المتغيرات…
+	Lock Variables	اقفل المتغيرات
+	Make Graph Dynamic	اجعل الرسم البياني ديناميكيًا
+	Make Image Dynamic	اجعل الصورة ديناميكية
+	Make Text Dynamic	اجعل النص ديناميكيًا
+	Make Visibility Dynamic	اجعل الظهور ديناميكيًا
+	Multiple objects	عدة كائنات
+	New Data Set…	مجموعة بيانات جديدة…
+	New Variable…	متغير جديد…
+	Next Data Set	مجموعة البيانات التالية
+	Objects	الكائنات
+	Previous Data Set	مجموعة البيانات السابقة
+	Rename Data Set…	أعد تسمية مجموعة البيانات…
+	Save Variable Library…	حفظ مكتبة المتغيرات…
+	Select All Bound Objects	حدد كل الكائنات المرتبطة
+	Select Bound Object	حدد الكائن المرتبط
+	Unbind Variable	افصل المتغير
+	Unlock Variables	أزل قفل المتغيرات
+	Update Data Set	حدّث مجموعة البيانات
+	Variable Options…	خيارات المتغير…
+	Variables	المتغيرات
+	Embed	ضمّن
+	Go To Link	اذهب إلى الرابط
+	Placement Options…	خيارات الوضع…
+	Return to the original drawing to place the file	ارجع إلى الرسم الأصلي لوضع الملف
+	Unembed…	أزل التضمين…
+	Reading the file…	جارٍ قراءة الملف…
+	The plug-in is computing…	الملحق يحسب…
+	Reading the installed fonts…	جارٍ قراءة الخطوط المثبتة…
+	Preparing the image…	جارٍ تجهيز الصورة…
+	Tracing the colors…	جارٍ تتبع الألوان…
+	The active document changed while the screen color sampler was open	تغيّر المستند النشط بينما كان مأخذ لون الشاشة مفتوحًا
+	Reset all preferences to their defaults?	أعيد كل التفضيلات إلى افتراضياتها؟
+	The defaults are applied when you click OK in Preferences. Cancel there keeps your current preferences.	تُطبّق الافتراضيات عند الضغط على «موافق» في التفضيلات. و«إلغاء» هناك يبقي تفضيلاتك الحالية.
+	Applies the next time VectorCraft starts.	يُطبّق في التشغيل التالي لـVectorCraft.
+	Export Preferences…	تصدير التفضيلات…
+	If a drawing tablet's pen doesn't draw, choose an X11 (XWayland) option.	إذا لم يرسم قلم لوح الرسم، فاختر خيار X11 (XWayland).
+	Import Preferences…	استيراد التفضيلات…
+	Reset All Warning Dialogs	صفّر كل حوارات التحذير
+	Reset Preferences	صفّر التفضيلات
+	Script File Access	وصول النصوص البرمجية للملفات
+	System Title Bar takes precedence over this option while it is on.	شريط العنوان من النظام له الأولوية على هذا الخيار ما دام مفعّلًا.
+	The VECTORCRAFT_TITLEBAR environment variable chooses the title bar while it is set.	متغير البيئة VECTORCRAFT_TITLEBAR يحدد شريط العنوان ما دام مضبوطًا.
+	No script has kept file access.	لا نص برمجي احتفظ بوصول إلى الملفات.
+	Read and write file	قراءة وكتابة ملف
+	Read and write folder	قراءة وكتابة مجلد
+	Read file	قراءة ملف
+	Revoke	اسحب الإذن
+	Revoke removes the access kept for every version of the script. A folder's access covers everything in it.	«اسحب الإذن» يزيل الوصول المحفوظ لكل إصدارات النص البرمجي. ووصول المجلد يشمل كل ما فيه.
+	in	in
+	Keyboard Shortcuts	اختصارات لوحة المفاتيح
+	tool shortcuts must be a single key (optionally with Shift)	اختصارات الأدوات يجب أن تكون مفتاحًا واحدًا (مع Shift اختياريًا)
+	Update check is not supported in the web browser.	فحص التحديثات غير مدعوم في متصفح الويب.
+	VectorCraft Nightly's updates come from ArtCraft Launcher.	تحديثات VectorCraft Nightly تأتي من ArtCraft Launcher.
+	VectorCraft Updates	تحديثات VectorCraft
+	Manage Workspaces	إدارة مساحات العمل
+	Artboard {n} of {total}	لوحة العمل {n} من {total}
+	Encoding and writing the file…	جارٍ ترميز الملف وكتابته…
+	File {n} of {total}	الملف {n} من {total}
+	Scroll	تمرير
+	VectorCraft	VectorCraft
+	 to search every command	 للبحث في كل الأوامر
+	Help › Search Commands…	مساعدة › البحث في الأوامر…
+	Press 	اضغط 
+	Use 	استخدم 
+	Join the ArtCraft community on Discord (discord.gg/artcraft)	انضم إلى مجتمع ArtCraft على ديسكورد (discord.gg/artcraft)
+	Graphics: {adapter}	الرسوميات: {adapter}
+	Open-source vector illustration in pure Rust.	رسم متجهي مفتوح المصدر بلغة Rust الخالصة.
+	Part of ArtCraft. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + VectorCraft.	جزء من ArtCraft. رخصة MIT أو Apache-2.0. الخطوط: Source Sans 3 وInter وJetBrains Mono ‏(OFL). الأيقونات: Lucide ‏(ISC) + VectorCraft.
+	Add Command	أضف أمرًا
+	Add Tool…	أضف أداة…
+	Duplicate Toolbar	كرّر شريط الأدوات
+	Label:	التسمية:
+	Manage Toolbars	إدارة أشرطة الأدوات
+	Move Down	حرّك لأسفل
+	Move Up	حرّك لأعلى
+	New Toolbar	شريط أدوات جديد
+	No matching commands	لا أوامر مطابقة
+	Remove Command	أزل الأمر
+	Remove Tool	أزل الأداة
+	Remove from Toolbar	أزل من شريط الأدوات
+	Rename Button	أعد تسمية الزر
+	Rename Button…	أعد تسمية الزر…
+	Search Commands	ابحث في الأوامر
+	Type to find a command	اكتب للعثور على أمر
+	Canvas display profile:	ملف تعريف عرض لوحة الرسم:
+	No usable display profile was found: the canvas is drawn in sRGB.	لم يُعثر على ملف تعريف عرض صالح: تُرسم لوحة الرسم بـsRGB.
+	The canvas is drawn in sRGB.	تُرسم لوحة الرسم بـsRGB.
+	The system matches the window to the display's colors.	النظام يطابق النافذة مع ألوان الشاشة.
+	Show:	العرض:
+	A file dialog is open: choose there first	حوار ملف مفتوح: اختر هناك أولًا
+	The document was closed while its file dialog was open	أُغلق المستند بينما كان حوار ملفه مفتوحًا
+	The drawing was reverted while its file dialog was open	أُعيد الرسم إلى نسخته السابقة بينما كان حوار ملفه مفتوحًا
+	  — missing	  — مفقود
+	  — substituted by {style}	  — مستبدل بـ{style}
+	  — {n} characters from another font	  — {n} محرفًا من خط آخر
+	Change	تغيير
+	Change All	غيّر الكل
+	Find Font	ابحث عن خط
+	Find In	ابحث في
+	Find in Folder…	ابحث في مجلد…
+	Fonts in Document	الخطوط في المستند
+	Fonts in Document: {count}	الخطوط في المستند: {count}
+	In the selected objects	في الكائنات المحددة
+	Replace With Font	استبدل بخط
+	Replace With Font From	استبدل بخط من
+	Fonts added in the last 30 days	خطوط أُضيفت في آخر 30 يومًا
+	Fonts used in this document	خطوط مستخدمة في هذا المستند
+	Recently Added	أُضيفت حديثًا
+	Style	النمط
+	Constrain	قيّد
+	Free Distort	تشويه حر
+	Free Transform	تحويل حر
+	Perspective Distort	تشويه منظوري
+	The selection changed. Run Export Selection again.	تغيّر التحديد. شغّل «تصدير التحديد» مرة أخرى.
+	Can't open “{name}”.	تعذّر فتح «{name}».
+	Change how the objects its effect is applied to are drawn	غيّر طريقة رسم الكائنات التي يُطبّق عليها تأثيره
+	Change, add and delete objects in the document	غيّر كائنات المستند وأضف إليها واحذف منها
+	Changes made since it was last saved will be lost.	ستفقد التغييرات التي أُجريت منذ آخر حفظ.
+	File SHA-256: {hash}	بصمة الملف SHA-256: {hash}
+	ID: {id}	المعرّف: {id}
+	Install “{name}” in place of the plug-in with the same ID?	أثبّت «{name}» بدل الملحق الذي يحمل المعرّف نفسه؟
+	Install “{name}”, which asks for a heavy budget?	أثبّت «{name}»، وهو يطلب رصيدًا كبيرًا؟
+	Install “{name}”, which asks for these permissions?	أثبّت «{name}»، وهو يطلب هذه الأذونات؟
+	Keep a cache of its own, which you can clear	يحتفظ بذاكرة تخزين خاصة يمكنك مسحها
+	Keep data of its own with the document	يحتفظ ببيانات خاصة به مع المستند
+	Keep settings of its own	يحتفظ بإعدادات خاصة به
+	Manifest name: {name}	اسم البيان: {name}
+	Read files you open in its format and make documents from them	يقرأ الملفات التي تفتحها بصيغته ويصنع منها مستندات
+	Read the objects it is given	يقرأ الكائنات التي تُعطى له
+	Read the objects it is given, and the document's settings, artboards, layers and swatches	يقرأ الكائنات التي تُعطى له، وإعدادات المستند ولوحات العمل والطبقات والبطاقات
+	Revert to the saved version of “{name}”?	أعد «{name}» إلى نسخته المحفوظة؟
+	Run on its own when the selection, a document or a layer changes	يعمل تلقائيًا عندما يتغيّر التحديد أو المستند أو الطبقة
+	Run these commands on the document: {ids}	شغّل هذه الأوامر على المستند: {ids}
+	Show its progress, see Cancel and write log lines	يعرض تقدمه، ويرى «إلغاء»، ويكتب أسطر سجل
+	This file is not the plug-in installed before with this ID. It gets the settings and cache kept for that ID.	هذا الملف ليس الملحق المثبّت سابقًا بالمعرّف نفسه. سيحصل على الإعدادات وذاكرة التخزين المحفوظة لذلك المعرّف.
+	Version: {version}	الإصدار: {version}
+	Write the document as a file in its own format	يكتب المستند كملف بصيغته
+	Can't export “{name}”.	تعذّر تصدير «{name}».
+	Can't save “{name}”.	تعذّر حفظ «{name}».
+	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	فتحه استبعد ما لا يستطيع VectorCraft قراءته بعد ({what})، فاستبداله يفقد ذلك نهائيًا. احفظ باسم آخر للحفاظ عليه.
+	Replace “{name}”, the file this document was opened from?	أستبدل «{name}»، الملف الذي فُتح منه هذا المستند؟
+	Choose…	اختر…
+	Edit Original with:	حرّر الأصل بـ:
+	not an application	ليس تطبيقًا
+	All Tools	كل الأدوات
+	Command	أمر
+	Filter	مرشح
+	No menu item	لا عنصر قائمة
+	Panel	لوحة
+	Tool	أداة
+	Toolbar	شريط أدوات
+	{toolbar}, in the {tool} group	{toolbar}، في مجموعة {tool}
+	Cycle Display Sizes	بدّل أحجام العرض
+	Invalid panel layout; restored the default dock	تخطيط لوحات غير صالح؛ أُعيد الرصيف الافتراضي
+	Choose Size, Rotation or Stacking Order.	اختر الحجم أو الدوران أو ترتيب التكويم.
+	Columns:	الأعمدة:
+	Reference Point	نقطة المرجع
+	Seed:	البذرة:
+	The selection has no key object.	لا كائن أساسي في التحديد.
+	Tick Width or Height.	حدّد العرض أو الارتفاع.
+	Weight:	الوزن:
+	Changed since the last check.	تغيّر منذ آخر فحص.
+	Check Document	افحص المستند
+	Check Selection	افحص التحديد
+	Fix All	أصلح الكل
+	Fix Selected	أصلح المحدد
+	Issues	المشكلات
+	Issues fixed: {count}	مشكلات أُصلحت: {count}
+	No issues found.	لا مشكلات.
+	Open a document to check it for issues.	افتح مستندًا لفحصه من المشكلات.
+	Add as Effect	أضف كتأثير
+	Adjustment	ضبط
+	Apply as Filter	طبّق كمرشح
+	Inks	الأحبار
+	Select objects to adjust their colors.	حدد كائنات لضبط ألوانها.
+	Values	القيم
+	Create Swatch Legend	أنشئ مفتاح بطاقات الألوان
+	Gap:	الفجوة:
+	Selected Swatches Only	البطاقات المحددة فقط
+	Find Nearest Swatch	ابحث عن أقرب بطاقة
+	Select objects to find the swatches nearest their colors.	حدد كائنات للعثور على البطاقات الأقرب لألوانها.
+	Randomize Fill Colors	عشوائية ألوان التعبئة
+	Swatch:	البطاقة:
+	Check	فحص
+	Fold Angle	زاوية الطي
+	Fold Preview	معاينة الطي
+	Fold line roles	أدوار خطوط الطي
+	No objects are selected.	لا كائنات محددة.
+	Open a document to mark its fold lines.	افتح مستندًا لتحديد خطوط طيه.
+	Open a document to preview its folded shape.	افتح مستندًا لمعاينة شكله مطويًا.
+	Add Points	أضف نقاطًا
+	Anchor Inspector	مفتش المراسي
+	Anchors selected: {count}	مراسٍ محددة: {count}
+	Ask For Circle Radius	اسأل عن نصف قطر الدائرة
+	Auto-Update Default	حدّث الافتراضي تلقائيًا
+	Circle Center	مركز الدائرة
+	Circle Radii Lines	خطوط أنصاف أقطار الدائرة
+	Close Path:	أغلق المسار:
+	Direct-select anchor points to edit them.	حدد نقاط المراسي مباشرة لتحريرها.
+	Length	الطول
+	Mode	الوضع
+	Open a document to edit its anchor points.	افتح مستندًا لتحرير نقاط مراسيه.
+	Points per segment	النقاط لكل قطعة
+	Snap Tolerance	تفاوت الالتصاق
+	Snap When Smart Guides Are Off	التصق حتى مع إيقاف الدلائل الذكية
+	Tolerance	التفاوت
+	{tool} Options	خيارات {tool}
+	Apply to Selected Anchors	طبّق على المراسي المحددة
+	Corners selected: {count}	أركان محددة: {count}
+	Set Corners…	اضبط الأركان…
+	Dash:	الشرطة:
+	Divide into Dashes	قسّم إلى شرطات
+	Fit to Corners and Ends	لائم الأركان والأطراف
+	Remove Gaps	أزل الفجوات
+	Angle:	الزاوية:
+	Corner:	الركن:
+	Radius:	نصف القطر:
+	Set Corners	اضبط الأركان
+	to	إلى
+	Convert to Parametric Shape	حوّل إلى شكل وسيطي
+	Count	العدد
+	Open a document to draw parametric shapes.	افتح مستندًا لرسم أشكال وسيطية.
+	Select a parametric shape to edit it. With none selected, these set the next shape.	حدد شكلًا وسيطيًا لتحريره. وعندما لا يكون هناك تحديد، تضبط هذه الخيارات الشكل التالي.
+	Coincidence	التطابق
+	Diameter	القطر
+	Keep Shared Points Together	أبقِ النقاط المشتركة معًا
+	Shared Edges	الحواف المشتركة
+	Circle:	الدائرة:
+	Tangent Circle	دائرة مماسّة
+	Centerline	الخط المركزي
+	Common Tangents	المماسات المشتركة
+	Connect tangents	صِل المماسات
+	Constant Gap	فجوة ثابتة
+	Keep Originals	أبقِ الأصلية
+	Reach:	المدى:
+	Tangents:	المماسات:
+	Close or Join	أغلق أو صِل
+	Curved	منحنٍ
+	Make Corner	اجعله ركنًا
+	Make Smooth	اجعله ناعمًا
+	Next Segment	القطعة التالية
+	Open a document to draw with the Smart Pen.	افتح مستندًا للرسم بالقلم الذكي.
+	Remove Points, Keep Shape	أزل النقاط واحتفظ بالشكل
+	Retract Handles	اسحب المقابض للداخل
+	Straight	مستقيم
+	Chosen: {n} of {total}	المختار: {n} من {total}
+	No artboards match.	لا لوحات عمل مطابقة.
+	Search artboards	ابحث في لوحات العمل
+	Select by Artboards	حدد حسب لوحات العمل
+	Select:	التحديد:
+	No images match.	لا صور مطابقة.
+	Search images	ابحث في الصور
+	Select by Link Status	حدد حسب حالة الرابط
+	Zoom to Selection	قرّب على التحديد
+	Edit Points Only	حرّر النقاط فقط
+	Keep Ends of Selected Segments	أبقِ طرفي القطع المحددة
+	Start:	البداية:
+	Hide Shape Widgets	أخفِ عناصر التحكم بالأشكال
+	Show Shape Widgets	أظهر عناصر التحكم بالأشكال
+	Attribute:	الخاصية:
+	From:	من:
+	Shape:	الشكل:
+	Skip Spaces	تجاوز المسافات
+	Text Tweaker	معدّل النصوص
+	To:	إلى:
+	Digits:	الأرقام:
+	End:	النهاية:
+	Fixed Number of Digits	عدد ثابت من الأرقام
+	Leading Zeros	أصفار بادئة
+	Make Numbers Sequence	أنشئ تسلسل أرقام
+	Number to Last Text	رقّم إلى آخر نص
+	Numbers	الأرقام
+	Order:	الترتيب:
+	Remove Unused Texts	أزل النصوص غير المستخدمة
+	Shuffle Numbers	اخلط الأرقام
+	Step:	الخطوة:
+	Trailing Zeros	أصفار لاحقة
+	Zeros	الأصفار
+	Copy with Units	انسخ مع الوحدات
+	From Selection	من التحديد
+	Open a document to convert lengths.	افتح مستندًا لتحويل الأطوال.
+	Side	الضلع
 
