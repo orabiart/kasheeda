@@ -855,28 +855,47 @@ mod tests {
         app.ui_ctx.clone().unwrap()
     }
 
-    /// The New Document dialog in an Arabic interface: its labels read Arabic and its picture lands in
-    /// `KASHEEDA_SHOT_DIR`.
+    /// The New Document dialog over the window in an Arabic interface: its labels read Arabic and its picture lands
+    /// in `KASHEEDA_SHOT_DIR`.
     #[test]
     fn arabic_new_document_dialog_reads_in_arabic() {
-        let mut app = app();
-        app.session.prefs.interface_language = "ar".to_owned();
-        let mut panel = Panel::new(app, crate::tests::picks::dialogs);
-        panel.room(egui::vec2(1280.0, 1100.0));
-        // The shell sets the interface language from the preference each frame (`VectorcraftApp::tick`);
-        // the harness draws without it, so the test ticks once to draw the dialog in Arabic.
-        let ctx = panel.ctx().clone();
-        panel.app().tick(&ctx);
-        open(&mut panel.app());
-        panel.frame();
-        panel.frame();
-        let painted = panel.texts();
+        use craft::ui::testing::Fixture;
+        use egui_kittest::TestRenderer;
+        use std::cell::RefCell;
+        use std::rc::Rc;
+        let app = Rc::new(RefCell::new(app()));
+        app.borrow_mut().session.prefs.interface_language = "ar".to_owned();
+        let shown = Rc::clone(&app);
+        let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+        crate::testing::install(fixture.ctx());
+        let host = app.borrow().host.clone();
+        fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+        app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+        // The shell sets the interface language from the preference each frame (`VectorcraftApp::tick`), and the
+        // recording starts before the first frame so the shot has the font's textures.
+        fixture.record_paint();
+        for _ in 0..4 {
+            app.borrow_mut().tick(fixture.ctx());
+            fixture.frame(Vec::new());
+        }
+        open(&mut app.borrow_mut());
+        for _ in 0..6 {
+            app.borrow_mut().tick(fixture.ctx());
+            fixture.frame(Vec::new());
+        }
+        let runs: Vec<String> = fixture.texts().iter().map(|t| t.text.clone()).collect();
         let arabic = |t: &str| t.chars().any(|c| ('\u{0600}'..='\u{06FF}').contains(&c));
-        let runs: Vec<&str> = painted.iter().map(|(t, _)| t.as_str()).collect();
-        let arabic_runs = runs.iter().filter(|t| arabic(**t)).count();
-        println!("New Document in Arabic: {arabic_runs} of {} runs read Arabic: {runs:?}", runs.len());
+        let arabic_runs = runs.iter().filter(|t| arabic(t)).count();
+        println!("New Document over the window in Arabic: {arabic_runs} of {} runs read Arabic: {runs:?}", runs.len());
+        let mut paint = fixture.take_paint().expect("paint");
+        if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+            let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+            renderer.handle_delta(&mut paint.textures_delta);
+            let img = renderer.render(fixture.ctx(), &paint).expect("render");
+            img.save(format!("{dir}/arabic_new_document_dialog.png")).expect("save");
+            println!("saved arabic_new_document_dialog {}x{}", img.width(), img.height());
+        }
         assert!(arabic_runs >= 10, "the New Document dialog reads Arabic: {arabic_runs} of {} runs: {runs:?}", runs.len());
-        panel.shot("arabic_new_document_dialog");
     }
 
     /// The open dialog's fields, as `ui.dialog.get` lists them.

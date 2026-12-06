@@ -134,25 +134,36 @@ fn arabic_word_window_shot() {
 /// picture lands in `KASHEEDA_SHOT_DIR`.
 #[test]
 fn arabic_menu_bar_reads_in_arabic() {
-    use crate::tests::panel_harness::Panel;
-    fn bar(app: &mut crate::VectorcraftApp, ui: &mut egui::Ui) {
-        craft::menu::MenuBarUi::new(&app.menus.laid).show(ui);
+    use egui_kittest::TestRenderer;
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    app.borrow_mut().session.prefs.interface_language = "ar".to_owned();
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| {
+        craft::menu::MenuBarUi::new(&shown.borrow().menus.laid).show(ui);
+    });
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1200.0, 60.0)).host(host);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    // The shell sets the interface language from the preference each frame (`VectorcraftApp::tick`), and the menus are
+    // built in it; the recording starts before the first frame so the shot has the font's textures.
+    fixture.record_paint();
+    for _ in 0..3 {
+        app.borrow_mut().tick(fixture.ctx());
+        fixture.frame(Vec::new());
     }
-    let mut app = app_with_a_document();
-    app.session.prefs.interface_language = "ar".to_owned();
-    let mut panel = Panel::new(app, bar);
-    panel.room(egui::vec2(1200.0, 60.0));
-    // The shell sets the interface language from the preference each frame (`VectorcraftApp::tick`);
-    // the harness draws without it, so the test ticks once to have the menus built in Arabic.
-    let ctx = panel.ctx().clone();
-    panel.app().tick(&ctx);
-    panel.frame();
-    panel.frame();
-    let painted = panel.texts();
+    let painted: Vec<(String, f32)> = fixture.texts().iter().map(|t| (t.text.clone(), t.rect.center().x)).collect();
     let runs: Vec<&str> = painted.iter().map(|(t, _)| t.as_str()).collect();
     println!("Arabic menu bar: {runs:?}");
-    let file = painted.iter().find(|(t, _)| t == "ملف").map(|(_, r)| r.center().x);
-    panel.shot("arabic_menu_bar");
+    let file = painted.iter().find(|(t, _)| t == "ملف").map(|(_, x)| *x);
+    let mut paint = fixture.take_paint().expect("paint");
+    if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+        let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/arabic_menu_bar.png")).expect("save");
+        println!("saved arabic_menu_bar {}x{}", img.width(), img.height());
+    }
     let file = file.unwrap_or_else(|| panic!("the File menu reads ملف: {runs:?}"));
     assert!(file > 600.0, "an Arabic menu bar starts at the right edge: ملف at x={file}");
 }
