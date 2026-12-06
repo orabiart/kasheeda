@@ -3457,4 +3457,147 @@
 	Max Ascender	أقصى صاعد
 	Max Ascent/Descent	أقصى صعود/هبوط
 	Sample	عينة
+	Actions	الإجراءات
+	Add to Dictionary	أضف إلى القاموس
+	Apply {name}	طبّق {name}
+	Area Type Options	خيارات النص المساحي
+	Artistic	فني
+	Asset Export	تصدير الأصول
+	Attributes	الخصائص
+	Basic	أساسي
+	Blur	تمويه
+	Bring All to Front	أحضر الكل إلى الأمام
+	Bullet	تعداد
+	Bullets and Numbering…	التعداد والترقيم…
+	Cancel Plug-in Run	ألغِ تشغيل الملحق
+	Change to Artboard Rulers	غيّر إلى مساطر لوحات العمل
+	Color Adjustments	ضبط الألوان
+	Color Effects	تأثيرات الألوان
+	Color Mask	قناع اللون
+	Color Wheel	عجلة الألوان
+	Coming Soon	قريبًا
+	Coming soon — tracked in the parity plan	قريبًا — متابع في خطة المطابقة
+	Command Dialog	حوار أمر
+	Copyright Symbol	رمز حقوق النشر
+	Corner Tool	أداة الأركان
+	Crop Marks	علامات الاقتصاص
+	Discretionary Hyphen	شرطة اختيارية
+	Distort	تشويه
+	Distort & Transform	تشويه وتحويل
+	Dock Panel	أرسِ اللوحة
+	Document Info	معلومات المستند
+	Double Left Quotation Marks	علامتا اقتباس مزدوجتان يساريتان
+	Double Right Quotation Marks	علامتا اقتباس مزدوجتان يمينيتان
+	Ellipsis	علامة الحذف
+	Em Dash	شرطة طويلة
+	Em Space	مسافة طويلة
+	En Dash	شرطة قصيرة
+	En Space	مسافة قصيرة
+	Export Keyboard Shortcuts…	تصدير اختصارات لوحة المفاتيح…
+	Extrude & Bevel…	بثق وشطف…
+	Figure Space	مسافة أرقام
+	Forced Line Break	فاصل سطر إجباري
+	Gravity	الجاذبية
+	Hair Space	مسافة شعرية
+	Hide Grid	أخفِ الشبكة
+	Hide Hidden Characters	أخفِ المحارف المخفية
+	Hide Live Paint Gaps	أخفِ فجوات الطلاء الحي
+	Hide Print Tiling	أخفِ تجزيء الطباعة
+	Hide Rulers	أخفِ المساطر
+	Hide Transparency Grid	أخفِ شبكة الشفافية
+	Hide VectorCraft	أخفِ VectorCraft
+	Hide Video Rulers	أخفِ مساطر الفيديو
+	Ignore All	تجاهل الكل
+	Inflate…	تضخيم…
+	Isolate Selected Group	اعزل المجموعة المحددة
+	Isolate Selected Path	اعزل المسار المحدد
+	Lock All	اقفل الكل
+	Lock All Except Selected	اقفل الكل عدا المحدد
+	Lock Artboards	اقفل لوحات العمل
+	Lock Selected	اقفل المحدد
+	Magic Wand	العصا السحرية
+	Make Compound Path	أنشئ مسارًا مركّبًا
+	Materials…	المواد…
+	Minimize	تصغير
+	New View	عرض جديد
+	No Suggestions	لا اقتراحات
+	Nonbreaking Hyphen	شرطة غير فاصلة
+	Nonbreaking Space	مسافة غير فاصلة
+	OpenType	OpenType
+	Paragraph Symbol	رمز الفقرة
+	Path Effects	تأثيرات المسارات
+	Pixelate	تبكسل
+	Punctuation Space	مسافة ترقيم
+	Quarter Space	مسافة ربع
+	Rainbow	قوس قزح
+	Rasterize	حوّل إلى نقطي
+	Redo {}	إعادة {}
+	Registered Trademark Symbol	رمز علامة تجارية مسجّلة
+	Replace Actions…	استبدل الإجراءات…
+	Reset {}	صفّر {}
+	Revolve…	تدوير محوري…
+	SVG Filters	مرشحات SVG
+	SVG Interactivity	تفاعلية SVG
+	Section Symbol	رمز القسم
+	Select All Artboards	حدد كل لوحات العمل
+	Selection N	التحديد N
+	Services	الخدمات
+	Sharpen	زيادة الحدّة
+	Show All	أظهر الكل
+	Show Artboards	أظهر لوحات العمل
+	Show Bounding Box	أظهر الإطار المحيط
+	Show Corner Widget	أظهر عنصر تحكم الأركان
+	Show Edges	أظهر الحواف
+	Show Gradient Annotator	أظهر موضّح التدرج
+	Show Guides	أظهر الأدلة
+	Show Slices	أظهر الشرائح
+	Show Template	أظهر القالب
+	Show Text Threads	أظهر خيوط النص
+	Single Left Quotation Mark	علامة اقتباس مفردة يسرى
+	Single Right Quotation Mark	علامة اقتباس مفردة يمنى
+	Sixth Space	مسافة سُدس
+	Sketch	رسم يدوي
+	Skew	إمالة
+	Stair Step	درجات متدرجة
+	Status Bar Show	إظهار شريط الحالة
+	Stop Global Edit	أوقف التعديل العام
+	Stylize	تنسيق زخرفي
+	Suggestion	اقتراح
+	Switch Orientation	بدّل التوجيه
+	Tab	علامة جدولة
+	Text Wrap Options	خيارات التفاف النص
+	Texture	ملمس
+	Thin Space	مسافة رقيقة
+	Third Space	مسافة ثلث
+	Toggle Line Composer	بدّل مؤلف الأسطر
+	Trademark Symbol	رمز علامة تجارية
+	Trim View hides the guides and the grid; turn it off first	عرض الاقتصاص يخفي الأدلة والشبكة؛ أوقفه أولًا
+	Undo {}	تراجع {}
+	Unlock All	أزل قفل الكل
+	Unlock Artboards	أزل قفل لوحات العمل
+	Unlock Grid	أزل قفل الشبكة
+	Unlock Guides	أزل قفل الأدلة
+	Unlock Selected	أزل قفل المحدد
+	Video	فيديو
+	View N	عرض N
+	Warp	تشويه شبكي
+	3D Ribbon	شريط ثلاثي الأبعاد
+	6 pt	6 pt
+	8 pt	8 pt
+	9 pt	9 pt
+	10 pt	10 pt
+	11 pt	11 pt
+	12 pt	12 pt
+	14 pt	14 pt
+	18 pt	18 pt
+	24 pt	24 pt
+	30 pt	30 pt
+	36 pt	36 pt
+	48 pt	48 pt
+	60 pt	60 pt
+	72 pt	72 pt
+	2up	2 في ورقة
+	3up	3 في ورقة
+	4up	4 في ورقة
+	6up	6 في ورقة
 
