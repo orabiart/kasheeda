@@ -187,14 +187,15 @@ fn eye_click(name: &str, alt: bool) -> Value {
 }
 
 /// The `kind` profiles after `extra` (a built-in entry, shown in the UI language) as `(name, shown
-/// name)`; profile names are shown as they are.
+/// name)`. The built-in spaces read in the UI language too; a profile the user loaded keeps its own
+/// name, which is data.
 pub(crate) fn profile_entries(kind: ProfileKind, extra: Option<&str>) -> Vec<(String, String)> {
-    extra
-        .map(str::to_string)
+    let mut entries: Vec<(String, bool)> = extra.map(|n| (n.to_string(), true)).into_iter().collect();
+    entries.extend(cms::profiles().into_iter().filter(|p| p.kind == kind).map(|p| (p.name, p.builtin)));
+    entries
         .into_iter()
-        .chain(cms::profiles().into_iter().filter(|p| p.kind == kind).map(|p| p.name))
-        .map(|n| {
-            let shown = super::label_or_name(&n, extra == Some(n.as_str())).to_string();
+        .map(|(n, built_in)| {
+            let shown = super::label_or_name(&n, built_in).to_string();
             (n, shown)
         })
         .collect()
