@@ -152,6 +152,7 @@ fn arabic_word_window_shot() {
 /// sits in the right half of a 1200-point bar. Its picture lands in `KASHEEDA_SHOT_DIR` as `arabic_menu_bar.png`.
 #[test]
 fn arabic_menu_bar_reads_in_arabic() {
+    use craft::ui::contract::Role;
     use egui_kittest::TestRenderer;
     let app = Rc::new(RefCell::new(app_with_a_document()));
     app.borrow_mut().session.prefs.interface_language = "ar".to_owned();
@@ -161,9 +162,7 @@ fn arabic_menu_bar_reads_in_arabic() {
     });
     crate::testing::install(fixture.ctx());
     let host = app.borrow().host.clone();
-    fixture.room(egui::vec2(1200.0, 48.0)).host(host);
-    // The window frame the app draws itself (Windows): a native frame's menus are the OS's, and the bar draws none.
-    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    fixture.room(egui::vec2(1200.0, 60.0)).host(host);
     // The root env an Arabic window runs in: the bar lays out from the right.
     fixture.direction(craft::ui::runtime::env::Direction::Rtl);
     app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
@@ -177,6 +176,9 @@ fn arabic_menu_bar_reads_in_arabic() {
     for (text, x) in &painted {
         println!("menu run {text:?} at x={x}");
     }
+    let tree = fixture.tree();
+    let named: Vec<String> = fixture.by_role(Role::MENU_ITEM).iter().filter_map(|t| tree.name_of(t.node).map(str::to_owned)).collect();
+    println!("Arabic menu bar's menu items: {named:?}");
     let mut paint = fixture.take_paint().expect("paint");
     if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
         let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
@@ -186,7 +188,7 @@ fn arabic_menu_bar_reads_in_arabic() {
         println!("saved arabic_menu_bar {}x{}", img.width(), img.height());
     }
     let file = painted.iter().find(|(t, _)| t == "ملف").map(|(_, x)| *x);
-    assert!(file.is_some_and(|x| x > 600.0), "an Arabic menu bar starts at the right edge: ملف at x={file:?} of {runs:?}");
+    assert!(file.is_some_and(|x| x > 600.0), "an Arabic menu bar starts at the right edge: ملف at x={file:?} of {runs:?}, items {named:?}");
 }
 
 /// An interface in Arabic mirrors and reads in Arabic: the menu bar starts at the right edge, the File menu says
