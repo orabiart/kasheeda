@@ -148,6 +148,46 @@ fn arabic_word_window_shot() {
     assert!(count > before, "Place Word added nothing");
 }
 
+/// Every dockable panel in an Arabic window: the runs each one paints that read English, so the catalog work follows
+/// what the window shows rather than a guess. The allowed English is the parent's list: the document's default name,
+/// the performance figures, unit symbols, paper codes and key legends.
+#[test]
+fn arabic_panels_sweep_for_english() {
+    let allowed = |t: &str| {
+        let lower = t.to_ascii_lowercase();
+        t.starts_with("Untitled-")
+            || lower.contains(" ms") || lower.contains("ms ") || lower.ends_with("fps") || lower.contains(" fps")
+            || t.chars().all(|c| !c.is_ascii_alphabetic())
+            || ["pt", "px", "RGB", "CMYK", "HSB", "Lab", "PPI", "SVG", "PDF", "PNG", "X", "Y", "Shift", "Alt", "in"]
+                .iter().any(|word| t.split(|c: char| !c.is_alphanumeric()).any(|w| w == *word))
+            || t.trim().trim_end_matches([':', '.']).chars().all(|c| c.is_ascii_digit() || c == '.' || c == '×' || c == ' ')
+    };
+    let english = |t: &str| t.chars().any(|c| c.is_ascii_alphabetic()) && !t.chars().any(|c| ('\u{0600}'..='\u{06FF}').contains(&c)) && !allowed(t);
+    for (id, name, _) in crate::state::ICON_PANELS {
+        let app = Rc::new(RefCell::new(app_with_a_document()));
+        app.borrow_mut().session.prefs.interface_language = "ar".to_owned();
+        let shown = Rc::clone(&app);
+        let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+        crate::testing::install(fixture.ctx());
+        let host = app.borrow().host.clone();
+        fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+        fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+        fixture.direction(craft::ui::runtime::env::Direction::Rtl);
+        app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+        crate::testing::arabic_frame(&app, &mut fixture);
+        if app.borrow_mut().run("window.panel", json!({"panel": id})).is_err() {
+            println!("SWEEP {id} ({name}): refused");
+            continue;
+        }
+        for _ in 0..3 {
+            crate::testing::arabic_frame(&app, &mut fixture);
+        }
+        let runs: Vec<String> = fixture.texts().iter().map(|t| t.text.clone()).collect();
+        let left: Vec<&String> = runs.iter().filter(|t| english(t)).collect();
+        println!("SWEEP {id} ({name}): {} english of {}: {left:?}", left.len(), runs.len());
+    }
+}
+
 /// The Arabic Word panel floating beside the docked column in an Arabic window: the window is the user's own, so it is
 /// not mirrored, and its hint line wraps inside the panel instead of being cut at its edge. The picture lands in
 /// `KASHEEDA_SHOT_DIR` as `arabic_word_panel_float.png`.
