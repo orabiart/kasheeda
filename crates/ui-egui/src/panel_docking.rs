@@ -474,6 +474,18 @@ fn place_panel(app: &mut VectorcraftApp, panel: &str) -> Result<Value, String> {
     if !layout.contains(&id) && !hidden && crate::panels::library_panel::parse(panel).is_some() {
         return crate::panels::library_panel::float(app, panel);
     }
+    // A right-to-left window docks its panel columns at the left, where a new floating window's default place is: it
+    // opens beside the column instead, so the column does not stand over it.
+    if !layout.contains(&id) && !hidden && craft::i18n::direction(crate::i18n::current().code()).is_rtl() {
+        let beside = dock_columns(layout_of(&app.ui)).first().and_then(|c| c.panels().next()).cloned();
+        if let Some(beside) = beside
+            && let Some(at) = float_origin_beside(app, panel, &beside)
+        {
+            let width = command_space(app).size_of(&DragUnit::Panel(panel.to_owned()), None).x;
+            let out = app.run("window.panel.float", json!({"panel": panel, "x": at.x, "y": at.y, "width": width}))?;
+            return Ok(out);
+        }
+    }
     let value = if hidden { restore_hidden_group(app, panel)? } else { shared_command(app, "window.panel.activate", &json!({"panel": panel}))? };
     Ok(match floating_window(layout_of(&app.ui), panel) {
         Some(window) => json!({"floating": window_panels(window)}),

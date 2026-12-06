@@ -167,6 +167,16 @@ impl Drop for DefaultProofView {
     }
 }
 
+/// One frame of an Arabic trial: the app ticks (which sets the interface language), the window's host becomes the
+/// app's own, so every word the framework draws (a dialog, a bar, the start page) comes from the Arabic catalog too,
+/// and the frame draws.
+pub(crate) fn arabic_frame(app: &mut crate::VectorcraftApp, fixture: &mut craft::ui::testing::Fixture) {
+    app.tick(fixture.ctx());
+    let host = app.host.clone();
+    fixture.host(host);
+    fixture.frame(Vec::new());
+}
+
 /// Gives `fixture` the app's input for its next frame as the hosts give it (`embed::before_input`): the commands the
 /// frames since the last call fired run first.
 pub(crate) fn fixture_input(app: &mut crate::VectorcraftApp, fixture: &mut craft::ui::testing::Fixture) {

@@ -870,6 +870,9 @@ mod tests {
         crate::testing::install(fixture.ctx());
         let host = app.borrow().host.clone();
         fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+        // A window whose frame the app draws (Windows): the shell draws the title bar, so the menu bar is in the
+        // picture beside the dialog.
+        fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
         // The root env an Arabic window runs in: the dialog lays out from the right.
         fixture.direction(craft::ui::runtime::env::Direction::Rtl);
         app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
@@ -877,13 +880,11 @@ mod tests {
         // recording starts before the first frame so the shot has the font's textures.
         fixture.record_paint();
         for _ in 0..4 {
-            app.borrow_mut().tick(fixture.ctx());
-            fixture.frame(Vec::new());
+            crate::testing::arabic_frame(&mut app.borrow_mut(), &mut fixture);
         }
         open(&mut app.borrow_mut());
         for _ in 0..6 {
-            app.borrow_mut().tick(fixture.ctx());
-            fixture.frame(Vec::new());
+            crate::testing::arabic_frame(&mut app.borrow_mut(), &mut fixture);
         }
         let runs: Vec<String> = fixture.texts().iter().map(|t| t.text.clone()).collect();
         let arabic = |t: &str| t.chars().any(|c| ('\u{0600}'..='\u{06FF}').contains(&c));
@@ -896,6 +897,7 @@ mod tests {
             let img = renderer.render(fixture.ctx(), &paint).expect("render");
             img.save(format!("{dir}/arabic_new_document_dialog.png")).expect("save");
             println!("saved arabic_new_document_dialog {}x{}", img.width(), img.height());
+            img.save(format!("{dir}/kasheeda_window_new_document.png")).expect("save");
         }
         assert!(arabic_runs >= 10, "the New Document dialog reads Arabic: {arabic_runs} of {} runs: {runs:?}", runs.len());
     }

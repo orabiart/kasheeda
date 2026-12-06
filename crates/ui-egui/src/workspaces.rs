@@ -577,7 +577,15 @@ pub fn menu_items(saved: &[String]) -> Vec<crate::menus::Node> {
 /// Manage Workspaces…; picking a workspace runs `window.workspace`.
 pub fn switcher(app: &mut VectorcraftApp, ui: &mut egui::Ui) {
     let rows = ["window.workspace.reset", "window.workspace.new", "window.workspace.manage"].map(CommandRef::new).to_vec();
-    let shown = WorkspaceSwitcher::new(&app.ui.workspaces.set).commands(rows).look(SelectLook::Quiet).show(ui);
+    // A built-in workspace is named in English in the app's code; the switcher shows the name in the interface
+    // language, as the menus and Manage Workspaces do.
+    let lang = crate::i18n::current();
+    let mut set = app.ui.workspaces.set.clone();
+    for w in set.builtin.iter_mut() {
+        let shown = crate::i18n::tr(lang, &w.name).to_owned();
+        w.name = shown;
+    }
+    let shown = WorkspaceSwitcher::new(&set).commands(rows).look(SelectLook::Quiet).show(ui);
     if let Some(id) = shown.switched {
         crate::menus::invoke(app, "window.workspace", json!({"name": id}));
     }

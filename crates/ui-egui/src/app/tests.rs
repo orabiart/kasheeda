@@ -39,6 +39,8 @@ fn the_whole_window_shows_for_three_frames() {
     crate::testing::install(fixture.ctx());
     let host = app.borrow().host.clone();
     fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    // A window whose frame the app draws (Windows): the shell draws the title bar, so the menu bar is in the picture.
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
     // The smoke trial also runs laid out from the right: an Arabic window must draw every part without a panic.
     fixture.direction(craft::ui::runtime::env::Direction::Rtl);
     for _ in 0..3 {
@@ -104,14 +106,15 @@ fn arabic_word_window_shot() {
     crate::testing::install(fixture.ctx());
     let host = app.borrow().host.clone();
     fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    // A window whose frame the app draws (Windows): the shell draws the title bar, so the menu bar is in the picture.
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
     // The root env an Arabic window runs in: the shell mirrors.
     fixture.direction(craft::ui::runtime::env::Direction::Rtl);
     app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
     fixture.record_paint();
     let frames = |fixture: &mut Fixture, n: usize| {
         for _ in 0..n {
-            app.borrow_mut().tick(fixture.ctx());
-            fixture.frame(Vec::new());
+            crate::testing::arabic_frame(&mut app.borrow_mut(), fixture);
         }
     };
     frames(&mut fixture, 3);
@@ -145,8 +148,8 @@ fn arabic_word_window_shot() {
     assert!(count > before, "Place Word added nothing");
 }
 
-/// The in-window menu bar in an Arabic interface: the File menu reads «ملف» and the bar starts at the right edge. Its
-/// picture lands in `KASHEEDA_SHOT_DIR`.
+/// The in-window menu bar in an Arabic interface: the bar starts at the right edge, so «ملف» is the first title and it
+/// sits in the right half of a 1200-point bar. Its picture lands in `KASHEEDA_SHOT_DIR` as `arabic_menu_bar.png`.
 #[test]
 fn arabic_menu_bar_reads_in_arabic() {
     use egui_kittest::TestRenderer;
@@ -158,20 +161,22 @@ fn arabic_menu_bar_reads_in_arabic() {
     });
     crate::testing::install(fixture.ctx());
     let host = app.borrow().host.clone();
-    fixture.room(egui::vec2(1200.0, 60.0)).host(host);
+    fixture.room(egui::vec2(1200.0, 48.0)).host(host);
+    // The window frame the app draws itself (Windows): a native frame's menus are the OS's, and the bar draws none.
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    // The root env an Arabic window runs in: the bar lays out from the right.
     fixture.direction(craft::ui::runtime::env::Direction::Rtl);
     app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
-    // The shell sets the interface language from the preference each frame (`VectorcraftApp::tick`), and the menus are
-    // built in it; the recording starts before the first frame so the shot has the font's textures.
     fixture.record_paint();
     for _ in 0..3 {
-        app.borrow_mut().tick(fixture.ctx());
-        fixture.frame(Vec::new());
+        crate::testing::arabic_frame(&mut app.borrow_mut(), &mut fixture);
     }
     let painted: Vec<(String, f32)> = fixture.texts().iter().map(|t| (t.text.clone(), t.rect.center().x)).collect();
     let runs: Vec<&str> = painted.iter().map(|(t, _)| t.as_str()).collect();
     println!("Arabic menu bar: {runs:?}");
-    let file = painted.iter().find(|(t, _)| t == "ملف").map(|(_, x)| *x);
+    for (text, x) in &painted {
+        println!("menu run {text:?} at x={x}");
+    }
     let mut paint = fixture.take_paint().expect("paint");
     if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
         let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
@@ -180,8 +185,8 @@ fn arabic_menu_bar_reads_in_arabic() {
         img.save(format!("{dir}/arabic_menu_bar.png")).expect("save");
         println!("saved arabic_menu_bar {}x{}", img.width(), img.height());
     }
-    let file = file.unwrap_or_else(|| panic!("the File menu reads ملف: {runs:?}"));
-    assert!(file > 600.0, "an Arabic menu bar starts at the right edge: ملف at x={file}");
+    let file = painted.iter().find(|(t, _)| t == "ملف").map(|(_, x)| *x);
+    assert!(file.is_some_and(|x| x > 600.0), "an Arabic menu bar starts at the right edge: ملف at x={file:?} of {runs:?}");
 }
 
 /// An interface in Arabic mirrors and reads in Arabic: the menu bar starts at the right edge, the File menu says
@@ -196,14 +201,15 @@ fn arabic_interface_mirrors_and_reads_in_arabic() {
     crate::testing::install(fixture.ctx());
     let host = app.borrow().host.clone();
     fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    // A window whose frame the app draws (Windows): the shell draws the title bar, so the menu bar is in the picture.
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
     // The root env an Arabic window runs in: the shell mirrors.
     fixture.direction(craft::ui::runtime::env::Direction::Rtl);
     app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
     fixture.record_paint();
     let frames = |fixture: &mut Fixture, n: usize| {
         for _ in 0..n {
-            app.borrow_mut().tick(fixture.ctx());
-            fixture.frame(Vec::new());
+            crate::testing::arabic_frame(&mut app.borrow_mut(), fixture);
         }
     };
     frames(&mut fixture, 4);
@@ -214,6 +220,13 @@ fn arabic_interface_mirrors_and_reads_in_arabic() {
     println!("Arabic window: {} painted runs: {runs:?}", runs.len());
     let arabic = |t: &str| t.chars().any(|c| ('\u{0600}'..='\u{06FF}').contains(&c));
     let arabic_runs = runs.iter().filter(|t| arabic(t)).count();
+    for name in ["ملف", "تحرير", "عرض"] {
+        if let Some((_, x)) = painted.iter().find(|(t, _)| t == name) {
+            println!("menu check: {name} at x={x} (a mirrored menu bar starts at the right edge of 1440)");
+        } else {
+            println!("menu check: {name} is not painted in the window");
+        }
+    }
     for name in ["الخصائص", "الطبقات", "المكتبات", "الالتصاق", "أداة التحديد"] {
         if let Some((_, x)) = painted.iter().find(|(t, _)| t == name) {
             println!("mirror check: {name} at x={x} (a mirrored shell puts the panel tabs left of 720 and the status bar's right)");
