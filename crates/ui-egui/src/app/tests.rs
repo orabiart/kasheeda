@@ -114,7 +114,7 @@ fn arabic_word_window_shot() {
     fixture.record_paint();
     let frames = |fixture: &mut Fixture, n: usize| {
         for _ in 0..n {
-            crate::testing::arabic_frame(&mut app.borrow_mut(), fixture);
+            crate::testing::arabic_frame(&app, fixture);
         }
     };
     frames(&mut fixture, 3);
@@ -169,7 +169,7 @@ fn arabic_menu_bar_reads_in_arabic() {
     app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
     fixture.record_paint();
     for _ in 0..3 {
-        crate::testing::arabic_frame(&mut app.borrow_mut(), &mut fixture);
+        crate::testing::arabic_frame(&app, &mut fixture);
     }
     let painted: Vec<(String, f32)> = fixture.texts().iter().map(|t| (t.text.clone(), t.rect.center().x)).collect();
     let runs: Vec<&str> = painted.iter().map(|(t, _)| t.as_str()).collect();
@@ -209,7 +209,7 @@ fn arabic_interface_mirrors_and_reads_in_arabic() {
     fixture.record_paint();
     let frames = |fixture: &mut Fixture, n: usize| {
         for _ in 0..n {
-            crate::testing::arabic_frame(&mut app.borrow_mut(), fixture);
+            crate::testing::arabic_frame(&app, fixture);
         }
     };
     frames(&mut fixture, 4);

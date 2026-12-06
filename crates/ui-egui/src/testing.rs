@@ -170,9 +170,13 @@ impl Drop for DefaultProofView {
 /// One frame of an Arabic trial: the app ticks (which sets the interface language), the window's host becomes the
 /// app's own, so every word the framework draws (a dialog, a bar, the start page) comes from the Arabic catalog too,
 /// and the frame draws.
-pub(crate) fn arabic_frame(app: &mut crate::VectorcraftApp, fixture: &mut craft::ui::testing::Fixture) {
-    app.tick(fixture.ctx());
-    let host = app.host.clone();
+pub(crate) fn arabic_frame(app: &std::rc::Rc<std::cell::RefCell<crate::VectorcraftApp>>, fixture: &mut craft::ui::testing::Fixture) {
+    // The app is borrowed for the tick alone: the frame draws it again through the fixture's own closure.
+    let host = {
+        let mut held = app.borrow_mut();
+        held.tick(fixture.ctx());
+        held.host.clone()
+    };
     fixture.host(host);
     fixture.frame(Vec::new());
 }

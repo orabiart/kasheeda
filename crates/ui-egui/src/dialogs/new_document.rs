@@ -880,11 +880,11 @@ mod tests {
         // recording starts before the first frame so the shot has the font's textures.
         fixture.record_paint();
         for _ in 0..4 {
-            crate::testing::arabic_frame(&mut app.borrow_mut(), &mut fixture);
+            crate::testing::arabic_frame(&app, &mut fixture);
         }
         open(&mut app.borrow_mut());
         for _ in 0..6 {
-            crate::testing::arabic_frame(&mut app.borrow_mut(), &mut fixture);
+            crate::testing::arabic_frame(&app, &mut fixture);
         }
         let runs: Vec<String> = fixture.texts().iter().map(|t| t.text.clone()).collect();
         let arabic = |t: &str| t.chars().any(|c| ('\u{0600}'..='\u{06FF}').contains(&c));
