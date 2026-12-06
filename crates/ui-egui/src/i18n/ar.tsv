@@ -1039,3 +1039,236 @@
 	Korean Line Break Anywhere	فاصل أسطر كوري في أي موضع
 	Line-end Punctuation Half Width	عرض نصف لعلامات الترقيم في نهاية السطر
 	Select a text object to edit its paragraph attributes.	حدد كائن نص لتحرير خصائص فقرته.
+	Appearance panel	لوحة المظهر
+	Remove Effect	إزالة التأثير
+	Match	مطابقة
+	On Artboards	على لوحات العمل
+	All Artboards	كل لوحات العمل
+	Range:	النطاق:
+	Include Objects On Canvas	تضمين الكائنات على اللوحة
+	Sharp	حاد
+	Round	دائري
+	Square	مربع
+	Contour	كنتور
+	Distance	المسافة
+	Bake	تثبيت
+	Turn the Contour into plain paths	تحويل الكنتور إلى مسارات عادية
+	Join our Discord	انضم إلى ديسكورد
+	Welcome to VectorCraft	مرحبًا بك في البرنامج
+	Vector illustration — fast, open, scriptable.	رسم متجهي — سريع ومفتوح وقابل للبرمجة.
+	New file	ملف جديد
+	Quickly start a new file	ابدأ ملفًا جديدًا بسرعة
+	Community	المجتمع
+	Quick skill guide	دليل سريع للمهارات
+	Embedded Image	صورة مضمّنة
+	Replace…	استبدال…
+	Preset	إعداد مسبق
+	Objects on Path Options	خيارات الكائنات على المسار
+	Pivot	محور الدوران
+	Detach	فصل
+	Quick Pen	القلم السريع
+	Straight Line	خط مستقيم
+	Continuous Arc	قوس متصل
+	Sharp Corner Arc	قوس بزاوية حادة
+	Action	إجراء
+	Flip Arc	قلب القوس
+	Undo {name}	تراجع عن {name}
+	Redo {name}	إعادة {name}
+	Reset {name}	إعادة ضبط {name}
+	Last Effect: {name}	التأثير الأخير: {name}
+	Repeat {name}	تكرار {name}
+	Apply {filter}	تطبيق {filter}
+	Flip Along Horizontal Axis	قلب على المحور الأفقي
+	Flip Along Vertical Axis	قلب على المحور الرأسي
+	Scale Corners	تحجيم الزوايا
+	Scale Strokes & Effects	تحجيم الحدود والتأثيرات
+	Corner Radius	نصف قطر الزاوية
+	Name:	الاسم:
+	New Artboard	لوحة عمل جديدة
+	Delete Artboard	حذف لوحة العمل
+	Rearrange All	إعادة ترتيب الكل
+	Opacity Mask	قناع العتامة
+	Documents	المستندات
+	Back One Level	رجوع مستوى واحد
+	Isolation mode	وضع العزل
+	Isolation path	مسار العزل
+	Rulers & Grids	المساطر والشبكات
+	Snap Options	خيارات الالتصاق
+	Keyboard Increment	زيادة لوحة المفاتيح
+	Align Top	محاذاة للأعلى
+	Align Center	محاذاة للوسط
+	Align Bottom	محاذاة للأسفل
+	Justify Vertically	ضبط رأسي
+	<Opacity Mask>	‏<قناع العتامة>
+	Vertical Guide	دليل رأسي
+	Horizontal Guide	دليل أفقي
+	Default Swatches	عينات الألوان الافتراضية
+	Other Library…	مكتبة أخرى…
+	Save Swatch Library…	حفظ مكتبة العينات…
+	Delete “{name}”?	حذف «{name}»؟
+	Art using a deleted global swatch keeps its colour.	العمل الفني الذي يستخدم عينة عامة محذوفة يحتفظ بلونه.
+	Open Swatch Library	فتح مكتبة العينات
+	Graph Type…	نوع الرسم البياني…
+	Graph Data…	بيانات الرسم البياني…
+	Select a text object	حدد كائن نص
+	More Paragraph options	خيارات فقرة إضافية
+	Word Gap	فراغ الكلمات
+	Line Gap	فراغ الأسطر
+	Fully Enclosed	مغلق تمامًا
+	Touching	ملامس
+	Character Alternates	بدائل الحروف
+	Show all alternates in the Glyphs panel	إظهار كل البدائل في لوحة الحروف
+	Artwork	العمل الفني
+	Canvas	اللوحة
+	A linked color swatch can only be applied in its own document.	عينة اللون المرتبطة تُطبَّق في مستندها فقط.
+	Selection widgets	عناصر التحديد
+	Shape widgets	عناصر الشكل
+	Points	نقاط
+	Centimetres	سنتيمترات
+	Millimetres	ملّيمترات
+	Picas	بيكا
+	Feet	أقدام
+	Yards	ياردات
+	Metres	أمتار
+	Kilometres	كيلومترات
+	Transparent (Default)	شفاف (افتراضي)
+	Saved	محفوظ
+	Branding	هوية بصرية
+	Social	سوشيال ميديا
+	Save a Copy	حفظ نسخة
+	Save as Template	حفظ كقالب
+	Save As	حفظ باسم
+	Legacy .ai Options	خيارات ملف .ai القديم
+	{format} Options	خيارات {format}
+	Save each artboard to a separate file	حفظ كل لوحة عمل في ملف منفصل
+	Use Artboards	استخدام لوحات العمل
+	Include Linked Files	تضمين الملفات المرتبطة
+	Embed ICC Profiles	تضمين ملفات ICC
+	Create PDF-Compatible File	إنشاء ملف متوافق مع PDF
+	Use Compression	استخدام الضغط
+	Include Editing Data for Other Apps	تضمين بيانات التحرير لتطبيقات أخرى
+	Version:	الإصدار:
+	Transparent Images:	الصور الشفافة:
+	Hidden Objects:	الكائنات المخفية:
+	Text:	النص:
+	Include Document Thumbnails	تضمين مصغرات المستند
+	Preview:	المعاينة:
+	Overprints:	الطبع الفوقي:
+	Flattener preset:	إعداد تسوية مسبق:
+	Embed Fonts (for other applications)	تضمين الخطوط (لتطبيقات أخرى)
+	Include CMYK PostScript in RGB Files	تضمين CMYK PostScript في ملفات RGB
+	Compatible Gradient and Gradient Mesh Printing	توافق طباعة التدرجات وشبكات التدرج
+	PostScript:	PostScript:
+	File Name:	اسم الملف:
+	Format:	الصيغة:
+	PDF-compatible	متوافق مع PDF
+	Legacy (version 7)	قديم (الإصدار 7)
+	Flatten	تسوية
+	Omit	إسقاط
+	Hidden Layer	طبقة مخفية
+	Make Visible	جعلها مرئية
+	Editable	قابل للتحرير
+	Outlines	حدود
+	VectorCraft {release} and later (version {n})	البرنامج {release} وما بعده (الإصدار {n})
+	Opaque	معتم
+	Type is written as glyph outlines, which need no fonts.	يُكتب النص كحدود حروف، لا تحتاج إلى خطوط.
+	A legacy .ai file holds one artboard: each artboard you check is saved as a separate file.	ملف .ai القديم يحمل لوحة عمل واحدة: كل لوحة تحددها تُحفظ في ملف منفصل.
+	{count} of {total} artboards	{count} من {total} لوحة عمل
+	Check an artboard to save.	حدد لوحة عمل لحفظها.
+	(No artwork selected)	(لا يوجد عمل فني محدد)
+	{title} (selection)	{title} (تحديد)
+	Calligraphic Brush	فرشاة خطية
+	Scatter Brush	فرشاة توزيع
+	Art Brush	فرشاة فنية
+	Pattern Brush	فرشاة نمط
+	Bristle Brush	فرشاة شعيرات
+	missing from the Brushes panel	مفقود من لوحة الفرش
+	Small	صغير
+	Large	كبير
+	High Resolution	دقة عالية
+	Medium Resolution	دقة متوسطة
+	Low Resolution	دقة منخفضة
+	unknown type	نوع غير معروف
+	{type}; {uses}	{type}؛ {uses}
+	embedding not allowed	التضمين غير مسموح
+	embedding for editing	تضمين للتحرير
+	embedding for preview and print	تضمين للمعاينة والطباعة
+	embedding allowed	التضمين مسموح
+	built in	مدمج
+	{file}; {embedding}	{file}؛ {embedding}
+	substituted: shown in {family} {style} ({detail})	مستبدل: يُعرض بـ {family} {style} ({detail})
+	missing: shown in {family} {style}	مفقود: يُعرض بـ {family} {style}
+	missing	مفقود
+	Unknown format	صيغة غير معروفة
+	{width} × {height} px	{width} × {height} بكسل
+	resolution unavailable	الدقة غير متاحة
+	{x} × {y} ppi	{x} × {y} ppi
+	memory unavailable	الذاكرة غير متاحة
+	estimated memory {memory}	الذاكرة التقديرية {memory}
+	{format}; {size}; {detail}	{format}؛ {size}؛ {detail}
+	{size} — {file}	{size} — {file}
+	Radial Repeat	تكرار شعاعي
+	Grid Repeat	تكرار شبكي
+	Mirror Repeat	تكرار مرآتي
+	{kind}, {instances}	{kind}، {instances}
+	{kind}, {rows} × {cols}	{kind}، {rows} × {cols}
+	{grid}, {instances}	{grid}، {instances}
+	Linear gradient	تدرج خطي
+	Radial gradient	تدرج شعاعي
+	Conic gradient	تدرج مخروطي
+	Diamond gradient	تدرج معيّني
+	Freeform gradient	تدرج حر
+	Selection Only	التحديد فقط
+	All Categories	كل الفئات
+	Linear Gradient	تدرج خطي
+	Radial Gradient	تدرج شعاعي
+	Conic Gradient	تدرج مخروطي
+	Diamond Gradient	تدرج معيّني
+	Freeform Gradient	تدرج حر
+	Type:	النوع:
+	Draw:	الرسم:
+	Draw	رسم
+	Lines	أسطر
+	Edit Gradient	تحرير التدرج
+	Gradient within stroke	تدرج داخل الحدود
+	Gradient along stroke	تدرج بطول الحدود
+	Gradient across stroke	تدرج بعرض الحدود
+	Reverse Gradient	عكس التدرج
+	Dither	تنقيط
+	Fine noise hides banding in the gradient fill	الضجيج الدقيق يخفي التدرج الشريطي في تعبئة التدرج
+	Click the ramp or a type button to apply a gradient.	اضغط الشريط أو زر نوع لتطبيق تدرج.
+	Aspect Ratio	نسبة الأبعاد
+	Classic	كلاسيكي
+	Perceptual	إدراكي
+	Hue Clockwise	درجة اللون باتجاه عقارب الساعة
+	Hue Counterclockwise	درجة اللون عكس عقارب الساعة
+	Method:	الطريقة:
+	Method	الطريقة
+	Pad	تمديد
+	Spread:	الانتشار:
+	Spread	الانتشار
+	Repeats	تكرارات
+	Presets:	إعدادات مسبقة:
+	Points: clicks add free points	نقاط: الضغطات تضيف نقاطًا حرة
+	Lines: clicks add points joined by a line	أسطر: الضغطات تضيف نقاطًا يصلها خط
+	Color:	اللون:
+	Edit the point	تحرير النقطة
+	Delete Point	حذف النقطة
+	Click the art with the Gradient tool to add or select points.	اضغط العمل الفني بأداة التدرج لإضافة نقاط أو تحديدها.
+	Gradient Fill	تعبئة التدرج
+	Gradient Fill: click to apply	تعبئة التدرج: اضغط للتطبيق
+	Gradient swatches	عينات التدرجات
+	No gradient swatches	لا توجد عينات تدرجات
+	Save to Swatches	حفظ في العينات
+	Edit the stop	تحرير العلامة
+	Eyedropper: click the art to sample the stop's colour	القطارة: اضغط العمل الفني لأخذ لون العلامة
+	Location:	الموضع:
+	Location	الموضع
+	Delete Stop	حذف العلامة
+	Add to Swatches	إضافة إلى العينات
+	Reset to White, Black	إعادة الضبط إلى الأبيض والأسود
+	Show Presets	إظهار الإعدادات المسبقة
+	Hide Presets	إخفاء الإعدادات المسبقة
+	Save Gradient Preset…	حفظ إعداد تدرج مسبق…
+	Delete Gradient Preset	حذف إعداد التدرج المسبق
+	No gradient to save	لا يوجد تدرج لحفظه

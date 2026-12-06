@@ -152,9 +152,9 @@ fn arabic_menu_bar_reads_in_arabic() {
     let runs: Vec<&str> = painted.iter().map(|(t, _)| t.as_str()).collect();
     println!("Arabic menu bar: {runs:?}");
     let file = painted.iter().find(|(t, _)| t == "ملف").map(|(_, r)| r.center().x);
+    panel.shot("arabic_menu_bar");
     let file = file.unwrap_or_else(|| panic!("the File menu reads ملف: {runs:?}"));
     assert!(file > 600.0, "an Arabic menu bar starts at the right edge: ملف at x={file}");
-    panel.shot("arabic_menu_bar");
 }
 
 /// An interface in Arabic mirrors and reads in Arabic: the menu bar starts at the right edge, the File menu says
@@ -185,6 +185,11 @@ fn arabic_interface_mirrors_and_reads_in_arabic() {
     println!("Arabic window: {} painted runs: {runs:?}", runs.len());
     let arabic = |t: &str| t.chars().any(|c| ('\u{0600}'..='\u{06FF}').contains(&c));
     let arabic_runs = runs.iter().filter(|t| arabic(t)).count();
+    for name in ["الخصائص", "الطبقات", "المكتبات", "الالتصاق", "أداة التحديد"] {
+        if let Some((_, x)) = painted.iter().find(|(t, _)| t == name) {
+            println!("mirror check: {name} at x={x} (a mirrored shell puts the panel tabs left of 720 and the status bar's right)");
+        }
+    }
     assert!(arabic_runs >= 8, "the shell reads Arabic: {arabic_runs} of {} runs: {runs:?}", runs.len());
     for english in ["Properties", "Layers", "Libraries", "No Selection", "Document Setup"] {
         assert!(!runs.contains(&english), "{english} still reads English: {runs:?}");
