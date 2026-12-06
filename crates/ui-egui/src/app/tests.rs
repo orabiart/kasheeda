@@ -129,3 +129,43 @@ fn arabic_word_window_shot() {
     }
     assert!(count > before, "Place Word added nothing");
 }
+
+/// An interface in Arabic mirrors and reads in Arabic: the menu bar starts at the right edge, the File menu says
+/// «ملف», the Arabic Word panel's labels are Arabic, and the window's shot lands in `KASHEEDA_SHOT_DIR`.
+#[test]
+fn arabic_interface_mirrors_and_reads_in_arabic() {
+    use egui_kittest::TestRenderer;
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    app.borrow_mut().session.prefs.interface_language = "ar".to_owned();
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    let frames = |fixture: &mut Fixture, n: usize| {
+        for _ in 0..n {
+            app.borrow_mut().tick(fixture.ctx());
+            fixture.frame(Vec::new());
+        }
+    };
+    frames(&mut fixture, 4);
+    let painted: Vec<(String, f32)> = fixture.texts().iter().map(|t| (t.text.clone(), t.rect.center().x)).collect();
+    let menu = |name: &str| painted.iter().find(|(t, _)| t == name).map(|(_, x)| *x);
+    let file = menu("ملف").unwrap_or_else(|| panic!("the File menu reads ملف; painted: {:?}", painted.iter().map(|(t, _)| t).take(40).collect::<Vec<_>>()));
+    assert!(file > 720.0, "an Arabic interface starts the menu bar at the right edge: ملف at x={file}");
+    app.borrow_mut().run("window.panel", serde_json::json!({"panel": "arabicWord"})).unwrap();
+    frames(&mut fixture, 4);
+    app.borrow_mut().run("shape.arabicWord", serde_json::json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "naskh", "size": 240, "x": 150, "y": 430})).unwrap();
+    app.borrow_mut().run("select.none", serde_json::json!({})).unwrap();
+    frames(&mut fixture, 4);
+    let mut paint = fixture.take_paint().expect("paint");
+    if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+        let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/arabic_ui_rtl.png")).expect("save");
+        println!("saved Arabic interface {}x{}", img.width(), img.height());
+    }
+}

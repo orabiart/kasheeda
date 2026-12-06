@@ -470,7 +470,9 @@ impl VectorcraftApp {
         }
         let native_ppp = self.ui_ctx.as_ref().map_or(1.0, |ctx| ctx.pixels_per_point() / ctx.zoom_factor());
         // The canvas steps through the zoom stops of the current window's display.
-        let root = root_env(&self.session.prefs, native_ppp, self.print_ppi());
+        // An interface in a right-to-left language mirrors: menus, toolbars, docks and dialogs lay out from the
+        // right, arrows point the other way, and labels take the paragraph direction of the language.
+        let root = root_env(&self.session.prefs, native_ppp, self.print_ppi()).direction(craft::i18n::direction(lang.code()));
         FrameInput::new(root).commands(menus::model::command_input(self)).host(self.host.clone())
     }
 

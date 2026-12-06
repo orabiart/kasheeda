@@ -174,10 +174,13 @@ fn numbered_labels_translate_the_name_before_the_number() {
 }
 
 #[test]
-fn arabic_is_preparatory_and_unavailable_to_users() {
-    assert_eq!(Lang::from_code("ar"), None);
-    assert!(!Lang::for_picker().iter().any(|l| l.code() == "ar"));
-    assert_eq!(Lang::from_pref("ar"), Lang::from_pref("auto"));
+fn arabic_is_offered_and_right_to_left() {
+    let ar = Lang::from_code("ar").expect("Arabic is offered");
+    assert!(Lang::for_picker().iter().any(|l| l.code() == "ar"));
+    assert_eq!(Lang::from_pref("ar"), ar);
+    assert_eq!(Lang::from_pref("ar-EG"), ar, "a regional tag resolves to the language");
+    assert_eq!(craft::i18n::direction(ar.code()), craft::i18n::Direction::Rtl);
+    assert_eq!(craft::i18n::direction("en"), craft::i18n::Direction::Ltr);
 }
 
 #[test]

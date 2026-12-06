@@ -32,13 +32,13 @@
 	Preferences	التفضيلات
 	Preferences…	التفضيلات…
 	Layers	الطبقات
-	Stroke	الخط الخارجي
+	Stroke	الحدود
 	Fill	التعبئة
 	Color	اللون
 	Width	العرض
 	Size	الحجم
 	Angle	الزاوية
-	Opacity	الشفافية
+	Opacity	العتامة
 	Cancel	إلغاء
 	OK	موافق
 	Apply	تطبيق
@@ -82,7 +82,7 @@
 	Default	الافتراضي
 	Custom	مخصص
 	Custom…	مخصص…
-	None	بدون
+	None	بلا
 	All	الكل
 	Auto	تلقائي
 	Normal	عادي
@@ -97,20 +97,20 @@
 	Edit…	تحرير…
 	Effect…	تأثير…
 	Type…	نص…
-	About	حول
+	About	عن البرنامج
 	Actual Size	الحجم الفعلي
 	Advanced	متقدم
-	Anchor Point	نقطة ارتكاز
+	Anchor Point	نقطة ربط
 	Bold	عريض
 	Bottom	أسفل
 	Bring to Front	إحضار إلى الأمام
 	Center	وسط
-	Corner	زاوية
+	Corner	نقطة زاوية
 	Curve	منحنى
 	Dark	داكن
 	Deselect	إلغاء التحديد
 	Direct Selection Tool	أداة التحديد المباشر
-	Display	العرض
+	Display	الشاشة
 	Document	المستند
 	Done	تم
 	Duplicate	تكرار
@@ -120,20 +120,20 @@
 	Eraser Tool	أداة الممحاة
 	Expand	توسيع
 	Eyedropper	قطارة
-	Find	بحث
+	Find	إيجاد
 	Fit in Window	ملاءمة النافذة
 	Flip	قلب
 	General	عام
 	Gradient	تدرج
 	Grid	شبكة
-	Guides	أدلة
+	Guides	الدلائل
 	Hand Tool	أداة اليد
 	Hide	إخفاء
 	History	السجل
 	Horizontal	أفقي
 	Inches	بوصة
 	Info	معلومات
-	Insert Kashidas	إدراج كشيدة
+	Insert Kashidas	إدراج كشائد
 	Italic	مائل
 	Join	وصل
 	Left	يسار
@@ -150,7 +150,7 @@
 	Outline	محيط
 	Path	مسار
 	Paths	مسارات
-	Pattern	نقش
+	Pattern	نمط
 	Pen Tool	أداة القلم
 	Pencil Tool	أداة قلم الرصاص
 	Performance	الأداء
@@ -170,7 +170,7 @@
 	Show	إظهار
 	Star	نجمة
 	Symbols	رموز
-	Taper	تدقيق
+	Taper	تنحيف الطرف
 	Top	أعلى
 	Transform	تحويل
 	Underline	تسطير
@@ -182,3 +182,11 @@
 	Zoom Out	تصغير
 	Zoom Tool	أداة التكبير
 	Zoom	التكبير
+	Arabic Word	كلمة عربية
+	Arabic text	النص العربي
+	Type an Arabic word	اكتب كلمة عربية
+	Naskh	نسخ
+	Thuluth	ثلث
+	Size:	الحجم:
+	Place Word	ضع الكلمة
+	Type a word, choose a pen, then Place Word.	اكتب كلمة، اختر القلم، ثم اضغط «ضع الكلمة».

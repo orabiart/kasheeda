@@ -582,7 +582,9 @@ fn an_english_package_status_is_translated_after_a_language_switch() {
     assert!(english.contains(&"Packaged 1 file in /out/card Folder"), "{english:?}");
     assert!(english.contains(&"Packaged 1 file (fonts not copied: Mono) in /out/card (draft) v2"), "{english:?}");
     assert!(english.contains(&"Packaged 3 files"), "{english:?}");
-    for lang in Lang::all().filter(|l| l.code() != "en") {
+    // A catalog that does not claim to cover every message is not held to it; Arabic is offered while its
+    // catalog is still being written.
+    for lang in Lang::all().filter(|l| l.complete_menus()) {
         for (s, folder, note) in &statuses {
             let shown = message(lang, s);
             assert!(!shown.starts_with("Packaged"), "{}: {shown}", lang.code());

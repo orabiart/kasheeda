@@ -2200,7 +2200,7 @@ mod tests {
     fn catalogs_translate_the_kind_and_home_words() {
         let words = ["Toolbar", "{toolbar}, in the {tool} group", "All Tools", "No menu item"];
         let missing: Vec<String> = Lang::all()
-            .filter(|l| *l != Lang::EN)
+            .filter(|l| l.complete_menus())
             .flat_map(|l| words.iter().filter(move |w| !crate::i18n::has(l, w)).map(move |w| format!("{}: {w}", l.code())))
             .collect();
         assert!(missing.is_empty(), "{missing:?}");

@@ -74,10 +74,11 @@ static EMBEDDED: &Embedded = &[
 
 /// The codes of [`EMBEDDED`] the interface offers. Browsers cannot use the native installed-font
 /// fallback, so on the web a language whose text would be missing-glyph boxes (Gujarati without a
-/// bundled Gujarati face) is not offered, including when restoring a preference. Arabic is kept
-/// unavailable to users until the shared catalog in `storytold/craft-i18n` is consumed.
+/// bundled Gujarati face) is not offered, including when restoring a preference. Arabic is offered:
+/// this fork carries its own catalog and the framework mirrors an interface in a right-to-left
+/// language, so the shell reads from the right and the labels run right to left.
 fn offered_codes(web: bool, gujarati_font: bool) -> Vec<&'static str> {
-    EMBEDDED.iter().map(|(code, ..)| *code).filter(|code| *code != "ar" && (*code != "gu" || !web || gujarati_font)).collect()
+    EMBEDDED.iter().map(|(code, ..)| *code).filter(|code| *code != "gu" || !web || gujarati_font).collect()
 }
 
 /// The one catalog set of the process, built on first use.
