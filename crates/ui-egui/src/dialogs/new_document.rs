@@ -903,6 +903,29 @@ mod tests {
         assert!(arabic_runs >= 10, "the New Document dialog reads Arabic: {arabic_runs} of {} runs: {runs:?}", runs.len());
     }
 
+    /// New Document with Advanced Options open, in an Arabic interface, as
+    /// `arabic_new_document_advanced.png` in `KASHEEDA_SHOT_DIR`. Says so and returns when the
+    /// section's header is not a control the harness can name, so a change in the form's markup
+    /// never fails the run.
+    #[test]
+    fn arabic_new_document_advanced_options_shot() {
+        let mut app = app();
+        app.session.prefs.interface_language = "ar".to_owned();
+        let mut panel = Panel::new(app, crate::tests::picks::dialogs);
+        panel.room(egui::vec2(1440.0, 900.0));
+        open(&mut panel.app());
+        panel.frame();
+        panel.frame();
+        let header = "\u{062e}\u{064a}\u{0627}\u{0631}\u{0627}\u{062a} \u{0645}\u{062a}\u{0642}\u{062f}\u{0645}\u{0629}";
+        if !panel.names().iter().any(|n| n == header) {
+            println!("Advanced Options is not a control here; no advanced shot");
+            return;
+        }
+        panel.click(header);
+        panel.frame();
+        panel.shot("arabic_new_document_advanced");
+    }
+
     /// The open dialog's fields, as `ui.dialog.get` lists them.
     fn fields(app: &VectorcraftApp) -> Value {
         app.dialogs().unwrap().with(|h| h.get::<Hosted>().unwrap().json_fields().unwrap())
