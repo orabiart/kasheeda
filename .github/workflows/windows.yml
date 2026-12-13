@@ -7,13 +7,13 @@ name: windows
 # profile's single codegen unit rustc ran out of memory building it ("rustc-LLVM ERROR: out of
 # memory"). Sixteen units and two builds at a time keep the peak inside the runner.
 #
-# A change to Cargo.lock or to a crate does not trigger this workflow (see `paths` below): touch
-# this file to rebuild after one.
+# A change to Cargo.lock can change what gets built, so it rebuilds too; a change to a crate
+# does not (touch this file to rebuild after one).
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/windows.yml"]
+    paths: [".github/workflows/windows.yml", "Cargo.lock"]
 concurrency:
   group: windows
   cancel-in-progress: true
