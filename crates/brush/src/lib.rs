@@ -11,6 +11,7 @@
 #![forbid(unsafe_code)]
 
 mod arabic_pen;
+mod outline;
 pub mod qalam;
 mod calli;
 mod colorize;
@@ -29,6 +30,7 @@ use vectorcraft_geom::{BezPath, Rect};
 
 pub use colorize::{art_colors, colorize, instance_art, stain, tint_node};
 pub use calli::{Role, TaggedContour, VTag};
+pub use outline::{CORNER_DEG, OutlineNode, extrema, fit_contour, fit_contours};
 pub use arabic_pen::{ArabicPen, ArabicPenPreset, arabic_pen, arabic_pen_presets, arabic_pen_tagged};
 pub use defaults::defaults;
 pub use serde_json;
