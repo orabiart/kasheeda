@@ -1,0 +1,54 @@
+name: windows
+# A portable Windows build: the two programs and the portable marker, zipped as one artifact.
+# The binaries link the C runtime statically (the same flag packaging/windows/package.ps1 sets), so
+# the folder runs on a machine with no Visual C++ redistributable and needs no installer.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/windows.yml"]
+concurrency:
+  group: windows
+  cancel-in-progress: true
+jobs:
+  portable:
+    runs-on: windows-latest
+    timeout-minutes: 240
+    env:
+      CARGO_INCREMENTAL: 0
+      CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: "-C target-feature=+crt-static"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+      - name: Build the two programs
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo build --release --locked -p vectorcraft -p vectorcraft-cli --target x86_64-pc-windows-msvc 2>&1 | tail -40
+      - name: Pack the portable folder
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="dist/kasheeda-windows-x64"
+          mkdir -p "$out"
+          cp target/x86_64-pc-windows-msvc/release/vectorcraft.exe "$out/"
+          cp target/x86_64-pc-windows-msvc/release/vectorcraft-cli.exe "$out/"
+          cp packaging/windows/portable.txt "$out/"
+          echo "== the folder:"
+          ls -l "$out"
+          echo "== sizes:"
+          du -h "$out"/* | sort -h
+          powershell -NoProfile -Command "Compress-Archive -Path '$out' -DestinationPath 'dist/kasheeda-windows-x64.zip' -CompressionLevel Optimal"
+          echo "== the zip:"
+          ls -l dist/kasheeda-windows-x64.zip
+          du -h dist/kasheeda-windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kasheeda-windows-x64
+          path: dist/kasheeda-windows-x64.zip
+          if-no-files-found: error
