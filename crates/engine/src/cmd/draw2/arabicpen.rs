@@ -60,7 +60,7 @@ fn pen_param(p: &Value, c: &str) -> Result<ArabicPen> {
 
 /// `path.arabicPen`: the stroke `points` draws, fitted at `fidelity`, swept with the reed pen and
 /// added as one filled path in the current fill.
-pub(super) fn arabic_pen(s: &mut Session, p: &Value) -> Result<Value> {
+pub(crate) fn arabic_pen(s: &mut Session, p: &Value) -> Result<Value> {
     const C: &str = "path.arabicPen";
     let samples = samples_param(p, "points", C)?;
     if samples.iter().any(|q| !within_input_bound(q.pt)) {
