@@ -43,13 +43,17 @@ use crate::VectorcraftApp;
 pub const KIND: &str = "freehandOptions";
 
 /// The tools the dialog serves.
-pub const TOOLS: [&str; 5] = ["pencil", "paintbrush", "smooth", "blobBrush", "eraser"];
+pub const TOOLS: [&str; 6] = ["pencil", "paintbrush", "arabicPen", "smooth", "blobBrush", "eraser"];
 
 /// The options the dialog edits, in the order it shows them (a tool has those it reports).
-const KEYS: [&str; 19] = [
+const KEYS: [&str; 23] = [
     "fidelity",
     "smoothness",
     "angle",
+    "angleStart",
+    "angleEnd",
+    "entryTaper",
+    "exitTaper",
     "angleMode",
     "angleVariation",
     "roundness",
@@ -244,7 +248,16 @@ fn params(tool: &str, present: &[&str]) -> Vec<Param> {
             Param::new("smoothness", tl!("Smoothness:"), ParamKind::range(0.0, 100.0, 50.0, SliderScale::Linear)).decimals(0).unit(UnitKind::Percent),
         );
     }
-    if eraser {
+    if has("angleStart") {
+        // The Arabic Pen's own six: the nib's size, its angle where a stroke starts and where it
+        // ends, its roundness (a fraction of the nib's width, not a percent) and the two tapers.
+        rows.push(Param::number("size", tl!("Size:"), 12.0, 0.5, 1).unit(UnitKind::Points).bounds(Some(0.05), Some(200.0)));
+        rows.push(Param::number("angleStart", tl!("Start Angle:"), 60.0, 1.0, 0).unit(UnitKind::Degrees).bounds(Some(-180.0), Some(180.0)));
+        rows.push(Param::number("angleEnd", tl!("End Angle:"), 45.0, 1.0, 0).unit(UnitKind::Degrees).bounds(Some(-180.0), Some(180.0)));
+        rows.push(Param::number("roundness", tl!("Roundness:"), 0.15, 0.01, 2).bounds(Some(0.01), Some(1.0)));
+        rows.push(Param::number("entryTaper", tl!("Entry Taper:"), 0.08, 0.01, 2).bounds(Some(0.0), Some(0.5)));
+        rows.push(Param::number("exitTaper", tl!("Exit Taper:"), 0.25, 0.01, 2).bounds(Some(0.0), Some(0.5)));
+    } else if eraser {
         rows.push(variation_param("angle", tl!("Angle:"), UnitKind::Degrees, 0, (-180.0, 180.0), (0.0, 180.0), &Variation::ALL));
         rows.push(variation_param("roundness", tl!("Roundness:"), UnitKind::Percent, 0, (1.0, 100.0), (0.0, 100.0), &Variation::ALL));
         rows.push(Param::custom("tip", "", |ui, fields, _| tip_row(ui, fields, 0.01)).full_width());
