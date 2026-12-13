@@ -10,6 +10,7 @@ mod ai_open_path;
 mod anchor_edit_work;
 mod appearance;
 mod areafit;
+mod arabicpen;
 mod arabicword;
 mod arrowheads;
 mod assets;

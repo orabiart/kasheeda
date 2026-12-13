@@ -1,0 +1,89 @@
+//! `path.arabicPen`: a freehand stroke drawn with the Arabic reed pen as one filled path.
+
+use serde_json::json;
+
+use crate::*;
+
+fn session() -> Session {
+    let mut s = Session::new();
+    s.execute("file.new", &json!({"width": 600, "height": 300})).unwrap();
+    s
+}
+
+/// The bounds of the path `r` drew.
+fn bounds(s: &Session, r: &serde_json::Value) -> vectorcraft_geom::Rect {
+    let id = NodeId(r["id"].as_u64().unwrap());
+    s.doc().unwrap().doc.bounds_of(&[id], false).unwrap()
+}
+
+/// A stroke from (40, 150) to (260, 150), the page's middle.
+fn straight() -> serde_json::Value {
+    json!({"points": [[40, 150], [100, 150], [180, 150], [260, 150]]})
+}
+
+#[test]
+fn a_stroke_becomes_one_filled_path() {
+    let mut s = session();
+    let r = s.execute("path.arabicPen", &straight()).unwrap();
+    let id = NodeId(r["id"].as_u64().unwrap());
+    let doc = s.doc().unwrap();
+    let node = doc.doc.node(id).unwrap();
+    assert!(matches!(node.kind, vectorcraft_doc::NodeKind::Path { .. }), "a path");
+    assert!(node.appearance.stroke().is_none(), "the pen draws the shape, not a stroke");
+    let b = doc.doc.bounds_of(&[id], false).unwrap();
+    assert!(b.x0 > 30.0 && b.x1 < 270.0, "the outline stays near the stroke: {b:?}");
+    assert!(b.height() > 1.0, "a flat nib gives the stroke a width: {b:?}");
+}
+
+#[test]
+fn the_nib_angle_sets_which_way_the_stroke_is_thick() {
+    // A nib at 0 degrees is wide across the stroke drawn along x, and at 90 degrees it is wide
+    // along it: the same stroke is thin at one angle and thick at the other.
+    let width = |angle: f64| {
+        let mut s = session();
+        let r = s.execute("path.arabicPen", &json!({"points": [[40, 150], [260, 150]], "angleStart": angle, "angleEnd": angle, "size": 24})).unwrap();
+        bounds(&s, &r).height()
+    };
+    let (across, along) = (width(0.0), width(90.0));
+    assert!(across > 10.0, "a nib at 0 degrees is wide across the stroke: {across}");
+    assert!(along < across / 2.0, "a nib at 90 degrees is thin across it: {along} vs {across}");
+}
+
+#[test]
+fn size_scales_the_stroke() {
+    let height = |size: f64| {
+        let mut s = session();
+        let r = s.execute("path.arabicPen", &json!({"points": [[40, 150], [260, 150]], "angleStart": 0, "angleEnd": 0, "size": size})).unwrap();
+        bounds(&s, &r).height()
+    };
+    let (small, big) = (height(10.0), height(20.0));
+    assert!((big / small - 2.0).abs() < 0.05, "{small} {big}");
+}
+
+#[test]
+fn a_preset_sets_the_pen_the_parameters_do_not() {
+    let mut s = session();
+    let plain = s.execute("path.arabicPen", &json!({"points": [[40, 150], [260, 150]], "size": 20})).unwrap();
+    let thuluth = s.execute("path.arabicPen", &json!({"points": [[40, 150], [260, 150]], "preset": "thuluth"})).unwrap();
+    let (a, b) = (bounds(&s, &plain), bounds(&s, &thuluth));
+    assert!((a.height() - b.height()).abs() > 1.0, "Thuluth's pen is not the plain one: {a:?} {b:?}");
+}
+
+#[test]
+fn a_stroke_with_a_bend_is_one_path_over_both_arms() {
+    let mut s = session();
+    let r = s.execute("path.arabicPen", &json!({"points": [[60, 240], [160, 240], [160, 120]]})).unwrap();
+    let b = bounds(&s, &r);
+    assert!(b.width() > 60.0 && b.height() > 60.0, "both arms are drawn: {b:?}");
+}
+
+#[test]
+fn bad_input_is_an_error() {
+    let mut s = session();
+    assert!(s.execute("path.arabicPen", &json!({})).is_err(), "no points");
+    assert!(s.execute("path.arabicPen", &json!({"points": [[10, 10]], "preset": "kufic"})).is_err(), "an unknown preset");
+    assert!(s.execute("path.arabicPen", &json!({"points": [[10, 10]], "size": 0})).is_err(), "a size of 0");
+    assert!(s.execute("path.arabicPen", &json!({"points": [[10, 10]], "roundness": 2})).is_err(), "roundness past 1");
+    assert!(s.execute("path.arabicPen", &json!({"points": [[10, 10]], "fidelity": 1e9})).is_err(), "fidelity past the range");
+    assert!(s.execute("path.arabicPen", &json!({"points": [[f64::INFINITY, 10]]})).is_err(), "a point off the page");
+}
