@@ -917,10 +917,6 @@ mod tests {
         panel.frame();
         panel.frame();
         let header = "\u{062e}\u{064a}\u{0627}\u{0631}\u{0627}\u{062a} \u{0645}\u{062a}\u{0642}\u{062f}\u{0645}\u{0629}";
-        if !panel.names().iter().any(|n| n == header) {
-            println!("Advanced Options is not a control here; no advanced shot");
-            return;
-        }
         panel.click(header);
         panel.frame();
         panel.shot("arabic_new_document_advanced");
