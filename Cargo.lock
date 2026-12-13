@@ -8595,7 +8595,7 @@ dependencies = [
  "vectorcraft-color",
  "vectorcraft-doc",
  "vectorcraft-geom 0.25.1",
- "vectorcraft-pathops",
+ "vectorcraft-pathops 0.25.1",
 ]
 
 [[package]]
