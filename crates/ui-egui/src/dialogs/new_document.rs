@@ -835,6 +835,7 @@ pub(crate) fn preset_name(name: &str) -> &str {
 
 #[cfg(test)]
 mod tests {
+    use crate::i18n::LangExt as _;
     use crate::tests::panel_harness::Panel;
     use craft::ui::contract::Role;
     use craft::ui::dialog::StackDialog;
