@@ -6,6 +6,9 @@ name: windows
 # The hosted runner has 16 GB of memory and ui-egui is one crate of 363k lines: with the release
 # profile's single codegen unit rustc ran out of memory building it ("rustc-LLVM ERROR: out of
 # memory"). Sixteen units and two builds at a time keep the peak inside the runner.
+#
+# A change to Cargo.lock or to a crate does not trigger this workflow (see `paths` below): touch
+# this file to rebuild after one.
 on:
   workflow_dispatch:
   push:
