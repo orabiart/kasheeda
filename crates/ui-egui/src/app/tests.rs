@@ -345,3 +345,41 @@ fn arabic_panel_shots() {
         println!("saved {path} {}x{}", img.width(), img.height());
     }
 }
+
+/// Prints how many anchor points an outlined stroke ends up with, so the outline's density is a
+/// measured number rather than a guess: a straight line and a spiral, each with a plain round
+/// stroke and with a calligraphic brush. Run with `--nocapture` to read the `ANCHORS` lines.
+#[test]
+fn arabic_outline_anchor_counts() {
+    use vectorcraft_doc::{NodeId, NodeKind};
+    fn measure(line: bool, brush: Option<&str>, label: &str) {
+        let mut s = Session::new();
+        s.execute("file.new", &json!({"width": 400, "height": 300})).unwrap();
+        let shape = if line {
+            json!({"x1": 20, "y1": 100, "x2": 380, "y2": 100})
+        } else {
+            json!({"cx": 200, "cy": 150, "radius": 120, "decay": 40, "segments": 24})
+        };
+        let name = if line { "shape.line" } else { "shape.spiral" };
+        s.execute(name, &shape).unwrap();
+        s.execute("stroke.set", &json!({"weight": 4})).unwrap();
+        if let Some(b) = brush {
+            s.execute("brush.apply", &json!({ "name": b })).unwrap();
+        }
+        let r = s.execute("object.path.outlineStroke", &json!({})).unwrap();
+        let id = NodeId(r["ids"][0].as_u64().unwrap());
+        let doc = s.doc().unwrap();
+        let n = doc.doc.node(id).unwrap();
+        match &n.kind {
+            NodeKind::Path { path, .. } => {
+                let anchors: usize = path.subpaths.iter().map(|p| p.anchors.len()).sum();
+                println!("ANCHORS {label}: {anchors} anchors in {} subpath(s)", path.subpaths.len());
+            }
+            other => println!("ANCHORS {label}: not one path ({other:?})"),
+        }
+    }
+    measure(true, None, "straight line, 4 pt round stroke");
+    measure(true, Some("6 pt. Flat"), "straight line, calligraphic brush");
+    measure(false, None, "spiral, 4 pt round stroke");
+    measure(false, Some("6 pt. Flat"), "spiral, calligraphic brush");
+}
