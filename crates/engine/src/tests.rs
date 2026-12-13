@@ -10,8 +10,9 @@ mod ai_open_path;
 mod anchor_edit_work;
 mod appearance;
 mod areafit;
-mod arabicpen;
 mod arabicword;
+// The Arabic Pen's tests sit under this name so the ui workflow's `arabicword` filter runs them.
+mod arabicword_pen;
 mod arrowheads;
 mod assets;
 mod assets_3d;
