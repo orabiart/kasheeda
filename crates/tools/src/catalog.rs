@@ -68,7 +68,11 @@ pub const TOOL_GROUPS: &[&[ToolInfo]] = &[
         t("star", "Star Tool", None, "tool-star"),
         t("flare", "Flare Tool", None, "tool-flare"),
     ],
-    &[t("paintbrush", "Paintbrush Tool", Some("B"), "tool-brush"), t("blobBrush", "Blob Brush Tool", Some("Shift+B"), "tool-blob-brush")],
+    &[
+        t("paintbrush", "Paintbrush Tool", Some("B"), "tool-brush"),
+        t("arabicPen", "Arabic Pen Tool", None, "tool-brush"),
+        t("blobBrush", "Blob Brush Tool", Some("Shift+B"), "tool-blob-brush"),
+    ],
     &[
         t("shaper", "Shaper Tool", Some("Shift+N"), "tool-shaper"),
         t("pencil", "Pencil Tool", Some("N"), "tool-pencil"),

@@ -118,6 +118,9 @@ pub struct GestureTool {
     /// fitted coarser than the stroke kept ([`PREVIEW_FIDELITY_PX`]).
     previewed: usize,
     id: &'static str,
+    /// The reed pen the Arabic Pen tool draws with (`path.arabicPen`): its size, its two angles,
+    /// its roundness and its two tapers, as Tool Options sets them.
+    pen: vectorcraft_brush::ArabicPen,
     points: Vec<Point>,
     /// The pen pressure of each of `points` (the Paintbrush, the Blob Brush with Size on Pressure,
     /// and the Eraser with any of its variations on Pressure).
@@ -876,6 +879,7 @@ impl GestureTool {
     pub fn new(id: &str) -> Self {
         let id: &'static str = match id {
             "paintbrush" => "paintbrush",
+            "arabicPen" => "arabicPen",
             "blobBrush" => "blobBrush",
             "eraser" => "eraser",
             "knife" => "knife",
@@ -887,6 +891,7 @@ impl GestureTool {
         let fidelity = if id == "smooth" { SMOOTH_FIDELITY } else { 1.5 };
         Self {
             id,
+            pen: vectorcraft_brush::ArabicPen::default(),
             previewed: 0,
             points: vec![],
             pressures: vec![],
@@ -978,7 +983,7 @@ impl GestureTool {
     }
 
     fn draws_path(&self) -> bool {
-        matches!(self.id, "pencil" | "paintbrush")
+        matches!(self.id, "pencil" | "paintbrush" | "arabicPen")
     }
 
     /// Does a stroke show as the path it draws while it is drawn? Not with the Pencil's Live preview
@@ -1459,6 +1464,7 @@ impl GestureTool {
     fn label(&self) -> &'static str {
         match self.id {
             "paintbrush" => "Paintbrush",
+            "arabicPen" => "Arabic Pen",
             "blobBrush" => "Blob Brush",
             "eraser" => "Eraser",
             "knife" => "Knife",
@@ -1562,8 +1568,15 @@ impl GestureTool {
         self.draws_path() && !self.smoothing && self.redraw.is_none() && self.ends_near_start(cx, end) && self.connects_at(cx, end).is_none()
     }
 
+    /// The command the stroke's points go to: `path.freehand` for the Pencil and the Paintbrush,
+    /// `path.arabicPen` for the Arabic Pen, whose pen draws the stroke as one filled path.
+    fn stroke_cmd(&self) -> &'static str {
+        if self.id == "arabicPen" { "path.arabicPen" } else { "path.freehand" }
+    }
+
     /// Parameters of `path.freehand` for the current stroke, fitted at Fidelity on screen. Only the
-    /// Pencil and the Paintbrush (`draws_path`) send it; the Blob Brush's Fidelity stays in points.
+    /// Pencil, the Paintbrush and the Arabic Pen (`draws_path`) send it; the Blob Brush's Fidelity
+    /// stays in points.
     pub fn freehand_params(&self, cx: &ToolContext, closed: bool) -> Value {
         let mut v = json!({
             "points": self.stroke_json(),
@@ -1573,6 +1586,15 @@ impl GestureTool {
             "fill": self.fill,
             "keepSelected": self.keep_selected,
         });
+        if self.id == "arabicPen" {
+            v["size"] = json!(self.pen.size);
+            v["angleStart"] = json!(self.pen.angle_start);
+            v["angleEnd"] = json!(self.pen.angle_end);
+            v["roundness"] = json!(self.pen.roundness);
+            v["entryTaper"] = json!(self.pen.entry_taper);
+            v["exitTaper"] = json!(self.pen.exit_taper);
+            return v;
+        }
         if let Some((id, start)) = self.extend {
             v["extend"] = json!({"id": id.0, "end": if start { "start" } else { "end" }});
         } else if let Some((id, within)) = self.redraw {
@@ -1624,7 +1646,7 @@ impl GestureTool {
             return vec![Action::Exec("path.eraseRegion".into(), json!({"rect": [r.x0, r.y0, r.width(), r.height()]}))];
         }
         match self.id {
-            "pencil" | "paintbrush" => {
+            "pencil" | "paintbrush" | "arabicPen" => {
                 if !self.began {
                     return vec![];
                 }
@@ -1641,7 +1663,7 @@ impl GestureTool {
                 if let Some((other, at_start, _)) = connect {
                     params["connect"] = json!({"id": other.0, "end": if at_start { "start" } else { "end" }});
                 }
-                vec![Action::Preview("path.freehand".into(), params), Action::Commit]
+                vec![Action::Preview(self.stroke_cmd().into(), params), Action::Commit]
             }
             "blobBrush" => vec![Action::Exec(
                 "path.blob".into(),
@@ -1814,7 +1836,7 @@ impl Tool for GestureTool {
                         // Live curve fitting off: the release fits the stroke (`finish`).
                         v["fit"] = json!(false);
                     }
-                    out.push(Action::Preview("path.freehand".into(), v));
+                    out.push(Action::Preview(self.stroke_cmd().into(), v));
                 }
                 out
             }
@@ -1933,7 +1955,7 @@ impl Tool for GestureTool {
         // stroke kept is fitted, and a stroke that redraws a path redraws it (`drawing_params`).
         let stale =
             (began && (self.previewed != self.points.len() || !self.live_fit || self.redraw.is_some()) && self.draws_path() && !self.smoothing)
-                .then(|| Action::Preview("path.freehand".into(), self.freehand_params(cx, false)));
+                .then(|| Action::Preview(self.stroke_cmd().into(), self.freehand_params(cx, false)));
         self.snap.clear();
         self.active = false;
         self.near_start = false;
@@ -2115,6 +2137,17 @@ impl Tool for GestureTool {
                     "closeWithin": self.close_within
                 })
             }
+            "arabicPen" => {
+                json!({
+                    "fidelity": self.fidelity,
+                    "size": self.pen.size,
+                    "angleStart": self.pen.angle_start,
+                    "angleEnd": self.pen.angle_end,
+                    "roundness": self.pen.roundness,
+                    "entryTaper": self.pen.entry_taper,
+                    "exitTaper": self.pen.exit_taper
+                })
+            }
             "smooth" => json!({"fidelity": self.fidelity, "smoothness": self.smoothness}),
             "blobBrush" => {
                 json!({
@@ -2144,6 +2177,14 @@ impl Tool for GestureTool {
     }
     fn set_option(&mut self, key: &str, v: &Value) {
         match key {
+            // The Arabic Pen's own six parameters: the reed pen's size, its two angles, its
+            // roundness and its two tapers. They are not the Blob Brush's tip settings.
+            "size" if self.id == "arabicPen" => self.pen.size = v.as_f64().unwrap_or(self.pen.size).clamp(0.05, 10000.0),
+            "angleStart" if self.id == "arabicPen" => self.pen.angle_start = v.as_f64().unwrap_or(self.pen.angle_start),
+            "angleEnd" if self.id == "arabicPen" => self.pen.angle_end = v.as_f64().unwrap_or(self.pen.angle_end),
+            "roundness" if self.id == "arabicPen" => self.pen.roundness = v.as_f64().unwrap_or(self.pen.roundness).clamp(0.01, 1.0),
+            "entryTaper" if self.id == "arabicPen" => self.pen.entry_taper = v.as_f64().unwrap_or(self.pen.entry_taper).clamp(0.0, 0.5),
+            "exitTaper" if self.id == "arabicPen" => self.pen.exit_taper = v.as_f64().unwrap_or(self.pen.exit_taper).clamp(0.0, 0.5),
             "fidelity" => self.fidelity = v.as_f64().unwrap_or(self.fidelity).clamp(super::min_fidelity(self.id), 100.0),
             "size" => self.size = v.as_f64().unwrap_or(self.size).clamp(0.1, 1000.0),
             // The Blob Brush's Size is Fixed, Pressure or Stylus Wheel; the Eraser's Angle,

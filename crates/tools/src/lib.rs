@@ -769,6 +769,7 @@ mod cursor_tests {
             (addons::polygonal_lasso::ID, Cursor::Lasso),
             ("magicWand", Cursor::MagicWand),
             ("paintbrush", Cursor::Paintbrush),
+            ("arabicPen", Cursor::Paintbrush),
             ("blobBrush", Cursor::BlobBrush),
             ("eraser", Cursor::Eraser),
             ("smooth", Cursor::Smooth),
