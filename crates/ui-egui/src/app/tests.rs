@@ -443,3 +443,45 @@ fn arabic_light_theme_shots() {
         println!("LIGHT {line}");
     }
 }
+
+/// The Arabic Pen in the Arabic interface: the tool is chosen, the Control bar carries its six
+/// parameters, and two strokes of the reed pen land on the page — the shape the pen sweeps, not a
+/// ribbon of one width. Saves `arabic_pen_window.png` in `KASHEEDA_SHOT_DIR`.
+#[test]
+fn arabic_pen_shot() {
+    use egui_kittest::TestRenderer;
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    app.borrow_mut().session.prefs.interface_language = "ar".to_owned();
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    fixture.direction(craft::ui::runtime::env::Direction::Rtl);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    let frames = |fixture: &mut Fixture, n: usize| {
+        for _ in 0..n {
+            crate::testing::arabic_frame(&app, fixture);
+        }
+    };
+    frames(&mut fixture, 3);
+    app.borrow_mut().run("tool.select", &json!({"tool": "arabicPen"})).expect("the Arabic Pen tool");
+    frames(&mut fixture, 2);
+    // Two strokes as a calligrapher's first marks: a long sweep that turns, and a shorter one.
+    let long = json!({"points": [[150, 470], [230, 425], [330, 440], [420, 380], [520, 400]], "size": 22, "angleStart": 62, "angleEnd": 48});
+    app.borrow_mut().run("path.arabicPen", &long).expect("draw the long stroke");
+    let short = json!({"points": [[200, 560], [320, 515], [430, 545]], "size": 26, "angleStart": 40, "angleEnd": 30, "roundness": 0.12});
+    app.borrow_mut().run("path.arabicPen", &short).expect("draw the short stroke");
+    app.borrow_mut().run("select.none", &json!({})).expect("deselect");
+    frames(&mut fixture, 4);
+    let mut paint = fixture.take_paint().expect("paint");
+    if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+        let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/arabic_pen_window.png")).expect("save");
+        println!("saved arabic_pen_window {}x{}", img.width(), img.height());
+    }
+}
