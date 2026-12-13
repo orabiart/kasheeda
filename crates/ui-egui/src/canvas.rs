@@ -119,6 +119,15 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
     if crate::menus::home_showing(app) {
         // No type editor shows to lose the keys: the marked text stays as typed.
         crate::type_editing::keep_marked_text(app);
+        // A modal window draws over the Home screen: its buttons would show through under the
+        // dialog's edges (the primary Community link peeks out below New Document), so the window
+        // shows the empty canvas behind it instead.
+        if crate::panel_docking::modal_window_up(app) {
+            let env = Env::of(ui);
+            let fill = StyleCx::of_env(ui.ctx(), &env).color(env.tokens.color.surface.canvas);
+            ui.painter().rect_filled(full, 0.0, fill.egui());
+            return;
+        }
         home(app, ui, full);
         return;
     }
