@@ -5,9 +5,10 @@
 //! made from (`object.path.returnToStroke`), and the object knows which of its two
 //! representations the editing tools work on ([`OutlineMode`]).
 
-use vectorcraft_geom::FillRule;
+use serde::{Deserialize, Serialize};
+use vectorcraft_geom::{FillRule, PathData};
 
-use crate::{Appearance, Deserialize, PathData, Serialize};
+use crate::Appearance;
 
 /// Which of an outlined stroke's two representations its editing tools work on.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
