@@ -658,7 +658,9 @@ impl Default for Prefs {
             plugin_instruction_budget: PluginBudget::Normal,
             scratch_primary: s("Startup"),
             scratch_secondary: s("None"),
-            ui_brightness: s("mediumDark"),
+            // Kasheeda ships light by default: the Modern scheme's Light brightness, the clean
+            // white interface a new document opens on.
+            ui_brightness: s("light"),
             ui_accent: s("coral"),
             ui_color_scheme: s("modern"),
             canvas_color: s("matchUi"),

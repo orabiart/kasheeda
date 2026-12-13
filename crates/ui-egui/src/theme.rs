@@ -9,9 +9,10 @@ use vectorcraft_engine::Prefs;
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Brightness {
     Dark,
-    #[default]
     MediumDark,
     MediumLight,
+    /// The default: the Modern scheme's clean light interface.
+    #[default]
     Light,
 }
 
