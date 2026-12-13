@@ -2,6 +2,10 @@ name: windows
 # A portable Windows build: the two programs and the portable marker, zipped as one artifact.
 # The binaries link the C runtime statically (the same flag packaging/windows/package.ps1 sets), so
 # the folder runs on a machine with no Visual C++ redistributable and needs no installer.
+#
+# The hosted runner has 16 GB of memory and ui-egui is one crate of 363k lines: with the release
+# profile's single codegen unit rustc ran out of memory building it ("rustc-LLVM ERROR: out of
+# memory"). Sixteen units and two builds at a time keep the peak inside the runner.
 on:
   workflow_dispatch:
   push:
@@ -17,6 +21,8 @@ jobs:
     env:
       CARGO_INCREMENTAL: 0
       CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: "-C target-feature=+crt-static"
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+      CARGO_BUILD_JOBS: "2"
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
