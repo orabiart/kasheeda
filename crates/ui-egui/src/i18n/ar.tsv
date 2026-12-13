@@ -5600,7 +5600,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Live Paint: {e} to paint	التلوين المباشر: استخدم {e} للتلوين
 @msg	Make Guides: select paths	إنشاء أدلة: حدد المسارات
 @msg	Map Art maps symbols onto Extrude & Bevel (Classic) and Revolve (Classic)	ميزة "تعيين العمل الفني" تقوم بتعيين الرموز على الأشكال الناتجة عن "البثق والشطب" أو "التدوير"
-@msg	Measured anchor no longer exists	نقطة الارتكاز المقاسة لم تعد موجودة
+@msg	Measured anchor no longer exists	نقطة الربط المقاسة لم تعد موجودة
 @msg	Measured path no longer exists	المسار المقاس لم يعد موجوداً
 @msg	Measured segment no longer exists	القطعة المقاسة لم تعد موجودة
 @msg	Multichannel PSD files can't be read: save it in RGB, CMYK or Grayscale mode	لا يمكن قراءة ملفات PSD متعددة القنوات: احفظ الملف بنمط RGB أو CMYK أو التدرج الرمادي
@@ -5661,7 +5661,7 @@ swatch	[Registration]	[تسجيل]
 @msg	PSD colour profile: {e}	ملف تعريف الألوان لملف PSD: {e}
 @msg	PSD encoding failed: the pixel buffer doesn't match the image size	فشل ترميز ملف PSD: المخزن المؤقت للبكسل لا يتطابق مع حجم الصورة
 @msg	PathPoint.selected = PathPointSelection.NOSELECTION is not available yet on PathItem {_1}: the group or compound path that holds it is selected	الخاصية PathPoint.selected = PathPointSelection.NOSELECTION غير متاحة حالياً للعنصر PathItem {_1}: لأن المجموعة أو المسار المركب الذي يحتويه محدد بالفعل
-@msg	PathPoint.selected = {s} is not available yet: only anchor points can be selected	الخاصية PathPoint.selected = {s} غير متاحة حالياً: يمكن تحديد نقاط الارتكاز فقط
+@msg	PathPoint.selected = {s} is not available yet: only anchor points can be selected	الخاصية PathPoint.selected = {s} غير متاحة حالياً: يمكن تحديد نقاط الربط فقط
 @msg	PathPoints.add takes a path to at most {MAX_POINTS} points	تسمح الدالة PathPoints.add بإضافة مسار يحتوي على {MAX_POINTS} نقطة كحد أقصى
 @msg	Pathfinder effects are not allowed in returned effects; a piece is one path, with nothing to combine	لا يُسمح باستخدام تأثيرات "الباحث عن المسارات" ضمن التأثيرات المُرجعة؛ عنصرٌ ما يمثل مساراً واحداً، ولا يوجد ما يمكن دمجه معه
 @msg	Persistent libraries not found: {files}	لم يتم العثور على مكتبات دائمة: {files}
@@ -5715,18 +5715,18 @@ swatch	[Registration]	[تسجيل]
 @msg	Revolve profile contains invalid coordinates	يحتوي ملف تعريف التدوير على إحداثيات غير صالحة
 @msg	Revolve profile is too complex	ملف تعريف التدوير معقد للغاية
 @msg	Revolve projection is not finite	إسقاط التدوير ليس قيمة محدودة
-@msg	Revolve requires a group holding a shape with at least two anchors	تتطلب عملية التدوير مجموعة تحتوي على شكل يضم نقطتي ارتكاز على الأقل
-@msg	Revolve requires a shape with at least two anchors	تتطلب عملية التدوير شكلاً يضم نقطتي ارتكاز على الأقل
+@msg	Revolve requires a group holding a shape with at least two anchors	تتطلب عملية التدوير مجموعة تحتوي على شكل يضم نقطتي ربط على الأقل
+@msg	Revolve requires a shape with at least two anchors	تتطلب عملية التدوير شكلاً يضم نقطتي ربط على الأقل
 @msg	Revolve requires finite profile coordinates within 100 million points	تتطلب عملية التدوير إحداثيات محدودة لملف التعريف ضمن نطاق 100 مليون نقطة
 @msg	Revolve surface is too complex; reduce Segments or simplify the profile	سطح التدوير معقد للغاية؛ قلل عدد القطاعات أو بسّط ملف التعريف
 @msg	Revolve surface is too complex; simplify the profile	سطح التدوير معقد للغاية؛ تبسيط المخطط
 @msg	Revolve visibility cannot split the projected boundary	لا يمكن لعملية "إظهار الدوران" تقسيم الحدود المسقطة
 @msg	Revolve visibility creates too many fragments	تؤدي عملية "إظهار الدوران" إلى إنشاء عدد كبير جداً من الأجزاء
-@msg	Revolve visibility creates too many vector anchors	تؤدي عملية "إظهار الدوران" إلى إنشاء عدد كبير جداً من نقاط الارتكاز المتجهية
+@msg	Revolve visibility creates too many vector anchors	تؤدي عملية "إظهار الدوران" إلى إنشاء عدد كبير جداً من نقاط الربط المتجهية
 @msg	Revolve visibility exceeds its geometry work limit	تتجاوز عملية "إظهار الدوران" حد العمل الهندسي المسموح به
 @msg	Revolve visibility exceeds its spatial index limit	تتجاوز عملية "إظهار الدوران" حد الفهرس المكاني المسموح به
 @msg	Revolve visibility has too many boundary crossings	تحتوي عملية "إظهار الدوران" على عدد كبير جداً من تقاطعات الحدود
-@msg	Revolve visibility has too many input anchors	تحتوي عملية "إظهار الدوران" على عدد كبير جداً من نقاط الارتكاز المدخلة
+@msg	Revolve visibility has too many input anchors	تحتوي عملية "إظهار الدوران" على عدد كبير جداً من نقاط الربط المدخلة
 @msg	Revolve visibility requires convex cap sectors	تتطلب عملية "إظهار الدوران" قطاعات غطاء محدبة
 @msg	Revolve visibility requires finite projected faces	تتطلب عملية "إظهار الدوران" أوجهاً مسقطة محدودة
 @msg	SVG is not UTF-8, UTF-16 or ISO 8859-1	ملف SVG ليس بتنسيق UTF-8 أو UTF-16 أو ISO 8859-1
@@ -5796,7 +5796,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Shaper needs 1–64 source paths	تتطلب أداة التشكيل ما بين 1 إلى 64 مساراً مصدرياً
 @msg	Show All Hidden Attributes: nothing is hidden	إظهار كافة السمات المخفية: لا يوجد شيء مخفي
 @msg	ShowExternalJSXWarning can be turned off only after the person at the computer agrees, in a run that can show a dialog	لا يمكن إيقاف تشغيل خيار "إظهار تحذير ملفات JSX الخارجية" إلا بعد موافقة المستخدم على جهاز الكمبيوتر، وذلك من خلال عملية تسمح بعرض مربع حوار
-@msg	Simplify Anchors: the paths have too many anchors to simplify at once	تبسيط نقاط الارتكاز: تحتوي المسارات على عدد كبير جداً من نقاط الارتكاز بحيث يتعذّر تبسيطها دفعة واحدة
+@msg	Simplify Anchors: the paths have too many anchors to simplify at once	تبسيط نقاط الربط: تحتوي المسارات على عدد كبير جداً من نقاط الربط بحيث يتعذّر تبسيطها دفعة واحدة
 @msg	Some islands could not be joined to the area around the art	تعذّر ربط بعض الأجزاء المنعزلة بالمساحة المحيطة بالعمل الفني
 @msg	Split Into Grid: select paths large enough for the grid	التقسيم إلى شبكة: حدد مسارات ذات حجم كافٍ لتناسب الشبكة
 @msg	Stale document	مستند قديم (غير محدث)
@@ -5924,11 +5924,11 @@ swatch	[Registration]	[تسجيل]
 @msg	`align` must be a string	يجب أن تكون قيمة `align` سلسلة نصية
 @msg	`all` must be true	يجب أن تكون قيمة `all` "صحيحة"
 @msg	`amount` must be from 0 to 1	يجب أن تكون قيمة `amount` قيمة بين 0 و1
-@msg	`anchor` must be a [subpath, anchor] pair	يجب أن تكون قيمة `anchor` زوجاً من [المسار الفرعي، نقطة الارتكاز]
+@msg	`anchor` must be a [subpath, anchor] pair	يجب أن تكون قيمة `anchor` زوجاً من [المسار الفرعي، نقطة الربط]
 @msg	`anchor` needs `id`, the path the point is on	`anchor` يتطلب `id`، وهو المسار الذي تقع عليه النقطة
-@msg	`anchors` must be an array of [subpath, anchor] pairs	يجب أن تكون قيمة `anchors` مصفوفة من أزواج [المسار الفرعي، نقطة الارتكاز]
-@msg	`anchors` must list anchor indices (0, 1, 2…), not {k}	`anchors` يجب أن يتضمن فهارس نقاط الارتكاز (0، 1، 2...)، وليس {k}
-@msg	`anchors` must list anchor indices (0, 1, 2…), not {v}	`anchors` يجب أن يتضمن فهارس نقاط الارتكاز (0، 1، 2...)، وليس {v}
+@msg	`anchors` must be an array of [subpath, anchor] pairs	يجب أن تكون قيمة `anchors` مصفوفة من أزواج [المسار الفرعي، نقطة الربط]
+@msg	`anchors` must list anchor indices (0, 1, 2…), not {k}	`anchors` يجب أن يتضمن فهارس نقاط الربط (0، 1، 2...)، وليس {k}
+@msg	`anchors` must list anchor indices (0, 1, 2…), not {v}	`anchors` يجب أن يتضمن فهارس نقاط الربط (0، 1، 2...)، وليس {v}
 @msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	`angle` لا يمكن أن يكون {angle}: الزوايا ±90 و ±270 درجة لا تتضمن أي قص
 @msg	`angle` must be a number	يجب أن تكون قيمة `angle` رقماً
 @msg	`angle` must be from -180 to 180 degrees	يجب أن تكون قيمة `angle` ضمن النطاق من -180 إلى 180 درجة
@@ -5942,10 +5942,10 @@ swatch	[Registration]	[تسجيل]
 @msg	`answers` is larger than 1 MiB	`answers` أكبر من 1 ميجابايت
 @msg	`answers` is only for a run with nobody to ask: in the app, the person answers each dialog	`answers` مخصص فقط للحالات التي لا يوجد فيها أحد للرد على الاستفسارات: ففي التطبيق، يقوم المستخدم بالرد على كل مربع حوار
 @msg	`answers` must be a list of answers	يجب أن تكون قيمة `answers` قائمةً من الإجابات
-@msg	`antiAlias` must be "none", "sharp", "crisp" or "strong"	يجب أن تكون قيمة `antiAlias` إحدى القيم التالية: "none" (لا شيء)، أو "sharp" (حاد)، أو "crisp" (واضح/دقيق)، أو "strong" (قوي)
+@msg	`antiAlias` must be "none", "sharp", "crisp" or "strong"	يجب أن تكون قيمة `antiAlias` إحدى القيم التالية: "none"، أو "sharp"، أو "crisp"، أو "strong"
 @msg	`api` is {_1}; this host implements plug-in API levels 1 to {API_LEVEL}	`api` هي {_1}؛ يدعم هذا المضيف مستويات واجهة برمجة تطبيقات الإضافات من 1 إلى {API_LEVEL}
 @msg	`appearanceOutput` is only for a live effect that declares `paintOutput`, at `api` 3	`appearanceOutput` مخصصة فقط للتأثيرات المباشرة التي تعلن عن `paintOutput`، عند `api` 3
-@msg	`appearanceOutput` may only be true	`appearanceOutput` لا يمكن أن تكون إلا "true" (صحيح)
+@msg	`appearanceOutput` may only be true	`appearanceOutput` لا يمكن أن تكون إلا "true"
 @msg	`args` is larger than 1 MiB	`args` أكبر من 1 ميجابايت
 @msg	`args` must be an object	يجب أن تكون قيمة `args` كائناً
 @msg	`args{place}` is nested more than 64 levels deep	`args{place}` تتجاوز 64 مستوى من التداخل
@@ -5957,12 +5957,12 @@ swatch	[Registration]	[تسجيل]
 @msg	`artboards` must contain whole numbers	يجب أن تحتوي قيمة `artboards` على أعداد صحيحة
 @msg	`artboards` names an artboard the document does not have	`artboards` يشير إلى اسم لوحة رسم غير موجودة في المستند
 @msg	`artboards` names an artboard twice	`artboards` يذكر اسم لوحة رسم مرتين
-@msg	`artboards`: all or a range such as 1, 3-5, not {v}	`artboards`: يجب أن يكون "all" (الكل) أو نطاقاً (مثل 1، 3-5)، وليس {v}
+@msg	`artboards`: all or a range such as 1, 3-5, not {v}	`artboards`: يجب أن يكون "all" أو نطاقاً (مثل 1، 3-5)، وليس {v}
 @msg	`aspect` must be a number (%)	يجب أن تكون قيمة `aspect` رقماً (نسبة مئوية %)
 @msg	`aspect` must be from 0.01 to 100	`aspect` يجب أن تتراوح قيمته بين 0.01 و100
 @msg	`aspect` needs objects to place the gradient on: give ids or select objects	`aspect` يتطلب وجود كائنات لتطبيق التدرج اللوني عليها: يرجى تحديد معرفات أو اختيار الكائنات
 @msg	`asset` is the asset id (see assets.list)	`asset` هو معرف الأصل/المورد - (راجع assets.list)
-@msg	`at` must be "start" or "end"	يجب أن تكون قيمة `at` "start" (بداية) أو "end" (نهاية)
+@msg	`at` must be "start" or "end"	يجب أن تكون قيمة `at` "start" أو "end"
 @msg	`at` must be 0 or a larger whole number (got {v})	يجب أن تكون قيمة `at` 0 أو عدداً صحيحاً أكبر منه (تم الحصول على {v})
 @msg	`at` must be [x, y]	يجب أن تكون قيمة `at` بصيغة [x, y]
 @msg	`at` must be [x, y] (got {at})	يجب أن تكون قيمة `at` بصيغة [x, y] (تم الحصول على {at})
@@ -6025,16 +6025,16 @@ swatch	[Registration]	[تسجيل]
 @msg	`context` is for a filter, or a live effect with `commands`, at `api` 3 or later with the permission `doc.read`	`context` مخصص لمرشح (فلتر) أو تأثير مباشر مع `commands`، في الإصدار `api` 3 أو أحدث، ويتطلب الصلاحية `doc.read`
 @msg	`context` must list distinct sections: settings, artboards, layers or swatches	`context` يجب أن يتضمن أقساماً متميزة: الإعدادات، أو لوحات العمل، أو الطبقات، أو العينات
 @msg	`control` must be a control's index, name or text	يجب أن تكون قيمة `control` فهرساً أو اسماً أو نصاً خاصاً بعنصر تحكم
-@msg	`corners` must be an array of anchor indices, not {v}	يجب أن تكون قيمة `corners` مصفوفة من فهارس نقاط الارتكاز، وليس {v}
+@msg	`corners` must be an array of anchor indices, not {v}	يجب أن تكون قيمة `corners` مصفوفة من فهارس نقاط الربط، وليس {v}
 @msg	`corners` must be four [x, y] pairs of numbers	يجب أن تتكون قيمة `corners` من أربعة أزواج من الأرقام [x, y]
 @msg	`corners` must be sharp, round or square, not `{other}`	يجب أن تكون قيمة `corners` من النوع الحاد أو المستدير أو المربع، وليس `{other}`
-@msg	`corners` must list anchor indices (0, 1, 2…), not {v}	`corners` يجب أن يتضمن فهارس نقاط الارتكاز (0، 1، 2...)، وليس {v}
+@msg	`corners` must list anchor indices (0, 1, 2…), not {v}	`corners` يجب أن يتضمن فهارس نقاط الربط (0، 1، 2...)، وليس {v}
 @msg	`count` must be a whole number from 0 to {MAX_COUNT}	يجب أن تكون قيمة `count` عدداً صحيحاً يتراوح بين 0 و {MAX_COUNT}
 @msg	`count` must be a whole number from 1 to 100	يجب أن تكون قيمة `count` عدداً صحيحاً يتراوح بين 1 و 100
 @msg	`count` must be a whole number from 1 to 30	يجب أن تكون قيمة `count` عدداً صحيحاً يبدأ من 1 إلى 30
 @msg	`count` must be a whole number from 1 to 96	يجب أن تكون قيمة `count` عدداً صحيحاً من 1 إلى 96
 @msg	`count` must be a whole number from 1 to {MAX_BRIDGES_PER_ISLAND}	يجب أن تكون قيمة `count` عدداً صحيحاً من 1 إلى {MAX_BRIDGES_PER_ISLAND}
-@msg	`curved` joins the circles along their external tangents: give `tangents` "external" or leave it out	`curved` يصل الدوائر عبر مماساتها الخارجية: حدد "external" (خارجي) لـ `tangents` أو اتركه فارغاً
+@msg	`curved` joins the circles along their external tangents: give `tangents` "external" or leave it out	`curved` يصل الدوائر عبر مماساتها الخارجية: حدد "external" لـ `tangents` أو اتركه فارغاً
 @msg	`cutId` must be an object id	يجب أن تكون قيمة `cutId` مُعرِّف كائن
 @msg	`cutId` must be part of the selection	يجب أن تكون قيمة `cutId` جزءاً من التحديد
 @msg	`dataBase64` is larger than the module limit	`dataBase64` أكبر من الحد المسموح به للوحدة
@@ -6053,7 +6053,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`digits` must be from 1 to {MAX_DIGITS}	`digits` يجب أن يتراوح بين 1 و{MAX_DIGITS}
 @msg	`digits` must be one of {_1}	يجب أن تكون قيمة `digits` أحد القيم المذكورة في {_1}
 @msg	`dimImages` is a percentage or false	`dimImages` هو نسبة مئوية أو قيمة "خطأ"
-@msg	`direction` must be "auto", "leftToRight" or "rightToLeft"	يجب أن تكون قيمة `direction` "auto" (تلقائي) أو "leftToRight" (من اليسار إلى اليمين) أو "rightToLeft" (من اليمين إلى اليسار)
+@msg	`direction` must be "auto", "leftToRight" or "rightToLeft"	يجب أن تكون قيمة `direction` "auto" أو "leftToRight" أو "rightToLeft"
 @msg	`direction` must be row or column	يجب أن تكون قيمة `direction` صفاً أو عموداً
 @msg	`ditherAmount` must be a number from 0 to 100	يجب أن تكون قيمة `ditherAmount` رقماً بين 0 و100
 @msg	`dither` applies to gradient fills	`dither` قابل للتطبيق للتعبئات المتدرجة
@@ -6063,7 +6063,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`documentData` is {size} bytes (limit {MAX_DOCUMENT_DATA})	`documentData` يبلغ حجمه {size} بايت (الحد الأقصى {MAX_DOCUMENT_DATA})
 @msg	`each` is the value one design stands for, more than 0	`each` يمثل القيمة التي يشير إليها تصميم واحد، ويجب أن تكون أكبر من 0
 @msg	`effects` must be an array of at most {MAX_LOOK_EFFECTS} records	يجب أن تكون قيمة `effects` مصفوفة تحتوي على ما لا يزيد عن {MAX_LOOK_EFFECTS} من السجلات
-@msg	`end` must be "start" or "end"	يجب أن تكون قيمة `end` "start" (بداية) أو "end" (نهاية)
+@msg	`end` must be "start" or "end"	يجب أن تكون قيمة `end` "start" أو "end"
 @msg	`ends` applies to joining exactly two paths	`ends` ينطبق على ربط مسارين بالضبط
 @msg	`event` must be click, change or close	يجب أن تكون قيمة `event` إحدى القيم التالية: click (نقر)، change (تغيير)، أو close (إغلاق)
 @msg	`event` must be one of {_1}	يجب أن تكون قيمة `event` إحدى القيم المذكورة في {_1}
@@ -6071,7 +6071,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`events` names an unknown event `{shown}`: use selection.changed, document.opened, document.saved or layer.changed	`events` يشير إلى حدث غير معروف `{shown}`؛ استخدم بدلاً منه: selection.changed، أو document.opened، أو document.saved، أو layer.changed
 @msg	`events` needs plug-in API level {EVENTS_API}: give `api` {EVENTS_API}	`events` يتطلب مستوى واجهة برمجة تطبيقات للملحق البرمجي يساوي {EVENTS_API}؛ يرجى تحديد `api` كـ {EVENTS_API}
 @msg	`events` needs the permission `events`, and `events` needs a list of `events`	`events` يتطلب الإذن `events`، كما يتطلب `events` قائمة بـ `events`
-@msg	`every` must be "all", "odd" or "even", not {v}	يجب أن تكون قيمة `every` "all" (الكل)، أو "odd" (فردي)، أو "even" (زوجي)، ولا يمكن أن تكون {v}
+@msg	`every` must be "all", "odd" or "even", not {v}	يجب أن تكون قيمة `every` "all"، أو "odd"، أو "even"، ولا يمكن أن تكون {v}
 @msg	`expand` must be true or false	يجب أن تكون قيمة `expand` قيمة منطقية (true أو false)
 @msg	`exportPreset` is the name of a preset of document.exportPresets.list	`exportPreset` هو اسم لإعداد مسبق ضمن document.exportPresets.list
 @msg	`family` is required	`family` مطلوب
@@ -6089,8 +6089,8 @@ swatch	[Registration]	[تسجيل]
 @msg	`first` and `last` must be numbers of lines the console holds, first before last	`first` و `last` يجب أن يمثلا عدد الأسطر في وحدة التحكم، حيث يسبق الأولُ الثانيَ
 @msg	`focal` and `radius` cannot be used together	`focal` و `radius` لا يمكن استخدامهما معاً
 @msg	`focal` applies to radial gradients	`focal` ينطبق على التدرجات الشعاعية
-@msg	`focal` must be an array of [subpath, anchor] pairs	يجب أن تكون قيمة `focal` مصفوفة من أزواج [المسار الفرعي، نقطة الارتكاز]
-@msg	`focal` names [{si}, {ai}], which is not an anchor of the path	`focal` يشير إلى [{si}, {ai}]، وهي ليست نقطة ارتكاز في المسار
+@msg	`focal` must be an array of [subpath, anchor] pairs	يجب أن تكون قيمة `focal` مصفوفة من أزواج [المسار الفرعي، نقطة الربط]
+@msg	`focal` names [{si}, {ai}], which is not an anchor of the path	`focal` يشير إلى [{si}, {ai}]، وهي ليست نقطة ربط في المسار
 @msg	`folder` must be an absolute folder path	يجب أن تكون قيمة `folder` مسار مجلد مطلقاً
 @msg	`follow` must be "average", "a" or "b"	يجب أن تكون قيمة `follow` "average" أو "a" أو "b"
 @msg	`fontAxes` must be an object of axis tags and values, such as {{"wght": 650}}	يجب أن تكون قيمة `fontAxes` كائناً يحتوي على وسوم المحاور وقيمها، مثل {{"wght": 650}}
@@ -6109,7 +6109,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`from` has an empty frame	`from` يحتوي على إطار فارغ
 @msg	`from` must be a graphic style name	يجب أن تكون قيمة `from` اسماً لنمط رسومي
 @msg	`from` must be a non-negative integer	يجب أن تكون قيمة `from` عدداً صحيحاً غير سالب
-@msg	`from` must be area type or type on a path	يجب أن تكون قيمة `from` من نوع "area type" (نص داخل مساحة) أو "type on a path" (نص على مسار)
+@msg	`from` must be area type or type on a path	يجب أن تكون قيمة `from` من نوع "area type" أو "type on a path"
 @msg	`from` must be {{id, byte}}	يجب أن تكون قيمة `from` {{id, byte}}
 @msg	`from` takes id and byte, not `{k}`	`from` يقبل مُعرِّفاً وبايت، ولا يقبل `{k}`
 @msg	`gap` must be from 0 to 6 pt	`gap` يجب أن تتراوح قيمته بين 0 و 6 نقاط
@@ -6173,14 +6173,14 @@ swatch	[Registration]	[تسجيل]
 @msg	`items` must be a list of {{id, points}}	يجب أن تكون قيمة `items` قائمة من {{id, points}}
 @msg	`items` must be an array of {{id, anchors}}	يجب أن تكون قيمة `items` مصفوفة من {{id, anchors}}
 @msg	`items` must be an array of {{id, corners?}}, not {v}	يجب أن تكون قيمة `items` مصفوفة من {{id, corners?}}، وليس {v}
-@msg	`join` must be "miter", "round" or "bevel"	يجب أن تكون قيمة `join` "miter" (زاوية حادة) أو "round" (مستدير) أو "bevel" (مشطوف)
+@msg	`join` must be "miter", "round" or "bevel"	يجب أن تكون قيمة `join` "miter" أو "round" أو "bevel"
 @msg	`join` must be true or false	يجب أن تكون قيمة `join` true (صحيح) أو false (خطأ)
-@msg	`kashida` must be "none", "short", "medium", "long" or "stylistic"	يجب أن تكون قيمة `kashida` "none" (بلا) أو "short" (قصير) أو "medium" (متوسط) أو "long" (طويل) أو "stylistic" (أسلوبي)
+@msg	`kashida` must be "none", "short", "medium", "long" or "stylistic"	يجب أن تكون قيمة `kashida` "none" أو "short" أو "medium" أو "long" أو "stylistic"
 @msg	`keepArt` applies only to a new symbol	`keepArt` ينطبق فقط على رمز جديد
 @msg	`kerningBefore` belongs to a line's first character, not to a character style (text.setRangeStyle sets it)	`kerningBefore` يخص الحرف الأول في السطر، ولا يتبع نمط الحروف (يتم تعيينه بواسطة text.setRangeStyle)
 @msg	`kind` is one of {_1}	`kind` هو أحد القيم التالية: {_1}
-@msg	`kind` must be "line" or "paragraph", not {other}	يجب أن تكون قيمة `kind` "line" (سطر) أو "paragraph" (فقرة)، وليس {other}
-@msg	`kind` must be "round", "invertedRound" or "chamfer", not {v}	يجب أن تكون قيمة `kind` "round" (مستدير) أو "invertedRound" (مستدير معكوس) أو "chamfer" (مشطوف)، وليس {v}
+@msg	`kind` must be "line" or "paragraph", not {other}	يجب أن تكون قيمة `kind` "line" أو "paragraph"، وليس {other}
+@msg	`kind` must be "round", "invertedRound" or "chamfer", not {v}	يجب أن تكون قيمة `kind` "round" أو "invertedRound" أو "chamfer"، وليس {v}
 @msg	`kind` must be `text`, `visibility`, `image` or `graph`	يجب أن تكون قيمة `kind` `text` أو `visibility` أو `image` أو `graph`
 @msg	`kind` must be a string	يجب أن تكون قيمة `kind` سلسلة نصية
 @msg	`kind` must be image, noImage or htmlText	يجب أن تكون قيمة `kind` image (صورة) أو noImage (بدون صورة) أو htmlText (نص بتنسيق HTML)
@@ -6188,7 +6188,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`kinds` must be a list of issue kinds	يجب أن تكون قيمة `kinds` قائمة بأنواع المشكلات
 @msg	`kinsokuType` must be "pushInFirst", "pushOutFirst" or "pushOutOnly"	يجب أن تكون قيمة `kinsokuType` "pushInFirst" أو "pushOutFirst" أو "pushOutOnly"
 @msg	`kinsoku_set` goes with `kinsoku` Hard: give `kinsoku` as `hard` or leave it out	`kinsoku_set` يرتبط بـ `kinsoku`؛ بالنسبة لـ "Hard": حدد `kinsoku` كـ `hard` أو اتركه فارغاً
-@msg	`kinsoku_set` needs the name of one of the document's Kinsoku sets	`kinsoku_set` يتطلب اسم إحدى مجموعات "Kinsoku" (قواعد ضبط الأسطر) الخاصة بالمستند
+@msg	`kinsoku_set` needs the name of one of the document's Kinsoku sets	`kinsoku_set` يتطلب اسم إحدى مجموعات "Kinsoku" الخاصة بالمستند
 @msg	`kinsoku_set`: the document has no Kinsoku set named `{name}`	`kinsoku_set`: لا يحتوي المستند على مجموعة "Kinsoku" تحمل الاسم `{name}`
 @msg	`kinsoku` must be "none", "hard", "soft" or the name of a Kinsoku set of the document (type.kinsokuSets.list)	يجب أن تكون قيمة `kinsoku` "none" أو "hard" أو "soft" أو اسم إحدى مجموعات "Kinsoku" في المستند
 @msg	`label` and `group` must be 1-{MAX_LABEL} printable characters	`label` و `group` يجب أن يكونا عبارة عن 1 إلى {MAX_LABEL} من الرموز القابلة للطباعة
@@ -6293,7 +6293,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`points` must be point indexes	يجب أن تكون قيمة `points` فهارس نقاط
 @msg	`points` must be two or three [x, y] pairs of numbers	يجب أن تكون قيمة `points` زوجين أو ثلاثة أزواج من الأرقام [x, y]
 @msg	`points` must hold from 2 to 100000 points	يجب أن تحتوي قيمة `points` على عدد من النقاط يتراوح بين 2 و100000
-@msg	`port` must be "in" or "out"	يجب أن تكون قيمة `port` "in" (داخل) أو "out" (خارج)
+@msg	`port` must be "in" or "out"	يجب أن تكون قيمة `port` "in" أو "out"
 @msg	`position` is above or below	`position` يشير إلى "أعلى" أو "أسفل"
 @msg	`prefs.import` runs on its own, not as a batch step	`prefs.import` يعمل بشكل مستقل، وليس كخطوة ضمن معالجة دفعية
 @msg	`preserve` must be an object	`preserve` يجب أن يكون... كائن
@@ -6318,7 +6318,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`replace` must be a string	يجب أن تكون قيمة `replace` سلسلة نصية
 @msg	`reversed` must be true or false	يجب أن تكون قيمة `reversed` قيمة منطقية (true أو false)
 @msg	`ringSeed` must be below 2^53, not {r}	يجب أن تكون قيمة `ringSeed` قيمة أقل من 2^53، ولا يمكن أن تكون {r}
-@msg	`rotate` must be "none", "columns" or "rows"	يجب أن تكون قيمة `rotate` إحدى القيم التالية: "none" (لا شيء)، أو "columns" (أعمدة)، أو "rows" (صفوف)
+@msg	`rotate` must be "none", "columns" or "rows"	يجب أن تكون قيمة `rotate` إحدى القيم التالية: "none"، أو "columns"، أو "rows"
 @msg	`rotate` must be a finite number	يجب أن تكون قيمة `rotate` عدداً محدداً
 @msg	`roundness` must be from 0 to 100%	يجب أن تكون قيمة `roundness` قيمة تتراوح بين 0 و 100%
 @msg	`roundness` must be from 1 to 100%	يجب أن تكون قيمة `roundness` قيمة تتراوح بين 1 و 100%
@@ -6338,7 +6338,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`script` must be the name of a .js file in the manifest's folder: 1-128 bytes, no folder, no `:`, not starting with `.`	يجب أن تكون قيمة `script` اسم ملف .js موجوداً في مجلد ملف البيان: يتراوح طوله بين 1 و128 بايت، ولا يتضمن مجلدات أو `:`، ولا يبدأ بـ `.`
 @msg	`seconds` must be a number from {MIN_SECONDS} to {MAX_SECONDS}	يجب أن تكون قيمة `seconds` رقماً يتراوح بين {MIN_SECONDS} و{MAX_SECONDS}
 @msg	`segmentEnds` must be true or false	يجب أن تكون قيمة `segmentEnds` قيمة منطقية (true أو false)
-@msg	`segment` must be "straight" or "curved"	يجب أن تكون قيمة `segment` "straight" (مستقيم) أو "curved" (منحنٍ)
+@msg	`segment` must be "straight" or "curved"	يجب أن تكون قيمة `segment` "straight" أو "curved"
 @msg	`select` must be true or false	يجب أن تكون قيمة `select` قيمة منطقية (true أو false)
 @msg	`seriesIndexes` is a non-empty list of series indexes	`seriesIndexes` عبارة عن قائمة غير فارغة من فهارس السلاسل
 @msg	`seriesIndexes` needs a `type` or a `valueAxis`	`seriesIndexes` يتطلب وجود `type` أو `valueAxis`
@@ -6348,8 +6348,8 @@ swatch	[Registration]	[تسجيل]
 @msg	`showCenter` must be true or false	يجب أن تكون قيمة `showCenter` قيمة منطقية (true أو false)
 @msg	`showFoldLines` must be true or false	يجب أن تكون قيمة `showFoldLines` قيمة منطقية (true أو false)
 @msg	`showImportOptions` must be true or false	يجب أن تكون قيمة `showImportOptions` قيمة منطقية (true أو false)
-@msg	`side` must be "left", "right", "top" or "bottom"	يجب أن تكون قيمة `side` "left" (يسار) أو "right" (يمين) أو "top" (أعلى) أو "bottom" (أسفل)
-@msg	`side` must be "next" or "previous"	يجب أن تكون قيمة `side` "next" (التالي) أو "previous" (السابق)
+@msg	`side` must be "left", "right", "top" or "bottom"	يجب أن تكون قيمة `side` "left" أو "right" أو "top" أو "bottom"
+@msg	`side` must be "next" or "previous"	يجب أن تكون قيمة `side` "next" أو "previous"
 @msg	`side` must be left, right or null	يجب أن تكون قيمة `side` واحدة من left أو right أو null
 @msg	`side` places the artboard: leave out x, y, width and height	`side` يحدد موضع لوحة العمل: لا تدرج قيم x وy والعرض والارتفاع
 @msg	`singleWordJustification` must be "fullJustify", "alignLeft", "alignCenter" or "alignRight"	يجب أن تكون قيمة `singleWordJustification` أحد القيم التالية: "fullJustify" أو "alignLeft" أو "alignCenter" أو "alignRight"
@@ -6375,7 +6375,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`startWith` is `current` or `auto`	`startWith` هو إما `current` أو `auto`
 @msg	`start` is a number up to 1 (below 0: before an open path's start)	`start` هو رقم يصل إلى 1 (أقل من 0 يعني: قبل بداية مسار مفتوح)
 @msg	`start` must be a finite number	يجب أن تكون قيمة `start` رقماً محدداً
-@msg	`starts` must be an array of anchor indices (or nulls)	يجب أن تكون قيمة `starts` مصفوفة من فهارس نقاط الارتكاز (أو قيم فارغة nulls)
+@msg	`starts` must be an array of anchor indices (or nulls)	يجب أن تكون قيمة `starts` مصفوفة من فهارس نقاط الربط (أو قيم فارغة nulls)
 @msg	`status` must be linked, embedded, missing or modified, or a list of them	يجب أن تكون قيمة `status` مرتبطاً، أو مضمناً، أو مفقوداً، أو معدلاً، أو قائمة تتضمن هذه الحالات
 @msg	`step` must be a step number from 0 to {last}	يجب أن تكون قيمة `step` رقم خطوة يتراوح من 0 إلى {last}
 @msg	`stop` must be a stop index	يجب أن تكون قيمة `stop` فهرس نقطة توقف
@@ -6383,8 +6383,8 @@ swatch	[Registration]	[تسجيل]
 @msg	`story` styles the whole story: give no `start` or `end`	`story` يطبق النمط على النص بالكامل: لا تدرج `start` أو `end`
 @msg	`story` takes the whole story: give no `start` or `end`	`story` يشمل النص بالكامل: لا تدرج `start` أو `end`
 @msg	`strokeMode` applies to strokes (stroke: true)	`strokeMode` ينطبق على الحدود/الحدود الخارجية - (عندما تكون stroke: true)
-@msg	`style` must be "naskh" or "thuluth"	يجب أن تكون قيمة `style` "naskh" (نسخ) أو "thuluth" (ثلث)
-@msg	`style` must be "pencil" or "brush", not {v}	يجب أن تكون قيمة `style` "pencil" (قلم رصاص) أو "brush" (فرشاة) {v}
+@msg	`style` must be "naskh" or "thuluth"	يجب أن تكون قيمة `style` "naskh" أو "thuluth"
+@msg	`style` must be "pencil" or "brush", not {v}	يجب أن تكون قيمة `style` "pencil" أو "brush" {v}
 @msg	`style` must be a graphic style's name, not {v}	يجب أن تكون قيمة `style` اسماً لنمط رسومي، وليس {v}
 @msg	`style` must be roman or japanese	يجب أن تكون قيمة `style` من النوع "روماني" أو "ياباني"
 @msg	`subpath` and `keep` need `id`	`subpath` و `keep` تتطلبان وجود `id`
@@ -6401,7 +6401,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`t` must be a number from -0.98 to 0.98	يجب أن تكون قيمة `t` رقماً يتراوح بين -0.98 و0.98
 @msg	`t` must be from 0 to 1	يجب أن تكون قيمة `t` قيمة بين 0 و1
 @msg	`tag` must be an OpenType feature tag	يجب أن تكون قيمة `tag` وسماً لميزة OpenType
-@msg	`target` must be "object" or "contents", not {v}	يجب أن تكون قيمة `target` "object" (كائن) أو "contents" (محتويات)، وليس {v}
+@msg	`target` must be "object" or "contents", not {v}	يجب أن تكون قيمة `target` "object" أو "contents"، وليس {v}
 @msg	`target` must be an object of the same Objects on Path group as `member`	يجب أن تكون قيمة `target` كائناً ينتمي إلى نفس مجموعة "الكائنات على المسار" التي ينتمي إليها `member`
 @msg	`text` holds the character of an inline graphic	`text` يمثل حرفاً لعنصر رسومي مُدرج
 @msg	`text` is {len} bytes (limit {MAX_TYPE_TEXT})	`text` حجمه {len} بايت (الحد الأقصى هو {MAX_TYPE_TEXT})
@@ -6938,7 +6938,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a slider is only for `number` and `int` parameters	أداة التمرير مخصصة فقط للمعاملات `number` و `int`
 @msg	a slider needs `min` below `max`, and an `int` slider a range within ±{EXACT_INT}	تتطلب أداة التمرير `min` أن تكون أقل من `max`، بينما تتطلب أداة التمرير `int` نطاقاً يقع ضمن ±{EXACT_INT}
 @msg	a spine keeps at least two points	يجب أن يتضمن المسار الأساسي نقطتين على الأقل
-@msg	a start must be an anchor index ≥ 0 or null	يجب أن تكون نقطة البداية فهرساً لنقطة ارتكاز أكبر من أو يساوي 0، أو قيمة فارغة
+@msg	a start must be an anchor index ≥ 0 or null	يجب أن تكون نقطة البداية فهرساً لنقطة ربط أكبر من أو يساوي 0، أو قيمة فارغة
 @msg	a stream in it would decode to more than 256 MB, or its decode parameters can't be applied	سيؤدي فك تشفير التدفق إلى حجم يتجاوز 256 ميجابايت، أو أن معاملات فك التشفير الخاصة به غير قابلة للتطبيق
 @msg	a stream runs past the end	يمتد التدفق إلى ما بعد نهايته
 @msg	a stream's length is wrong	طول التدفق غير صحيح
@@ -6996,7 +6996,7 @@ swatch	[Registration]	[تسجيل]
 @msg	addDocument needs a startup preset's name	addDocument يتطلب اسم إعداد مسبق للبدء
 @msg	addEventListener: give the handler as a function	addEventListener: يجب تقديم المعالج كدالة
 @msg	aiVersion 7 writes legacy .ai files, not .ait templates	الإصدار aiVersion 7 يُنشئ ملفات .ai قديمة، وليس قوالب .ait
-@msg	aiVersion {v}: "pdf" (PDF-compatible, the default) or "7" (legacy .ai, version 7)	aiVersion {v}: إما "pdf" (متوافق مع PDF، وهو الخيار الافتراضي) أو "7" (ملف .ai قديم، الإصدار 7)
+@msg	aiVersion {v}: "pdf" (PDF-compatible, the default) or "7" (legacy .ai, version 7)	aiVersion {v}: إما "pdf" أو "7" (ملف .ai قديم، الإصدار 7)
 @msg	alignToPixelGrid must be true or false	يجب أن تكون قيمة alignToPixelGrid إما true أو false
 @msg	allPages takes true or false	تأخذ allPages قيمة true أو false
 @msg	allowContinue must be true or false	يجب أن تكون قيمة allowContinue إما true أو false
@@ -7080,10 +7080,10 @@ swatch	[Registration]	[تسجيل]
 @msg	an unread object has no readable bounds	كائن لم يُقرأ لا يملك حدوداً قابلة للقراءة
 @msg	an unread object holds a frame of threaded type	كائن لم يُقرأ يحتوي على إطار من نوع النصوص المترابطة
 @msg	an unread object is missing from its layer	كائن لم يُقرأ مفقود من طبقته
-@msg	anchor [{_1}, {_2}] of object {id} is not a selected anchor point	نقطة الارتكاز [{_1}, {_2}] الخاصة بالكائن {id} ليست نقطة ارتكاز مُختارة
-@msg	anchor `smooth` must be true or false	يجب أن تكون نقطة الارتكاز `smooth` ذات قيمة "صحيح" أو "خطأ"
-@msg	anchor `{key}` must be [x, y]	يجب أن تكون نقطة الارتكاز `{key}` بصيغة [x, y]
-@msg	anchor `{key}` must be a number	يجب أن تكون نقطة الارتكاز `{key}` عبارة عن..
+@msg	anchor [{_1}, {_2}] of object {id} is not a selected anchor point	نقطة الربط [{_1}, {_2}] الخاصة بالكائن {id} ليست نقطة ربط مُختارة
+@msg	anchor `smooth` must be true or false	يجب أن تكون نقطة الربط `smooth` ذات قيمة "صحيح" أو "خطأ"
+@msg	anchor `{key}` must be [x, y]	يجب أن تكون نقطة الربط `{key}` بصيغة [x, y]
+@msg	anchor `{key}` must be a number	يجب أن تكون نقطة الربط `{key}` عبارة عن..
 @msg	anchor is required	anchor مطلوب
 @msg	anchorPoint must be true or false	يجب أن تكون قيمة anchorPoint إما true أو false
 @msg	angles must be a list as long as pins (degrees or null)	يجب أن تكون angles قائمة بنفس طول pins (بالدرجات أو null)
@@ -7156,7 +7156,7 @@ swatch	[Registration]	[تسجيل]
 @msg	automation path rejected: {command} writes the Language packs into the font store the Craft apps share, outside the automation roots	تم رفض مسار الأتمتة: يقوم {command} بكتابة حزم اللغات في مخزن الخطوط الذي تتشارك فيه تطبيقات Craft، وهو موقع يقع خارج نطاقات الأتمتة الجذرية
 @msg	automation path rejected: {why}: {path}	تم رفض مسار الأتمتة: {why}: {path}
 @msg	axis must be "horizontal", "vertical" or an angle in degrees {range}, not `{given}`	يجب أن يكون المحور إما "أفقياً" أو "عمودياً" أو زاوية بالدرجات {range}، وليس `{given}`
-@msg	axis must be "vertical", "horizontal" or an angle in degrees, not `{given}`	يجب أن تكون قيمة المحور إما "vertical" (عمودي) أو "horizontal" (أفقي) أو زاوية بالدرجات، ولا يمكن أن تكون `{given}`
+@msg	axis must be "vertical", "horizontal" or an angle in degrees, not `{given}`	يجب أن تكون قيمة المحور إما "vertical" أو "horizontal" أو زاوية بالدرجات، ولا يمكن أن تكون `{given}`
 @msg	background {other}: transparent, white, black or a colour such as "#ff8800"	الخلفية {other}: يمكن أن تكون شفافة، أو بيضاء، أو سوداء، أو لوناً محدداً مثل "#ff8800"
 @msg	background {v}: a color such as "#808080"	الخلفية {v}: لون محدد مثل "#808080"
 @msg	backgroundContents must be transparent or white	يجب أن تكون محتويات الخلفية شفافة أو بيضاء
@@ -7306,7 +7306,7 @@ swatch	[Registration]	[تسجيل]
 @msg	clipboard is empty	الحافظة فارغة
 @msg	clippingMask must be true or false	يجب أن تكون قيمة clippingMask إما true أو false
 @msg	closed must be a boolean	يجب أن تكون قيمة closed من النوع المنطقي
-@msg	closing needs three anchors	يتطلب الإغلاق ثلاث نقاط ارتكاز
+@msg	closing needs three anchors	يتطلب الإغلاق ثلاث نقاط ربط
 @msg	collapsed must be true or false	يجب أن تكون قيمة collapsed إما true أو false
 @msg	color book version {version} isn't supported (only 1)	إصدار دليل الألوان {version} غير مدعوم (يُدعم الإصدار 1 فقط)
 @msg	color books in color space {other} aren't supported (only RGB, CMYK and Lab)	أدلة الألوان في مساحة اللون {other} غير مدعومة (يُدعم فقط RGB وCMYK وLab)
@@ -7406,10 +7406,10 @@ swatch	[Registration]	[تسجيل]
 @msg	detect must be true or false	يجب أن تكون قيمة detect إما true (صحيح) أو false (خطأ)
 @msg	did not finish loading within {secs} s	لم يكتمل التحميل خلال {secs} ثانية
 @msg	different horizontalScale and verticalScale are not available yet	استخدام قيم مختلفة لـ horizontalScale وverticalScale غير متاح حالياً
-@msg	direct-select anchor points of a path	حدد نقاط الارتكاز في المسار مباشرةً
-@msg	direct-select anchor points to cut at (not the end points of open paths)	حدد نقاط الارتكاز التي سيتم القص عندها (لا يمكن اختيار نقاط النهاية للمسارات المفتوحة)
-@msg	direct-select the anchor points to remove	حدد نقاط الارتكاز المراد إزالتها
-@msg	direct-select two or three anchor points, or give `points`	حدد نقطتي ارتكاز أو ثلاث نقاط ارتكاز مباشرة، أو قدِّم `points`
+@msg	direct-select anchor points of a path	حدد نقاط الربط في المسار مباشرةً
+@msg	direct-select anchor points to cut at (not the end points of open paths)	حدد نقاط الربط التي سيتم القص عندها (لا يمكن اختيار نقاط النهاية للمسارات المفتوحة)
+@msg	direct-select the anchor points to remove	حدد نقاط الربط المراد إزالتها
+@msg	direct-select two or three anchor points, or give `points`	حدد نقطتي ربط أو ثلاث نقاط ربط مباشرة، أو قدِّم `points`
 @msg	distance must be > 0	يجب أن تكون المسافة أكبر من 0
 @msg	divide into 1 to {MAX_PIECES} slices	قسِّم إلى ما بين 1 و {MAX_PIECES} من الأجزاء (شرائح)
 @msg	doScript needs the action's name and its set's name	تتطلب الدالة doScript اسم الإجراء واسم المجموعة التي ينتمي إليها
@@ -7454,7 +7454,7 @@ swatch	[Registration]	[تسجيل]
 @msg	each set must be {{name, cannotStart?, cannotEnd?, hanging?, inseparable?}}	يجب أن تكون كل مجموعة عبارة عن {{name, cannotStart?, cannotEnd?, hanging?, inseparable?}}
 @msg	each set needs a name	يجب أن يكون لكل مجموعة اسم
 @msg	each stop needs a position	يجب أن يكون لكل نقطة توقف موقع محدد
-@msg	each subpath needs an anchors array	يتطلب كل مسار فرعي مصفوفة من نقاط الارتكاز
+@msg	each subpath needs an anchors array	يتطلب كل مسار فرعي مصفوفة من نقاط الربط
 @msg	each weight must be a number of 0 or more (got {v})	يجب أن تكون كل قيمة وزن عدداً يساوي 0 أو أكثر (تم الحصول على {v})
 @msg	easingType must be easeIn, easeOut, easeInOut or easeOutIn	يجب أن تكون قيمة easingType إحدى القيم التالية: easeIn أو easeOut أو easeInOut أو easeOutIn
 @msg	editingData must be true or false	يجب أن تكون قيمة editingData إما true أو false
@@ -7463,7 +7463,7 @@ swatch	[Registration]	[تسجيل]
 @msg	edits too large	التعديلات كبيرة جداً
 @msg	effect {k} is `{_1}`, not `{id}`	التأثير {k} هو `{_1}`، وليس `{id}`
 @msg	effects of objects whose appearances differ can't be moved together	لا يمكن نقل تأثيرات الكائنات ذات المظاهر المختلفة معاً
-@msg	ellipse with inscribed true is not available yet	خيار "inscribed" (مُدرج) للشكل البيضاوي غير متاح حالياً
+@msg	ellipse with inscribed true is not available yet	خيار "inscribed" للشكل البيضاوي غير متاح حالياً
 @msg	embedded must be true or false	يجب أن تكون قيمة embedded إما true أو false
 @msg	embeddedFonts must be true or false	يجب أن تكون قيمة embeddedFonts إما true أو false
 @msg	empty brush stroke	ضربة فرشاة فارغة
@@ -7472,7 +7472,7 @@ swatch	[Registration]	[تسجيل]
 @msg	empty path	مسار فارغ
 @msg	encoding `{_1}`: utf8 or utf16	ترميز `{_1}`: يجب أن يكون utf8 أو utf16
 @msg	end	نهاية
-@msg	ends must be two of "first" and "last"	يجب أن تكون القيمتان المحدّدتان للنهايات هما "first" (الأولى) و"last" (الأخيرة)
+@msg	ends must be two of "first" and "last"	يجب أن تكون القيمتان المحدّدتان للنهايات هما "first" و"last"
 @msg	event size ({len} bytes, limit {max})	حجم الحدث ({len} بايت، الحد الأقصى {max})
 @msg	every map is in use	جميع الخرائط قيد الاستخدام
 @msg	every numbered name for it is taken in the Fonts folder	جميع الأسماء المرقمة المتاحة لهذا العنصر مستخدمة بالفعل في مجلد الخطوط
@@ -7557,7 +7557,7 @@ swatch	[Registration]	[تسجيل]
 @msg	getIsFileOpen needs a path, as a string	تتطلب الدالة getIsFileOpen مسارًا، على أن يكون بصيغة نصية
 @msg	give `all`, or `script` and `path` or one of them	يجب توفير `all`، أو توفير كل من `script` و`path` (أو أحدهما)
 @msg	give `anchor` or `guide`, not both	يجب توفير `anchor` أو `guide`، وليس كليهما معًا
-@msg	give `anchor`, the index of the anchor to slide	يجب توفير `anchor`، وهو فهرس نقطة الارتكاز المراد تحريكها
+@msg	give `anchor`, the index of the anchor to slide	يجب توفير `anchor`، وهو فهرس نقطة الربط المراد تحريكها
 @msg	give `angle` or `reset: true`, not both	يجب توفير `angle` أو `reset: true`، وليس كليهما معًا
 @msg	give `at` only with `toward`	لا يمكن توفير `at` إلا ​​مع `toward`
 @msg	give `at` or `clear`, not both	يجب توفير `at` أو `clear`، وليس كليهما معًا
@@ -7613,14 +7613,14 @@ swatch	[Registration]	[تسجيل]
 @msg	give a name, or paint the active proxy with a saved preset	حدد اسماً، أو طبّق إعداداً مسبقاً محفوظاً على العنصر النشط
 @msg	give a name, or select a stroke with a saved profile	حدد اسماً، أو اختر نمطاً للحدود باستخدام ملف تعريف محفوظ
 @msg	give a pattern name or select an object painted with a pattern	حدد اسم نمط أو اختر عنصراً مطبّقاً عليه نمط معين
-@msg	give anchor or side, not both	حدد نقطة ارتكاز أو جانباً، وليس كلاهما
+@msg	give anchor or side, not both	حدد نقطة ربط أو جانباً، وليس كلاهما
 @msg	give at least one of `name`, `kind`, `text`, `within`, `intersects`, `minWidth`, `maxWidth`, `minHeight`, `maxHeight`, `minThickness`, `maxThickness`, `minArea`, `maxArea`, `minAnchors`, `maxAnchors`	حدد واحداً على الأقل من العناصر التالية: `name`، `kind`، `text`، `within`، `intersects`، `minWidth`، `maxWidth`، `minHeight`، `maxHeight`، `minThickness`، `maxThickness`، `minArea`، `maxArea`، `minAnchors`، `maxAnchors`
 @msg	give at least one of clip, invert, disabled, linked	حدد واحداً على الأقل من الخيارات التالية: القص، العكس، التعطيل، أو الربط
-@msg	give base: "none", "hard", "soft" or a set's name	حدد الأساس: "none" (بلا)، "hard" (حاد)، "soft" (ناعم)، أو اسم مجموعة
+@msg	give base: "none", "hard", "soft" or a set's name	حدد الأساس: "none"، "hard"، "soft"، أو اسم مجموعة
 @msg	give both `start` and `end` [x, y] (or neither)	حدد كلاً من `start` و`end` [x, y] (أو لا تحدد أياً منهما)
-@msg	give color, none, swatch or gradient	حدد لوناً، أو اختر "none" (بلا)، أو عينة لونية أو تدرج لوني
+@msg	give color, none, swatch or gradient	حدد لوناً، أو اختر "none"، أو عينة لونية أو تدرج لوني
 @msg	give color, none, swatch, gradient or opacity	حدد اللون، أو "بلا"، أو عينة لونية، أو تدرجاً لونياً، أو درجة العتامة
-@msg	give corners of the path: anchors where its sides meet at an angle	حدد زوايا المسار: نقاط الارتكاز حيث تلتقي جوانب المسار لتشكل زاوية
+@msg	give corners of the path: anchors where its sides meet at an angle	حدد زوايا المسار: نقاط الربط حيث تلتقي جوانب المسار لتشكل زاوية
 @msg	give dataBase64	أدخل البيانات بتنسيق Base64
 @msg	give either at (a click) or area (a path drawn around the overlaps)	حدد إما نقطة (عبر النقر) أو منطقة (مسار مرسوم حول العناصر المتداخلة)
 @msg	give exactly one of `at`, `rect` and `points`	اختر واحداً فقط من: `at`، أو `rect`، أو `points`
@@ -7668,8 +7668,8 @@ swatch	[Registration]	[تسجيل]
 @msg	global must be true or false	يجب أن تكون القيمة global إما true (صحيح) أو false (خطأ)
 @msg	glyph {_1} is not drawn for {ch} with the character's style (such as All Caps, Small Caps or a numeral system)	لا يتم رسم الرمز {{_1}} لـ {{ch}} وفقاً لنمط المحرف (مثل الأحرف الكبيرة بالكامل All Caps، أو الأحرف الكبيرة الصغيرة Small Caps، أو نظام ترقيم معين)
 @msg	glyph {g} is not an alternate of {ch} in {_1} {_2}	الرمز {{g}} ليس بديلاً لـ {{ch}} في {{_1}} {{_2}}
-@msg	gradient must be "objects" or "mesh"	يجب أن تكون قيمة التدرج اللوني إما "objects" (كائنات) أو "mesh" (شبكة)
-@msg	grays must be "profile" or "black", not `{g}`	يجب أن تكون قيمة التدرج الرمادي إما "profile" (ملف تعريف) أو "black" (أسود)، ولا يمكن أن تكون {`{g}`}
+@msg	gradient must be "objects" or "mesh"	يجب أن تكون قيمة التدرج اللوني إما "objects" أو "mesh"
+@msg	grays must be "profile" or "black", not `{g}`	يجب أن تكون قيمة التدرج الرمادي إما "profile" أو "black"، ولا يمكن أن تكون {`{g}`}
 @msg	grayscale profiles can't be working spaces yet	لا يمكن استخدام ملفات تعريف التدرج الرمادي كمساحات عمل حالياً
 @msg	gridColors must be a preset name or two colours	يجب أن تكون قيمة gridColors اسماً لنمط مُعد مسبقاً أو لونين محددين
 @msg	gridSize must be small, medium or large	يجب أن تكون قيمة gridSize إما small (صغير) أو medium (متوسط) أو large (كبير)
@@ -7684,15 +7684,15 @@ swatch	[Registration]	[تسجيل]
 @msg	handler range {_1}..{_2} out of range	نطاق المعالج {{_1}}..{{_2}} خارج الحدود نطاق
 @msg	handles[{i}] must be an object	يجب أن يكون handles[{i}] كائناً
 @msg	handles[{i}]: `which` must be "in" or "out"	handles[{i}]: يجب أن تكون قيمة `which` إما "in" أو "out"
-@msg	handles[{i}]: missing anchor	handles[{i}]: نقطة الارتكاز مفقودة
+@msg	handles[{i}]: missing anchor	handles[{i}]: نقطة الربط مفقودة
 @msg	handles[{i}]: missing id	handles[{i}]: المُعرِّف مفقود
-@msg	handles[{i}]: object {id} has no anchor {ai} in subpath {si}	handles[{i}]: الكائن {id} لا يحتوي على نقطة الارتكاز {ai} في المسار الفرعي {si}
+@msg	handles[{i}]: object {id} has no anchor {ai} in subpath {si}	handles[{i}]: الكائن {id} لا يحتوي على نقطة الربط {ai} في المسار الفرعي {si}
 @msg	handles[{i}]: object {id} is not a path	handles[{i}]: الكائن {id} ليس مساراً
 @msg	has a step {i} that is not a valid click, change or close	يحتوي على خطوة {i} ليست من نوع click (نقر) أو change (تغيير) أو close (إغلاق) صالح
 @msg	heightWidth must be from 1 to 1000 %	يجب أن تتراوح قيمة heightWidth بين 1 و1000%
 @msg	hiddenLayers applies to a PSD file placed with layers: true	تُستخدم hiddenLayers مع ملف PSD تم إدراجه بخاصية layers: true
 @msg	hiddenLayers must be true or false	يجب أن تكون قيمة hiddenLayers إما true أو false
-@msg	hiddenObjects {v}: "layer" (the default), "omit" or "visible"	hiddenObjects {v}: يمكن أن تكون "layer" (القيمة الافتراضية)، أو "omit"، أو "visible"
+@msg	hiddenObjects {v}: "layer" (the default), "omit" or "visible"	hiddenObjects {v}: يمكن أن تكون "layer"، أو "omit"، أو "visible"
 @msg	highlight a layer to merge into	حدد طبقة لدمج العناصر فيها
 @msg	highlight two or more rows in one layer or group	حدد صفين أو أكثر في طبقة أو مجموعة واحدة
 @msg	highlight two or more rows to merge	حدد صفين أو أكثر لدمجهما
@@ -7733,8 +7733,8 @@ swatch	[Registration]	[تسجيل]
 @msg	invalid ICC profile: {0}	ملف تعريف ICC غير صالح: {0}
 @msg	invalid PDF setting: {0}	إعداد PDF غير صالح: {0}
 @msg	invalid `color`	عنصر `color` غير صالح
-@msg	invalid anchor index {v}: expected a non-negative integer	فهرس نقطة ارتكاز غير صالح {v}: يُتوقع عدد صحيح غير سالب
-@msg	invalid anchor reference {v}: expected [subpath, anchor]	مرجع نقطة ارتكاز غير صالح {v}: الصيغة المتوقعة هي [subpath, anchor]
+@msg	invalid anchor index {v}: expected a non-negative integer	فهرس نقطة ربط غير صالح {v}: يُتوقع عدد صحيح غير سالب
+@msg	invalid anchor reference {v}: expected [subpath, anchor]	مرجع نقطة ربط غير صالح {v}: الصيغة المتوقعة هي [subpath, anchor]
 @msg	invalid angle	زاوية غير صالحة
 @msg	invalid array length	طول مصفوفة غير صالح
 @msg	invalid brush: {e}	فرشاة غير صالحة: {e}
@@ -7803,7 +7803,7 @@ swatch	[Registration]	[تسجيل]
 @msg	its objects are nested too deeply	الكائنات متداخلة بعمق مفرط
 @msg	its page has text, and its layers have no text objects to put it in	تحتوي الصفحة على نصوص، بينما لا تتضمن الطبقات كائنات نصية لاحتوائها
 @msg	its path has no length	المسار ليس له طول
-@msg	its path has too many anchors for a bevel	المسار يحتوي على عدد كبير جداً من نقاط الارتكاز لإجراء عملية شطف
+@msg	its path has too many anchors for a bevel	المسار يحتوي على عدد كبير جداً من نقاط الربط لإجراء عملية شطف
 @msg	its path is too detailed for a bevel	المسار مفصل أكثر من اللازم لإجراء عملية شطف
 @msg	its plates are too large: more than {MAX_SAMPLES} pixels together	الألواح كبيرة جداً: يتجاوز مجموعها {MAX_SAMPLES} بكسل
 @msg	its plates are too large: {_1} plates of {w} × {h} pixels	الألواح كبيرة جداً: عددها {_1} لوحاً {w} × {h} بكسل
@@ -8035,7 +8035,7 @@ swatch	[Registration]	[تسجيل]
 @msg	names must be an array of symbol names	يجب أن تكون الأسماء عبارة عن مصفوفة من أسماء الرموز
 @msg	names must be strings	يجب أن تكون الأسماء عبارة عن نصوص
 @msg	need `anchor` or `segment` + `t`	يتطلب `anchor` أو (`segment` + `t`)
-@msg	need at least one anchor	يتطلب نقطة ارتكاز واحدة على الأقل
+@msg	need at least one anchor	يتطلب نقطة ربط واحدة على الأقل
 @msg	need at least one point	يتطلب نقطة واحدة على الأقل
 @msg	need at least two points	يتطلب نقطتين على الأقل
 @msg	needs a closing quote after the name	يتطلب علامة اقتباس ختامية بعد الاسم
@@ -8069,8 +8069,8 @@ swatch	[Registration]	[تسجيل]
 @msg	no active data set	لا توجد مجموعة بيانات نشطة
 @msg	no active document	لا يوجد مستند نشط
 @msg	no active perspective plane	لا يوجد مستوى منظور نشط
-@msg	no anchor points are selected	لم يتم تحديد أي نقاط ارتكاز
-@msg	no anchor points selected	لم يتم تحديد أي نقاط ارتكاز
+@msg	no anchor points are selected	لم يتم تحديد أي نقاط ربط
+@msg	no anchor points selected	لم يتم تحديد أي نقاط ربط
 @msg	no app to open files here	لا يوجد تطبيق لفتح الملفات هنا
 @msg	no appearance item {index}	لا يوجد عنصر مظهر يحمل الاسم {index}
 @msg	no arc fits these points	لا يمكن رسم قوس يمر عبر هذه النقاط
@@ -8275,19 +8275,19 @@ swatch	[Registration]	[تسجيل]
 @msg	no such action	إجراء غير موجود
 @msg	no such action set	مجموعة إجراءات غير موجودة
 @msg	no such action step	خطوة إجراء غير موجودة
-@msg	no such anchor	نقطة ارتكاز غير موجودة
+@msg	no such anchor	نقطة ربط غير موجودة
 @msg	no such artboard	لوحة عمل غير موجود
 @msg	no such assets (see assets.list)	أصول غير موجودة (راجع assets.list)
 @msg	no such color	لون غير موجود
 @msg	no such document	مستند غير موجود
-@msg	no such frame anchor, or the frame would reach past the canvas	نقطة ارتكاز للإطار غير موجودة، أو أن الإطار سيمتد خارج حدود لوحة الرسم
+@msg	no such frame anchor, or the frame would reach past the canvas	نقطة ربط للإطار غير موجودة، أو أن الإطار سيمتد خارج حدود لوحة الرسم
 @msg	no such function key	مفتاح وظيفة غير موجود
 @msg	no such layer or object	طبقة أو كائن غير موجود
 @msg	no such object id {_1}	معرّف كائن غير موجود: {_1}
 @msg	no such object id {value}	معرّف كائن غير موجود: {value}
 @msg	no such object {0}	كائن غير موجود: {0}
 @msg	no such objects	كائنات غير موجودة
-@msg	no such path anchor, or the path would reach past the canvas	نقطة ارتكاز للمسار غير موجودة، أو أن المسار سيمتد خارج حدود لوحة الرسم
+@msg	no such path anchor, or the path would reach past the canvas	نقطة ربط للمسار غير موجودة، أو أن المسار سيمتد خارج حدود لوحة الرسم
 @msg	no such perspective grid preset	إعداد مسبق لشبكة المنظور غير موجود
 @msg	no such recent file	ملف حديث غير موجود
 @msg	no such recent font	خط حديث غير موجود
@@ -8478,17 +8478,17 @@ swatch	[Registration]	[تسجيل]
 @msg	object {_1} is not an image or a linked file	الكائن {_1} ليس صورة ولا ملفاً مرتبطاً
 @msg	object {_1} is not an image or a placed document	الكائن {_1} ليس صورة ولا مستنداً مُدرجاً
 @msg	object {_1} is not in this Intertwine group	الكائن {_1} ليس ضمن مجموعة "التشابك" هذه
-@msg	object {_1} is the source image of an Image Trace object: trace that object	object {_1} هو الصورة المصدر لكائن "تتبع الصورة"؛ يرجى إجراء تتبع لهذا الكائن
-@msg	object {_1} needs a 3D effect	object {_1} يحتاج إلى تأثير ثلاثي الأبعاد
-@msg	object {_1} needs a 3D effect at index {index}	object {_1} يحتاج إلى تأثير ثلاثي الأبعاد عند الفهرس {index}
-@msg	object {_1}: Inflate's back takes graphics with Both sides and Cap on	object {_1}: يتطلب الجزء الخلفي من تأثير "الانتفاخ" إضافة رسومات، مع تفعيل خياري "كلا الجانبين" و"إضافة غطاء"
-@msg	object {_1}: `surface` must be from 1 to {_2}, the object's surface count	object {_1}: يجب أن تكون القيمة `surface` ضمن النطاق من 1 إلى {_2} (وهو إجمالي عدد أسطح الكائن)
-@msg	object {_1}: a hollow Extrude & Bevel has no caps: turn on Cap to map a graphic	object {_1}: تأثير "البثق والشطب" المفرغ لا يحتوي على أغطية؛ يرجى تفعيل خيار "إضافة غطاء" لتعيين رسومات عليه
-@msg	object {_1}: surface {surface} has no map: give `symbol`	object {_1}: السطح {surface} لا يحتوي على تعيين؛ يرجى إضافة `symbol`
-@msg	object {_1}: with a depth of 0 the object has one face: map its graphics onto the front	object {_1}: عند ضبط العمق على 0، يصبح للكائن وجه واحد فقط؛ يرجى تعيين الرسومات على الوجه الأمامي
-@msg	object {_1}: {_2}	object {_1}: {_2}
-@msg	object {_1}: {e}	object {_1}: {e}
-@msg	object {_1}: {name} at index {index} has no lighting presets; set its lights with effect.setParams	object {_1}: العنصر {name} عند الفهرس {index} لا يحتوي على إعدادات مسبقة للإضاءة. ضبط إضاءته باستخدام effect.setParams
+@msg	object {_1} is the source image of an Image Trace object: trace that object	الكائن {_1} هو الصورة المصدر لكائن "تتبع الصورة"؛ يرجى إجراء تتبع لهذا الكائن
+@msg	object {_1} needs a 3D effect	الكائن {_1} يحتاج إلى تأثير ثلاثي الأبعاد
+@msg	object {_1} needs a 3D effect at index {index}	الكائن {_1} يحتاج إلى تأثير ثلاثي الأبعاد عند الفهرس {index}
+@msg	object {_1}: Inflate's back takes graphics with Both sides and Cap on	الكائن {_1}: يتطلب الجزء الخلفي من تأثير "الانتفاخ" إضافة رسومات، مع تفعيل خياري "كلا الجانبين" و"إضافة غطاء"
+@msg	object {_1}: `surface` must be from 1 to {_2}, the object's surface count	الكائن {_1}: يجب أن تكون القيمة `surface` ضمن النطاق من 1 إلى {_2} (وهو إجمالي عدد أسطح الكائن)
+@msg	object {_1}: a hollow Extrude & Bevel has no caps: turn on Cap to map a graphic	الكائن {_1}: تأثير "البثق والشطب" المفرغ لا يحتوي على أغطية؛ يرجى تفعيل خيار "إضافة غطاء" لتعيين رسومات عليه
+@msg	object {_1}: surface {surface} has no map: give `symbol`	الكائن {_1}: السطح {surface} لا يحتوي على تعيين؛ يرجى إضافة `symbol`
+@msg	object {_1}: with a depth of 0 the object has one face: map its graphics onto the front	الكائن {_1}: عند ضبط العمق على 0، يصبح للكائن وجه واحد فقط؛ يرجى تعيين الرسومات على الوجه الأمامي
+@msg	object {_1}: {_2}	الكائن {_1}: {_2}
+@msg	object {_1}: {e}	الكائن {_1}: {e}
+@msg	object {_1}: {name} at index {index} has no lighting presets; set its lights with effect.setParams	الكائن {_1}: العنصر {name} عند الفهرس {index} لا يحتوي على إعدادات مسبقة للإضاءة. ضبط إضاءته باستخدام effect.setParams
 @msg	object {id} has anchors 0–{_1} for `corners`, not {past}	الكائن {id} يحتوي على نقاط ربط من 0 إلى {_1} مخصصة لـ `corners`، وليس لـ {past}
 @msg	object {id} has {n} anchors, so no anchor {past}	الكائن {id} يحتوي على نقاط ربط {n}، لذا لا توجد نقطة ربط {past}
 @msg	object {id} is not a path	الكائن {id} ليس مساراً
@@ -8598,7 +8598,7 @@ swatch	[Registration]	[تسجيل]
 @msg	permission `{shown}` is listed twice	الإذن `{shown}` مدرج مرتين
 @msg	permission `{shown}` is reserved for a later plug-in API; this host doesn't grant it	الإذن `{shown}` محجوز لإصدار لاحق من واجهة برمجة تطبيقات المكون الإضافي؛ هذا المضيف لا يمنح هذا الإذن
 @msg	pick a colour, gradient or pattern to save as a swatch	اختر لوناً أو تدرجاً لونياً أو نمطاً لحفظه كعينة
-@msg	pickColorFrom is "artwork" or "swatches", not {v}	يجب أن تكون قيمة pickColorFrom إما "artwork" (عمل فني) أو "swatches" (عينات ألوان)، وليس {v}
+@msg	pickColorFrom is "artwork" or "swatches", not {v}	يجب أن تكون قيمة pickColorFrom إما "artwork" أو "swatches"، وليس {v}
 @msg	pins and moved must be non-empty lists of the same length	يجب ألا تكون القائمتان pins وmoved فارغتين، كما يجب أن تكونا متساويتين في الطول
 @msg	pins must be [[x,y]…]	يجب أن تأخذ pins الصيغة [[x,y]…]
 @msg	pins must be finite	يجب أن تكون قيم pins أعداداً محدودة (غير لانهائية)
@@ -8725,10 +8725,10 @@ swatch	[Registration]	[تسجيل]
 @msg	scaleX and scaleY must not be 0	لا يمكن أن تكون قيمتا scaleX وscaleY صفراً
 @msg	scheme tint needs a `swatch`: a global or spot color swatch	يتطلب تلوين النسق عنصراً من نوع `swatch`: أي نموذج لون عام أو لون خاص
 @msg	scope applies to a click: leave out points	ينطبق النطاق على نقرة واحدة: لا يمكن تحديد نقاط فردية
-@msg	scope each and paths go together: paths lists entries of ids and path, in place of ids, path and folder	يجب استخدام النطاق "each" (لكل عنصر) مع المسارات؛ حيث تُدرج المسارات معرفات ومسارات ملفات بدلاً من استخدام المعرفات والمسارات والمجلدات بشكل منفصل
-@msg	scope missingInFolder takes path: the folder of that file is searched for the other missing links	يتطلب النطاق "missingInFolder" (العناصر المفقودة في المجلد) تحديد مسار؛ حيث يتم البحث عن الروابط المفقودة الأخرى داخل المجلد المذكور
-@msg	scope must be "one", "connected" or "samePaint"	يجب أن تكون قيمة النطاق إما "one" (واحد) أو "connected" (متصل) أو "samePaint" (نفس اللون/النمط)
-@msg	scope must be selection or all (got {other})	يجب أن يكون النطاق إما "selection" (التحديد الحالي) أو "all" (الكل) - (القيمة المدخلة: {other})
+@msg	scope each and paths go together: paths lists entries of ids and path, in place of ids, path and folder	يجب استخدام النطاق "each" مع المسارات؛ حيث تُدرج المسارات معرفات ومسارات ملفات بدلاً من استخدام المعرفات والمسارات والمجلدات بشكل منفصل
+@msg	scope missingInFolder takes path: the folder of that file is searched for the other missing links	يتطلب النطاق "missingInFolder" تحديد مسار؛ حيث يتم البحث عن الروابط المفقودة الأخرى داخل المجلد المذكور
+@msg	scope must be "one", "connected" or "samePaint"	يجب أن تكون قيمة النطاق إما "one" أو "connected" أو "samePaint"
+@msg	scope must be selection or all (got {other})	يجب أن يكون النطاق إما "selection" أو "all" - (القيمة المدخلة: {other})
 @msg	scope {v} is not each|selected|all|missingInFolder	القيمة {v} للنطاق غير صالحة؛ يجب أن تكون واحدة من القيم التالية: each، selected، all، أو missingInFolder
 @msg	scribble is too long	عنصر الرسم طويل جداً
 @msg	script file is compiled: {value}	ملف البرنامج النصي مُجمَّع: {value}
@@ -8778,8 +8778,8 @@ swatch	[Registration]	[تسجيل]
 @msg	select an object with a 3D effect, or give its id in ids	حدد كائناً مطبقاً عليه تأثير ثلاثي الأبعاد، أو حدد المعرّف الخاص به ضمن قائمة المعرّفات
 @msg	select an object with a freeform gradient	حدد كائناً يحتوي على تدرج لوني حر
 @msg	select an object with an opacity mask	حدد كائناً يحتوي على قناع عتامة
-@msg	select anchor points or segments first	حدد نقاط ارتكاز أو قطاعات أولاً
-@msg	select another anchor point to align to the key anchor	حدد نقطة ارتكاز أخرى لمحاذاتها مع نقطة الارتكاز الرئيسية
+@msg	select anchor points or segments first	حدد نقاط ربط أو قطاعات أولاً
+@msg	select another anchor point to align to the key anchor	حدد نقطة ربط أخرى لمحاذاتها مع نقطة الربط الرئيسية
 @msg	select area type	حدد نصاً داخل مساحة
 @msg	select area type (text in a frame)	حدد نصاً داخل مساحة (نصاً في إطار)
 @msg	select area type and closed paths (at least one area type object)	حدد نصاً داخل مساحة ومسارات مغلقة (يجب توفر كائن واحد على الأقل من نوع "نص داخل مساحة")
@@ -8810,7 +8810,7 @@ swatch	[Registration]	[تسجيل]
 @msg	select only one path	حدد مساراً واحداً فقط
 @msg	select open paths to close	حدد مسارات مفتوحة لإغلاقها
 @msg	select paths	حدد مسارات
-@msg	select paths or anchor points	حدد مسارات أو نقاط ارتكاز
+@msg	select paths or anchor points	حدد مسارات أو نقاط ربط
 @msg	select paths or compound paths	حدد مسارات أو مسارات مركبة
 @msg	select paths to join	حدد مسارات لربطها معاً
 @msg	select paths with dashed strokes to expand	حدد مسارات ذات حدود متقطعة لتحويلها
@@ -8889,10 +8889,10 @@ swatch	[Registration]	[تسجيل]
 @msg	show: there is no alignment {_1}	show: لا يوجد محاذاة من النوع {_1}
 @msg	show: {what} is longer than 16 KiB	show: يتجاوز حجم {what} سعة 16 كيلوبايت
 @msg	showOptionsDialog must be true or false	show: يجب أن تكون قيمة showOptionsDialog إما true (صحيح) أو false (خطأ)
-@msg	side is left or right, not `{other}`	يجب أن تكون القيمة "left" (يسار) أو "right" (يمين)، وليس `{other}`
-@msg	side is left or right, not `{s}`	يجب أن تكون القيمة "left" (يسار) أو "right" (يمين)، وليس `{s}`
-@msg	side is left or right, not `{v}`	يجب أن تكون القيمة "left" (يسار) أو "right" (يمين)، وليس `{v}`
-@msg	size must be "small", "medium", "large" or a number of points over 0 up to {_1}	يجب أن تكون القيمة "small" (صغير) أو "medium" (متوسط) أو "large" (كبير)، أو قيمة رقمية أكبر من 0 وتصل إلى {_1}
+@msg	side is left or right, not `{other}`	يجب أن تكون القيمة "left" أو "right"، وليس `{other}`
+@msg	side is left or right, not `{s}`	يجب أن تكون القيمة "left" أو "right"، وليس `{s}`
+@msg	side is left or right, not `{v}`	يجب أن تكون القيمة "left" أو "right"، وليس `{v}`
+@msg	size must be "small", "medium", "large" or a number of points over 0 up to {_1}	يجب أن تكون القيمة "small" أو "medium" أو "large"، أو قيمة رقمية أكبر من 0 وتصل إلى {_1}
 @msg	size must be from 0.1 to 1296 points	يجب أن تتراوح القيمة بين 0.1 و1296 نقطة
 @msg	sizeMode is {MODES}, not `{other}`	قيمة sizeMode هي {MODES}، وليست `{other}`
 @msg	sizeMode is {MODES}, not {other}	قيمة sizeMode هي {MODES}، وليست {other}
@@ -8903,7 +8903,7 @@ swatch	[Registration]	[تسجيل]
 @msg	source must be the id of a Shaper Group's original shape	يجب أن تكون القيمة source هي المعرّف للشكل الأصلي في مجموعة التشكيل
 @msg	source paths are too large for Shaper	مسارات المصدر كبيرة جداً بالنسبة لأداة التشكيل
 @msg	source text transform is collapsed or unrepresentable	تحويل النص المصدري إما مدمج أو لا يمكن تمثيله
-@msg	span must be "object" or "selection", got {v}	يجب أن تكون القيمة span إما "object" (كائن) أو "selection" (تحديد)، بينما تم تلقي {v}
+@msg	span must be "object" or "selection", got {v}	يجب أن تكون القيمة span إما "object" أو "selection"، بينما تم تلقي {v}
 @msg	span: "selection" places a `gradient`, not a swatch	في حالة span: "selection"، يتم وضع `gradient`، وليس عينة لونية
 @msg	span: "selection" places a gradient: give `gradient`	في حالة span: "selection"، يتم وضع تدرج لوني؛ يرجى تحديد `gradient`
 @msg	span: "selection" places a linear, radial, conic or diamond gradient, not a freeform one	في حالة span: "selection"، يتم وضع تدرج لوني خطي أو شعاعي أو مخروطي أو ماسي، ولا يمكن وضع تدرج حر
@@ -8962,7 +8962,7 @@ swatch	[Registration]	[تسجيل]
 @msg	texture too large	الملمس كبير جداً
 @msg	textureImage: give {{path}} or {{name, dataBase64}} of an image file, or a texture as effect.list gives it	textureImage: حدد {{path}} أو {{name, dataBase64}} لملف صورة، أو قدّم ملمساً كما هو موضح في effect.list
 @msg	textureImage: {e}	textureImage: {e}
-@msg	that anchor can't slide: an end of an open path has nowhere to go	نقطة الارتكاز هذه لا يمكنها الانزلاق: طرف المسار المفتوح لا يجد مكاناً للتحرك إليه
+@msg	that anchor can't slide: an end of an open path has nowhere to go	نقطة الربط هذه لا يمكنها الانزلاق: طرف المسار المفتوح لا يجد مكاناً للتحرك إليه
 @msg	that document is no longer open	المستند لم يعد مفتوحاً
 @msg	that makes more than {MAX_PIECES} slices	هذا يؤدي إلى إنشاء أكثر من {MAX_PIECES} من الأجزاء
 @msg	that makes too many bridges (at most 8000): lower the reach	هذا يؤدي إلى إنشاء عدد كبير جداً من الجسور (بحد أقصى 8000): قلل من نطاق التأثير
@@ -9388,7 +9388,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the path can't be inside one of the objects to attach	لا يمكن أن يكون المسار داخل أحد الكائنات المراد إرفاقها
 @msg	the path has a corner there, so it has no single curvature	يوجد زاوية في المسار عند تلك النقطة، لذا فهو يفتقر إلى انحناء موحد
 @msg	the path has a cusp there, so it has no single curvature	يوجد رأس حاد في المسار عند تلك النقطة، لذا فهو يفتقر إلى انحناء موحد
-@msg	the path has no anchor points	المسار لا يحتوي على نقاط ارتكاز
+@msg	the path has no anchor points	المسار لا يحتوي على نقاط ربط
 @msg	the path has no open subpath	المسار لا يحتوي على مسارات فرعية مفتوحة
 @msg	the path has no segments to measure	المسار لا يحتوي على أجزاء يمكن قياسها
 @msg	the path has no {key} to overprint	المسار لا يحتوي على {key} يمكن طباعته فوق العناصر الأخرى
@@ -9402,7 +9402,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the path was not made	لم يتم إنشاء المسار
 @msg	the paths are too many or too tangled to find where they cross (at most 10000 segments)	المسارات كثيرة جداً أو متشابكة للغاية بحيث يتعذّر تحديد نقاط تقاطعها (عند (بحد أقصى 10000 قطعة/قطاع)
 @msg	the paths have nothing to merge there	لا توجد عناصر في المسارات يمكن دمجها
-@msg	the paths have too many anchors to edit at once	تحتوي المسارات على عدد كبير جداً من نقاط الارتكاز بحيث يتعذّر تعديلها دفعة واحدة
+@msg	the paths have too many anchors to edit at once	تحتوي المسارات على عدد كبير جداً من نقاط الربط بحيث يتعذّر تعديلها دفعة واحدة
 @msg	the pen table holds more than 255 pens	يحتوي جدول الأقلام على أكثر من 255 قلماً
 @msg	the perspective grid is hidden	شبكة المنظور مخفية
 @msg	the picked object is not found	الكائن المختار غير موجود
@@ -9658,11 +9658,11 @@ swatch	[Registration]	[تسجيل]
 @msg	this library cannot add items to a drawing	لا يمكن لهذه المكتبة إضافة عناصر إلى الرسم
 @msg	this question has no such choice	هذا السؤال لا يتضمن خياراً كهذا
 @msg	this system has no screen color sampler	هذا النظام لا يحتوي على أداة لاختيار الألوان من الشاشة
-@msg	this trace would make more than {max} anchor points, more than the document can show smoothly: raise Noise, lower Paths or Colors, or pick a lower-fidelity preset	ستؤدي عملية التتبع هذه إلى إنشاء أكثر من {max} نقطة ارتكاز، وهو عدد يفوق ما يمكن للمستند عرضه بسلاسة؛ يُرجى زيادة قيمة "الضجيج"، أو تقليل عدد "المسارات" أو "الألوان"، أو اختيار إعداد مسبق ذي دقة أقل
+@msg	this trace would make more than {max} anchor points, more than the document can show smoothly: raise Noise, lower Paths or Colors, or pick a lower-fidelity preset	ستؤدي عملية التتبع هذه إلى إنشاء أكثر من {max} نقطة ربط، وهو عدد يفوق ما يمكن للمستند عرضه بسلاسة؛ يُرجى زيادة قيمة "الضجيج"، أو تقليل عدد "المسارات" أو "الألوان"، أو اختيار إعداد مسبق ذي دقة أقل
 @msg	this warp's points can't be edited: use Reset with Mesh first	لا يمكن تعديل نقاط هذا التشويه؛ استخدم خيار "إعادة التعيين مع الشبكة" أولاً
 @msg	threaded type can't be numbered: its frames share one story	لا يمكن ترقيم النصوص المتسلسلة؛ لأن إطاراتها تشترك في سلسلة نصية واحدة
 @msg	three shapes set the radius themselves: leave `radius` out	هناك ثلاثة أشكال تحدد نصف القطر تلقائياً؛ لذا استبعد `radius`
-@msg	through applies to scope "connected"	ينطبق الخيار "through" على النطاق "connected" (متصل)
+@msg	through applies to scope "connected"	ينطبق الخيار "through" على النطاق "connected"
 @msg	through must be an array of at most 4096 edge ids	يجب أن يكون "through" عبارة عن مصفوفة تحتوي على 4096 معرفاً للحواف (edge ​​ids) كحد أقصى
 @msg	through: {id} is not an edge of {g}, or is given twice	في "through": العنصر {id} ليس حافة من حواف {g}، أو أنه مذكور مرتين
 @msg	thumbnail: no page {v} (the {what} has {count})	الصورة المصغرة: لا توجد صفحة تحمل الرقم {v} (يحتوي {what} على...) {count})
@@ -9694,7 +9694,7 @@ swatch	[Registration]	[تسجيل]
 @msg	too large for a zip archive: package to a folder	حجم كبير جداً بالنسبة لأرشيف مضغوط: يرجى وضعه في مجلد بدلاً من ذلك
 @msg	too many Shaper edits	عدد كبير جداً تعديلات أداة التشكيل
 @msg	too many `points` (at most 100000)	عدد كبير جداً من `points` (الحد الأقصى 100000)
-@msg	too many anchor points (limit {MAX_ANCHORS})	عدد كبير جداً من نقاط الارتكاز (الحد الأقصى {MAX_ANCHORS})
+@msg	too many anchor points (limit {MAX_ANCHORS})	عدد كبير جداً من نقاط الربط (الحد الأقصى {MAX_ANCHORS})
 @msg	too many arguments	عدد كبير جداً من الوسائط
 @msg	too many characters: at most {MAX_CHARS}	عدد كبير جداً من الأحرف: الحد الأقصى {MAX_CHARS}
 @msg	too many classes	عدد كبير جداً من الفئات
@@ -9953,7 +9953,7 @@ swatch	[Registration]	[تسجيل]
 @msg	zOrder needs a ZOrderMethod value	يتطلب zOrder قيمة من نوع ZOrderMethod
 @msg	zipped 1-bit PSD image data with prediction can't be read	لا يمكن قراءة بيانات صور PSD أحادية البت المضغوطة التي تستخدم التنبؤ
 @msg	zone is tab, center, left, right, top, bottom, above or below, not `{other}`	يجب أن تكون المنطقة واحدة من القيم التالية: tab، أو center، أو left، أو right، أو top، أو bottom، أو above، أو below؛ ولا يمكن أن تكون `{other}`
-@msg	zone needs an anchor: dock beside a panel with anchor, or in a new dock column with side (Start or End)	تتطلب المنطقة نقطة ارتكاز: إما عن طريق الإرساء بجانب لوحة تحتوي على نقطة ارتكاز، أو في عمود إرساء جديد مع تحديد الجانب (البداية Start أو النهاية End)
+@msg	zone needs an anchor: dock beside a panel with anchor, or in a new dock column with side (Start or End)	تتطلب المنطقة نقطة ربط: إما عن طريق الإرساء بجانب لوحة تحتوي على نقطة ربط، أو في عمود إرساء جديد مع تحديد الجانب (البداية Start أو النهاية End)
 @msg	zoom must be from {min} to {max}	يجب أن تكون قيمة التكبير ضمن النطاق من {min} إلى {max}
 @msg	zoom must be positive	يجب أن تكون قيمة التكبير موجبة
 @msg	{BEVEL_NAME} must be a string	يجب أن تكون {BEVEL_NAME} سلسلة نصية
@@ -10120,12 +10120,12 @@ swatch	[Registration]	[تسجيل]
 @msg	{k} must be text	يجب أن تكون قيمة {k} نصاً
 @msg	{k} must be true or false	يجب أن تكون قيمة {k} قيمة منطقية (true أو false)
 @msg	{k} must be {{size?, position?}}	يجب أن تكون قيمة {k} {{size?, position?}}
-@msg	{k}: a custom arrowhead's path needs an area to fill and at most {most} anchors and {most} subpaths, each anchor within {far} head units of its tip	{k}: يتطلب مسار رأس السهم المخصص مساحة للتعبئة، وبحد أقصى {most} من نقاط الارتكاز و {most} من المسارات الفرعية، بحيث تقع كل نقطة ارتكاز ضمن مسافة {far} من رأس السهم
+@msg	{k}: a custom arrowhead's path needs an area to fill and at most {most} anchors and {most} subpaths, each anchor within {far} head units of its tip	{k}: يتطلب مسار رأس السهم المخصص مساحة للتعبئة، وبحد أقصى {most} من نقاط الربط و {most} من المسارات الفرعية، بحيث تقع كل نقطة ربط ضمن مسافة {far} من رأس السهم
 @msg	{k}: bad custom arrowhead path: {e}	{k}: مسار رأس سهم مخصص غير صالح: {e}
 @msg	{k}: bad custom arrowhead: {e}	{k}: رأس سهم مخصص غير صالح: {e}
 @msg	{k}: baseline must be {_1} to {_2}%	{k}: يجب أن يتراوح خط الأساس بين {_1} و {_2}%
 @msg	{k}: can't read `{s}` as a length	{k}: تعذّر قراءة `{s}` كقيمة طول
-@msg	{k}: custom must be a name	{k}: يجب أن يكون "custom" (مخصص) اسماً
+@msg	{k}: custom must be a name	{k}: يجب أن يكون "custom" اسماً
 @msg	{k}: give a font	{k}: يرجى تحديد خط
 @msg	{k}: only kana can be scaled at the center	{k}: يمكن تغيير حجم أحرف "الكانا" فقط من المركز
 @msg	{k}: only kana, roman and numerals can be scaled	{k}: يمكن تغيير حجم أحرف "الكانا" والأحرف الرومانية والأرقام فقط
@@ -10148,8 +10148,8 @@ swatch	[Registration]	[تسجيل]
 @msg	{label} on a group takes at most {MAX_MEMBERS} objects	{label} المطبق على مجموعة يمكن أن يضم بحد أقصى {MAX_MEMBERS} من الكائنات
 @msg	{label} produced an empty result	{label} أنتج نتيجة فارغة
 @msg	{label} produced an empty result: a line or other open path encloses no area; to include it, apply Object › Path › Outline Stroke to it first	{label} أنتج نتيجة فارغة: الحدود أو أي مسار مفتوح آخر لا يحيط بأي مساحة؛ لتضمينه، قم أولاً بتطبيق الأمر "Object › Path › Outline Stroke" (كائن > مسار > تحويل الحدود إلى مسارات) عليه
-@msg	{label} requires a group holding a shape with at least two anchors	{label} يتطلب وجود مجموعة تحتوي على شكل يضم نقطتي ارتكاز على الأقل
-@msg	{label} requires a shape with at least two anchors	{label} يتطلب وجود شكل يضم نقطتي ارتكاز على الأقل
+@msg	{label} requires a group holding a shape with at least two anchors	{label} يتطلب وجود مجموعة تحتوي على شكل يضم نقطتي ربط على الأقل
+@msg	{label} requires a shape with at least two anchors	{label} يتطلب وجود شكل يضم نقطتي ربط على الأقل
 @msg	{label}: lost track of a shape's style	{label}: فُقدت معلومات نمط أحد الأشكال
 @msg	{label}: select paths	{label}: يرجى تحديد المسارات
 @msg	{label}: select paths, compound paths, groups or text	{label}: يرجى تحديد مسارات، أو مسارات مركبة، أو مجموعات، أو نصوصاً
