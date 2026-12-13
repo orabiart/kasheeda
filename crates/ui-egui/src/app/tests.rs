@@ -383,3 +383,63 @@ fn arabic_outline_anchor_counts() {
     measure(false, None, "spiral, 4 pt round stroke");
     measure(false, Some("6 pt. Flat"), "spiral, calligraphic brush");
 }
+
+/// The two light interface moods over the same scene as the dark shot, each saving a window and a
+/// panel picture in `KASHEEDA_SHOT_DIR`:
+/// - `light_calm_*`: Classic at Medium Light, the framework's warm light-gray token set.
+/// - `light_crisp_*`: Modern at Light, its near-white set with the sharper edges.
+/// No colour is set here: both are the theme's own tokens, chosen through the saved preferences.
+#[test]
+fn arabic_light_theme_shots() {
+    use egui_kittest::TestRenderer;
+    let mut report = Vec::new();
+    for (name, scheme, brightness) in [("light_calm", "classic", "mediumLight"), ("light_crisp", "modern", "light")] {
+        for float in [false, true] {
+            let app = Rc::new(RefCell::new(app_with_a_document()));
+            {
+                let mut a = app.borrow_mut();
+                a.session.prefs.interface_language = "ar".to_owned();
+                a.session.prefs.ui_color_scheme = scheme.to_owned();
+                a.session.prefs.ui_brightness = brightness.to_owned();
+            }
+            let shown = Rc::clone(&app);
+            let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+            crate::testing::install(fixture.ctx());
+            let host = app.borrow().host.clone();
+            fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+            fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+            fixture.direction(craft::ui::runtime::env::Direction::Rtl);
+            app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+            fixture.record_paint();
+            let frames = |fixture: &mut Fixture, n: usize| {
+                for _ in 0..n {
+                    crate::testing::arabic_frame(&app, fixture);
+                }
+            };
+            frames(&mut fixture, 4);
+            let (theme, mode, accent) = crate::theme::root_theme(&app.borrow().session.prefs);
+            report.push(format!("{name}: scheme {scheme}, brightness {brightness} → theme {theme:?}, mode {mode:?}, accent {accent:?}"));
+            if float {
+                app.borrow_mut().run("window.panel.float", json!({"panel": "arabicWord"})).expect("float the panel");
+            } else {
+                app.borrow_mut().run("window.panel", json!({"panel": "arabicWord"})).expect("open the panel");
+                frames(&mut fixture, 2);
+                app.borrow_mut().run("shape.arabicWord", json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "naskh", "size": 240, "x": 150, "y": 430})).expect("place the word");
+                app.borrow_mut().run("select.none", json!({})).expect("deselect");
+            }
+            frames(&mut fixture, 4);
+            let mut paint = fixture.take_paint().expect("paint");
+            if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+                let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+                renderer.handle_delta(&mut paint.textures_delta);
+                let img = renderer.render(fixture.ctx(), &paint).expect("render");
+                let which = if float { "panel" } else { "window" };
+                img.save(format!("{dir}/{name}_{which}.png")).expect("save");
+                println!("saved {name}_{which} {}x{}", img.width(), img.height());
+            }
+        }
+    }
+    for line in &report {
+        println!("LIGHT {line}");
+    }
+}
