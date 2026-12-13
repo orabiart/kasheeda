@@ -631,6 +631,36 @@ pub fn open_options(app: &mut VectorcraftApp, tool: &str) -> Result<serde_json::
     }
 }
 
+/// The Arabic Pen's six parameters in the Control bar, so the pen can be tuned while drawing:
+/// its size, the nib's angle where a stroke starts and where it ends (the pen turns between them),
+/// its roundness, and how much of the stroke's length each terminal thins over. Each change is
+/// `tool.setOption`, which the next stroke draws with.
+fn arabic_pen_options(app: &mut VectorcraftApp, ui: &mut Ui) {
+    /// (option key, label, lowest, highest, step) in the order the bar shows them.
+    const FIELDS: [(&str, &str, f64, f64, f64); 6] = [
+        ("size", "Size:", 0.05, 200.0, 0.5),
+        ("angleStart", "Start Angle:", -180.0, 180.0, 1.0),
+        ("angleEnd", "End Angle:", -180.0, 180.0, 1.0),
+        ("roundness", "Roundness:", 0.01, 1.0, 0.01),
+        ("entryTaper", "Entry Taper:", 0.0, 0.5, 0.01),
+        ("exitTaper", "Exit Taper:", 0.0, 0.5, 0.01),
+    ];
+    let opts = app.session.tool_options();
+    let mut set: Vec<(&'static str, f64)> = Vec::new();
+    for (key, label, lo, hi, _step) in FIELDS {
+        let current = opts[key].as_f64();
+        let shown = NumberField::new(tl!(label), Bind::given(current)).id_salt(key).range(lo..=hi).show(ui);
+        if let Some(v) = shown.value().copied().flatten()
+            && current.is_none_or(|c| (c - v).abs() > 1e-9)
+        {
+            set.push((key, v));
+        }
+    }
+    for (key, value) in set {
+        app.run("tool.setOption", json!({ "key": key, "value": value })).ok();
+    }
+}
+
 /// The active tool's options in the Control bar: Mirror & Cut's axis and the side it keeps, Puppet
 /// Warp's mesh and pins, the Circle tool's From Center (set through `tool.setOption`). The Artboard
 /// tool's options are drawn by [`crate::panels::artboards::control_bar`]. The bar's rows drop the
@@ -658,6 +688,10 @@ pub fn control_bar_options(app: &mut VectorcraftApp, ui: &mut Ui) {
     }
     if app.session.tool_id() == vectorcraft_tools::circle::ID {
         return circle_options(app, ui);
+    }
+    if app.session.tool_id() == "arabicPen" {
+        arabic_pen_options(app, ui);
+        return;
     }
     if app.session.tool_id() != "mirrorCut" {
         return;

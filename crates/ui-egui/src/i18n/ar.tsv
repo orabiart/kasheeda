@@ -5371,6 +5371,9 @@ swatch	[Registration]	[تسجيل]
 	VectorCraft Coated CMYK (FOGRA51)	كشيدة CMYK مطلي (FOGRA51)
 	VectorCraft Uncoated CMYK (FOGRA52)	كشيدة CMYK غير مطلي (FOGRA52)
 	Duplicate and Offset 10 pt	كرّر وأزح 10 نقاط
+	End Angle:	زاوية النهاية:
+	Entry Taper:	استدقاق البداية:
+	Exit Taper:	استدقاق النهاية:
 	W:	ع:
 	W: {:.1}%\nH: {:.1}%	ع: {:.1}%\nأ: {:.1}%
 	{:.1}°	{:.1}°
@@ -10358,3 +10361,4 @@ swatch	[Registration]	[تسجيل]
 @msg	{key} must be a string	يجب أن تكون {key} سلسلة نصية
 @msg	{kind} images can't be opened (see document.formats)	صور {kind} لا يمكن فتحها (انظر document.formats)
 	Return to Stroke	إرجاع إلى مسار
+	Start Angle:	زاوية البداية:
