@@ -911,6 +911,9 @@ mod tests {
     fn arabic_new_document_advanced_options_shot() {
         let mut app = app();
         app.session.prefs.interface_language = "ar".to_owned();
+        // The harness draws the dialog without the app's per-frame language setup, so the Arabic
+        // labels come from setting the interface language here.
+        crate::i18n::set_current(crate::i18n::Lang::from_code("ar").expect("ar registered"));
         let mut panel = Panel::new(app, crate::tests::picks::dialogs);
         panel.room(egui::vec2(1440.0, 900.0));
         open(&mut panel.app());
