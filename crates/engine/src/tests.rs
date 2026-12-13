@@ -127,7 +127,8 @@ mod objects_on_path;
 mod objexpand;
 mod opacitymask;
 mod outlineobject;
-pub(super) mod outlinestroke;
+pub(super) mod outlinedstroke;
+mod outlinestroke;
 mod overprint;
 mod package;
 #[cfg(not(target_arch = "wasm32"))]

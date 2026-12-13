@@ -10356,3 +10356,4 @@ swatch	[Registration]	[تسجيل]
 @msg	permission `{permission}` needs plug-in API level {PROGRESS_API}: give `api` {PROGRESS_API}	الإذن `{permission}` يحتاج إلى مستوى واجهة الملحقات {PROGRESS_API}: أعطِ `api` بالقيمة {PROGRESS_API}
 @msg	{key} must be a string	يجب أن تكون {key} سلسلة نصية
 @msg	{kind} images can't be opened (see document.formats)	صور {kind} لا يمكن فتحها (انظر document.formats)
+	Return to Stroke	إرجاع إلى مسار

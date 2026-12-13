@@ -8,7 +8,9 @@ use std::sync::Arc;
 use serde_json::{Value, json};
 use vectorcraft_color::BlendMode;
 use vectorcraft_doc::appearance::{AppearanceItem, StrokeLayer};
-use vectorcraft_doc::{AnchorRef, Appearance, Document, LockedArtboards, Node, NodeId, NodeKind, SegmentRef, TextObject};
+use vectorcraft_doc::{
+    AnchorRef, Appearance, Document, LockedArtboards, Node, NodeId, NodeKind, OutlineMode, OutlinedStroke, SegmentRef, TextObject,
+};
 use vectorcraft_geom::{FillRule, PathData, SubPath};
 use vectorcraft_pathops as po;
 use vectorcraft_pathops::{BoolOp, PathfinderOp};
@@ -138,6 +140,15 @@ pub fn specs() -> Vec<CommandSpec> {
             "{} replace stroked paths with filled outlines; a dimension whose lines are outlined becomes a plain group of its art, except one selected with art it measures, directly or in groups without fills, strokes or effects of their own: its lines stay as they are, and if the outlined art no longer fits its link it stays where it was, no longer linked → {ids}",
             has_selection,
             outline_stroke
+        ),
+        cmd!(
+            "object.path.returnToStroke",
+            "Return to Stroke",
+            ["Object", "Path"],
+            None,
+            "{} turn each outlined stroke back into the stroke it was outlined from: the path it was swept from and the appearance it had, which Outline Stroke and Expand keep → {ids}",
+            has_selection,
+            return_to_stroke
         ),
         cmd!(
             "object.path.offsetPath",
@@ -1346,7 +1357,24 @@ pub(crate) fn outline_strokes(d: &mut Document, brushes: &[vectorcraft_brush::Br
         // The geometry effects leave nothing to paint, as on the canvas: an empty group takes the path's place.
         parts.push(Node::group(d.alloc_id(), vec![]));
     }
-    assemble(d, l, parts)
+    // One plain stroke on one plain path keeps the stroke it came from: the outline can go back to
+    // it (`object.path.returnToStroke`), and the object knows which of the two its tools edit.
+    let record = match l.appearance.items.as_slice() {
+        [AppearanceItem::Stroke(st)] if st.effects.is_empty() && l.appearance.effects.is_empty() => Some(OutlinedStroke {
+            source: path.clone(),
+            rule,
+            appearance: (*l.appearance).clone(),
+            mode: OutlineMode::Brush,
+        }),
+        _ => None,
+    };
+    let mut root = assemble(d, l, parts)?;
+    if let Some(record) = record
+        && matches!(root.kind, NodeKind::Path { .. })
+    {
+        root.extras_mut().outlined_stroke = Some(Box::new(record));
+    }
+    Some(root)
 }
 
 /// Outline the strokes of every member of group `n`, however deep ([`outline_strokes`]).
@@ -1447,6 +1475,38 @@ fn outline_stroke(s: &mut Session, _: &Value) -> Result<Value> {
         super::graph::keep_placed(d, &graphs);
         sel.set(new_sel.iter().copied());
         Ok(new_sel)
+    })?;
+    Ok(ids_json(&ids))
+}
+
+/// `object.path.returnToStroke`: each outlined stroke under the selection becomes the stroke it was
+/// outlined from, with the appearance it had before outlining.
+fn return_to_stroke(s: &mut Session, _: &Value) -> Result<Value> {
+    let roots = selected_roots(s)?;
+    let ids = s.edit("Return to Stroke", |d, sel| {
+        let mut out = vec![];
+        let mut changed = 0;
+        for root in &roots {
+            let (id, n) = replace_leaves(d, *root, |_, l| {
+                let OutlinedStroke { source, rule, appearance, .. } = *l.extras().outlined_stroke.clone()?;
+                let (clipping, guide) = match &l.kind {
+                    NodeKind::Path { clipping, guide, .. } => (*clipping, *guide),
+                    _ => (false, false),
+                };
+                let mut node = l.clone();
+                node.kind = NodeKind::Path { path: source, rule, live: None, clipping, guide };
+                node.appearance = appearance.into();
+                node.extras_mut().outlined_stroke = None;
+                Some(node)
+            })?;
+            out.push(id);
+            changed += n;
+        }
+        if changed == 0 {
+            return Err(EngineError::Other("Return to Stroke: no outlined strokes selected".into()));
+        }
+        sel.set(out.iter().copied());
+        Ok(out)
     })?;
     Ok(ids_json(&ids))
 }

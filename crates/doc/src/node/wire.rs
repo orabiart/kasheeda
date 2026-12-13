@@ -3,6 +3,7 @@ use super::extras::{Extras, NO_EXTRAS, NodeExtras};
 use super::ids::NodeId;
 use super::kind::NodeKind;
 use super::opacity::{Knockout, OpacityMask};
+use super::outlined_stroke::OutlinedStroke;
 use super::{Appearance, BlendMode, Deserialize, Node, PathData, Serialize, one, yes};
 
 /// Field `name` of a [`Node`] written as `v`, or skipped. A function of its own, so the long field
@@ -63,6 +64,7 @@ impl Serialize for Node {
             is_default(&e.warp_piece),
             is_default(&e.clip_pieces),
             e.image_quad.is_none(),
+            e.outlined_stroke.is_none(),
             generated.is_none(),
         ];
         let mut st = s.serialize_struct("Node", skips.iter().filter(|s| !**s).count())?;
@@ -116,6 +118,7 @@ impl Serialize for Node {
         field!("warp_piece", &e.warp_piece);
         field!("clip_pieces", &e.clip_pieces);
         field!("image_quad", &e.image_quad);
+        field!("outlined_stroke", &e.outlined_stroke);
         field!("generated", &generated.map(|g| crate::generated::Wire::of(g, self)));
         st.end()
     }
@@ -274,6 +277,8 @@ pub(super) struct NodeWire {
     clip_pieces: bool,
     #[serde(default, deserialize_with = "image_corners")]
     image_quad: Option<Box<[vectorcraft_geom::Point; 4]>>,
+    #[serde(default)]
+    outlined_stroke: Option<Box<OutlinedStroke>>,
     /// Read as it is and checked against the node's kind and art ([`crate::generated`]).
     #[serde(default, deserialize_with = "present_value")]
     generated: Option<serde_json::Value>,
@@ -509,6 +514,7 @@ impl From<NodeWire> for Node {
             warp_piece: w.warp_piece,
             clip_pieces: w.clip_pieces,
             image_quad,
+            outlined_stroke: w.outlined_stroke,
             generated: w.generated.and_then(|g| crate::generated::read(g, &mut w.kind)),
         };
         Node {

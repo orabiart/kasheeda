@@ -289,6 +289,7 @@ fn built_in_tree(english_names: bool, listed: &Listed) -> Vec<(&'static str, Vec
                         c("Average & Join…", "path.averageJoin"),
                         Sep,
                         c("Outline Stroke", "object.path.outlineStroke"),
+                        c("Return to Stroke", "object.path.returnToStroke"),
                         c("Offset Path…", "object.path.offsetPath"),
                         c("Reverse Path Direction", "path.reverse"),
                         Sep,

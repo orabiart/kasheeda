@@ -2,6 +2,7 @@ use super::attributes::ObjectAttributes;
 use super::kind::NodeKind;
 use super::live_shape::LiveShape;
 use super::opacity::OpacityMask;
+use super::outlined_stroke::OutlinedStroke;
 use super::{Node, PathData};
 use vectorcraft_geom::Point;
 
@@ -101,6 +102,10 @@ pub struct NodeExtras {
     /// Generated art object: the generator plug-in and parameters its group's children were drawn
     /// with (`plugin.generate`); its ordinary group children hold its art ([`crate::generated`]).
     pub generated: Option<Box<crate::generated::GeneratedArt>>,
+    /// An outlined stroke's source: the path it was swept from and the appearance it had, kept by
+    /// Outline Stroke and Expand so the outline can go back to a stroke
+    /// ([`crate::OutlinedStroke`]).
+    pub outlined_stroke: Option<Box<OutlinedStroke>>,
 }
 
 /// No extras: what [`Node::extras`] gives for a node without any.
@@ -136,6 +141,7 @@ pub(super) static NO_EXTRAS: NodeExtras = NodeExtras {
     clip_pieces: false,
     image_quad: None,
     generated: None,
+    outlined_stroke: None,
 };
 
 /// A node's [`NodeExtras`], if it has any ([`Node::extras`]). Extras that are all unset equal
