@@ -13,7 +13,7 @@
 use vectorcraft_doc::{Node, StrokeLayer};
 use vectorcraft_geom::{BezPath, PathData, SubPath};
 
-use crate::calli::{Nib, sweep};
+use crate::calli::{Nib, TaggedContour, sweep_tagged};
 use crate::track::tracks;
 use crate::{filled, tolerance};
 
@@ -124,14 +124,19 @@ pub fn arabic_pen_presets() -> Vec<ArabicPenPreset> {
 
 /// The calligraphic outline of `bp` drawn with `pen`, as one filled node in the stroke's paint.
 pub fn arabic_pen(pen: &ArabicPen, bp: &BezPath, weight: f64, stroke: &StrokeLayer) -> Vec<Node> {
-    let size = pen.size.max(0.05) * weight;
-    let nib = |f: f64| pen.nib(f, weight);
-    let subs: Vec<SubPath> =
-        tracks(bp, tolerance(size)).iter().flat_map(|t| sweep(t, &nib, Some((t.len() / 1024.0).max(0.25)))).collect();
+    let subs: Vec<SubPath> = arabic_pen_tagged(pen, bp, weight, stroke).into_iter().map(TaggedContour::into_subpath).collect();
     if subs.is_empty() {
         return vec![];
     }
     vec![filled(PathData::new(subs), &stroke.paint)]
+}
+
+/// [`arabic_pen`]'s contours, each with where its vertices came from: the pen parameter `f` and the
+/// edge of the nib. Identity for the outline is built on these tags.
+pub fn arabic_pen_tagged(pen: &ArabicPen, bp: &BezPath, weight: f64, stroke: &StrokeLayer) -> Vec<TaggedContour> {
+    let size = pen.size.max(0.05) * weight;
+    let nib = |f: f64| pen.nib(f, weight);
+    tracks(bp, tolerance(size)).iter().flat_map(|t| sweep_tagged(t, &nib, Some((t.len() / 1024.0).max(0.25)))).collect()
 }
 
 #[cfg(test)]
@@ -139,6 +144,7 @@ mod tests {
     use vectorcraft_color::{Color, Paint};
 
     use super::*;
+    use crate::calli::Role;
 
     fn stroke() -> StrokeLayer {
         StrokeLayer::new(Paint::solid(Color::rgb(0.0, 0.0, 0.0)), 1.0)
@@ -179,6 +185,38 @@ mod tests {
             assert!(s <= last + 1e-12, "width grew at {f}");
             last = s;
         }
+    }
+
+    #[test]
+    fn every_swept_vertex_carries_its_pen_parameter() {
+        let pen = ArabicPen::default();
+        let contours = arabic_pen_tagged(&pen, &line(200.0), 1.0, &stroke());
+        assert_eq!(contours.len(), 1, "an open track sweeps one closed contour");
+        let c = &contours[0];
+        assert_eq!(c.poly.len(), c.tags.len(), "one tag per vertex");
+        assert!(c.closed);
+        let mut roles = std::collections::BTreeSet::new();
+        for t in &c.tags {
+            assert!((0.0..=1.0).contains(&t.f), "f is the fraction of the track's length: {}", t.f);
+            roles.insert(match t.role {
+                Role::Left => "left",
+                Role::Right => "right",
+                Role::EntryCap => "entry",
+                Role::ExitCap => "exit",
+            });
+        }
+        assert!(roles.contains("left") && roles.contains("right"), "both edges are tagged: {roles:?}");
+        assert!(roles.contains("entry") && roles.contains("exit"), "both caps are tagged: {roles:?}");
+        // The left edge runs with the track, so its parameters only grow.
+        let lefts: Vec<f64> = c.tags.iter().filter(|t| t.role == Role::Left).map(|t| t.f).collect();
+        assert!(lefts.windows(2).all(|w| w[0] <= w[1] + 1e-12), "the left edge follows the track: {lefts:?}");
+        // The untagged sweep is the same geometry as the tagged one.
+        let nodes = arabic_pen(&pen, &line(200.0), 1.0, &stroke());
+        let plain = match &nodes[0].kind {
+            vectorcraft_doc::NodeKind::Path { path, .. } => path.subpaths[0].anchors.len(),
+            other => panic!("not a path: {other:?}"),
+        };
+        assert_eq!(plain, c.poly.len(), "the tags describe the same vertices the plain sweep draws");
     }
 
     #[test]

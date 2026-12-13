@@ -88,31 +88,80 @@ fn samples(t: &Track, step: Option<f64>) -> Vec<(Point, Vec2, f64)> {
     out
 }
 
+/// Which edge of a swept outline a vertex came from, seen along the direction of travel.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Role {
+    Left,
+    Right,
+    EntryCap,
+    ExitCap,
+}
+
+/// Where a swept vertex came from: the pen parameter `f` (the fraction of the track's length the
+/// nib was read at) and the edge it sits on.
+#[derive(Clone, Copy, Debug)]
+pub struct VTag {
+    pub f: f64,
+    pub role: Role,
+}
+
+/// One closed contour of a swept outline, with where each of its vertices came from. The tags run
+/// beside the points: `tags[i]` belongs to `poly[i]`.
+#[derive(Clone, Debug, Default)]
+pub struct TaggedContour {
+    pub poly: Vec<Point>,
+    pub tags: Vec<VTag>,
+    pub closed: bool,
+}
+
+impl TaggedContour {
+    /// The contour as the path geometry brushes have always produced.
+    pub fn into_subpath(self) -> SubPath {
+        SubPath::polyline(&self.poly, self.closed)
+    }
+}
+
 /// The swept outline along `t` of the nib `nib(f)` (`f`: the fraction of the track's length) as
 /// closed subpaths. `step`: how often a varying nib is sampled (None: a constant nib).
 pub(crate) fn sweep(t: &Track, nib: &dyn Fn(f64) -> Nib, step: Option<f64>) -> Vec<SubPath> {
+    sweep_tagged(t, nib, step).into_iter().map(TaggedContour::into_subpath).collect()
+}
+
+/// [`sweep`], keeping where each vertex came from: the nib parameter and the edge. The outline is
+/// the nib's envelope along the track, so every vertex is emitted knowing both.
+pub(crate) fn sweep_tagged(t: &Track, nib: &dyn Fn(f64) -> Nib, step: Option<f64>) -> Vec<TaggedContour> {
     let s = samples(t, step);
-    let left: Vec<Point> = s.iter().map(|(p, tg, f)| *p + nib(*f).support(normal(*tg))).collect();
-    let right: Vec<Point> = s.iter().map(|(p, tg, f)| *p + nib(*f).support(-normal(*tg))).collect();
-    if t.closed {
-        let mut r = right;
-        r.reverse();
-        return vec![SubPath::polyline(&left, true), SubPath::polyline(&r, true)];
+    let mut left = TaggedContour { poly: Vec::with_capacity(s.len()), tags: Vec::with_capacity(s.len()), closed: true };
+    let mut right = TaggedContour { poly: Vec::with_capacity(s.len()), tags: Vec::with_capacity(s.len()), closed: true };
+    for (p, tg, f) in &s {
+        left.poly.push(*p + nib(*f).support(normal(*tg)));
+        left.tags.push(VTag { f: *f, role: Role::Left });
+        right.poly.push(*p + nib(*f).support(-normal(*tg)));
+        right.tags.push(VTag { f: *f, role: Role::Right });
     }
-    let cap = |(p, tg, f): (Point, Vec2, f64), from: f64, to: f64, out: &mut Vec<Point>| {
+    if t.closed {
+        right.poly.reverse();
+        right.tags.reverse();
+        return vec![left, right];
+    }
+    let cap = |(p, tg, f): (Point, Vec2, f64), from: f64, to: f64, out: &mut TaggedContour, role: Role| {
         let (steps, nib) = (16, nib(f));
         for k in 1..steps {
             let ang = from + (to - from) * k as f64 / steps as f64;
-            out.push(p + nib.support(rot(tg, ang)));
+            out.poly.push(p + nib.support(rot(tg, ang)));
+            out.tags.push(VTag { f, role });
         }
     };
     let half = std::f64::consts::FRAC_PI_2;
-    let mut poly = left.clone();
     let (Some(&end), Some(&start)) = (s.last(), s.first()) else { return Vec::new() };
-    cap(end, half, -half, &mut poly);
-    poly.extend(right.iter().rev());
-    cap(start, -half, -3.0 * half, &mut poly);
-    vec![SubPath::polyline(&poly, true)]
+    let mut out = left;
+    cap(end, half, -half, &mut out, Role::ExitCap);
+    right.poly.reverse();
+    right.tags.reverse();
+    out.poly.extend(right.poly);
+    out.tags.extend(right.tags);
+    cap(start, -half, -3.0 * half, &mut out, Role::EntryCap);
+    vec![out]
 }
 
 /// The stroke's angle, roundness and size: Random ones drawn for this stroke (from `rng`), the
