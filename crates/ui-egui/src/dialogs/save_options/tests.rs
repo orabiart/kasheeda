@@ -287,12 +287,12 @@ fn save_a_copy_and_template_suggest_their_names() {
     assert!(app.session.active().unwrap().path.is_none() && app.session.active().unwrap().is_dirty());
     save_as(&mut app, "file.saveAsTemplate");
     let pick = &picks.borrow()[1];
-    assert_eq!(pick.file_name.as_deref(), Some("Untitled-1 template.kashtemplate"));
+    assert_eq!(pick.file_name.as_deref(), Some("Untitled-1 template.katemp"));
     assert_eq!(pick.directory.as_deref(), Some(folder.as_path()));
     let filters =
         PickRequest::save("template").filter("Kasheeda Template", &["kashtemplate"]).filter("PDF-compatible .ait template", &["ait"]).filters;
     assert_eq!(pick.filters, filters);
-    assert_eq!(written.borrow()[1].0, "copy.kashtemplate", "the picked name, its extension replaced with the template's");
+    assert_eq!(written.borrow()[1].0, "copy.katemp", "the picked name, its extension replaced with the template's");
 }
 
 #[test]
@@ -306,7 +306,7 @@ fn save_as_template_writes_ait_when_it_is_picked() {
     assert_eq!(path, "flyer.ait", "the picked name is kept");
     assert!(bytes.starts_with(b"%PDF") && vectorcraft_pdf::editing(&bytes).is_some(), "a PDF carrying the document");
     assert!(app.session.active().unwrap().path.is_none() && app.session.active().unwrap().is_dirty());
-    // The web's dialog picks the format: .kashtemplate first, .ait beside it.
+    // The web's dialog picks the format: .katemp first, .ait beside it.
     let (mut app, written) = web();
     save_as(&mut app, "file.saveAsTemplate");
     let d = dialog(&mut app);
@@ -328,7 +328,7 @@ fn save_as_template_writes_ait_when_it_is_picked() {
 #[test]
 fn save_as_template_replaces_a_save_formats_extension() {
     let folder = Folder::adopt(vectorcraft_testkit::temp_dir("save-template-ext"));
-    for (picked, saved) in [("card.pdf", "card.kashtemplate"), ("card.ka", "card.kashtemplate"), ("card.svg", "card.kashtemplate")] {
+    for (picked, saved) in [("card.pdf", "card.katemp"), ("card.ka", "card.katemp"), ("card.svg", "card.katemp")] {
         let (mut app, written, _) = desktop(picked);
         app.session.prefs.templates_folder = folder.to_string_lossy().into_owned();
         save_as(&mut app, "file.saveAsTemplate");

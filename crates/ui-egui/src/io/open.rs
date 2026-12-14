@@ -12,7 +12,7 @@ use crate::file_asks::{self, Owner};
 use crate::i18n::LangExt as _;
 
 /// Template extensions New from Template's open dialog lists first.
-const TEMPLATE_EXTS: &[&str] = &["kashtemplate", "vctemplate", "ait", "ka", "kashida", "vectorcraft", "drawcraft"];
+const TEMPLATE_EXTS: &[&str] = &["katemp", "kashtemplate", "vctemplate", "ait", "ka", "kashida", "vectorcraft", "drawcraft"];
 
 /// Open bytes of any readable format as a new document (templates open untitled); swatch and
 /// graphic style library files open in the library panel, Libraries panel files are added to it,

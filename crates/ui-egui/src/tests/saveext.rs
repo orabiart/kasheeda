@@ -309,7 +309,7 @@ fn a_typed_extension_of_a_format_the_save_does_not_write_is_replaced() {
         ("file.save", "/art/notes.v2", None, "/art/notes.v2.ka"),
         ("file.save", "/art/card.png", Some("ai"), "/art/card.ai"),
         ("file.saveCopy", "/art/card.tif", Some("svg"), "/art/card.svg"),
-        ("file.saveAsTemplate", "/art/card.ai", None, "/art/card.kashtemplate"),
+        ("file.saveAsTemplate", "/art/card.ai", None, "/art/card.katemp"),
         ("file.saveAsTemplate", "/art/card.pdf", Some("ait"), "/art/card.ait"),
         ("file.saveAsTemplate", "/art/card.ait", None, "/art/card.ait"),
     ]);
@@ -471,7 +471,7 @@ fn export_as_a_template_is_given_no_artboard_option() {
         app.ui.answering_control = true;
         let params = json!({"format": "template", "useArtboards": use_artboards});
         save_via(&mut app, &picker, |a| export_as(a, params), ("/tmp/out", None));
-        assert_eq!(last(&w), "/tmp/out.kashtemplate");
+        assert_eq!(last(&w), "/tmp/out.katemp");
         assert!(!app.ui.status.contains("was not used"), "{}", app.ui.status);
     }
 }

@@ -458,6 +458,7 @@ fn is_vectorcraft_file(app: &VectorcraftApp, file: &Value) -> bool {
         vectorcraft_format::FORMER_EXTENSION_LONG,
         "vectorcraft",
         vectorcraft_format::LEGACY_EXTENSION,
+        "katemp",
         "kashtemplate",
         "vctemplate",
     ];

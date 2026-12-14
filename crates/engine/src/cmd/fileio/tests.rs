@@ -794,7 +794,7 @@ fn a_native_save_streams_the_bytes_the_encoder_makes() {
     let d = tmp_dir("stream");
     let mut s = session(200.0, 100.0, 1);
     s.execute("shape.rectangle", &json!({"x": 10, "y": 10, "width": 50, "height": 20})).unwrap();
-    for (name, compress) in [("a.ka", false), ("b.ka", true), ("c.kashtemplate", true)] {
+    for (name, compress) in [("a.ka", false), ("b.ka", true), ("c.katemp", true)] {
         let path = d.join(name).to_string_lossy().to_string();
         // A PDF-compatible file's PDF is dated to the second it is written, so the byte comparison
         // uses files without one.
@@ -846,7 +846,7 @@ fn a_save_refuses_disagreeing_options_and_names_unread_native_ones() {
         assert!(e.contains("`compress: true` and `options.compress: false` disagree") && e.contains(&format!("`{cmd}`")), "{cmd}: {e}");
     }
     assert!(!std::path::Path::new(&path).exists(), "nothing is written");
-    assert!(!d.join("both.kashtemplate").exists(), "nor a template");
+    assert!(!d.join("both.katemp").exists(), "nor a template");
     // An SVG option given in `svg: {…}` or in `options.svg` counts as given there.
     let svg = d.join("a.svg").to_string_lossy().to_string();
     for p in [
@@ -887,7 +887,7 @@ fn a_save_refuses_disagreeing_options_and_names_unread_native_ones() {
         let w: Vec<&str> = r["warnings"].as_array().unwrap().iter().filter_map(Value::as_str).collect();
         assert!(w.iter().any(|w| w.starts_with("`precision` was not used:")), "{name}: {w:?}");
     }
-    for name in ["p.ka", "p.kashtemplate"] {
+    for name in ["p.ka", "p.katemp"] {
         let r = s.execute("file.saveCopy", &json!({"path": d.join(name).to_string_lossy(), "precision": 2})).unwrap();
         assert_eq!(r["warnings"], json!([]), "{name}: {r}");
     }
