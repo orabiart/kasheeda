@@ -65,13 +65,13 @@ pub(crate) fn discord_url(app: &mut VectorcraftApp) -> String {
     reply["url"].as_str().unwrap_or_default().to_string()
 }
 
-/// The About tab's contents.
-pub /// Whether the saved interface preferences select a dark theme, the same choice `theme::root_theme`
+/// Whether the saved interface preferences select a dark theme, the same choice `theme::root_theme`
 /// makes: the About box shows the mark's dark tile when they do.
 fn is_dark(prefs: &vectorcraft_engine::Prefs) -> bool {
     matches!(crate::theme::root_theme(prefs).1, craft::theme::ModeChoice::Dark)
 }
 
+/// The About tab's contents.
 fn about_info(app: &mut VectorcraftApp) -> AboutInfo {
     let discord = discord_url(app);
     let links = crate::community::link_urls(app).map(|(label, url)| AboutLink::new(tl!(label), url));
