@@ -1,7 +1,7 @@
 # Russian (ru) catalog. Same format as zh-hant.tsv:  context <TAB> source <TAB> translation
 # (empty context = a plain UI string; `@id` = a command id; `@plural` = "one|other" forms).
 #
-# Clean-room: written from the meaning of VectorCraft's English labels in neutral, international
+# Clean-room: written from the meaning of Kasheeda's English labels in neutral, international
 # Russian, using the feature names Russian-speaking users of vector illustration software know
 # (Монтажная область, Образцы, Обводка, Заливка, Обработка контуров, Узор, Набор, Опорная точка,
 # Перо, Прямое выделение). Shortcut keys keep their key-cap names (Shift, Alt, Ctrl, Esc).
@@ -102,7 +102,7 @@
 	A lower value follows the stroke closely; a higher one gives fewer points and smoother curves.	Меньшее значение точнее повторяет обводку; большее даёт меньше точек и более гладкие кривые.
 	A new preset starting from the selected one	Новый набор на основе выбранного
 	A saved copy of the selected preset	Сохранённая копия выбранного набора
-	About Kasheeda	О программе VectorCraft
+	About Kasheeda	О программе Kasheeda
 	above	сверху
 	Absolute Position	Абсолютная позиция
 	Accurate	Точный
@@ -221,7 +221,7 @@ font-technology	Variable	Вариативные
 	Appearance Panel	Панель «Оформление»
 	Appearance panel	Панель «Оформление»
 	Applies when the linked file is relinked or updated.	Применяется при повторной привязке или обновлении связанного файла.
-	Applies the next time Kasheeda starts.	Применяется при следующем запуске VectorCraft.
+	Applies the next time Kasheeda starts.	Применяется при следующем запуске Kasheeda.
 	Apply	Применить
 	Apply Brush	Применить кисть
 	Apply Character Style	Применить стиль символа
@@ -448,7 +448,7 @@ font-technology	Variable	Вариативные
 	Check Script	Проверить сценарий
 	Check Script…	Проверить сценарий…
 	Copy Report	Копировать отчёт
-	Kasheeda read this script without running it.	VectorCraft прочитал этот сценарий, не запуская его.
+	Kasheeda read this script without running it.	Kasheeda прочитал этот сценарий, не запуская его.
 	Needs nothing beyond plain JavaScript	Нужен только обычный JavaScript
 	Needs the script language's own objects or directives	Нужны собственные объекты или директивы языка сценариев
 	Needs the document model	Нужна модель документа
@@ -1492,7 +1492,7 @@ file-filter	Preferences	Настройки
 file-filter	Export presets	Наборы настроек экспорта
 file-filter	SVG Compressed	Сжатый SVG
 file-filter	PDF-compatible .ai	.ai, совместимый с PDF
-file-filter	Kasheeda Template	Шаблон VectorCraft
+file-filter	Kasheeda Template	Шаблон Kasheeda
 file-filter	Templates	Шаблоны
 	Flattener Preview	Предварительный просмотр объединения
 	Flip Across	Отразить поперёк
@@ -2027,8 +2027,6 @@ file-filter	Templates	Шаблоны
 	Japanese	Японский
 	Join	Соединить
 	Join Our Discord	Присоединяйтесь к нашему Discord
-	Join our Discord	Присоединяйтесь к нашему Discord
-	Join the ArtCraft community on Discord (discord.gg/artcraft)	Присоединяйтесь к сообществу ArtCraft в Discord (discord.gg/artcraft)
 	Join the lines of each paragraph	Соединять строки каждого абзаца
 	Join Tool	Инструмент «Соединение»
 	Justification…	Выключка…
@@ -2056,7 +2054,7 @@ file-filter	Templates	Шаблоны
 # Import Shortcut Set (Keyboard Shortcuts › Import…, File › Open of a .kys file) and its commands.
 	Import Shortcut Set	Импорт набора сочетаний клавиш
 	Import Shortcut Set…	Импортировать набор сочетаний клавиш…
-	Each entry of the file is matched to a Kasheeda tool, command or panel. Check the matches and answer what is left.	Каждая запись файла сопоставляется с инструментом, командой или панелью VectorCraft. Проверьте сопоставления и ответьте на оставшиеся вопросы.
+	Each entry of the file is matched to a Kasheeda tool, command or panel. Check the matches and answer what is left.	Каждая запись файла сопоставляется с инструментом, командой или панелью Kasheeda. Проверьте сопоставления и ответьте на оставшиеся вопросы.
 	Keys	Клавиши
 	The file writes keys and modifiers as codes. Check the proposed meanings and answer the codes that are not known yet.	Файл записывает клавиши и модификаторы в виде кодов. Проверьте предложенные значения и укажите коды, которые ещё неизвестны.
 	Click, then press the key this code stands for (Esc cancels)	Щёлкните, затем нажмите клавишу, которую обозначает этот код (Esc отменяет)
@@ -2067,7 +2065,7 @@ file-filter	Templates	Шаблоны
 	Shortcuts	Сочетания клавиш
 	Shortcut	Сочетание клавиш
 	In the File	В файле
-	In Kasheeda	В VectorCraft
+	In Kasheeda	В Kasheeda
 	Needs Attention Only	Только требующие внимания
 	Ready	Готово
 	Needs a choice	Нужен выбор
@@ -2076,7 +2074,7 @@ file-filter	Templates	Шаблоны
 	Tools take a single key (optionally with Shift)	Инструментам назначается одна клавиша (можно с Shift)
 	A later row takes this shortcut	Это сочетание забирает строка ниже
 	Same item as a later row	Тот же элемент, что и в строке ниже
-	Start from Kasheeda Defaults	Начать со значений VectorCraft по умолчанию
+	Start from Kasheeda Defaults	Начать со значений Kasheeda по умолчанию
 	Add to the Current Shortcuts	Добавить к текущим сочетаниям клавиш
 	Remember My Choices	Запомнить мой выбор
 	{ready} of {total} ready	Готово: {ready} из {total}
@@ -2829,7 +2827,7 @@ file-filter	Templates	Шаблоны
 	Paragraph Style Options	Параметры стиля абзаца
 	Paragraph Styles	Стили абзацев
 	Paragraph Symbol	Символ абзаца
-	Part of ArtCraft. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + Kasheeda.	Часть ArtCraft. MIT OR Apache-2.0. Шрифты: Source Sans 3, Inter, JetBrains Mono (OFL). Значки: Lucide (ISC) + VectorCraft.
+	Part of ArtCraft. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + Kasheeda.	Часть ArtCraft. MIT OR Apache-2.0. Шрифты: Source Sans 3, Inter, JetBrains Mono (OFL). Значки: Lucide (ISC) + Kasheeda.
 	Password	Пароль
 	Paste	Вставить
 	Paste in Back	Вставить позади
@@ -3078,7 +3076,7 @@ digits	Malayalam	Малаялам
 	Quarter Space	Четвертная шпация
 	Quick Actions	Быстрые действия
 	Quickly start a new file	Быстро создать новый файл
-	Quit Kasheeda	Выйти из VectorCraft
+	Quit Kasheeda	Выйти из Kasheeda
 	Radar Graph Tool	Инструмент «Лепестковая диаграмма»
 	Radial	Радиальный
 	Radial Glows	Радиальные свечения
@@ -3224,7 +3222,7 @@ digits	Malayalam	Малаялам
 @plural	{n} folder or file couldn't be read|{n} folders or files couldn't be read	Не удалось прочитать папок или файлов: {n}|Не удалось прочитать папок или файлов: {n}|Не удалось прочитать папок или файлов: {n}
 	The search stopped at its limit: search a smaller folder.	Поиск остановился на пределе: выберите папку поменьше.
 	Copy only fonts you own or are licensed to install.	Копируйте только шрифты, которые принадлежат вам или которые вы вправе устанавливать по лицензии.
-	Kasheeda copies the fonts to {folder}.	VectorCraft копирует шрифты в {folder}.
+	Kasheeda copies the fonts to {folder}.	Kasheeda копирует шрифты в {folder}.
 	Registered Trademark Symbol	Символ зарегистрированного товарного знака
 	Registration marks	Метки совмещения
 	Registry name:	Имя в реестре:
@@ -3446,11 +3444,11 @@ digits	Malayalam	Малаялам
 	Snaps drawing, moving and scaling to the grid's subdivisions, even while the grid is hidden; while it is on, Snap to Pixel does not apply.	Привязывает рисование, перемещение и масштабирование к делениям сетки, даже когда сетка скрыта; пока параметр включен, «Привязать к пикселю» не действует.
 	The color of guides that are not selected; an artboard with a Guide Label draws its own guides in the label's color instead.	Цвет невыделенных направляющих; монтажная область с «Меткой направляющих» рисует свои направляющие цветом метки.
 	Draws guides as solid lines or as dots, including the guides already in the document.	Рисует направляющие сплошными линиями или точками, включая направляющие, которые уже есть в документе.
-	With this on, guides are locked when Kasheeda starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	Если параметр включен, направляющие заблокированы при запуске VectorCraft; изменение параметра сразу блокирует или разблокирует их, а «Просмотр › Направляющие › Заблокировать направляющие» по-прежнему меняет блокировку.
+	With this on, guides are locked when Kasheeda starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	Если параметр включен, направляющие заблокированы при запуске Kasheeda; изменение параметра сразу блокирует или разблокирует их, а «Просмотр › Направляющие › Заблокировать направляющие» по-прежнему меняет блокировку.
 	With this on, holding Cmd/Ctrl as you start dragging from a ruler makes a guide on the active artboard only, or a canvas guide with the Artboard tool.	Если параметр включен, Cmd/Ctrl, удерживаемая в начале перетаскивания с линейки, создает направляющую только на активной монтажной области, а с инструментом «Монтажная область» направляющую на весь холст.
 	The color of the grid; the lines between major gridlines are drawn in a fainter shade of it.	Цвет сетки; линии между основными линиями сетки рисуются более бледным оттенком этого цвета.
 	Draws the grid as lines, or as dots along the major gridlines at each subdivision.	Рисует сетку линиями или точками вдоль основных линий сетки на каждом делении.
-	The distance between major gridlines, in every open document and in new ones; a Kasheeda document opens with the grid it was saved with.	Расстояние между основными линиями сетки во всех открытых документах и в новых; документ VectorCraft открывается с сеткой, с которой он был сохранен.
+	The distance between major gridlines, in every open document and in new ones; a Kasheeda document opens with the grid it was saved with.	Расстояние между основными линиями сетки во всех открытых документах и в новых; документ Kasheeda открывается с сеткой, с которой он был сохранен.
 	How many parts each major grid square is divided into; Snap to Grid snaps to these parts, even when the zoom hides their lines.	На сколько частей делится каждый основной квадрат сетки; «Привязать к сетке» привязывает к этим частям, даже когда масштаб скрывает их линии.
 	Draws the grid behind the artwork; off, the grid is drawn over it.	Рисует сетку за графикой; если параметр выключен, сетка рисуется поверх нее.
 	In Pixel Preview at 600% zoom or more, the active view shows a line at the edge of every document pixel over the artwork.	В «Просмотре пикселей» при масштабе 600 % и больше активный вид показывает поверх графики линию по краю каждого пикселя документа.
@@ -3481,8 +3479,8 @@ digits	Malayalam	Малаялам
 	On the desktop, the .wasm plug-ins in this folder load at startup and when you click OK with a new folder here, except in Safe Mode; the web version does not load them.	В настольной версии модули .wasm из этой папки загружаются при запуске и при нажатии ОК с новой папкой здесь, кроме безопасного режима; веб-версия их не загружает.
 	Normal keeps each plug-in's own limits; with Large, a plug-in filter or command may run at least 250 million instructions besides those for its input. The time limit stays the same.	«Обычный» сохраняет собственные ограничения каждого модуля; с «Большой» фильтр или команда модуля может выполнить не менее 250 миллионов инструкций сверх тех, что нужны для её входных данных. Ограничение по времени не меняется.
 	How many instructions each run of a plug-in object filter may use; Large allows more than Normal with the same 60-second limit. Heavy filters keep their own budget.	Сколько инструкций может использовать каждый запуск фильтра объектов из модуля; «Большой» разрешает больше, чем «Обычный», при том же ограничении в 60 секунд. Тяжёлые фильтры сохраняют свой бюджет.
-	The first scratch disk choice: Startup, None or a folder path; Kasheeda stores it but does not use scratch disks yet.	Первый выбор рабочего диска: Startup, None или путь к папке; VectorCraft сохраняет его, но пока не использует рабочие диски.
-	The second scratch disk choice: Startup, None or a folder path; Kasheeda stores it but does not use scratch disks yet.	Второй выбор рабочего диска: Startup, None или путь к папке; VectorCraft сохраняет его, но пока не использует рабочие диски.
+	The first scratch disk choice: Startup, None or a folder path; Kasheeda stores it but does not use scratch disks yet.	Первый выбор рабочего диска: Startup, None или путь к папке; Kasheeda сохраняет его, но пока не использует рабочие диски.
+	The second scratch disk choice: Startup, None or a folder path; Kasheeda stores it but does not use scratch disks yet.	Второй выбор рабочего диска: Startup, None или путь к папке; Kasheeda сохраняет его, но пока не использует рабочие диски.
 	How light or dark the interface is.	Насколько светлый или тёмный интерфейс.
 	The set of colors the interface is drawn in.	Набор цветов, которыми рисуется интерфейс.
 	The color of controls that are on, chosen or focused; the menu is dimmed while the Color Scheme has an accent of its own.	Цвет элементов управления, которые включены, выбраны или в фокусе; меню неактивно, пока у «Цветовой схемы» есть собственный цвет акцента.
@@ -3491,10 +3489,10 @@ digits	Malayalam	Малаялам
 	Shows each tool group's name above its tools in the toolbar; off, the groups follow one another with nothing between them.	Показывает название каждой группы инструментов над её инструментами на панели инструментов; если выключено, группы идут друг за другом без промежутков.
 	From now on, documents you open or create open as tabs; off, each opens in a floating window. Documents already open stay where they are.	Теперь документы, которые вы открываете или создаёте, открываются во вкладках; если выключено, каждый открывается в плавающем окне. Уже открытые документы остаются на месте.
 	Makes the document tabs taller and their names larger.	Делает вкладки документов выше, а их названия крупнее.
-	From the next start, the system draws the window's title bar where Kasheeda would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	Со следующего запуска система рисует строку заголовка окна там, где иначе VectorCraft рисовал бы свою; в Linux и BSD приоритет у переменной VECTORCRAFT_TITLEBAR.
-	From the next start, Kasheeda draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	Со следующего запуска VectorCraft рисует строку заголовка окна даже там, где её нарисовала бы среда рабочего стола, если не включена «Системная строка заголовка» и её не выбирает переменная VECTORCRAFT_TITLEBAR.
+	From the next start, the system draws the window's title bar where Kasheeda would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	Со следующего запуска система рисует строку заголовка окна там, где иначе Kasheeda рисовал бы свою; в Linux и BSD приоритет у переменной VECTORCRAFT_TITLEBAR.
+	From the next start, Kasheeda draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	Со следующего запуска Kasheeda рисует строку заголовка окна даже там, где её нарисовала бы среда рабочего стола, если не включена «Системная строка заголовка» и её не выбирает переменная VECTORCRAFT_TITLEBAR.
 	Makes the interface larger or smaller; art on the canvas keeps its size at the same zoom.	Увеличивает или уменьшает интерфейс; графика на холсте сохраняет размер при том же масштабе.
-	The tool pointers Kasheeda draws grow and shrink with UI Scaling; off, they keep their size.	Указатели инструментов, которые рисует VectorCraft, растут и уменьшаются вместе с «Масштабом интерфейса»; если выключено, сохраняют свой размер.
+	The tool pointers Kasheeda draws grow and shrink with UI Scaling; off, they keep their size.	Указатели инструментов, которые рисует Kasheeda, растут и уменьшаются вместе с «Масштабом интерфейса»; если выключено, сохраняют свой размер.
 	The language of the interface; Auto uses the system's language. The dialog switches language as soon as you choose one.	Язык интерфейса; «Авто» использует язык системы. Диалог переключает язык, как только вы выбираете один из них.
 	Animated Zoom works only while this is on; off, Animated Zoom is dimmed and zooming does not animate.	Анимированное масштабирование работает, только пока это включено; если выключено, Анимированное масштабирование затенено и масштабирование не анимируется.
 	The wheel's zoom glides in, and the Zoom tool zooms as you drag sideways or hold it down; off, the Zoom tool zooms to the area you drag across.	Масштабирование колесом идёт плавно, а Инструмент «Масштаб» масштабирует, пока вы тянете вбок или удерживаете его; если выключено, он масштабирует до области, по которой вы протянули.
@@ -3504,7 +3502,7 @@ digits	Malayalam	Малаялам
 	From the next start, the window shows frames without waiting for the display to refresh, at most 240 a second; off, the display paces them. A present mode set at launch overrides it.	Со следующего запуска окно показывает кадры, не дожидаясь обновления дисплея, не более 240 в секунду; если выключено, темп задаёт дисплей. Режим вывода, заданный при запуске, имеет приоритет.
 	The most undo steps each document keeps; lowering it drops the oldest steps when you click OK. Steps can also go sooner when they use too much memory.	Наибольшее число шагов отмены, которое хранит каждый документ; меньшее число удаляет самые старые шаги при нажатии ОК. Шаги могут уйти и раньше, если занимают слишком много памяти.
 	Shows the artwork changing while you drag; off, outlines follow the drag and the artwork changes when you release. A ruler guide always moves as you drag.	Показывает, как меняется графика, пока вы тянете; если выключено, за перетаскиванием следуют контуры, а графика меняется, когда вы отпускаете. Направляющая с линейки всегда движется при перетаскивании.
-	How many worker threads draw the artwork; -1 uses one fewer than the cores Kasheeda may use, at most 8, and 0 uses none. The web version always uses none.	Сколько рабочих потоков рисуют графику; -1 использует на один меньше, чем ядер, доступных VectorCraft, не более 8, а 0 ни одного. Веб-версия не использует их никогда.
+	How many worker threads draw the artwork; -1 uses one fewer than the cores Kasheeda may use, at most 8, and 0 uses none. The web version always uses none.	Сколько рабочих потоков рисуют графику; -1 использует на один меньше, чем ядер, доступных Kasheeda, не более 8, а 0 ни одного. Веб-версия не использует их никогда.
 	From the next start on a Wayland desktop, X11 (XWayland) opens the window through XWayland; the other choices do so only when a pen is attached.	Со следующего запуска на рабочем столе Wayland «X11 (XWayland)» открывает окно через XWayland; другие варианты делают это, только когда подключено перо.
 	From the next start, the desktop version shows frames without waiting for the display's refresh, at most 240 a second; off, the display paces them.	Со следующего запуска настольная версия показывает кадры, не дожидаясь обновления дисплея, не более 240 в секунду; если выключено, темп задаёт дисплей.
 	The larger budget raises each object filter run's base instructions fivefold and keeps the same allowance per input byte; heavy filters, live effects, exporters and importers keep their own limits.	Увеличенный бюджет в пять раз повышает базовое число инструкций для каждого запуска фильтра объектов и сохраняет ту же надбавку на байт входных данных; тяжёлые фильтры, живые эффекты, экспортёры и импортёры сохраняют свои ограничения.
@@ -3513,24 +3511,24 @@ digits	Malayalam	Малаялам
 	On the desktop, exports to files and packages are written in the background while you keep editing, except 3D exports; off, you wait for them.	В настольной версии экспорт в файлы и упаковка выполняются в фоне, пока вы продолжаете редактировать, кроме экспорта 3D; если выключено, вы их ждёте.
 	Every few minutes, keeps a recovery copy of each document with unsaved changes made since its last copy; off, no timed copies are made.	Раз в несколько минут сохраняет копию для восстановления каждого документа с несохранёнными изменениями после его последней копии; если выключено, периодические копии не создаются.
 	How many minutes pass between recovery copies while Automatically Save Recovery Data is on.	Сколько минут проходит между копиями для восстановления, пока включено «Автоматически сохранять данные восстановления».
-	On the desktop, the folder recovery copies are kept in; leave it blank for Kasheeda's own folder. The web version keeps them in the browser.	В настольной версии папка, где хранятся копии для восстановления; оставьте пустой для собственной папки VectorCraft. Веб-версия хранит их в браузере.
+	On the desktop, the folder recovery copies are kept in; leave it blank for Kasheeda's own folder. The web version keeps them in the browser.	В настольной версии папка, где хранятся копии для восстановления; оставьте пустой для собственной папки Kasheeda. Веб-версия хранит их в браузере.
 	No timed recovery copies are made of documents with more than 20,000 objects.	Для документов, где больше 20 000 объектов, периодические копии для восстановления не создаются.
-	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and Kasheeda still remembers up to 30.	«Открыть последние файлы» и экран «Домой» показывают не больше стольких последних файлов; 0 не показывает ни одного, а VectorCraft всё равно помнит до 30.
+	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and Kasheeda still remembers up to 30.	«Открыть последние файлы» и экран «Домой» показывают не больше стольких последних файлов; 0 не показывает ни одного, а Kasheeda всё равно помнит до 30.
 	When a document opens, a linked EPS image that shows its saved preview keeps it instead of reading the EPS file again; changed files still follow Update Links.	При открытии документа связанное изображение EPS, показывающее свой сохранённый просмотр, оставляет его вместо повторного чтения файла EPS; изменённые файлы по-прежнему следуют «Обновить связи».
 	In Pixel Preview, images are drawn smoothed; off, their pixels show with hard edges. Outside Pixel Preview, images are always smoothed.	В «Просмотре пикселей» изображения рисуются сглаженными; если выключено, их пиксели видны с резкими краями. Вне «Просмотра пикселей» изображения всегда сглаживаются.
 	PDF Text	Текст PDF
 	The text of a PDF you open or embed comes in as editable type, or as outlines that look the same on a computer without its fonts.	Текст открываемого или встраиваемого PDF поступает как редактируемый текст или как контуры, которые выглядят так же на компьютере без его шрифтов.
 	Linked pages show the file's own text.	Связанные страницы показывают собственный текст файла.
 	When a linked file changes, Automatically reads it again, Ask When Modified asks you first, and Manually leaves it and shows a note in the status bar.	Когда связанный файл меняется, «Автоматически» перечитывает его, «Спрашивать при изменении» сначала спрашивает вас, а «Вручную» оставляет его как есть и показывает заметку в строке состояния.
-	On the desktop, the folder New from Template… and Save as Template… start in; leave it blank for Kasheeda Templates in your documents folder.	В настольной версии папка, с которой начинают «Создать из шаблона…» и «Сохранить как шаблон…»; оставьте пустой для VectorCraft Templates в вашей папке документов.
+	On the desktop, the folder New from Template… and Save as Template… start in; leave it blank for Kasheeda Templates in your documents folder.	В настольной версии папка, с которой начинают «Создать из шаблона…» и «Сохранить как шаблон…»; оставьте пустой для Kasheeda Templates в вашей папке документов.
 	Edit Original opens a linked file in the system's default app for its type; off, a linked raster image opens in PhotoCraft where it is installed.	«Редактировать оригинал» открывает связанный файл в стандартном приложении системы для его типа; если выключено, связанное растровое изображение открывается в PhotoCraft, если он установлен.
-	A file saved by an older Kasheeda version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	Файл, сохранённый более старой версией VectorCraft, открывается с [Converted] после имени, а «Сохранить» спрашивает, куда его сохранить; если выключено, «Сохранить» заменяет файл.
-	Kasheeda files and templates are saved compressed, so they are smaller, unless a save says otherwise; saves for versions that cannot open compressed files stay uncompressed.	Файлы и шаблоны VectorCraft сохраняются сжатыми и поэтому меньше, если сохранение не указывает иное; сохранения для версий, которые не открывают сжатые файлы, остаются несжатыми.
+	A file saved by an older Kasheeda version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	Файл, сохранённый более старой версией Kasheeda, открывается с [Converted] после имени, а «Сохранить» спрашивает, куда его сохранить; если выключено, «Сохранить» заменяет файл.
+	Kasheeda files and templates are saved compressed, so they are smaller, unless a save says otherwise; saves for versions that cannot open compressed files stay uncompressed.	Файлы и шаблоны Kasheeda сохраняются сжатыми и поэтому меньше, если сохранение не указывает иное; сохранения для версий, которые не открывают сжатые файлы, остаются несжатыми.
 	Copy and Cut also give other apps SVG code of the art; on the desktop, the code is not copied as text when the art embeds more than 1 MiB of images.	Копировать и Вырезать также передают другим приложениям SVG-код графики; на компьютере код не копируется как текст, если графика встраивает больше 1 МиБ изображений.
 	On Windows, Copy and Cut also give other apps a PDF of the art; the other platforms do not copy a PDF yet.	В Windows Копировать и Вырезать также передают другим приложениям PDF графики; другие платформы пока не копируют PDF.
-	Kasheeda stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	VectorCraft сохраняет этот выбор, но Копировать и Вырезать пока не используют формат устаревшего векторного буфера обмена.
-	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; Kasheeda stores the choice but does not use it yet.	Сохранять контуры или Сохранять оформление и наложения для устаревшего векторного буфера обмена; VectorCraft сохраняет выбор, но пока не использует его.
-	Keep Formatting keeps the styles of text copied from Kasheeda type when it is pasted into type; Keep Plain Text gives it the style where it lands.	Сохранять форматирование сохраняет стили текста, скопированного из текстового объекта VectorCraft, при вставке в текстовый объект; Сохранять простой текст даёт ему стиль места вставки.
+	Kasheeda stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	Kasheeda сохраняет этот выбор, но Копировать и Вырезать пока не используют формат устаревшего векторного буфера обмена.
+	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; Kasheeda stores the choice but does not use it yet.	Сохранять контуры или Сохранять оформление и наложения для устаревшего векторного буфера обмена; Kasheeda сохраняет выбор, но пока не использует его.
+	Keep Formatting keeps the styles of text copied from Kasheeda type when it is pasted into type; Keep Plain Text gives it the style where it lands.	Сохранять форматирование сохраняет стили текста, скопированного из текстового объекта Kasheeda, при вставке в текстовый объект; Сохранять простой текст даёт ему стиль места вставки.
 	Display All Blacks as Rich Black shows pure CMYK black (black ink alone at 100%) as RGB black on the canvas; Display All Blacks Accurately converts it through the CMYK working space.	Отображать все чёрные как составной чёрный показывает чистый чёрный CMYK (только чёрная краска на 100 %) на холсте как чёрный RGB; Отображать все чёрные точно преобразует его через рабочее пространство CMYK.
 	Output All Blacks as Rich Black draws pure CMYK black as RGB black in RGB and grayscale raster exports and Print as Bitmap; it does not change vector exports, CMYK JPEG, TIFF and PSD, or other printing.	Выводить все чёрные как составной чёрный рисует чистый чёрный CMYK как чёрный RGB в растровых экспортах RGB и в оттенках серого и при «Печатать как растровое изображение»; векторные экспорты, JPEG, TIFF и PSD в CMYK и другую печать он не меняет.
 	On a touch screen, switches to the Touch workspace; turning this off, or losing the touch screen, goes back to the workspace it switched from.	На сенсорном экране переключает на сенсорную рабочую среду; при выключении или пропаже сенсорного экрана возвращает рабочую среду, которая была до переключения.
@@ -3552,9 +3550,9 @@ digits	Malayalam	Малаялам
 	Revert	Вернуть
 	Revert to the saved version of “{name}”?	Вернуться к сохранённой версии «{name}»?
 	Replace “{name}”, the file this document was opened from?	Заменить «{name}» — файл, из которого открыт этот документ?
-	Opening it left out what Kasheeda can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	При открытии было пропущено то, что VectorCraft пока не умеет читать ({what}), поэтому замена файла потеряет это навсегда. Чтобы сохранить это, сохраните документ под другим именем.
+	Opening it left out what Kasheeda can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	При открытии было пропущено то, что Kasheeda пока не умеет читать ({what}), поэтому замена файла потеряет это навсегда. Чтобы сохранить это, сохраните документ под другим именем.
 	“{name}” already exists. Replace it?	«{name}» уже существует. Заменить?
-	The name in the save panel was “{typed}”; Kasheeda added the file type's extension. Replacing the file overwrites its contents.	Имя в окне сохранения было «{typed}», а VectorCraft добавил расширение типа файла. Замена файла перезапишет его содержимое.
+	The name in the save panel was “{typed}”; Kasheeda added the file type's extension. Replacing the file overwrites its contents.	Имя в окне сохранения было «{typed}», а Kasheeda добавил расширение типа файла. Замена файла перезапишет его содержимое.
 	Revolve…	Вращение…
 	RGB Color	Цвет RGB
 	Right	Справа
@@ -4634,10 +4632,10 @@ digits	Malayalam	Малаялам
 	Vector Halftone	Векторный полутон
 	Vector Halftone…	Векторный полутон…
 	Vector illustration — fast, open, scriptable.	Векторная иллюстрация — быстрая, открытая, программируемая.
-	Kasheeda didn't quit normally last time. These documents had unsaved changes:	VectorCraft не завершился нормально в прошлый раз. В этих документах были несохранённые изменения:
-	Kasheeda Help…	Справка VectorCraft…
-	Kasheeda on GitHub	VectorCraft на getartcraft.com
-	Kasheeda on GitHub	VectorCraft на GitHub
+	Kasheeda didn't quit normally last time. These documents had unsaved changes:	Kasheeda не завершился нормально в прошлый раз. В этих документах были несохранённые изменения:
+	Kasheeda Help…	Справка Kasheeda…
+	Kasheeda on GitHub	Kasheeda на github.com/orabiart/kasheeda
+	Kasheeda on GitHub	Kasheeda на GitHub
 	Vectors	Векторы
 	Version {version} — open-source vector illustration in pure Rust.	Версия {version} — векторная иллюстрация с открытым исходным кодом на чистом Rust.
 	Version:	Версия:
@@ -4677,7 +4675,7 @@ digits	Malayalam	Малаялам
 	Web Snap:	Привязка к web:
 	Weight	Толщина
 	Weight:	Толщина:
-	Welcome to Kasheeda	Добро пожаловать в VectorCraft
+	Welcome to Kasheeda	Добро пожаловать в Kasheeda
 	When pasting text	При вставке текста
 	White	Белый
 	Widget Position:	Положение виджета:
@@ -5242,7 +5240,7 @@ liquify-list-end	{0}, {1}	{0} и {1}
 @msg	Split Into Grid: select paths large enough for the grid	Разделение на сетку: выделите контуры, достаточно большие для сетки
 @msg	Targa files are RGB: colorModel rgb	файлы Targa являются RGB: colorModel rgb
 @msg	Text Wrap: select a wrap object	Обтекание текстом: выделите объект обтекания
-@msg	This shortcut file is in a form Kasheeda can't read.	Этот файл сочетаний клавиш записан в формате, который VectorCraft не может прочитать.
+@msg	This shortcut file is in a form Kasheeda can't read.	Этот файл сочетаний клавиш записан в формате, который Kasheeda не может прочитать.
 @msg	`antiAlias` must be "none", "sharp", "crisp" or "strong"	`antiAlias` должно быть "none", "sharp", "crisp" или "strong"
 @msg	`aspect` must be a number (%)	`aspect` должно быть числом (%)
 @msg	`at` must be [x, y]	`at` должно быть [x, y]
@@ -5391,7 +5389,7 @@ liquify-list-end	{0}, {1}	{0} и {1}
 @msg	can't encode the document: {0}	не удалось закодировать документ: {0}
 @msg	can't parse shortcut `{c}`	не удалось разобрать сочетание `{c}`
 @msg	can't parse shortcut `{s}` for `{k}`	не удалось разобрать сочетание `{s}` для `{k}`
-@msg	can't save version {0}: Kasheeda writes versions {MIN_VERSION} to {VERSION}	не удалось сохранить версию {0}: VectorCraft записывает версии от {MIN_VERSION} до {VERSION}
+@msg	can't save version {0}: Kasheeda writes versions {MIN_VERSION} to {VERSION}	не удалось сохранить версию {0}: Kasheeda записывает версии от {MIN_VERSION} до {VERSION}
 @msg	can't write .{ext} images	не удалось записать изображения .{ext}
 @msg	cannot distort a zero-size bounding box	нельзя исказить ограничительную рамку нулевого размера
 @msg	cannot read PDF: {0}	не удалось прочитать PDF: {0}
@@ -5421,7 +5419,7 @@ liquify-list-end	{0}, {1}	{0} и {1}
 @msg	empty brush stroke	пустой мазок кисти
 @msg	empty cutter	пустой резак
 @msg	empty path	пустой контур
-@msg	file version {0} is newer than this Kasheeda supports ({VERSION})	версия файла {0} новее, чем поддерживает этот VectorCraft ({VERSION})
+@msg	file version {0} is newer than this Kasheeda supports ({VERSION})	версия файла {0} новее, чем поддерживает этот Kasheeda ({VERSION})
 @msg	freeform point {i} needs `at` [x, y] and a valid `color`	произвольной точке {i} нужны `at` [x, y] и допустимый `color`
 @msg	freeform line {i} must be an array of point indices	произвольная линия {i} должна быть массивом индексов точек
 @msg	give both `start` and `end` [x, y] (or neither)	укажите и `start`, и `end` [x, y] (или ни одного)
@@ -5449,9 +5447,9 @@ liquify-list-end	{0}, {1}	{0} и {1}
 @msg	{label} files hold real numbers up to {max}, and the page of artboard {n}, {side} pt long, needs larger ones: choose PDF 1.6 or later without a PDF/X standard, or a smaller artboard	файлы {label} вмещают вещественные числа до {max}, а странице монтажной области {n} длиной {side} pt нужны большие: выберите PDF 1.6 или новее без стандарта PDF/X или монтажную область меньшего размера
 @msg	invalid image data for `{0}`	недопустимые данные изображения для `{0}`
 @msg	invalid parameters for `{cmd}`: {msg}	недопустимые параметры для `{cmd}`: {msg}
-@msg	is not an image Kasheeda reads	не является изображением, которое читает VectorCraft
-@msg	it uses `{at}`, which Kasheeda's PostScript reader doesn't know	использует `{at}`, которое не знает читатель PostScript в VectorCraft
-@msg	it uses `{at}`, which Kasheeda's PostScript reader doesn't know, in {procs}	использует `{at}`, которое не знает читатель PostScript в VectorCraft, в {procs}
+@msg	is not an image Kasheeda reads	не является изображением, которое читает Kasheeda
+@msg	it uses `{at}`, which Kasheeda's PostScript reader doesn't know	использует `{at}`, которое не знает читатель PostScript в Kasheeda
+@msg	it uses `{at}`, which Kasheeda's PostScript reader doesn't know, in {procs}	использует `{at}`, которое не знает читатель PostScript в Kasheeda, в {procs}
 @msg	its Windows metafile preview was opened instead, which may simplify the art	вместо этого было открыто его предварительное представление метафайла Windows, что может упростить рисунок
 @msg	its preview was placed instead, at screen resolution	вместо этого было помещено его предварительное представление в разрешении экрана
 @msg	join needs open paths	соединение требует открытых контуров
@@ -5526,7 +5524,7 @@ liquify-list-end	{0}, {1}	{0} и {1}
 @msg	no file system here	здесь нет файловой системы
 @msg	no file writer	нет средства записи файлов
 @msg	no files to place	нет файлов для размещения
-@msg	`{file}` isn't a Kasheeda document, a PDF or a PDF-compatible .ai file	`{file}` не является документом VectorCraft, PDF или файлом .ai, совместимым с PDF
+@msg	`{file}` isn't a Kasheeda document, a PDF or a PDF-compatible .ai file	`{file}` не является документом Kasheeda, PDF или файлом .ai, совместимым с PDF
 @msg	no format to export to	нет формата для экспорта
 @msg	no free recovery area	нет свободной области восстановления
 @msg	no gradient stop or freeform point is selected	не выделена ни точка перехода градиента, ни произвольная точка
@@ -5574,7 +5572,7 @@ liquify-list-end	{0}, {1}	{0} и {1}
 @msg	the action set file is larger than 8 MiB	файл набора действий больше 8 MiB
 @msg	`{ID}`: the reference would be larger than {MAX_BYTES} bytes	`{ID}`: справочник был бы больше {MAX_BYTES} байт
 @msg	the action set file holds more than 1,000 actions	файл набора действий содержит более 1000 действий
-@msg	the action set file needs a later version of Kasheeda	для файла набора действий нужна более новая версия VectorCraft
+@msg	the action set file needs a later version of Kasheeda	для файла набора действий нужна более новая версия Kasheeda
 @msg	an action in the action set file has more than 10,000 steps	в файле набора действий есть действие более чем из 10 000 шагов
 @msg	no such anchor	такой опорной точки нет
 @msg	no such artboard	такой монтажной области нет
@@ -5614,8 +5612,8 @@ liquify-list-end	{0}, {1}	{0} и {1}
 @msg	node {_1} is not text	узел {_1} не является текстом
 @msg	node {_1} is on a locked artboard	узел {_1} находится на заблокированной монтажной области
 @msg	not a DXF drawing	не является чертежом DXF
-@msg	not a Kasheeda file: {0}	не является файлом VectorCraft: {0}
-@msg	not a Kasheeda shortcut set (missing `overrides`)	не является набором сочетаний клавиш VectorCraft (отсутствует `overrides`)
+@msg	not a Kasheeda file: {0}	не является файлом Kasheeda: {0}
+@msg	not a Kasheeda shortcut set (missing `overrides`)	не является набором сочетаний клавиш Kasheeda (отсутствует `overrides`)
 @msg	not a blend	это не переход
 @msg	not a graphic style library (format `{_1}`)	не является библиотекой графических стилей (формат `{_1}`)
 @msg	not a shortcut set: the text doesn't start with a slash name and an opening brace	это не набор сочетаний клавиш: текст не начинается с имени с косой чертой и открывающей фигурной скобки
@@ -5855,7 +5853,7 @@ liquify-list-end	{0}, {1}	{0} и {1}
 @msg	not a preferences file: no `format`	не является файлом настроек: нет `format`
 @msg	not a preferences file: no `version`	не является файлом настроек: нет `version`
 @msg	not a preferences file: no `prefs`	не является файлом настроек: нет `prefs`
-@msg	the file was saved by a newer version of Kasheeda (version {v})	файл сохранён более новой версией VectorCraft (версия {v})
+@msg	the file was saved by a newer version of Kasheeda (version {v})	файл сохранён более новой версией Kasheeda (версия {v})
 @msg	the file holds no preferences	файл не содержит настроек
 @msg	`{key}` names a folder, which preferences files leave out	`{key}` указывает папку, а файлы настроек не содержат папок
 @msg	the file is larger than 1 MB	файл больше 1 МБ
@@ -5973,11 +5971,11 @@ variable-list-end	{0}, {1}	{0} и {1}
 @msg	Sent to {_1}	Отправлено в {_1}
 @msg	{_1} files	{_1} файлов
 @msg	The graphics were lost and have been restarted	Графика была потеряна и перезапущена
-@msg	The graphics processor tried first couldn't show the window, so Kasheeda started again on {summary}	Графический процессор, выбранный первым, не смог показать окно, поэтому VectorCraft запустился снова на {summary}
-@msg	The last start of Kasheeda ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	Прошлый запуск VectorCraft завершился на {name} до появления окна, поэтому VectorCraft запустился на {summary}. Чтобы снова попробовать этот графический процессор, измените Настройки › Производительность › Графический процессор или запустите приложение с заданной переменной WGPU_BACKEND
-@msg	The last start of Kasheeda ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	Прошлый запуск VectorCraft завершился во время перечисления графических процессоров, поэтому VectorCraft запустился на {summary} только с OpenGL. Чтобы снова попробовать другие графические интерфейсы, измените Настройки › Производительность › Графический процессор или запустите приложение с заданной переменной WGPU_BACKEND
-@msg	Loading Kasheeda…	Загрузка VectorCraft…
-@msg	Kasheeda failed to start: {e}	VectorCraft не удалось запустить: {e}
+@msg	The graphics processor tried first couldn't show the window, so Kasheeda started again on {summary}	Графический процессор, выбранный первым, не смог показать окно, поэтому Kasheeda запустился снова на {summary}
+@msg	The last start of Kasheeda ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	Прошлый запуск Kasheeda завершился на {name} до появления окна, поэтому Kasheeda запустился на {summary}. Чтобы снова попробовать этот графический процессор, измените Настройки › Производительность › Графический процессор или запустите приложение с заданной переменной WGPU_BACKEND
+@msg	The last start of Kasheeda ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	Прошлый запуск Kasheeda завершился во время перечисления графических процессоров, поэтому Kasheeda запустился на {summary} только с OpenGL. Чтобы снова попробовать другие графические интерфейсы, измените Настройки › Производительность › Графический процессор или запустите приложение с заданной переменной WGPU_BACKEND
+@msg	Loading Kasheeda…	Загрузка Kasheeda…
+@msg	Kasheeda failed to start: {e}	Kasheeda не удалось запустить: {e}
 @msg	A browser with WebGPU or WebGL2 is required.	Требуется браузер с WebGPU или WebGL2.
 @msg	The graphics were lost and couldn't be restarted.	Графика была потеряна, и её не удалось перезапустить.
 @msg	Your unsaved changes are kept in this browser: reload the page to get them back.	Ваши несохранённые изменения сохраняются в этом браузере: перезагрузите страницу, чтобы вернуть их.
@@ -6011,21 +6009,21 @@ variable-list-end	{0}, {1}	{0} и {1}
 @msg	it has more than {MAX_NODES} objects	в них больше {MAX_NODES} объектов
 @msg	it has no layers	в них нет слоёв
 @msg	it has too many values in a row	в них слишком много значений подряд
-@msg	it has {_1}, which Kasheeda doesn't read from it yet	в них есть {_1}, которые VectorCraft пока не читает
+@msg	it has {_1}, which Kasheeda doesn't read from it yet	в них есть {_1}, которые Kasheeda пока не читает
 @msg	its objects are nested too deeply	объекты в них вложены слишком глубоко
 @msg	its section ending with `%{end}` doesn't end	раздел, заканчивающийся на `%{end}`, не заканчивается
-@msg	brushes Kasheeda can't read yet were left out of the Brushes panel ({_1})	кисти, которые VectorCraft пока не умеет читать, не добавлены в панель «Кисти» ({_1})
+@msg	brushes Kasheeda can't read yet were left out of the Brushes panel ({_1})	кисти, которые Kasheeda пока не умеет читать, не добавлены в панель «Кисти» ({_1})
 @msg	objects with several fills or strokes, variable-width strokes, effects or brushes came in as their drawn look ({_1}): their appearance isn't editable yet	объекты с несколькими заливками или обводками, обводками переменной ширины, эффектами или кистями импортированы в нарисованном виде ({_1}): их оформление пока нельзя редактировать
 @msg	the name `{name}` isn't UTF-8 and was read as {label}: if it looks wrong, open the file with another legacyNameEncoding	имя `{name}` не в UTF-8 и прочитано как {label}: если оно выглядит неверно, откройте файл с другим legacyNameEncoding
 @msg	the name `{name}` isn't UTF-8, and parts of it aren't valid {label} either: open the file with another legacyNameEncoding	имя `{name}` не в UTF-8, и его части недопустимы и в {label}: откройте файл с другим legacyNameEncoding
 @msg	more names that aren't UTF-8 were read as {label} ({count})	другие имена не в UTF-8 прочитаны как {label} ({count})
 @msg	gradient “{name}” isn't defined in the file: a plain colour stands in for it	градиент «{name}» не определён в файле: вместо него используется сплошной цвет
-@msg	an image Kasheeda can't read was left out	изображение, которое VectorCraft не может прочитать, пропущено
+@msg	an image Kasheeda can't read was left out	изображение, которое Kasheeda не может прочитать, пропущено
 @msg	graphs come in as plain art, without their data or settings	диаграммы импортируются как обычная графика, без их данных и настроек
 @msg	an image whose data is cut short was left out	изображение с обрезанными данными пропущено
 @msg	an embedded image of {_1} × {_2} pixels was reduced to {_3} × {_4} pixels to keep the layers	встроенное изображение {_1} × {_2} пикселей уменьшено до {_3} × {_4} пикселей, чтобы сохранить слои
 @msg	linked pictures show the low-resolution preview saved in the file until their files are found: relink them in the Links panel	связанные изображения показываются как сохранённый в файле просмотр низкого разрешения, пока их файлы не найдены: восстановите связи на панели «Связи»
-@msg	linked type areas past Kasheeda's limits were left out	связанные текстовые области за пределами ограничений VectorCraft пропущены
+@msg	linked type areas past Kasheeda's limits were left out	связанные текстовые области за пределами ограничений Kasheeda пропущены
 @msg	the Line Breaking setting of legacy type was left out	настройка разрыва строк текста старого формата пропущена
 @msg	the Japanese layout rules of legacy type were left out	японские правила вёрстки текста старого формата пропущены
 @msg	type that changes writing direction inside a text object opens in the direction of its first character	текст, меняющий направление письма внутри текстового объекта, открывается в направлении своего первого символа
@@ -6036,13 +6034,13 @@ variable-list-end	{0}, {1}	{0} и {1}
 @msg	this file was saved without PDF compatibility, and its editing data can't be read ({why})	этот файл сохранён без совместимости с PDF, и его данные редактирования не удаётся прочитать ({why})
 @msg	the PDF part couldn't be read ({_1}): the file opened from its editing data	не удалось прочитать PDF-часть ({_1}): файл открыт из его данных для редактирования
 @msg	No fonts are missing in this document	В этом документе нет отсутствующих шрифтов
-@msg	Kasheeda doesn't search other apps' or the system's folders: {path}	VectorCraft не ищет в папках других приложений и системы: {path}
-@msg	Kasheeda doesn't search the Shared or Public folder in Users: {path}	VectorCraft не ищет в папках Shared и Public внутри Users: {path}
+@msg	Kasheeda doesn't search other apps' or the system's folders: {path}	Kasheeda не ищет в папках других приложений и системы: {path}
+@msg	Kasheeda doesn't search the Shared or Public folder in Users: {path}	Kasheeda не ищет в папках Shared и Public внутри Users: {path}
 @msg	{path} is not a folder	{path} не является папкой
 @msg	the search couldn't start: try again in a moment	не удалось начать поиск: повторите попытку чуть позже
 @msg	searching a folder isn't available on the web	поиск в папке недоступен в веб-версии
 @msg	every search thread stopped on an internal error (please report this bug)	все потоки поиска остановились из-за внутренней ошибки (сообщите об этой ошибке)
-@msg	Kasheeda's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	Папка Fonts VectorCraft здесь не задана: её задают настольное приложение и vectorcraft-cli
+@msg	Kasheeda's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	Папка Fonts Kasheeda здесь не задана: её задают настольное приложение и vectorcraft-cli
 @msg	choose the font files to add	выберите файлы шрифтов для добавления
 @msg	not a file	не файл
 @msg	not a font file	не файл шрифта
@@ -6058,7 +6056,7 @@ variable-list-end	{0}, {1}	{0} и {1}
 
 # The macOS menu bar (native_menu): the app and Window menus' system items, Settings pages.
 	Services	Службы
-	Hide Kasheeda	Скрыть VectorCraft
+	Hide Kasheeda	Скрыть Kasheeda
 	Zoom	Масштаб
 	Bring All to Front	Все окна на передний план
 	Settings	Настройки
@@ -6066,7 +6064,7 @@ variable-list-end	{0}, {1}	{0} и {1}
 	On: one locked object showing the document, updated when it changes.	Вкл.: один заблокированный объект, показывающий документ и обновляемый при его изменении.
 	Off: an editable copy of its art, embedded in this document.	Выкл.: редактируемая копия его рисунка, внедрённая в этот документ.
 	Images: link to the file instead of only embedding it.	Изображения: связывать с файлом вместо простого внедрения.
-	Kasheeda documents: one locked object, updated when the file changes.	Документы VectorCraft: один заблокированный объект, обновляемый при изменении файла.
+	Kasheeda documents: one locked object, updated when the file changes.	Документы Kasheeda: один заблокированный объект, обновляемый при изменении файла.
 	A file dialog is open: choose there first	Открыто окно выбора файла: сначала сделайте выбор в нём
 	The document was closed while its file dialog was open	Документ был закрыт, пока было открыто его окно выбора файла
 	The dialog was closed before its file dialog answered	Диалоговое окно было закрыто до того, как ответило его окно выбора файла
@@ -6128,11 +6126,11 @@ variable-list-end	{0}, {1}	{0} и {1}
 @msg	the HEIC or HEIF file can't be read	не удается прочитать файл HEIC или HEIF
 @msg	the HEIC or HEIF file holds a kind of image that can't be read	файл HEIC или HEIF содержит изображение такого типа, которое не удается прочитать
 @msg	HEIC and HEIF images can't be opened in this build	изображения HEIC и HEIF нельзя открыть в этой сборке
-@msg	CDR {version} drawings can't be opened: Kasheeda reads versions 1 to 27	не удается открыть рисунки CDR {version}: VectorCraft читает версии с 1 по 27
+@msg	CDR {version} drawings can't be opened: Kasheeda reads versions 1 to 27	не удается открыть рисунки CDR {version}: Kasheeda читает версии с 1 по 27
 @msg	this CDR drawing can't be read ({why})	не удается прочитать этот рисунок CDR ({why})
-@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects Kasheeda doesn't read yet were left out	текст, растровые изображения, перетекания, контуры, мазки кисти и другие объекты CDR, которые VectorCraft пока не читает, были пропущены
+@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects Kasheeda doesn't read yet were left out	текст, растровые изображения, перетекания, контуры, мазки кисти и другие объекты CDR, которые Kasheeda пока не читает, были пропущены
 @msg	CDR fountain, pattern, texture and PostScript fills were left out	градиентные, узорные, текстурные и PostScript-заливки CDR были пропущены
-@msg	colors in CDR color models Kasheeda doesn't read were opened as black	цвета в цветовых моделях CDR, которые VectorCraft не читает, открыты как черные
+@msg	colors in CDR color models Kasheeda doesn't read were opened as black	цвета в цветовых моделях CDR, которые Kasheeda не читает, открыты как черные
 @msg	CDR library colors that the drawing stores only by number were opened as black spot colors	библиотечные цвета CDR, которые рисунок хранит только по номеру, открыты как черные плашечные цвета
 @msg	CDR outline arrowheads were left out	наконечники стрелок абрисов CDR были пропущены
 @msg	CDR envelopes were not applied, and the shapes under them keep their outlines	оболочки CDR не были применены, и фигуры под ними сохраняют свои контуры
@@ -6141,9 +6139,9 @@ variable-list-end	{0}, {1}	{0} и {1}
 @msg	damaged parts of the drawing were left out	поврежденные части рисунка были пропущены
 @msg	CDR pages longer than 163,830 pt were opened at that length, and art near their edges lies outside the artboard	страницы CDR длиннее 163 830 pt открыты с этой длиной, и графика у их краев находится за пределами монтажной области
 @msg	this CMX file can't be read ({why})	не удается прочитать этот файл CMX ({why})
-@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects Kasheeda doesn't read yet were left out	текст, изображения, прямоугольники, эллипсы, обтравочные контуры и другие объекты CMX, которые VectorCraft пока не читает, были пропущены
+@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects Kasheeda doesn't read yet were left out	текст, изображения, прямоугольники, эллипсы, обтравочные контуры и другие объекты CMX, которые Kasheeda пока не читает, были пропущены
 @msg	CMX fills other than uniform colors were left out	заливки CMX, кроме однородных цветов, были пропущены
-@msg	colors in CMX color models Kasheeda doesn't read were opened as black	цвета в цветовых моделях CMX, которые VectorCraft не читает, открыты как черные
+@msg	colors in CMX color models Kasheeda doesn't read were opened as black	цвета в цветовых моделях CMX, которые Kasheeda не читает, открыты как черные
 @msg	CMX library colors that the file stores only by number were opened as black spot colors	библиотечные цвета CMX, которые файл хранит только по номеру, открыты как черные плашечные цвета
 @msg	CMX outline arrowheads were left out	наконечники стрелок абрисов CMX были пропущены
 @msg	CMX lenses were not applied	линзы CMX не были применены
@@ -6173,9 +6171,9 @@ variable-list-end	{0}, {1}	{0} и {1}
 @msg	{n} layers were left out (hidden layers and the layers clipped to them)	пропущено слоёв: {n} (скрытые слои и обрезанные по ним слои)
 @msg	1 layer clipped to a fill layer that wasn't drawn was left out	1 слой, обрезанный по неотрисованному слою-заливке, пропущен
 @msg	{n} layers clipped to fill layers that weren't drawn were left out	пропущено слоёв, обрезанных по неотрисованным слоям-заливкам: {n}
-@msg	layers in blend modes Kasheeda doesn't have ({modes}) were merged with the layers below them	слои в режимах наложения, которых нет в VectorCraft ({modes}), сведены со слоями под ними
-@msg	1 layer in blend modes Kasheeda doesn't have came in as Normal: the merge needs more memory than allowed	1 слой в режиме наложения, которого нет в VectorCraft, импортирован как Обычный: для сведения нужно больше памяти, чем разрешено
-@msg	{n} layers in blend modes Kasheeda doesn't have came in as Normal: the merge needs more memory than allowed	слоёв в режимах наложения, которых нет в VectorCraft, импортировано как Обычный: {n}; для сведения нужно больше памяти, чем разрешено
+@msg	layers in blend modes Kasheeda doesn't have ({modes}) were merged with the layers below them	слои в режимах наложения, которых нет в Kasheeda ({modes}), сведены со слоями под ними
+@msg	1 layer in blend modes Kasheeda doesn't have came in as Normal: the merge needs more memory than allowed	1 слой в режиме наложения, которого нет в Kasheeda, импортирован как Обычный: для сведения нужно больше памяти, чем разрешено
+@msg	{n} layers in blend modes Kasheeda doesn't have came in as Normal: the merge needs more memory than allowed	слоёв в режимах наложения, которых нет в Kasheeda, импортировано как Обычный: {n}; для сведения нужно больше памяти, чем разрешено
 @msg	1 layer clipped to the layer below came in unclipped: the merge needs more memory than allowed	1 слой, обрезанный по нижнему слою, импортирован без обрезки: для сведения нужно больше памяти, чем разрешено
 @msg	{n} layers clipped to the layer below came in unclipped: the merge needs more memory than allowed	слоёв, обрезанных по нижнему слою и импортированных без обрезки: {n}; для сведения нужно больше памяти, чем разрешено
 @msg	hiddenLayers applies to a PSD file placed with layers: true	hiddenLayers относится к PSD-файлу, помещаемому с layers: true
@@ -6286,10 +6284,10 @@ variable-list-end	{0}, {1}	{0} и {1}
 	Bottom Right	Снизу справа
 	Edge	Край
 	System Title Bar	Системная строка заголовка
-	Kasheeda Title Bar on Every Desktop	Строка заголовка VectorCraft на любом рабочем столе
+	Kasheeda Title Bar on Every Desktop	Строка заголовка Kasheeda на любом рабочем столе
 	The VECTORCRAFT_TITLEBAR environment variable chooses the title bar while it is set.	Пока переменная среды VECTORCRAFT_TITLEBAR задана, строку заголовка выбирает она.
 	System Title Bar takes precedence over this option while it is on.	Пока включена «Системная строка заголовка», она имеет приоритет над этим параметром.
-	This desktop draws the window's title bar with this option on or off while Kasheeda Title Bar on Every Desktop is off.	Пока «Строка заголовка VectorCraft на любом рабочем столе» выключена, этот рабочий стол рисует строку заголовка окна независимо от того, включён ли этот параметр.
+	This desktop draws the window's title bar with this option on or off while Kasheeda Title Bar on Every Desktop is off.	Пока «Строка заголовка Kasheeda на любом рабочем столе» выключена, этот рабочий стол рисует строку заголовка окна независимо от того, включён ли этот параметр.
 	Value Axis	Ось значений
 	On Left Side	Слева
 	On Right Side	Справа
@@ -6450,7 +6448,7 @@ lighting	Light	Свет
 	Edge Intensity	Интенсивность краёв
 	Posterization	Постеризация
 	Highlight Area	Область светов
-@msg	the compressed file unpacks to more than Kasheeda reads ({_1} MB of document, {_2} MB per image)	сжатый файл распаковывается в объём больше, чем читает VectorCraft ({_1} МБ документа, {_2} МБ на изображение)
+@msg	the compressed file unpacks to more than Kasheeda reads ({_1} MB of document, {_2} MB per image)	сжатый файл распаковывается в объём больше, чем читает Kasheeda ({_1} МБ документа, {_2} МБ на изображение)
 @msg	the document is too large to save compressed ({0}): save it with Use Compression off	документ слишком велик для сохранения со сжатием ({0}): сохраните его с выключенным параметром «Использовать сжатие»
 @msg	the file stopped being read (please report this bug)	чтение файла прервалось (пожалуйста, сообщите об этой ошибке)
 	Concentric Dividers:	Концентрические разделители:
@@ -6600,7 +6598,7 @@ lighting	Light	Свет
 @msg	EPS doesn't take it (see document.formats)	EPS его не принимает (см. document.formats)
 @msg	DXF doesn't take it (see document.formats)	DXF его не принимает (см. document.formats)
 @msg	{name} must be {range} (got {v})	{name} должен быть {range} (получено {v})
-@msg	The graphics processor tried first couldn't show the window, so Kasheeda started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	Графический процессор, выбранный первым, не смог показать окно, поэтому VectorCraft запустился снова на {summary} (Настройки › Производительность › Графический процессор › Автоматически использует тот, к которому подключён дисплей)
+@msg	The graphics processor tried first couldn't show the window, so Kasheeda started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	Графический процессор, выбранный первым, не смог показать окно, поэтому Kasheeda запустился снова на {summary} (Настройки › Производительность › Графический процессор › Автоматически использует тот, к которому подключён дисплей)
 @msg	Sent “{title}” to {to}	“{title}” отправлено: {to}
 @msg	Sent “{title}” to {to}. The spooler replied: {note}	“{title}” отправлено: {to}. Ответ очереди печати: {note}
 @msg	the default printer	принтер по умолчанию
@@ -7909,7 +7907,7 @@ arrowhead	Target	Мишень
 	Inserting, deleting and rotating pages	Вставка, удаление и поворот страниц
 	Joins:	Соединения:
 	Justify	Выравнивание по ширине
-	Keeps the document editable: Kasheeda reopens the PDF with nothing lost. For files you'll edit again.	Документ остается редактируемым: VectorCraft откроет PDF снова без потерь. Для файлов, которые вы будете править.
+	Keeps the document editable: Kasheeda reopens the PDF with nothing lost. For files you'll edit again.	Документ остается редактируемым: Kasheeda откроет PDF снова без потерь. Для файлов, которые вы будете править.
 	Keyboard Shortcuts	Сочетания клавиш
 	Kite	Воздушный змей
 	Lab Spot Colors	Плашечные цвета Lab
@@ -8049,12 +8047,12 @@ arrowhead	Target	Мишень
 	Up (right reading)	Вверх (прямое чтение)
 	Use Default	По умолчанию
 	Variation	Вариант
-	Kasheeda Default	VectorCraft по умолчанию
-	Kasheeda Defaults	Стандартные VectorCraft
-	Kasheeda Generic CMYK (SWOP-like)	Общий CMYK VectorCraft (как SWOP)
-	Kasheeda Coated CMYK (FOGRA51)	CMYK VectorCraft для мелованной бумаги (FOGRA51)
-	Kasheeda Uncoated CMYK (FOGRA52)	CMYK VectorCraft для немелованной бумаги (FOGRA52)
-	Kasheeda Swatches (.vcswatches)	Образцы VectorCraft (.vcswatches)
+	Kasheeda Default	Kasheeda по умолчанию
+	Kasheeda Defaults	Стандартные Kasheeda
+	Kasheeda Generic CMYK (SWOP-like)	Общий CMYK Kasheeda (как SWOP)
+	Kasheeda Coated CMYK (FOGRA51)	CMYK Kasheeda для мелованной бумаги (FOGRA51)
+	Kasheeda Uncoated CMYK (FOGRA52)	CMYK Kasheeda для немелованной бумаги (FOGRA52)
+	Kasheeda Swatches (.vcswatches)	Образцы Kasheeda (.vcswatches)
 	Vertical Align	Вертикальное выравнивание
 	Vertical Area Type	Вертикальный текст в области
 	Vertical Type	Вертикальный текст
@@ -8633,7 +8631,7 @@ breakText	Glyphs	Глифы
 	Assamese	Ассамский
 	Konkani	Конкани
 	Sindhi	Синдхи
-	Kasheeda {release} and later (version {n})	VectorCraft {release} и новее (версия {n})
+	Kasheeda {release} and later (version {n})	Kasheeda {release} и новее (версия {n})
 # Document Tools add-on: Export All Open Documents (#4920).
 	Export All Open Documents as PDF	Экспортировать все открытые документы в PDF
 	Export All Open Documents as SVG	Экспортировать все открытые документы в SVG
@@ -8716,7 +8714,7 @@ breakText	Glyphs	Глифы
 	Color Table (4 colors)	Таблица цветов (4 цвета)
 	Create PDF layers from top-level layers	Создавать PDF-слои из слоёв верхнего уровня
 	Current Colors (0)	Текущие цвета (0)
-	Differences from Kasheeda Default:	Отличия от значений VectorCraft по умолчанию:
+	Differences from Kasheeda Default:	Отличия от значений Kasheeda по умолчанию:
 	Differences from [Default]:	Отличия от [По умолчанию]:
 	Dimension Lines	Размерные линии
 	Dimension Text	Размерный текст
@@ -8748,7 +8746,7 @@ breakText	Glyphs	Глифы
 	PDF/X-1a:2001	PDF/X-1a:2001
 	PDF/X-3:2002	PDF/X-3:2002
 	PDF/X-4:2010	PDF/X-4:2010
-	Part of ArtCraft. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Icons: Lucide (ISC) + Kasheeda.	Часть ArtCraft. MIT OR Apache-2.0. Шрифты: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Значки: Lucide (ISC) + VectorCraft.
+	Part of ArtCraft. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Icons: Lucide (ISC) + Kasheeda.	Часть ArtCraft. MIT OR Apache-2.0. Шрифты: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Значки: Lucide (ISC) + Kasheeda.
 	Phone 375×812	Телефон 375×812
 	Photo Low Fidelity	Фото (низкое качество)
 	Preparing the image…	Подготовка изображения…
@@ -8781,7 +8779,7 @@ breakText	Glyphs	Глифы
 	Tracing the colors…	Трассировка цветов…
 	UTF-16 (Unicode)	UTF-16 (Unicode)
 	Units & Scale	Единицы и масштаб
-	Kasheeda Updates	Обновления VectorCraft
+	Kasheeda Updates	Обновления Kasheeda
 	Video 1920×1080	Видео 1920×1080
 	Video 3840×2160	Видео 3840×2160
 	Web 1280×720	Веб 1280×720
@@ -8795,7 +8793,7 @@ breakText	Glyphs	Глифы
 	[PDF/X-3:2002]	[PDF/X-3:2002]
 	[PDF/X-4:2010]	[PDF/X-4:2010]
 	[Smallest File Size]	[Минимальный размер файла]
-	[Kasheeda Default]	[Значения VectorCraft по умолчанию]
+	[Kasheeda Default]	[Значения Kasheeda по умолчанию]
 	sRGB IEC61966-2.1	sRGB IEC61966-2.1
 @id	file.close	Закрыть файл
 @id	pathfinder.add	Объединить
@@ -8918,21 +8916,21 @@ shape	Open	Открытый
 # Copy Troubleshooting Info
 	Copy Troubleshooting Info	Копировать сведения для устранения неполадок
 @msg	Copied the troubleshooting info	Сведения для устранения неполадок скопированы
-@msg	The last session of Kasheeda stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	Последний сеанс VectorCraft перестал отвечать перед закрытием. Справка › Копировать сведения для устранения неполадок копирует подробности для отчёта об ошибке
+@msg	The last session of Kasheeda stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	Последний сеанс Kasheeda перестал отвечать перед закрытием. Справка › Копировать сведения для устранения неполадок копирует подробности для отчёта об ошибке
 
 # Safe Mode
 	Safe Mode…	Безопасный режим…
 	Safe Mode	Безопасный режим
 	Help › Safe Mode…	Справка › Безопасный режим…
 	Enable on Re-launch	Включить при следующем запуске
-	The last launch of Kasheeda stopped while the plug-in {name} was loading. It may not be what stopped it.	Последний запуск VectorCraft остановился во время загрузки модуля {name}. Возможно, причина не в нём.
+	The last launch of Kasheeda stopped while the plug-in {name} was loading. It may not be what stopped it.	Последний запуск Kasheeda остановился во время загрузки модуля {name}. Возможно, причина не в нём.
 	Disable and Continue	Отключить и продолжить
 	Start Normally	Запустить в обычном режиме
 	Start in Safe Mode	Запустить в безопасном режиме
-	Kasheeda is in Safe Mode: no plug-ins load or run until it starts normally.	VectorCraft работает в безопасном режиме: модули не загружаются и не выполняются, пока программа не будет запущена в обычном режиме.
+	Kasheeda is in Safe Mode: no plug-ins load or run until it starts normally.	Kasheeda работает в безопасном режиме: модули не загружаются и не выполняются, пока программа не будет запущена в обычном режиме.
 	Disabled plug-ins	Отключённые модули
 	No plug-ins are disabled.	Нет отключённых модулей.
-@msg	Safe Mode is on: plug-ins don't load or run until Kasheeda starts normally	Безопасный режим включён: модули не загружаются и не выполняются, пока VectorCraft не будет запущен в обычном режиме
+@msg	Safe Mode is on: plug-ins don't load or run until Kasheeda starts normally	Безопасный режим включён: модули не загружаются и не выполняются, пока Kasheeda не будет запущен в обычном режиме
 @msg	give `id` or `file` (see plugin.safeMode)	укажите `id` или `file` (см. plugin.safeMode)
 @msg	that plug-in isn't disabled (see plugin.safeMode)	этот модуль не отключён (см. plugin.safeMode)
 @msg	Couldn't save the disabled plug-ins for the next launch	Не удалось сохранить отключённые модули для следующего запуска
@@ -9097,7 +9095,7 @@ shape	Open	Открытый
 @msg	JSON.stringify cannot write a structure that contains itself	JSON.stringify не может записать структуру, которая содержит саму себя
 @msg	Join: a subpath went missing	Соединить: вложенный контур пропал
 @msg	Line Gap must be a number	Интервал между строками должен быть числом
-@msg	Lock Workspace is not available in Kasheeda	Закрепление рабочей среды недоступно в VectorCraft
+@msg	Lock Workspace is not available in Kasheeda	Закрепление рабочей среды недоступно в Kasheeda
 @msg	Move Panel to New Window is not available: floating panels stay in the main window	Перемещение панели в новое окно недоступно: плавающие панели остаются в главном окне
 @msg	Namespace.prototype.toString needs a Namespace	для Namespace.prototype.toString нужен Namespace
 @msg	New Document profiles need the preferences folder, which this run doesn't have	Профилям нового документа нужна папка настроек, которой нет у этого запуска
@@ -9365,7 +9363,7 @@ shape	Open	Открытый
 @msg	`{base}` is not in the DCS file's folder	`{base}` нет в папке файла DCS
 @msg	`{file}` has no art to place	в `{file}` нет графики для помещения
 @msg	`{file}` is over {_1} MB	`{file}` больше {_1} МБ
-@msg	`{f}` belongs to a Kasheeda that is running	`{f}` принадлежит запущенному экземпляру VectorCraft
+@msg	`{f}` belongs to a Kasheeda that is running	`{f}` принадлежит запущенному экземпляру Kasheeda
 @msg	`{f}` is the copy of a document open now	`{f}` — копия документа, открытого сейчас
 @msg	`{id}` is no writable format (see document.formats)	`{id}` не является форматом для записи (см. document.formats)
 @msg	`{id}` isn't a loaded library	`{id}` не является загруженной библиотекой
@@ -9635,8 +9633,8 @@ shape	Open	Открытый
 @msg	can't linearise the PDF: {why}	невозможно линеаризовать PDF: {why}
 @msg	can't open `{_1}`: {_2}	невозможно открыть `{_1}`: {_2}
 @msg	can't open `{_1}`: {e}	невозможно открыть `{_1}`: {e}
-@msg	can't open `{name}`: not a format Kasheeda reads (see document.formats)	невозможно открыть `{name}`: VectorCraft не читает этот формат (см. document.formats)
-@msg	can't place `{name}`: not a format Kasheeda reads (see document.formats)	невозможно поместить `{name}`: VectorCraft не читает этот формат (см. document.formats)
+@msg	can't open `{name}`: not a format Kasheeda reads (see document.formats)	невозможно открыть `{name}`: Kasheeda не читает этот формат (см. document.formats)
+@msg	can't place `{name}`: not a format Kasheeda reads (see document.formats)	невозможно поместить `{name}`: Kasheeda не читает этот формат (см. document.formats)
 @msg	can't read back the written PDF: {e}	невозможно прочитать записанный PDF: {e}
 @msg	can't read this Word document: {why}	невозможно прочитать этот документ Word: {why}
 @msg	can't write .{e} images: use .png, .jpg, .gif, .webp, .tif or .bmp	невозможно записать изображения .{e}: используйте .png, .jpg, .gif, .webp, .tif или .bmp
@@ -10169,7 +10167,7 @@ shape	Open	Открытый
 @msg	not a stored or deflated central record	центральная запись не сохранена без сжатия и не сжата методом deflate
 @msg	not a valid SVGZ file: {e}	недопустимый файл SVGZ: {e}
 @msg	not an action set: the text doesn't start with /version and a number	не набор действий: текст не начинается с /version и числа
-@msg	not an image Kasheeda reads (see document.formats)	не изображение, которое читает VectorCraft (см. document.formats)
+@msg	not an image Kasheeda reads (see document.formats)	не изображение, которое читает Kasheeda (см. document.formats)
 @msg	not area type (text in a frame) outside perspective	не текст в области (текст в рамке) вне перспективы
 @msg	not editing an opacity mask	непрозрачная маска не редактируется
 @msg	not type on a path outside perspective	не текст по контуру вне перспективы
@@ -10444,8 +10442,8 @@ shape	Open	Открытый
 @msg	the Word document has too much text to place as type (at most {_1} MB)	в документе Word слишком много текста, чтобы поместить его как текст (не более {_1} МБ)
 @msg	the Word document is encrypted or protected with a password; save it without one to place it	документ Word зашифрован или защищён паролем; сохраните его без пароля, чтобы поместить
 @msg	the Word document is too large to place (its {name} stream holds more than {_1} MB)	документ Word слишком велик для помещения (его поток {name} содержит больше {_1} МБ)
-@msg	the Word document was last saved with fast save, which Kasheeda doesn't read; save it again with fast save turned off	документ Word последний раз сохранён с быстрым сохранением, которое VectorCraft не читает; сохраните его снова, отключив быстрое сохранение
-@msg	the Word document was saved by Word 6.0 or Word 95, which Kasheeda doesn't read; save it as a Word 97-2003 document	документ Word сохранён в Word 6.0 или Word 95, а этот формат VectorCraft не читает; сохраните его как документ Word 97-2003
+@msg	the Word document was last saved with fast save, which Kasheeda doesn't read; save it again with fast save turned off	документ Word последний раз сохранён с быстрым сохранением, которое Kasheeda не читает; сохраните его снова, отключив быстрое сохранение
+@msg	the Word document was saved by Word 6.0 or Word 95, which Kasheeda doesn't read; save it as a Word 97-2003 document	документ Word сохранён в Word 6.0 или Word 95, а этот формат Kasheeda не читает; сохраните его как документ Word 97-2003
 @msg	the Word document's text is made of more than {MAX_PIECES} pieces, too many to place	текст документа Word состоит более чем из {MAX_PIECES} частей, это слишком много для помещения
 @msg	the XML operation needs an XML or XMLList value	для операции XML нужно значение XML или XMLList
 @msg	the XPath expression does not evaluate to a node-set	выражение XPath не даёт набор узлов
@@ -10901,7 +10899,7 @@ shape	Open	Открытый
 @msg	The 3D shadow is too complex; turn Shadows off or simplify the art	3D-тень слишком сложна; отключите «Тени» или упростите графику
 @msg	The shape contains invalid coordinates	Фигура содержит недопустимые координаты
 @msg	Too many Revolve faces for visibility evaluation	Слишком много граней вращения для расчёта видимости
-@msg	Kasheeda reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	VectorCraft читает из файла обмена образцами не более {ASE_MAX_ENTRIES} цветов и групп, а в этой библиотеке их {entries}
+@msg	Kasheeda reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	Kasheeda читает из файла обмена образцами не более {ASE_MAX_ENTRIES} цветов и групп, а в этой библиотеке их {entries}
 @msg	WebP encoding failed: {e}	Ошибка кодирования WebP: {e}
 @msg	WebP encoding failed: the image is too large for lossy WebP: lower the resolution or choose Lossless	Ошибка кодирования WebP: изображение слишком велико для WebP с потерями: уменьшите разрешение или выберите «Без потерь»
 @msg	[{j}] `{_1}`: {why}	[{j}] `{_1}`: {why}
