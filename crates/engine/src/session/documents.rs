@@ -336,12 +336,23 @@ impl Session {
 
     /// The name [`Session::next_untitled`] gives next (New Document's Name field).
     pub fn peek_untitled(&self) -> String {
-        format!("Untitled-{}", self.untitled_counter + 1)
+        self.untitled_name(self.untitled_counter + 1)
     }
 
     pub fn next_untitled(&mut self) -> String {
         self.untitled_counter += 1;
-        format!("Untitled-{}", self.untitled_counter)
+        self.untitled_name(self.untitled_counter)
+    }
+
+    /// An untitled document's name in the interface's language: `Untitled-1`, or in Arabic
+    /// `بدون عنوان-١`, the number in the digits that language writes.
+    fn untitled_name(&self, n: u32) -> String {
+        let lang = self.ui_language.as_deref().unwrap_or(&self.prefs.interface_language);
+        if lang.to_ascii_lowercase().starts_with("ar") {
+            format!("بدون عنوان-{}", arabic_digits(n))
+        } else {
+            format!("Untitled-{n}")
+        }
     }
 
     /// Text layout bounds are a cache (not saved): compute them after its fonts are registered, or
@@ -652,4 +663,9 @@ fn each_text_where(n: &mut Arc<Node>, pick: &mut dyn FnMut(&TextObject) -> bool,
     for c in n.children_mut().into_iter().flatten() {
         each_text_where(c, pick, act);
     }
+}
+
+/// `n` in Arabic-Indic digits (٠١٢٣٤٥٦٧٨٩), as the Arabic interface writes numbers in a name.
+fn arabic_digits(n: u32) -> String {
+    n.to_string().chars().map(|c| char::from_u32('٠' as u32 + (c as u32 - '0' as u32)).unwrap_or(c)).collect()
 }
