@@ -470,7 +470,8 @@ fn show_rail(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, m
     if own_bar {
         rail = rail.tear_off();
         if !tools_panel {
-            rail = rail.edit_toolbar(tl!("Edit Toolbar"));
+            // KASHEEDA: the comp's bottom button names the drawer and how many tools it holds.
+            rail = rail.edit_toolbar(format!("{} \u{00b7} {}", tl!("All Tools"), vectorcraft_tools::catalog::all_tools().count()));
         }
     }
     if editing(app, &owner) {
