@@ -131,8 +131,8 @@ mod tests {
         assert_eq!(spec.app_id, "vectorcraft");
         assert_eq!(spec.display_name, "Kasheeda");
         assert_eq!(spec.stable_dir_names, &STABLE_DIR_NAMES);
-        assert_eq!(spec.stable_package_id, "ai.storyteller.vectorcraft");
-        assert_eq!(spec.nightly_package_id, "ai.storyteller.vectorcraft.nightly");
+        assert_eq!(spec.stable_package_id, "ai.storyteller.kasheeda");
+        assert_eq!(spec.nightly_package_id, "ai.storyteller.kasheeda.nightly");
         assert_eq!(spec.profile_root_env, None);
         assert_eq!(spec.forbidden_env_vars, &FORBIDDEN_ENV_VARS);
         assert_eq!(spec.portable_markers, &PORTABLE_MARKERS);

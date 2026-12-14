@@ -41,7 +41,7 @@ pub const CLSID_VALUE: u128 = 0x1971_f5da_d761_4655_ab25_6b38_25bd_1748;
 /// `IThumbnailProvider` (<https://learn.microsoft.com/windows/win32/shell/thumbnail-providers>).
 pub const THUMBNAIL_SHELL_EX: &str = "{e357fccd-a995-4576-b01f-234630154e96}";
 /// The extensions the handler is registered for: documents, documents under their former
-/// extension, and templates (the globs of `packaging/linux/ai.storyteller.vectorcraft.mime.xml`).
+/// extension, and templates (the globs of `packaging/linux/ai.storyteller.kasheeda.mime.xml`).
 pub const EXTENSIONS: &[&str] = &[".kashida", ".kashtemplate", ".vectorcraft", ".drawcraft", ".vctemplate"];
 /// The description in the class key.
 pub const DESCRIPTION: &str = "Kasheeda document thumbnail handler";

@@ -2,7 +2,7 @@ use std::path::Path;
 
 use super::*;
 
-const MIME: &str = include_str!("../../../packaging/linux/ai.storyteller.vectorcraft.mime.xml");
+const MIME: &str = include_str!("../../../packaging/linux/ai.storyteller.kasheeda.mime.xml");
 
 /// A PNG of `width`×`height` pixels with `data` as its samples.
 fn png_of(width: u32, height: u32, color: png::ColorType, data: &[u8]) -> Vec<u8> {
