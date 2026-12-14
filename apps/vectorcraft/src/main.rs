@@ -149,14 +149,15 @@ fn restore_main_window(window: &winit::window::Window, store: &Store, legacy: Op
     }
 }
 
-/// The window, Dock, taskbar and app-switcher icon (`assets/app-icon/`, see its README). macOS gets
-/// the version with Apple's transparent margin; elsewhere the full-bleed tile. The app ID matches
+/// The window, Dock, taskbar and app-switcher icon: Kasheeda's own mark on its orange tile
+/// (`assets/app-icon/kasheeda-256.png`, drawn from the icon Mohammed drew). macOS keeps the version
+/// with Apple's transparent margin. The app ID matches
 /// `packaging/linux/ai.storyteller.vectorcraft.desktop` so Wayland docks find the launcher icon.
 fn app_icon() -> egui::IconData {
     #[cfg(target_os = "macos")]
     let png: &[u8] = include_bytes!("../../../assets/app-icon/vectorcraft-macos-512.png");
     #[cfg(not(target_os = "macos"))]
-    let png: &[u8] = include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/ai.storyteller.vectorcraft.png");
+    let png: &[u8] = include_bytes!("../../../assets/app-icon/kasheeda-256.png");
     eframe::icon_data::from_png_bytes(png).unwrap_or_default()
 }
 

@@ -5,12 +5,12 @@
 //! shortcuts, the command palette ([`palette`], Help › Search Commands…) and the control channel ([`control`]).
 #![forbid(unsafe_code)]
 
-/// VectorCraft as craft-update knows it, with its 128 px icon and accent colour: the update
-/// prompt shows both, and an AppImage's menu entry gets the icon.
+/// Kasheeda as craft-update knows it, with its 128 px icon and accent colour: the update prompt
+/// shows both, and an AppImage's menu entry gets the icon.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {
-    icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.vectorcraft.png")),
-    accent: Some([0xe8, 0x57, 0x3f]),
+    icon_png: Some(include_bytes!("../../../assets/app-icon/kasheeda-128.png")),
+    accent: Some([0xff, 0x5c, 0x33]),
     ..craft::update::suite::VECTORCRAFT
 };
 
