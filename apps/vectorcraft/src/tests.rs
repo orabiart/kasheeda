@@ -185,6 +185,7 @@ const LINUX_TYPES: &[(&str, &str)] = &[
     ("tif", "image/tiff"),
     ("tiff", "image/tiff"),
     ("bmp", "image/bmp"),
+    ("katemp", "application/x-kashida-template"),
     ("kashtemplate", "application/x-kashida-template"),
     ("dxf", "image/vnd.dxf"),
     ("emf", "image/emf"),
