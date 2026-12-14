@@ -431,6 +431,8 @@ pub(crate) fn icon_face(cx: &StyleCx<'_>) -> IconFace {
         ActiveLook::Accent => on_parts(cx),
         ActiveLook::Pressed => filled_parts(cx, cx.tokens.color.state.pressed),
         ActiveLook::Control => filled_parts(cx, cx.tokens.color.surface.control),
+        // KASHEEDA: a solid accent tile with the strong ink.
+        ActiveLook::SolidAccent => crate::buttons::kasheeda::on_parts(cx),
     };
     let off = cx.variant_look();
     let (icon, text) = (&cx.tokens.size.icon, &cx.tokens.color.text);

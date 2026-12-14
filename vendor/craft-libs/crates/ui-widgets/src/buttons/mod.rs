@@ -3,6 +3,8 @@
 pub mod button;
 pub mod command_search;
 pub(crate) mod face;
+// KASHEEDA: the rail's on look.
+pub(crate) mod kasheeda;
 pub mod icon_button;
 pub mod link;
 pub mod split_button;
@@ -107,8 +109,10 @@ pub enum ActiveLook {
     /// The pressed state's fill with no edge, and the glyph in the normal text colour.
     Pressed,
     /// The `surface.control` fill with no edge, and the glyph in the normal text colour: the open panel's icon of a
-    /// dock in VectorCraft 0.24's block look (`PanelTabLook::Block`).
+    /// dock in Kasheeda 0.24's block look (`PanelTabLook::Block`).
     Control,
+    /// KASHEEDA: the accent's solid fill with the strong ink, the rail's active tool in the approved comp.
+    SolidAccent,
 }
 
 /// The look of a push or split button that asks for no variant. An app sets it once at its root (`RootEnv::values`);
