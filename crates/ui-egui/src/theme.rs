@@ -280,10 +280,11 @@ mod tests {
     /// text pair the theme resolves still reaches 4.5:1.
     #[test]
     fn the_kasheeda_light_theme_eases_the_eye_and_keeps_its_contrast() {
-        use craft::theme::{Appearance, Mode, contrast_ratio, relative_luminance};
+        use craft::theme::{Appearance, Contrast, Mode, Size, TextSize, contrast_ratio, relative_luminance};
         let id = theme_id("craft.vectorcraft-modern");
         let def = kasheeda_theme(&id).expect("the Modern light theme is Kasheeda's");
-        let resolved = craft::theme::resolve(&def, Appearance { mode: Mode::Light, ..Default::default() }, None);
+        let appearance = Appearance { mode: Mode::Light, contrast: Contrast::Standard, size: Size::Compact, text_size: TextSize::default(), reduced_motion: false };
+        let resolved = craft::theme::resolve(&def, appearance, None);
         let c = resolved.tokens.color;
         // Off-white, not white: the background and the panels are a touch warm and a shade under it.
         for (what, v) in [("background", c.surface.background), ("panel", c.surface.panel), ("chrome", c.surface.chrome)] {
