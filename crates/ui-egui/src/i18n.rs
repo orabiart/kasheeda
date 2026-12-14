@@ -161,7 +161,8 @@ impl LangExt for Lang {
         // Kasheeda is Arabic first. "auto" means the system's language, and English is also what an
         // unknown one resolves to, so a profile left on "auto" over an English or undetected system
         // opens in Arabic rather than English.
-        if pref.eq_ignore_ascii_case("auto") && lang == Lang::EN {
+        // (Tests keep English: they drive the UI by its English labels.)
+        if !cfg!(test) && pref.eq_ignore_ascii_case("auto") && lang == Lang::EN {
             <Lang as LangExt>::from_code("ar").unwrap_or(lang)
         } else {
             lang

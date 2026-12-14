@@ -4758,6 +4758,73 @@ dependencies = [
 ]
 
 [[package]]
+name = "kasheeda"
+version = "0.1.2"
+dependencies = [
+ "arboard",
+ "block2 0.6.2",
+ "chrono",
+ "clipboard-win",
+ "craft",
+ "craft-nightly",
+ "eframe",
+ "egui",
+ "egui_extras",
+ "image",
+ "log",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-core-foundation",
+ "objc2-core-graphics",
+ "objc2-core-text",
+ "objc2-foundation 0.3.2",
+ "objc2-quartz-core 0.3.2",
+ "pollster 1.0.1",
+ "raw-window-handle",
+ "rustix 1.1.6",
+ "serde_json",
+ "tempfile",
+ "vectorcraft-engine",
+ "vectorcraft-render",
+ "vectorcraft-text",
+ "vectorcraft-ui-egui",
+ "wayland-backend",
+ "wayland-client",
+ "wayland-protocols",
+ "windows",
+ "winit",
+ "winreg",
+ "winresource",
+ "winsafe",
+ "wl-clipboard-rs",
+ "x11rb",
+ "zbus",
+]
+
+[[package]]
+name = "kasheeda-cli"
+version = "0.1.2"
+dependencies = [
+ "log",
+ "objc2-core-foundation",
+ "objc2-core-text",
+ "serde_json",
+ "tempfile",
+ "vectorcraft-color",
+ "vectorcraft-doc",
+ "vectorcraft-engine",
+ "vectorcraft-format",
+ "vectorcraft-geom 0.1.2",
+ "vectorcraft-mcp",
+ "vectorcraft-render",
+ "vectorcraft-svg",
+ "vectorcraft-testkit",
+ "vectorcraft-text",
+ "windows",
+ "winsafe",
+]
+
+[[package]]
 name = "keyboard-types"
 version = "0.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8525,50 +8592,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "kasheeda"
-version = "0.1.2"
-dependencies = [
- "arboard",
- "block2 0.6.2",
- "chrono",
- "clipboard-win",
- "craft",
- "craft-nightly",
- "eframe",
- "egui",
- "egui_extras",
- "image",
- "log",
- "objc2 0.6.5",
- "objc2-app-kit 0.3.2",
- "objc2-core-foundation",
- "objc2-core-graphics",
- "objc2-core-text",
- "objc2-foundation 0.3.2",
- "objc2-quartz-core 0.3.2",
- "pollster 1.0.1",
- "raw-window-handle",
- "rustix 1.1.6",
- "serde_json",
- "tempfile",
- "vectorcraft-engine",
- "vectorcraft-render",
- "vectorcraft-text",
- "vectorcraft-ui-egui",
- "wayland-backend",
- "wayland-client",
- "wayland-protocols",
- "windows",
- "winit",
- "winreg",
- "winresource",
- "winsafe",
- "wl-clipboard-rs",
- "x11rb",
- "zbus",
-]
-
-[[package]]
 name = "vectorcraft-affinity"
 version = "0.1.2"
 dependencies = [
@@ -8615,29 +8638,6 @@ dependencies = [
  "vectorcraft-geom 0.1.2",
  "vectorcraft-pathops 0.1.2",
  "vectorcraft-text",
-]
-
-[[package]]
-name = "kasheeda-cli"
-version = "0.1.2"
-dependencies = [
- "log",
- "objc2-core-foundation",
- "objc2-core-text",
- "serde_json",
- "tempfile",
- "vectorcraft-color",
- "vectorcraft-doc",
- "vectorcraft-engine",
- "vectorcraft-format",
- "vectorcraft-geom 0.1.2",
- "vectorcraft-mcp",
- "vectorcraft-render",
- "vectorcraft-svg",
- "vectorcraft-testkit",
- "vectorcraft-text",
- "windows",
- "winsafe",
 ]
 
 [[package]]
@@ -8823,16 +8823,6 @@ dependencies = [
 
 [[package]]
 name = "vectorcraft-geom"
-version = "0.18.0"
-source = "git+https://github.com/storytold/vectorcraft.git?rev=6b3a6b8788ebcb420d69449199cbdf323888d27e#6b3a6b8788ebcb420d69449199cbdf323888d27e"
-dependencies = [
- "kurbo 0.13.1",
- "serde",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "vectorcraft-geom"
 version = "0.1.2"
 dependencies = [
  "kurbo 0.13.1",
@@ -8840,6 +8830,16 @@ dependencies = [
  "serde",
  "serde_json",
  "vectorcraft-testkit",
+]
+
+[[package]]
+name = "vectorcraft-geom"
+version = "0.18.0"
+source = "git+https://github.com/storytold/vectorcraft.git?rev=6b3a6b8788ebcb420d69449199cbdf323888d27e#6b3a6b8788ebcb420d69449199cbdf323888d27e"
+dependencies = [
+ "kurbo 0.13.1",
+ "serde",
+ "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -8892,17 +8892,6 @@ dependencies = [
 
 [[package]]
 name = "vectorcraft-pathops"
-version = "0.18.0"
-source = "git+https://github.com/storytold/vectorcraft.git?rev=6b3a6b8788ebcb420d69449199cbdf323888d27e#6b3a6b8788ebcb420d69449199cbdf323888d27e"
-dependencies = [
- "kurbo 0.13.1",
- "linesweeper",
- "thiserror 2.0.21",
- "vectorcraft-geom 0.18.0",
-]
-
-[[package]]
-name = "vectorcraft-pathops"
 version = "0.1.2"
 dependencies = [
  "kurbo 0.13.1",
@@ -8911,6 +8900,17 @@ dependencies = [
  "thiserror 2.0.21",
  "vectorcraft-geom 0.1.2",
  "vectorcraft-testkit",
+]
+
+[[package]]
+name = "vectorcraft-pathops"
+version = "0.18.0"
+source = "git+https://github.com/storytold/vectorcraft.git?rev=6b3a6b8788ebcb420d69449199cbdf323888d27e#6b3a6b8788ebcb420d69449199cbdf323888d27e"
+dependencies = [
+ "kurbo 0.13.1",
+ "linesweeper",
+ "thiserror 2.0.21",
+ "vectorcraft-geom 0.18.0",
 ]
 
 [[package]]
