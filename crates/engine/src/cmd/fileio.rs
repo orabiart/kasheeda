@@ -45,6 +45,8 @@ mod legacy_ai;
 mod load;
 mod mesh3d;
 pub(crate) use load::{MAX_RASTER_ALLOC, file_clipped, image_clip, preview_with_clip, size_note};
+/// The marker a refusal carries when a `.ai` is PostScript without an editing copy, for the frontend.
+pub use load::NOT_PDF_AI;
 mod heifread;
 pub mod hpgl;
 mod jp2read;
