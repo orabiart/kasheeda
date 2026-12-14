@@ -52,9 +52,6 @@ const PALETTE: &str = "help.commandPalette";
 enum Trailing {
     /// The Safe Mode label, shown only in Safe Mode.
     Safe,
-    /// The community button: kept for the menus that still offer it, left out of the bar.
-    #[allow(dead_code)]
-    Discord,
     /// The search icon that opens the command palette.
     Search,
     /// The workspace switcher.
@@ -70,7 +67,6 @@ impl Trailing {
     /// a hidden one goes nowhere. Safe Mode and the switcher always show.
     fn rank(self) -> Option<u8> {
         match self {
-            Trailing::Discord => Some(1),
             Trailing::Search => Some(2),
             Trailing::Safe | Trailing::Switcher => None,
         }
@@ -85,7 +81,6 @@ impl Trailing {
                     app.run("help.safeMode", json!({})).ok();
                 }
             }
-            Trailing::Discord => crate::community::discord_button(app, ui),
             // Named as production's search, not after the command's menu row.
             Trailing::Search => {
                 IconButton::command(IconId::new("search"), PALETTE).label(tl!("Search commands")).show(ui);
