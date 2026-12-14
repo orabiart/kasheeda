@@ -274,7 +274,8 @@ mod tests {
     #[test]
     #[cfg(not(target_arch = "wasm32"))]
     fn unsaved_changes_dialogs_and_running_work_hold_an_update_back() {
-        
+        use craft::ui::dialog::{Alert, HostedAlert};
+
         let mut app = app_with_saved_object();
         let ctx = crate::unsaved::ready_for_test(&mut app);
         assert!(safe_to_close(&app));
