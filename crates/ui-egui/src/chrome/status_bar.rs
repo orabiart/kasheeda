@@ -110,7 +110,8 @@ pub fn status_bar(app: &mut VectorcraftApp, ui: &mut Ui) {
             let label = crate::i18n::msg(job);
             let text = match busy.len() - 1 {
                 0 => format!("{label}\u{2026}"),
-                more => format!("{label}\u{2026} (+{more})"),
+                // The others wait their turn: said in words, not as a bare count beside the name.
+                more => format!("{label}\u{2026} \u{00b7} {}", crate::i18n::tn(more as u64, "{n} more file waiting", "{n} more files waiting")),
             };
             // The message's rule, so the work shows where the message was.
             Divider::vertical().show(ui);
