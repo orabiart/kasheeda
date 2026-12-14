@@ -1,6 +1,7 @@
 //! Kasheeda's rail on look: the accent's solid fill under the strong ink.
 
-use craft_theme::{Emphasis, Stateful, States, Tone, Variant};
+use craft_theme::variant::Tone;
+use craft_theme::{Emphasis, Stateful, States, Variant};
 
 use crate::style::{StyleCx, VariantParts};
 
