@@ -1,38 +1,38 @@
 {
-  "id": "vectorcraft",
-  "name": "VectorCraft",
+  "id": "kashida",
+  "name": "Kasheeda",
   "upgradeCode": "601C6437-08AE-4645-ADCC-27F036C2EA2F",
   "sources": [
-    "vectorcraft.wxs"
+    "kashida.wxs"
   ],
-  "icon": "assets/app-icon/vectorcraft.ico",
+  "icon": "assets/app-icon/kashida.ico",
   "localization": [
-    "vectorcraft.en-us.wxl"
+    "kashida.en-us.wxl"
   ],
   "extensions": [
     "UI",
     "Util"
   ],
   "payloads": [
-    "vectorcraft-cli.exe",
-    "vectorcraft.exe"
+    "kasheeda-cli.exe",
+    "kasheeda.exe"
   ],
   "registry": [
     [
       "-1",
-      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\vectorcraft.exe",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\kasheeda.exe",
       "",
-      "[#VectorcraftExe]"
+      "[#KasheedaExe]"
     ],
     [
       "-1",
-      "Software\\VectorCraft",
+      "Software\\Kasheeda",
       "InstallDir",
       "[INSTALLFOLDER]"
     ],
     [
       "-1",
-      "Software\\VectorCraft",
+      "Software\\Kasheeda",
       "DesktopShortcut",
       "#1"
     ]
