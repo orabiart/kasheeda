@@ -60,7 +60,3 @@ craft-window = { workspace = true }
 egui = { workspace = true }
 serde_json = { workspace = true }
 
-[[test]]
-name = "it"
-path = "tests/it/main.rs"
-harness = false

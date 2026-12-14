@@ -1,2 +1,0 @@
-#[trial]
-fn hidden() {}

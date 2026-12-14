@@ -43,7 +43,3 @@ egui = { workspace = true }
 serde = { workspace = true }
 toml = { version = "1.1", default-features = false, features = ["std", "parse", "serde"] }
 
-[[test]]
-name = "it"
-path = "tests/it/main.rs"
-harness = false

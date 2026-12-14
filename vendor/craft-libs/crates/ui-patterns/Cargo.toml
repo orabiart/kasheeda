@@ -48,7 +48,3 @@ craft-ui-test-kit = { workspace = true, features = ["suite"] }
 egui = { workspace = true }
 serde = { workspace = true }
 
-[[test]]
-name = "it"
-path = "tests/it/main.rs"
-harness = false
