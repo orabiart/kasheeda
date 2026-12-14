@@ -3,8 +3,8 @@
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
-const THUMBNAILER: &str = include_str!("../../../../packaging/linux/ai.storyteller.vectorcraft.thumbnailer");
-const MIME: &str = include_str!("../../../../packaging/linux/ai.storyteller.vectorcraft.mime.xml");
+const THUMBNAILER: &str = include_str!("../../../../packaging/linux/ai.storyteller.kasheeda.thumbnailer");
+const MIME: &str = include_str!("../../../../packaging/linux/ai.storyteller.kasheeda.mime.xml");
 const PACKAGE: &str = include_str!("../../../../packaging/linux/package.sh");
 
 /// Returns a new empty folder in the temp folder, removed with everything in it when the guard drops.
