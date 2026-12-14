@@ -183,6 +183,10 @@ fn header_layout(bytes: &[u8]) -> Option<(craft_image_codecs::Format, u32, u32, 
 
 /// Why a file carrying editing data (an SVG or PDF saved with Preserve Editing) opened as plain
 /// artwork: it was changed in another app after it was saved.
+/// The marker a refusal carries when a `.ai` is PostScript without Illustrator's editing copy: the
+/// frontend offers the way to read it anyway (`postScriptAI`).
+pub const NOT_PDF_AI: &str = "not-pdf-ai";
+
 pub const EDITING_STALE: &str = "this file was changed in another app after it was saved with its editing data: it opened as plain artwork";
 /// Why a file carrying editing data opened as plain artwork: the data can't be read.
 pub const EDITING_DAMAGED: &str = "this file's editing data can't be read: it opened as plain artwork";
@@ -443,6 +447,14 @@ pub fn load_with(name: &str, bytes: &[u8], opts: &LoadOptions) -> Result<Loaded>
                 return Err(err(format!("can't open `{}`: {}", file_name(name), crate::cmd::place::dcs::LINK_ONLY)));
             }
             let editing = vectorcraft_eps::has_native(bytes).then_some((true, || vectorcraft_eps::native(bytes)));
+            // KASHEEDA: a `.ai` that is PostScript without Illustrator's own copy of its art is not a
+            // PDF, so opening it means interpreting its program: refused at once, with the way to try.
+            if matches!(format.id, "ai" | "ait") && editing.is_none() && !opts.postscript_ai {
+                return Err(err(format!(
+                    "`{}` is not PDF-compatible: it has no PDF part and no Illustrator editing copy, so reading it means interpreting its PostScript, which takes a long time and may not succeed ({NOT_PDF_AI})",
+                    file_name(name)
+                )));
+            }
             // A `.ai` keeps the artboard its header gives; an EPS comes in on its page.
             let import = if matches!(format.id, "ai" | "ait") { vectorcraft_eps::import_ai } else { vectorcraft_eps::import_names };
             restore_or_import(editing, || {

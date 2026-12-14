@@ -540,6 +540,13 @@ fn check_import_size(_: &str, _: bool) -> Result<(), String> {
 pub fn report_open_error(app: &mut VectorcraftApp, name: &str, e: &str) {
     app.status(format!("Couldn't open {name}: {e}"));
     let message = crate::i18n::fmt(tl!("Can't open “{name}”."), &[("name", name)]);
+    // KASHEEDA: a `.ai` with no PDF part is refused at once, and the message offers to read its
+    // PostScript anyway (which takes a long time and may not succeed).
+    if e.contains(vectorcraft_engine::cmd::fileio::load::NOT_PDF_AI) {
+        let detail = tl!("This file isn't PDF-compatible. Reading it means interpreting its PostScript, which can take a long time and may not succeed.").to_string();
+        dialogs::confirm::ask(app, &message, &detail, "file.openPostScriptAI", json!({ "path": name }));
+        return;
+    }
     dialogs::confirm::tell(app, &message, &crate::i18n::message(crate::i18n::current(), e));
 }
 
