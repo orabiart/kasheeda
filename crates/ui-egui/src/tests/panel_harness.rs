@@ -430,6 +430,7 @@ impl Panel {
         self.take_input();
         self.fixture.frame(Vec::new());
         let Some(mut paint) = self.fixture.take_paint() else { return };
+        let _render = crate::testing::render_lock();
         let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
         renderer.handle_delta(&mut paint.textures_delta);
         let img = renderer.render(self.fixture.ctx(), &paint).expect("render");

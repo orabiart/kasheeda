@@ -894,6 +894,7 @@ mod tests {
         println!("New Document over the window in Arabic: {arabic_runs} of {} runs read Arabic: {runs:?}", runs.len());
         let mut paint = fixture.take_paint().expect("paint");
         if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+            let _render = crate::testing::render_lock();
             let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
             renderer.handle_delta(&mut paint.textures_delta);
             let img = renderer.render(fixture.ctx(), &paint).expect("render");

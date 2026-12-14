@@ -139,6 +139,7 @@ fn arabic_word_window_shot() {
     frames(&mut fixture, 4);
     let mut paint = fixture.take_paint().expect("paint");
     if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+        let _render = crate::testing::render_lock();
         let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
         renderer.handle_delta(&mut paint.textures_delta);
         let img = renderer.render(fixture.ctx(), &paint).expect("render");
@@ -234,6 +235,7 @@ fn the_floating_arabic_word_panel_shows_its_whole_hint() {
     }
     let mut paint = fixture.take_paint().expect("paint");
     if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+        let _render = crate::testing::render_lock();
         let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
         renderer.handle_delta(&mut paint.textures_delta);
         let img = renderer.render(fixture.ctx(), &paint).expect("render");
@@ -299,6 +301,7 @@ fn arabic_interface_mirrors_and_reads_in_arabic() {
     frames(&mut fixture, 4);
     let mut paint = fixture.take_paint().expect("paint");
     if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+        let _render = crate::testing::render_lock();
         let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
         renderer.handle_delta(&mut paint.textures_delta);
         let img = renderer.render(fixture.ctx(), &paint).expect("render");
@@ -337,6 +340,7 @@ fn arabic_panel_shots() {
             crate::testing::arabic_frame(&app, &mut fixture);
         }
         let mut paint = fixture.take_paint().expect("paint");
+        let _render = crate::testing::render_lock();
         let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
         renderer.handle_delta(&mut paint.textures_delta);
         let img = renderer.render(fixture.ctx(), &paint).expect("render");
@@ -430,6 +434,7 @@ fn arabic_light_theme_shots() {
             frames(&mut fixture, 4);
             let mut paint = fixture.take_paint().expect("paint");
             if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+                let _render = crate::testing::render_lock();
                 let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
                 renderer.handle_delta(&mut paint.textures_delta);
                 let img = renderer.render(fixture.ctx(), &paint).expect("render");
@@ -478,6 +483,7 @@ fn arabic_pen_shot() {
     frames(&mut fixture, 4);
     let mut paint = fixture.take_paint().expect("paint");
     if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+        let _render = crate::testing::render_lock();
         let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
         renderer.handle_delta(&mut paint.textures_delta);
         let img = renderer.render(fixture.ctx(), &paint).expect("render");

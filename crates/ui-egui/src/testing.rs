@@ -121,6 +121,14 @@ pub(crate) fn custom_dictionary() -> std::sync::MutexGuard<'static, ()> {
     HELD.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
 }
 
+/// Held by a test that renders a shot: one GPU device at a time. Several test threads opening a wgpu renderer at once
+/// crashed the test process with SIGSEGV on the runner's software Vulkan driver (run 49232836198), which took every
+/// shot after it down with it.
+pub(crate) fn render_lock() -> std::sync::MutexGuard<'static, ()> {
+    static HELD: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    HELD.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
+}
+
 /// Runs the test `name` (its path in the crate, such as `canvas::tests::a_test`) alone in a child test process, for a
 /// test that loads or removes a color profile. The loaded profiles are the whole process's, and the canvas's frame key
 /// holds their generation ([`vectorcraft_color::cms::profiles_generation`]), so a profile loaded in this process while
