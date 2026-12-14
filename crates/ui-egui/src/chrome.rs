@@ -99,7 +99,8 @@ impl Trailing {
 /// The start of the bar: the brand mark (the OS draws its own icon in a native frame), Home and the menus.
 fn leading(ui: &mut Ui, app: &mut VectorcraftApp) {
     if !matches!(WindowHost::of(ui.ctx()).frame(), Frame::Native) {
-        let image = || (*brand::image()).clone();
+        let dark = ui.visuals().dark_mode;
+        let image = || (*brand::image(dark)).clone();
         Picture::new(tl!("VectorCraft"), brand::BRAND_KEY, &image).show(ui);
     }
     let mut home = menus::home_showing(app);

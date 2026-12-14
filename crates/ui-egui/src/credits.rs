@@ -79,7 +79,7 @@ pub fn about_info(app: &mut VectorcraftApp) -> AboutInfo {
     let mut info = AboutInfo::new(crate::os_window::name(), tl!("Open-source vector illustration in pure Rust."), crate::os_window::version())
         .links(links)
         .built_with(built_with)
-        .icon(crate::brand::image());
+        .icon(crate::brand::image(app.ui_ctx.as_ref().is_some_and(|ctx| ctx.style().visuals.dark_mode)));
     if !discord.is_empty() {
         info = info.community(AboutLink::new(tl!("Join our Discord"), discord));
     }
