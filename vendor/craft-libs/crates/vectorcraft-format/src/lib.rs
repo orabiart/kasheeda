@@ -64,9 +64,11 @@ pub const BLOB_MAGIC: &[u8] = b"\n\0VCBLOBS\0";
 /// The most pixels on the longer side of the embedded `preview`.
 pub const PREVIEW_MAX: u32 = 256;
 /// The file extension, and the `format` name since version 3.
-pub const EXTENSION: &str = "kashida";
+pub const EXTENSION: &str = "ka";
 /// The extension and `format` name the app wrote before the rename to Kasheeda, still read.
 pub const FORMER_EXTENSION: &str = "vectorcraft";
+/// The long extension the app wrote before it settled on [`EXTENSION`], still read.
+pub const FORMER_EXTENSION_LONG: &str = "kashida";
 /// The extension and `format` name from before the rename (DrawCraft), still read; VectorCraft
 /// writes it for versions 1 and 2.
 pub const LEGACY_EXTENSION: &str = "drawcraft";
@@ -322,7 +324,7 @@ fn lenient<'de, De: serde::Deserializer<'de>, T: Deserialize<'de>>(d: De) -> Res
 /// [`VERSION`] passes, 0 included, as VectorCraft opens them; [`MIN_VERSION`] limits only the
 /// versions VectorCraft writes.
 pub fn check(format: &str, version: u32) -> Result<(), Error> {
-    if format != EXTENSION && format != FORMER_EXTENSION && format != LEGACY_EXTENSION {
+    if format != EXTENSION && format != FORMER_EXTENSION && format != FORMER_EXTENSION_LONG && format != LEGACY_EXTENSION {
         return Err(Error::Format(format.into()));
     }
     if version > VERSION {

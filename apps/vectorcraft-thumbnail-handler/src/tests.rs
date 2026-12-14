@@ -109,8 +109,8 @@ fn the_size_asked_of_the_command_is_at_most_its_limit() {
 
 #[test]
 fn the_command_line_is_thumbnail_size_input_output() {
-    let args = arguments(96, Path::new("in.kashida"), Path::new("out.png"));
-    assert_eq!(args, ["thumbnail", "--size", "96", "in.kashida", "out.png"]);
+    let args = arguments(96, Path::new("in.ka"), Path::new("out.png"));
+    assert_eq!(args, ["thumbnail", "--size", "96", "in.ka", "out.png"]);
 }
 
 #[test]

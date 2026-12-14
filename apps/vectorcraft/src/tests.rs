@@ -168,6 +168,7 @@ fn the_macos_bundle_opens_every_readable_format() {
 /// (one row per type): shared-mime-info's, or one that `ai.storyteller.kasheeda.mime.xml`
 /// declares.
 const LINUX_TYPES: &[(&str, &str)] = &[
+    ("ka", "application/x-kashida"),
     ("kashida", "application/x-kashida"),
     ("vectorcraft", "application/x-kashida"),
     ("drawcraft", "application/x-kashida"),

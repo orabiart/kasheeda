@@ -167,7 +167,7 @@ fn rich_document_roundtrips() {
     let bytes = save(&d, true);
     assert!(sniff(&bytes));
     let v: Value = serde_json::from_slice(&bytes).unwrap();
-    assert_eq!(v["format"], "kashida");
+    assert_eq!(v["format"], "ka");
     assert_eq!(v["version"], vectorcraft_format::VERSION);
 }
 
@@ -209,7 +209,7 @@ fn rejects_newer_versions_and_other_formats() {
     v["version"] = json!(vectorcraft_format::VERSION);
     v["format"] = json!("other");
     assert!(matches!(load(&serde_json::to_vec(&v).unwrap()), Err(vectorcraft_format::FormatError::NotVectorcraft(_))));
-    v["format"] = json!("kashida");
+    v["format"] = json!("ka");
     v["images"] = json!({"x": {"mime": "image/png", "data": "not base64!"}});
     assert!(matches!(load(&serde_json::to_vec(&v).unwrap()), Err(vectorcraft_format::FormatError::BadImage(_))));
 }

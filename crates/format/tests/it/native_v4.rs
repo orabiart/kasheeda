@@ -53,7 +53,7 @@ fn small_files_stay_plain_json_and_older_versions_inline() {
     let v3 = save_with(&big, &SaveOptions { version: 3, ..SaveOptions::default() }).unwrap();
     assert!(!has_tail(&v3), "version 3 keeps everything in the JSON");
     let v: Value = serde_json::from_slice(&v3).unwrap();
-    assert_eq!((v["format"].as_str(), v["version"].as_u64()), (Some("kashida"), Some(3)));
+    assert_eq!((v["format"].as_str(), v["version"].as_u64()), (Some("ka"), Some(3)));
     assert_eq!(load(&v3).unwrap().images["big"].bytes, big.images["big"].bytes);
 }
 
@@ -120,7 +120,7 @@ fn repeated_members_open_only_when_skipped() {
     assert_eq!(back.doc.images["small"].bytes.len(), 100);
     assert!(contents_reads(&skipped));
     let document = format!(r#""document":{document}"#);
-    for member in [document.as_str(), r#""format":"kashida""#, r#""version":3"#, r#""images":{}"#, r#""profiles":{}"#] {
+    for member in [document.as_str(), r#""format":"ka""#, r#""version":3"#, r#""images":{}"#, r#""profiles":{}"#] {
         let repeated = with(&format!("{member},{member}"));
         let err = load_file(repeated.as_bytes()).err().unwrap_or_else(|| panic!("{member}: a repeated member opened"));
         assert!(err.to_string().contains("duplicate field"), "{member}: {err}");

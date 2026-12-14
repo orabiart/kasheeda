@@ -6,6 +6,7 @@
   <mime-type type="application/x-kashida">
     <comment>Kasheeda document</comment>
     <icon name="ai.storyteller.kasheeda"/>
+    <glob pattern="*.ka"/>
     <glob pattern="*.kashida"/>
     <glob pattern="*.vectorcraft"/>
     <glob pattern="*.drawcraft"/>

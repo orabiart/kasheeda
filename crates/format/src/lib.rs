@@ -3,7 +3,7 @@
 //! A `.kashida` file is UTF-8 JSON, gzip-compressed when saved with Use Compression (told apart
 //! by its magic bytes on open, whatever the version):
 //! ```json
-//! { "format": "kashida", "version": 3, "generator": "Kasheeda 0.1.0",
+//! { "format": "ka", "version": 3, "generator": "Kasheeda 0.1.0",
 //!   "preview": { "mime": "image/png", "data": "<base64>" },
 //!   "profiles": { "<profile name>": { "mime": "application/vnd.iccprofile", "data": "<base64>" } },
 //!   "pdf": { "mime": "application/pdf", "data": "<base64>" },
@@ -63,7 +63,8 @@ use craft_gzip::Gz;
 pub use craft_vectorcraft_format::base64::{decode as base64_decode, decoded_len as base64_decoded_len, encode as base64_encode};
 use craft_vectorcraft_format::stream::{FileHeader, Indent, KeyScan, write_file_json};
 pub use craft_vectorcraft_format::{
-    BLOB_MAGIC, COMPRESSED_SINCE, EXTENSION, FORMER_EXTENSION, ICC_MIME, INLINE_MAX, LEGACY_EXTENSION, MIN_VERSION, PREVIEW_MAX, VERSION, is_compressed,
+    BLOB_MAGIC, COMPRESSED_SINCE, EXTENSION, FORMER_EXTENSION, FORMER_EXTENSION_LONG, ICC_MIME, INLINE_MAX, LEGACY_EXTENSION, MIN_VERSION,
+    PREVIEW_MAX, VERSION, is_compressed,
     json_part,
     sniff,
 };
@@ -90,6 +91,7 @@ const MAX_UNPACKED: u64 = 512 << 20;
 pub fn is_native_ext(ext: &str) -> bool {
     ext.eq_ignore_ascii_case(EXTENSION)
         || ext.eq_ignore_ascii_case(craft_vectorcraft_format::FORMER_EXTENSION)
+        || ext.eq_ignore_ascii_case(craft_vectorcraft_format::FORMER_EXTENSION_LONG)
         || ext.eq_ignore_ascii_case(LEGACY_EXTENSION)
 }
 
@@ -571,7 +573,7 @@ fn load_unpacked(file: unpack::Unpacked<'_>, max_nodes: usize, max_values: usize
     };
     let info = FileInfo {
         version: f.version,
-        legacy: f.format == LEGACY_EXTENSION || f.format == FORMER_EXTENSION,
+        legacy: f.format == LEGACY_EXTENSION || f.format == FORMER_EXTENSION || f.format == FORMER_EXTENSION_LONG,
         pdf_compatible,
     };
     // A version 1 document saved before Kasheeda 0.21.0, or for an app before it (an older file
@@ -1011,8 +1013,8 @@ mod tests {
         // `vectorcraft` with its second `c` written as a JSON escape.
         let escaped = [br#"{"format":"vector\"#.as_slice(), br#"u0063raft","version":4,"document":{}}"#].concat();
         assert!(sniff(&escaped));
-        assert!(!sniff(br#"{"format":"other","generator":"kashida"}"#));
-        assert!(!sniff(br#"{"names":["kashida"],"format":"svg"}"#));
+        assert!(!sniff(br#"{"format":"other","generator":"ka"}"#));
+        assert!(!sniff(br#"{"names":["ka"],"format":"svg"}"#));
     }
 
     /// Every layout Kasheeda has written puts `format` first: the version 1 and 2 files from
@@ -1144,21 +1146,21 @@ mod tests {
             Some(r#"not a Kasheeda file: invalid type: string "x", expected struct File at line 1 column 3"#)
         );
         assert!(
-            message(r#"{"format":"kashida","version":4}"#).is_some_and(|m| m.starts_with("not a Kasheeda file: missing field `document`"))
+            message(r#"{"format":"ka","version":4}"#).is_some_and(|m| m.starts_with("not a Kasheeda file: missing field `document`"))
         );
         let v: serde_json::Value = serde_json::from_slice(&save(&Document::new(10.0, 10.0), false)).unwrap();
         let doc = v["document"].to_string();
         let file = |format: &str, version: u32| format!(r#"{{"format":"{format}","version":{version},"document":{doc}}}"#);
         assert_eq!(message(&file("svg", 4)).as_deref(), Some("not a Kasheeda file: format is `svg`"));
-        assert_eq!(message(&file("kashida", 9)).as_deref(), Some("file version 9 is newer than this Kasheeda supports (4)"));
+        assert_eq!(message(&file("ka", 9)).as_deref(), Some("file version 9 is newer than this Kasheeda supports (4)"));
         // A document that does not read is reported first, as before.
         assert!(
-            message(r#"{"format":"kashida","version":9,"document":7}"#).is_some_and(|m| m.starts_with("not a Kasheeda file: invalid type"))
+            message(r#"{"format":"ka","version":9,"document":7}"#).is_some_and(|m| m.starts_with("not a Kasheeda file: invalid type"))
         );
-        for json in [format!(r#"["kashida",3,{doc},{{}},{{}}]"#), format!(r#"["kashida",3,{doc}]"#)] {
+        for json in [format!(r#"["ka",3,{doc},{{}},{{}}]"#), format!(r#"["ka",3,{doc}]"#)] {
             assert_eq!(load(json.as_bytes()).map(|d| d.artboards.len()).ok(), Some(1), "{json}");
         }
-        assert!(load(format!(r#"["kashida",3,{{}},{doc},{{}}]"#).as_bytes()).is_err());
+        assert!(load(format!(r#"["ka",3,{{}},{doc},{{}}]"#).as_bytes()).is_err());
     }
     use vectorcraft_doc::{Appearance, ImageObject, Node, NodeKind};
     use vectorcraft_geom::{Affine, Rect, shapes};
