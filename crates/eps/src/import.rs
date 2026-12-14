@@ -254,6 +254,7 @@ fn reason(e: &PsError, fault: Option<&Fault>) -> String {
             }
         }
         PsError::Limit(what) => return what.to_string(),
+        PsError::Cancelled => return "the import was stopped".into(),
         PsError::Exit | PsError::Stop => return "the program stopped with an error".into(),
         PsError::Quit => return "the program ended early".into(),
     };
@@ -399,6 +400,11 @@ fn read_names(bytes: &[u8], editing_data: bool, trust: bool, names: NameEncoding
         out.warn(&format!("only the first of the file's {n} pages was read"));
     }
     let drew = !out.drawn.is_empty();
+    // KASHEEDA: a stopped import (Cancel or the deadline) stops here; a preview or the art drawn so
+    // far is not what the user asked for.
+    if matches!(&result, Err(PsError::Cancelled)) {
+        return Err("the import was stopped".into());
+    }
     let why = match (&result, drew) {
         (Ok(()), true) if editing_data => return Ok(native::layered(ps, finish(out), trust, dsc.illustrator, ai_file, names)),
         (Ok(()), true) => return Ok(finish(out)),

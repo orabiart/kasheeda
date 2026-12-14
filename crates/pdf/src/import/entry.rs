@@ -363,6 +363,11 @@ fn read_opened(
     let [_, _, bleed_left, bleed_right] = doc.setup.bleed;
     let spacing = opts.artboard_gap + bleed_left + bleed_right;
     for (i, &number) in picked.iter().enumerate() {
+        // KASHEEDA: a page of a big file is long enough to answer Cancel, and to move the bar.
+        if vectorcraft_doc::cancel::check().is_err() {
+            return Err(PdfError::Cancelled);
+        }
+        vectorcraft_doc::cancel::progress(i as u64, picked.len() as u64, "page");
         let Some(page) = pages.get(number) else { continue };
         // The chosen box sits at (x, 0); the page draws round it.
         let (init, frame) = crate::pages::frame(page, opts.crop);

@@ -53,6 +53,8 @@ pub type ProgressSink = Rc<dyn Fn(u64, u64, &str)>;
 struct Scope {
     token: CancelToken,
     sink: Option<ProgressSink>,
+    /// When the work must stop, if the host set a limit (`with_deadline`).
+    deadline: Option<std::time::Instant>,
 }
 
 thread_local! {
@@ -72,9 +74,24 @@ impl Drop for Restore {
 
 /// Run `f` with `token` (and an optional progress `sink`) in effect on this thread.
 pub fn scope<T>(token: &CancelToken, sink: Option<ProgressSink>, f: impl FnOnce() -> T) -> T {
-    let previous = CURRENT.with(|c| c.borrow_mut().replace(Scope { token: token.clone(), sink }));
+    let previous = CURRENT.with(|c| c.borrow_mut().replace(Scope { token: token.clone(), sink, deadline: None }));
     let _restore = Restore(previous);
     f()
+}
+
+/// Stop the work running on this thread after `limit`: a file that takes longer than a person will
+/// wait is refused with [`timed_out`] true rather than left running. Call it inside a [`scope`].
+pub fn with_deadline(limit: std::time::Duration) {
+    CURRENT.with(|c| {
+        if let Some(s) = c.borrow_mut().as_mut() {
+            s.deadline = Some(std::time::Instant::now() + limit);
+        }
+    });
+}
+
+/// Has the work running on this thread run past its deadline?
+pub fn timed_out() -> bool {
+    CURRENT.with(|c| c.borrow().as_ref().and_then(|s| s.deadline).is_some_and(|d| std::time::Instant::now() >= d))
 }
 
 /// Has the work running on this thread been cancelled? Always false outside a [`scope`].
@@ -89,7 +106,7 @@ pub fn is_cancellable() -> bool {
 
 /// `Err(Cancelled)` when the work running on this thread has been cancelled.
 pub fn check() -> Result<(), Cancelled> {
-    if is_cancelled() { Err(Cancelled) } else { Ok(()) }
+    if is_cancelled() || timed_out() { Err(Cancelled) } else { Ok(()) }
 }
 
 /// Run `f` with this thread's token still in effect and its progress reports dropped: for work
