@@ -1,4 +1,4 @@
-//! Placed documents: another VectorCraft file, a page of a PDF or `.ai` file, or an EPS file,
+//! Placed documents: another Kasheeda file, a page of a PDF or `.ai` file, or an EPS file,
 //! placed linked ([`PlacedDocument`]).
 //!
 //! The object keeps the link to the file and the file's bytes, stored like image data in
@@ -28,7 +28,7 @@ use vectorcraft_color::{Color, Paint};
 
 use crate::{Appearance, AppearanceItem, Document, ImageBlob, ImageObject, LinkInfo, Node, NodeKind, PatternDef, PlacementOptions, Symbol};
 
-/// A placed document: an artboard of another VectorCraft file, a page of a PDF or `.ai` file, or
+/// A placed document: an artboard of another Kasheeda file, a page of a PDF or `.ai` file, or
 /// an EPS file's art, shown as one locked object.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PlacedDocument {
@@ -40,7 +40,7 @@ pub struct PlacedDocument {
     #[serde(default, skip_serializing_if = "crate::skip::is_default")]
     pub bounding: bool,
     /// The box of a PDF or `.ai` page shown when not `bounding` (File › Place's `crop`); a
-    /// VectorCraft document shows its artboard whatever this says.
+    /// Kasheeda document shows its artboard whatever this says.
     #[serde(default, skip_serializing_if = "crate::skip::is_default")]
     pub page_box: PageBox,
     /// The artboard's size (or the art's) at 100% (pt).

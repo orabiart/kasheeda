@@ -521,7 +521,7 @@ pub fn kinsoku_set_from(base: vectorcraft_doc::Kinsoku, name: &str) -> vectorcra
     set
 }
 
-/// Is `a` followed by `b` an inseparable pair that Bunri-Kinshi keeps on one line? VectorCraft's
+/// Is `a` followed by `b` an inseparable pair that Bunri-Kinshi keeps on one line? Kasheeda's
 /// set is the pairs W3C JLREQ lists for its class cl-08 (https://www.w3.org/TR/jlreq/#cl-08): two
 /// em dashes, two horizontal ellipses, two two-dot leaders, and the upper half of a vertical kana
 /// repeat mark (U+3033 or U+3034) followed by its lower half (U+3035). File writers call it to
@@ -558,7 +558,7 @@ pub(crate) fn repeat_scanned() -> usize {
 
 /// Kurikaeshi Moji Shori: the character the repeat mark `mark` stands for after the text `before`
 /// it, or None when `mark` is not a repeat mark or nothing before it fits. `lead` stands before
-/// `before` (the text of a threaded paragraph in the frames before). VectorCraft's rules: the
+/// `before` (the text of a threaded paragraph in the frames before). Kasheeda's rules: the
 /// repeated character is the last one before the mark that is neither a repeat mark, a soft return
 /// (U+2028) nor a combining voicing mark ([`repeat_base`]); 々 repeats a Han ideograph, ゝ and ゞ a
 /// hiragana and ヽ and ヾ a katakana. ゝ and ヽ give the kana without its voicing marks, and ゞ and

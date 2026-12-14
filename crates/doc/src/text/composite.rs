@@ -9,7 +9,7 @@
 //! <https://help.adobe.com/archive/en_US/illustrator/cs3/illustrator_cs3_help.pdf#page=347>,
 //! custom character sets:
 //! <https://web.archive.org/web/20220911143322/https://helpx.adobe.com/pdf/cs6/illustrator_reference.pdf#page=348>.
-//! Which characters fall in which class, the ranges, the limits and the defaults are VectorCraft's
+//! Which characters fall in which class, the ranges, the limits and the defaults are Kasheeda's
 //! own.
 
 use serde::{Deserialize, Serialize};

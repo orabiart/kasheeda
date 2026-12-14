@@ -4,7 +4,7 @@
 //! step for the document; a call that changes nothing runs no command. `PathItem` uses these
 //! methods too.
 //!
-//! VectorCraft's own rules, which the help page does not state:
+//! Kasheeda's own rules, which the help page does not state:
 //! - Offsets, angles and matrices are taken with Y up, as `Matrix` records are, whatever
 //!   `app.coordinateSystem` is: `translate(0, 10)` moves the object up, and a positive angle turns
 //!   it counterclockwise.

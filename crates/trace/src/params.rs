@@ -246,7 +246,7 @@ pub fn preset(name: &str) -> Option<TraceParams> {
         "auto color" => TraceParams { palette: Palette::Automatic, color_detail: 85.0, ..color(6, 65.0, 60.0, 16, Method::Abutting) },
         // A photo's tones: as many colors as they need (Full Tone), split until no color spans more
         // than about 21 levels of a channel and into at least 85 (Color detail 85) before colors that
-        // look alike merge, as abutting shapes. VectorCraft's own values.
+        // look alike merge, as abutting shapes. Kasheeda's own values.
         "high fidelity photo" => TraceParams { palette: Palette::FullTone, color_detail: 85.0, ..color(64, 50.0, 50.0, 5, Method::Abutting) },
         "low fidelity photo" => color(20, 50.0, 50.0, 10, Method::Overlapping),
         "3 colors" => color(3, 50.0, 50.0, 15, Method::Abutting),

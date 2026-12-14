@@ -1,4 +1,4 @@
-//! App-owned nightly profile specification for [`craft_nightly`]: describes VectorCraft's stable
+//! App-owned nightly profile specification for [`craft_nightly`]: describes Kasheeda's stable
 //! directories, forbidden environment variables, portable markers, folder-only profile entries, and
 //! extra installation/package boundaries so a nightly profile never overlaps stable state.
 
@@ -9,7 +9,7 @@ use craft_nightly::AppProfileSpec;
 
 use crate::prefs_dir::profile::{PORTABLE_DATA_DIR, PORTABLE_MARKERS};
 
-const STABLE_DIR_NAMES: [&str; 2] = ["VectorCraft", "vectorcraft"];
+const STABLE_DIR_NAMES: [&str; 2] = ["Kasheeda", "vectorcraft"];
 
 const FORBIDDEN_ENV_VARS: [&str; 2] = ["VECTORCRAFT_CONFIG_DIR", "VECTORCRAFT_NO_PREFS"];
 
@@ -34,7 +34,7 @@ const PROFILE_FOLDERS: [&str; 18] = [
     "Libraries",
 ];
 
-/// Builds VectorCraft's [`AppProfileSpec`] for [`craft_nightly`].
+/// Builds Kasheeda's [`AppProfileSpec`] for [`craft_nightly`].
 pub fn app_profile_spec() -> AppProfileSpec {
     AppProfileSpec {
         app_id: vectorcraft_ui_egui::os_window::SETTINGS_APP_ID,
@@ -69,11 +69,11 @@ fn extra_forbidden_roots_with(env: impl Fn(&str) -> Option<OsString>, exe: Optio
     #[cfg(target_os = "windows")]
     {
         if let Some(local) = non_empty_abs(&env, "LOCALAPPDATA") {
-            roots.push(local.join("Programs").join("ArtCraft").join("VectorCraft"));
+            roots.push(local.join("Programs").join("ArtCraft").join("Kasheeda"));
         }
         for key in ["ProgramW6432", "ProgramFiles", "ProgramFiles(x86)"] {
             if let Some(base) = non_empty_abs(&env, key) {
-                roots.push(base.join("ArtCraft").join("VectorCraft"));
+                roots.push(base.join("ArtCraft").join("Kasheeda"));
             }
         }
     }
@@ -129,7 +129,7 @@ mod tests {
     fn spec_preserves_vectorcraft_invariants() {
         let spec = app_profile_spec();
         assert_eq!(spec.app_id, "vectorcraft");
-        assert_eq!(spec.display_name, "VectorCraft");
+        assert_eq!(spec.display_name, "Kasheeda");
         assert_eq!(spec.stable_dir_names, &STABLE_DIR_NAMES);
         assert_eq!(spec.stable_package_id, "ai.storyteller.vectorcraft");
         assert_eq!(spec.nightly_package_id, "ai.storyteller.vectorcraft.nightly");
@@ -155,8 +155,8 @@ mod tests {
 
         #[cfg(target_os = "windows")]
         {
-            assert!(roots.contains(&home.join("Programs").join("ArtCraft").join("VectorCraft")));
-            assert!(roots.contains(&home.join("ArtCraft").join("VectorCraft")));
+            assert!(roots.contains(&home.join("Programs").join("ArtCraft").join("Kasheeda")));
+            assert!(roots.contains(&home.join("ArtCraft").join("Kasheeda")));
         }
         #[cfg(all(unix, not(target_os = "macos")))]
         {

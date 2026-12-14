@@ -1,4 +1,4 @@
-//! File → New: the framework's New Document dialog over VectorCraft's settings. The cards (Recent,
+//! File → New: the framework's New Document dialog over Kasheeda's settings. The cards (Recent,
 //! Saved and the built-in categories of `file.newPresets`) and the Preset Details rows (size and
 //! units, orientation, artboards, bleed, background contents, Advanced Options, More Settings and
 //! Manage Profiles) are this file's; the tabs, the card grid, the name field with Save Preset and

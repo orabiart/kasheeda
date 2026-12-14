@@ -1,11 +1,11 @@
-//! VectorCraft's keymap on [`craft_keymap`]: the catalogue of everything a shortcut can run, the
-//! bridge between VectorCraft's chord spellings and the crate's, and the loader of the user's
+//! Kasheeda's keymap on [`craft_keymap`]: the catalogue of everything a shortcut can run, the
+//! bridge between Kasheeda's chord spellings and the crate's, and the loader of the user's
 //! saved shortcut sets.
 //!
-//! Entry keys are VectorCraft's everywhere outside this module: a command id, `tool:<id>`, or
+//! Entry keys are Kasheeda's everywhere outside this module: a command id, `tool:<id>`, or
 //! `panel:<id>` for the Window menu item showing a panel (`window.panel {panel}`), `effect:<id>`
 //! for an Effect menu item, or `plugin:<id>` for a filter plug-in's Object › Plug-ins item
-//! (`plugin.dialog {id}`). Chord texts read by [`stored`] are VectorCraft's (`Cmd+Shift+]`,
+//! (`plugin.dialog {id}`). Chord texts read by [`stored`] are Kasheeda's (`Cmd+Shift+]`,
 //! `Comma`, `Period`, `~` for the backtick key, `=` for Plus with modifiers). Inside an
 //! [`Overrides`] keys and texts are the crate's.
 
@@ -160,7 +160,7 @@ pub fn chord_of_press(key: egui::Key, modifiers: egui::Modifiers, platform: Plat
     Some(Chord::new(mods, plus_rule(mods, key)))
 }
 
-/// A VectorCraft chord text as the menus show it on this platform; text that is no chord is
+/// A Kasheeda chord text as the menus show it on this platform; text that is no chord is
 /// shown as written.
 pub(crate) fn chord_text(s: &str) -> String {
     stored::parse_vc(s).map_or_else(|| s.to_string(), |c| c.display(platform()))
@@ -260,7 +260,7 @@ pub fn note_os(ctx: &egui::Context) {
 
 /// The loader of saved shortcut sets. [`profiles`] is the form this version writes; [`legacy`]
 /// reads the three keys earlier versions wrote (`shortcut_overrides`, `shortcut_set`,
-/// `shortcut_holds`), in VectorCraft's own spelling. Loading never fails: what cannot be used is
+/// `shortcut_holds`), in Kasheeda's own spelling. Loading never fails: what cannot be used is
 /// dropped or kept for `Keymap::problems`, and only an entry's first text is kept.
 pub(crate) mod stored {
     use craft::keymap::{Binding, Chord, Key, Mods, Overrides, Platform, Profiles};
@@ -347,7 +347,7 @@ pub(crate) mod stored {
         }
     }
 
-    /// Reads VectorCraft chord text. `~` is the backtick key; `+` and `=` are one key: Plus alone,
+    /// Reads Kasheeda chord text. `~` is the backtick key; `+` and `=` are one key: Plus alone,
     /// Equals with modifiers.
     pub(crate) fn parse_vc(text: &str) -> Option<Chord> {
         let text = text.trim();
@@ -371,7 +371,7 @@ pub(crate) mod stored {
         Some(Chord::new(chord.mods, plus_rule(chord.mods, chord.key)))
     }
 
-    /// VectorCraft text → the crate's. Text both read as one chord stays as written (`Comma`,
+    /// Kasheeda text → the crate's. Text both read as one chord stays as written (`Comma`,
     /// `Ctrl+Cmd+H`), so it is saved back as the user wrote it; text neither reads is kept for
     /// `Keymap::problems`.
     fn vc_to_crate(text: &str) -> String {

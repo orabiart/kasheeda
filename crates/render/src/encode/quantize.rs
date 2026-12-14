@@ -288,7 +288,7 @@ pub fn clear_mask(rgba: &[u8], width: u32, o: &PaletteOptions) -> Vec<bool> {
                 // A partly transparent pixel spreads its own opacity error. A fully transparent or
                 // opaque pixel keeps its state and passes on the error it received unchanged, so
                 // the partly transparent pixels around it keep their share of opacity
-                // (VectorCraft's own rule).
+                // (Kasheeda's own rule).
                 let got = cur[x + 1];
                 let e = match p[3] {
                     0 | 255 => got,

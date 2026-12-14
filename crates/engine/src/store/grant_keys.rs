@@ -1,4 +1,4 @@
-//! The key that marks a plug-in store's `grants.json` as written by VectorCraft. The file carries an
+//! The key that marks a plug-in store's `grants.json` as written by Kasheeda. The file carries an
 //! HMAC-SHA-256 ([RFC 2104](https://www.rfc-editor.org/rfc/rfc2104)) of the grants it holds and of
 //! the plug-in folder it is in, made with a random 32-byte key that the user's key store keeps
 //! ([`GrantKeyStore`]), never a file. A grants file without the MAC of that key for its folder (one
@@ -195,7 +195,7 @@ pub(crate) fn set_current_generation(folder: &Path, generation: u64) -> Result<(
 
 /// The start of every MAC input: what it is a MAC of, and the version of the file.
 #[cfg(not(target_arch = "wasm32"))]
-const DOMAIN: &[u8] = b"VectorCraft plug-in grants v1\0";
+const DOMAIN: &[u8] = b"Kasheeda plug-in grants v1\0";
 
 /// The MAC of `grants` (the grants list as compact JSON) at `generation` in the plug-in store whose
 /// folder is `folder` ([`super::plugin_store_key`]), made with `key`. The folder and the generation
@@ -271,7 +271,7 @@ struct OsGrantKeys {
     /// The connection to the system's key store, once one is made. A failed connection is not
     /// kept, and a kept one is dropped when the key store can't be reached through it or fails
     /// ([`OsGrantKeys::failed`]): the next call connects again, so a key store that starts after
-    /// VectorCraft, or restarts, is used.
+    /// Kasheeda, or restarts, is used.
     store: Mutex<Option<Arc<keyring_core::CredentialStore>>>,
     /// How a connection is made ([`connect`]).
     connect: fn() -> Result<Arc<keyring_core::CredentialStore>, keyring_core::Error>,

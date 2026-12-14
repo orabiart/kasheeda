@@ -3,7 +3,7 @@
 //! and Paste on the active document, run as `edit.copy`, `edit.cut` and `edit.paste` in the run's
 //! transaction.
 //!
-//! VectorCraft's own rules, which the help page does not state: with nothing selected, or no
+//! Kasheeda's own rules, which the help page does not state: with nothing selected, or no
 //! document open, `copy` and `cut` do nothing; with the clipboard empty `paste` does nothing; and
 //! `paste` with no document open throws `No active document`. `paste` takes the session's
 //! clipboard, not art another app copied since. A run that finishes after a Copy or Cut, by any

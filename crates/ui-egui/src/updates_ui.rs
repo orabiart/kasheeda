@@ -1,28 +1,17 @@
 //! Software updates: the check at startup, the startup prompt and the check-result dialog, both
 //! on the dialog host.
 
-use serde_json::Value;
-
 use crate::VectorcraftApp;
 
-use craft::ui::dialog::{Alert, HostedAlert};
 #[cfg(not(target_arch = "wasm32"))]
 use craft::update::stack_dialogs::{CheckChoice, UpdateCheckDialog, UpdatePromptDialog};
 #[cfg(not(target_arch = "wasm32"))]
 use craft::update::updater::{Action, Status, Updater};
 
-/// Whether this build checks for, downloads and installs VectorCraft's releases itself. A nightly
-/// does not: ArtCraft Launcher manages its updates, and the updater keeps its records, downloads
-/// and logs in the stable app's folders (`%LOCALAPPDATA%\VectorCraft` on Windows), which the
-/// profile fence refuses.
-#[cfg(not(target_arch = "wasm32"))]
-const fn app_updates_allowed_for(identity: crate::os_window::LaunchIdentity) -> bool {
-    crate::os_window::stable_services_for(identity)
-}
-
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) struct Runtime {
-    /// This build's updater: absent in a nightly, which never checks, downloads or installs.
+    /// No build keeps one: nothing here checks, downloads or installs; tests set one to show the
+    /// dialogs.
     updater: Option<Updater>,
     /// The desktop app turns the check at start on; tests leave it off.
     startup_check: bool,
@@ -32,11 +21,10 @@ pub(crate) struct Runtime {
 
 #[cfg(not(target_arch = "wasm32"))]
 impl Runtime {
-    /// The runtime `identity` uses: a nightly keeps no updater at all, so no check, download,
-    /// install or record can start from it.
-    fn for_identity(identity: crate::os_window::LaunchIdentity) -> Self {
-        let updater = app_updates_allowed_for(identity).then(|| Updater::new(&crate::UPDATE_APP, env!("CARGO_PKG_VERSION")));
-        Self { updater, startup_check: false, was_modal: false }
+    /// Kasheeda keeps no updater: no build checks for, downloads or installs a release of its own,
+    /// so no upstream release can be offered over this build. Tests set one to exercise the dialogs.
+    fn for_identity(_identity: crate::os_window::LaunchIdentity) -> Self {
+        Self { updater: None, startup_check: false, was_modal: false }
     }
 }
 
@@ -68,41 +56,6 @@ impl VectorcraftApp {
 #[cfg(not(target_arch = "wasm32"))]
 fn check_dialog() -> UpdateCheckDialog {
     UpdateCheckDialog::new(env!("CARGO_PKG_VERSION"))
-}
-
-pub(crate) fn check(app: &mut VectorcraftApp) -> Result<Value, String> {
-    // PLAN: assumed `VectorcraftApp::dialogs() -> Option<handle>` whose `with(|host: &mut DialogHost| ..)` runs on the host (wg.S1).
-    let dialogs = app.dialogs().ok_or("no window")?;
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        let Some(updater) = app.updates_rt.updater.as_mut() else {
-            // A nightly's updates are the Launcher's: say so, rather than offer a stable release
-            // that would install over the profile this build has to stay inside.
-            dialogs.with(|h| {
-                // One notice is enough: a second Check while it is open shows nothing new.
-                if !h.is_open::<HostedAlert>() {
-                    h.open(HostedAlert::new(Alert::new(
-                        tl!("VectorCraft Updates").to_string(),
-                        tl!("VectorCraft Nightly's updates come from ArtCraft Launcher.").to_string(),
-                    )));
-                }
-            });
-            return Ok(Value::Null);
-        };
-        // An open result dialog shows the new status itself.
-        dialogs.with(|h| {
-            let _ = h.open_unless_open(check_dialog());
-        });
-        updater.check_now();
-    }
-    #[cfg(target_arch = "wasm32")]
-    dialogs.with(|h| {
-        h.open(HostedAlert::new(Alert::new(
-            tl!("VectorCraft Updates").to_string(),
-            tl!("Update check is not supported in the web browser.").to_string(),
-        )));
-    });
-    Ok(Value::Null)
 }
 
 /// Before the shell pass: the updater works, and puts its startup prompt on the host, which must
@@ -257,7 +210,7 @@ mod tests {
         craft::update::Release {
             tag: "v99.0.0".into(),
             version: craft::update::parse_version("99.0.0"),
-            name: "VectorCraft 99.0.0".into(),
+            name: "Kasheeda 99.0.0".into(),
             html_url: "https://github.com/storytold/vectorcraft/releases/tag/v99.0.0".into(),
             ..Default::default()
         }
@@ -297,40 +250,31 @@ mod tests {
         app
     }
 
-    /// A nightly keeps no updater: its check points at ArtCraft Launcher, and no frame or exit
-    /// hook starts a check, a download or an install.
+    /// No build keeps an updater: nothing checks, downloads or installs a release of its own, and
+    /// no frame or exit hook opens an update dialog.
     #[test]
     #[cfg(not(target_arch = "wasm32"))]
-    fn a_nightly_never_checks_downloads_or_installs_an_update() {
+    fn no_build_checks_downloads_or_installs_an_update() {
         use crate::os_window::LaunchIdentity;
-        assert!(app_updates_allowed_for(LaunchIdentity::Stable));
-        assert!(!app_updates_allowed_for(LaunchIdentity::NightlyV1));
+        assert!(Runtime::for_identity(LaunchIdentity::Stable).updater.is_none());
         assert!(Runtime::for_identity(LaunchIdentity::NightlyV1).updater.is_none());
-        assert!(Runtime::for_identity(LaunchIdentity::Stable).updater.is_some());
 
         let mut app = app_with_saved_object();
-        // A nightly's runtime has no updater at all, so not even the frame that gives the app its
-        // dialog host may start a check (`dialogs()` is `None` before that frame runs).
-        app.updates_rt.updater = None;
         let ctx = crate::unsaved::ready_for_test(&mut app);
         let opened = app.dialogs().expect("the frame gives the app its dialog host").with(|h| h.open_dialogs().len());
-        assert_eq!(opened, 0, "the first frame opens no update dialog in a nightly");
+        assert_eq!(opened, 0, "the first frame opens no update dialog");
         // Neither a frame nor the exit hook does anything at all.
         tick(&mut app, &ctx);
         pump(&mut app, &ctx);
         app.start_pending_update();
         let opened = app.dialogs().expect("the dialog host").with(|h| h.open_dialogs().len());
-        assert_eq!(opened, 0, "a nightly opens no update dialog on its own");
-        // Asked to check, it says who manages its updates instead of asking about a release.
-        check(&mut app).unwrap();
-        assert!(app.dialogs().unwrap().with(|h| h.is_open::<HostedAlert>()), "the check names ArtCraft Launcher");
+        assert_eq!(opened, 0, "no build opens an update dialog on its own");
     }
 
     #[test]
     #[cfg(not(target_arch = "wasm32"))]
     fn unsaved_changes_dialogs_and_running_work_hold_an_update_back() {
-        use craft::ui::dialog::{Alert, HostedAlert};
-
+        
         let mut app = app_with_saved_object();
         let ctx = crate::unsaved::ready_for_test(&mut app);
         assert!(safe_to_close(&app));
@@ -361,7 +305,7 @@ mod tests {
         let (release, held) = std::sync::mpsc::channel::<()>();
         let work = move |_: crate::background::Writer| {
             let _ = held.recv();
-            Ok(Value::Null)
+            Ok(serde_json::json!(null))
         };
         // No label: a job the status bar does not list holds the close back too.
         crate::background::run(&mut app, true, String::new(), None, work, |_, r| r).unwrap();

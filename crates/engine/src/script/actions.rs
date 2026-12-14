@@ -6,7 +6,7 @@
 //! that playback runs: the included steps, those of a recorded `command.batch` one by one. In the app
 //! they are the Actions panel's.
 //!
-//! VectorCraft's own rules, which the reference does not state:
+//! Kasheeda's own rules, which the reference does not state:
 //! - The action and its set are matched by their exact names; a name that matches no action, or
 //!   more than one, throws before any step runs.
 //! - The call returns when every step has run, or when the run is asked to stop. Each step runs as `vc.run` runs a command: it joins
@@ -17,7 +17,7 @@
 //!   does not have (a View menu step, or one that plays an action), and a stop throw before any step
 //!   runs, as does such a command among those an `action.batch` step plays. An action cannot play
 //!   another action, so it cannot play itself.
-//! - `dialogs` is `true` or `false` (default `false`); VectorCraft's steps open no dialogs, so it
+//! - `dialogs` is `true` or `false` (default `false`); Kasheeda's steps open no dialogs, so it
 //!   changes nothing.
 
 use std::rc::Rc;

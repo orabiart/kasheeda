@@ -17,7 +17,7 @@
 //! when `print` is called. Every value is checked when it is assigned; `print` maps the whole tree
 //! into `file.print`'s settings before anything is written.
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! Kasheeda's own rules, which the help pages do not state:
 //! - `print` with `jobOptions.file` writes a file, a `File` the script may write
 //!   ([`super::super::files`]), and `printerName` does not apply. PostScript is written when the
 //!   name ends with `.ps` or `postScriptOptions.postScriptLevel` is set, a print-ready PDF otherwise.
@@ -59,7 +59,7 @@
 //!   whose `name` is read-only and whose `printerInfo` is not available yet. It throws with no
 //!   document open, as the help page <https://ai-scripting.docsforadobe.dev/jsobjref/Printer/>
 //!   describes, and where the frontend lists no printers for scripts. `app.PPDFileList` is empty:
-//!   VectorCraft prints without PPD files.
+//!   Kasheeda prints without PPD files.
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;

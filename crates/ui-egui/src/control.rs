@@ -1888,7 +1888,7 @@ fn pointer_events_inner(app: &mut VectorcraftApp, ctx: &egui::Context, p: &Value
     Reply::Done(pointer_reply(app))
 }
 
-/// Where the canvas shows a document point on the screen ([`synthetic::DocumentMap`]). VectorCraft's
+/// Where the canvas shows a document point on the screen ([`synthetic::DocumentMap`]). Kasheeda's
 /// artboards share one coordinate space: its document has one page, 0.
 fn document_map(app: &VectorcraftApp) -> impl Fn(usize, egui::Pos2) -> Option<egui::Pos2> + use<> {
     let canvas = app.canvas_view();

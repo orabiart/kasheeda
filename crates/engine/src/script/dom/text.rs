@@ -6,7 +6,7 @@
 //! <https://ai-scripting.docsforadobe.dev/jsobjref/TextRange/> and
 //! <https://ai-scripting.docsforadobe.dev/jsobjref/TextFonts/> describe them.
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! Kasheeda's own rules, which the help pages do not state:
 //! - Offsets and lengths count UTF-16 code units, as a JavaScript string does, so
 //!   `frame.contents.length` is `frame.textRange.length`. An offset inside a surrogate pair moves
 //!   out to the whole character. One item of `characters` is one code point.

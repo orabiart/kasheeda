@@ -719,7 +719,7 @@ pub struct Manifest {
     /// The menu commands it adds, in menu order (a filter or a live effect only).
     #[serde(default, deserialize_with = "ordered_commands", skip_serializing_if = "Vec::is_empty")]
     pub commands: Vec<Command>,
-    /// The VectorCraft commands a run may call with `vc_call` (exact command ids, such as
+    /// The Kasheeda commands a run may call with `vc_call` (exact command ids, such as
     /// `object.transform`): only a filter with the usual budget whose `permissions` list `commands`
     /// lists any ([`Manifest::validate`]).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -2212,7 +2212,7 @@ mod tests {
             (r#"{"path":["File"]}"#, "`menu.path` must be one of"),
             (r#"{"path":["Help"]}"#, "`menu.path` must be one of"),
             (r#"{"path":["Window"]}"#, "`menu.path` must be one of"),
-            (r#"{"path":["VectorCraft"]}"#, "`menu.path` must be one of"),
+            (r#"{"path":["Kasheeda"]}"#, "`menu.path` must be one of"),
             (r#"{"path":["Edit","Preferences"]}"#, "`menu.path` must be one of"),
             (r#"{"path":["Object","Plug-ins"]}"#, "`menu.path` must be one of"),
             (r#"{"path":["select"]}"#, "`menu.path` must be one of"),

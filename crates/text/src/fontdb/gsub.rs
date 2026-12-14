@@ -101,7 +101,7 @@ pub(super) struct GsubIndex {
 
 /// A kind of glyph that the Glyphs panel's Show menu lists by OpenType feature
 /// ([`FontFace::glyph_categories`]). The kinds, the features in each and their order are
-/// VectorCraft's own.
+/// Kasheeda's own.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum GlyphCategoryKind {
     /// `liga`, `dlig` and `hlig`.

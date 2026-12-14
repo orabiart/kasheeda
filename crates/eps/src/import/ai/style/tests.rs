@@ -63,7 +63,7 @@ fn a_uniform_or_unreadable_width_profile_stays_a_live_stroke() {
 #[test]
 fn dashes_aligned_to_corners_read_as_aligned_dashes() {
     // The look holds the fitted pattern, which the style's dash array doesn't: the reader takes the
-    // stroke only where VectorCraft's own fitting draws as that look.
+    // stroke only where Kasheeda's own fitting draws as that look.
     let data = b"/KnownStyle :\n(Stitches) /Name ,\n/ActiveStyle :\n/CompoundFilter :\n(Chain Style Filter) 0 0 /Filter ,\n1 /Visible ,\n\
             /BasicFilter :\n(Stroke Style Filter) 0 0 /Filter ,\n1 /Visible ,\n2 /FillOrStroke ,\n/Dictionary : /NotRecorded ,\n\
             /Dictionary : /NotRecorded ,\n1 /Bool (BSDashAdj) ,\n; (kAIBeautifulStrokesParamsDictKey) ,\n\

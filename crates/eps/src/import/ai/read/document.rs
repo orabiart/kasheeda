@@ -918,7 +918,7 @@ impl<'a> Reader<'a> {
     /// The artboard of a file without artboards or crop marks: its size around the template
     /// box's center (half a point off the grid). The program of a `.ai` of versions 3 and 4
     /// ([`Reader::legacy_ai`], no `%AI5_FileFormat`), which don't record the artboard's size, has
-    /// VectorCraft's own default there, a US Letter artboard (612 × 792 pt); an EPS, or a newer
+    /// Kasheeda's own default there, a US Letter artboard (612 × 792 pt); an EPS, or a newer
     /// file without `%AI5_ArtSize`, has none (its page is its bounding box).
     fn sized_board(&self) -> Option<Rect> {
         let (cx, cy) = self.template_center?;
@@ -1255,11 +1255,11 @@ impl<'a> Reader<'a> {
         }
         if !self.unknown.is_empty() {
             let ops: Vec<String> = self.unknown.iter().map(|o| format!("`{o}`")).collect();
-            self.unsupported.insert(format!("operators VectorCraft doesn't know ({})", ops.join(", ")));
+            self.unsupported.insert(format!("operators Kasheeda doesn't know ({})", ops.join(", ")));
         }
         if !self.unsupported.is_empty() {
             let list: Vec<&str> = self.unsupported.iter().map(String::as_str).collect();
-            return Err(format!("it has {}, which VectorCraft doesn't read from it yet", join_and(&list)));
+            return Err(format!("it has {}, which Kasheeda doesn't read from it yet", join_and(&list)));
         }
         if self.doc.layers.is_empty() {
             return Err("it has no layers".into());
@@ -1274,7 +1274,7 @@ impl<'a> Reader<'a> {
         super::on_path::apply(&mut self.doc, &self.on_path);
         let mut doc = std::mem::replace(&mut self.doc, Document::new(1.0, 1.0));
         // A Large Canvas copy's symbols are at its art's scale too ([`Self::ensure_space`]), except
-        // in data VectorCraft wrote.
+        // in data Kasheeda wrote.
         if let Some(s) = self.large_canvas.filter(|s| *s != 1.0 && !self.symbols_own_size) {
             crate::import::scale_symbols(&mut doc, s);
         }
@@ -2064,7 +2064,7 @@ fn read_variable_sets(sets: &Obj) -> VariableRead {
     match walk.children(sets) {
         Some(children) => {
             let (sets, other): (Vec<&Obj>, Vec<&Obj>) = children.into_iter().filter(|c| !is_node(c, 3.0)).partition(|c| is_element(c, "variableSet"));
-            // A node that isn't a variable set, and a second set (VectorCraft keeps one set of
+            // A node that isn't a variable set, and a second set (Kasheeda keeps one set of
             // variables), are left out.
             walk.skipped += other.len() + sets.len().saturating_sub(1);
             if let Some(first) = sets.first() {

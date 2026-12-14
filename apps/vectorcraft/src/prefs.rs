@@ -12,7 +12,7 @@ use super::{VectorcraftApp, prefs_dir};
 /// The file the settings were kept in before `config.toml`.
 const LEGACY_FILE: &str = "ui.json";
 
-/// The DrawCraft folder (the project's former name), read once if there are no VectorCraft
+/// The DrawCraft folder (the project's former name), read once if there are no Kasheeda
 /// preferences yet, so settings survive the rename.
 fn legacy_dir() -> Option<PathBuf> {
     prefs_dir::profile::prefs_dir(true)
@@ -106,7 +106,7 @@ mod tests {
 
     use super::*;
 
-    /// One VectorCraft window: its store over the folder and its app, as loaded from it.
+    /// One Kasheeda window: its store over the folder and its app, as loaded from it.
     struct Window {
         store: SettingsStore<AppSettings>,
         app: VectorcraftApp,

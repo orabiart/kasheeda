@@ -9,7 +9,7 @@
 //! warped copy of the pixels is kept. The quad stays with the image's transform: moving, scaling,
 //! rotating or shearing the image maps its corners too ([`crate::Node::transform`]).
 //!
-//! The convexity rule, the tolerance of the mesh and its cell limit are VectorCraft's own.
+//! The convexity rule, the tolerance of the mesh and its cell limit are Kasheeda's own.
 
 use std::sync::Arc;
 

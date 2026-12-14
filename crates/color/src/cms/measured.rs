@@ -2,7 +2,7 @@
 //!
 //! Fogra publishes the measured colors of its reference printing conditions
 //! (<https://fogra.org/en/downloads/work-tools/characterisation-data>) and allows the data to be
-//! redistributed unmodified, with Fogra named as the source. VectorCraft embeds the FOGRA51 and
+//! redistributed unmodified, with Fogra named as the source. Kasheeda embeds the FOGRA51 and
 //! FOGRA52 files byte for byte (`crates/color/data/`) and computes each press model from them the
 //! first time it is used:
 //!
@@ -14,7 +14,7 @@
 //!   smoothing carries the fit into regions the patch set does not sample, such as dark builds
 //!   with more than 60% black.
 //!
-//! The total ink limit and the black generation are VectorCraft's own values.
+//! The total ink limit and the black generation are Kasheeda's own values.
 
 use super::generic::{GenericCmyk, GenericCmykParams, swop_like};
 use super::lab::{D50, Lab, lab_to_xyz, xyz_to_lab};
@@ -29,7 +29,7 @@ pub struct Condition {
     pub reference: &'static str,
     /// The characterization data file, as published.
     pub data: &'static [u8],
-    /// Total area coverage limit (sum of inks, 1.0 = 100%): VectorCraft's own value.
+    /// Total area coverage limit (sum of inks, 1.0 = 100%): Kasheeda's own value.
     pub tac: f32,
 }
 
@@ -37,7 +37,7 @@ pub struct Condition {
 /// (<https://registry.color.org/cmyk-registry/>).
 pub const REGISTRY: &str = "http://www.color.org";
 
-/// The printing conditions VectorCraft computes working spaces for.
+/// The printing conditions Kasheeda computes working spaces for.
 pub const CONDITIONS: [Condition; 2] = [
     Condition { name: super::FOGRA51_CMYK, reference: "FOGRA51", data: include_bytes!("../../data/FOGRA51.txt"), tac: 3.0 },
     Condition { name: super::FOGRA52_CMYK, reference: "FOGRA52", data: include_bytes!("../../data/FOGRA52.txt"), tac: 3.0 },

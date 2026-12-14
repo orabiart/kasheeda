@@ -43,7 +43,7 @@
 //!   PostScript names in `%%DocumentFonts` and `%%IncludeFont` (§3.1) and re-encoded to
 //!   Windows-1252 (`TE`, then `%AI3_BeginEncoding: _name name`, `TZ`, §3.3), the 8-bit encoding
 //!   strings are in.
-//! - Graphs (§17): a graph whose records VectorCraft's reader reads back as the same graph
+//! - Graphs (§17): a graph whose records Kasheeda's reader reads back as the same graph
 //!   (`crate::ai_graph`) as `%_Gs`, its functional records, its group with each series' group
 //!   followed by `%_2 column 0 0 Go`, and `%_GS`.
 //!
@@ -228,7 +228,7 @@ pub fn export_legacy_ai(doc: &Document, o: &LegacyAiOptions) -> Result<LegacyAiO
     let mut s = String::new();
     s.push_str(PS_HEADER);
     s.push('\n');
-    let _ = writeln!(s, "%%Creator: VectorCraft {}", env!("CARGO_PKG_VERSION"));
+    let _ = writeln!(s, "%%Creator: Kasheeda {}", env!("CARGO_PKG_VERSION"));
     let _ = writeln!(s, "%%Title: {}", latin_string(&title));
     if let Some(t) = o.created {
         let [y, mo, d, h, mi, _] = vectorcraft_doc::metadata::civil(t);

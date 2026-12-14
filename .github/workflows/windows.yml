@@ -38,15 +38,15 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          cargo build --release --locked -p vectorcraft -p vectorcraft-cli --target x86_64-pc-windows-msvc 2>&1 | tail -40
+          cargo build --release --locked -p kasheeda -p kasheeda-cli --target x86_64-pc-windows-msvc 2>&1 | tail -40
       - name: Pack the portable folder
         shell: bash
         run: |
           set -euo pipefail
           out="dist/kasheeda-windows-x64"
           mkdir -p "$out"
-          cp target/x86_64-pc-windows-msvc/release/vectorcraft.exe "$out/"
-          cp target/x86_64-pc-windows-msvc/release/vectorcraft-cli.exe "$out/"
+          cp target/x86_64-pc-windows-msvc/release/kasheeda.exe "$out/"
+          cp target/x86_64-pc-windows-msvc/release/kasheeda-cli.exe "$out/"
           cp packaging/windows/portable.txt "$out/"
           echo "== the folder:"
           ls -l "$out"

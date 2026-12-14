@@ -8,7 +8,7 @@
 //! `{name: value, ...}`, or, directly in a window's or control's braces, a control `Class { ... }`.
 //! A name is an identifier or a quoted string. The commas between properties may be left out, and
 //! a comma may end a list. A string longer than [`MAX_BYTES`] or values nested more than
-//! [`MAX_NESTING`] deep are refused; these are VectorCraft's own limits.
+//! [`MAX_NESTING`] deep are refused; these are Kasheeda's own limits.
 
 /// The most bytes (UTF-8) of a resource specification.
 pub const MAX_BYTES: usize = 1 << 20;

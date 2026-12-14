@@ -842,7 +842,7 @@ fn poster_with_placed_document(dir: &Folder) -> Session {
 }
 
 /// Every link must point to a packaged copy, including links inside a linked
-/// VectorCraft file. Validate after original assets have been removed.
+/// Kasheeda file. Validate after original assets have been removed.
 fn verify_portable_nested_package(folder: &std::path::Path) {
     let main = folder.join("poster.vectorcraft");
     let part = folder.join("Links/part.vectorcraft");
@@ -1153,7 +1153,7 @@ fn package_reads_a_placed_eps_files_type_for_copy_fonts() {
         "%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 60 60\n%%EndComments\n/Courier findfont 12 scalefont setfont 10 10 moveto (Hi) show\n%%EOF\n";
     let inner = format!("[1 0 0 1 0 0] 0 0 60 60 (inner.eps) `\n%%BeginDocument: inner.eps\n{typed}%%EndDocument\n~\n");
     let outer = format!(
-        "%!PS-Adobe-3.0 EPSF-3.0\n%%Creator: VectorCraft\n%AI5_FileFormat 4.0\n%%BoundingBox: 0 0 60 60\n%%EndComments\n\
+        "%!PS-Adobe-3.0 EPSF-3.0\n%%Creator: Kasheeda\n%AI5_FileFormat 4.0\n%%BoundingBox: 0 0 60 60\n%%EndComments\n\
          %%BeginProlog\n{prolog}\n%%EndProlog\n%AI5_BeginLayer\n1 1 1 1 0 0 0 79 128 255 Lb\n(Back) Ln\n0 A\n\
          {inner}LB\n%AI5_EndLayer--\nshowpage\n%%EOF\n"
     );
@@ -1424,7 +1424,7 @@ fn unreadable_placed_document_is_copied_unchanged_with_warning() {
     let dir = Folder::new("package-unreadable-placed");
     let mut parent = poster_with_placed_document(&dir);
     let damaged = dir.file("art/part.vectorcraft");
-    let bytes = b"not a parseable VectorCraft file".to_vec();
+    let bytes = b"not a parseable Kasheeda file".to_vec();
     write(&damaged, &bytes);
 
     let result = run(&mut parent, "file.package", json!({ "folder": dir.file("delivery") }));

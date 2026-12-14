@@ -7,7 +7,7 @@ use serde_json::Value;
 
 use crate::{UiState, VectorcraftApp};
 
-/// What VectorCraft saves between runs.
+/// What Kasheeda saves between runs.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct AppSettings {
@@ -17,11 +17,11 @@ pub struct AppSettings {
 
 impl Settings for AppSettings {
     const APP_ID: &'static str = "vectorcraft";
-    const FOLDER_NAME: &'static str = "VectorCraft";
+    const FOLDER_NAME: &'static str = "Kasheeda";
     const SCHEMA_VERSION: u32 = 1;
 }
 
-/// Reads an old `ui.json` (VectorCraft's or DrawCraft's): older layouts converted, what this version
+/// Reads an old `ui.json` (Kasheeda's or DrawCraft's): older layouts converted, what this version
 /// cannot read of the docking data dropped and reported as a reset `docking` value.
 pub fn parse_legacy(bytes: &[u8]) -> Result<(AppSettings, Vec<SectionError>), String> {
     let mut raw: Value = serde_json::from_slice(bytes).map_err(|e| e.to_string())?;

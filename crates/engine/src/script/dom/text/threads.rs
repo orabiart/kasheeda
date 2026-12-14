@@ -4,7 +4,7 @@
 //! <https://ai-scripting.docsforadobe.dev/jsobjref/Story/> and
 //! <https://ai-scripting.docsforadobe.dev/jsobjref/Stories/> describe them.
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! Kasheeda's own rules, which the help pages do not state:
 //! - Assigning `nextFrame` links the last frame of a story to the first frame of another story,
 //!   whose text then flows on after it; `previousFrame` links the other way. Assigning `null`
 //!   breaks that link, and no text moves across it. Point type, a frame of another

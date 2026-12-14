@@ -1,5 +1,5 @@
 //! The default SVG filters: the filters Effect › SVG Filters and Apply SVG Filter list in every
-//! document. The set, the names and the values are VectorCraft's own, written with the filter
+//! document. The set, the names and the values are Kasheeda's own, written with the filter
 //! primitives of SVG 1.1 (<https://www.w3.org/TR/SVG11/filters.html>). A default is not part of a
 //! document until it is applied or edited there: the document then holds a copy under the
 //! default's name, and that copy stands in the default's place in the lists. Every default computes

@@ -38,13 +38,13 @@ pub const WIDE_GAMUT_RGB: &str = "Wide Gamut RGB (1998 primaries)";
 pub const DISPLAY_P3: &str = "Display P3";
 pub const PROPHOTO_RGB: &str = "ProPhoto RGB";
 /// Our parametric press model (see [`generic`]). Not an Adobe/ECI profile.
-pub const GENERIC_CMYK: &str = "VectorCraft Generic CMYK (SWOP-like)";
-/// VectorCraft's own press model computed from Fogra's FOGRA51 characterization data (offset on
+pub const GENERIC_CMYK: &str = "Kasheeda Generic CMYK (SWOP-like)";
+/// Kasheeda's own press model computed from Fogra's FOGRA51 characterization data (offset on
 /// premium coated paper, see [`measured`]).
-pub const FOGRA51_CMYK: &str = "VectorCraft Coated CMYK (FOGRA51)";
-/// VectorCraft's own press model computed from Fogra's FOGRA52 characterization data (offset on
+pub const FOGRA51_CMYK: &str = "Kasheeda Coated CMYK (FOGRA51)";
+/// Kasheeda's own press model computed from Fogra's FOGRA52 characterization data (offset on
 /// wood-free uncoated paper, see [`measured`]).
-pub const FOGRA52_CMYK: &str = "VectorCraft Uncoated CMYK (FOGRA52)";
+pub const FOGRA52_CMYK: &str = "Kasheeda Uncoated CMYK (FOGRA52)";
 /// Profile-free CMYK (`rgb = (1−c)(1−k)` …): uncalibrated, kept for legacy numbers.
 pub const DEVICE_CMYK: &str = "Device CMYK (uncalibrated)";
 /// The grey space greyscale exports are written in: sRGB's tone curve (a grey shows as on screen).
@@ -411,7 +411,7 @@ pub fn icc_bytes(name: &str) -> Result<Arc<[u8]>, CmsError> {
             CmykSpace::Device | CmykSpace::Icc(_) => lab::D50,
         };
         let copyright = match measured::condition(name) {
-            Some(c) => format!("Computed by VectorCraft from the {} characterization data. Data source: Fogra, www.fogra.org", c.reference),
+            Some(c) => format!("Computed by Kasheeda from the {} characterization data. Data source: Fogra, www.fogra.org", c.reference),
             None => icc::NO_COPYRIGHT.to_string(),
         };
         let to_lab = |c| cms.cmyk_to_lab(c);

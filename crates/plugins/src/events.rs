@@ -5,7 +5,7 @@
 //! ([`crate::Plugin::run_event`]). A handler only reads: the host applies nothing it returns, and
 //! a command call that would change a document is refused ([`crate::host`]).
 //!
-//! The limits are VectorCraft's own values: [`EVENT_FUEL`] instructions and
+//! The limits are Kasheeda's own values: [`EVENT_FUEL`] instructions and
 //! [`EVENT_WALL_TIME_MS`] for one handler, an event of at most [`MAX_EVENT_BYTES`], and
 //! [`MAX_EVENT_IDS`] selected ids in a `selection.changed` event.
 

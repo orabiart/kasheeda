@@ -11,7 +11,7 @@
 //!   codes follow the order of the Brush Options menu: 0 Fixed, 1 Random, 2 Pressure, 3 Stylus
 //!   Wheel, 4 Tilt, 5 Bearing, 6 Rotation. A user's 6D Art Pen brushes (#372) vary the diameter
 //!   with 2, the roundness with 5 and the angle with 6, the angle over a whole turn, as the barrel
-//!   rotation turns the nib. VectorCraft reads no stylus wheel: 3 is read as Random when the value
+//!   rotation turns the nib. Kasheeda reads no stylus wheel: 3 is read as Random when the value
 //!   varies, as an unknown code is.
 //! - A path with a Calligraphic brush is a stroke in its art style ([`super::style`]): the filter
 //!   `(Adobe Calligraphic Brush Tool)`, its stroke's paint and weight (the weight scales the brush:
@@ -52,7 +52,7 @@
 //!   [`super::read`]), usually in a group after its frame, an unpainted rectangle around it. A frame
 //!   at the art's bounds isn't kept ([`without_frame`]); a wider one is.
 //!
-//! What isn't read keeps its default: an Art brush's settings that VectorCraft doesn't draw as the
+//! What isn't read keeps its default: an Art brush's settings that Kasheeda doesn't draw as the
 //! file does ([`art_options`]) apart from its colorization, the pattern brush's tiles
 //! (which slot is which tile isn't known) and the colorization of the other brushes, which is left
 //! at None so the art keeps its own colors.
@@ -322,8 +322,8 @@ fn drawn(s: &ArtSettings) -> ArtSettings {
     out
 }
 
-/// What an Art brush's settings give VectorCraft's Art brush, its guides apart ([`guides`]): `None`
-/// when VectorCraft doesn't draw them as the file does: a colorization other than None or Tints, a
+/// What an Art brush's settings give Kasheeda's Art brush, its guides apart ([`guides`]): `None`
+/// when Kasheeda doesn't draw them as the file does: a colorization other than None or Tints, a
 /// width outside [`ArtBrush::WIDTH_RANGE`] or one that varies, both Scale Proportionately and Stretch
 /// Between Guides, a flip or scale that isn't 0 or 1, or a `Spacing`, `Adjustment` or
 /// `FoldAdjustment` other than 0, 1 and 1 (what other values change isn't known).
@@ -373,7 +373,7 @@ fn guides_fit(s: &ArtSettings, length: f64) -> bool {
 
 /// Does a path with Art brush settings `s`, its art of length `length`, open with the brush on its
 /// stroke? Its guides must fit ([`guides_fit`]). Scale Proportionately keeps the drawn look:
-/// VectorCraft's Art brush sizes proportional art by the path's length and not by the stroke's
+/// Kasheeda's Art brush sizes proportional art by the path's length and not by the stroke's
 /// weight.
 fn opens_live(s: &ArtSettings, length: f64) -> bool {
     s[6] == 0.0 && guides_fit(s, length)
@@ -619,7 +619,7 @@ pub(super) fn finish_brushes_within(
 
 /// The note for brushes [`finish_brushes`] left out.
 pub(super) fn left_out_note(n: usize) -> String {
-    format!("brushes VectorCraft can't read yet were left out of the Brushes panel ({n})")
+    format!("brushes Kasheeda can't read yet were left out of the Brushes panel ({n})")
 }
 
 /// Is `n` a frame: an unnamed, unpainted rectangle with nothing of its own (shown, unlocked, at full
@@ -720,7 +720,7 @@ pub(crate) struct BrushRead {
     pub brush: Brush,
     /// A path whose art style names the brush, at the brush's own settings, opens with the brush on
     /// its stroke: a Calligraphic brush, or an Art brush whose art an Art brush draws as the file
-    /// does ([`art_bends`]) and whose settings VectorCraft draws as the file does ([`art_options`],
+    /// does ([`art_bends`]) and whose settings Kasheeda draws as the file does ([`art_options`],
     /// with guides that leave art between them and without Scale Proportionately: [`opens_live`]).
     pub live: bool,
 }

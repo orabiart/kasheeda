@@ -9,7 +9,7 @@
 //! the document. Placing runs `file.place` with `link`, relinking `links.relink` and embedding
 //! `links.embed`, so each joins the run's transaction.
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! Kasheeda's own rules, which the help pages do not state:
 //! - `PlacedItems.add()` gives a placed item with no file. Its `file` may be assigned once, which
 //!   places the file linked; after that, and on every other placed item, `file` is read-only and
 //!   `relink(file)` changes it. Every other member of an item with no file throws

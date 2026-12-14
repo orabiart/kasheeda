@@ -116,7 +116,7 @@ fn a_formats_rows_and_routing() {
     assert_eq!((save_as(&mut app, "file.saveAs").as_deref(), dialog(&mut app).text("path")), (Some("svgOptions"), Some("art.svg")));
     // The save panel offers every save format, the document's own first.
     let labels: Vec<String> = picks.borrow()[0].filters.iter().map(|f| f.name.clone()).collect();
-    assert_eq!(labels, ["VectorCraft", "VectorCraft Template", "PDF", "SVG", "SVG Compressed", "PDF-compatible .ai", "EPS"]);
+    assert_eq!(labels, ["Kasheeda", "Kasheeda Template", "PDF", "SVG", "SVG Compressed", "PDF-compatible .ai", "EPS"]);
     assert_eq!(picks.borrow()[0].file_name.as_deref(), Some("Untitled-1.vectorcraft"));
     assert!(written.borrow().is_empty(), "nothing is written before OK");
     // The Font menu holds its entries' ids.
@@ -290,7 +290,7 @@ fn save_a_copy_and_template_suggest_their_names() {
     assert_eq!(pick.file_name.as_deref(), Some("Untitled-1 template.vctemplate"));
     assert_eq!(pick.directory.as_deref(), Some(folder.as_path()));
     let filters =
-        PickRequest::save("template").filter("VectorCraft Template", &["vctemplate"]).filter("PDF-compatible .ait template", &["ait"]).filters;
+        PickRequest::save("template").filter("Kasheeda Template", &["vctemplate"]).filter("PDF-compatible .ait template", &["ait"]).filters;
     assert_eq!(pick.filters, filters);
     assert_eq!(written.borrow()[1].0, "copy.vctemplate", "the picked name, its extension replaced with the template's");
 }
@@ -611,14 +611,14 @@ fn a_native_save_options_draft_cannot_redirect_its_path_to_another_drawing() {
     assert!(app.session.documents()[1].path.is_none());
 }
 
-/// #4931: a native file's Version is a menu of the versions VectorCraft writes, the current one
+/// #4931: a native file's Version is a menu of the versions Kasheeda writes, the current one
 /// first and chosen, each named by the releases that read it. An older version without
 /// compression saves plain, whatever Use Compression held.
 #[test]
 fn native_version_is_a_menu_of_the_versions_vectorcraft_writes() {
     let listed: Vec<u32> = NATIVE_VERSIONS.iter().map(|(n, _)| *n).collect();
     let writable: Vec<u32> = (vectorcraft_format::MIN_VERSION..=vectorcraft_format::VERSION).rev().collect();
-    assert_eq!(listed, writable, "every version VectorCraft writes, newest first");
+    assert_eq!(listed, writable, "every version Kasheeda writes, newest first");
     let (mut app, written, _) = desktop("art.vectorcraft");
     assert_eq!(save_as(&mut app, "file.saveAs").as_deref(), Some(KIND));
     assert_eq!(native_version_of(&dialog(&mut app)), vectorcraft_format::VERSION);

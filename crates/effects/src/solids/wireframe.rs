@@ -33,7 +33,7 @@ pub const RENDER_MODES: [&str; 2] = ["shaded", "wireframe"];
 const TAKES_RENDER: [&str; 4] = [EXTRUDE, crate::REVOLVE, INFLATE, ROTATE];
 
 /// The weight of a rendered wireframe edge, in points: the weight Expand as Wireframes strokes its
-/// edges with (VectorCraft's own).
+/// edges with (Kasheeda's own).
 pub(crate) const WIRE_WEIGHT: f64 = 0.5;
 
 /// Does effect `fx` draw as a wireframe: is it one of the effects that take [`RENDER`], with its

@@ -10,7 +10,7 @@
 //! A printer name is only a key into the list the frontend gave: it never becomes a path, a URL or
 //! a command line.
 //!
-//! The limits are VectorCraft's own: [`MAX_PRINTERS`], [`MAX_PRINTER_NAME_BYTES`], [`MAX_JOBS`],
+//! The limits are Kasheeda's own: [`MAX_PRINTERS`], [`MAX_PRINTER_NAME_BYTES`], [`MAX_JOBS`],
 //! [`MAX_SHEETS`] and [`MAX_JOB_BYTES`].
 
 /// The most printers a run lists.

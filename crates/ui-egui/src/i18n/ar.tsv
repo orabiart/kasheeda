@@ -196,7 +196,7 @@
 	3-Up Layout	تخطيط ٣ صفحات
 	4-Up Layout	تخطيط ٤ صفحات
 	6-Up Layout	تخطيط ٦ صفحات
-	About VectorCraft	عن كشيدة
+	About Kasheeda	عن كشيدة
 	Add Anchor Points	إضافة نقاط ربط
 	Adjust Color Balance…	ضبط توازن الألوان…
 	Align to Artboard	محاذاة إلى لوحة العمل
@@ -539,9 +539,9 @@
 	Unselected Artwork	عمل فني غير محدد
 	Update Selection	تحديث التحديد
 	Vector Halftone…	نقطية متجهة…
-	VectorCraft Help…	مساعدة كشيدة…
-	VectorCraft on GitHub	كشيدة على GitHub
-	VectorCraft on getartcraft.com	صفحة كشيدة
+	Kasheeda Help…	مساعدة كشيدة…
+	Kasheeda on GitHub	كشيدة على GitHub
+	Kasheeda releases	إصدارات كشيدة
 	Vertical Align Bottom	محاذاة رأسية للأسفل
 	Vertical Align Center	محاذاة رأسية للوسط
 	Vertical Align Top	محاذاة رأسية للأعلى
@@ -1054,7 +1054,7 @@
 	Bake	تثبيت
 	Turn the Contour into plain paths	تحويل الكنتور إلى مسارات عادية
 	Join our Discord	انضم إلى ديسكورد
-	Welcome to VectorCraft	مرحبًا بك في كشيدة
+	Welcome to Kasheeda	مرحبًا بك في كشيدة
 	Vector illustration — fast, open, scriptable.	رسم متجهي — سريع ومفتوح وقابل للبرمجة.
 	New file	ملف جديد
 	Quickly start a new file	ابدأ ملفًا جديدًا بسرعة
@@ -1169,7 +1169,7 @@
 	Make Visible	جعلها مرئية
 	Editable	قابل للتحرير
 	Outlines	حدود
-	VectorCraft {release} and later (version {n})	كشيدة {release} وما بعده (الإصدار {n})
+	Kasheeda {release} and later (version {n})	كشيدة {release} وما بعده (الإصدار {n})
 	Opaque	معتم
 	Type is written as glyph outlines, which need no fonts.	يُكتب النص كحدود حروف، لا تحتاج إلى خطوط.
 	A legacy .ai file holds one artboard: each artboard you check is saved as a separate file.	ملف .ai القديم يحمل لوحة عمل واحدة: كل لوحة تحددها تُحفظ في ملف منفصل.
@@ -1358,7 +1358,7 @@
 	Centimeters	سنتيمترات
 	Feet & Inches	أقدام وبوصات
 	Meters	أمتار
-	Best of VectorCraft	أفضل ما في كشيدة
+	Best of Kasheeda	أفضل ما في كشيدة
 	Draw and build	ارسم وابنِ
 	Apply color	طبّق اللون
 	Set type	حرّر النص
@@ -1958,7 +1958,7 @@
 	The active document changed while the screen color sampler was open	تغيّر المستند النشط بينما كان مأخذ لون الشاشة مفتوحًا
 	Reset all preferences to their defaults?	أعيد كل التفضيلات إلى افتراضياتها؟
 	The defaults are applied when you click OK in Preferences. Cancel there keeps your current preferences.	تُطبّق الافتراضيات عند الضغط على «موافق» في التفضيلات. و«إلغاء» هناك يبقي تفضيلاتك الحالية.
-	Applies the next time VectorCraft starts.	يُطبّق عند التشغيل التالي لكشيدة.
+	Applies the next time Kasheeda starts.	يُطبّق عند التشغيل التالي لكشيدة.
 	Export Preferences…	تصدير التفضيلات…
 	If a drawing tablet's pen doesn't draw, choose an X11 (XWayland) option.	إذا لم يرسم قلم لوح الرسم، فاختر خيار X11 (XWayland).
 	Import Preferences…	استيراد التفضيلات…
@@ -1977,14 +1977,14 @@
 	Keyboard Shortcuts	اختصارات لوحة المفاتيح
 	tool shortcuts must be a single key (optionally with Shift)	اختصارات الأدوات يجب أن تكون مفتاحًا واحدًا (مع Shift اختياريًا)
 	Update check is not supported in the web browser.	فحص التحديثات غير مدعوم في متصفح الويب.
-	VectorCraft Nightly's updates come from ArtCraft Launcher.	تحديثات كشيدة نايتلي تأتي من مشغّل كشيدة.
-	VectorCraft Updates	تحديثات كشيدة
+	Kasheeda Nightly's updates come from ArtCraft Launcher.	تحديثات كشيدة نايتلي تأتي من مشغّل كشيدة.
+	Kasheeda Updates	تحديثات كشيدة
 	Manage Workspaces	إدارة مساحات العمل
 	Artboard {n} of {total}	لوحة العمل {n} من {total}
 	Encoding and writing the file…	جارٍ ترميز الملف وكتابته…
 	File {n} of {total}	الملف {n} من {total}
 	Scroll	تمرير
-	VectorCraft	كشيدة
+	Kasheeda	كشيدة
 	 to search every command	 للبحث في كل الأوامر
 	Help › Search Commands…	مساعدة › البحث في الأوامر…
 	Press 	اضغط 
@@ -1992,7 +1992,7 @@
 	Join the ArtCraft community on Discord (discord.gg/artcraft)	انضم إلى مجتمع كشيدة على ديسكورد (discord.gg/artcraft)
 	Graphics: {adapter}	الرسوميات: {adapter}
 	Open-source vector illustration in pure Rust.	رسم متجهي مفتوح المصدر بلغة Rust الخالصة.
-	Part of ArtCraft. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + VectorCraft.	رخصة MIT أو Apache-2.0. الخطوط: Source Sans 3 وInter وJetBrains Mono ‏(OFL). الأيقونات: Lucide ‏(ISC) + كشيدة.
+	Part of ArtCraft. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + Kasheeda.	رخصة MIT أو Apache-2.0. الخطوط: Source Sans 3 وInter وJetBrains Mono ‏(OFL). الأيقونات: Lucide ‏(ISC) + كشيدة.
 	Add Command	أضف أمرًا
 	Add Tool…	أضف أداة…
 	Duplicate Toolbar	كرّر شريط الأدوات
@@ -2064,7 +2064,7 @@
 	Write the document as a file in its own format	يكتب المستند كملف بصيغته
 	Can't export “{name}”.	تعذّر تصدير «{name}».
 	Can't save “{name}”.	تعذّر حفظ «{name}».
-	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	فتحه استبعد ما لا يستطيع كشيدة قراءته بعد ({what})، فاستبداله يفقد ذلك نهائيًا. احفظ باسم آخر للحفاظ عليه.
+	Opening it left out what Kasheeda can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	فتحه استبعد ما لا يستطيع كشيدة قراءته بعد ({what})، فاستبداله يفقد ذلك نهائيًا. احفظ باسم آخر للحفاظ عليه.
 	Replace “{name}”, the file this document was opened from?	أستبدل «{name}»، الملف الذي فُتح منه هذا المستند؟
 	Choose…	اختر…
 	Edit Original with:	حرّر الأصل بـ:
@@ -2701,7 +2701,7 @@
 	Template literal not closed	قالب نصي لم يُغلق
 	Too large to check	أكبر من أن يُفحص
 	Unknown directive	توجيه غير معروف
-	VectorCraft read this script without running it.	قرأ كشيدة هذا النص دون تشغيله.
+	Kasheeda read this script without running it.	قرأ كشيدة هذا النص دون تشغيله.
 	Writes, moves or deletes files	يكتب ملفات أو ينقلها أو يحذفها
 	XML literal not closed	XML حرفي لم يُغلق
 	line {line}	السطر {line}
@@ -2965,7 +2965,7 @@
 	Searching…	جارٍ البحث…
 	The search stopped at its limit: search a smaller folder.	توقف البحث عند حده: ابحث في مجلد أصغر.
 	These fonts aren't available. Their text shows in another font.	هذه الخطوط غير متاحة. ونصها يظهر بخط آخر.
-	VectorCraft copies the fonts to {folder}.	ينسخ كشيدة الخطوط إلى {folder}.
+	Kasheeda copies the fonts to {folder}.	ينسخ كشيدة الخطوط إلى {folder}.
 	{folders} and {files} searched	تم البحث في {folders} و{files}
 	Crop To	اقتص إلى
 	First Page	الصفحة الأولى
@@ -3011,9 +3011,9 @@
 	No plug-ins are disabled.	لا ملحقات معطّلة.
 	Start Normally	ابدأ عاديًا
 	Start in Safe Mode	ابدأ في الوضع الآمن
-	The last launch of VectorCraft stopped while the plug-in {name} was loading. It may not be what stopped it.	توقف تشغيل كشيدة الأخير أثناء تحميل الملحق {name}. وقد لا يكون هو السبب.
-	The last launch of VectorCraft stopped while these plug-ins were loading. Any one of them, or none, may be what stopped it.	توقف تشغيل كشيدة الأخير أثناء تحميل هذه الملحقات. وقد يكون أحدها أو لا شيء منها هو السبب.
-	VectorCraft is in Safe Mode: no plug-ins load or run until it starts normally.	كشيدة في الوضع الآمن: لا تُحمَّل ملحقات ولا تعمل حتى يبدأ تشغيله عاديًا.
+	The last launch of Kasheeda stopped while the plug-in {name} was loading. It may not be what stopped it.	توقف تشغيل كشيدة الأخير أثناء تحميل الملحق {name}. وقد لا يكون هو السبب.
+	The last launch of Kasheeda stopped while these plug-ins were loading. Any one of them, or none, may be what stopped it.	توقف تشغيل كشيدة الأخير أثناء تحميل هذه الملحقات. وقد يكون أحدها أو لا شيء منها هو السبب.
+	Kasheeda is in Safe Mode: no plug-ins load or run until it starts normally.	كشيدة في الوضع الآمن: لا تُحمَّل ملحقات ولا تعمل حتى يبدأ تشغيله عاديًا.
 	Add Around Object	أضف حول الكائن
 	Anti-alias	نعومة الحواف
 	Background:	الخلفية:
@@ -3351,7 +3351,7 @@
 	Keep a link to an image file instead of only embedding it	احتفظ برابط لملف الصورة بدل تضمينها فقط
 	Off: an editable copy of its art, embedded in this document.	إيقاف: نسخة قابلة للتحرير من فنه، مضمّنة في هذا المستند.
 	On: one locked object showing the document, updated when it changes.	تشغيل: كائن واحد مقفل يعرض المستند، ويُحدَّث عند تغيّره.
-	VectorCraft documents: one locked object, updated when the file changes.	مستندات كشيدة: كائن واحد مقفل، يُحدَّث عند تغيّر الملف.
+	Kasheeda documents: one locked object, updated when the file changes.	مستندات كشيدة: كائن واحد مقفل، يُحدَّث عند تغيّر الملف.
 	Applies when the linked file is relinked or updated.	يُطبّق عندما يُعاد ربط الملف المرتبط أو يُحدَّث.
 	Clip to Bounding Box	اقتص إلى الإطار المحيط
 	Placement Options	خيارات الوضع
@@ -3505,7 +3505,7 @@
 	Hide Print Tiling	أخفِ تجزيء الطباعة
 	Hide Rulers	أخفِ المساطر
 	Hide Transparency Grid	أخفِ شبكة الشفافية
-	Hide VectorCraft	أخفِ كشيدة
+	Hide Kasheeda	أخفِ كشيدة
 	Hide Video Rulers	أخفِ مساطر الفيديو
 	Ignore All	تجاهل الكل
 	Inflate…	تضخيم…
@@ -3858,7 +3858,7 @@ anchor	Points:	النقاط:
 	Swap Objects and Sizes	بدّل الكائنات والأحجام
 	Tangent Circle…	دائرة مماسّة…
 	Text Tweaker…	معدّل النصوص…
-	This desktop draws the window's title bar with this option on or off while VectorCraft Title Bar on Every Desktop is off.	يرسم هذا السطح شريط عنوان النافذة بهذا الخيار مفعّلًا أو معطّلًا بينما «شريط عنوان كشيدة على كل سطح» معطّل.
+	This desktop draws the window's title bar with this option on or off while Kasheeda Title Bar on Every Desktop is off.	يرسم هذا السطح شريط عنوان النافذة بهذا الخيار مفعّلًا أو معطّلًا بينما «شريط عنوان كشيدة على كل سطح» معطّل.
 	Trim covered geometry on Expand Appearance. Live preview keeps the full surface. Transparent paints and surfaces exceeding visibility limits retain all faces.	اقصص الهندسة المغطّاة عند توسيع المظهر. تحتفظ المعاينة الحية بالسطح كاملًا. تحتفظ الألوان الشفافة والأسطح التي تتجاوز حدود الظهور بكل الأوجه.
 	Type Tools	أدوات النص
 	Unit Converter Panel	لوحة محوّل الوحدات
@@ -4653,7 +4653,7 @@ anchor	Points:	النقاط:
 	Puppet Warp Pins	دبابيس التواء الدمية
 	Puppet Warp Tool	أداة التواء الدمية
 	Quick Pen Tool	أداة القلم السريع
-	Quit VectorCraft	اخرج من كشيدة
+	Quit Kasheeda	اخرج من كشيدة
 	RGB Images	صور RGB
 	Radar Graph Tool	أداة رسم بياني راداري
 	Radial Blur…	تمويه شعاعي…
@@ -5130,7 +5130,7 @@ anchor	Points:	النقاط:
 	Use fonts embedded in imported PDFs	استخدم الخطوط المضمّنة في ملفات PDF المستوردة
 	User Interface	واجهة المستخدم
 	Vector Packs	حزم المتجهات
-	VectorCraft Title Bar on Every Desktop	شريط عنوان كشيدة على كل سطح
+	Kasheeda Title Bar on Every Desktop	شريط عنوان كشيدة على كل سطح
 	Vertical Area Type Tool	أداة نص المساحة الرأسي
 	Vertical Type Tool	أداة النص الرأسي
 	Vertical Type on a Path Tool	أداة النص الرأسي على مسار
@@ -5226,7 +5226,7 @@ file-filter	SVG Compressed	SVG مضغوط
 file-filter	Swatch libraries	مكتبات البطاقات
 file-filter	Templates	القوالب
 file-filter	Tracing presets	إعدادات التتبّع المسبقة
-file-filter	VectorCraft Template	قالب كشيدة
+file-filter	Kasheeda Template	قالب كشيدة
 swatch	Amber	كهرماني
 swatch	Aqua	مائي
 swatch	Azure	أزرق سماوي
@@ -5367,9 +5367,9 @@ swatch	[Registration]	[تسجيل]
 	Twirl	لف
 	Typing	كتابة
 	Wrinkle	تجاعيد
-	VectorCraft Generic CMYK (SWOP-like)	كشيدة CMYK عام (شبيه SWOP)
-	VectorCraft Coated CMYK (FOGRA51)	كشيدة CMYK مطلي (FOGRA51)
-	VectorCraft Uncoated CMYK (FOGRA52)	كشيدة CMYK غير مطلي (FOGRA52)
+	Kasheeda Generic CMYK (SWOP-like)	كشيدة CMYK عام (شبيه SWOP)
+	Kasheeda Coated CMYK (FOGRA51)	كشيدة CMYK مطلي (FOGRA51)
+	Kasheeda Uncoated CMYK (FOGRA52)	كشيدة CMYK غير مطلي (FOGRA52)
 	Duplicate and Offset 10 pt	كرّر وأزح 10 نقاط
 	End Angle:	زاوية النهاية:
 	Entry Taper:	استدقاق البداية:
@@ -5439,7 +5439,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Blend Options is no longer open	نافذة خيارات الدمج لم تعد مفتوحة
 @msg	Blend colors: select at least three objects with filled colours	دمج الألوان: يرجى تحديد ثلاثة كائنات على الأقل ذات ألوان مملوءة
 @msg	Boolean.prototype.{name} was called on a value that is not a Boolean	تم استدعاء Boolean.prototype.{name} على قيمة ليست من نوع Boolean
-@msg	CDR {version} drawings can't be opened: VectorCraft reads versions 1 to 27	لا يمكن فتح ملفات CDR {version}: يدعم برنامج كشيدة الإصدارات من 1 إلى 27
+@msg	CDR {version} drawings can't be opened: Kasheeda reads versions 1 to 27	لا يمكن فتح ملفات CDR {version}: يدعم برنامج كشيدة الإصدارات من 1 إلى 27
 @msg	CMYK JPEG XL images can't be read	لا يمكن قراءة صور JPEG XL بنظام ألوان CMYK
 @msg	CMYK images whose samples couldn't be read in CMYK were imported in RGB	تم استيراد صور CMYK بنظام ألوان RGB، نظراً لتعذّر قراءة عينات الألوان بنظام CMYK
 @msg	CSS options: {e}	خيارات CSS: {e}
@@ -5736,7 +5736,7 @@ swatch	[Registration]	[تسجيل]
 @msg	SVG is not UTF-8, UTF-16 or ISO 8859-1	ملف SVG ليس بتنسيق UTF-8 أو UTF-16 أو ISO 8859-1
 @msg	SVG options: {e}	خيارات SVG: {e}
 @msg	SVG parse error: {0}	خطأ في تحليل ملف SVG: {0}
-@msg	Safe Mode is on: plug-ins don't load or run until VectorCraft starts normally	الوضع الآمن مفعل: لن يتم تحميل المكونات الإضافية أو تشغيلها إلا بعد بدء تشغيل كشيدة بشكل طبيعي
+@msg	Safe Mode is on: plug-ins don't load or run until Kasheeda starts normally	الوضع الآمن مفعل: لن يتم تحميل المكونات الإضافية أو تشغيلها إلا بعد بدء تشغيل كشيدة بشكل طبيعي
 @msg	Save canceled	تم إلغاء الحفظ
 @msg	Save for Web settings: {e}	إعدادات "الحفظ للويب": {e}
 @msg	Save for Web: the image is empty	"الحفظ للويب": الصورة فارغة
@@ -5844,7 +5844,7 @@ swatch	[Registration]	[تسجيل]
 @msg	The graphics are too complex for this surface: simplify the symbols' art or reduce Segments	الرسومات معقدة للغاية بالنسبة لهذا السطح: بسّط رسومات الرموز أو تقليل عدد القطع
 @msg	The graphics are too complex: simplify the symbols' art	الرسومات معقدة للغاية: بسّط رسومات الرموز
 @msg	The image is the source art of a tracing	هذه الصورة هي الرسم الأصلي المستخدم في عملية التتبع
-@msg	The last session of VectorCraft stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	توقفت الجلسة الأخيرة من برنامج كشيدة عن الاستجابة قبل إغلاقه. مساعدة > نسخ معلومات استكشاف الأخطاء وإصلاحها - لنسخ تفاصيل تقرير الخطأ
+@msg	The last session of Kasheeda stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	توقفت الجلسة الأخيرة من برنامج كشيدة عن الاستجابة قبل إغلاقه. مساعدة > نسخ معلومات استكشاف الأخطاء وإصلاحها - لنسخ تفاصيل تقرير الخطأ
 @msg	The link is inside a symbol, graph design, pattern or opacity mask and has no place on the canvas	الرابط موجود داخل رمز أو تصميم رسومي أو نمط أو قناع عتامة، وليس له مكان على لوحة الرسم
 @msg	The paths overlap, so they have no internal tangents	المسارات تتداخل، لذا لا توجد لها مماسات داخلية
 @msg	The point lies inside the path, so it has no tangents	النقطة تقع داخل المسار، لذا لا توجد لها مماسات
@@ -5865,7 +5865,7 @@ swatch	[Registration]	[تسجيل]
 @msg	There is no default printer: set PrintOptions.printerName	لا توجد طابعة افتراضية؛ يرجى تحديد قيمة لـ PrintOptions.printerName
 @msg	There is no window to show the dialog in.	لا توجد نافذة لعرض مربع الحوار فيها
 @msg	This name can't be used.	لا يمكن استخدام هذا الاسم
-@msg	This shortcut file is in a form VectorCraft can't read.	ملف الاختصار هذا بتنسيق لا يمكن لبرنامج كشيدة قراءته
+@msg	This shortcut file is in a form Kasheeda can't read.	ملف الاختصار هذا بتنسيق لا يمكن لبرنامج كشيدة قراءته
 @msg	Too many Revolve faces for visibility evaluation	عدد كبير جدًا من أوجه التدوير لتقييم الرؤية
 @msg	Too many breaks to remove at once	عدد كبير جدًا من الفواصل المراد إزالتها دفعة واحدة
 @msg	Too many pieces to make at once	عدد كبير جدًا من الأجزاء المراد إنشاؤها دفعة واحدة
@@ -5897,10 +5897,10 @@ swatch	[Registration]	[تسجيل]
 @msg	Unknown dimension mode	نمط بُعد غير معروف
 @msg	Unknown dimension option {k}	خيار بُعد غير معروف: {k}
 @msg	Unknown dimension orientation	اتجاه بُعد غير معروف
-@msg	VectorCraft doesn't search other apps' or the system's folders: {path}	لا يقوم كشيدة بالبحث في مجلدات التطبيقات الأخرى أو مجلدات النظام: {path}
-@msg	VectorCraft doesn't search the Shared or Public folder in Users: {path}	لا يقوم كشيدة بالبحث في المجلدات المشتركة أو العامة ضمن مجلد المستخدمين: {path}
-@msg	VectorCraft reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	يقرأ كشيدة بحد أقصى {ASE_MAX_ENTRIES} من الألوان والمجموعات من ملف تبادل العينات، بينما يحتوي هذا الملف على {entries}
-@msg	VectorCraft's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	مجلد الخطوط الخاص بـ كشيدة غير مُحدد هنا؛ حيث يتم تحديده بواسطة تطبيق سطح المكتب أو واجهة سطر الأوامر
+@msg	Kasheeda doesn't search other apps' or the system's folders: {path}	لا يقوم كشيدة بالبحث في مجلدات التطبيقات الأخرى أو مجلدات النظام: {path}
+@msg	Kasheeda doesn't search the Shared or Public folder in Users: {path}	لا يقوم كشيدة بالبحث في المجلدات المشتركة أو العامة ضمن مجلد المستخدمين: {path}
+@msg	Kasheeda reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	يقرأ كشيدة بحد أقصى {ASE_MAX_ENTRIES} من الألوان والمجموعات من ملف تبادل العينات، بينما يحتوي هذا الملف على {entries}
+@msg	Kasheeda's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	مجلد الخطوط الخاص بـ كشيدة غير مُحدد هنا؛ حيث يتم تحديده بواسطة تطبيق سطح المكتب أو واجهة سطر الأوامر
 @msg	WebP encoding failed: the image is too large for lossy WebP: lower the resolution or choose Lossless	فشل ترميز WebP: الصورة كبيرة جداً بالنسبة لترميز WebP مع فقدان في الجودة؛ يرجى تقليل الدقة أو اختيار وضع "بدون فقدان"
 @msg	WebP encoding failed: {e}	فشل ترميز WebP: {e}
 @msg	Weed Box and Lines: no weeding line fits outside the art, and the weed box is off	إطار ومسارات إزالة الزوائد: لا يوجد مسار إزالة زوائد يقع خارج التصميم، كما أن إطار إزالة الزوائد مُعطَّل
@@ -6513,7 +6513,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`{file}` has no art to place	`{file}` لا يحتوي على عناصر فنية لإضافتها
 @msg	`{file}` has no swatches of its own	`{file}` لا يحتوي على عينات ألوان خاصة به
 @msg	`{file}` is over {_1} MB	`{file}` يتجاوز {_1} ميجابايت
-@msg	`{file}` isn't a VectorCraft document, a PDF or a PDF-compatible .ai file	`{file}` ليس مستنداً من نوع كشيدة، أو ملف PDF، أو ملف .ai متوافقاً مع PDF
+@msg	`{file}` isn't a Kasheeda document, a PDF or a PDF-compatible .ai file	`{file}` ليس مستنداً من نوع كشيدة، أو ملف PDF، أو ملف .ai متوافقاً مع PDF
 @msg	`{font}`: `{name}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{font}`: `{name}`: مجموعة الرموز يمكن أن تحتوي على {CUSTOM_CHARS_MAX} رمزاً كحد أقصى
 @msg	`{font}`: `{name}`: characters must be a string	`{font}`: `{name}`: يجب أن تكون الرموز عبارة عن سلسلة نصية
 @msg	`{font}`: `{name}`: {e}	`{font}`: `{name}`: {e}
@@ -6521,7 +6521,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`{font}`: each character set needs a name	`{font}`: تحتاج كل مجموعة رموز إلى اسم
 @msg	`{font}`: unknown key `{k}` in a character set	`{font}`: مفتاح غير معروف `{k}` داخل مجموعة رموز
 @msg	`{format}` has no color table: use gif or png8	`{format}` لا يحتوي على جدول ألوان: استخدم صيغة gif أو png8
-@msg	`{f}` belongs to a VectorCraft that is running	`{f}` ينتمي إلى تطبيق كشيدة قيد التشغيل حالياً
+@msg	`{f}` belongs to a Kasheeda that is running	`{f}` ينتمي إلى تطبيق كشيدة قيد التشغيل حالياً
 @msg	`{f}` is the copy of a document open now	`{f}` هو نسخة من مستند مفتوح حالياً
 @msg	`{given}` isn't a library panel (see window.swatchLibrary)	`{given}` ليس لوحة مكتبة (راجع window.swatchLibrary)
 @msg	`{id}` has no envelope dialog	`{id}` لا يحتوي على مربع حوار للغلاف
@@ -7232,15 +7232,15 @@ swatch	[Registration]	[تسجيل]
 @msg	can't open `{_1}`: not a PDF	تعذّر فتح `{_1}`: الملف ليس بصيغة PDF
 @msg	can't open `{_1}`: {_2}	تعذّر فتح `{_1}`: {_2}
 @msg	can't open `{_1}`: {e}	تعذّر فتح `{_1}`: {e}
-@msg	can't open `{name}`: not a format VectorCraft reads (see document.formats)	تعذّر فتح `{name}`: الصيغة غير مدعومة من قِبل كشيدة (راجع document.formats)
+@msg	can't open `{name}`: not a format Kasheeda reads (see document.formats)	تعذّر فتح `{name}`: الصيغة غير مدعومة من قِبل كشيدة (راجع document.formats)
 @msg	can't open “{name}”: {e}	تعذّر فتح "{name}": {e}
 @msg	can't parse shortcut `{s}` for `{k}`	تعذّر تحليل الاختصار `{s}` الخاص بـ `{k}`
 @msg	can't parse shortcut `{text}`	تعذّر تحليل الاختصار `{text}`
 @msg	can't place `{_1}`: {e}	تعذّر إدراج `{_1}`: {e}
-@msg	can't place `{name}`: not a format VectorCraft reads (see document.formats)	تعذّر إدراج `{name}`: التنسيق غير مدعوم في كشيدة (راجع document.formats)
+@msg	can't place `{name}`: not a format Kasheeda reads (see document.formats)	تعذّر إدراج `{name}`: التنسيق غير مدعوم في كشيدة (راجع document.formats)
 @msg	can't read back the written PDF: {e}	تعذّر قراءة ملف PDF الذي تم إنشاؤه: {e}
 @msg	can't read this Word document: {why}	تعذّر قراءة مستند Word هذا: {why}
-@msg	can't save version {0}: VectorCraft writes versions {MIN_VERSION} to {VERSION}	تعذّر حفظ الإصدار {0}: يدعم كشيدة الإصدارات من {MIN_VERSION} إلى {VERSION}
+@msg	can't save version {0}: Kasheeda writes versions {MIN_VERSION} to {VERSION}	تعذّر حفظ الإصدار {0}: يدعم كشيدة الإصدارات من {MIN_VERSION} إلى {VERSION}
 @msg	can't write .{ext} images	تعذّر إنشاء صور بتنسيق .{ext}
 @msg	can't write .{e} images: use .png, .jpg, .gif, .webp, .tif or .bmp	تعذّر إنشاء صور بتنسيق .{e}: يرجى استخدام .png أو .jpg أو .gif أو .webp أو .tif أو .bmp
 @msg	can't write PDF layers, overprint or invisible text: {why}	تعذّر كتابة طبقات PDF، أو خاصية الطباعة الفوقية، أو النصوص غير المرئية: {why}
@@ -7515,7 +7515,7 @@ swatch	[Registration]	[تسجيل]
 @msg	field `{field}` takes true or false, got {value}	الحقل `{field}` يتطلب قيمة منطقية (true أو false)، ولكن تم تلقي {value}
 @msg	file name too long to zip: {_1}	اسم الملف طويل جداً بحيث لا يمكن ضغطه: {_1}
 @msg	file name too long to zip: {name}	اسم الملف طويل جداً بحيث لا يمكن ضغطه: {name}
-@msg	file version {0} is newer than this VectorCraft supports ({VERSION})	إصدار الملف {0} أحدث مما يدعمه برنامج كشيدة (الإصدار المدعوم: {VERSION})
+@msg	file version {0} is newer than this Kasheeda supports ({VERSION})	إصدار الملف {0} أحدث مما يدعمه برنامج كشيدة (الإصدار المدعوم: {VERSION})
 @msg	file.info gave no fields	لم تُرجع الدالة file.info أي حقول
 @msg	files can't be read here	لا يمكن قراءة الملفات هنا
 @msg	files must be {{name, dataBase64}}	يجب أن تكون الملفات من النوع {{name, dataBase64}}
@@ -8369,9 +8369,9 @@ swatch	[Registration]	[تسجيل]
 @msg	not a PICT file	ليس ملفاً بتنسيق PICT
 @msg	not a PSD file	ليس ملفاً بتنسيق PSD
 @msg	not a RegExp object	ليس كائن تعبير نمطي
-@msg	not a VectorCraft file: {0}	ليس ملفاً بتنسيق كشيدة: {0}
-@msg	not a VectorCraft proof setup file	ليس ملف إعدادات تجربة طباعة بتنسيق كشيدة
-@msg	not a VectorCraft shortcut set (missing `overrides`)	ليس مجموعة اختصارات بتنسيق كشيدة (يفتقد إلى `overrides`)
+@msg	not a Kasheeda file: {0}	ليس ملفاً بتنسيق كشيدة: {0}
+@msg	not a Kasheeda proof setup file	ليس ملف إعدادات تجربة طباعة بتنسيق كشيدة
+@msg	not a Kasheeda shortcut set (missing `overrides`)	ليس مجموعة اختصارات بتنسيق كشيدة (يفتقد إلى `overrides`)
 @msg	not a WebAssembly binary (missing \0asm header)	ليس ملفاً ثنائياً بتنسيق WebAssembly (يفتقد إلى ترويسة \0asm)
 @msg	not a Word document: its WordDocument stream doesn't start with a file information block	ليس مستند Word: دفق "WordDocument" الخاص به لا يبدأ بكتلة معلومات الملف
 @msg	not a Word document: its compound file has no WordDocument stream	ليس مستند Word: ملفه المركب لا يحتوي على دفق "WordDocument"
@@ -8423,7 +8423,7 @@ swatch	[Registration]	[تسجيل]
 @msg	not an action set: the text doesn't start with /version and a number	ليس مجموعة إجراءات: النص لا يبدأ بـ /version متبوعاً برقم
 @msg	not an export presets file (format `{_1}`)	ليس ملف إعدادات تصدير مسبقة (بالصيغة `{_1}`)
 @msg	not an export presets file: {e}	ليس ملف إعدادات تصدير مسبقة: {e}
-@msg	not an image VectorCraft reads (see document.formats)	ليست صورة يمكن لبرنامج كشيدة قراءتها (راجع document.formats)
+@msg	not an image Kasheeda reads (see document.formats)	ليست صورة يمكن لبرنامج كشيدة قراءتها (راجع document.formats)
 @msg	not area type (text in a frame) outside perspective	لا يمكن التعامل مع "نص داخل إطار" خارج منظور معين
 @msg	not editing an opacity mask	لا يمكن تحرير قناع التعتيم
 @msg	not in pattern editing mode	لست في وضع تحرير النمط
@@ -9050,8 +9050,8 @@ swatch	[Registration]	[تسجيل]
 @msg	the Word document has too much text to place as type (at most {_1} MB)	يحتوي مستند Word على قدر كبير جداً من النصوص بحيث يتعذّر إدراجه كنص (الحد الأقصى هو {_1} ميجابايت)
 @msg	the Word document is encrypted or protected with a password; save it without one to place it	مستند Word مشفر أو محمي بكلمة مرور؛ يرجى حفظه بدون كلمة مرور ليتمكن البرنامج من إدراجه
 @msg	the Word document is too large to place (its {name} stream holds more than {_1} MB)	مستند Word كبير جداً بحيث يتعذّر إدراجه (يحتوي تدفق البيانات {name} الخاص به على أكثر من {_1} ميجابايت)
-@msg	the Word document was last saved with fast save, which VectorCraft doesn't read; save it again with fast save turned off	تم حفظ مستند Word في المرة الأخيرة باستخدام خاصية "الحفظ السريع"، وهي ميزة لا يدعمها برنامج كشيدة؛ يرجى حفظ المستند مجدداً مع إيقاف تشغيل خاصية "الحفظ السريع"
-@msg	the Word document was saved by Word 6.0 or Word 95, which VectorCraft doesn't read; save it as a Word 97-2003 document	تم حفظ مستند Word بواسطة إصدار Word 6.0 أو Word 95، وهي إصدارات لا يدعم برنامج كشيدة قراءتها؛ احفظه كمستند Word 97-2003
+@msg	the Word document was last saved with fast save, which Kasheeda doesn't read; save it again with fast save turned off	تم حفظ مستند Word في المرة الأخيرة باستخدام خاصية "الحفظ السريع"، وهي ميزة لا يدعمها برنامج كشيدة؛ يرجى حفظ المستند مجدداً مع إيقاف تشغيل خاصية "الحفظ السريع"
+@msg	the Word document was saved by Word 6.0 or Word 95, which Kasheeda doesn't read; save it as a Word 97-2003 document	تم حفظ مستند Word بواسطة إصدار Word 6.0 أو Word 95، وهي إصدارات لا يدعم برنامج كشيدة قراءتها؛ احفظه كمستند Word 97-2003
 @msg	the Word document's text is made of more than {MAX_PIECES} pieces, too many to place	يتكون نص مستند Word من عدد كبير جداً من الأجزاء (أكثر من {MAX_PIECES})، مما يتعذّر معه إتمام عملية الإدراج
 @msg	the XML operation needs an XML or XMLList value	تتطلب عملية XML قيمة من نوع XML أو XMLList
 @msg	the XPath expression does not evaluate to a node-set	لا يؤدي تعبير XPath إلى نتيجة من نوع "مجموعة عقد"
@@ -9072,7 +9072,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the action set file can't be read in full	تعذّر قراءة ملف مجموعة الإجراءات بالكامل
 @msg	the action set file holds more than 1,000 actions	يحتوي ملف مجموعة الإجراءات على أكثر من 1,000 إجراء
 @msg	the action set file is larger than 8 MiB	يتجاوز حجم ملف مجموعة الإجراءات 8 ميجابايت
-@msg	the action set file needs a later version of VectorCraft	يتطلب ملف مجموعة الإجراءات إصداراً أحدث من برنامج كشيدة
+@msg	the action set file needs a later version of Kasheeda	يتطلب ملف مجموعة الإجراءات إصداراً أحدث من برنامج كشيدة
 @msg	the action set names are not a list	أسماء مجموعات الإجراءات ليست في صيغة قائمة
 @msg	the action set would be larger than 8 MiB	سيتجاوز حجم مجموعة الإجراءات 8 ميجابايت
 @msg	the action sets changed; nothing was deleted	طرأت تغييرات على مجموعات الإجراءات؛ لم يتم حذف أي شيء
@@ -9124,7 +9124,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the command made no object	لم يُنشئ الأمر أي كائن
 @msg	the composite fonts make a file larger than 4 MB, which Import can't read; export fewer of them	تؤدي الخطوط المركبة إلى إنشاء ملف يتجاوز حجمه 4 ميجابايت، وهو حجم لا يمكن لعملية الاستيراد قراءته؛ تصدير عدد أقل منها
 @msg	the compound shape is too complex to expand	الشكل المركب معقد للغاية بحيث لا يمكن توسيعه
-@msg	the compressed file unpacks to more than VectorCraft reads ({_1} MB of document, {_2} MB per image)	الملف المضغوط عند فك ضغطه يتجاوز الحدود التي يمكن لبرنامج كشيدة معالجتها ({_1} ميجابايت للمستند، و{_2} ميجابايت لكل صورة)
+@msg	the compressed file unpacks to more than Kasheeda reads ({_1} MB of document, {_2} MB per image)	الملف المضغوط عند فك ضغطه يتجاوز الحدود التي يمكن لبرنامج كشيدة معالجتها ({_1} ميجابايت للمستند، و{_2} ميجابايت لكل صورة)
 @msg	the constructor did not return a typed array	لم يُرجع المُنشئ مصفوفة ذات نوع محدد
 @msg	the constructor {name} did not give an object	لم يُرجع المُنشئ {name} كائنًا
 @msg	the container of the listed objects is gone	حاوية الكائنات المدرجة لم تعد موجودة
@@ -9203,7 +9203,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the export region is not finite	منطقة التصدير ليست محدودة (غير منتهية)
 @msg	the export returned unreadable data	أعادت عملية التصدير بيانات غير قابلة للقراءة
 @msg	the export wrote no file	لم يتم إنشاء أي ملف أثناء عملية التصدير
-@msg	the file has no version VectorCraft reads	إصدار الملف غير مدعوم من قِبل برنامج كشيدة
+@msg	the file has no version Kasheeda reads	إصدار الملف غير مدعوم من قِبل برنامج كشيدة
 @msg	the file has {count} slices, more than the {MAX_SLICES} read	يحتوي الملف على {count} من الأجزاء، وهو عدد أكبر من {MAX_SLICES} الذي تمت قراءته
 @msg	the file holds more than {COMPOSITE_FONTS_MAX} composite fonts	يحتوي الملف على أكثر من {COMPOSITE_FONTS_MAX} من الخطوط المركبة
 @msg	the file holds no `variableSets` element	الملف لا يحتوي على عنصر `variableSets`
@@ -9221,17 +9221,17 @@ swatch	[Registration]	[تسجيل]
 @msg	the file is no longer in the plug-in store	لم يعد الملف موجوداً في متجر الإضافات
 @msg	the file is not an XMP metadata template	الملف ليس نموذجاً لبيانات وصفية بتنسيق XMP
 @msg	the file is too large	حجم الملف كبير جداً
-@msg	the file is version {n}, made by a newer VectorCraft	الملف من الإصدار {n}، وقد أُنشئ بواسطة إصدار أحدث من برنامج كشيدة
+@msg	the file is version {n}, made by a newer Kasheeda	الملف من الإصدار {n}، وقد أُنشئ بواسطة إصدار أحدث من برنامج كشيدة
 @msg	the file isn't valid SVG: {e}	الملف ليس ملف SVG صالحاً: {e}
 @msg	the file names no device to simulate	الملف لا يحدد جهازاً لمحاكاته
 @msg	the file names no plate	الملف لا يحدد لوحة
 @msg	the file names no rendering intent	الملف لا يحدد نمط عرض
 @msg	the file stopped being read (please report this bug)	توقفت عملية قراءة الملف (يرجى الإبلاغ عن هذا الخطأ البرمجي)
-@msg	the file was saved by a newer version of VectorCraft (version {v})	تم حفظ الملف بواسطة إصدار أحدث من برنامج كشيدة (الإصدار {v})
+@msg	the file was saved by a newer version of Kasheeda (version {v})	تم حفظ الملف بواسطة إصدار أحدث من برنامج كشيدة (الإصدار {v})
 @msg	the file was updated or encrypted already	الملف محدث بالفعل أو مشفر
 @msg	the file would be larger than {_1} MiB: export fewer with `names`	سيتجاوز حجم الملف {_1} ميبي بايت؛ يرجى تقليل عدد العناصر المصدرة باستخدام `names`
 @msg	the file's preview header points outside the file	لم يُرجع المولد أي كائنات
-@msg	the file's version {v} is newer than this version of VectorCraft reads ({TRACE_PRESET_VERSION})	إصدار الملف {v} أحدث مما يمكن لهذا الإصدار من برنامج كشيدة قراءته ({TRACE_PRESET_VERSION})
+@msg	the file's version {v} is newer than this version of Kasheeda reads ({TRACE_PRESET_VERSION})	إصدار الملف {v} أحدث مما يمكن لهذا الإصدار من برنامج كشيدة قراءته ({TRACE_PRESET_VERSION})
 @msg	the file's {added} new presets would make more than {TRACE_PRESET_MAX_COUNT} saved tracing presets: delete some first	إضافة الإعدادات المسبقة الجديدة ({added}) ستؤدي إلى تجاوز الحد الأقصى للإعدادات المسبقة المحفوظة ({TRACE_PRESET_MAX_COUNT})؛ يرجى حذف بعضها
 @msg	the files come to more than 1 GB: add fewer at a time	يتجاوز حجم الملفات 1 جيجابايت: أضف عدداً أقل من الملفات في المرة الواحدة
 @msg	the first argument of DataView must be an ArrayBuffer	يجب أن يكون المعامل الأول لـ DataView من نوع ArrayBuffer
@@ -9747,7 +9747,7 @@ swatch	[Registration]	[تسجيل]
 @msg	typing in progress isn't in what the plug-in was given: nothing was changed	عملية الكتابة الجارية لا تتوافق مع البيانات المُقدَّمة للمكوّن الإضافي؛ لم يتم إجراء أي تغييرات
 @msg	ui.character.set needs value	تتطلب الدالة ui.character.set قيمةً محددة
 @msg	ui.character.{action} needs {name}	تتطلب ui.character.{action} وجود {name}
-@msg	ui.dock `{operation}` is not available in VectorCraft	العنصر ui.dock `{operation}` غير متاح في كشيدة
+@msg	ui.dock `{operation}` is not available in Kasheeda	العنصر ui.dock `{operation}` غير متاح في كشيدة
 @msg	ui.glyphs.glyphForm needs a form	تتطلب ui.glyphs.glyphForm تحديد شكل
 @msg	ui.glyphs.show needs a category	تتطلب ui.glyphs.show تحديد فئة
 @msg	unexpected host trap	خطأ غير متوقع في النظام المضيف
@@ -10350,7 +10350,7 @@ swatch	[Registration]	[تسجيل]
 @msg	inseparable: at most {KINSOKU_CATEGORY_MAX} characters in all	inseparable: {KINSOKU_CATEGORY_MAX} محرفًا كحد أقصى في المجموع
 @msg	insertionLocation must be PLACEBEFORE, PLACEAFTER, PLACEATBEGINNING or PLACEATEND	يجب أن تكون insertionLocation واحدة من PLACEBEFORE أو PLACEAFTER أو PLACEATBEGINNING أو PLACEATEND
 @msg	insertionLocation must be an ElementPlacement value	يجب أن تكون insertionLocation قيمة ElementPlacement
-@msg	it has {_1}, which VectorCraft doesn't read from it yet	فيه {_1}، وكشيدة لا تقرأه منه بعد
+@msg	it has {_1}, which Kasheeda doesn't read from it yet	فيه {_1}، وكشيدة لا تقرأه منه بعد
 @msg	matrix must be a Matrix with a finite {k}	يجب أن تكون matrix من نوع Matrix مع {k} منتهية
 @msg	matte: {e}	matte: {e}
 @msg	must have `kind` alert, confirm, prompt or window	يجب أن تحمل `kind` واحدة من alert أو confirm أو prompt أو window

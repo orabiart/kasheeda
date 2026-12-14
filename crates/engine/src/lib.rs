@@ -1,4 +1,4 @@
-//! The VectorCraft engine façade.
+//! The Kasheeda engine façade.
 //!
 //! Every user-visible action is a command with a stable id (`object.group`, `select.same.fillColor`,
 //! `shape.rectangle`…) and JSON parameters. The egui UI, the CLI, the control channel and the MCP

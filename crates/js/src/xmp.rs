@@ -16,7 +16,7 @@
 //! packet gives them, or a new prefix when that one is taken; a namespace the packet declares and no
 //! such name uses is not added.
 //!
-//! VectorCraft's own rules: a packet or a written packet holds at most [`MAX_BYTES`] bytes,
+//! Kasheeda's own rules: a packet or a written packet holds at most [`MAX_BYTES`] bytes,
 //! elements nest at most 64 deep, and each holds at most 1,024 attributes and has at most 1,024
 //! namespace declarations in scope, both as read and as written; a
 //! child of `rdf:RDF` other than `rdf:Description` and text beside the descriptions or their

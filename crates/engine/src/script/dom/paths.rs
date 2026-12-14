@@ -11,7 +11,7 @@
 //! written together with one `path.setAnchors` ([`flush`]) before any other member, command or
 //! path's points are read or changed, and when the script ends.
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! Kasheeda's own rules, which the help pages do not state:
 //! - `Document.pathItems` lists the document's paths in the order of `pageItems`, paths inside
 //!   groups and compound paths included.
 //! - A change to the geometry or paint of a path that is hidden or locked, or that is in a hidden

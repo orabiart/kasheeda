@@ -75,7 +75,7 @@ fn counted(unit: &str) -> Option<UnitKind> {
 
 /// The note under a setting the desktop app reads once, when it starts.
 fn applies_at_start() -> String {
-    tl!("Applies the next time VectorCraft starts.").to_string()
+    tl!("Applies the next time Kasheeda starts.").to_string()
 }
 
 /// The groups of a page, one per run of equal sections.
@@ -163,11 +163,11 @@ impl Live<'_> {
                     notes.push(applies_at_start());
                 }
                 // Where the desktop draws the frame, its title bar stays with this option on or off until
-                // VectorCraft Title Bar on Every Desktop is turned on.
+                // Kasheeda Title Bar on Every Desktop is turned on.
                 if APP_TITLE_BAR_SHOWN && self.app.desktop_keeps_frame && !from_env && !self.bool_of("appTitleBar") {
                     notes.push(
                         tl!(
-                            "This desktop draws the window's title bar with this option on or off while VectorCraft Title Bar on Every Desktop is off."
+                            "This desktop draws the window's title bar with this option on or off while Kasheeda Title Bar on Every Desktop is off."
                         )
                         .to_string(),
                     );

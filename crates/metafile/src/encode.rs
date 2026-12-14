@@ -1,4 +1,4 @@
-//! Translate VectorCraft's drawing operations to the shared metafile writers.
+//! Translate Kasheeda's drawing operations to the shared metafile writers.
 use craft_metafile::{
     Cap, Join,
     write::{self, Dash, Op, Pen},
@@ -12,7 +12,7 @@ pub(crate) fn write(ops: Vec<scene::Op>, region: Rect, kind: Kind, title: &str, 
     let ops: Vec<_> = ops.into_iter().map(|op| convert(op, kind)).collect();
     let invalid = || "the export region is empty".to_string();
     match kind {
-        Kind::Emf => write::emf(&ops, region, "VectorCraft", title).ok_or_else(invalid),
+        Kind::Emf => write::emf(&ops, region, "Kasheeda", title).ok_or_else(invalid),
         Kind::Wmf => {
             let out = write::wmf(&ops, region).ok_or_else(invalid)?;
             for (lost, warning) in [
@@ -39,7 +39,7 @@ fn convert(op: scene::Op, kind: Kind) -> Op {
                 if kind == Kind::Emf && native.emf_pen_draws() {
                     Some(native)
                 } else {
-                    // Keep VectorCraft's own dash placement for strokes that cannot use an
+                    // Keep Kasheeda's own dash placement for strokes that cannot use an
                     // EMF native pen, including adjusted dashes around corners in WMF.
                     if let Some(dashed) = vectorcraft_effects::stroke::dash(&path, &dash) {
                         path = dashed.path;

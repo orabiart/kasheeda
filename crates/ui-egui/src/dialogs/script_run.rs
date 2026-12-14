@@ -712,7 +712,7 @@ fn listed(prompt: StandardPrompt, r: &Value) -> StandardPrompt {
     if lines.is_empty() {
         return prompt;
     }
-    prompt.paragraph(tl!("VectorCraft read this script without running it.")).lines(lines.into_iter().map(Into::into))
+    prompt.paragraph(tl!("Kasheeda read this script without running it.")).lines(lines.into_iter().map(Into::into))
 }
 
 fn growth_question() -> GrowthQuestion {
@@ -1021,7 +1021,7 @@ fn choose(app: &mut VectorcraftApp) {
 }
 
 /// How long the print question's Print button takes no click after the dialog is first drawn, in
-/// seconds: VectorCraft's own value, so a click or key meant for what was there before does not
+/// seconds: Kasheeda's own value, so a click or key meant for what was there before does not
 /// send a job.
 pub(crate) const PRINT_ENABLE_DELAY_SECS: f64 = 1.0;
 

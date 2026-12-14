@@ -108,17 +108,17 @@ fn jpeg_frames(parts: [&[u8]; 2], steps: &mut u64, fits: impl Fn(u16, u16) -> bo
     }
 }
 
-/// Most strips or tiles the first image of a TIFF may have: VectorCraft's own limit, 1/1024 of
+/// Most strips or tiles the first image of a TIFF may have: Kasheeda's own limit, 1/1024 of
 /// [`crate::MAX_RASTER_ALLOC`] (524,288 in the web app, 2,097,152 on the desktop). The decoder
 /// reads an offset and a byte count of 8 bytes each for every one into memory before anything else.
 pub const MAX_TIFF_CHUNKS: u64 = crate::MAX_RASTER_ALLOC / 1024;
 
 /// Most pixels the JPEG of a JPEG-compressed TIFF tile may declare when it declares more pixels
-/// than the whole image has: VectorCraft's own limit (2048 × 2048, 16 MB as CMYK).
+/// than the whole image has: Kasheeda's own limit (2048 × 2048, 16 MB as CMYK).
 pub const MAX_JPEG_TILE_PIXELS: u64 = 1 << 22;
 
 /// Most steps reading the JPEG headers of a TIFF's strips or tiles may take (a byte looked at, a
-/// segment passed over or a strip offset read): VectorCraft's own limit.
+/// segment passed over or a strip offset read): Kasheeda's own limit.
 const MAX_JPEG_HEADER_STEPS: u64 = 1 << 24;
 
 /// The width and height of the first image of TIFF or BigTIFF `bytes` when it has more strips or
@@ -440,7 +440,7 @@ fn extra_samples(d: &mut tiff::decoder::Decoder<Cursor<&[u8]>>) -> Vec<u16> {
 }
 
 /// Most samples a pixel of a TIFF is read with, its color and extra samples included, as the
-/// file's SamplesPerPixel counts them: VectorCraft's own limit.
+/// file's SamplesPerPixel counts them: Kasheeda's own limit.
 const MAX_EXTRA_SAMPLES_PIXEL: usize = 64;
 
 /// The bytes of the row the decoder of the TIFF `d` reads takes before it reads each strip or tile

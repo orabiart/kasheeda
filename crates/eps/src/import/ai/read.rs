@@ -21,7 +21,7 @@
 //! - State: hidden `Xw`, locked `A`, transparency `mode opacity isolate knockout shape Xy`.
 //! - Names: an `/ArtDictionary` after an object, its `AI10_ArtUID` the name's XML id.
 //! - Artboards: the `ArtboardArray` of the `/Document` dictionary, with each one's display
-//!   options, else `%AI3_Cropmarks`, else the art size (`%AI5_ArtSize`; VectorCraft's own default,
+//!   options, else `%AI3_Cropmarks`, else the art size (`%AI5_ArtSize`; Kasheeda's own default,
 //!   US Letter, in a `.ai` of versions 3 and 4, which don't give it) around the template box's center (`%AI3_TemplateBox`,
 //!   `%%TemplateBox` in older files), which the version 7 specification (§2.2) puts at the
 //!   artboard's center, else (a file in the legacy format another app wrote) the bounding box.
@@ -242,7 +242,7 @@ pub struct Structure {
     pub page_widths: vectorcraft_pdf::PageWidths,
     /// The file's `%AI24_LargeCanvasScale` (1 when it declares none), applied or not.
     pub canvas_scale: f64,
-    /// The data's symbols are at their own size, whatever its scale: VectorCraft wrote it (its
+    /// The data's symbols are at their own size, whatever its scale: Kasheeda wrote it (its
     /// `%%Creator` is [`crate::ai_editing::CREATOR_TEXT`]).
     pub symbols_own_size: bool,
     /// The objects by their XML id (`AI10_ArtUID`), a text object by its slot's id: `None` for an

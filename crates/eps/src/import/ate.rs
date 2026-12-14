@@ -447,7 +447,7 @@ struct Para {
 const KINSOKU_HARD: &str = "PhotoshopKinsokuHard";
 /// The name of the document's predefined Soft Kinsoku set.
 const KINSOKU_SOFT: &str = "PhotoshopKinsokuSoft";
-/// The warning when a paragraph's Kinsoku set is one VectorCraft doesn't have.
+/// The warning when a paragraph's Kinsoku set is one Kasheeda doesn't have.
 pub(crate) const KINSOKU_SETS_LEFT_OUT: &str = "custom Kinsoku sets were left out: their paragraphs take the set their paragraph style has";
 
 /// The Kinsoku sets of text document `doc` (the list at key 0 of key 4 of its resources), in
@@ -473,7 +473,7 @@ const MAX_TAB_POSITION: f64 = 100_000.0;
 /// every paragraph that has them. The paragraphs past it take the default stops, with a warning.
 const MAX_STORY_TABS: usize = 1 << 20;
 /// The warning when [`MAX_STORY_TABS`] leaves tab stops out.
-pub(crate) const TABS_LEFT_OUT: &str = "tab stops past VectorCraft's limits were left out";
+pub(crate) const TABS_LEFT_OUT: &str = "tab stops past Kasheeda's limits were left out";
 
 /// The text of one story, in the units of the text document.
 #[derive(Debug)]
@@ -1294,7 +1294,7 @@ impl Story {
     }
 
     /// For a blank story (nothing but spaces and line ends) in an area frame or on a path, an empty
-    /// text object with that frame or path, as [`Self::node`] would make it, as VectorCraft's Type
+    /// text object with that frame or path, as [`Self::node`] would make it, as Kasheeda's Type
     /// tool keeps such an empty frame (#85, #154). Its text is the story's, spaces kept. `None` for
     /// any other story or frame.
     pub(super) fn blank_frame_node(&self, id: NodeId, frame: usize, template: (f64, f64), to_doc: Affine) -> Option<Node> {
@@ -1436,7 +1436,7 @@ impl Story {
         self.tabs_left_out.get()
     }
 
-    /// Does a paragraph have a Kinsoku set VectorCraft doesn't have ([`Para::kinsoku_custom`])?
+    /// Does a paragraph have a Kinsoku set Kasheeda doesn't have ([`Para::kinsoku_custom`])?
     pub(super) fn kinsoku_sets_left_out(&self) -> bool {
         self.paras.iter().any(|(_, p)| p.kinsoku_custom)
     }
@@ -1792,7 +1792,7 @@ mod tests {
     }
 
     /// The document's Kinsoku sets are known by their names, in order: the predefined Hard and
-    /// Soft sets, in either string form, and any other set as one VectorCraft doesn't have.
+    /// Soft sets, in either string form, and any other set as one Kasheeda doesn't have.
     #[test]
     fn the_documents_kinsoku_sets_are_known_by_name() {
         let utf16: Vec<u8> = b"(\xfe\xff".iter().copied().chain(KINSOKU_SOFT.bytes().flat_map(|c| [0, c])).chain(*b")").collect();
@@ -1812,7 +1812,7 @@ mod tests {
     /// Keys 23 to 27 are the paragraph's East Asian settings: Bunri-Kinshi (23), Burasagari (24:
     /// 0 None, 1 Regular, 2 Force), Kinsoku Shori Type (25: 0 Push In First, 1 Push Out First, 2
     /// Push Out Only) and the Kinsoku set (27: `/nil` for None, else the index of one of the
-    /// document's sets). A value that can't be read, and a set VectorCraft doesn't have, take the
+    /// document's sets). A value that can't be read, and a set Kasheeda doesn't have, take the
     /// paragraph style's, or else the document's.
     #[test]
     fn a_paragraph_keeps_its_east_asian_settings() {
@@ -1840,7 +1840,7 @@ mod tests {
         // The paragraph style it is based on (key 6), then [Normal Paragraph Style].
         assert_eq!(settings(b"/5 << >> /6 1"), (Kinsoku::Soft, KinsokuShoriType::PushOutOnly, Burasagari::Forced, true));
         assert_eq!(settings(b"/5 << /23 false >> /6 1"), (Kinsoku::Soft, KinsokuShoriType::PushOutOnly, Burasagari::Forced, false));
-        // A set VectorCraft doesn't have takes the paragraph style's, and the paragraph says so.
+        // A set Kasheeda doesn't have takes the paragraph style's, and the paragraph says so.
         assert_eq!(settings(b"/5 << /27 2 >>"), normal);
         assert!(para(b"/5 << /27 2 >>").kinsoku_custom);
         assert!(!para(b"/5 << /27 0 >>").kinsoku_custom && !para(b"/5 << >>").kinsoku_custom);
@@ -1864,7 +1864,7 @@ mod tests {
             assert_eq!(settings(unreadable), normal, "{}", String::from_utf8_lossy(unreadable));
             assert!(!para(unreadable).kinsoku_custom, "{}", String::from_utf8_lossy(unreadable));
         }
-        // Without any of the keys, VectorCraft's defaults.
+        // Without any of the keys, Kasheeda's defaults.
         let bare = Texts { para_defaults: Val::Dict(BTreeMap::new()), para_sheets: vec![], kinsoku_sets: vec![], ..texts };
         let p = para_style(&bare.para(Some(&read(b"/5 << >>").unwrap())), 1.0);
         let d = ParaStyle::default();

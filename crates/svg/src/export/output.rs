@@ -1,6 +1,6 @@
 use super::*;
 
-/// Escape a double-quoted attribute, retaining VectorCraft's apostrophe entity spelling.
+/// Escape a double-quoted attribute, retaining Kasheeda's apostrophe entity spelling.
 pub(super) fn xml_attr_escape(s: &str) -> String {
     let escaped = craft_xml::esc_attr(s);
     if escaped.contains('\'') { escaped.replace('\'', "&apos;") } else { escaped }

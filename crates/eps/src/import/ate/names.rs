@@ -16,7 +16,7 @@
 //! The other names here (the sets' lists, a resource and its kind, a font record's version, the
 //! styles' name, parent and features, a Kinsoku set's name and data, a frame's point, curve, first
 //! baseline and path options, the runs and their kerning, a strike's kind and origin, the tab stops
-//! and the paints) are VectorCraft's own reading of the format, matched to the numbers the reader
+//! and the paints) are Kasheeda's own reading of the format, matched to the numbers the reader
 //! already uses.
 //!
 //! Only the keys the text document's reader looks at, and the dictionaries on the way to them, are

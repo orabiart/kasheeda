@@ -71,11 +71,11 @@ fn too_many_elements() -> SvgError {
 }
 
 /// Most bytes of style values usvg may copy into the elements of an SVG and the SVG images it
-/// shows, all together: VectorCraft's own limit.
+/// shows, all together: Kasheeda's own limit.
 pub(crate) const MAX_COPIED_STYLES: u64 = 64 << 20;
 
 /// Most tests of a style sheet selector's parts against elements an SVG and the SVG images it
-/// shows may take, all together: VectorCraft's own limit.
+/// shows may take, all together: Kasheeda's own limit.
 pub(crate) const MAX_SELECTOR_TESTS: u64 = 50_000_000;
 
 /// What usvg keeps for each value it copies besides its bytes (the count and length of a shared

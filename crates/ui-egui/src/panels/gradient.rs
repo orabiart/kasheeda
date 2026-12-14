@@ -454,7 +454,7 @@ fn aspect_field(app: &mut VectorcraftApp, ui: &mut Ui, g: &GradientPaint, placed
 
 /// The Method menu: how a linear or radial gradient mixes the colours between its stops, Classic
 /// or Perceptual, or around the hue wheel one way or the other (Hue Clockwise and Hue
-/// Counterclockwise, VectorCraft's own methods).
+/// Counterclockwise, Kasheeda's own methods).
 fn method_select(app: &mut VectorcraftApp, ui: &mut Ui, g: &GradientPaint, is_grad: bool) {
     let methods = [
         (GradientMethod::Classic, tl!("Classic")),

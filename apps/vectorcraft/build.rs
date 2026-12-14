@@ -1,4 +1,4 @@
-//! Windows only: embed the app icon and version info (VERSIONINFO) into `vectorcraft.exe`. Everywhere,
+//! Windows only: embed the app icon and version info (VERSIONINFO) into `kasheeda.exe`. Everywhere,
 //! fix the build's channel and the version it reports.
 //!
 //! `VECTORCRAFT_BUILD_CHANNEL=nightly-v1` makes a Nightly build and needs an exact feed identity in
@@ -52,12 +52,12 @@ fn main() -> Result<(), String> {
     println!("cargo:rerun-if-env-changed=VECTORCRAFT_REQUIRE_WINRES");
     let mut res = winresource::WindowsResource::new();
     res.set_icon(build_channel::windows_icon_path(nightly))
-        .set("ProductName", if nightly { "VectorCraft Nightly" } else { "VectorCraft" })
-        .set("FileDescription", if nightly { "VectorCraft Nightly vector illustration editor" } else { "VectorCraft vector illustration editor" })
+        .set("ProductName", if nightly { "Kasheeda Nightly" } else { "Kasheeda" })
+        .set("FileDescription", if nightly { "Kasheeda Nightly vector illustration editor" } else { "Kasheeda vector illustration editor" })
         .set("CompanyName", "Learning Machines LLC")
         .set("LegalCopyright", "Copyright (c) the VectorCraft authors. MIT OR Apache-2.0.")
-        .set("OriginalFilename", "vectorcraft.exe")
-        .set("InternalName", "vectorcraft");
+        .set("OriginalFilename", "kasheeda.exe")
+        .set("InternalName", "kasheeda");
     if nightly {
         // The Launcher verifies the PE ProductVersion against the exact feed identity, not FileVersion.
         res.set("ProductVersion", &built_version);

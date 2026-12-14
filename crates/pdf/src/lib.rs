@@ -1,4 +1,4 @@
-//! VectorCraft PDF export and import.
+//! Kasheeda PDF export and import.
 //!
 //! - [`export`] writes one PDF page per artboard with `krilla`: vector paths (fills, strokes with
 //!   caps/joins/miter/dashes, inside/outside alignment as clips, non-zero/even-odd; arrowheads,
@@ -104,7 +104,7 @@ pub use settings::*;
 use vectorcraft_doc::Document;
 
 /// The application's name, which the built-in presets and their descriptions carry.
-pub const APP: &str = "VectorCraft";
+pub const APP: &str = "Kasheeda";
 
 /// Export options: the Save PDF settings plus what one export run decides (pages, title, date).
 #[derive(Clone, Debug, Default)]

@@ -4,11 +4,11 @@
 //! `ShowExternalJSXWarning` is the preference `showExternalScriptWarning`, the warning before a
 //! script picked with File › Scripts › Other Script… runs. A script turns it on at once; turning it
 //! off waits for the person to answer Yes to a confirm, and throws when the run cannot ask anyone
-//! (VectorCraft's own rule). Every other key is kept in
+//! (Kasheeda's own rule). Every other key is kept in
 //! [`crate::Prefs::script_preferences`], with the preferences, so it lasts across runs and restarts
 //! and a failed or stopped run puts it back as it was.
 //!
-//! VectorCraft's own rules, which the help page does not state:
+//! Kasheeda's own rules, which the help page does not state:
 //! - A key that was never stored reads as `false`, `0`, `0` or `""`.
 //! - A getter of another type converts the stored value as `Boolean`, `Number` or `String` do;
 //!   `getIntegerPreference` drops the fraction, and gives `0` for a value that is not a number.

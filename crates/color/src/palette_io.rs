@@ -40,7 +40,7 @@ impl PaletteFormat {
     }
     pub fn label(self) -> &'static str {
         match self {
-            PaletteFormat::Native => "VectorCraft Swatches (.vcswatches)",
+            PaletteFormat::Native => "Kasheeda Swatches (.vcswatches)",
             PaletteFormat::Gpl => "GPL Palette (.gpl)",
             PaletteFormat::Ase => "Swatch Exchange (.ase)",
             PaletteFormat::Css => "CSS Custom Properties (.css)",
@@ -149,14 +149,14 @@ fn from_cms_palette(p: Palette) -> SwatchLibrary {
     }
 }
 
-/// Maps structured shared palette errors to VectorCraft's translatable messages.
+/// Maps structured shared palette errors to Kasheeda's translatable messages.
 fn palette_error(err: PaletteError) -> String {
     match err {
         PaletteError::UnsupportedFormat => "not a supported palette (.gpl, .ase, or .acb)".into(),
         PaletteError::TruncatedAse => "the swatch exchange file is cut short".into(),
         PaletteError::TruncatedAcb => "the color book is cut short".into(),
         PaletteError::AseWriteEntryLimit { limit, entries } => format!(
-            "VectorCraft reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}",
+            "Kasheeda reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}",
             ASE_MAX_ENTRIES = limit
         ),
         PaletteError::AseReadEntryLimit { limit } => {

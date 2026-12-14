@@ -5826,7 +5826,7 @@ fn starts_from(dir: &std::path::Path, id: &str, data: &str) -> (bool, bool) {
     (vectorcraft_plugins::registry::get(id).is_some(), asks)
 }
 
-/// The grants file as VectorCraft wrote it keeps its grants; once it is changed outside VectorCraft
+/// The grants file as Kasheeda wrote it keeps its grants; once it is changed outside Kasheeda
 /// it grants nothing, and its plug-ins ask again: a grant given more permissions, a grant added, the
 /// MAC taken out or cut short, a MAC made with another key, the file cut short, and the file copied
 /// into another plug-in folder.
@@ -6234,7 +6234,7 @@ fn an_earlier_grants_file_put_back_grants_nothing() {
     std::fs::write(&grants, &one).unwrap();
     assert_eq!(starts_from(&folder.0, id, &data), (false, true), "the last revoked grant doesn't come back");
 
-    // A grant revoked from a file edited outside VectorCraft doesn't come back with a signed copy
+    // A grant revoked from a file edited outside Kasheeda doesn't come back with a signed copy
     // made before the edit either.
     let mut s = session();
     s.attach_plugin_store(folder.0.clone());

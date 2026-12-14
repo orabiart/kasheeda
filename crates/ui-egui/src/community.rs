@@ -31,7 +31,7 @@ pub fn link_urls(app: &mut VectorcraftApp) -> [(&'static str, String); 3] {
     let url = |k: &str| l[k].as_str().unwrap_or("").to_string();
     [
         (tl!("ArtCraft website"), url("website")),
-        (tl!("VectorCraft on getartcraft.com"), url("appPage")),
+        (tl!("Kasheeda on GitHub"), url("appPage")),
         (tl!("Source code on GitHub"), url("github")),
     ]
 }
@@ -67,9 +67,9 @@ mod tests {
             opened,
             [
                 "https://discord.gg/artcraft",
-                "https://getartcraft.com",
-                "https://getartcraft.com/apps/vectorcraft",
-                "https://github.com/storytold/vectorcraft"
+                "https://github.com/orabiart/kasheeda",
+                "https://github.com/orabiart/kasheeda/releases",
+                "https://github.com/orabiart/kasheeda"
             ]
         );
         // The control channel / MCP path returns the URL without opening a browser.
@@ -83,7 +83,7 @@ mod tests {
         crate::i18n::set_current(crate::i18n::Lang::EN);
         let mut app = VectorcraftApp::new(vectorcraft_engine::Session::new(), Default::default());
         let links = link_urls(&mut app);
-        assert_eq!(links.each_ref().map(|(label, _)| *label), ["ArtCraft website", "VectorCraft on getartcraft.com", "Source code on GitHub"]);
+        assert_eq!(links.each_ref().map(|(label, _)| *label), ["Kasheeda on GitHub", "Kasheeda releases", "Source code on GitHub"]);
         for (label, url) in &links {
             assert!(url.starts_with("https://"), "{label}: {url}");
         }

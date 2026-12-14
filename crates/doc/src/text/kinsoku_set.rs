@@ -6,7 +6,7 @@
 //!
 //! Behavior reference: the help page
 //! <https://helpx.adobe.com/illustrator/desktop/design-with-text/edit-format-text/use-kinsoku-for-japanese-line-breaking.html>.
-//! The name rules and the limits are VectorCraft's own.
+//! The name rules and the limits are Kasheeda's own.
 
 use serde::{Deserialize, Serialize};
 

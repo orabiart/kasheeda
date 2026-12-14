@@ -10,7 +10,7 @@
 //! <https://ai-scripting.docsforadobe.dev/jsobjref/TextFrameItem/> describe them. Every change runs
 //! one of the `variable.*` and `dataset.*` commands.
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! Kasheeda's own rules, which the help pages do not state:
 //! - A `Variable` or a `Dataset` names its variable or data set by name. A rename or kind change
 //!   made through the object keeps the object working; once the name leaves the document any other
 //!   way (a delete, a rename by another command, an undo, a kind change by another command, or an
@@ -24,7 +24,7 @@
 //!   set named `Data Set 1` and so on, which becomes the active one.
 //! - Kinds are the strings `VariableKind.TEXTUAL`, `VariableKind.VISIBILITY`, `VariableKind.IMAGE`,
 //!   `VariableKind.GRAPH` and `VariableKind.Unknown`; `Unknown` is the kind of a variable a file
-//!   declared without one VectorCraft knows, and cannot be given.
+//!   declared without one Kasheeda knows, and cannot be given.
 //! - `Variable.pageItems` is a new array of the objects bound to the variable, in id order.
 //! - `activeDataset` is `null` with no active data set; assigning a `Dataset` of the document shows
 //!   its values in the art, as `display()` does.

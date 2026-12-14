@@ -176,7 +176,7 @@ fn staging_folder() -> PathBuf {
         CoTaskMemFree(Some(folder.0.cast()));
         path
     };
-    let path = path.join("VectorCraft").join("Thumbnails");
+    let path = path.join("Kasheeda").join("Thumbnails");
     if std::fs::create_dir_all(&path).is_ok() { path } else { std::env::temp_dir() }
 }
 

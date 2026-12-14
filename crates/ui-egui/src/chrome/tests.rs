@@ -2049,7 +2049,7 @@ fn the_zoom_hint_follows_animated_zoom() {
 fn window_title_with_no_document_is_the_app_name() {
     let app = crate::VectorcraftApp::new(Session::new(), Default::default());
     let title = super::window_title(&app);
-    assert!(title.contains("VectorCraft"), "{title}");
+    assert!(title.contains("Kasheeda"), "{title}");
 }
 
 /// The window's title names the active file and the app, and unsaved changes mark it.
@@ -2058,11 +2058,11 @@ fn window_title_follows_the_active_file() {
     let mut app = crate::VectorcraftApp::new(Session::new(), Default::default());
     app.run("file.new", json!({"width": 100, "height": 100, "name": "foo.svg"})).unwrap();
     let saved = super::window_title(&app);
-    assert!(saved.contains("foo.svg") && saved.contains("VectorCraft"), "{saved}");
+    assert!(saved.contains("foo.svg") && saved.contains("Kasheeda"), "{saved}");
     app.run("shape.rectangle", json!({"x": 0, "y": 0, "width": 10, "height": 10})).unwrap();
     let modified = super::window_title(&app);
     assert!(
-        modified != saved && modified.contains("foo.svg") && modified.contains("VectorCraft"),
+        modified != saved && modified.contains("foo.svg") && modified.contains("Kasheeda"),
         "an edit marks the title: {saved} then {modified}"
     );
 }
@@ -2073,10 +2073,10 @@ fn window_title_follows_the_active_file() {
 fn a_nightly_window_title_carries_the_nightly_name() {
     let mut app = crate::VectorcraftApp::new(Session::new(), Default::default());
     let nightly = crate::os_window::name_for(crate::os_window::LaunchIdentity::NightlyV1);
-    assert_eq!(super::window_title_named(&app, nightly), "VectorCraft Nightly");
+    assert_eq!(super::window_title_named(&app, nightly), "Kasheeda Nightly");
     app.run("file.new", json!({"width": 100, "height": 100, "name": "foo.svg"})).unwrap();
     let titled = super::window_title_named(&app, nightly);
-    assert!(titled.contains("foo.svg") && titled.ends_with("\u{2014} VectorCraft Nightly"), "{titled}");
+    assert!(titled.contains("foo.svg") && titled.ends_with("\u{2014} Kasheeda Nightly"), "{titled}");
 }
 
 /// The document tabs over `app`, with the same per-frame view synchronization as the app.

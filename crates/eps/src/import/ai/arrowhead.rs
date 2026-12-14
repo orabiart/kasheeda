@@ -6,7 +6,7 @@
 //! open stroked path with no fill whose anchors and handles all lie on that line, 1 pt wide. The
 //! sample ends where the line stops under the head. The rest of the art that paints is the head;
 //! its tip is its rightmost point, and a symbol unit is one point on a 1 pt stroke at 100 %, so a
-//! unit is the head's weight as it is for VectorCraft's own heads. Art that paints nothing (the
+//! unit is the head's weight as it is for Kasheeda's own heads. Art that paints nothing (the
 //! frame of the symbol's box, hidden or fully transparent art) is left out.
 
 use vectorcraft_doc::{AppearanceItem, CustomArrowhead, Node, NodeKind, StrokeLayer};

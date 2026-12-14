@@ -209,14 +209,14 @@ fn directives_are_read_at_the_start_of_a_line_in_both_forms() {
     let includes: Vec<_> = r.includes.iter().map(|i| (i.value.as_str(), i.line, i.status)).collect();
     assert_eq!(includes, [("lib/a.jsxinc", 3, IncludeStatus::NotRead)]);
     assert_eq!(problems(&r), [("unknownDirective", Some(8), Some("#pragma")), ("unknownDirective", Some(9), Some("#!"))]);
-    assert_eq!(r.needs, [Need::Language], "VectorCraft runs #targetengine");
+    assert_eq!(r.needs, [Need::Language], "Kasheeda runs #targetengine");
 }
 
 #[test]
 fn reflection_needs_only_the_language() {
     let r = report("var p = obj.reflect.properties;\nvar m = $.reflect.find('write');\n");
     assert_eq!(feature(&r, "reflection").map(|f| f.lines.clone()), Some(vec![1, 2]));
-    assert_eq!(r.needs, [Need::Language], "VectorCraft runs reflect");
+    assert_eq!(r.needs, [Need::Language], "Kasheeda runs reflect");
 }
 
 #[test]

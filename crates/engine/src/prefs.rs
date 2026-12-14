@@ -120,7 +120,7 @@ pub struct Prefs {
     /// sooner. Off, every key runs on its press and the dialog shows no Hold column.
     pub hold_shortcuts: bool,
     /// Seconds a key with a hold shortcut must stay down before the hold shortcut runs (Hold
-    /// Shortcut Delay, 0.2 to 1.0). VectorCraft's own default, 0.35.
+    /// Shortcut Delay, 0.2 to 1.0). Kasheeda's own default, 0.35.
     pub key_hold_delay: f64,
     /// With View › Show Bounding Box on, the bounding box stays visible while a drag moves the
     /// selection, and the shape tools that show it draw it around the shape being drawn. Off (the
@@ -383,7 +383,7 @@ pub struct Prefs {
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub screen_export_presets: Vec<cmd::fileio::ScreenExportPreset>,
     // File Handling (continued)
-    /// Where Save as Template and New from Template start ("" = `Documents/VectorCraft Templates`).
+    /// Where Save as Template and New from Template start ("" = `Documents/Kasheeda Templates`).
     pub templates_folder: String,
     /// File Handling → Use System Defaults for Edit Original (#5236): Links panel › Edit Original
     /// opens a linked file in the system's default app for it; off, in the app that made it
@@ -398,7 +398,7 @@ pub struct Prefs {
     /// Preferences dialog field: resetting the preferences keeps it; `webExport.presets.*` edit it.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub web_export_presets: Vec<cmd::webexport::WebPreset>,
-    /// The VectorCraft Options a native Save or Save As used last (Preview, Embed ICC Profiles,
+    /// The Kasheeda Options a native Save or Save As used last (Preview, Embed ICC Profiles,
     /// Create PDF-Compatible File…; not the artboards it picked, nor Use Compression, which its
     /// preference decides): `file.formatOptions` offers them for a document not yet saved as a
     /// native file. Not a Preferences dialog field.
@@ -463,7 +463,7 @@ pub struct Prefs {
     /// preferences keeps it.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub import_matches: Vec<cmd::importmatches::ImportMatch>,
-    /// The values scripts store with `app.preferences` under keys that are not VectorCraft
+    /// The values scripts store with `app.preferences` under keys that are not Kasheeda
     /// preferences. Not a Preferences dialog field: it has no [`cmd::prefscmds::PREF_SPECS`] row,
     /// and resetting the preferences keeps it.
     #[serde(skip_serializing_if = "std::collections::BTreeMap::is_empty")]
@@ -493,7 +493,7 @@ impl PartialEq for ScriptPreference {
     }
 }
 
-/// The default Hold Shortcut Delay, in seconds (VectorCraft's own value).
+/// The default Hold Shortcut Delay, in seconds (Kasheeda's own value).
 pub const KEY_HOLD_DELAY: f64 = 0.35;
 /// The range of the Hold Shortcut Delay, in seconds.
 pub const KEY_HOLD_DELAY_RANGE: (f64, f64) = (0.2, 1.0);

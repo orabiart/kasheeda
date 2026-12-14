@@ -1,4 +1,4 @@
-//! Neutral wording in menus and panels: what users read names VectorCraft's own features.
+//! Neutral wording in menus and panels: what users read names Kasheeda's own features.
 
 use craft::menu::Node;
 use craft::ui::menu::PanelRow;
@@ -403,7 +403,7 @@ fn clipboard_preferences_name_the_legacy_format_neutrally() {
 fn shortcut_set_old_name_is_accepted() {
     use crate::shortcut_editor::{BUILTINS, PRESETS, import_json};
     let (old, _) = crate::shortcut_editor::LEGACY_PRESETS[0];
-    assert_eq!(PRESETS, ["VectorCraft Defaults", "Classic Defaults"]);
+    assert_eq!(PRESETS, ["Kasheeda Defaults", "Classic Defaults"]);
     // UI preferences saved by an earlier version load (and save again) under the current name.
     // A loaded file's old keys become the sets as the settings are sanitized.
     let ui = serde_json::from_value::<crate::state::UiState>(json!({ "shortcut_set": old })).unwrap().sanitized();
@@ -418,8 +418,8 @@ fn shortcut_set_old_name_is_accepted() {
     let mut app = app();
     app.run("shortcuts.preset", json!({ "name": old })).unwrap();
     assert_eq!(app.ui.shortcut_sets.active_name(&BUILTINS), "Classic Defaults");
-    app.run("shortcuts.preset", json!({ "name": "VectorCraft Defaults" })).unwrap();
-    assert_eq!(app.ui.shortcut_sets.active_name(&BUILTINS), "VectorCraft Defaults");
+    app.run("shortcuts.preset", json!({ "name": "Kasheeda Defaults" })).unwrap();
+    assert_eq!(app.ui.shortcut_sets.active_name(&BUILTINS), "Kasheeda Defaults");
     assert!(app.run("shortcuts.preset", json!({ "name": "Nope" })).is_err());
     let (set, _) = import_json(&json!({ "set": old, "overrides": {} })).unwrap();
     assert_eq!(set, "Classic Defaults");

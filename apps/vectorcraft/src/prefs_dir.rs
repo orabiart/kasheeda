@@ -1,4 +1,4 @@
-//! Where VectorCraft keeps its settings (`config.toml`, see `prefs.rs`), and next to it folders of the user's own
+//! Where Kasheeda keeps its settings (`config.toml`, see `prefs.rs`), and next to it folders of the user's own
 //! (Swatches, Graphic Styles, Fonts, Data Recovery, logs). The desktop app and `vectorcraft-cli`
 //! (which shares this file) read the same Fonts folder.
 
@@ -8,14 +8,14 @@ use std::path::PathBuf;
 #[path = "profile.rs"]
 pub(crate) mod profile;
 
-/// The settings folder: `VectorCraft` in ~/Library/Application Support (macOS) or %APPDATA%
+/// The settings folder: `Kasheeda` in ~/Library/Application Support (macOS) or %APPDATA%
 /// (Windows), or `vectorcraft` in $XDG_CONFIG_HOME or ~/.config (Linux and BSD), unless
 /// `profile.rs` chooses another.
 pub fn prefs_dir() -> Option<PathBuf> {
     profile::prefs_dir(false)
 }
 
-/// Have the font scans read VectorCraft's own Fonts folder, next to the settings, which
+/// Have the font scans read Kasheeda's own Fonts folder, next to the settings, which
 /// `text.addFontFiles` copies font files into. The folder is set whether or not
 /// `VECTORCRAFT_NO_PREFS` is set, as the Swatches and Graphic Styles folders are.
 pub fn install_fonts() {
@@ -27,7 +27,7 @@ pub fn install_fonts() {
 /// Have spelling and hyphenation read the Language packs installed in the Craft apps' shared font
 /// store (`proof.installPack`, or another Craft app), and install new ones there (#4936). Like the
 /// Fonts folder, whether or not `VECTORCRAFT_NO_PREFS` is set: the packs are the store's, not
-/// VectorCraft's preferences.
+/// Kasheeda's preferences.
 pub fn use_language_packs() {
     vectorcraft_engine::packs::use_font_store();
 }

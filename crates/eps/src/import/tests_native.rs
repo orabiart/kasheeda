@@ -1207,11 +1207,11 @@ fn unknown_operator_between_objects_falls_back() {
 fn unread_object_without_page_art_names_what_is_unread() {
     let art = native(&layer("Mixed", true, &os1_group(&format!("{}\nZZ", square(50, 10)))));
     let e = crate::ai_alone(&private(&art)).unwrap_err();
-    assert_eq!(e, "it has operators VectorCraft doesn't know (`ZZ`), which VectorCraft doesn't read from it yet");
+    assert_eq!(e, "it has operators Kasheeda doesn't know (`ZZ`), which Kasheeda doesn't read from it yet");
     let pattern = os1_group(&format!("(Absent) 0 0 1 1 0 0 0 0 0 [1 0 0 1 0 0] p\n{}", square_path(70, 10)));
     let art = native(&layer("Mixed", true, &format!("{}\n{pattern}", os1_group(&format!("{}\nZZ", square(50, 10))))));
     let e = crate::ai_alone(&private(&art)).unwrap_err();
-    assert_eq!(e, "it has operators VectorCraft doesn't know (`ZZ`) and pattern fills, which VectorCraft doesn't read from it yet");
+    assert_eq!(e, "it has operators Kasheeda doesn't know (`ZZ`) and pattern fills, which Kasheeda doesn't read from it yet");
 }
 
 #[test]
@@ -1904,7 +1904,7 @@ fn a_symbol_library_in_larger_units_comes_in_at_the_pages_size() {
     let points = board.replace("0 100 /Real", "0 1000 /Real").replace("100 0 /Real", "1000 0 /Real");
     let (d, warnings, _) = crate::layered_ai(&private(&library(&points)), in_points(pdf_part(10.0, 86.0), 10.0), vec![], false, true, 10.0);
     assert_eq!(bar_bounds(&d), Some(vectorcraft_geom::Rect::new(-6.0, -1.0, 6.0, 1.0)), "{warnings:?}");
-    // A library VectorCraft wrote (its `%%Creator`) has its symbols at their own size, whatever its
+    // A library Kasheeda wrote (its `%%Creator`) has its symbols at their own size, whatever its
     // scale.
     let own =
         |setup: &str| library(setup).replacen("%!PS-Adobe-3.0 \n", &format!("%!PS-Adobe-3.0 \n%%Creator: {}\n", crate::ai_editing::CREATOR_TEXT), 1);
@@ -3006,7 +3006,7 @@ fn a_large_canvas_ai_keeps_its_symbols_at_the_pages_size() {
     }
 }
 
-/// A large canvas `.ai` that VectorCraft wrote (its `%%Creator`) has its symbols defined at their
+/// A large canvas `.ai` that Kasheeda wrote (its `%%Creator`) has its symbols defined at their
 /// own size, as its `.ai` save writes them: their art keeps that size, and the instance, scaled with
 /// the layers, draws the same box, however the file opens.
 #[test]
@@ -5241,7 +5241,7 @@ fn area_type_keeps_its_area_type_options() {
 }
 
 /// A blank story in an area frame, hidden or shown, comes in as a text object that keeps its frame
-/// and draws nothing (its spaces kept), as VectorCraft's Type tool keeps an empty frame (#85, #154).
+/// and draws nothing (its spaces kept), as Kasheeda's Type tool keeps an empty frame (#85, #154).
 /// As point type, hidden or shown, it draws nothing and has nothing to keep: it is left out, without
 /// a note that something wasn't read.
 #[test]
@@ -6342,7 +6342,7 @@ fn to_art(p: kurbo::Point) -> (f64, f64) {
     (p.x, 100.0 - p.y)
 }
 
-/// What the live envelope `envelope` (on the page axes) draws, as VectorCraft draws it: the
+/// What the live envelope `envelope` (on the page axes) draws, as Kasheeda draws it: the
 /// format's paths (each subpath filled on its own, in the color its type is drawn in) and the
 /// page's PostScript for them.
 fn drawn_envelope(envelope: &Node) -> (String, String) {
@@ -7384,7 +7384,7 @@ fn drawn_stroked_envelope(envelope: &Node) -> (String, String) {
 
 /// An envelope of type with a character stroke, Distort Appearance on, whose drawn art strokes the
 /// bent glyph outlines at the stroke's own weight (as `.ai` files draw the strokes of type in an
-/// envelope, however much the grid squeezes or stretches it) opens live: VectorCraft draws the
+/// envelope, however much the grid squeezes or stretches it) opens live: Kasheeda draws the
 /// stroke that way too (#6644).
 #[test]
 fn an_envelope_of_stroked_type_whose_drawn_art_strokes_the_bent_outlines_at_the_weight_opens_live() {
@@ -7868,7 +7868,7 @@ fn aligned_dash_path() -> kurbo::BezPath {
 }
 
 /// What [`aligned_dash_style`] draws along [`aligned_dash_path`], with its dashes aligned to corners
-/// and path ends by VectorCraft or (`aligned` false) not, as look operators in black.
+/// and path ends by Kasheeda or (`aligned` false) not, as look operators in black.
 fn aligned_dash_look(aligned: bool) -> String {
     use vectorcraft_color::{Color, Paint};
     use vectorcraft_doc::{Dash, LineCap, LineJoin, StrokeLayer};
@@ -7910,7 +7910,7 @@ fn dashed_paths(d: &Document) -> Vec<bool> {
 }
 
 /// A stroke whose dashes are aligned to corners and path ends comes in as the path with that stroke,
-/// editable, where VectorCraft's fitting draws as its drawn look.
+/// editable, where Kasheeda's fitting draws as its drawn look.
 #[test]
 fn dashes_aligned_to_corners_that_draw_as_the_look_come_in_live() {
     let (d, notes) = crate::ai_alone(&private(&aligned_dash_file(&aligned_dash_look(true)))).unwrap();

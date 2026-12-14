@@ -573,7 +573,7 @@ fn data_scale(data: &[u8], doc: &Document, unit: f64, canvas: f64, boards: Optio
 /// ([`scale_symbol_art`]): with `units` `None` (an EPS's page), as many times as large as the data's
 /// declared large canvas scale; with `Some((unit, boards))`, as many times as large as
 /// [`use_styles`] draws the styles' strokes and effects ([`data_scale`], `boards` the editing data's
-/// artboards); at its own size in data VectorCraft wrote. Left as it is when `doc` has symbols
+/// artboards); at its own size in data Kasheeda wrote. Left as it is when `doc` has symbols
 /// already or the editing data has none this reads. `names` reads the symbols' names and keeps the
 /// notes on them.
 fn use_symbols(

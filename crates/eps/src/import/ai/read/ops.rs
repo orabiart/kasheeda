@@ -887,7 +887,7 @@ impl<'a> Reader<'a> {
         });
         // An image with a Warp is the object only where its live warp draws as its drawn look, and
         // while the import has a check left for it; otherwise its drawn look stays. So is a stroke
-        // with dashes aligned to corners and path ends, whose fitting is VectorCraft's own, within
+        // with dashes aligned to corners and path ends, whose fitting is Kasheeda's own, within
         // checks of its own ([`crate::import::ai::MAX_DASH_CHECKS`]) and without weighing the page:
         // the envelopes' checks and share of the page check stay theirs alone. Type with such
         // dashes keeps its drawn look, as before.
@@ -1272,12 +1272,12 @@ fn free_distort_measures(p: &serde_json::Value) -> bool {
 }
 
 /// The largest Twist angle, in degrees either way, read as a live effect on an object that isn't a
-/// path or compound path with straight segments: VectorCraft's own limit. An object with a larger
+/// path or compound path with straight segments: Kasheeda's own limit. An object with a larger
 /// Twist keeps the file's drawn look.
 const MAX_TWIST: f64 = 90.0;
 
 /// The largest Twist angle, in degrees either way, read as a live effect on a path or compound path
-/// with straight segments: VectorCraft's own limit. One with a larger Twist keeps the file's drawn
+/// with straight segments: Kasheeda's own limit. One with a larger Twist keeps the file's drawn
 /// look.
 const MAX_STRAIGHT_TWIST: f64 = 180.0;
 
@@ -1498,7 +1498,7 @@ fn styled(object: &Node, look: &Node, st: &crate::import::ai::style::ArtStyle, p
         object.appearance.contents_index
     };
     let appearance = Appearance { items, effects: st.effects.clone(), contents_index };
-    // Zig Zag's ridges are placed by VectorCraft's own rule: on objects other than type it is kept
+    // Zig Zag's ridges are placed by Kasheeda's own rule: on objects other than type it is kept
     // only where they draw the outline the drawn look has.
     if !slot && st.effects.iter().any(|e| e.id == "distort.zigZag") && !draws_look_outline(object, &appearance, look) {
         return None;
@@ -1718,7 +1718,7 @@ fn draws_look_outline(object: &Node, appearance: &Appearance, look: &Node) -> bo
 /// A graphic style's appearance from art style `st`, on no object: `None` when the style isn't one
 /// this reads, paints with a pattern, or paints with a gradient that names no swatch of `gradients`.
 /// A style that is one paint is its fill and stroke ([`crate::import::ai::style::ArtStyle::one_paint`]).
-/// A style keeps only its gradients' names and angles, so each one's gradient, by VectorCraft's own
+/// A style keeps only its gradients' names and angles, so each one's gradient, by Kasheeda's own
 /// rule, is fitted to the bounds of whatever object the style is applied to, at its angle.
 pub(super) fn appearance_from_art_style(
     st: &crate::import::ai::style::ArtStyle,

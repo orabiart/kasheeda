@@ -16,7 +16,7 @@ use serde_json::{Value, json};
 use crate::file_asks::{self, Owner};
 use crate::{VectorcraftApp, shortcut_editor};
 
-/// The files Keyboard Shortcuts' Import… lists: VectorCraft's own sets and sets another app saved as
+/// The files Keyboard Shortcuts' Import… lists: Kasheeda's own sets and sets another app saved as
 /// text.
 pub const IMPORT_EXTS: &[&str] = &["json", "kys"];
 

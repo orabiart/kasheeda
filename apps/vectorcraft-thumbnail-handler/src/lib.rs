@@ -5,7 +5,7 @@
 //! <https://learn.microsoft.com/windows/win32/api/thumbcache/nn-thumbcache-ithumbnailprovider>).
 //!
 //! Explorer gives the handler the file's bytes as a stream. The handler writes them to a new file
-//! in `%USERPROFILE%\AppData\LocalLow\VectorCraft\Thumbnails` (falling back to the temp folder),
+//! in `%USERPROFILE%\AppData\LocalLow\Kasheeda\Thumbnails` (falling back to the temp folder),
 //! runs `vectorcraft-cli thumbnail --size N IN OUT` from the DLL's folder on
 //! it, and returns the PNG that command writes (the first artboard, else the art, drawn by
 //! `vectorcraft_render::encode::first_artboard`) as a 32-bit DIB section with alpha. A file larger
@@ -44,7 +44,7 @@ pub const THUMBNAIL_SHELL_EX: &str = "{e357fccd-a995-4576-b01f-234630154e96}";
 /// extension, and templates (the globs of `packaging/linux/ai.storyteller.vectorcraft.mime.xml`).
 pub const EXTENSIONS: &[&str] = &[".vectorcraft", ".drawcraft", ".vctemplate"];
 /// The description in the class key.
-pub const DESCRIPTION: &str = "VectorCraft document thumbnail handler";
+pub const DESCRIPTION: &str = "Kasheeda document thumbnail handler";
 /// The largest file the handler reads, in bytes, the limit `vectorcraft-cli thumbnail` applies.
 pub const MAX_FILE: u64 = 256 << 20;
 /// The largest `--size` `vectorcraft-cli thumbnail` takes. Explorer asks for sizes up to 1024.

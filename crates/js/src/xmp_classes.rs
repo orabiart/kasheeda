@@ -26,7 +26,7 @@
 //! `OPEN_USE_PACKET_SCANNING`, is scanned for its first packet ([`crate::xmp::find_packet`]).
 //! `putXMP` keeps the packet and `closeFile` writes it.
 //!
-//! VectorCraft's own rules: only a `.xmp` file opened with `OPEN_FOR_UPDATE` takes `putXMP`;
+//! Kasheeda's own rules: only a `.xmp` file opened with `OPEN_FOR_UPDATE` takes `putXMP`;
 //! `closeFile` always replaces the file through a temporary one when the folder may hold one, and
 //! with `CLOSE_UPDATE_SAFELY` it writes no other way, throwing and keeping the packet instead; an
 //! `XMPFile` is open only in the file run that opened it. Closing it successfully or beginning
@@ -916,7 +916,7 @@ fn set_localized_text(i: &mut Interp, this: Value, args: &[Value], _: bool) -> J
 }
 
 /// Sets the item of `items` in `specific` to `value`, or, when there is none, the one item in the
-/// language `generic` or a variant of it. VectorCraft's own rule: the `x-default` item is first; it
+/// language `generic` or a variant of it. Kasheeda's own rule: the `x-default` item is first; it
 /// is added with the value when there is none, and follows a change to an item that had the same
 /// text; a change to the `x-default` item also changes the items that had its text.
 fn set_lang(items: &mut Vec<Item>, generic: &str, specific: &str, value: String) {

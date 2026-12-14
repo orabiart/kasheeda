@@ -1,4 +1,4 @@
-//! The editing data written, then read back by VectorCraft's own reader ([`crate::ai_alone`]).
+//! The editing data written, then read back by Kasheeda's own reader ([`crate::ai_alone`]).
 
 use std::sync::Arc;
 
@@ -12311,7 +12311,7 @@ fn same_envelope_kind(want: &vectorcraft_doc::live::EnvelopeKind, got: &vectorcr
 }
 
 /// A PDF-compatible `.ai`'s editing data keeps a warp, a mesh and a top object envelope live, with
-/// Edit Contents off and on: VectorCraft's reader opens each as the same envelope, its contents,
+/// Edit Contents off and on: Kasheeda's reader opens each as the same envelope, its contents,
 /// Fidelity, Edit Contents, Envelope Options and shape as saved, and its name, the drawn art saved
 /// with it drawing as the envelope does.
 #[test]
@@ -13076,7 +13076,7 @@ fn same_top_object_patch(a: &vectorcraft_doc::live::EnvelopeKind, b: &vectorcraf
 /// A top object whose top and bottom sides have different numbers of segments is written live, its
 /// side with fewer segments split into as many as the side across from it has, with Edit Contents off
 /// and on: two straight segments over one straight one, three over one, and two over one curve.
-/// VectorCraft's reader opens it as a top object with its corners on the same four points, the same
+/// Kasheeda's reader opens it as a top object with its corners on the same four points, the same
 /// patch, contents, Fidelity, Edit Contents and Envelope Options, and saved again it opens the same.
 #[test]
 fn a_top_object_with_uneven_sides_is_read_back_live() {
@@ -16274,7 +16274,7 @@ fn static_symbols_write_no_dynamic_entries() {
         doc.insert(Some(layer), usize::MAX, i).unwrap();
     }
     let p = program(&doc);
-    assert!(!p.contains("VectorCraftDynamicSymbol") && !p.contains("VectorCraftSymbolOverrides"));
+    assert!(!p.contains("KasheedaDynamicSymbol") && !p.contains("KasheedaSymbolOverrides"));
     assert!(export_ai_editing(&doc, &opts()).unwrap().warnings.is_empty());
     let back = read_back(&doc);
     assert!(!back.symbols[0].dynamic);

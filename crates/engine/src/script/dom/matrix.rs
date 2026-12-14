@@ -8,7 +8,7 @@
 //! The record maps a point `(x, y)` to `(a·x + c·y + tx, b·x + d·y + ty)`, as a PDF `cm` matrix
 //! does (ISO 32000-1, 8.3.4), in script coordinates with Y up.
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! Kasheeda's own rules, which the help pages do not state:
 //! - `concatenateMatrix(m, n)` gives the matrix that applies `m` and then `n`; the other
 //!   `concatenate…` functions apply `m` and then the rotation, scale or translation they make.
 //! - Left-out arguments are 0 for a translation and an angle, and 100 for a horizontal scale; a

@@ -60,7 +60,7 @@
 //! container that holds it; it is read with a loop, and a dialog with more than [`MAX_CONTROLS`]
 //! controls, nested more than [`MAX_DEPTH`] deep, with more than [`MAX_ITEMS`] list items, or with a
 //! text longer than [`MAX_TEXT_BYTES`] throws a `RangeError`. These and [`MAX_LISTENERS`] are
-//! VectorCraft's own limits. A getter that changes a list's items or an item's text after the list
+//! Kasheeda's own limits. A getter that changes a list's items or an item's text after the list
 //! was read, or adds or removes a control after the dialog's controls were read, makes `show()`
 //! read the dialog again, and a dialog that changes again throws an `Error`. A `text` getter
 //! that changes a list or a container while `remove(text)` looks for an item or a control makes

@@ -37,7 +37,7 @@
 //!   readings start afresh when a cursor
 //!   comes near or leaves (`WT_PROXIMITY`), another cursor comes (`WT_CSRCHANGE`), the pen turns
 //!   to its other end, a press of the pen is canceled, the pen leaves the window or detection
-//!   range, or the context closes. These rules are VectorCraft's own.
+//!   range, or the context closes. These rules are Kasheeda's own.
 //!
 //! The context is dropped when the driver closes it (`WT_CTXCLOSE`), closed when the driver's
 //! information changes (`WT_INFOCHANGE`) unless the driver closed it too, and dropped when its

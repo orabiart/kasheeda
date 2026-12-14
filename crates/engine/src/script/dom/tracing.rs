@@ -9,7 +9,7 @@
 //! and a change of view `imageTrace.setView`, so each joins the run's transaction and its work
 //! counts against the run's limits.
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! Kasheeda's own rules, which the help pages do not state:
 //! - `trace()` returns once the trace is made, so the counts can be read at once. It traces with
 //!   the Default preset.
 //! - The traced image stays the same object: `sourceArt` gives it, and `releaseTracing()` gives it
@@ -31,7 +31,7 @@
 //!   tracing saved without that record is checked only for objects added in this run.
 //! - `palette` is `""` for the automatic palette, or `"Limited"`, `"Full Tone"` or
 //!   `"Document Library"`. `minArea` is the Noise setting in pixels: an area smaller than it is not
-//!   traced. `tracingMode` has no value for the Flat Logo mode. The options with no VectorCraft
+//!   traced. `tracingMode` has no value for the Flat Logo mode. The options with no Kasheeda
 //!   setting throw [`not_implemented`].
 //! - `viewRaster` and `viewVector` take only the pairs of the Image Trace views
 //!   ([`VIEWS`]); the Split view has neither.
@@ -106,7 +106,7 @@ const MODES: &[(&str, &str)] = &[
 /// Each `palette` name with its Image Trace palette.
 const PALETTES: &[(&str, &str)] = &[("", "automatic"), ("Limited", "limited"), ("Full Tone", "fullTone"), ("Document Library", "documentLibrary")];
 
-/// The options with no VectorCraft setting.
+/// The options with no Kasheeda setting.
 const NOT_IMPLEMENTED: &[&str] = &[
     "cornerAngle",
     "livePaintOutput",
@@ -213,7 +213,7 @@ pub(super) fn same_source(h: &Host, uid: u64, original: NodeId, group: &Node) ->
     source.is_some_and(|source| group.children().and_then(|c| c.first()).is_some_and(|n| n.id == source))
 }
 
-/// The error of a member with no VectorCraft setting.
+/// The error of a member with no Kasheeda setting.
 pub fn not_implemented(class: &str, name: &str) -> String {
     format!("{class}.{name} is not implemented")
 }
@@ -858,7 +858,7 @@ fn options_store(h: &Host, a: &[Data]) -> Answer {
     Ok(Data::Bool(true))
 }
 
-/// A member of `TracingOptions` with no VectorCraft setting: reading and assigning it both throw,
+/// A member of `TracingOptions` with no Kasheeda setting: reading and assigning it both throw,
 /// after the check that the tracing `this` names is still there, and `reflect` and
 /// `hasOwnProperty` leave it out.
 fn missing(link: &Link, name: &'static str) -> Described {

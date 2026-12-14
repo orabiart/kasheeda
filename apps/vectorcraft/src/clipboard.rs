@@ -232,7 +232,7 @@ fn dib_image(dib: &[u8]) -> Option<image::RgbaImage> {
     Some(img)
 }
 
-/// The most bytes a paste takes from another app (untrusted data), VectorCraft's own limit: a copied
+/// The most bytes a paste takes from another app (untrusted data), Kasheeda's own limit: a copied
 /// file of more is skipped, and on Wayland a read of more fails.
 const MAX_BYTES: usize = 64 << 20;
 
@@ -341,7 +341,7 @@ fn drop_files_within(block: &[u8], limit: usize) -> bool {
     true
 }
 
-/// The most URIs a copied file list may hold, VectorCraft's own limit: a longer list (untrusted
+/// The most URIs a copied file list may hold, Kasheeda's own limit: a longer list (untrusted
 /// data) names no files.
 const MAX_URIS: usize = 1024;
 
@@ -1547,7 +1547,7 @@ mod portable {
                         if self.logged.swap(true, Ordering::Relaxed) {
                             log::debug!("the system clipboard is still unavailable ({why}); next try in {wait:?}");
                         } else {
-                            log::warn!("the system clipboard is unavailable ({why}): Copy and Paste stay inside VectorCraft");
+                            log::warn!("the system clipboard is unavailable ({why}): Copy and Paste stay inside Kasheeda");
                         }
                         self.failed = Some(Failed { at: now, wait });
                     }
@@ -2267,7 +2267,7 @@ mod wayland {
     /// The most types of an offer that are kept (untrusted data).
     const MAX_TYPES: usize = 256;
     /// How long a read or send waits for the other app to move a byte through the pipe before it
-    /// fails, VectorCraft's own limit; the wait starts again after each byte moved.
+    /// fails, Kasheeda's own limit; the wait starts again after each byte moved.
     const IDLE_WAIT: Duration = LOAD_WAIT;
     /// The most bytes a read takes from the pipe at a time.
     const CHUNK: usize = 64 << 10;

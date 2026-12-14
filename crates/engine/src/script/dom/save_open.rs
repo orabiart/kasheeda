@@ -17,7 +17,7 @@
 //! command's own reads and writes leave out the files of the open documents that `vc.run`'s
 //! commands may use.
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! Kasheeda's own rules, which the help pages do not state:
 //! - `saveAs` without options saves in the format the path's extension names; it writes the file
 //!   at the path as given. Without options, `saveAs` to a `.ai`, `.eps` or `.pdf` path and
 //!   `exportFile` as PNG24, JPEG or SVG use the defaults a new options object of that class holds.
@@ -31,7 +31,7 @@
 //!   other value; a property the help pages do not list throws an error that names it, unless it is
 //!   `undefined`. With `pDFPreset` named, a `PDFSaveOptions` option still at a new object's default
 //!   keeps the preset's value. A `pDFPreset` in square brackets names the built-in preset of the
-//!   name inside them; the default preset's name and `[PDF/X-4:2008]` name VectorCraft Default and
+//!   name inside them; the default preset's name and `[PDF/X-4:2008]` name Kasheeda Default and
 //!   PDF/X-4:2010.
 //! - `artboardRange` is a string, or a number read as `String(number)`. With
 //!   `saveMultipleArtboards` true, a `.ai` save also writes each artboard of the range (all when it
@@ -256,7 +256,7 @@ fn member<'a>(d: &'a Data, enumeration: &str, members: &[&str], what: &str) -> s
     if members.contains(&m) { Ok(m) } else { Err(bad()) }
 }
 
-/// A `Compatibility` value: the versions from 17 on are the file VectorCraft writes; older ones are
+/// A `Compatibility` value: the versions from 17 on are the file Kasheeda writes; older ones are
 /// not available.
 fn compatibility(class: &str, d: &Data) -> std::result::Result<(), HostError> {
     let all = ENUMS.iter().find(|(n, _)| *n == "Compatibility").map_or(&[][..], |(_, m)| *m);
@@ -763,8 +763,8 @@ pub(super) fn plain(real: std::path::PathBuf) -> std::result::Result<String, Hos
     crate::cmd::findfiles::plain(real).into_os_string().into_string().map_err(|_| HostError::Error("Script file path is not valid UTF-8".into()))
 }
 
-/// The built-in preset names scripts use that VectorCraft's built-in presets name otherwise, and the
-/// preset each one names here (`Default` is VectorCraft's default preset, as
+/// The built-in preset names scripts use that Kasheeda's built-in presets name otherwise, and the
+/// preset each one names here (`Default` is Kasheeda's default preset, as
 /// [`vectorcraft_pdf::builtin_preset`] reads it).
 const PRESET_ALIASES: &[(&str, &str)] = &[
     ("Illustrator Default", "Default"), // brand-ok: the preset name scripts use

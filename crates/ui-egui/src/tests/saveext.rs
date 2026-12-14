@@ -288,7 +288,7 @@ fn the_file_type_picked_in_the_save_dialog_decides_the_format() {
         // A dialog that doesn't say, as on Windows and macOS: the default format's extension.
         ("file.save", "/art/poster", None, "/art/poster.vectorcraft"),
         ("file.save", "/art/Untitled-1.VECTORCRAFT", Some("ai"), "/art/Untitled-1.ai"),
-        ("file.save", "/art/Untitled-1.VectorCraft", Some("svg"), "/art/Untitled-1.svg"),
+        ("file.save", "/art/Untitled-1.Kasheeda", Some("svg"), "/art/Untitled-1.svg"),
         ("file.saveAsTemplate", "/art/Untitled-1.VCTemplate", Some("ait"), "/art/Untitled-1.ait"),
     ]);
     // A document saved as .ai suggests `a.ai`.
@@ -362,7 +362,7 @@ fn a_replace_question_after_a_save_panel_goes_on_under_the_access_of_the_request
 }
 
 /// Save As to the type picked asks for that format's options: the .ai options (Version first),
-/// not VectorCraft's.
+/// not Kasheeda's.
 #[test]
 fn save_as_asks_for_the_options_of_the_file_type_picked() {
     let (mut app, picker, w) = saving_app();
@@ -370,7 +370,7 @@ fn save_as_asks_for_the_options_of_the_file_type_picked() {
     assert_eq!(top_field(&app, "format"), Some(json!("ai")));
 }
 
-/// A document saved as .ai lists .ai first: VectorCraft picked with a bare name or with the
+/// A document saved as .ai lists .ai first: Kasheeda picked with a bare name or with the
 /// suggested name saves a native file. Save a Copy and Save as Template follow the type picked too.
 #[test]
 fn a_document_in_another_format_saves_as_the_type_picked() {

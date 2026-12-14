@@ -536,7 +536,7 @@ fn keyboard_shortcuts_export_text_writes_the_working_set_as_text() {
     let texts = texts.borrow();
     let [(path, text)] = texts.as_slice() else { panic!("{texts:?}") };
     assert_eq!(path, "/keys/list.txt");
-    assert!(text.starts_with("Keyboard Shortcuts · VectorCraft Defaults\n"), "{text}");
+    assert!(text.starts_with("Keyboard Shortcuts · Kasheeda Defaults\n"), "{text}");
     assert!(text.contains(&format!("\t{}\n", crate::keymap::chord_text("Ctrl+S"))), "{text}");
 }
 
@@ -935,6 +935,6 @@ fn missing_fonts_says_why_the_folder_picked_wasnt_searched() {
     // PLAN: assumed Missing Fonts' `state` field and the line's text carry over (files-w11).
     assert_eq!(state(&app), Some(json!("failed")));
     let text = frame(&ctx, &mut app, vec![], &dialogs).into_iter().map(|(t, _)| t).collect::<Vec<_>>().join("\n");
-    assert!(text.contains("VectorCraft doesn't search other apps' or the system's folders"), "{text}");
+    assert!(text.contains("Kasheeda doesn't search other apps' or the system's folders"), "{text}");
     assert!(!text.contains("Not found"), "the folder wasn't searched: {text}");
 }

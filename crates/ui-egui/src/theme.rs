@@ -146,10 +146,9 @@ pub fn root_theme(prefs: &Prefs) -> (ThemeId, ModeChoice, Option<Rgba>) {
     }
 }
 
-/// Kasheeda's light interface: the Modern scheme's light mode with its greys warmed and its ink
-/// lifted off the extremes, so hours in front of it are easier on the eye. Surfaces are off-white
-/// and warm rather than the near-white the suite derives, body text is a dark warm grey rather than
-/// near-black, and borders sit a shade quieter. This is the built-in theme with its light-mode
+/// Kasheeda's light interface: the Modern scheme's light mode with cool, very light greys (Adobe
+/// XD's light interface is the reference), near-black body text and quiet hairline borders, with
+/// Kasheeda's orange as the only colour the interface adds. This is the built-in theme with its light-mode
 /// colours pinned, not a new set of tokens; the contrast minimums still hold, and
 /// `the_kasheeda_light_theme_eases_the_eye_and_keeps_its_contrast` resolves the result and checks
 /// every pair.
@@ -163,26 +162,34 @@ pub fn kasheeda_theme(id: &ThemeId) -> Option<Arc<ThemeDef>> {
     let light = &mut def.pins.light.colors;
     let rgb = |hex: u32| Rgba::rgb((hex >> 16) as u8, (hex >> 8) as u8, hex as u8);
     for (token, hex) in [
-        // Off-white, a touch warm: the window, the panels and what sits on them.
-        (ColorToken::SurfaceBackground, 0xF7F5F0),
-        (ColorToken::SurfacePanel, 0xF4F1EB),
-        (ColorToken::SurfaceChrome, 0xF4F1EB),
-        (ColorToken::SurfaceRaised, 0xFBFAF5),
-        (ColorToken::SurfaceControl, 0xFBFAF5),
-        (ColorToken::SurfaceSunken, 0xEBE7DF),
-        // The canvas around the page, a step darker so the page stands out without a hard edge.
-        (ColorToken::SurfaceCanvas, 0xEEEAE3),
-        // The page itself stays the brightest thing on screen, warm rather than blue-white.
-        (ColorToken::SurfacePage, 0xFCFBF7),
-        // Ink: a dark warm grey, and a muted grey that still carries its 4.5:1.
-        (ColorToken::TextNormal, 0x33312C),
-        (ColorToken::TextMuted, 0x5C5952),
-        (ColorToken::TextFaint, 0x736F67),
-        // Borders and dividers, quieter than the suite's.
-        (ColorToken::LineBorder, 0xD9D4CA),
-        (ColorToken::LineDivider, 0xE3DED4),
-        (ColorToken::LineControlEdge, 0xCEC8BC),
-        (ColorToken::LineOutline, 0xBFB9AC),
+        // A cool, very light grey, as Adobe XD draws its light interface: the window, the
+        // panels and the top bar are one near-white grey, and the canvas around the page is a
+        // step darker so the page stands out without a hard edge.
+        (ColorToken::SurfaceBackground, 0xFAFAFA),
+        (ColorToken::SurfacePanel, 0xFAFAFA),
+        (ColorToken::SurfaceChrome, 0xFAFAFA),
+        (ColorToken::SurfaceRaised, 0xFFFFFF),
+        (ColorToken::SurfaceControl, 0xFFFFFF),
+        (ColorToken::SurfaceSunken, 0xF0F0F0),
+        (ColorToken::SurfaceCanvas, 0xF0F0F0),
+        // The page itself is the brightest thing on screen: paper white.
+        (ColorToken::SurfacePage, 0xFFFFFF),
+        // Ink: near-black grey for body text, two greys below it that still carry their 4.5:1.
+        (ColorToken::TextNormal, 0x2B2B2B),
+        (ColorToken::TextMuted, 0x585858),
+        (ColorToken::TextFaint, 0x6B6B6B),
+        (ColorToken::TextDisabled, 0xA0A0A0),
+        // Borders and dividers: one quiet hairline grey, no warm cast.
+        (ColorToken::LineBorder, 0xE0E0E0),
+        (ColorToken::LineDivider, 0xEAEAEA),
+        (ColorToken::LineControlEdge, 0xD0D0D0),
+        (ColorToken::LineOutline, 0xBDBDBD),
+        // The one colour in the interface: Kasheeda's orange, for what is on, chosen or focused,
+        // and its wash behind a selected row.
+        (ColorToken::AccentSolid, 0xFF5C33),
+        (ColorToken::StateHover, 0xF0F0F0),
+        (ColorToken::StatePressed, 0xE6E6E6),
+        (ColorToken::StateSelected, 0xFFE4DA),
     ] {
         light.insert(token, rgb(hex));
     }
@@ -286,10 +293,11 @@ mod tests {
         let appearance = Appearance { mode: Mode::Light, contrast: Contrast::Standard, size: Size::Compact, text_size: TextSize::default(), reduced_motion: false };
         let resolved = craft::theme::resolve(&def, appearance, None);
         let c = resolved.tokens.color;
-        // Off-white, not white: the background and the panels are a touch warm and a shade under it.
+        // Off-white, not white, and cool or neutral: the background and the panels sit a shade
+        // under white with no warm cast.
         for (what, v) in [("background", c.surface.background), ("panel", c.surface.panel), ("chrome", c.surface.chrome)] {
             assert!(relative_luminance(v) < 0.99, "{what} is not pure white: {v:?}");
-            assert!(v.0[0] > v.0[2], "{what} leans warm, its red above its blue: {v:?}");
+            assert!(v.0[2] >= v.0[0], "{what} is cool or neutral, its blue at least its red: {v:?}");
         }
         // Ink a dark grey, not black.
         assert!(relative_luminance(c.text.normal) > 0.005, "the body ink is a grey, not black: {:?}", c.text.normal);

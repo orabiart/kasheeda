@@ -289,7 +289,7 @@ mod tests {
 
     /// These tools used general-purpose library icons whose picture did not show the tool (a tornado
     /// for Spiral, waves for Warp, a printer for Print Tiling). Each has an icon drawn for
-    /// VectorCraft that no other tool uses.
+    /// Kasheeda that no other tool uses.
     #[test]
     fn tools_with_drawn_icons_do_not_fall_back_to_library_icons() {
         let tools = [
@@ -336,7 +336,7 @@ mod tests {
         assert_ne!(add, delete, "plus and minus differ");
     }
 
-    /// The seven type tools each have an icon of their own, drawn for VectorCraft (the vertical
+    /// The seven type tools each have an icon of their own, drawn for Kasheeda (the vertical
     /// Area and Path tools used to borrow the horizontal ones' icons).
     #[test]
     fn every_type_tool_has_its_own_icon_with_the_same_t() {
@@ -345,7 +345,7 @@ mod tests {
         let unique: std::collections::BTreeSet<_> = names.iter().collect();
         assert_eq!(unique.len(), tools.len(), "{names:?}");
         for name in &names {
-            assert!(name.starts_with("dc-"), "{name} is drawn for VectorCraft");
+            assert!(name.starts_with("dc-"), "{name} is drawn for Kasheeda");
             assert!(resolves(name), "{name}");
         }
     }

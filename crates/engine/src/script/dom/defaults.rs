@@ -8,7 +8,7 @@
 //! selection, its art, the active proxy and the recent colors as they were. A value that changes
 //! nothing runs no command, and a bad value throws an error with nothing changed.
 //!
-//! VectorCraft's own rules, which the help page does not state:
+//! Kasheeda's own rules, which the help page does not state:
 //! - A color is new art's fill or stroke itself: assigning a color also makes `defaultFilled` or
 //!   `defaultStroked` true, and assigning a `NoColor` makes it false. `defaultFilled` or
 //!   `defaultStroked` set to true with no default fill or stroke gives black.
@@ -19,7 +19,7 @@
 //!   dash pattern unless it is 0.
 //! - While New Art Has Basic Appearance is off and an object is selected, assigning a default
 //!   throws an error, since new art then takes that object's appearance.
-//! - `scaleFactor` is 1: VectorCraft draws every document at its own size.
+//! - `scaleFactor` is 1: Kasheeda draws every document at its own size.
 
 use serde_json::{Value, json};
 use vectorcraft_color::{Color, Paint};

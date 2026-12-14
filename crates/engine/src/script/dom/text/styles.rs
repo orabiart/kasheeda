@@ -7,7 +7,7 @@
 //! <https://ai-scripting.docsforadobe.dev/jsobjref/ParagraphStyle/> and
 //! <https://ai-scripting.docsforadobe.dev/jsobjref/TextRange/> describe them.
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! Kasheeda's own rules, which the help pages do not state:
 //! - A document's collection lists its Normal style first, then its other styles in the order the
 //!   panel lists them.
 //! - A style object names its style for the rest of the run, also after the script renames it

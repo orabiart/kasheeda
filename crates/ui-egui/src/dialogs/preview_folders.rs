@@ -6,7 +6,7 @@
 pub(super) const PREVIEW_KEEP: std::time::Duration = std::time::Duration::from_secs(3600);
 
 /// The folder Save for Web's browser previews go to inside the system's temporary folder.
-pub(super) const ROOT: &str = "VectorCraft Save for Web";
+pub(super) const ROOT: &str = "Kasheeda Save for Web";
 
 /// The preview page's name from the document's title `stem`: one file name in the preview folder.
 /// `file_stem` gives back a title it can't take a stem of ("../.."), so one with a separator or of
@@ -42,7 +42,7 @@ pub(super) fn remove_preview_folder(dir: &str) {
 }
 
 /// A new folder for a Save for Web browser preview in the temporary folder `tmp`
-/// ([`preview_folder_under`] with `VectorCraft Save for Web`).
+/// ([`preview_folder_under`] with `Kasheeda Save for Web`).
 #[cfg(all(test, not(target_arch = "wasm32")))]
 pub(super) fn preview_folder_in(tmp: &std::path::Path, keep: std::time::Duration) -> Result<String, String> {
     preview_folder_under(tmp, ROOT, keep)

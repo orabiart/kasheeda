@@ -14,7 +14,7 @@
 //! `spacing` and `margins`, a control's `alignment`, `preferredSize` (or `size`), `minimumSize`,
 //! `maximumSize` and `bounds` (left, top, right and bottom in its container); a width or height of
 //! 0 or less in a size leaves that side to the layout. A control's size comes from its text, items and kind, by
-//! VectorCraft's own estimates of a 7-pixel character and a 16-pixel line. The layout is worked out
+//! Kasheeda's own estimates of a 7-pixel character and a 16-pixel line. The layout is worked out
 //! with loops over the list, from the last control to the first for sizes and from the first to the
 //! last for places, so a description's nesting takes no native stack.
 //!
@@ -25,7 +25,7 @@
 //! waits it takes the next step; a dialog that waits with no step left, a step for a control the
 //! dialog does not hold or cannot take it, and steps left when the dialog closes end the run.
 //!
-//! The limits here are VectorCraft's own: [`MAX_EXTENT`], and the js crate's [`MAX_CONTROLS`],
+//! The limits here are Kasheeda's own: [`MAX_EXTENT`], and the js crate's [`MAX_CONTROLS`],
 //! [`MAX_DEPTH`], [`MAX_ITEMS`] and [`MAX_TEXT_BYTES`].
 
 use std::rc::Rc;
@@ -39,7 +39,7 @@ use super::Host;
 
 /// The largest size or place, in pixels, of a dialog or a control in it.
 pub const MAX_EXTENT: f32 = 8192.0;
-/// A character's width and a line's height in VectorCraft's size estimates, in pixels.
+/// A character's width and a line's height in Kasheeda's size estimates, in pixels.
 const CHAR: f32 = 7.0;
 const LINE: f32 = 16.0;
 
@@ -539,7 +539,7 @@ pub fn parse(d: &Data) -> Result<ScriptUiDialog, HostError> {
     Ok(dialog)
 }
 
-/// A control's own size, by VectorCraft's estimates.
+/// A control's own size, by Kasheeda's estimates.
 fn own_size(n: &UiNode) -> [f32; 2] {
     let chars = |s: &str| s.chars().count() as f32;
     let widest = |lines: &mut dyn Iterator<Item = &str>| lines.map(chars).fold(0.0, f32::max);

@@ -72,7 +72,7 @@ impl Shadow {
 }
 
 /// The blur radius at full Softness on a plane that touches the object, as a share of the object's
-/// largest size, and what each share of Distance from Object adds to it. VectorCraft's own values.
+/// largest size, and what each share of Distance from Object adds to it. Kasheeda's own values.
 const BLUR_NEAR: f64 = 0.05;
 const BLUR_PER_DISTANCE: f64 = 0.2;
 
@@ -143,7 +143,7 @@ pub struct ShadowPlane {
 impl ShadowPlane {
     /// The radius, in points, of the blur that softens the edges of the shadow on this plane: 0 at
     /// Softness 0, and with Softness a share of the object's largest size that grows with the
-    /// plane's distance from the object (VectorCraft's own mapping), at most [`MAX_SHADOW_BLUR`].
+    /// plane's distance from the object (Kasheeda's own mapping), at most [`MAX_SHADOW_BLUR`].
     pub fn blur(&self) -> f64 {
         self.blur
     }

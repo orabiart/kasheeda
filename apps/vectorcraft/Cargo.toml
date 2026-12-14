@@ -1,10 +1,14 @@
 [package]
-name = "vectorcraft"
+name = "kasheeda"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
-default-run = "vectorcraft"
+default-run = "kasheeda"
+
+[[bin]]
+name = "kasheeda"
+path = "src/main.rs"
 
 [lints]
 workspace = true

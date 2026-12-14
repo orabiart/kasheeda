@@ -1104,10 +1104,10 @@ fn unread_error(unread: &[(NodeId, Vec<String>)]) -> String {
     let (ops, other): (Vec<&str>, Vec<&str>) = kinds.into_iter().partition(|k| k.starts_with('`'));
     let mut list: BTreeSet<String> = other.into_iter().map(String::from).collect();
     if !ops.is_empty() {
-        list.insert(format!("operators VectorCraft doesn't know ({})", ops.join(", ")));
+        list.insert(format!("operators Kasheeda doesn't know ({})", ops.join(", ")));
     }
     let list: Vec<&str> = list.iter().map(String::as_str).collect();
-    format!("it has {}, which VectorCraft doesn't read from it yet", ai::join_and(&list))
+    format!("it has {}, which Kasheeda doesn't read from it yet", ai::join_and(&list))
 }
 
 /// The page's text objects in `shown` that the page objects replacing `doc`'s unread objects hold
@@ -1572,7 +1572,7 @@ fn add_threads(doc: &mut Document, threads: Vec<(u32, Vec<NodeId>)>, frames: &BT
 
 /// The slots of blank stories (nothing but spaces and line ends) that neither the text document nor
 /// the page fills: blank point type draws nothing and has nothing to keep, so it is left out without
-/// a note, as VectorCraft's Type tool discards empty point type (#85, #154); blank area type and
+/// a note, as Kasheeda's Type tool discards empty point type (#85, #154); blank area type and
 /// type on a path come in as an empty text object with their frame or path, as the Type tool keeps
 /// such an empty frame, also where the page's type went to another text object (`Merged`). An empty
 /// frame draws nothing, so the page can't show it: it is kept without being weighed against the
@@ -2144,7 +2144,7 @@ fn document_scaling() -> Scaling {
 }
 
 /// A document read in units of `1/k` points drawn at its size: [`scale_document`], and its wrapped
-/// type laid out again. Unless `own_size` (data VectorCraft wrote, whose symbols and opacity masks
+/// type laid out again. Unless `own_size` (data Kasheeda wrote, whose symbols and opacity masks
 /// that don't move with their object are at their own size), also the art of those masks on the
 /// layers and its symbols ([`scale_symbols`]).
 fn scale_read_document(doc: &mut Document, k: f64, styles: bool, own_size: bool) {
@@ -2632,7 +2632,7 @@ mod candidate_tests {
     }
 
     /// Layers read in the units of a page scaled up to points take the art of their opacity masks
-    /// with them, a mask that doesn't move with its object included, except in data VectorCraft
+    /// with them, a mask that doesn't move with its object included, except in data Kasheeda
     /// wrote, where that mask's art is at its own size.
     #[test]
     fn scaling_a_read_document_scales_unlinked_opacity_masks() {

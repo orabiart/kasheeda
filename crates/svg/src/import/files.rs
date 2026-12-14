@@ -125,7 +125,7 @@ enum Decoded {
     Raster(RasterKind, Bytes),
     /// SVG text (unpacked when it was SVGZ), read where it is shown ([`Files::svg`]).
     Svg(Arc<str>),
-    /// Not an image VectorCraft reads, or left out.
+    /// Not an image Kasheeda reads, or left out.
     Nothing,
 }
 
@@ -443,7 +443,7 @@ impl Files {
                 let inside = *inside.get_or_insert_with(|| depth::height(xml, MAX_ELEMENT_DEPTH).unwrap_or(MAX_ELEMENT_DEPTH));
                 Some(self.svg_file(svg, file, inside, counted, reading))
             }
-            source => Some(source.map_or_else(|| Outcome::not_read("is not an image VectorCraft reads"), Outcome::shown)),
+            source => Some(source.map_or_else(|| Outcome::not_read("is not an image Kasheeda reads"), Outcome::shown)),
         }
     }
 

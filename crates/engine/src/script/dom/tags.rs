@@ -3,7 +3,7 @@
 //! <https://ai-scripting.docsforadobe.dev/jsobjref/Tag/> describe them: name and value pairs on a
 //! page item, which the native file keeps. Each change runs one of the `object.tag.*` commands.
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! Kasheeda's own rules, which the help pages do not state:
 //! - A `Tags` collection is live: it lists the tags in their order on the object, counted from 0.
 //!   `Document.tags` lists the tags of every page item, in the order `pageItems` lists the items,
 //!   and cannot add a tag, since a tag belongs to a page item.

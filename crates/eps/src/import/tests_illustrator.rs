@@ -378,7 +378,7 @@ fn a_legacy_ai_keeps_its_artboard_and_the_art_outside_it() {
 }
 
 /// A version 3 `.ai` doesn't give its artboard's size (`%AI5_ArtSize` came with version 5): its
-/// artboard is VectorCraft's own default, a US Letter page, around the template box's center, the
+/// artboard is Kasheeda's own default, a US Letter page, around the template box's center, the
 /// artboard's center (version 7 specification §2.2). Without a template box it is the art's box,
 /// and so is the page of the same file opened as an EPS.
 #[test]

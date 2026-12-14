@@ -176,7 +176,7 @@ impl FontLikeness {
     /// compared only between faces of the same PANOSE family kind; faces of different kinds count
     /// 3 apart. Faces that share no number to compare (neither a PANOSE family kind, a weight, a
     /// width, a height, an average width nor an italic angle) are `f32::INFINITY` apart, further
-    /// than any faces that share one. The weights and scales are VectorCraft's own.
+    /// than any faces that share one. The weights and scales are Kasheeda's own.
     pub fn distance(&self, other: &Self) -> f32 {
         let mut d = 0.0;
         let mut compared = false;

@@ -9,7 +9,7 @@
 //! The files are sorted by name without regard to case, then by name.
 //!
 //! The limits are the Scripts folder's ([`folder::MAX_ENTRIES`], [`folder::MAX_SCRIPTS`] and
-//! [`folder::MAX_SCAN`]), VectorCraft's own values. A listing that reaches one keeps what it found
+//! [`folder::MAX_SCAN`]), Kasheeda's own values. A listing that reaches one keeps what it found
 //! and says so ([`Listing::truncated`]).
 
 use std::io::Read;

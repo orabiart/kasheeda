@@ -992,7 +992,7 @@ fn the_kept_png_holds_the_clipping_path_within_bounds() {
     assert_eq!(super::load::png_clip(&img.blob.bytes), Some(path));
     let plain = raster_image(&red_psd(&[])).unwrap();
     assert!(plain.clip.is_none() && super::load::png_clip(&plain.blob.bytes).is_none());
-    let with = |text: String| vectorcraft_render::encode::png::with_text(plain.blob.bytes.to_vec(), &[("VectorCraft clip", text.into())]);
+    let with = |text: String| vectorcraft_render::encode::png::with_text(plain.blob.bytes.to_vec(), &[("Kasheeda clip", text.into())]);
     assert_eq!(super::load::png_clip(&with("not a path".into())), None);
     assert_eq!(super::load::png_clip(&with(" ".repeat((16 << 20) + 1))), None, "a chunk past the limit is not read");
 }
