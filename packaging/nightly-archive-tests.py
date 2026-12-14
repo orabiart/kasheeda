@@ -30,12 +30,12 @@ class ArchivePolicy(unittest.TestCase):
         self.stage.mkdir()
         self.output = self.root / "nightly.tar.gz"
         # The Linux nightly helper's allowlist: the GUI, its icon and the app's notices.
-        # The standard Nightly layout: `vectorcraft` is the launcher and `vectorcraft-bin` the GUI.
-        self.required = {"vectorcraft", "vectorcraft-bin", "vectorcraft.png", "README.md", "LICENSE-MIT", "LICENSE-APACHE", "NOTICE", "ATTRIBUTION.md"}
+        # The standard Nightly layout: `kasheeda` is the launcher and `kasheeda-bin` the GUI.
+        self.required = {"kasheeda", "kasheeda-bin", "kasheeda.png", "README.md", "LICENSE-MIT", "LICENSE-APACHE", "NOTICE", "ATTRIBUTION.md"}
         for name in self.required:
             (self.stage / name).write_bytes(b"generated fixture: " + name.encode())
-        (self.stage / "vectorcraft").chmod(0o755)
-        (self.stage / "vectorcraft-bin").chmod(0o755)
+        (self.stage / "kasheeda").chmod(0o755)
+        (self.stage / "kasheeda-bin").chmod(0o755)
 
     def test_flat_regular_ustar_with_all_notices(self):
         (self.stage / "OFL-Font.txt").write_text("generated fixture license", encoding="utf-8")
@@ -43,11 +43,11 @@ class ArchivePolicy(unittest.TestCase):
         with tarfile.open(self.output) as archive:
             self.assertEqual({m.name for m in archive}, self.required | {"OFL-Font.txt"})
             self.assertTrue(all(m.isfile() and not m.pax_headers for m in archive))
-            self.assertEqual(archive.extractfile("vectorcraft").read(), (self.stage / "vectorcraft").read_bytes())
-            self.assertEqual(archive.getmember("vectorcraft").mode & 0o777, 0o755)
+            self.assertEqual(archive.extractfile("kasheeda").read(), (self.stage / "kasheeda").read_bytes())
+            self.assertEqual(archive.getmember("kasheeda").mode & 0o777, 0o755)
             # The entrypoint is the launcher; the GUI it starts is the executable member beside it.
-            self.assertEqual(archive.getmember("vectorcraft").mode & 0o777, 0o755)
-            self.assertEqual(archive.getmember("vectorcraft-bin").mode & 0o777, 0o755)
+            self.assertEqual(archive.getmember("kasheeda").mode & 0o777, 0o755)
+            self.assertEqual(archive.getmember("kasheeda-bin").mode & 0o777, 0o755)
         with gzip.open(self.output, "rb") as stream:
             while (header := stream.read(512)) != bytes(512):
                 self.assertEqual(len(header), 512)
@@ -67,7 +67,7 @@ class ArchivePolicy(unittest.TestCase):
                 (self.stage / name).write_bytes(content)
 
     def test_unexpected_cli_portable_or_installer_member_refuses(self):
-        for name in ["vectorcraft-cli", "portable.txt", "vectorcraft.desktop", "vectorcraft-nightly", "vectorcraft-nightly.png"]:
+        for name in ["kasheeda-cli", "portable.txt", "kasheeda.desktop", "kasheeda-nightly", "kasheeda-nightly.png"]:
             with self.subTest(name=name):
                 bad = self.stage / name
                 bad.write_bytes(b"generated fixture")
@@ -77,7 +77,7 @@ class ArchivePolicy(unittest.TestCase):
                 bad.unlink()
 
     def test_symlink_refuses_before_output(self):
-        icon = self.stage / "vectorcraft.png"
+        icon = self.stage / "kasheeda.png"
         icon.unlink()
         icon.symlink_to(self.stage / "README.md")
         with self.assertRaisesRegex(ValueError, "regular file|symlinks or aliases"):
@@ -85,7 +85,7 @@ class ArchivePolicy(unittest.TestCase):
         self.assertFalse(self.output.exists())
 
     def test_directory_refuses_before_output(self):
-        icon = self.stage / "vectorcraft.png"
+        icon = self.stage / "kasheeda.png"
         icon.unlink()
         icon.mkdir()
         with self.assertRaisesRegex(ValueError, "regular file"):
