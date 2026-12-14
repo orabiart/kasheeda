@@ -30,7 +30,7 @@ fn a_stroke_becomes_one_filled_path() {
     let node = doc.doc.node(id).unwrap();
     assert!(matches!(node.kind, vectorcraft_doc::NodeKind::Path { .. }), "a path");
     assert!(node.appearance.stroke().is_none_or(|st| st.paint.is_none()), "the pen draws the shape, not a stroke");
-    assert!(node.appearance.fill().is_some_and(|f| !f.paint.is_none()), "the shape is filled, black when no fill is set");
+    assert!(node.appearance.fill().is_some_and(|f| !f.paint.is_none()), "the shape is filled with the pen's ink");
     let b = doc.doc.bounds_of(&[id], false).unwrap();
     assert!(b.x0 > 30.0 && b.x1 < 270.0, "the outline stays near the stroke: {b:?}");
     assert!(b.height() > 1.0, "a flat nib gives the stroke a width: {b:?}");

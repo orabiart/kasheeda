@@ -7,7 +7,7 @@ use vectorcraft_brush::{ArabicPen, TaggedContour, arabic_pen_presets, arabic_pen
 use vectorcraft_doc::StrokeLayer;
 use vectorcraft_geom::{PathData, SubPath};
 
-use super::common::{path_kind, samples_param, within_input_bound};
+use super::common::{path_kind, samples_param, stroke_paint, within_input_bound};
 use super::{Paint, Point, Result, Session, Value, bad, number_or, str_param, switch_or};
 use crate::cmd::create::insert_look;
 
@@ -83,16 +83,16 @@ pub(crate) fn arabic_pen(s: &mut Session, p: &Value) -> Result<Value> {
         SubPath::new(anchors, closed)
     };
     let bp = PathData::single(subpath).to_bezpath();
-    // `arabic_pen` reads only the stroke's paint, which becomes the fill of what it draws. With no
-    // fill set the pen draws black, as `shape.arabicWord` does: a stroke nobody can see is not what
-    // a writing tool is for.
-    let fill = if s.paint.fill.is_none() { Paint::solid(vectorcraft_color::Color::BLACK) } else { s.paint.fill.clone() };
-    let stroke = StrokeLayer::new(fill.clone(), 1.0);
+    // A pen writes in ink, not in the fill: the shape is filled with the stroke's paint (black when
+    // no stroke is set), as the Pencil and the Paintbrush draw with it. A new document's white fill
+    // would otherwise draw white on the white page.
+    let ink = stroke_paint(s);
+    let stroke = StrokeLayer::new(ink.clone(), 1.0);
     let subs: Vec<SubPath> = arabic_pen_tagged(&pen, &bp, 1.0, &stroke).into_iter().map(TaggedContour::into_subpath).collect();
     if subs.is_empty() {
         return Err(bad(C, "the stroke is too short for the pen to draw"));
     }
     let path = PathData::new(subs);
-    let look = s.new_art_look(fill, Paint::None, 0.0);
+    let look = s.new_art_look(ink, Paint::None, 0.0);
     insert_look(s, "Arabic Pen", path_kind(path), look, None, true)
 }
