@@ -261,7 +261,7 @@ pub(crate) fn shown(app: &VectorcraftApp) -> Option<Shown> {
         } else {
             tl!("Reading the file…").to_string()
         },
-        fraction: first.progress.fraction(),
+        fraction: first.progress.fraction().map(|f| f as f32),
         counts: (total > 0).then(|| format!("{done} / {total}")),
         queued: (more > 0).then(|| crate::i18n::tn(more as u64, "{n} more file waiting", "{n} more files waiting").to_string()),
         started: first.started,
