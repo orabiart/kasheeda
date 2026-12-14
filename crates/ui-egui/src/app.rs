@@ -854,7 +854,13 @@ fn applied_ui_scaling(saved: f64) -> f32 {
 pub(crate) fn root_env(prefs: &vectorcraft_engine::Prefs, native_ppp: f32, print: Option<f64>) -> RootEnv {
     let (theme, mode, accent) = theme::root_theme(prefs);
     let scaling = applied_ui_scaling(prefs.ui_scaling);
-    let mut root = RootEnv::new().theme(theme).mode(mode).accent(accent).scale(Scale::new(scaling)).tooltips(prefs.show_tool_tips);
+    // Kasheeda's own light greys (warm off-white, ink a dark grey) replace the suite's where it has
+    // them; every other theme resolves as it ships.
+    let base = match theme::kasheeda_theme(&theme) {
+        Some(def) => RootEnv::new().library_theme(def),
+        None => RootEnv::new().theme(theme),
+    };
+    let mut root = base.mode(mode).accent(accent).scale(Scale::new(scaling)).tooltips(prefs.show_tool_tips);
     // Painted tool cursors grow with UI Scaling only when Scale Cursor Proportional to UI is on.
     root = root.cursor_follows_zoom(prefs.scale_cursor_with_ui);
     root.sizes = theme::app_sizes();

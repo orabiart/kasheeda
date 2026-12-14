@@ -1,6 +1,6 @@
 //! The user's interface choices (brightness, accent, colour scheme) and how they select the root theme.
 
-use craft::theme::{AppSizes, ModeChoice, Rgba, ThemeId};
+use craft::theme::{AppSizes, ColorToken, ModeChoice, Rgba, ThemeDef, ThemeId};
 use egui::{FontFamily, FontId};
 use serde::{Deserialize, Serialize};
 use std::sync::{Arc, LazyLock};
@@ -146,6 +146,49 @@ pub fn root_theme(prefs: &Prefs) -> (ThemeId, ModeChoice, Option<Rgba>) {
     }
 }
 
+/// Kasheeda's light interface: the Modern scheme's light mode with its greys warmed and its ink
+/// lifted off the extremes, so hours in front of it are easier on the eye. Surfaces are off-white
+/// and warm rather than the near-white the suite derives, body text is a dark warm grey rather than
+/// near-black, and borders sit a shade quieter. This is the built-in theme with its light-mode
+/// colours pinned, not a new set of tokens; the contrast minimums still hold, and
+/// `the_kasheeda_light_theme_eases_the_eye_and_keeps_its_contrast` resolves the result and checks
+/// every pair.
+pub fn kasheeda_theme(id: &ThemeId) -> Option<Arc<ThemeDef>> {
+    // The Modern scheme's two light themes are the app's own; Classic keeps its colours.
+    if !id.as_str().starts_with("craft.vectorcraft-modern") {
+        return None;
+    }
+    let base = craft::theme::builtins().iter().find(|t| t.id.as_str() == id.as_str())?;
+    let mut def = base.clone();
+    let light = &mut def.pins.light.colors;
+    let rgb = |hex: u32| Rgba::rgb((hex >> 16) as u8, (hex >> 8) as u8, hex as u8);
+    for (token, hex) in [
+        // Off-white, a touch warm: the window, the panels and what sits on them.
+        (ColorToken::SurfaceBackground, 0xF7F5F0),
+        (ColorToken::SurfacePanel, 0xF4F1EB),
+        (ColorToken::SurfaceChrome, 0xF4F1EB),
+        (ColorToken::SurfaceRaised, 0xFBFAF5),
+        (ColorToken::SurfaceControl, 0xFBFAF5),
+        (ColorToken::SurfaceSunken, 0xEBE7DF),
+        // The canvas around the page, a step darker so the page stands out without a hard edge.
+        (ColorToken::SurfaceCanvas, 0xEEEAE3),
+        // The page itself stays the brightest thing on screen, warm rather than blue-white.
+        (ColorToken::SurfacePage, 0xFCFBF7),
+        // Ink: a dark warm grey, and a muted grey that still carries its 4.5:1.
+        (ColorToken::TextNormal, 0x33312C),
+        (ColorToken::TextMuted, 0x5C5952),
+        (ColorToken::TextFaint, 0x736F67),
+        // Borders and dividers, quieter than the suite's.
+        (ColorToken::LineBorder, 0xD9D4CA),
+        (ColorToken::LineDivider, 0xE3DED4),
+        (ColorToken::LineControlEdge, 0xCEC8BC),
+        (ColorToken::LineOutline, 0xBFB9AC),
+    ] {
+        light.insert(token, rgb(hex));
+    }
+    Some(Arc::new(def))
+}
+
 /// The app's sizes over the framework's size sets (`sizes.json`): push buttons have the app's 4-point corners
 /// where the sets give pills, the Home title is 24-point on a 29-point line (its nominal 26 points on 32 at the 92%
 /// the body type below is set at) with a 36-point call to action, 28-point New and Open with 16
@@ -230,6 +273,38 @@ mod tests {
         assert_eq!(Brightness::parse("LIGHT"), Some(Brightness::Light));
         assert_eq!(Brightness::parse("medium"), None);
         assert_eq!(Brightness::parse(""), None);
+    }
+
+    /// The light interface Kasheeda ships eases the eye without giving up the contrast minimums: the
+    /// surfaces are off-white rather than white, the ink a dark grey rather than near-black, and every
+    /// text pair the theme resolves still reaches 4.5:1.
+    #[test]
+    fn the_kasheeda_light_theme_eases_the_eye_and_keeps_its_contrast() {
+        use craft::theme::{Appearance, Mode, contrast_ratio, relative_luminance};
+        let id = theme_id("craft.vectorcraft-modern");
+        let def = kasheeda_theme(&id).expect("the Modern light theme is Kasheeda's");
+        let resolved = craft::theme::resolve(&def, Appearance { mode: Mode::Light, ..Default::default() }, None);
+        let c = resolved.tokens.color;
+        // Off-white, not white: the background and the panels are a touch warm and a shade under it.
+        for (what, v) in [("background", c.surface.background), ("panel", c.surface.panel), ("chrome", c.surface.chrome)] {
+            assert!(relative_luminance(v) < 0.99, "{what} is not pure white: {v:?}");
+            assert!(v.0[0] > v.0[2], "{what} leans warm, its red above its blue: {v:?}");
+        }
+        // Ink a dark grey, not black.
+        assert!(relative_luminance(c.text.normal) > 0.005, "the body ink is a grey, not black: {:?}", c.text.normal);
+        // Every text pair holds its 4.5:1.
+        for (what, ink, ground) in [
+            ("body on the background", c.text.normal, c.surface.background),
+            ("body on a panel", c.text.normal, c.surface.panel),
+            ("body on a control", c.text.normal, c.surface.control),
+            ("muted on the background", c.text.muted, c.surface.background),
+            ("muted on a panel", c.text.muted, c.surface.panel),
+            ("faint on the background", c.text.faint, c.surface.background),
+        ] {
+            let ratio = contrast_ratio(ink, ground);
+            assert!(ratio >= 4.5, "{what} reads at {ratio:.2}:1, under the 4.5:1 minimum");
+        }
+        assert!(resolved.warnings.is_empty(), "the theme resolves with no failed pair: {:?}", resolved.warnings);
     }
 
     /// A size `app_sizes` cannot read is only logged and dropped, which brings the pill buttons back unnoticed.

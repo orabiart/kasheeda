@@ -52,7 +52,8 @@ const PALETTE: &str = "help.commandPalette";
 enum Trailing {
     /// The Safe Mode label, shown only in Safe Mode.
     Safe,
-    /// The community button.
+    /// The community button: kept for the menus that still offer it, left out of the bar.
+    #[allow(dead_code)]
     Discord,
     /// The search icon that opens the command palette.
     Search,
@@ -61,11 +62,12 @@ enum Trailing {
 }
 
 impl Trailing {
-    /// The controls in the order they are drawn.
-    const SHOWN: [Trailing; 4] = [Trailing::Discord, Trailing::Search, Trailing::Safe, Trailing::Switcher];
+    /// The controls in the order they are drawn. Kasheeda leaves the community button out of the
+    /// bar: the interface is Mohammed's, and that button is ArtCraft's, not his.
+    const SHOWN: [Trailing; 3] = [Trailing::Search, Trailing::Safe, Trailing::Switcher];
 
-    /// The rank the bar gives it up in, lowest first: Discord, then the search. Each is also in a menu, so a hidden one
-    /// goes nowhere. Safe Mode and the switcher always show.
+    /// The rank the bar gives it up in, lowest first: the community button, then the search. Each is also in a menu, so
+    /// a hidden one goes nowhere. Safe Mode and the switcher always show.
     fn rank(self) -> Option<u8> {
         match self {
             Trailing::Discord => Some(1),
