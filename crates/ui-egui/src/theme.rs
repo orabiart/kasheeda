@@ -187,9 +187,13 @@ pub fn kasheeda_theme(id: &ThemeId) -> Option<Arc<ThemeDef>> {
         // The one colour in the interface: Kasheeda's orange, for what is on, chosen or focused,
         // and its wash behind a selected row.
         (ColorToken::AccentSolid, 0xFF5C33),
+        // The brand orange stays as it is, so what sits on it is dark: #1A0A06 on FF5C33 reads at
+        // 6.3:1, where white reads at 3.0:1 and would be large-text only.
+        (ColorToken::TextOnAccent, 0x1A0A06),
         (ColorToken::StateHover, 0xF0F0F0),
         (ColorToken::StatePressed, 0xE6E6E6),
         (ColorToken::StateSelected, 0xFFE4DA),
+        (ColorToken::TextOnSelected, 0x2B2B2B),
     ] {
         light.insert(token, rgb(hex));
     }
