@@ -83,13 +83,16 @@ pub(crate) fn arabic_pen(s: &mut Session, p: &Value) -> Result<Value> {
         SubPath::new(anchors, closed)
     };
     let bp = PathData::single(subpath).to_bezpath();
-    // `arabic_pen` reads only the stroke's paint, which becomes the fill of what it draws.
-    let stroke = StrokeLayer::new(s.paint.fill.clone(), 1.0);
+    // `arabic_pen` reads only the stroke's paint, which becomes the fill of what it draws. With no
+    // fill set the pen draws black, as `shape.arabicWord` does: a stroke nobody can see is not what
+    // a writing tool is for.
+    let fill = if s.paint.fill.is_none() { Paint::solid(vectorcraft_color::Color::BLACK) } else { s.paint.fill.clone() };
+    let stroke = StrokeLayer::new(fill.clone(), 1.0);
     let subs: Vec<SubPath> = arabic_pen_tagged(&pen, &bp, 1.0, &stroke).into_iter().map(TaggedContour::into_subpath).collect();
     if subs.is_empty() {
         return Err(bad(C, "the stroke is too short for the pen to draw"));
     }
     let path = PathData::new(subs);
-    let look = s.new_art_look(s.paint.fill.clone(), Paint::None, 0.0);
+    let look = s.new_art_look(fill, Paint::None, 0.0);
     insert_look(s, "Arabic Pen", path_kind(path), look, None, true)
 }

@@ -29,7 +29,8 @@ fn a_stroke_becomes_one_filled_path() {
     let doc = s.doc().unwrap();
     let node = doc.doc.node(id).unwrap();
     assert!(matches!(node.kind, vectorcraft_doc::NodeKind::Path { .. }), "a path");
-    assert!(node.appearance.stroke().is_none(), "the pen draws the shape, not a stroke");
+    assert!(node.appearance.stroke().is_none_or(|st| st.paint.is_none()), "the pen draws the shape, not a stroke");
+    assert!(node.appearance.fill().is_some_and(|f| !f.paint.is_none()), "the shape is filled, black when no fill is set");
     let b = doc.doc.bounds_of(&[id], false).unwrap();
     assert!(b.x0 > 30.0 && b.x1 < 270.0, "the outline stays near the stroke: {b:?}");
     assert!(b.height() > 1.0, "a flat nib gives the stroke a width: {b:?}");
@@ -37,16 +38,16 @@ fn a_stroke_becomes_one_filled_path() {
 
 #[test]
 fn the_nib_angle_sets_which_way_the_stroke_is_thick() {
-    // A nib at 0 degrees is wide across the stroke drawn along x, and at 90 degrees it is wide
-    // along it: the same stroke is thin at one angle and thick at the other.
+    // The nib's long axis runs along its angle: at 0 degrees it lies along a stroke drawn along x,
+    // so that stroke is thin; at 90 degrees the nib lies across it, so the stroke is wide.
     let width = |angle: f64| {
         let mut s = session();
         let r = s.execute("path.arabicPen", &json!({"points": [[40, 150], [260, 150]], "angleStart": angle, "angleEnd": angle, "size": 24})).unwrap();
         bounds(&s, &r).height()
     };
-    let (across, along) = (width(0.0), width(90.0));
-    assert!(across > 10.0, "a nib at 0 degrees is wide across the stroke: {across}");
-    assert!(along < across / 2.0, "a nib at 90 degrees is thin across it: {along} vs {across}");
+    let (along, across) = (width(0.0), width(90.0));
+    assert!(across > 10.0, "a nib at 90 degrees is wide across the stroke: {across}");
+    assert!(along < across / 2.0, "a nib at 0 degrees is thin across it: {along} vs {across}");
 }
 
 #[test]

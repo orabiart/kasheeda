@@ -878,3 +878,16 @@ fn the_tools_panel_controls_scroll_with_the_tools_in_a_short_window() {
     assert!(proxy.bottom() <= rail.bottom() + 0.5, "Fill and Stroke is in view after scrolling: {proxy:?} in {rail:?}");
     assert!(last.bottom() <= proxy.top(), "the last tool {last:?} stands above Fill and Stroke {proxy:?}");
 }
+
+/// The Arabic Pen's six parameters are the Control bar's tool options while it is the active tool.
+#[test]
+fn the_arabic_pen_shows_its_six_parameters_in_the_control_bar() {
+    let mut app = app_with(300, 300);
+    app.run("tool.select", json!({ "tool": "arabicPen" })).unwrap();
+    assert_eq!(app.session.tool_id(), "arabicPen");
+    let mut panel = Panel::new(app, control_bar_options);
+    panel.frame();
+    for label in ["Size:", "Start Angle:", "End Angle:", "Roundness:", "Entry Taper:", "Exit Taper:"] {
+        assert!(panel.shows(label), "the Control bar shows {label}");
+    }
+}
