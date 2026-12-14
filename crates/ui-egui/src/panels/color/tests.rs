@@ -462,3 +462,16 @@ fn a_cmyk_swatch_keeps_its_space_through_a_save_and_open() {
     let swatch = app.session.active().unwrap().doc.swatches.iter().find(|s| s.name == "Ink").expect("the swatch");
     assert_eq!(swatch.paint.color(), Some(typed), "the swatch keeps its CMYK numbers");
 }
+
+/// A mode change inside the panel leaves a colour that is already in that model alone, so the
+/// numbers typed into its CMYK fields stay as typed; a colour in another model still converts.
+#[test]
+fn a_mode_change_leaves_a_colour_that_is_already_in_that_model_alone() {
+    let mut app = app();
+    let typed = Color::cmyk(0.12, 0.34, 0.56, 0.07);
+    app.run("paint.setFill", json!({"color": crate::panels::color_json(&typed), "keepModel": true})).unwrap();
+    let tgt = target_now(&app);
+    assert!(keeps_its_model(ColorPanelMode::Cmyk, &tgt), "a CMYK colour in CMYK mode keeps its numbers");
+    assert!(!keeps_its_model(ColorPanelMode::Rgb, &tgt), "picking RGB converts it");
+    assert_eq!(tgt.color(), Some(typed));
+}
