@@ -435,7 +435,7 @@ fn a_drop_with_a_position_places_on_the_canvas_and_opens_off_it() {
     let pos = rect.center() + vec2(60.0, -40.0);
     let want = app.canvas_view().unwrap().to_doc(pos);
     let uid = app.session.active().unwrap().uid;
-    for name in ["a.png", "a.svg", "a.ai", "a.vectorcraft"] {
+    for name in ["a.png", "a.svg", "a.ai", "a.kashida"] {
         assert_eq!(
             app.drop_target(name, DropSpot::Canvas(want), true),
             DropTarget::Place(DropAt { doc: uid, reverts: 0, at: want, embed: true }),
@@ -454,7 +454,7 @@ fn a_drop_without_a_position_opens_documents_and_places_pictures() {
     laid_out(&mut app, &ctx);
     let center = app.view().unwrap().center;
     let uid = app.session.active().unwrap().uid;
-    for name in ["a.svg", "a.svgz", "a.pdf", "a.ai", "a.eps", "a.vectorcraft", "a.drawcraft", "a.vctemplate", "a.dxf", "a.emf"] {
+    for name in ["a.svg", "a.svgz", "a.pdf", "a.ai", "a.eps", "a.kashida", "a.drawcraft", "a.vctemplate", "a.dxf", "a.emf"] {
         assert_eq!(app.drop_target(name, DropSpot::Unknown, false), DropTarget::Open, "{name}");
     }
     for name in ["a.png", "a.jpg", "a.tiff", "a.webp", "a.txt"] {
@@ -1014,7 +1014,7 @@ fn a_vectorcraft_document_places_linked_and_edit_original_opens_it() {
     src.execute("shape.rectangle", &json!({"x": 0, "y": 0, "width": 100, "height": 50})).unwrap();
     let bytes = vectorcraft_format::save_file(&src.active().unwrap().doc);
     let dir = Folder::new("ui-place-document");
-    let path = dir.file("badge.vectorcraft", &bytes);
+    let path = dir.file("badge.kashida", &bytes);
     place_picked(&mut app, &ctx, &path);
     assert!(flag(&app, "link") && flag(&app, "__documents") && !flag(&app, "__others"), "Link on, for a document");
     answer(&mut app, &[]);

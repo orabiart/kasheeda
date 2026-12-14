@@ -366,7 +366,7 @@ fn import_variables_takes_only_a_file_the_script_may_read() {
     let e = fail(&mut s, &format!("app.activeDocument.importVariables(new File('{outside}'));"));
     assert!(e.contains("access denied"), "{e}");
     // The open document's own file is refused, though the script's commands may open it.
-    let saved = base.join("doc.vectorcraft").to_string_lossy().into_owned();
+    let saved = base.join("doc.kashida").to_string_lossy().into_owned();
     s.execute("file.saveAs", &json!({"path": saved})).unwrap();
     let e = fail(&mut s, &format!("app.activeDocument.importVariables(new File('{}'));", saved.replace('\\', "/")));
     assert!(e.contains("access denied"), "{e}");
@@ -430,7 +430,7 @@ fn export_variables_writes_only_where_the_script_may_write() {
     let (mut s, _, _) = doc();
     s.execute("variable.define", &json!({"name": "title", "kind": "text"})).unwrap();
     // The open document's own file is refused, though the script's commands may save it.
-    let saved = base.join("main/doc.vectorcraft").to_string_lossy().into_owned();
+    let saved = base.join("main/doc.kashida").to_string_lossy().into_owned();
     s.execute("file.saveAs", &json!({"path": saved})).unwrap();
     let before = std::fs::read(&saved).unwrap();
     let path = saved.replace('\\', "/");

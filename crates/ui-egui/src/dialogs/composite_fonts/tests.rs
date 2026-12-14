@@ -659,7 +659,7 @@ fn composite_fonts_approval_does_not_replace_definitions_restored_by_revert() {
     let dir = vectorcraft_testkit::TempDir::new("composite-fonts-revert");
     app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
     app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
-    app.run("file.saveAs", json!({"path": dir.join("Art.vectorcraft")})).unwrap();
+    app.run("file.saveAs", json!({"path": dir.join("Art.kashida")})).unwrap();
     open(&mut app).unwrap();
     dialog(&mut app, |d| d.new_font("Unsaved Font".into()));
     ok(&mut app).unwrap();

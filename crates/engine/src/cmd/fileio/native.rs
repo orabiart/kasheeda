@@ -190,7 +190,7 @@ fn precision(cmd: &str, v: &Value) -> Result<u8> {
     Err(bad(cmd, format!("`{key}` must be a whole number between {min} and {max} (got {x})")))
 }
 
-/// The `.vectorcraft` file of `doc` with the options in `p`.
+/// The `.kashida` file of `doc` with the options in `p`.
 pub(super) fn encode(cmd: &str, f: &Format, doc: &Document, p: &Value) -> Result<Vec<u8>> {
     let mut out = Vec::new();
     encode_to(cmd, f, doc, p, &mut out)?;

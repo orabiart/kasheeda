@@ -148,7 +148,7 @@ fn ok_pastes_nothing_after_another_document_became_active() {
 fn immediate_swatch_conflict_pastes_nothing_after_destination_revert() {
     let mut app = conflicting();
     let dir = vectorcraft_testkit::TempDir::new("immediate-swatch-conflict-revert");
-    let path = dir.join("destination.vectorcraft");
+    let path = dir.join("destination.kashida");
     app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|err| err.to_string())));
     app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|err| err.to_string())));
     run(&mut app, "file.saveAs", json!({"path": path.to_string_lossy()}));

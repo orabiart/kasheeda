@@ -109,7 +109,7 @@ fn native_file_revert_discards_pending_settings_for_reused_trace_ids() {
         let id = old.object.unwrap().1;
         let old_source = source_image(app.session.active().unwrap().doc.node(id).unwrap()).unwrap().key.clone();
         let dir = vectorcraft_testkit::TempDir::new("trace-native-revert");
-        let path = dir.join("saved.vectorcraft");
+        let path = dir.join("saved.kashida");
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
         app.run("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();
@@ -163,7 +163,7 @@ fn closing_a_drawing_discards_only_its_own_trace_draft() {
         assert_eq!(shown(&panel).params["strokes"], json!(true));
 
         let dir = vectorcraft_testkit::TempDir::new("trace-native-close");
-        let path = dir.join("second.vectorcraft");
+        let path = dir.join("second.kashida");
         {
             let mut app = panel.app();
             app.run("file.new", json!({"width": 100, "height": 100})).unwrap();

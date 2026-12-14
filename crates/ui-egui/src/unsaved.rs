@@ -309,7 +309,7 @@ mod tests {
         (ctx, picker)
     }
 
-    /// Save As picks `out.vectorcraft`, and what it asked runs.
+    /// Save As picks `out.kashida`, and what it asked runs.
     fn save_as_out(app: &mut VectorcraftApp, ctx: &egui::Context, picker: &Picker) {
         picker.answer_saved("out.vectorcraft", None);
         poll(app, ctx);

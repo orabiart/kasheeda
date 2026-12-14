@@ -5710,7 +5710,7 @@ liquify-list-end	{0}, {1}	{0} ve {1}
 @msg	the search couldn't start: try again in a moment	arama başlatılamadı: birazdan tekrar deneyin
 @msg	searching a folder isn't available on the web	Web'de klasör arama özelliği kullanılamıyor
 @msg	every search thread stopped on an internal error (please report this bug)	her arama dizisi dahili bir hata nedeniyle durduruldu (lütfen bu hatayı bildirin)
-@msg	Kasheeda's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	Kasheeda'ın Fonts klasörü burada ayarlanmamış: masaüstü uygulaması ve Vectorcraft-cli bunu ayarlıyor
+@msg	Kasheeda's Fonts folder isn't set here: the desktop app and kasheeda-cli set it	Kasheeda'ın Fonts klasörü burada ayarlanmamış: masaüstü uygulaması ve Vectorcraft-cli bunu ayarlıyor
 @msg	choose the font files to add	eklenecek yazı tipi dosyalarını seçin
 @msg	not a file	dosya değil
 @msg	not a font file	yazı tipi dosyası değil
@@ -8203,7 +8203,7 @@ axis	Y Axis	Y ekseni
 @msg	EPS flattener: {e}	EPS düzleştirici: {e}
 @msg	EPS options: {e}	EPS seçenekleri: {e}
 @msg	EPS {field} `{s}`: {allowed}	EPS {field} `{s}`: {allowed}
-@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or vectorcraft	Ekranlar için Dışa Aktar şunları yazar: png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai veya vectorcraft
+@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or kashida	Ekranlar için Dışa Aktar şunları yazar: png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai veya vectorcraft
 @msg	Flare click coordinates must be finite numbers	Mercek parlaması tıklama koordinatları sonlu sayılar olmalıdır
 @msg	HTML Text applies to object slices of type only	HTML Metni yalnızca metin nesnesi dilimlerine uygulanır
 @msg	Identify Objects By is XML ID: the name must be a valid XML ID (start with a letter, underscore or colon; no spaces)	Nesneleri Tanımlama Ölçütü XML Kimliği: ad geçerli bir XML kimliği olmalıdır (harf, alt çizgi veya iki nokta ile başlar; boşluk içermez)

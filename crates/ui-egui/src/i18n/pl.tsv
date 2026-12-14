@@ -6144,7 +6144,7 @@ variable-list-end	{0}, {1}	{0} i {1}
 @msg	the search couldn't start: try again in a moment	nie udało się rozpocząć wyszukiwania: spróbuj ponownie za chwilę
 @msg	searching a folder isn't available on the web	przeszukiwanie folderu nie jest dostępne w wersji webowej
 @msg	every search thread stopped on an internal error (please report this bug)	wszystkie wątki wyszukiwania zatrzymały się na błędzie wewnętrznym (zgłoś ten błąd)
-@msg	Kasheeda's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	folder czcionek Kasheeda nie jest tu ustawiony: ustawia go aplikacja desktopowa i vectorcraft-cli
+@msg	Kasheeda's Fonts folder isn't set here: the desktop app and kasheeda-cli set it	folder czcionek Kasheeda nie jest tu ustawiony: ustawia go aplikacja desktopowa i kasheeda-cli
 @msg	choose the font files to add	wybierz pliki czcionek do dodania
 @msg	not a file	to nie jest plik
 @msg	not a font file	to nie jest plik czcionki
@@ -9237,7 +9237,7 @@ breakText	Glyphs	Glify
 @msg	EPS flattener: {e}	Spłaszczanie EPS: {e}
 @msg	EPS options: {e}	Opcje EPS: {e}
 @msg	EPS {field} `{s}`: {allowed}	EPS {field} `{s}`: {allowed}
-@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or vectorcraft	Eksportuj na ekrany zapisuje formaty png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai lub vectorcraft
+@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or kashida	Eksportuj na ekrany zapisuje formaty png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai lub vectorcraft
 @msg	Flare click coordinates must be finite numbers	Współrzędne kliknięcia rozbłysku muszą być liczbami skończonymi
 @msg	HTML Text applies to object slices of type only	Tekst HTML dotyczy tylko plasterków obiektów tekstowych
 @msg	Identify Objects By is XML ID: the name must be a valid XML ID (start with a letter, underscore or colon; no spaces)	Opcja Identyfikuj obiekty według ma wartość ID XML: nazwa musi być prawidłowym ID XML (zaczynać się od litery, podkreślenia lub dwukropka; bez spacji)

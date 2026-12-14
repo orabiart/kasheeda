@@ -117,7 +117,7 @@ fn a_formats_rows_and_routing() {
     // The save panel offers every save format, the document's own first.
     let labels: Vec<String> = picks.borrow()[0].filters.iter().map(|f| f.name.clone()).collect();
     assert_eq!(labels, ["Kasheeda", "Kasheeda Template", "PDF", "SVG", "SVG Compressed", "PDF-compatible .ai", "EPS"]);
-    assert_eq!(picks.borrow()[0].file_name.as_deref(), Some("Untitled-1.vectorcraft"));
+    assert_eq!(picks.borrow()[0].file_name.as_deref(), Some("Untitled-1.kashida"));
     assert!(written.borrow().is_empty(), "nothing is written before OK");
     // The Font menu holds its entries' ids.
     set(&mut app, "outlineText", json!("true"));
@@ -276,23 +276,23 @@ fn legacy_ai_announces_its_note_grid_name_and_artboard_count() {
 
 #[test]
 fn save_a_copy_and_template_suggest_their_names() {
-    let (mut app, written, picks) = desktop("copy.vectorcraft");
+    let (mut app, written, picks) = desktop("copy.kashida");
     let folder = Folder::adopt(vectorcraft_testkit::temp_dir("save-template-dialog"));
     app.session.prefs.templates_folder = folder.to_string_lossy().into_owned();
     save_as(&mut app, "file.saveCopy");
-    assert_eq!(picks.borrow()[0].file_name.as_deref(), Some("Untitled-1 copy.vectorcraft"));
+    assert_eq!(picks.borrow()[0].file_name.as_deref(), Some("Untitled-1 copy.kashida"));
     assert_eq!(open_dialogs(&mut app), 0, "the native format has no options");
     assert!(vectorcraft_format::sniff(&written.borrow()[0].1));
     assert!(vectorcraft_format::pdf_content(&written.borrow()[0].1).is_some());
     assert!(app.session.active().unwrap().path.is_none() && app.session.active().unwrap().is_dirty());
     save_as(&mut app, "file.saveAsTemplate");
     let pick = &picks.borrow()[1];
-    assert_eq!(pick.file_name.as_deref(), Some("Untitled-1 template.vctemplate"));
+    assert_eq!(pick.file_name.as_deref(), Some("Untitled-1 template.kashtemplate"));
     assert_eq!(pick.directory.as_deref(), Some(folder.as_path()));
     let filters =
-        PickRequest::save("template").filter("Kasheeda Template", &["vctemplate"]).filter("PDF-compatible .ait template", &["ait"]).filters;
+        PickRequest::save("template").filter("Kasheeda Template", &["kashtemplate"]).filter("PDF-compatible .ait template", &["ait"]).filters;
     assert_eq!(pick.filters, filters);
-    assert_eq!(written.borrow()[1].0, "copy.vctemplate", "the picked name, its extension replaced with the template's");
+    assert_eq!(written.borrow()[1].0, "copy.kashtemplate", "the picked name, its extension replaced with the template's");
 }
 
 #[test]
@@ -306,7 +306,7 @@ fn save_as_template_writes_ait_when_it_is_picked() {
     assert_eq!(path, "flyer.ait", "the picked name is kept");
     assert!(bytes.starts_with(b"%PDF") && vectorcraft_pdf::editing(&bytes).is_some(), "a PDF carrying the document");
     assert!(app.session.active().unwrap().path.is_none() && app.session.active().unwrap().is_dirty());
-    // The web's dialog picks the format: .vctemplate first, .ait beside it.
+    // The web's dialog picks the format: .kashtemplate first, .ait beside it.
     let (mut app, written) = web();
     save_as(&mut app, "file.saveAsTemplate");
     let d = dialog(&mut app);
@@ -328,7 +328,7 @@ fn save_as_template_writes_ait_when_it_is_picked() {
 #[test]
 fn save_as_template_replaces_a_save_formats_extension() {
     let folder = Folder::adopt(vectorcraft_testkit::temp_dir("save-template-ext"));
-    for (picked, saved) in [("card.pdf", "card.vctemplate"), ("card.vectorcraft", "card.vctemplate"), ("card.svg", "card.vctemplate")] {
+    for (picked, saved) in [("card.pdf", "card.kashtemplate"), ("card.kashida", "card.kashtemplate"), ("card.svg", "card.kashtemplate")] {
         let (mut app, written, _) = desktop(picked);
         app.session.prefs.templates_folder = folder.to_string_lossy().into_owned();
         save_as(&mut app, "file.saveAsTemplate");
@@ -344,7 +344,7 @@ fn web_save_as_names_the_file_and_picks_the_format() {
     let (mut app, written) = web();
     save_as(&mut app, "file.saveAs");
     let d = dialog(&mut app);
-    assert_eq!((d.text("path"), d.text("format")), (Some("Untitled-1.vectorcraft"), Some("vectorcraft")));
+    assert_eq!((d.text("path"), d.text("format")), (Some("Untitled-1.kashida"), Some("vectorcraft")));
     assert_eq!(heading(true, "file.saveAs", false, "vectorcraft"), "Save As");
     assert!(d.contains("version"));
     frame(&mut app);
@@ -595,7 +595,7 @@ fn save_options_radios_start_in_the_control_column() {
 
 #[test]
 fn a_native_save_options_draft_cannot_redirect_its_path_to_another_drawing() {
-    let (mut app, written, _) = desktop("original.vectorcraft");
+    let (mut app, written, _) = desktop("original.kashida");
     assert_eq!(save_as(&mut app, "file.saveAs").as_deref(), Some(KIND));
     let draft_path = dialog(&mut app).text("path").unwrap().to_owned();
     app.run("file.new", json!({"width": 200, "height": 120})).unwrap();
@@ -619,7 +619,7 @@ fn native_version_is_a_menu_of_the_versions_vectorcraft_writes() {
     let listed: Vec<u32> = NATIVE_VERSIONS.iter().map(|(n, _)| *n).collect();
     let writable: Vec<u32> = (vectorcraft_format::MIN_VERSION..=vectorcraft_format::VERSION).rev().collect();
     assert_eq!(listed, writable, "every version Kasheeda writes, newest first");
-    let (mut app, written, _) = desktop("art.vectorcraft");
+    let (mut app, written, _) = desktop("art.kashida");
     assert_eq!(save_as(&mut app, "file.saveAs").as_deref(), Some(KIND));
     assert_eq!(native_version_of(&dialog(&mut app)), vectorcraft_format::VERSION);
     // Use Compression takes input only while the version can be compressed: set it first.
@@ -637,7 +637,7 @@ fn native_version_is_a_menu_of_the_versions_vectorcraft_writes() {
 /// so in the "Can't save" alert, in the reason's words without the command's, and writes nothing.
 #[test]
 fn a_refused_save_says_so_in_an_alert() {
-    let (mut app, written, _) = desktop("art.vectorcraft");
+    let (mut app, written, _) = desktop("art.kashida");
     assert_eq!(save_as(&mut app, "file.saveAs").as_deref(), Some(KIND));
     // The Version row lists only the versions there are: automation's "55" is refused as it is set. The save's own
     // refusal is reached with the value put in the dialog directly, as a remembered version gone since would be.
@@ -661,9 +661,9 @@ fn native_save_options_do_not_write_a_copy_after_file_revert() {
     use craft::ui::dialog::HeldOk;
 
     for accepted_before_revert in [false, true] {
-        let (mut app, written, _) = desktop("revision-copy.vectorcraft");
+        let (mut app, written, _) = desktop("revision-copy.kashida");
         let dir = vectorcraft_testkit::TempDir::new("save-options-revert");
-        let source = dir.join("source.vectorcraft");
+        let source = dir.join("source.kashida");
         let record_outcome = app.services.write.take();
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
@@ -693,6 +693,6 @@ fn native_save_options_do_not_write_a_copy_after_file_revert() {
         }
         assert_eq!(save_as(&mut app, "file.saveAs").as_deref(), Some(KIND));
         assert!(ok(&mut app));
-        assert_eq!(written.borrow()[0].0, "revision-copy.vectorcraft");
+        assert_eq!(written.borrow()[0].0, "revision-copy.kashida");
     }
 }

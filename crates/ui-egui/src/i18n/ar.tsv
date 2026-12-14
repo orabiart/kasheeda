@@ -5543,7 +5543,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Expand: no gradient fills	توسيع: لا توجد تعبئات متدرجة
 @msg	Expand: nothing to expand	توسيع: لا يوجد شيء لتوسيعه
 @msg	Export cancelled	تم إلغاء التصدير
-@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or vectorcraft	تصدير للشاشات: يدعم صيغ png، png8، jpg، webp، gif، tiff، bmp، tga، psd، svg، svgz، pdf، eps، ai أو vectorcraft
+@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or kashida	تصدير للشاشات: يدعم صيغ png، png8، jpg، webp، gif، tiff، bmp، tga، psd، svg، svgz، pdf، eps، ai أو vectorcraft
 @msg	ExportType.{other} is not available yet	ExportType.{other} غير متاح حالياً
 @msg	File.length: the length must be a finite number, 0 or more	File.length: يجب أن تكون القيمة عدداً محدداً، يساوي 0 أو أكثر
 @msg	File.seek: takes a position and a mode	File.seek: تتطلب تحديد موضع ونمط
@@ -5898,7 +5898,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Kasheeda doesn't search other apps' or the system's folders: {path}	لا يقوم كشيدة بالبحث في مجلدات التطبيقات الأخرى أو مجلدات النظام: {path}
 @msg	Kasheeda doesn't search the Shared or Public folder in Users: {path}	لا يقوم كشيدة بالبحث في المجلدات المشتركة أو العامة ضمن مجلد المستخدمين: {path}
 @msg	Kasheeda reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	يقرأ كشيدة بحد أقصى {ASE_MAX_ENTRIES} من الألوان والمجموعات من ملف تبادل العينات، بينما يحتوي هذا الملف على {entries}
-@msg	Kasheeda's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	مجلد الخطوط الخاص بـ كشيدة غير مُحدد هنا؛ حيث يتم تحديده بواسطة تطبيق سطح المكتب أو واجهة سطر الأوامر
+@msg	Kasheeda's Fonts folder isn't set here: the desktop app and kasheeda-cli set it	مجلد الخطوط الخاص بـ كشيدة غير مُحدد هنا؛ حيث يتم تحديده بواسطة تطبيق سطح المكتب أو واجهة سطر الأوامر
 @msg	WebP encoding failed: the image is too large for lossy WebP: lower the resolution or choose Lossless	فشل ترميز WebP: الصورة كبيرة جداً بالنسبة لترميز WebP مع فقدان في الجودة؛ يرجى تقليل الدقة أو اختيار وضع "بدون فقدان"
 @msg	WebP encoding failed: {e}	فشل ترميز WebP: {e}
 @msg	Weed Box and Lines: no weeding line fits outside the art, and the weed box is off	إطار ومسارات إزالة الزوائد: لا يوجد مسار إزالة زوائد يقع خارج التصميم، كما أن إطار إزالة الزوائد مُعطَّل

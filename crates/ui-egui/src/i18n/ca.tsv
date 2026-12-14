@@ -7633,7 +7633,7 @@ variable-list-end	{0}, {1}	{0} i {1}
 @msg	Kasheeda doesn't search other apps' or the system's folders: {path}	Kasheeda no cerca a les carpetes d’altres aplicacions ni del sistema: {path}
 @msg	Kasheeda doesn't search the Shared or Public folder in Users: {path}	Kasheeda no cerca a la carpeta Shared o Public d’Usuaris: {path}
 @msg	Kasheeda failed to start: {e}	Kasheeda no s’ha pogut iniciar: {e}
-@msg	Kasheeda's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	aquí no s’ha definit la carpeta Fonts de Kasheeda: l’aplicació d’escriptori i vectorcraft-cli la defineixen
+@msg	Kasheeda's Fonts folder isn't set here: the desktop app and kasheeda-cli set it	aquí no s’ha definit la carpeta Fonts de Kasheeda: l’aplicació d’escriptori i kasheeda-cli la defineixen
 @msg	version {0} files can't be compressed: only version {COMPRESSED_SINCE} and later open compressed files	els fitxers de la versió {0} no es poden comprimir: només la versió {COMPRESSED_SINCE} i posteriors obren fitxers comprimits
 @msg	videoRulerPixelAspectRatio must be a number from 0.1 to 10	videoRulerPixelAspectRatio ha de ser un nombre d’entre 0,1 i 10
 @msg	width and height are at least 1 pixel	l’amplada i l’alçada són com a mínim d’1 píxel

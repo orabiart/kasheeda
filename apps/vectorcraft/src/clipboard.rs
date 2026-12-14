@@ -3459,7 +3459,7 @@ mod tests {
     use super::*;
 
     fn dir(name: &str) -> tempfile::TempDir {
-        tempfile::Builder::new().prefix(&format!("vectorcraft-clipboard-{name}-")).tempdir().unwrap()
+        tempfile::Builder::new().prefix(&format!("kasheeda-clipboard-{name}-")).tempdir().unwrap()
     }
 
     #[test]

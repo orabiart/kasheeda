@@ -75,7 +75,7 @@ fn png(n: u8) -> Vec<u8> {
     out
 }
 
-/// A document linking to files `names` in `root/orig`, saved as `root/doc/doc.vectorcraft`; the
+/// A document linking to files `names` in `root/orig`, saved as `root/doc/doc.kashida`; the
 /// files are then deleted and the document opened again → each file's bytes.
 fn opened_without(app: &mut VectorcraftApp, root: &Path, names: &[&str]) -> Vec<Vec<u8>> {
     app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
@@ -86,7 +86,7 @@ fn opened_without(app: &mut VectorcraftApp, root: &Path, names: &[&str]) -> Vec<
         app.run("file.place", json!({"path": path})).unwrap();
         files.push(png(n));
     }
-    let doc = at(root, "doc/doc.vectorcraft");
+    let doc = at(root, "doc/doc.kashida");
     std::fs::create_dir_all(doc.parent().unwrap()).unwrap();
     app.run("document.save", json!({"path": doc})).unwrap();
     std::fs::remove_dir_all(root.join("orig")).unwrap();
@@ -339,7 +339,7 @@ fn copy_takes_an_image_in_a_symbol_into_the_documents_folder() {
     write(&orig, &png(3));
     let placed = app.run("file.place", json!({"path": orig})).unwrap()["ids"][0].clone();
     app.run("symbol.new", json!({"name": "Mark", "ids": [placed]})).unwrap();
-    let doc = at(&root, "doc/doc.vectorcraft");
+    let doc = at(&root, "doc/doc.kashida");
     std::fs::create_dir_all(doc.parent().unwrap()).unwrap();
     app.run("document.save", json!({"path": doc})).unwrap();
     write(&at(&root, "found/a.png"), &png(3));
@@ -363,14 +363,14 @@ fn copy_leaves_placed_documents_where_they_are() {
     let mut app = app_for(&root);
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
     app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 50, "height": 50})).unwrap();
-    let badge = at(&root, "orig/badge.vectorcraft");
+    let badge = at(&root, "orig/badge.kashida");
     std::fs::create_dir_all(badge.parent().unwrap()).unwrap();
     app.run("document.save", json!({"path": badge})).unwrap();
-    let place = at(&root, "found/badge.vectorcraft");
+    let place = at(&root, "found/badge.kashida");
     write(&place, &std::fs::read(&badge).unwrap());
     app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
     app.run("file.place", json!({"path": badge, "link": true})).unwrap();
-    let doc = at(&root, "doc/doc.vectorcraft");
+    let doc = at(&root, "doc/doc.kashida");
     std::fs::create_dir_all(doc.parent().unwrap()).unwrap();
     app.run("document.save", json!({"path": doc})).unwrap();
     std::fs::remove_dir_all(root.join("orig")).unwrap();
@@ -381,7 +381,7 @@ fn copy_leaves_placed_documents_where_they_are() {
     searched(&mut app);
     drive::answer::<FindLinksDialog>(&mut app, &[("copy", json!(true))], true);
     assert!(!drive::is_open::<FindLinksDialog>(&app));
-    assert!(!at(&root, "doc/badge.vectorcraft").exists());
+    assert!(!at(&root, "doc/badge.kashida").exists());
     assert_eq!(app.run("links.check", json!({})).unwrap()["links"][0]["path"], json!(place));
 }
 

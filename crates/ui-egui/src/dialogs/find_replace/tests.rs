@@ -104,7 +104,7 @@ fn a_cached_match_cannot_replace_text_restored_by_revert() {
     app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
     app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
     let dir = vectorcraft_testkit::TempDir::new("find-replace-reverted-match");
-    app.run("file.saveAs", json!({"path": dir.join("text.vectorcraft")})).unwrap();
+    app.run("file.saveAs", json!({"path": dir.join("text.kashida")})).unwrap();
     app.run("shape.rectangle", json!({"x": 100, "y": 100, "width": 10, "height": 10})).unwrap();
     app.run("select.none", json!({})).unwrap();
     let st = app.session.active().unwrap();
@@ -424,7 +424,7 @@ fn edit_find_next_starts_at_the_first_restored_match_with_that_frame_selected() 
     app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
     app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
     let dir = vectorcraft_testkit::TempDir::new("menu-find-next-revert");
-    app.run("file.saveAs", json!({"path": dir.join("text.vectorcraft")})).unwrap();
+    app.run("file.saveAs", json!({"path": dir.join("text.kashida")})).unwrap();
     app.run("shape.rectangle", json!({"x": 100, "y": 100, "width": 10, "height": 10})).unwrap();
     let mut p = Panel::new(app, draw);
     choose(&p);

@@ -545,7 +545,7 @@ fn a_page_of_the_arts_bounds_is_written_in_the_background() {
 #[test]
 fn a_page_of_the_arts_bounds_shows_the_title_only_when_it_is_the_documents_own() {
     let (mut app, written) = app();
-    app.session.doc_mut().unwrap().path = Some("/docs/Poster.vectorcraft".into());
+    app.session.doc_mut().unwrap().path = Some("/docs/Poster.kashida".into());
     for artboards in [true, false] {
         app.run("ui.savePdfDialog", json!({"path": "/tmp/t.pdf", "useArtboards": artboards, "compression": {"compressText": false}})).unwrap();
         confirm(&mut app);

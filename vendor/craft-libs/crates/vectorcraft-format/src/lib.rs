@@ -8,7 +8,7 @@
 //! A `.vectorcraft` file is UTF-8 JSON, gzip-compressed when saved with Use Compression:
 //!
 //! ```text
-//! { "format": "vectorcraft", "version": 4, "generator": "VectorCraft 0.17.0",
+//! { "format": "kashida", "version": 4, "generator": "Kasheeda 0.1.2",
 //!   "preview": { "mime": "image/png", "data": "<base64>" },
 //!   "profiles": { "<profile name>": { "mime": "application/vnd.iccprofile", "blob": [0, 9000] } },
 //!   "pdf": { "mime": "application/pdf", "blob": [9000, 52000] },
@@ -19,7 +19,8 @@
 //! Since version 4, entries of [`INLINE_MAX`] bytes or more follow the JSON after [`BLOB_MAGIC`],
 //! and such an entry gives `"blob": [offset, length]` (from the end of the marker) instead of
 //! `data`. In a compressed file, the marker and the data after it are inside the gzip stream.
-//! Files written under the former name say `"format": "drawcraft"`.
+//! Files written before the rename say `"format": "vectorcraft"`, and under the name before that,
+//! `"format": "drawcraft"`; both still read.
 //!
 //! - [`File`], [`Head`] and [`Image`] are the members, in the order VectorCraft writes them.
 //!   [`File::read`] reads all of them, and [`Contents::read`] reads a file's document, images and
@@ -63,7 +64,9 @@ pub const BLOB_MAGIC: &[u8] = b"\n\0VCBLOBS\0";
 /// The most pixels on the longer side of the embedded `preview`.
 pub const PREVIEW_MAX: u32 = 256;
 /// The file extension, and the `format` name since version 3.
-pub const EXTENSION: &str = "vectorcraft";
+pub const EXTENSION: &str = "kashida";
+/// The extension and `format` name the app wrote before the rename to Kasheeda, still read.
+pub const FORMER_EXTENSION: &str = "vectorcraft";
 /// The extension and `format` name from before the rename (DrawCraft), still read; VectorCraft
 /// writes it for versions 1 and 2.
 pub const LEGACY_EXTENSION: &str = "drawcraft";
@@ -77,7 +80,8 @@ pub const MAX_ENTRY: u64 = 1 << 30;
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 #[non_exhaustive]
 pub enum Error {
-    /// The `format` member is not [`EXTENSION`] or [`LEGACY_EXTENSION`]; it holds the value found.
+    /// The `format` member is none of [`EXTENSION`], [`FORMER_EXTENSION`] or [`LEGACY_EXTENSION`]; it holds
+    /// the value found.
     #[error("not a VectorCraft file: format is `{0}`")]
     Format(String),
     /// The file's version is newer than [`VERSION`]; it holds the file's version.
@@ -318,7 +322,7 @@ fn lenient<'de, De: serde::Deserializer<'de>, T: Deserialize<'de>>(d: De) -> Res
 /// [`VERSION`] passes, 0 included, as VectorCraft opens them; [`MIN_VERSION`] limits only the
 /// versions VectorCraft writes.
 pub fn check(format: &str, version: u32) -> Result<(), Error> {
-    if format != EXTENSION && format != LEGACY_EXTENSION {
+    if format != EXTENSION && format != FORMER_EXTENSION && format != LEGACY_EXTENSION {
         return Err(Error::Format(format.into()));
     }
     if version > VERSION {

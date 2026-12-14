@@ -116,7 +116,7 @@ fn save_as_uses_the_supplied_alias_extension() {
     let base = folder("save-alias-format");
     let mut s = session(&base);
     let dir = data_folder(&mut s, &base);
-    let target = dir.join("output.vectorcraft");
+    let target = dir.join("output.kashida");
     let alias = dir.join("output.svg");
     std::fs::write(&target, "before").unwrap();
     std::os::unix::fs::symlink(&target, &alias).unwrap();
@@ -273,7 +273,7 @@ fn save_as_uses_the_link_name_extension_for_the_encoder() {
     let base = folder("linkformat");
     let mut s = session(&base);
     let dir = data_folder(&mut s, &base);
-    let target = dir.join("drawing.vectorcraft");
+    let target = dir.join("drawing.kashida");
     std::fs::write(&target, b"").unwrap();
     std::os::unix::fs::symlink(&target, dir.join("drawing.svg")).unwrap();
     s.execute("file.new", &json!({})).unwrap();
@@ -312,7 +312,7 @@ fn open_uses_the_requested_symlink_filename() {
     let base = folder("openlinkname");
     let mut s = session(&base);
     let dir = data_folder(&mut s, &base);
-    let target = dir.join("drawing.vectorcraft");
+    let target = dir.join("drawing.kashida");
     let link = dir.join("drawing.svg");
     std::fs::write(&target, b"<svg xmlns='http://www.w3.org/2000/svg' width='100' height='50'/>").unwrap();
     std::os::unix::fs::symlink(&target, &link).unwrap();
@@ -421,16 +421,16 @@ fn script_file_commands_refuse_non_utf8_resolved_paths() {
     let mut s = session(&base);
     let dir = data_folder(&mut s, &base);
     s.execute("file.new", &json!({"width": 100, "height": 100})).unwrap();
-    let original = dir.join("original.vectorcraft");
+    let original = dir.join("original.kashida");
     s.execute("file.saveAs", &json!({"path": original.to_string_lossy()})).unwrap();
     let bytes = std::fs::read(&original).unwrap();
-    let target = dir.join(std::ffi::OsString::from_vec(b"target-\xff.vectorcraft".to_vec()));
+    let target = dir.join(std::ffi::OsString::from_vec(b"target-\xff.kashida".to_vec()));
     // A file system that refuses such a name has nothing to refuse.
     if std::fs::write(&target, &bytes).is_err() {
         let _ = std::fs::remove_dir_all(base);
         return;
     }
-    let link = dir.join("alias.vectorcraft");
+    let link = dir.join("alias.kashida");
     std::os::unix::fs::symlink(&target, &link).unwrap();
     let lossy = PathBuf::from(target.to_string_lossy().into_owned());
     std::fs::write(&lossy, &bytes).unwrap();
@@ -1450,7 +1450,7 @@ fn closing_with_save_changes_saves_files_that_keep_every_artboard() {
         data_folder(&mut s, &base)
     };
     for (name, options) in [
-        ("whole.vectorcraft", json!({"range": "2"})),
+        ("whole.kashida", json!({"range": "2"})),
         ("whole.ai", json!({"range": "2"})),
         ("native.svg", json!({"preserveEditing": true, "range": "1"})),
     ] {
@@ -1698,7 +1698,7 @@ fn implicit_multifile_save_redacts_preflight_refusals_before_writing() {
     let mut s = session(&base);
     let hidden = base.join("private-save-directory");
     std::fs::create_dir_all(&hidden).unwrap();
-    let path = hidden.join("drawing.vectorcraft");
+    let path = hidden.join("drawing.kashida");
     s.execute("file.new", &json!({"artboards": 2})).unwrap();
     let saved = s.execute("document.save", &json!({"path": path.to_string_lossy(), "separateArtboards": true})).unwrap();
     let files: Vec<_> = saved["files"].as_array().unwrap().iter().map(|p| PathBuf::from(p.as_str().unwrap())).collect();

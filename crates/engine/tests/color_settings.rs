@@ -234,7 +234,7 @@ fn assigned_profiles_follow_the_front_document() {
     let dir = fresh_dir("front-profiles");
     let _reset = ColorSettingsReset { profile: None, paths: vec![dir.clone()] };
     std::fs::create_dir_all(&dir).unwrap();
-    let tagged = dir.join("tagged.vectorcraft");
+    let tagged = dir.join("tagged.kashida");
     let mut s = session();
     let working = cms::working_settings();
     assert_ne!(working.cmyk, cms::DEVICE_CMYK);
@@ -262,7 +262,7 @@ fn undo_redo_and_revert_put_the_document_profiles_in_use() {
     let dir = fresh_dir("undo-profiles");
     let _reset = ColorSettingsReset { profile: None, paths: vec![dir.clone()] };
     std::fs::create_dir_all(&dir).unwrap();
-    let untagged = dir.join("untagged.vectorcraft");
+    let untagged = dir.join("untagged.kashida");
     let mut s = session();
     let working = cms::working_settings();
     exec(&mut s, "file.saveAs", json!({"path": untagged.to_str().unwrap()}));
@@ -1084,7 +1084,7 @@ fn color_management_policies_keep_take_off_or_convert_a_tagged_profile() {
     let dir = fresh_dir("policies");
     let _reset = ColorSettingsReset { profile: None, paths: vec![dir.clone()] };
     std::fs::create_dir_all(&dir).unwrap();
-    let tagged = dir.join("tagged.vectorcraft");
+    let tagged = dir.join("tagged.kashida");
     let mut s = session();
     let (blue, ink) = (rect(&mut s, 0.0, 0.0, 10.0, 10.0), rect(&mut s, 20.0, 0.0, 10.0, 10.0));
     exec(&mut s, "paint.setFill", json!({"ids": [blue.0], "color": "#3366cc"}));
@@ -1332,7 +1332,7 @@ fn profile_files(tag: &str) -> ProfileFiles {
     let dir = fresh_dir(tag);
     let reset = ColorSettingsReset { profile: None, paths: vec![dir.clone()] };
     std::fs::create_dir_all(&dir).unwrap();
-    let (tagged, plain) = (dir.join("tagged.vectorcraft"), dir.join("plain.vectorcraft"));
+    let (tagged, plain) = (dir.join("tagged.kashida"), dir.join("plain.kashida"));
     let mut s = session();
     let blue = rect(&mut s, 0.0, 0.0, 10.0, 10.0);
     exec(&mut s, "paint.setFill", json!({"ids": [blue.0], "color": "#3366cc"}));
@@ -1460,7 +1460,7 @@ fn a_read_waits_for_the_profile_answer() {
     let mut waiting = read(true);
     let q = waiting.question().unwrap();
     assert_eq!((q.issue, q.profile.as_deref(), q.default.id()), (ProfileIssue::Mismatch, Some(cms::WIDE_GAMUT_RGB), "convert"));
-    assert_eq!(waiting.name(), "tagged.vectorcraft");
+    assert_eq!(waiting.name(), "tagged.kashida");
     waiting.answer(ProfileChoice::Discard).unwrap();
     assert!(waiting.question().is_none(), "answered");
     let mut opened = session();
@@ -1483,7 +1483,7 @@ fn a_read_waits_for_the_profile_answer() {
     assert!(read(true).question().is_none(), "the mismatch box is off now");
     let plain_bytes = std::fs::read(plain).unwrap();
     let mut waiting =
-        vectorcraft_engine::cmd::fileio::read_for_open_asking("plain.vectorcraft", &plain_bytes, None, &json!({}), false, false, true).unwrap();
+        vectorcraft_engine::cmd::fileio::read_for_open_asking("plain.kashida", &plain_bytes, None, &json!({}), false, false, true).unwrap();
     let q = waiting.question().unwrap();
     assert_eq!((q.issue, q.profile.as_deref(), q.default.id()), (ProfileIssue::Missing, None, "assignWorking"));
     assert!(waiting.answer(ProfileChoice::Assign(cms::DEVICE_CMYK.into())).is_err(), "not an RGB profile");

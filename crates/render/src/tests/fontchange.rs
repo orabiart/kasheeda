@@ -249,7 +249,7 @@ fn a_documents_own_composite_font_draws_without_being_registered() {
         use vectorcraft_doc::{ImageBlob, LinkInfo, PlacedDocument};
         let blob = ImageBlob::new("application/json", key.as_bytes().to_vec());
         let p = PlacedDocument {
-            link: LinkInfo::new("/art/type.vectorcraft"),
+            link: LinkInfo::new("/art/type.kashida"),
             key: key.into(),
             bounding: false,
             page_box: Default::default(),
@@ -300,7 +300,7 @@ fn a_placed_document_draws_its_own_definition_of_a_name_the_page_defines() {
     let page = |d: &Document, id: NodeId, key: &str, fonts: Vec<CompositeFont>| {
         let blob = ImageBlob::new("application/json", key.as_bytes().to_vec());
         let p = PlacedDocument {
-            link: LinkInfo::new("/art/type.vectorcraft"),
+            link: LinkInfo::new("/art/type.kashida"),
             key: key.into(),
             bounding: false,
             page_box: Default::default(),

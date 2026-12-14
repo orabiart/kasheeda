@@ -1409,12 +1409,12 @@ fn recent_files_track_opens_and_saves() {
         },
     );
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
-    let (a, b) = (dir.join("a.vectorcraft"), dir.join("b.vectorcraft"));
+    let (a, b) = (dir.join("a.kashida"), dir.join("b.kashida"));
     for p in [&a, &b, &a] {
         app.run("file.saveAs", json!({"path": p.to_string_lossy()})).unwrap();
     }
     assert_eq!(app.ui.recent_files, [a.to_string_lossy(), b.to_string_lossy()]);
-    assert_eq!(dynamic_label(&app, "file.openRecent2", ""), "b.vectorcraft");
+    assert_eq!(dynamic_label(&app, "file.openRecent2", ""), "b.kashida");
     assert!(enabled(&app, "file.openRecent2") && !enabled(&app, "file.openRecent3"));
     app.run("file.openRecent2", json!({})).unwrap();
     assert_eq!(app.session.documents().len(), 2);

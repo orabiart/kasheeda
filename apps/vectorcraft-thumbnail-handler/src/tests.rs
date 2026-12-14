@@ -51,7 +51,7 @@ fn registration_names_the_dll_and_the_handler_of_every_extension() {
         RegistryValue { key: server, name: Some("ThreadingModel"), data: "Apartment".into() },
         RegistryValue { key: format!(".vectorcraft\\ShellEx\\{THUMBNAIL_SHELL_EX}"), name: None, data: CLSID.into() },
         RegistryValue { key: format!(".drawcraft\\ShellEx\\{THUMBNAIL_SHELL_EX}"), name: None, data: CLSID.into() },
-        RegistryValue { key: format!(".vctemplate\\ShellEx\\{THUMBNAIL_SHELL_EX}"), name: None, data: CLSID.into() },
+        RegistryValue { key: format!(".kashtemplate\\ShellEx\\{THUMBNAIL_SHELL_EX}"), name: None, data: CLSID.into() },
     ];
     assert_eq!(values, want);
     assert_eq!(THUMBNAIL_SHELL_EX.to_ascii_uppercase(), "{E357FCCD-A995-4576-B01F-234630154E96}");
@@ -63,7 +63,7 @@ fn the_extensions_are_the_globs_of_the_document_and_template_types() {
     let mut in_type = false;
     for line in MIME.lines().map(str::trim) {
         if let Some(rest) = line.strip_prefix("<mime-type type=\"") {
-            in_type = matches!(rest.split('"').next(), Some("application/x-vectorcraft" | "application/x-vectorcraft-template"));
+            in_type = matches!(rest.split('"').next(), Some("application/x-vectorcraft" | "application/x-kashida-template"));
         } else if in_type && let Some(rest) = line.strip_prefix("<glob pattern=\"*") {
             globs.push(rest.split('"').next().unwrap().to_owned());
         }
@@ -109,8 +109,8 @@ fn the_size_asked_of_the_command_is_at_most_its_limit() {
 
 #[test]
 fn the_command_line_is_thumbnail_size_input_output() {
-    let args = arguments(96, Path::new("in.vectorcraft"), Path::new("out.png"));
-    assert_eq!(args, ["thumbnail", "--size", "96", "in.vectorcraft", "out.png"]);
+    let args = arguments(96, Path::new("in.kashida"), Path::new("out.png"));
+    assert_eq!(args, ["thumbnail", "--size", "96", "in.kashida", "out.png"]);
 }
 
 #[test]

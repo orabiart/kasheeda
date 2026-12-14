@@ -6241,7 +6241,7 @@ variable-list-end	{0}, {1}	{0} ja {1}
 @msg	the search couldn't start: try again in a moment	hakua ei voitu aloittaa: yritä hetken kuluttua uudelleen
 @msg	searching a folder isn't available on the web	kansion haku ei ole käytettävissä verkossa
 @msg	every search thread stopped on an internal error (please report this bug)	jokainen hakusäie pysähtyi sisäiseen virheeseen (ilmoita tästä virheestä)
-@msg	Kasheeda's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	Kasheedain Fonts-kansiota ei ole määritetty täällä: työpöytäsovellus ja vectorcraft-cli määrittävät sen
+@msg	Kasheeda's Fonts folder isn't set here: the desktop app and kasheeda-cli set it	Kasheedain Fonts-kansiota ei ole määritetty täällä: työpöytäsovellus ja kasheeda-cli määrittävät sen
 @msg	choose the font files to add	valitse lisättävät fonttitiedostot
 @msg	not a file	ei tiedosto
 @msg	not a font file	ei fonttitiedosto

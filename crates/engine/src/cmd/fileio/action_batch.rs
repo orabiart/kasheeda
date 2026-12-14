@@ -1297,7 +1297,7 @@ mod tests {
     }
 
     /// With the destination folder the same as the source folder, a save's artboard files do not
-    /// replace another source file: `a.vectorcraft` would also write `a-Artboard-1.vectorcraft`, so
+    /// replace another source file: `a.kashida` would also write `a-Artboard-1.kashida`, so
     /// it is saved as `a-2`.
     #[test]
     fn batch_does_not_save_artboard_files_over_another_source_file() {

@@ -5935,7 +5935,7 @@ imageTrace	Outline	Obris
 @msg	the search couldn't start: try again in a moment	pretraga nije mogla početi: pokušajte ponovo za trenutak
 @msg	searching a folder isn't available on the web	pretraživanje foldera nije dostupno na webu
 @msg	every search thread stopped on an internal error (please report this bug)	sve niti pretrage su se zaustavile zbog interne greške (molimo prijavite ovu grešku)
-@msg	Kasheeda's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	Folder Fontovi Kasheedaa ovdje nije postavljen: postavljaju ga desktop aplikacija i vectorcraft-cli
+@msg	Kasheeda's Fonts folder isn't set here: the desktop app and kasheeda-cli set it	Folder Fontovi Kasheedaa ovdje nije postavljen: postavljaju ga desktop aplikacija i kasheeda-cli
 @msg	choose the font files to add	odaberite datoteke fontova za dodavanje
 @msg	not a file	nije datoteka
 @msg	not a font file	nije datoteka fonta

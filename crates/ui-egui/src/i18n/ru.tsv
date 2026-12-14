@@ -6040,7 +6040,7 @@ variable-list-end	{0}, {1}	{0} и {1}
 @msg	the search couldn't start: try again in a moment	не удалось начать поиск: повторите попытку чуть позже
 @msg	searching a folder isn't available on the web	поиск в папке недоступен в веб-версии
 @msg	every search thread stopped on an internal error (please report this bug)	все потоки поиска остановились из-за внутренней ошибки (сообщите об этой ошибке)
-@msg	Kasheeda's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	Папка Fonts Kasheeda здесь не задана: её задают настольное приложение и vectorcraft-cli
+@msg	Kasheeda's Fonts folder isn't set here: the desktop app and kasheeda-cli set it	Папка Fonts Kasheeda здесь не задана: её задают настольное приложение и kasheeda-cli
 @msg	choose the font files to add	выберите файлы шрифтов для добавления
 @msg	not a file	не файл
 @msg	not a font file	не файл шрифта
@@ -9079,7 +9079,7 @@ shape	Open	Открытый
 @msg	EPS options: {e}	Параметры EPS: {e}
 @msg	EPS {field} `{s}`: {allowed}	EPS, {field} `{s}`: {allowed}
 @msg	Error.prototype.toString was called on a value that is not an object	Error.prototype.toString вызван для значения, которое не является объектом
-@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or vectorcraft	«Экспортировать для экранов» записывает png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai или vectorcraft
+@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or kashida	«Экспортировать для экранов» записывает png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai или vectorcraft
 @msg	Flare click coordinates must be finite numbers	Координаты щелчка для блика должны быть конечными числами
 @msg	Function.prototype.toString was called on a value that is not a function	Function.prototype.toString вызван для значения, которое не является функцией
 @msg	HTML Text applies to object slices of type only	«Текст HTML» применяется только к фрагментам текстовых объектов

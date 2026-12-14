@@ -1,15 +1,15 @@
-//! `vectorcraft-cli`: Kasheeda from the command line.
+//! `kasheeda-cli`: Kasheeda from the command line.
 //!
 //! ```text
-//! vectorcraft-cli --safe-mode SUBCOMMAND ...
-//! vectorcraft-cli mcp [--connect 127.0.0.1:7979 | --headless] [--automation-read-root DIR]... [--automation-write-root DIR]...
-//! vectorcraft-cli run [--in FILE] [--cmd id [--params '{json}'] | --commands FILE|-]... [--export out.svg]... [--scale 2] [--ppi 300]
-//! vectorcraft-cli commands
-//! vectorcraft-cli convert IN OUT [--scale 2] [--ppi 300] [--artboard 0 | --range 1-3,5] [--outline-text] [--decimals N] [--replace-lossy] [--editing-data] [--legacy-name-encoding ENC] [--preserve-editing] [--ai-version 7|pdf] [--hidden-objects layer|omit|visible] [--transparent-images flatten|omit]
-//! vectorcraft-cli info FILE
-//! vectorcraft-cli thumbnail [--size 256] IN OUT
-//! vectorcraft-cli bench FILE [--size 2880x1800] [--iters 5]
-//! vectorcraft-cli perf [--paths 50000] [--deep]
+//! kasheeda-cli --safe-mode SUBCOMMAND ...
+//! kasheeda-cli mcp [--connect 127.0.0.1:7979 | --headless] [--automation-read-root DIR]... [--automation-write-root DIR]...
+//! kasheeda-cli run [--in FILE] [--cmd id [--params '{json}'] | --commands FILE|-]... [--export out.svg]... [--scale 2] [--ppi 300]
+//! kasheeda-cli commands
+//! kasheeda-cli convert IN OUT [--scale 2] [--ppi 300] [--artboard 0 | --range 1-3,5] [--outline-text] [--decimals N] [--replace-lossy] [--editing-data] [--legacy-name-encoding ENC] [--preserve-editing] [--ai-version 7|pdf] [--hidden-objects layer|omit|visible] [--transparent-images flatten|omit]
+//! kasheeda-cli info FILE
+//! kasheeda-cli thumbnail [--size 256] IN OUT
+//! kasheeda-cli bench FILE [--size 2880x1800] [--iters 5]
+//! kasheeda-cli perf [--paths 50000] [--deep]
 //! ```
 // Denied, not forbidden: the font listers shared with the desktop app allow it for their
 // DirectWrite (Windows) and CoreText (macOS) calls, and nothing else may.
@@ -20,7 +20,7 @@ use std::path::Path;
 use std::process::ExitCode;
 
 /// `println!` / `print!` that end the program quietly when stdout is closed
-/// (`vectorcraft-cli commands | head`) instead of panicking with "failed printing to stdout:
+/// (`kasheeda-cli commands | head`) instead of panicking with "failed printing to stdout:
 /// Broken pipe (os error 32)".
 macro_rules! outln {
     ($($arg:tt)*) => {{
@@ -66,20 +66,20 @@ fn stdout_failed(e: std::io::Error) -> ! {
     if e.kind() == std::io::ErrorKind::BrokenPipe {
         std::process::exit(0);
     }
-    eprintln!("vectorcraft-cli: can't write to stdout: {e}");
+    eprintln!("kasheeda-cli: can't write to stdout: {e}");
     std::process::exit(1);
 }
 
 const USAGE: &str = "\
-vectorcraft-cli — Kasheeda automation
+kasheeda-cli — Kasheeda automation
 
 USAGE:
-  vectorcraft-cli --safe-mode SUBCOMMAND ...
+  kasheeda-cli --safe-mode SUBCOMMAND ...
       Run any subcommand without plug-ins: none loads or runs, and plug-in commands report that
       Safe Mode is on. Plug-ins stay installed. `--safe-mode mcp` serves a headless session and
       does not take --connect.
 
-  vectorcraft-cli mcp [--connect ADDR | --headless] [--automation-read-root DIR]... [--automation-write-root DIR]... [--allow-plugin-grants]
+  kasheeda-cli mcp [--connect ADDR | --headless] [--automation-read-root DIR]... [--automation-write-root DIR]... [--allow-plugin-grants]
       Run the MCP server on stdio. Default: connect to a running app at 127.0.0.1:7979
       (vectorcraft --control 7979), falling back to a headless in-process session.
       --automation-read-root / --automation-write-root confine the files the agent's commands read
@@ -98,7 +98,7 @@ USAGE:
       heavy budget does not install there. With VECTORCRAFT_NO_PREFS set there is no store either,
       and a grant accepted under this flag lasts for that session only.
 
-  vectorcraft-cli run [--in FILE] [--cmd ID [--params JSON] | --commands FILE|-]... [--export FILE]... [--scale N] [--ppi N] [--allow-plugin-grants]
+  kasheeda-cli run [--in FILE] [--cmd ID [--params JSON] | --commands FILE|-]... [--export FILE]... [--scale N] [--ppi N] [--allow-plugin-grants]
       Headless batch: open FILE (any readable format) or start a new document, run commands in
       order, export each FILE in the format its extension picks (see Writable formats; a .ait FILE
       is a template, written as file.saveAsTemplate writes it). Raster exports use the document's
@@ -111,10 +111,10 @@ USAGE:
       --allow-plugin-grants lets plugin.install's grant and allowHeavy take effect in this run, as
       for mcp.
 
-  vectorcraft-cli commands
+  kasheeda-cli commands
       Print the command catalogue as JSON.
 
-  vectorcraft-cli convert IN OUT [--scale N] [--ppi N] [--artboard I | --range R] [--outline-text] [--decimals N] [--replace-lossy] [--editing-data] [--legacy-name-encoding ENC] [--preserve-editing] [--ai-version 7|pdf] [--hidden-objects layer|omit|visible] [--transparent-images flatten|omit]
+  kasheeda-cli convert IN OUT [--scale N] [--ppi N] [--artboard I | --range R] [--outline-text] [--decimals N] [--replace-lossy] [--editing-data] [--legacy-name-encoding ENC] [--preserve-editing] [--ai-version 7|pdf] [--hidden-objects layer|omit|visible] [--transparent-images flatten|omit]
       Open IN (any readable format) and export OUT in the format its extension picks (see Writable
       formats). Raster resolution: --ppi, else 72 times --scale, else the document's raster effects
       resolution; other formats leave them out. --artboard is 0-based, --range 1-based (\"1-3,5\"); a PDF gets every artboard
@@ -141,12 +141,12 @@ USAGE:
       visible), --transparent-images (default flatten, with the art under them; omit) and
       --outline-text (type as outlines instead of text).
 
-  vectorcraft-cli info FILE
+  kasheeda-cli info FILE
       Print a JSON summary: the import warnings (what didn't come in as it was, such as an EPS
       read from its preview and why), title, colour mode, units, artboards, object counts by
       kind, fonts.
 
-  vectorcraft-cli thumbnail [--size N] IN OUT
+  kasheeda-cli thumbnail [--size N] IN OUT
       Open IN (any readable format) and write OUT as a PNG of its first artboard (else the art),
       N pixels on its longer side (1 to 1024, default 256), with a transparent background. Linux
       file managers run it for .vectorcraft, .drawcraft and .vctemplate files through
@@ -155,11 +155,11 @@ USAGE:
       and writes nothing when IN is larger than 256 MiB, can't be opened, shows nothing, or takes
       longer than 20 seconds.
 
-  vectorcraft-cli bench FILE [--size WxH] [--iters N]
+  kasheeda-cli bench FILE [--size WxH] [--iters N]
       Render FILE (any readable format) fitted to WxH (default 2880x1800) and print ms per frame
       (warm), multithreaded and single-threaded.
 
-  vectorcraft-cli perf [--paths N] [--deep] [--native-io [--artboards 1..4]]
+  kasheeda-cli perf [--paths N] [--deep] [--native-io [--artboards 1..4]]
       Check the performance budgets (render, pan, hit test, save/load, SVG, Pathfinder, handle
       and segment drags) on a synthetic N-path document (default 50000). Exits non-zero if a
       budget is exceeded, unless the report says the machine is busy. --deep also times work with
@@ -235,7 +235,7 @@ fn main() -> ExitCode {
         Some("perf") => perf::run(&args[1..]),
         Some("-h" | "--help" | "help") | None => help(),
         Some("-V" | "--version") => {
-            outln!("vectorcraft-cli {}", env!("CARGO_PKG_VERSION"));
+            outln!("kasheeda-cli {}", env!("CARGO_PKG_VERSION"));
             Ok(())
         }
         Some(other) => Err(format!("unknown subcommand `{other}`\n\n{}", usage())),
@@ -243,7 +243,7 @@ fn main() -> ExitCode {
     match r {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
-            eprintln!("vectorcraft-cli: {e}");
+            eprintln!("kasheeda-cli: {e}");
             ExitCode::FAILURE
         }
     }
@@ -331,7 +331,7 @@ fn mcp(args: &[String], safe_mode: bool) -> Result<(), String> {
     let backend: Box<dyn Backend> = if let Some(roots) = roots {
         // Every thread of this process, not only the server's: nothing reaches past the roots.
         file_access::confine_process(roots.clone());
-        eprintln!("vectorcraft-cli: files confined: {}", roots.describe());
+        eprintln!("kasheeda-cli: files confined: {}", roots.describe());
         Box::new(accepting_grants(Headless::with_document().with_automation_roots(Some(roots)), allow_grants))
     } else if headless || safe_mode || allow_grants {
         Box::new(accepting_grants(with_stores(Headless::with_document()), allow_grants))
@@ -346,7 +346,7 @@ fn mcp(args: &[String], safe_mode: bool) -> Result<(), String> {
             None => Box::new(with_stores(Headless::with_document())),
         }
     };
-    eprintln!("vectorcraft-cli: MCP server on stdio ({})", backend.describe());
+    eprintln!("kasheeda-cli: MCP server on stdio ({})", backend.describe());
     // The binary owns the logger, not the library: installing one here keeps an embedder that
     // uses `vectorcraft_mcp` free to bring its own. Silent until a client sends logging/setLevel.
     vectorcraft_mcp::logging::install();
@@ -572,7 +572,7 @@ fn thumbnail(args: &[String]) -> Result<(), String> {
     // The process ends when the time is up, wherever the work is: OUT is written whole or not at all.
     std::thread::spawn(|| {
         std::thread::sleep(THUMBNAIL_TIME);
-        eprintln!("vectorcraft-cli: thumbnail: took longer than {} seconds", THUMBNAIL_TIME.as_secs());
+        eprintln!("kasheeda-cli: thumbnail: took longer than {} seconds", THUMBNAIL_TIME.as_secs());
         std::process::exit(1);
     });
     let len = std::fs::metadata(input).map_err(|e| format!("{input}: {e}"))?.len();

@@ -1580,7 +1580,7 @@ fn saved_text_styles() -> String {
         let options = vectorcraft_format::SaveOptions { version: 2, pretty: true, ..vectorcraft_format::SaveOptions::default() };
         let text = String::from_utf8(vectorcraft_format::save_with(&s.doc().unwrap().doc, &options).unwrap()).unwrap();
         // Undamaged, it loads both styles.
-        let r = rich_session().execute("textStyle.loadAll", &json!({"data": text, "name": "fuzz.vectorcraft"})).unwrap();
+        let r = rich_session().execute("textStyle.loadAll", &json!({"data": text, "name": "fuzz.kashida"})).unwrap();
         assert_eq!((&r["charStyles"]["added"], &r["paraStyles"]["added"]), (&json!(["Lead"]), &json!(["Centered"])));
         text
     })
@@ -1592,7 +1592,7 @@ fn saved_text_styles() -> String {
 fn text_styles(what: &str, data: &str) -> Result<(), TestCaseError> {
     survive(what, || {
         let mut s = rich_session();
-        let r = no_panic(s.execute("textStyle.loadAll", &json!({"data": data, "name": "fuzz.vectorcraft"}))).ok()?;
+        let r = no_panic(s.execute("textStyle.loadAll", &json!({"data": data, "name": "fuzz.kashida"}))).ok()?;
         let _ = no_panic(s.execute("select.all", &json!({})));
         for (list, kind) in [("charStyles", "charStyle"), ("paraStyles", "paraStyle")] {
             for name in r[list]["added"].as_array().into_iter().flatten() {
@@ -3120,7 +3120,7 @@ proptest! {
         }
         let _ = vectorcraft_format::sniff(&bytes);
         let _ = vectorcraft_format::preview(&bytes);
-        survive("mutated native file", || vectorcraft_engine::cmd::fileio::load("x.vectorcraft", &bytes).ok().map(|l| l.doc))?;
+        survive("mutated native file", || vectorcraft_engine::cmd::fileio::load("x.kashida", &bytes).ok().map(|l| l.doc))?;
     }
 }
 
@@ -3193,7 +3193,7 @@ proptest! {
             None => node["generated"] = value,
         }
         let bytes = serde_json::to_vec(&v).unwrap();
-        let loaded = vectorcraft_engine::cmd::fileio::load("x.vectorcraft", &bytes);
+        let loaded = vectorcraft_engine::cmd::fileio::load("x.kashida", &bytes);
         if let Ok(l) = &loaded {
             // The group keeps its art whatever was read of its generated art fields.
             let group = l.doc.node(id);
@@ -3227,7 +3227,7 @@ fn native_area_type_with_2_to_the_60_rows_or_columns_opens_renders_and_exports()
         t.area.rows = rows;
         t.area.columns = columns;
         let file = vectorcraft_format::base64_encode(&vectorcraft_format::save(&d, false));
-        s.execute("document.open", &json!({"name": "x.vectorcraft", "dataBase64": file})).unwrap();
+        s.execute("document.open", &json!({"name": "x.kashida", "dataBase64": file})).unwrap();
         let opened = (*s.doc().unwrap().doc).clone();
         let Some(vectorcraft_doc::NodeKind::Text(t)) = opened.node(id).map(|n| &n.kind) else { panic!("area type") };
         assert_eq!((t.area.rows, t.area.columns), (rows.min(100), columns.min(100)));
@@ -8362,7 +8362,7 @@ fn brushed_document(kind: usize, art: usize) -> Document {
 
 /// `doc` saved, opened again, drawn, exported and edited: nothing overflows.
 fn art_by_name_survives(what: &str, doc: Document) {
-    let (back, _) = open_deep("named.vectorcraft", &vectorcraft_format::save_file(&doc)).expect("opens");
+    let (back, _) = open_deep("named.kashida", &vectorcraft_format::save_file(&doc)).expect("opens");
     let mut s = vectorcraft_engine::Session::new();
     s.add_document(back, None);
     for (cmd, p) in [
@@ -8471,7 +8471,7 @@ fn a_native_file_nested_too_deep_is_merged_or_refused() {
     on_a_small_stack(|| {
         // Saved before the cap by a version that could still open it: opened, the deepest merged.
         let old = vectorcraft_format::save_file(&nested_document(MAX_DEPTH + 2));
-        let (doc, warnings) = open_deep("old.vectorcraft", &old).expect("opens");
+        let (doc, warnings) = open_deep("old.kashida", &old).expect("opens");
         assert!(merged(&warnings), "{warnings:?}");
         assert_eq!(paths_in(&doc), MAX_DEPTH + 3, "no art is lost");
         // Deeper than any version could open, and a hostile file: an error that says why. Written
@@ -8481,7 +8481,7 @@ fn a_native_file_nested_too_deep_is_merged_or_refused() {
         let at = text.find("\"children\":[").expect("the layer's children") + "\"children\":[".len();
         for levels in [100, 50_000] {
             let deep = format!("{}{}{},{}", &text[..at], open.repeat(levels), close.repeat(levels), &text[at..]);
-            let e = vectorcraft_engine::cmd::fileio::load("deep.vectorcraft", deep.as_bytes()).err().expect("refused").to_string();
+            let e = vectorcraft_engine::cmd::fileio::load("deep.kashida", deep.as_bytes()).err().expect("refused").to_string();
             assert!(e.contains("nested too deep"), "{levels}: {e}");
         }
     });
@@ -8541,7 +8541,7 @@ fn symbols_document(count: usize, levels: usize, last: &str) -> Document {
 /// `doc` saved (as an older version, or a hostile file, could have) and opened again: within the
 /// caps (`kept`: as it was), drawn, exported and edited.
 fn symbols_survive(what: &str, doc: Document, kept: bool) {
-    let (back, warnings) = open_deep("symbols.vectorcraft", &vectorcraft_format::save_file(&doc)).expect("opens");
+    let (back, warnings) = open_deep("symbols.kashida", &vectorcraft_format::save_file(&doc)).expect("opens");
     assert_eq!(!warnings.iter().any(|w| w.contains("symbol instances")), kept, "{what}: {warnings:?}");
     let mut s = vectorcraft_engine::Session::new();
     s.add_document(back, None);

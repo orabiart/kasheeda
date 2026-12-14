@@ -23,7 +23,7 @@ pub const MIN_SECONDS: f64 = 0.5;
 pub const MAX_SECONDS: f64 = 60.0;
 
 /// The most messages waiting for the app to take them: past it the oldest one goes. A session
-/// without a window (the headless MCP server, `vectorcraft-cli run`) never takes them.
+/// without a window (the headless MCP server, `kasheeda-cli run`) never takes them.
 pub const MAX_QUEUED: usize = 32;
 
 /// What kind of news a message is, which sets its color.

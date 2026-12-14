@@ -167,7 +167,7 @@ fn a_fill_or_stroke_picker_leaves_a_reverted_document_unchanged() {
         let dir = vectorcraft_testkit::TempDir::new("paint-picker-revert");
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
-        app.run("file.saveAs", json!({"path": dir.join("Art.vectorcraft")})).unwrap();
+        app.run("file.saveAs", json!({"path": dir.join("Art.kashida")})).unwrap();
         app.run("ui.colorPicker", picker_params(stroke)).unwrap();
         set_hex(&mut app, &ctx, "#abcdef");
         assert_eq!(paint_hex(&app, stroke).as_deref(), Some("#abcdef"));
@@ -420,7 +420,7 @@ fn the_artboard_picker_leaves_restored_artboards_unchanged() {
         let dir = vectorcraft_testkit::TempDir::new("artboard-picker-revert");
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
-        app.run("file.saveAs", json!({"path": dir.join("Art.vectorcraft")})).unwrap();
+        app.run("file.saveAs", json!({"path": dir.join("Art.kashida")})).unwrap();
         app.run("artboard.setProps", json!({"index": 1, "color": "#ff0000"})).unwrap();
         app.run("ui.colorPicker", json!({"artboard": 1})).unwrap();
         set_hex(&mut app, &ctx, "#abcdef");

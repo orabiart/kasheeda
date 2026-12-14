@@ -71,7 +71,7 @@ fn three_boards(app: &mut VectorcraftApp) {
 
 #[test]
 fn save_as_native_asks_for_its_options_and_writes_every_artboard() {
-    let (mut app, written) = app("/tmp/doc.vectorcraft");
+    let (mut app, written) = app("/tmp/doc.kashida");
     host(&mut app);
     three_boards(&mut app);
     let r = app.run("file.saveAs", Value::Null).unwrap();
@@ -89,9 +89,9 @@ fn save_as_native_asks_for_its_options_and_writes_every_artboard() {
     assert_eq!(open_dialogs(&app).len(), 1, "a bad range keeps the dialog open");
     assert!(written.borrow().is_empty());
     answer(&mut app, &[("range", json!("2-3"))], true);
-    assert_eq!(names(&written), ["/tmp/doc.vectorcraft", "/tmp/doc-B.vectorcraft", "/tmp/doc-C.vectorcraft"]);
+    assert_eq!(names(&written), ["/tmp/doc.kashida", "/tmp/doc-B.kashida", "/tmp/doc-C.kashida"]);
     let st = app.session.active().unwrap();
-    assert_eq!((st.path.as_deref(), st.is_dirty()), (Some("/tmp/doc.vectorcraft"), false));
+    assert_eq!((st.path.as_deref(), st.is_dirty()), (Some("/tmp/doc.kashida"), false));
     // Save writes them again with the same options, without asking.
     app.run("shape.ellipse", json!({"x": 50, "y": 40, "width": 10, "height": 10})).unwrap();
     app.run("file.save", Value::Null).unwrap();
@@ -115,25 +115,25 @@ fn names(written: &crate::tests_svg::Written) -> Vec<String> {
 /// writes every file, and Save to the document's own file then writes them again without asking.
 #[test]
 fn save_as_asks_before_replacing_an_artboard_file_that_is_there() {
-    let (mut app, written) = app("/tmp/doc.vectorcraft");
+    let (mut app, written) = app("/tmp/doc.kashida");
     host(&mut app);
     three_boards(&mut app);
-    let there = ["/tmp/doc-B.vectorcraft", "/tmp/doc-D.vectorcraft", "/tmp/doc-E.vectorcraft"];
+    let there = ["/tmp/doc-B.kashida", "/tmp/doc-D.kashida", "/tmp/doc-E.kashida"];
     app.services.exists = Some(std::sync::Arc::new(move |p: &str| there.contains(&p)));
     let pick = |app: &mut VectorcraftApp| {
         app.run("file.saveAs", Value::Null).unwrap();
         answer(app, &[("separateArtboards", json!(true)), ("all", json!("true"))], true);
     };
     pick(&mut app);
-    assert_eq!(replace_files(&app), Some(vec!["/tmp/doc-B.vectorcraft".to_string()]));
+    assert_eq!(replace_files(&app), Some(vec!["/tmp/doc-B.kashida".to_string()]));
     assert!(written.borrow().is_empty(), "nothing is written while it asks");
     answer(&mut app, &[], false);
     assert!(written.borrow().is_empty(), "Cancel writes nothing");
     assert!(app.session.active().unwrap().path.is_none());
     pick(&mut app);
     answer(&mut app, &[], true);
-    assert_eq!(names(&written), ["/tmp/doc.vectorcraft", "/tmp/doc-Artboard-1.vectorcraft", "/tmp/doc-B.vectorcraft", "/tmp/doc-C.vectorcraft"]);
-    assert_eq!(app.session.active().unwrap().path.as_deref(), Some("/tmp/doc.vectorcraft"));
+    assert_eq!(names(&written), ["/tmp/doc.kashida", "/tmp/doc-Artboard-1.kashida", "/tmp/doc-B.kashida", "/tmp/doc-C.kashida"]);
+    assert_eq!(app.session.active().unwrap().path.as_deref(), Some("/tmp/doc.kashida"));
     app.run("file.save", Value::Null).unwrap();
     assert!(open_dialogs(&app).is_empty());
     assert_eq!(written.borrow().len(), 8);
@@ -142,12 +142,12 @@ fn save_as_asks_before_replacing_an_artboard_file_that_is_there() {
     let r = app.run("file.save", Value::Null).unwrap();
     assert_eq!(r["pending"], REPLACE_FILES, "{r}");
     pass(&mut app);
-    assert_eq!(replace_files(&app), Some(vec!["/tmp/doc-D.vectorcraft".to_string()]));
+    assert_eq!(replace_files(&app), Some(vec!["/tmp/doc-D.kashida".to_string()]));
     assert_eq!(written.borrow().len(), 8);
     // An artboard added while it asks writes a file the question did not name: OK asks about it.
     app.run("artboard.new", json!({"x": 800, "y": 0, "width": 100, "height": 80, "name": "E"})).unwrap();
     answer(&mut app, &[], true);
-    assert_eq!(replace_files(&app), Some(vec!["/tmp/doc-E.vectorcraft".to_string()]));
+    assert_eq!(replace_files(&app), Some(vec!["/tmp/doc-E.kashida".to_string()]));
     assert_eq!(written.borrow().len(), 8);
     answer(&mut app, &[], true);
     assert_eq!(written.borrow().len(), 14);
@@ -157,17 +157,17 @@ fn save_as_asks_before_replacing_an_artboard_file_that_is_there() {
 /// A question asked when a Background Save or Export ends waits for a dialog open then to close.
 #[test]
 fn the_question_waits_for_an_open_dialog() {
-    let (mut app, _) = app("/tmp/doc.vectorcraft");
+    let (mut app, _) = app("/tmp/doc.kashida");
     host(&mut app);
     let uid = app.session.active().unwrap().uid;
     dialogs::confirm::tell(&mut app, "Open", "");
-    dialogs::confirm::ask_replace_files(&mut app, uid, &["/tmp/doc-B.vectorcraft".into()], &[], "file.save", json!({}));
+    dialogs::confirm::ask_replace_files(&mut app, uid, &["/tmp/doc-B.kashida".into()], &[], "file.save", json!({}));
     pass(&mut app);
     let keys: Vec<_> = open_dialogs(&app).into_iter().map(|o| o.key).collect();
     assert_eq!(keys, [Some(dialogs::confirm::MESSAGE.to_string())]);
     assert_eq!(replace_files(&app), None);
     answer(&mut app, &[], false);
-    assert_eq!(replace_files(&app), Some(vec!["/tmp/doc-B.vectorcraft".to_string()]));
+    assert_eq!(replace_files(&app), Some(vec!["/tmp/doc-B.kashida".to_string()]));
 }
 
 /// Export with a file per artboard asks the same way, naming every file that is there; OK writes
@@ -194,7 +194,7 @@ fn export_asks_before_replacing_artboard_files_that_are_there() {
 
 #[test]
 fn save_a_copy_and_save_dont_ask_and_options_reach_the_file() {
-    let (mut app, written) = app("/tmp/plain.vectorcraft");
+    let (mut app, written) = app("/tmp/plain.kashida");
     host(&mut app);
     // Save of an untitled document goes straight to the file, as before.
     app.run("file.save", Value::Null).unwrap();
@@ -230,5 +230,5 @@ fn the_web_save_as_dialog_shows_the_native_options() {
     assert!(f.get("__pick").is_some() && f.get("separateArtboards").is_some());
     answer(&mut app, &[("separateArtboards", json!(true))], true);
     let names: Vec<String> = written.borrow().iter().map(|(p, _)| p.clone()).collect();
-    assert_eq!(names, ["Untitled-1.vectorcraft", "Untitled-1-Artboard-1.vectorcraft", "Untitled-1-B.vectorcraft", "Untitled-1-C.vectorcraft"]);
+    assert_eq!(names, ["Untitled-1.kashida", "Untitled-1-Artboard-1.kashida", "Untitled-1-B.kashida", "Untitled-1-C.kashida"]);
 }

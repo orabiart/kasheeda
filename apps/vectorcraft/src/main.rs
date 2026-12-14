@@ -260,7 +260,7 @@ struct App {
     last_frame_began: Option<std::time::Instant>,
 }
 
-/// `vectorcraft --help`. Headless work (convert, run, MCP) is `vectorcraft-cli`'s.
+/// `vectorcraft --help`. Headless work (convert, run, MCP) is `kasheeda-cli`'s.
 const USAGE: &str = "\
 Usage: vectorcraft [options] [files…]
 
@@ -298,8 +298,8 @@ Options:
 
 Any other argument starting with '-' is an error.
 
-Without a window (converting, scripting, the MCP server), use vectorcraft-cli:
-  vectorcraft-cli --help
+Without a window (converting, scripting, the MCP server), use kasheeda-cli:
+  kasheeda-cli --help
 ";
 
 /// The command line's options other than the automation roots and the control port.
@@ -911,7 +911,7 @@ fn main() -> std::process::ExitCode {
                 // Loads started later (a preference change, the end of Safe Mode) are waited for,
                 // after the launch's own.
                 app.session.load_plugins_in_background(false);
-                // The saved PDF presets live in their own folder (also read by vectorcraft-cli),
+                // The saved PDF presets live in their own folder (also read by kasheeda-cli),
                 // which takes over from the copy the preferences file used to hold.
                 prefs_dir::attach_pdf_preset_store(&mut app.session);
                 // The custom dictionary's words, kept in their own file next to the preferences.

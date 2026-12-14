@@ -154,7 +154,7 @@ bevel height. Other outlines can still fold where a bevel is wider than a narrow
 
 The public [Add custom bevel paths](https://helpx.adobe.com/illustrator/desktop/special-effects-styles/create-3d-graphics/add-custom-bevel-paths.html)
 page describes a custom bevel as one open path saved as a symbol in a bevels document, then listed in the Bevel menu.
-VectorCraft keeps its custom bevels in `Bevels.vectorcraft`, a native document next to the preferences (none on the
+VectorCraft keeps its custom bevels in `Bevels.kashida`, a native document next to the preferences (none on the
 web or in runs with `VECTORCRAFT_NO_PREFS`). The layout below is VectorCraft's own.
 
 - **Edit Bevels…** under Bevel Shape in the 3D and Materials panel (`threeD.bevels.edit`) opens the file, and first

@@ -63,7 +63,7 @@ fn reopen(s: &mut Session) -> Vec<String> {
 }
 
 fn reopen_bytes(s: &mut Session, bytes: &[u8]) -> Vec<String> {
-    let r = s.execute("document.open", &json!({"name": "Gen.vectorcraft", "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap();
+    let r = s.execute("document.open", &json!({"name": "Gen.kashida", "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap();
     r["warnings"].as_array().map(|w| w.iter().map(|w| w.as_str().unwrap_or_default().to_string()).collect()).unwrap_or_default()
 }
 

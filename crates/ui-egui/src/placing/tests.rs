@@ -1591,7 +1591,7 @@ fn a_file_whose_document_closed_meanwhile_is_not_placed() {
 /// `test`'s own and then changed (a rectangle drawn since the save) → the app and the file.
 fn saved_and_changed(mut app: VectorcraftApp, test: &str) -> (VectorcraftApp, String) {
     app.services.write = Some(Box::new(|p: &str, b: &[u8]| std::fs::write(p, b).map_err(|e| e.to_string())));
-    let path = saved(test, "saved.vectorcraft", b"");
+    let path = saved(test, "saved.kashida", b"");
     std::fs::remove_file(&path).unwrap();
     app.run("file.saveAs", json!({"path": path})).unwrap();
     app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 20, "height": 20})).unwrap();

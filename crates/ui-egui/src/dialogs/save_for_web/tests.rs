@@ -361,7 +361,7 @@ fn save_for_web_requires_a_fresh_approval_after_file_revert() {
     let source = vectorcraft_testkit::TempDir::new("sfw-revert-drawing");
     let (mut app, _) = app(dir.as_ref(), false);
     app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
-    let path = source.join("Source.vectorcraft");
+    let path = source.join("Source.kashida");
     app.run("file.saveAs", json!({"path": path})).unwrap();
     app.run("shape.rectangle", json!({"x": 5, "y": 5, "width": 10, "height": 10})).unwrap();
     let original = app.session.active().unwrap();

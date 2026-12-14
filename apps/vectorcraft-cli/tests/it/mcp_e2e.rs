@@ -1,4 +1,4 @@
-//! End-to-end MCP over stdio against the built `vectorcraft-cli mcp --headless` binary.
+//! End-to-end MCP over stdio against the built `kasheeda-cli mcp --headless` binary.
 
 use std::io::{BufRead, BufReader, Write};
 use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
@@ -21,7 +21,7 @@ impl Mcp {
             .stdout(Stdio::piped())
             .stderr(Stdio::null())
             .spawn()
-            .expect("spawn vectorcraft-cli");
+            .expect("spawn kasheeda-cli");
         let stdin = child.stdin.take();
         let stdout = BufReader::new(child.stdout.take().unwrap());
         Self { child, stdin, stdout, next: 1 }

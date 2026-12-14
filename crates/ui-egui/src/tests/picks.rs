@@ -787,7 +787,7 @@ fn save_changes_answers_for_its_own_document() {
     modified(&mut app);
     app.run("file.new", json!({"width": 100, "height": 80})).unwrap();
     modified(&mut app);
-    app.session.active_mut().unwrap().path = Some("/art/c.vectorcraft".into());
+    app.session.active_mut().unwrap().path = Some("/art/c.kashida".into());
     let uids: Vec<u64> = app.session.documents().iter().map(|d| d.uid).collect();
     app.run("file.closeAll", json!({})).unwrap();
     // Save: A's Save panel shows, and X closes meanwhile.
@@ -795,9 +795,9 @@ fn save_changes_answers_for_its_own_document() {
     answer_dialog(&mut app, id, &[], true);
     assert_eq!(picker.requests().iter().map(|r| r.kind).collect::<Vec<_>>(), [PickKind::Save]);
     app.run("file.close", json!({"index": 0})).unwrap();
-    picker.answer_saved("/art/a.vectorcraft", None);
+    picker.answer_saved("/art/a.kashida", None);
     settle(&mut app);
-    assert_eq!(picker.written(), ["/art/a.vectorcraft"], "{}", app.ui.status);
+    assert_eq!(picker.written(), ["/art/a.kashida"], "{}", app.ui.status);
     assert_eq!(app.session.documents().iter().map(|d| d.uid).collect::<Vec<_>>(), [uids[2]], "A closed, C untouched");
     assert!(!open_dialogs(&app).is_empty(), "Save Changes asks about C next");
 }
@@ -819,9 +819,9 @@ fn save_changes_answered_by_a_save_dialog_keeps_the_front_document() {
     let id = top(&app);
     answer_dialog(&mut app, id, &[], true);
     assert_eq!(picker.requests().iter().map(|r| r.kind).collect::<Vec<_>>(), [PickKind::Save]);
-    picker.answer_saved("/art/b.vectorcraft", None);
+    picker.answer_saved("/art/b.kashida", None);
     settle(&mut app);
-    assert_eq!(picker.written(), ["/art/b.vectorcraft"], "{}", app.ui.status);
+    assert_eq!(picker.written(), ["/art/b.kashida"], "{}", app.ui.status);
     assert_eq!(app.session.documents().iter().map(|d| d.uid).collect::<Vec<_>>(), [uids[0], uids[2]]);
     assert_eq!(app.session.active().map(|d| d.uid), Some(uids[0]), "A is in front again");
 }
@@ -907,7 +907,7 @@ fn missing_fonts_says_why_the_folder_picked_wasnt_searched() {
     let root = std::fs::canonicalize(vectorcraft_testkit::temp_dir("missing-fonts-refused")).unwrap();
     app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
     app.run("text.create", json!({"x": 10, "y": 40, "text": "Type", "font": "Findme Sans 3"})).unwrap();
-    let doc = root.join("doc.vectorcraft");
+    let doc = root.join("doc.kashida");
     app.run("document.save", json!({"path": doc.to_string_lossy()})).unwrap();
     app.session.execute("file.close", &json!({})).unwrap();
     crate::io::open_path(&mut app, &doc.to_string_lossy()).unwrap();

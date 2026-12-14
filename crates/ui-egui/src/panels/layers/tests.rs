@@ -721,7 +721,7 @@ fn a_selection_square_drop_after_file_revert_leaves_the_restored_artwork_in_plac
     let rect = NodeId(app.run("shape.rectangle", json!({"x": 10, "y": 20, "width": 40, "height": 30})).unwrap()["id"].as_u64().unwrap());
     let destination = NodeId(app.run("layer.new", json!({"name": "Destination"})).unwrap()["id"].as_u64().unwrap());
     let folder = vectorcraft_testkit::TempDir::new("layers-art-drag-revert");
-    let path = folder.join("drawing.vectorcraft");
+    let path = folder.join("drawing.kashida");
     app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|err| err.to_string())));
     app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|err| err.to_string())));
     app.run("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();
@@ -1279,7 +1279,7 @@ fn a_target_circle_drop_after_file_revert_leaves_the_restored_appearance_in_plac
     app.run("paint.setFill", json!({"color": "#0000ff", "ids": [b.0]})).unwrap();
     app.run("select.none", json!({})).unwrap();
     let folder = vectorcraft_testkit::TempDir::new("layers-appearance-drag-revert");
-    let path = folder.join("drawing.vectorcraft");
+    let path = folder.join("drawing.kashida");
     app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|err| err.to_string())));
     app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|err| err.to_string())));
     app.run("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();

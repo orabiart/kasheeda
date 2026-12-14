@@ -20,7 +20,7 @@ fn app_with(store: &Arc<MemoryStore>, services: Services) -> VectorcraftApp {
 }
 
 fn copies(store: &MemoryStore) -> usize {
-    store.list().unwrap().iter().filter(|n| n.ends_with(".vectorcraft")).count()
+    store.list().unwrap().iter().filter(|n| n.ends_with(".kashida")).count()
 }
 
 /// An app launched over `store` with a window to show dialogs in.
@@ -125,7 +125,7 @@ fn copies_are_written_in_the_background_and_go_on_save() {
     assert_eq!(copies(&store), 1);
     assert!(app.session.doc().unwrap().recovery.is_some());
     // Saving (in the background too) removes it.
-    app.run("file.save", json!({"path": "/docs/a.vectorcraft"})).unwrap();
+    app.run("file.save", json!({"path": "/docs/a.kashida"})).unwrap();
     background::wait_all(&mut app);
     assert_eq!(copies(&store), 0);
 }
@@ -300,7 +300,7 @@ fn a_failed_restore_keeps_the_notes_of_the_documents_restored_before_it() {
     let store = crashed_with_lost_images(&dir, 2);
     let (mut app, _) = launched(&store);
     let second = app.recovery.offered[1]["file"].as_str().unwrap().to_string();
-    store.write(&format!("{second}.vectorcraft"), b"not a document").unwrap();
+    store.write(&format!("{second}.kashida"), b"not a document").unwrap();
     answer_each(&mut app, None);
     assert_eq!(app.session.documents().len(), 1);
     let e = app.ui.status.clone();
@@ -443,7 +443,7 @@ fn a_copy_that_fails_in_the_background_names_the_folder_and_what_to_do() {
     assert_eq!(app.ui.status, "Saved recovery data for Untitled-1");
     // A folder with a file in it takes the copy's place, so the next copy can't be written.
     let name = app.session.doc().unwrap().recovery.as_ref().unwrap().file.clone();
-    let copy = folder.join(format!("{name}.vectorcraft"));
+    let copy = folder.join(format!("{name}.kashida"));
     std::fs::remove_file(&copy).unwrap();
     std::fs::create_dir(&copy).unwrap();
     std::fs::write(copy.join("in-the-way"), b"").unwrap();
@@ -472,7 +472,7 @@ impl RecoveryStore for Refusing {
         self.0.read(name)
     }
     fn write(&self, name: &str, bytes: &[u8]) -> Result<(), String> {
-        if name.ends_with(".vectorcraft") { Err("the store is full".into()) } else { self.0.write(name, bytes) }
+        if name.ends_with(".kashida") { Err("the store is full".into()) } else { self.0.write(name, bytes) }
     }
     fn remove(&self, name: &str) -> Result<(), String> {
         self.0.remove(name)
@@ -574,7 +574,7 @@ fn a_copy_that_fails_later_keeps_a_newer_status() {
     background::wait_all(&mut app);
     // A folder with a file in it takes the copy's place, so the next copy can't be written.
     let name = app.session.doc().unwrap().recovery.as_ref().unwrap().file.clone();
-    let copy = folder.join(format!("{name}.vectorcraft"));
+    let copy = folder.join(format!("{name}.kashida"));
     std::fs::remove_file(&copy).unwrap();
     std::fs::create_dir(&copy).unwrap();
     std::fs::write(copy.join("in-the-way"), b"").unwrap();

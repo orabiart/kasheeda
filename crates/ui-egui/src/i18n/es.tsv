@@ -6017,7 +6017,7 @@ variable-list-end	{0}, {1}	{0} y {1}
 @msg	the search couldn't start: try again in a moment	no se pudo iniciar la búsqueda: inténtalo de nuevo en un momento
 @msg	searching a folder isn't available on the web	en la web no se puede buscar en una carpeta
 @msg	every search thread stopped on an internal error (please report this bug)	todos los hilos de búsqueda se detuvieron por un error interno (informa de este error)
-@msg	Kasheeda's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	La carpeta Fonts de Kasheeda no está configurada aquí: la configuran la aplicación de escritorio y vectorcraft-cli
+@msg	Kasheeda's Fonts folder isn't set here: the desktop app and kasheeda-cli set it	La carpeta Fonts de Kasheeda no está configurada aquí: la configuran la aplicación de escritorio y kasheeda-cli
 @msg	choose the font files to add	elige los archivos de fuentes que quieres agregar
 @msg	not a file	no es un archivo
 @msg	not a font file	no es un archivo de fuente
@@ -9430,7 +9430,7 @@ breakText	Glyphs	Glifos
 @msg	EPS flattener: {e}	Acoplador de EPS: {e}
 @msg	EPS options: {e}	Opciones de EPS: {e}
 @msg	EPS {field} `{s}`: {allowed}	EPS {field} `{s}`: {allowed}
-@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or vectorcraft	Exportar para pantallas escribe png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai o vectorcraft
+@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or kashida	Exportar para pantallas escribe png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai o vectorcraft
 @msg	Flare click coordinates must be finite numbers	Las coordenadas del clic de destello deben ser números finitos
 @msg	HTML Text applies to object slices of type only	Texto HTML solo se aplica a sectores de objeto de texto
 @msg	Identify Objects By is XML ID: the name must be a valid XML ID (start with a letter, underscore or colon; no spaces)	Identificar objetos por está en ID de XML: el nombre debe ser un ID de XML válido (empieza con una letra, un guion bajo o dos puntos; sin espacios)

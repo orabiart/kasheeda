@@ -1,4 +1,4 @@
-//! Ruler guides in `.vectorcraft` files of every version: the saved `guides` list becomes ruler
+//! Ruler guides in `.kashida` files of every version: the saved `guides` list becomes ruler
 //! guide nodes on their layers when a file opens, and is written back as the same list.
 
 use serde::Deserialize;

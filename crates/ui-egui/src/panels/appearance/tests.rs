@@ -667,7 +667,7 @@ fn an_appearance_row_held_across_file_revert_is_not_dropped_on_the_footer() {
     app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
     let id = app.session.active().unwrap().selection.objects[0];
     let folder = vectorcraft_testkit::TempDir::new("appearance-rows-revert");
-    let path = folder.join("drawing.vectorcraft");
+    let path = folder.join("drawing.kashida");
     app.run("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();
     app.run("paint.setFill", json!({"color": "#ff0000"})).unwrap();
     let items = |panel: &Panel| node(&panel.app()).appearance.items.len();

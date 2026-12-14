@@ -108,7 +108,7 @@ type PlacedPages = Vec<(u32, bool, vectorcraft_doc::PageBox)>;
 thread_local! {
     /// Tests: how many placed PDF, `.ai` or EPS pages [`page_fonts`] read on this thread.
     pub(crate) static PAGES_READ: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
-    /// Tests: how many linked `.vectorcraft` files had their preview and PDF read on this thread,
+    /// Tests: how many linked `.kashida` files had their preview and PDF read on this thread,
     /// to keep them in the rewritten copy.
     pub(crate) static PARTS_READ: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
 }

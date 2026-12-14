@@ -1,8 +1,8 @@
 //! Symbol libraries (Window → Symbol Libraries, the Symbols panel's library button): read-only sets
 //! of symbols the library panel shows. A library is a document holding the symbols with the
 //! resources they use (nested symbols, patterns, swatches, brushes, graphic styles, images) and
-//! their Symbol Options; saved, it is a native `.vectorcraft` file, which File › Open also opens.
-//! The built-in libraries are generated here ([`BUILTIN`]); User Defined ones are the `.vectorcraft`
+//! their Symbol Options; saved, it is a native `.kashida` file, which File › Open also opens.
+//! The built-in libraries are generated here ([`BUILTIN`]); User Defined ones are the `.kashida`
 //! files in the user library folder ([`Libraries`]), and Other Library… loads the symbols of any
 //! document Kasheeda opens. `symbol.addFromLibrary` copies symbols into the document;
 //! `symbol.saveLibrary` writes the document's.

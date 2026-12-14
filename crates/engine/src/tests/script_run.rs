@@ -696,7 +696,7 @@ fn a_scripts_export_reads_the_files_the_documents_open_before_it_link_to() {
     std::fs::create_dir_all(&inside).unwrap();
     let p = |f: std::path::PathBuf| f.to_string_lossy().into_owned();
     let (pic, secret, poster, other) =
-        (p(art.join("photo.png")), p(art.join("secret.png")), p(art.join("poster.vectorcraft")), p(inside.join("other.vectorcraft")));
+        (p(art.join("photo.png")), p(art.join("secret.png")), p(art.join("poster.kashida")), p(inside.join("other.kashida")));
     write(&pic, &png(600, 300, RED));
     write(&secret, &png(600, 300, RED));
     let mut s = session();
@@ -755,7 +755,7 @@ fn a_document_a_script_opened_from_a_linked_file_stays_read_only_in_later_runs()
     let art = root.join("art");
     std::fs::create_dir_all(&art).unwrap();
     let p = |f: std::path::PathBuf| f.to_string_lossy().into_owned();
-    let (pic, inner, poster) = (p(art.join("photo.png")), p(art.join("inner.vectorcraft")), p(art.join("poster.vectorcraft")));
+    let (pic, inner, poster) = (p(art.join("photo.png")), p(art.join("inner.kashida")), p(art.join("poster.kashida")));
     write(&pic, &png(60, 30, RED));
     let mut s = session();
     place(&mut s, &pic);
@@ -795,7 +795,7 @@ fn what_a_script_adds_to_the_documents_lets_no_later_run_read_more() {
     std::fs::create_dir_all(&inside).unwrap();
     std::fs::create_dir_all(&art).unwrap();
     let p = |f: std::path::PathBuf| f.to_string_lossy().into_owned();
-    let (secret, other, mine) = (p(art.join("secret.png")), p(inside.join("other.vectorcraft")), p(inside.join("mine.vectorcraft")));
+    let (secret, other, mine) = (p(art.join("secret.png")), p(inside.join("other.kashida")), p(inside.join("mine.kashida")));
     write(&secret, &png(60, 30, RED));
     let mut s = session();
     place(&mut s, &secret);
@@ -828,7 +828,7 @@ fn a_save_started_before_a_scripts_change_lets_no_later_run_read_more() {
     use crate::tests_links::{RED, png, session, write};
     let dir = fresh_folder("gate-linked-save");
     let p = |f: std::path::PathBuf| f.to_string_lossy().into_owned();
-    let (secret, mine) = (p(dir.join("secret.png")), p(dir.join("mine.vectorcraft")));
+    let (secret, mine) = (p(dir.join("secret.png")), p(dir.join("mine.kashida")));
     write(&secret, &png(60, 30, RED));
     let mut s = session();
     let uid = s.doc().unwrap().uid;

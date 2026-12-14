@@ -75,7 +75,7 @@ fn the_thumbnailer_entry_writes_the_first_artboard() {
     let out = dir.path().join("wide.png");
     let command = exec(128, &doc, &out);
     assert_eq!(command[0], entry("TryExec"));
-    assert_eq!(command[0], "vectorcraft-cli");
+    assert_eq!(command[0], "kasheeda-cli");
     let run = Command::new(crate::bin()).args(&command[1..]).env_clear().output().unwrap();
     assert!(run.status.success(), "{}", String::from_utf8_lossy(&run.stderr));
     let png = std::fs::read(&out).unwrap();
@@ -89,7 +89,7 @@ fn the_thumbnailer_entry_writes_the_first_artboard() {
 #[test]
 fn the_thumbnailer_entry_covers_the_native_types() {
     let types: Vec<&str> = entry("MimeType").split(';').filter(|t| !t.is_empty()).collect();
-    assert_eq!(types, ["application/x-vectorcraft", "application/x-vectorcraft-template"]);
+    assert_eq!(types, ["application/x-vectorcraft", "application/x-kashida-template"]);
     for t in types {
         assert!(MIME.contains(&format!("<mime-type type=\"{t}\">")), "the MIME package doesn't declare {t}");
     }

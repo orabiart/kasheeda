@@ -245,7 +245,7 @@ pub fn art_bounds(doc: &Document) -> Option<Rect> {
 
 /// The first artboard (else the art, [`art_bounds`]) rendered with a transparent background, its
 /// longer side `max_side` pixels: the picture of a native file's embedded preview, and of the
-/// thumbnail `vectorcraft-cli thumbnail` writes for file managers. `None` when the document has
+/// thumbnail `kasheeda-cli thumbnail` writes for file managers. `None` when the document has
 /// no artboard and no art, or the region can't be rendered at that size ([`crate::raster_size`]).
 pub fn first_artboard(doc: &Document, max_side: u32) -> Option<Rendered> {
     let r = doc.artboards.first().map(|a| a.rect).or_else(|| art_bounds(doc))?;

@@ -5968,7 +5968,7 @@ variable-list-end	{0}, {1}	{0} et {1}
 @msg	the search couldn't start: try again in a moment	la recherche n’a pas pu démarrer : réessayez dans un instant
 @msg	searching a folder isn't available on the web	la recherche dans un dossier n’est pas disponible sur le web
 @msg	every search thread stopped on an internal error (please report this bug)	tous les fils de recherche se sont arrêtés sur une erreur interne (veuillez signaler ce bogue)
-@msg	Kasheeda's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	Le dossier Fonts de Kasheeda n’est pas défini ici : l’application de bureau et vectorcraft-cli le définissent
+@msg	Kasheeda's Fonts folder isn't set here: the desktop app and kasheeda-cli set it	Le dossier Fonts de Kasheeda n’est pas défini ici : l’application de bureau et kasheeda-cli le définissent
 @msg	choose the font files to add	choisissez les fichiers de polices à ajouter
 @msg	not a file	n’est pas un fichier
 @msg	not a font file	n’est pas un fichier de police
@@ -8957,7 +8957,7 @@ breakText	Glyphs	Glyphes
 @msg	EPS options: {e}	Options EPS : {e}
 @msg	EPS {field} `{s}`: {allowed}	EPS {field} `{s}` : {allowed}
 @msg	Error.prototype.toString was called on a value that is not an object	Error.prototype.toString a été appelé sur une valeur qui n’est pas un objet
-@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or vectorcraft	Exporter pour les écrans écrit png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai ou vectorcraft
+@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or kashida	Exporter pour les écrans écrit png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai ou vectorcraft
 @msg	Flare click coordinates must be finite numbers	Les coordonnées du clic de l’halo doivent être des nombres finis
 @msg	Function.prototype.toString was called on a value that is not a function	Function.prototype.toString a été appelé sur une valeur qui n’est pas une fonction
 @msg	HTML Text applies to object slices of type only	Texte HTML s’applique uniquement aux tranches d’objet de texte

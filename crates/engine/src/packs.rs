@@ -101,7 +101,7 @@ pub fn backend() -> Option<Arc<dyn Backend>> {
 }
 
 /// Use the Craft apps' shared font store for packs, as an agent's store (it can't turn downloads
-/// on): the desktop app and `vectorcraft-cli` call it at startup. Without a per-user folder there
+/// on): the desktop app and `kasheeda-cli` call it at startup. Without a per-user folder there
 /// are no packs.
 pub fn use_font_store() {
     let env = craft_font_catalog::FontEnv::from_process();

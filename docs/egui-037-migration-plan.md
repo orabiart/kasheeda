@@ -192,7 +192,7 @@ never against a candidate, an intermediate fork stage or a provisional craft-lib
 | Target | Path | Current role |
 |---|---|---|
 | `vectorcraft` binary | `apps/vectorcraft/src/main.rs` | Native eframe/wgpu app, control server, macOS menu, Linux stylus/XWayland, Windows stylus, printing |
-| `vectorcraft-web` binary | `apps/vectorcraft-web/src/main.rs`, `web.rs` | wasm eframe web runner, WebGPU/WebGL2, DOM paste/drop, `window.vectorcraft` control API |
+| `vectorcraft-web` binary | `apps/vectorcraft-web/src/main.rs`, `web.rs` | wasm eframe web runner, WebGPU/WebGL2, DOM paste/drop, `window.kashida` control API |
 | `vectorcraft-cli` binary | `apps/vectorcraft-cli/src/main.rs`, `perf.rs` | Headless run/convert/bench/perf and MCP stdio |
 | `vectorcraft-ui-egui` library | `crates/ui-egui/src/lib.rs` | All frontend state, panels, dialogs, canvas, control methods, i18n, clipboard, fonts, workers |
 | `vectorcraft-mcp` library | `crates/mcp` | MCP protocol over the engine/control semantics; no direct egui dependency |
@@ -1077,8 +1077,8 @@ Add accessibility tests in the existing `role_and_state` style and via kittest:
 ### 5.4 Commands, undo, save and reopen
 
 - Preserve command ids, labels, menu paths, shortcuts, params and `enabled`; `UI_COMMANDS` unchanged.
-- Add an end-to-end test: open `examples/feature-sheet.vectorcraft` (synthetic, committed), edit via command,
-  undo/redo, save as a temp `.vectorcraft`, close, reopen, assert document meaning, selection/view expectations,
+- Add an end-to-end test: open `examples/feature-sheet.kashida` (synthetic, committed), edit via command,
+  undo/redo, save as a temp `.kashida`, close, reopen, assert document meaning, selection/view expectations,
   undo semantics and no format change. Also do this through the control channel.
 - Test the Type tool's IME replacement as one undo step and a save/reopen of the result.
 - Test workspace/preferences persistence after `Id`/panel changes; old `UiState` JSON must load.

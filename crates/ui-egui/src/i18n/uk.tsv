@@ -6025,7 +6025,7 @@ variable-list-end	{0}, {1}	{0} і {1}
 @msg	the search couldn't start: try again in a moment	не вдалося почати пошук: спробуйте ще раз за мить
 @msg	searching a folder isn't available on the web	пошук у папці недоступний у веб-версії
 @msg	every search thread stopped on an internal error (please report this bug)	усі потоки пошуку зупинилися через внутрішню помилку (повідомте про цю помилку)
-@msg	Kasheeda's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	Папку Fonts Kasheeda тут не задано: її задають настільна програма та vectorcraft-cli
+@msg	Kasheeda's Fonts folder isn't set here: the desktop app and kasheeda-cli set it	Папку Fonts Kasheeda тут не задано: її задають настільна програма та kasheeda-cli
 @msg	choose the font files to add	виберіть файли шрифтів для додавання
 @msg	not a file	не файл
 @msg	not a font file	не файл шрифту
@@ -8728,7 +8728,7 @@ breakText	Glyphs	Гліфи
 @msg	EPS options: {e}	Параметри EPS: {e}
 @msg	EPS {field} `{s}`: {allowed}	EPS {field} `{s}`: {allowed}
 @msg	Error.prototype.toString was called on a value that is not an object	Error.prototype.toString викликано для значення, яке не є об’єктом
-@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or vectorcraft	Експорт для екранів записує png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai або vectorcraft
+@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or kashida	Експорт для екранів записує png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai або vectorcraft
 @msg	Flare click coordinates must be finite numbers	Координати клацання для відблиску мають бути скінченними числами
 @msg	Function.prototype.toString was called on a value that is not a function	Function.prototype.toString викликано для значення, яке не є функцією
 @msg	HTML Text applies to object slices of type only	Текст HTML застосовується лише до фрагментів на основі текстових об’єктів

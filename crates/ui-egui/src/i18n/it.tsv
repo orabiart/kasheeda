@@ -6041,7 +6041,7 @@ variable-list-end	{0}, {1}	{0} e {1}
 @msg	the search couldn't start: try again in a moment	impossibile avviare la ricerca: riprova tra un momento
 @msg	searching a folder isn't available on the web	la ricerca in una cartella non è disponibile sul web
 @msg	every search thread stopped on an internal error (please report this bug)	tutti i thread di ricerca si sono fermati per un errore interno (segnala questo bug)
-@msg	Kasheeda's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	La cartella Fonts di Kasheeda non è impostata qui: la impostano l'app desktop e vectorcraft-cli
+@msg	Kasheeda's Fonts folder isn't set here: the desktop app and kasheeda-cli set it	La cartella Fonts di Kasheeda non è impostata qui: la impostano l'app desktop e kasheeda-cli
 @msg	choose the font files to add	scegli i file dei font da aggiungere
 @msg	not a file	non è un file
 @msg	not a font file	non è un file di font
@@ -9027,7 +9027,7 @@ breakText	Glyphs	Glifi
 @msg	EPS flattener: {e}	Appiattimento EPS: {e}
 @msg	EPS options: {e}	Opzioni EPS: {e}
 @msg	EPS {field} `{s}`: {allowed}	EPS {field} `{s}`: {allowed}
-@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or vectorcraft	Esporta per schermi scrive png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai o vectorcraft
+@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or kashida	Esporta per schermi scrive png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai o vectorcraft
 @msg	Flare click coordinates must be finite numbers	Le coordinate del clic per Riflesso devono essere numeri finiti
 @msg	HTML Text applies to object slices of type only	Testo HTML si applica solo alle sezioni oggetto di testo
 @msg	Identify Objects By is XML ID: the name must be a valid XML ID (start with a letter, underscore or colon; no spaces)	Identifica oggetti per è impostato su ID XML: il nome deve essere un ID XML valido (inizia con una lettera, un trattino basso o due punti; senza spazi)

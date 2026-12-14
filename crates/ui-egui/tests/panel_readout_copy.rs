@@ -383,7 +383,7 @@ fn empty_link_info_values_do_not_offer_copy() {
 
     let mut a = App::new();
     let folder = vectorcraft_testkit::TempDir::new("empty-link-readout");
-    let path = folder.join("Original.vectorcraft");
+    let path = folder.join("Original.kashida");
     // The linked file is saved from this test's two generated rectangles.
     let bytes = vectorcraft_format::save_with(&a.app.session.active().unwrap().doc, &vectorcraft_format::SaveOptions::default()).unwrap();
     std::fs::write(&path, bytes).unwrap();
@@ -398,7 +398,7 @@ fn empty_link_info_values_do_not_offer_copy() {
     let out = a.settle();
     let nodes = &out.platform_output.accesskit_update.as_ref().unwrap().nodes;
     assert!(
-        nodes.iter().any(|(_, node)| node.value() == Some("Original.vectorcraft") && node.supports_action(Action::Click)),
+        nodes.iter().any(|(_, node)| node.value() == Some("Original.kashida") && node.supports_action(Action::Click)),
         "the nonempty Name remains copyable"
     );
     let empty: Vec<_> = nodes.iter().filter(|(_, node)| node.label() == Some("Color Space")).collect();
