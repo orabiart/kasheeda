@@ -151,11 +151,11 @@ fn rail_owner_among(toolbars: impl Iterator<Item = u32>, id: &str) -> Option<Own
         .find(|owner| owner.panel() == id)
 }
 
-/// The workspace a fresh window starts with: the Tools rail one column wide at the start edge, the
+/// The workspace a fresh window starts with: the Tools rail two columns wide at the start edge, the
 /// canvas, and at the end edge the Properties · Layers · Libraries column and the icon column.
 /// Each of `fronts` comes to the front of the group that holds it.
 pub(crate) fn default_workspace(fronts: &[&str]) -> Workspace<String> {
-    builtin_workspace(fronts, 1)
+    builtin_workspace(fronts, 2)
 }
 
 /// [`default_workspace`] with the Tools panel laying its tools out in `tools_steps` columns, as a

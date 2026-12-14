@@ -244,7 +244,7 @@ pub fn builtins() -> Vec<Builtin> {
         Builtin { name, fronts, tools_steps: 1, record }
     };
     vec![
-        w(ESSENTIALS, &[], &|_| {}),
+        w(ESSENTIALS, &[], &|_| {}).double_tools(),
         w("Essentials Classic", &["color"], &|x| {
             x.control_bar = true;
             x.rulers = true;
