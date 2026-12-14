@@ -145,11 +145,8 @@ impl DockSizes {
     /// The sizes of the style context `cx`.
     pub fn style(cx: &StyleCx<'_>) -> Self {
         let size = &cx.tokens.size;
-        let rail = |density: RailDensity| {
-            let button = density.button(cx.tokens);
-            (button + 2.0 * cx.tokens.space.pad.control, button + cx.tokens.space.gap.tight)
-        };
-        let ((rail_first, rail_step), (dense_rail_first, dense_rail_step)) = (rail(RailDensity::Regular), rail(RailDensity::Dense));
+        // KASHEEDA: a two-column rail 78 px wide, as the approved comp draws it.
+        let ((rail_first, rail_step), (dense_rail_first, dense_rail_step)) = crate::rails::kasheeda::rail_widths(cx.tokens);
         DockSizes {
             zone_depth: size.rail.width,
             edge_band: size.control.md,

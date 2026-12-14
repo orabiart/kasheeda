@@ -2,6 +2,9 @@
 
 mod words;
 
+// KASHEEDA: the values and drawing of Kasheeda's rail comp.
+pub mod kasheeda;
+
 // The Edit Toolbar drawer.
 pub(crate) mod drawer;
 

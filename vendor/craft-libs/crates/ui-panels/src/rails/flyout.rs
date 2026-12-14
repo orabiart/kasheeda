@@ -288,7 +288,7 @@ impl<T: Value + 'static> Component for FlyoutButton<'_, T> {
         FlyoutButtonStyle {
             metrics: Metrics::new().min_size(Vec2::splat(side)),
             focus: cx.focus_look(),
-            mark: cx.tokens.space.gap.tight,
+            mark: super::kasheeda::CORNER_MARK, // KASHEEDA: the comp's 3.5 px mark.
             glyphs: cx.glyph_role(),
         }
     }
