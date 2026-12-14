@@ -14,8 +14,8 @@ use super::{Ui, VectorcraftApp, json};
 /// The presets the Home screen offers as templates (`file.newPresets`).
 const TEMPLATES: [&str; 6] = ["Letter", "A4", "Web 1920×1080", "Phone 390×844", "Postcard", "Social Square Post 1080×1080"];
 
-/// The icons of the three `community::link_urls` links, in their order.
-const LINK_ICONS: [&str; 3] = ["globe", "external-link", "git-branch"];
+/// The icons of the `community::link_urls` links, in their order.
+const LINK_ICONS: [&str; 2] = ["external-link", "git-branch"];
 
 /// The Learn cards across a full-width column, and across a narrower one.
 const FOUR: &[ColumnWidth] = &[ColumnWidth::fill(1.0); 4];
@@ -109,16 +109,29 @@ fn learn(ui: &mut Ui, pressed: &mut Option<(&'static str, serde_json::Value)>) {
         let _ = Grid::new(across).gap(Gap::Section).cells(CellAlign::Top).fill_width().show(ui, |ui, _| {
             for skill in SKILLS {
                 let card = Stack::new().surface(SurfaceKind::Raised).pad(Pad::Regular).gap(Gap::Stack).fill_width();
+                let top = ui.next_widget_position();
+                let mut lesson = None;
                 let _ = card.show(ui, |ui, _| {
                     let _ = Text::new(tl!(skill.title)).role(TypeRole::BodyStrong).show(ui);
                     let _ = Stack::new().gap(Gap::PageLink).show(ui, |ui, _| {
                         for t in skill.tutorials {
                             if clicked(&Link::new(tl!(t.title)).id_salt(t.id).show(ui)) {
-                                tutorial = Some(t.id);
+                                lesson = Some(t.id);
                             }
                         }
                     });
                 });
+                // The card itself opens its skill's first lesson; a lesson's own link opens that one.
+                let rect = egui::Rect::from_min_max(top, ui.next_widget_position());
+                let hit = ui.interact(rect, egui::Id::new(("learn-card", skill.id)), egui::Sense::click());
+                if hit.hovered() {
+                    ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+                }
+                if let Some(id) = lesson {
+                    tutorial = Some(id);
+                } else if clicked(&hit) {
+                    tutorial = Some(skill.tutorials[0].id);
+                }
             }
         });
     });

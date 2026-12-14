@@ -2,16 +2,13 @@
 
 use crate::VectorcraftApp;
 
-/// The website, app page and GitHub links as (English label, URL), in that order: the one source
-/// About and Home list them from.
-pub fn link_urls(app: &mut VectorcraftApp) -> [(&'static str, String); 3] {
+/// The releases page and the source repository as (English label, URL), in that order: the one source
+/// About and Home list them from. The old website link went to the same page as the source link, so
+/// the two are one entry.
+pub fn link_urls(app: &mut VectorcraftApp) -> [(&'static str, String); 2] {
     let l = app.session.execute("help.links", &serde_json::json!({})).unwrap_or_default();
     let url = |k: &str| l[k].as_str().unwrap_or("").to_string();
-    [
-        (tl!("Kasheeda on GitHub"), url("website")),
-        (tl!("Kasheeda on GitHub"), url("appPage")),
-        (tl!("Source code on GitHub"), url("github")),
-    ]
+    [(tl!("Kasheeda releases"), url("appPage")), (tl!("Source code on GitHub"), url("github"))]
 }
 
 #[cfg(test)]
@@ -56,11 +53,11 @@ mod tests {
     }
 
     #[test]
-    fn link_urls_reads_the_three_help_links() {
+    fn link_urls_reads_the_two_help_links() {
         crate::i18n::set_current(crate::i18n::Lang::EN);
         let mut app = VectorcraftApp::new(vectorcraft_engine::Session::new(), Default::default());
         let links = link_urls(&mut app);
-        assert_eq!(links.each_ref().map(|(label, _)| *label), ["Kasheeda on GitHub", "Kasheeda releases", "Source code on GitHub"]);
+        assert_eq!(links.each_ref().map(|(label, _)| *label), ["Kasheeda releases", "Source code on GitHub"]);
         for (label, url) in &links {
             assert!(url.starts_with("https://"), "{label}: {url}");
         }

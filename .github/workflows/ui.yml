@@ -45,7 +45,8 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p shots
-          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui arabic -- --nocapture 2>&1 | tail -400 | tee shot.log
+          # Every UI test, not a name filter: a filtered run hid a failing link-label test.
+          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --no-fail-fast -- --nocapture 2>&1 | tail -400 | tee shot.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -102,5 +103,7 @@ jobs:
         run: |
           set -o pipefail
           df -h /; free -m
-          cargo test -p vectorcraft-engine arabicword -j 1 2>&1 | tail -40 | tee engine.log
+          # The engine's unit tests, then the Arabic-word integration test: no name filter alone.
+          cargo test -p vectorcraft-engine --lib --no-fail-fast -j 1 2>&1 | tail -60 | tee engine.log
+          cargo test -p vectorcraft-engine arabicword -j 1 2>&1 | tail -40 | tee -a engine.log
           df -h /; free -m
