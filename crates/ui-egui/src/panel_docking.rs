@@ -1405,7 +1405,16 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut egui::Ui, keeps_tools: boo
         if let Some((panel, grab)) = hand_over {
             area = area.continue_move((panel, grab));
         }
-        if auto_collapse { area.auto_collapse().show(ui) } else { area.show(ui) }
+        // KASHEEDA: the dock keeps the comp's physical sides in Arabic too: the tools rail on the left,
+        // the panels on the right, while the interface's text stays right to left.
+        let show = |ui: &mut egui::Ui| {
+            if auto_collapse {
+                area.auto_collapse().show(ui)
+            } else {
+                area.show(ui)
+            }
+        };
+        craft::ui::runtime::env::with_env(ui, |overrides| overrides.flow = Some(craft::ui::runtime::env::Direction::Ltr), show)
     };
     app.dock_rt.specs = specs;
     app.dock_rt.rails = rails;
