@@ -66,7 +66,13 @@ pub(crate) fn discord_url(app: &mut VectorcraftApp) -> String {
 }
 
 /// The About tab's contents.
-pub fn about_info(app: &mut VectorcraftApp) -> AboutInfo {
+pub /// Whether the saved interface preferences select a dark theme, the same choice `theme::root_theme`
+/// makes: the About box shows the mark's dark tile when they do.
+fn is_dark(prefs: &vectorcraft_engine::Prefs) -> bool {
+    matches!(crate::theme::root_theme(prefs).1, craft::theme::ModeChoice::Dark)
+}
+
+fn about_info(app: &mut VectorcraftApp) -> AboutInfo {
     let discord = discord_url(app);
     let links = crate::community::link_urls(app).map(|(label, url)| AboutLink::new(tl!(label), url));
     let mut built_with =
@@ -79,7 +85,7 @@ pub fn about_info(app: &mut VectorcraftApp) -> AboutInfo {
     let mut info = AboutInfo::new(crate::os_window::name(), tl!("Open-source vector illustration in pure Rust."), crate::os_window::version())
         .links(links)
         .built_with(built_with)
-        .icon(crate::brand::image(app.ui_ctx.as_ref().is_some_and(|ctx| ctx.style().visuals.dark_mode)));
+        .icon(crate::brand::image(is_dark(&app.session.prefs)));
     if !discord.is_empty() {
         info = info.community(AboutLink::new(tl!("Join our Discord"), discord));
     }
