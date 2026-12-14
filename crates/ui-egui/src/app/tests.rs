@@ -467,14 +467,14 @@ fn arabic_pen_shot() {
         }
     };
     frames(&mut fixture, 3);
-    app.borrow_mut().run("tool.select", &json!({"tool": "arabicPen"})).expect("the Arabic Pen tool");
+    app.borrow_mut().run("tool.select", json!({"tool": "arabicPen"})).expect("the Arabic Pen tool");
     frames(&mut fixture, 2);
     // Two strokes as a calligrapher's first marks: a long sweep that turns, and a shorter one.
     let long = json!({"points": [[150, 470], [230, 425], [330, 440], [420, 380], [520, 400]], "size": 22, "angleStart": 62, "angleEnd": 48});
-    app.borrow_mut().run("path.arabicPen", &long).expect("draw the long stroke");
+    app.borrow_mut().run("path.arabicPen", long).expect("draw the long stroke");
     let short = json!({"points": [[200, 560], [320, 515], [430, 545]], "size": 26, "angleStart": 40, "angleEnd": 30, "roundness": 0.12});
-    app.borrow_mut().run("path.arabicPen", &short).expect("draw the short stroke");
-    app.borrow_mut().run("select.none", &json!({})).expect("deselect");
+    app.borrow_mut().run("path.arabicPen", short).expect("draw the short stroke");
+    app.borrow_mut().run("select.none", json!({})).expect("deselect");
     frames(&mut fixture, 4);
     let mut paint = fixture.take_paint().expect("paint");
     if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
