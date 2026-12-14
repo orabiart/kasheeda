@@ -1,5 +1,7 @@
 //! Project links: the URLs About and Home list, all pointing at Kasheeda's own repository.
 
+use crate::VectorcraftApp;
+
 /// The website, app page and GitHub links as (English label, URL), in that order: the one source
 /// About and Home list them from.
 pub fn link_urls(app: &mut VectorcraftApp) -> [(&'static str, String); 3] {
