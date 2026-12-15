@@ -249,6 +249,9 @@ fn load_into(p: &Value, cmd: &str, board: Option<Rect>, link_pdf: bool, slices_o
         Some(v) => v.as_u64().filter(|n| (1..=100_000).contains(n)).ok_or_else(|| bad(cmd, "page must be a whole number from 1"))? as usize,
     };
     let mut opts = fileio::LoadOptions::from_params(cmd, p)?;
+    // KASHEEDA: placing keeps reading a PostScript .ai as it did; only File › Open refuses one
+    // that has no PDF part, because that read is the slow one.
+    opts.postscript_ai = true;
     if let Some(b) = board
         && p.get("dxf").and_then(|d| d.get("fitTo")).is_none()
     {
