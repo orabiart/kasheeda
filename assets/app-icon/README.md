@@ -1,6 +1,6 @@
-# VectorCraft app icon
+# Kasheeda app icon
 
-**Creature:** a regal engraved dragon, VectorCraft's mascot.
+**Creature:** a regal engraved dragon, Kasheeda's mascot.
 
 **Style:** an engraving-style portrait in the Crafting Apps owl template (the FilmCraft owl): a tight
 head-and-shoulders portrait on a full-bleed field, no frame or roundel, with the body running off the tile.
@@ -11,7 +11,7 @@ head-and-shoulders portrait on a full-bleed field, no frame or roundel, with the
 |---|---|---|
 | Ink | `#0b0b0c` | line work and contour |
 | Paper | `#efe9dc` | the figure |
-| VectorCraft colour | `#e8573f` | the full-bleed field |
+| Kasheeda colour | `#e8573f` | the full-bleed field |
 
 **Tile:** `viewBox="0 0 512 512"`, a rounded square with `rx=112`, clipped. The macOS files add Apple's
 transparent margin (tile = 824/1024 of the canvas); Windows and Linux use the tile edge to edge.

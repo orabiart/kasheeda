@@ -19,7 +19,7 @@ The **Dimension Tool** is in the Modify section of the toolbar. Its strip offers
   snaps onto a segment where the line from the first meets it square or grazes a curve. When the
   first point was picked on an anchor, the second also snaps onto the construction guides through
   it; any other first point has no construction guides through it. The guides
-  show while hovering, before each click. VectorCraft's own rules decide where a point lands: an
+  show while hovering, before each click. Kasheeda's own rules decide where a point lands: an
   anchor within 8 pixels takes it first (with Use Preview Bounds on, except where a corner of a
   path's preview bounds takes it, as below); with Smart Guides or Snap to Point on, the end of a line
   of a visible, unlocked dimension already drawn (its dimension line, or the far end of an
@@ -40,7 +40,7 @@ The **Dimension Tool** is in the Modify section of the toolbar. Its strip offers
   bounds of a path, a compound path, stroked type, or a group or layer with fills, strokes or
   effects of its own, wherever those bounds reach past the object's geometric bounds. The
   [linear dimensions help](https://helpx.adobe.com/illustrator/desktop/measure-and-align/plot-and-measure/plot-linear-dimensions-of-objects.html)
-  describes measuring a stroked segment by snapping onto its preview bounds. VectorCraft's own
+  describes measuring a stroked segment by snapping onto its preview bounds. Kasheeda's own
   rules decide where the point lands on them: a click within 8 pixels of a corner lands on it
   instead of on the anchor at the same corner of the object's geometric bounds, and any other
   anchor, of that object or of other art, that is nearer the pointer than the corner takes the
@@ -64,7 +64,7 @@ The **Dimension Tool** is in the Modify section of the toolbar. Its strip offers
   [linear dimensions help](https://helpx.adobe.com/illustrator/desktop/measure-and-align/plot-and-measure/plot-linear-dimensions-of-objects.html)
   describes: after the second click, clicking again places an aligned dimension, and moving the
   pointer away gives a horizontal or vertical one. Which one a pointer position gives is
-  VectorCraft's own rule. When the pointer is beside the two points (the nearest point of the
+  Kasheeda's own rule. When the pointer is beside the two points (the nearest point of the
   line through them lies between them) or on that line, the dimension is aligned. When the
   pointer is past either point, the line through the points and the perpendicular through that
   point divide the area beyond it into two quarters, one on each side of the line. The quarter
@@ -87,7 +87,7 @@ The **Dimension Tool** is in the Modify section of the toolbar. Its strip offers
   frontmost back, so in a larger document a dimension past them is not a level. A line that
   moves off its level by more than 0.000001 pt across the span of both lines is not parallel. A
   level that would put the line more than 1,000,000 pt from its points is passed over, and the
-  line goes where the pointer is. This is VectorCraft's own rule. With Smart Guides and
+  line goes where the pointer is. This is Kasheeda's own rule. With Smart Guides and
   Alignment Guides on, a guide runs along the level across both lines while the dimension is
   placed.
   The
@@ -97,7 +97,7 @@ The **Dimension Tool** is in the Modify section of the toolbar. Its strip offers
   paint (described below), as a Smart Guide when Smart Guides are on and in the tool's own color when
   they are off, with its width and height beside the pointer when Measurement Labels are on.
   Clicking the path, then moving and clicking, places a dimension of the whole path; dragging out
-  from the path places it on release. The rest is VectorCraft's own rule. With
+  from the path places it on release. The rest is Kasheeda's own rule. With
   the pointer above or below the box the dimension measures the path's width, between its
   leftmost and rightmost points; to the left or right of the box it measures the height, between
   the topmost and bottommost points; past a corner, the side the pointer is farther out on
@@ -135,7 +135,7 @@ The **Dimension Tool** is in the Modify section of the toolbar. Its strip offers
   Preview is off, where effects are not drawn. With Smart Guides on, a linear dimension's line
   lands on the level of a parallel dimension line, as when it is placed; when two such lines lie
   on one level, the one nearer the pointer along it wins. A click there without a drag still picks a point.
-  How far the dimension moves is VectorCraft's own rule.
+  How far the dimension moves is Kasheeda's own rule.
 - **Escape** or switching tools cancels a dimension being placed or moved.
 
 **Tool Options** set the style of new dimensions: units (inches, millimetres, points, picas,

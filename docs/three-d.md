@@ -45,7 +45,7 @@ pages describe it.
   object's effect is in wireframe mode, and choosing it turns the mode on or off for every selected Extrude & Bevel,
   Revolve, Inflate and Rotate (`effect.setParams` with `render: {mode}`), as one undo step. The effect stays live:
   each edit to its settings redraws the edges. The edges are the ones Expand as Wireframes gives, each once, with a
-  0.5 pt black stroke, round joins and no fill (VectorCraft's own choice). Geometry effects after the 3D effect
+  0.5 pt black stroke, round joins and no fill (Kasheeda's own choice). Geometry effects after the 3D effect
   reshape the drawn edges, as they reshape shaded art. Expand as Wireframes reshapes each face before it joins the
   edges, so with such an effect its paths can differ from the drawn ones. The mesh shows every edge whatever the
   opacity, blending mode or opacity mask of the fills, strokes and group members, as Expand as Wireframes does;
@@ -75,13 +75,13 @@ pages describe it.
   by another face gives its whole outline. Faces turned away from the viewer are included where the effect draws
   them (Draw Hidden Faces and the Wireframe surface of Extrude & Bevel (Classic)). Geometry effects after a 3D
   effect, on the object or on a fill or stroke, reshape the edges as they reshape the drawn art. Shadows are not
-  part of the wireframe. The paths have a 0.5 pt black stroke with round joins and no fill, which is VectorCraft's
+  part of the wireframe. The paths have a 0.5 pt black stroke with round joins and no fill, which is Kasheeda's
   own choice. The group keeps the object's place, id, name, opacity, blending mode, opacity mask, attributes
   and text wrap and is selected; objects without a visible 3D effect do not change. It is one undo step, and an error changes nothing
   when no selected object has a visible 3D effect.
 - **Export 3D Object** is a button in the panel, as the public
   [Export 3D vector artwork](https://helpx.adobe.com/illustrator/desktop/special-effects-styles/create-3d-graphics/export-3d-vector-artwork.html)
-  page describes; VectorCraft places it at the bottom of the panel. It adds each selected object that has a visible
+  page describes; Kasheeda places it at the bottom of the panel. It adds each selected object that has a visible
   3D effect to Asset Export as a 3D asset, the same as
   Asset Export's own Export 3D Object (`assets.add3D` on the selection), selects their assets in the Asset
   Export panel and shows that panel, where the Format row and Export write the mesh files
@@ -106,7 +106,7 @@ normals and triangles, a mesh carries:
   flat toward the front or back; caps, walls and the edges between a bevel and a cap or wall stay hard. On Inflate's
   puffed front and back each corner takes the surface's own normal. The bevel settings shape its profile into a
   rounded curve or an ornamental one ([the help page](https://helpx.adobe.com/illustrator/desktop/special-effects-styles/create-3d-graphics/3d-materials-panel-options.html));
-  the smoothing rule and the 60° crease are VectorCraft's own.
+  the smoothing rule and the 60° crease are Kasheeda's own.
 - **Texture coordinates** for every corner, each from 0 to 1, u to the right and v down, as glTF 2.0 places
   `TEXCOORD_0` (<https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html>). Caps, Rotate's plane and Inflate's
   front and back take each corner's art point, before any twist or taper, in the bounds of the whole object, which all
@@ -114,7 +114,7 @@ normals and triangles, a mesh carries:
   first point, as the distance over the contour's length, so the seam at the first point has corners at both 0 and 1,
   and v across the side from the front cap's edge to the back cap's. Revolve's side takes u around the sweep from its
   start and v along each contour of the profile; its end caps span the disk they close, and its cut sides take each
-  corner's profile point in the profile's bounds. An axis with no extent takes 0.5. These layouts are VectorCraft's
+  corner's profile point in the profile's bounds. An axis with no extent takes 0.5. These layouts are Kasheeda's
   own.
 - **A part for each triangle**: `Front` (a front cap, Rotate's plane, Inflate's front), `Back`, `Side` (walls and
   Revolve's swept side), `FrontBevel`, `BackBevel`, `Cap` (Revolve's end caps) and `Cut` (the flat sides of a Revolve
@@ -154,8 +154,8 @@ bevel height. Other outlines can still fold where a bevel is wider than a narrow
 
 The public [Add custom bevel paths](https://helpx.adobe.com/illustrator/desktop/special-effects-styles/create-3d-graphics/add-custom-bevel-paths.html)
 page describes a custom bevel as one open path saved as a symbol in a bevels document, then listed in the Bevel menu.
-VectorCraft keeps its custom bevels in `Bevels.vectorcraft`, a native document next to the preferences (none on the
-web or in runs with `VECTORCRAFT_NO_PREFS`). The layout below is VectorCraft's own.
+Kasheeda keeps its custom bevels in `Bevels.vectorcraft`, a native document next to the preferences (none on the
+web or in runs with `VECTORCRAFT_NO_PREFS`). The layout below is Kasheeda's own.
 
 - **Edit Bevels…** under Bevel Shape in the 3D and Materials panel (`threeD.bevels.edit`) opens the file, and first
   creates it with one example bevel when it is missing.
@@ -165,7 +165,7 @@ web or in runs with `VECTORCRAFT_NO_PREFS`). The layout below is VectorCraft's o
   the bevel's width and down the page is along its height, whichever way the path is drawn. Points past its ends are
   held to them, curves are cut into straight lines, and a path is simplified to at most 64 points.
 - A custom bevel takes Width, Height, Repeat, Space, Bevel Inside and Bevel both sides like the built-in shapes.
-- The file is read when the app starts and again each time VectorCraft saves it; `threeD.bevels.reload` reads it
+- The file is read when the app starts and again each time Kasheeda saves it; `threeD.bevels.reload` reads it
   again. A file larger than 64 MB is not read, at most 256 symbols are read, and a symbol that is not one open path,
   has more than 4,096 anchors, is cut into more than 8,192 straight lines, has ends that are not apart both across and down, or repeats an earlier name is listed
   in `skipped` by `threeD.bevels.list`.
@@ -210,12 +210,12 @@ How a facet carries its seam depends on the lights and the paint:
   or background shows there. Compared with the same art drawn at 3x and averaged down, away from the surface's outline
   and from places where the light changes sharply, a pixel drawn at 1:1 is opaque where the 3x art is opaque, and
   otherwise its alpha is within 3 levels. Inflate seen straight on with an opaque fill also has each color channel
-  within 3 levels (VectorCraft's own measure).
+  within 3 levels (Kasheeda's own measure).
   In the composite, a facet that is one closed polygon whose edges do not cross is drawn over the underlay as one
   filled path, the facet and the outline of its round seam together, so a pixel at its edge is covered once and not
   by a fill and then by a stroke of the same color. Other facets keep a fill and a seam stroke. Turned to X 50°,
   Y 35° in an opaque fill, at most one color channel sample is more than 3 levels off the 3x art, and by at most 4
-  (VectorCraft's own measure).
+  (Kasheeda's own measure).
 - Extrude & Bevel (Classic), Rotate (Classic) and Revolve (Classic): a path and a seam for every face; gradient and
   pattern faces seam only the base paint, and the shading and highlight layers cover the face alone. The Wireframe
   surface draws edges only, with no seam.
@@ -227,7 +227,7 @@ How a facet carries its seam depends on the lights and the paint:
   shared depth order takes its own underlay, and a face with a part of a mapped graphic keeps that part right after
   it. Faces in a gradient with transparent stops carry its opacity mask and are drawn without an underlay. At 1:1,
   away from the surface's outline, a pixel is opaque where the same art drawn at 3x and averaged down is opaque
-  (VectorCraft's own measure).
+  (Kasheeda's own measure).
 
 A facet seen almost edge-on is a sliver, and a seam with mitered joins would reach past the solid as a thorn; a round
 one reaches no more than half its width past its facet. So where a facet has no neighbor (Rotate's plane, every
@@ -258,7 +258,7 @@ The rest is our reading:
   face outside it gives up its own face that comes first in the order of their depths, and the faces left are
   looked at afresh, as they may be a smaller ring or none. A face that is only in front of a face of a ring is
   still drawn after that face. Comparing the faces and looking for rings share one limit of 4,000,000 steps
-  (VectorCraft's own). Rings of a few faces take a few steps a face. A ring that is still a ring after it gives up
+  (Kasheeda's own). Rings of a few faces take a few steps a face. A ring that is still a ring after it gives up
   a face is walked again, so a large ring can cost about the square of its faces (some 4,000 faces tangled at
   random reach the limit). The lists a ring is looked for in are made only when the steps left are at least a
   quarter of the pairs, so a solid whose comparing uses nearly all of the limit breaks its rings as before; and a
@@ -280,7 +280,7 @@ The rest is our reading:
 - A stroke whose outline takes more than 65,536 points, or whose solid takes more than 163,840 faces, is left out,
   and the fill's solid still draws.
 - The solids of one Extrude & Bevel or Inflate effect keep up to 163,840 faces together: the fill's and every
-  stroke's, and on a group or layer every member's (VectorCraft's own limit). The solids are built in order, and
+  stroke's, and on a group or layer every member's (Kasheeda's own limit). The solids are built in order, and
   once their faces pass it no later solid is built: the object draws its source art, and applying or editing the
   effect, Export 3D Object and **Expand as Wireframes** report that the 3D surface is too complex. A stroke left
   out for its own limits does not count.
@@ -323,7 +323,7 @@ group, a blend or a symbol instance, alone or inside a group or layer. The help 
 objects, groups or layers ([Apply and modify effects](https://helpx.adobe.com/illustrator/desktop/special-effects-styles/apply-filter-effects/apply-and-modify-effects.html)),
 that a clipping mask hides everything outside its shape ([Clipping masks](https://helpx.adobe.com/illustrator/using/clipping-masks.html)),
 and that a blend is treated as one object ([Blending objects](https://helpx.adobe.com/illustrator/using/blending-objects.html)).
-How the solid is built from each is VectorCraft's own rule: it is built from what the object shows, as a group's
+How the solid is built from each is Kasheeda's own rule: it is built from what the object shows, as a group's
 solids are ([Groups](#groups)), turned about one shared axis.
 
 - A clipping group (or a layer with a clipping mask) builds from its art inside the clipping path: each shape's fill
@@ -347,7 +347,7 @@ solids are ([Groups](#groups)), turned about one shared axis.
   own and neither the image nor a group holding it inside the clipping group has effects. A clipping path hides
   everything outside its shape ([the help page](https://helpx.adobe.com/illustrator/using/clipping-masks.html)). An
   image that the clips show any part of is refused. Resolving one effect's art cuts image frames to clipping paths at
-  most 1,024 times (VectorCraft's own limit); past that, the art is refused.
+  most 1,024 times (Kasheeda's own limit); past that, the art is refused.
 
 ## Rotate
 
@@ -386,7 +386,7 @@ Untouched axes retain their original precision; only a changed axis is rounded t
 and Page Down change Z while preserving fractional X and Y values.
 In the 3D and Materials panel, a drag is one undo step when the pointer is released, and the cube is off while the
 selected effects hold different rotations. The cube's 0.5° per point of drag, Escape during a drag and its keyboard
-steps are VectorCraft's own.
+steps are Kasheeda's own.
 
 ## Perspective
 
@@ -414,7 +414,7 @@ remain available; the list shows **Custom** whenever the effective lighting matc
 presets, including when there is more than one light. An equivalent explicit single light is
 recognized too. Reset all returns to Standard. Preview, Cancel and Undo work as for other options.
 
-These are original VectorCraft settings based on the public preset names and directions. Adobe's
+These are original Kasheeda settings based on the public preset names and directions. Adobe's
 documentation does not publish numeric rigs; the values are not copied from its software or files
 and are not claimed to reproduce its presets exactly. Standard retains the existing default.
 
@@ -455,7 +455,7 @@ is drawn larger, above the others.
 
 The widget sends the same settings as the Rotation, Height and Light behind the object controls
 (`effect.setParams`); there is no command of its own. The sphere's look, the 0.1° rounding and the arrow keys
-are VectorCraft's own. The options dialogs of Extrude & Bevel, Revolve, Inflate and Rotate keep the light rings
+are Kasheeda's own. The options dialogs of Extrude & Bevel, Revolve, Inflate and Rotate keep the light rings
 on the artboard instead.
 
 The Lighting tab of Extrude & Bevel (Classic), Revolve (Classic) and Rotate (Classic) has the same sphere, in
@@ -533,7 +533,7 @@ Our reading:
 The public [Map artworks on 3D object](https://helpx.adobe.com/illustrator/desktop/special-effects-styles/create-3d-graphics/map-artwork-on-3d-objects.html)
 page describes graphics: art kept with the document and placed on single surfaces of a 3D object, and the
 [3D and Materials panel options](https://helpx.adobe.com/illustrator/desktop/special-effects-styles/create-3d-graphics/3d-materials-panel-options.html)
-page lists Graphics and Add Materials and Graphics on the Materials tab. VectorCraft maps graphics onto
+page lists Graphics and Add Materials and Graphics on the Materials tab. Kasheeda maps graphics onto
 Extrude & Bevel's front and back caps and its side (its walls and bevels), the plane of the Plane type (Rotate),
 the swept side of Revolve, which the public page's example of a label on a bottle describes, and Inflate's puffed
 front and back.
@@ -555,7 +555,7 @@ front and back.
   and while a geometry effect (such as Transform) comes after the 3D effect. A press on the canvas while its
   context menu is open only closes the menu and does not grab a handle.
 
-These rules are VectorCraft's own:
+These rules are Kasheeda's own:
 
 - A graphic is drawn on the visible face of each of the object's solids (a fill's, and a stroke's outline),
   turned, foreshortened by the perspective and twisted and tapered with the face, and clipped to it. It is shaded
@@ -666,7 +666,7 @@ A side wall is laid out at its own length, which a bevel added around the shape 
 is laid out at the length of the wall below it, so mapped art on a bevel is stretched or squeezed along its edge
 nearer the cap. Revolve (Classic) has one surface, its swept side, unrolled around the axis as Revolve's graphics are; on a group it is
 the side of the member with the longest profile, and Invisible Geometry leaves out every member's faces. The numbering
-is VectorCraft's own.
+is Kasheeda's own.
 
 - A map's X and Y place the center of the art from the center of the surface laid out flat, so a map follows the
   center when the surface changes size. A map past the object's surface count draws nothing and stays in the effect.
@@ -679,7 +679,7 @@ is VectorCraft's own.
   and its maps share the 400,000 path elements of one 3D effect's graphics; past that limit the object draws without
   its mapped art. The art of the maps on walls, bevels and Revolve's side, at each map's scale and with its curves cut
   into straight pieces, may also take at most 400,000 points together, and commands refuse art past it. The limits and the shading of the mapped art are
-  VectorCraft's own.
+  Kasheeda's own.
 
 ## Parameters (`effect.apply`, `effect.setParams`)
 
@@ -714,7 +714,7 @@ out, perspective). No Adobe software, assets, presets or bevel shapes were used.
   solid is built for ([Fills and strokes](#fills-and-strokes)), and only the first light casts a shadow
   ([Shadows](#shadows)). Graphics map onto planar faces, Extrude & Bevel's side as one surface unrolled flat, and
   Revolve's side and Inflate's puffed front and back only ([Graphics](#graphics)).
-- The bevel shapes and their names are our own. Custom bevels come from VectorCraft's own bevels file
+- The bevel shapes and their names are our own. Custom bevels come from Kasheeda's own bevels file
   ([Custom bevels](#custom-bevels)) and are cut into straight lines.
 - Visibility is a painter's algorithm: faces of a closed solid turned away are left out, and the rest are drawn
   back to front, with a flat cap or flat back turned toward the viewer drawn after all of them. Concave solids
@@ -729,7 +729,7 @@ out, perspective). No Adobe software, assets, presets or bevel shapes were used.
 - Curves are followed within 1/2000 of the shape's size (at least 0.05 pt), so a small curve takes a few points
   and a large one up to 32. Extrude & Bevel and Inflate take up to 65,536 outline points and 163,840 faces for each
   solid (a stroke's outline is counted on its own), and Rotate (which only turns the outline) takes 65,536 points.
-  These limits are VectorCraft's own values. Before any point is sampled, Extrude & Bevel counts the faces its walls,
+  These limits are Kasheeda's own values. Before any point is sampled, Extrude & Bevel counts the faces its walls,
   bevels and caps need, and Inflate counts the faces of its sides; when they do not fit, every curve of the shape
   takes fewer pieces, down to 4 (a curve that needs fewer takes fewer). A shape that does not fit at 4 pieces a
   curve is refused because the 3D surface is too complex. Inflate counts the faces of its front and back as it
@@ -748,7 +748,7 @@ out, perspective). No Adobe software, assets, presets or bevel shapes were used.
   side walls and of its front and puffed back where they meet the outline, within the sampling tolerance there;
   the inside of a puffed surface stays flat facets. A piece of curve that does not fit after 8 halvings, the
   curves past 1,048,576 for one solid, and the cells' edges left once Inflate has looked at 4,194,304 edges of
-  the outline to find them, stay straight. The tolerances and limits are VectorCraft's own values.
+  the outline to find them, stay straight. The tolerances and limits are Kasheeda's own values.
 - Inflate also limits the work of filling its grid, which grows with the outline's points times the grid cells its
   outline crosses. An outline of tens of thousands of points that crosses nearly every cell (a comb of 4,000 teeth
   across the shape) is refused because the 3D surface is too complex; a closed path of 65,536 points round a
@@ -762,7 +762,7 @@ out, perspective). No Adobe software, assets, presets or bevel shapes were used.
   face that darkens gets black over it, multiplied and overprinting, so a spot color stays on its own plate. The
   checkbox is unavailable while Shading Color is Custom
   ([Preserve Spot Color](https://help.adobe.com/archive/en_US/illustrator/cs5/illustrator_cs5_help.pdf#page=260)); how
-  the faces are shaded with it is VectorCraft's own. The Black Overprint shading color keeps each face's paint and
+  the faces are shaded with it is Kasheeda's own. The Black Overprint shading color keeps each face's paint and
   draws the shading over it as overprinting black, without the highlight. The shading is on the black plate in
   Separations Preview and PDF output. Their Rotation tab has the track cube
   ([Track cube](#track-cube)). Extrude & Bevel (Classic) and Revolve (Classic) take Map Art
