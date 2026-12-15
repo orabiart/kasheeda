@@ -467,12 +467,12 @@ fn show_rail(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, m
     if tools_panel {
         rail = rail.footer_scrolls();
     }
+    // KASHEEDA: the comp's bottom button names the drawer and how many tools it holds; it spans the
+    // rail's whole width under the grid, so the footer draws it rather than a grid cell.
+    let all_tools_label = (own_bar && !tools_panel)
+        .then(|| format!("{} \u{00b7} {}", tl!("All Tools"), vectorcraft_tools::catalog::all_tools().count()));
     if own_bar {
         rail = rail.tear_off();
-        if !tools_panel {
-            // KASHEEDA: the comp's bottom button names the drawer and how many tools it holds.
-            rail = rail.edit_toolbar(format!("{} \u{00b7} {}", tl!("All Tools"), vectorcraft_tools::catalog::all_tools().count()));
-        }
     }
     if editing(app, &owner) {
         rail = rail.editing();
@@ -489,6 +489,13 @@ fn show_rail(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, m
             tools_edit = search_and_edit_buttons(app, ui, footer);
         } else if let Some(id) = bar {
             crate::custom_toolbars::add_menu(app, ui, id, footer, measured);
+            if let Some(label) = &all_tools_label {
+                let width = ui.available_width().max(48.0);
+                if crate::kasheeda_rail::all_tools_button(ui, label, width).clicked() {
+                    let name = bar_of(&app.ui, id).map(|bar| bar.name.clone());
+                    app.run("window.editToolbar", json!({ "toolbar": name })).ok();
+                }
+            }
         }
     };
     let rect = match at {

@@ -51,6 +51,7 @@ pub mod i18n;
 pub mod icon_data;
 pub mod icons;
 pub mod io;
+pub mod kasheeda_rail;
 pub mod keymap;
 pub mod layout_migration;
 pub mod menus;
