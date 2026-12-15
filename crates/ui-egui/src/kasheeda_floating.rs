@@ -61,8 +61,7 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
 
 /// The selection's box in screen points.
 fn screen_box(view: &CanvasView, b: DocRect) -> Rect {
-    let p = |x: f64, y: f64| view.to_screen(kurbo::Point::new(x, y));
-    Rect::from_points(&[p(b.x0, b.y0), p(b.x1, b.y0), p(b.x1, b.y1), p(b.x0, b.y1)])
+    Rect::from_points(&view.quad(b))
 }
 
 /// The Properties card, beside the selection.
