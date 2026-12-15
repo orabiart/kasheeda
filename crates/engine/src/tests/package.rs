@@ -339,7 +339,7 @@ fn a_confined_package_names_files_outside_the_read_root_by_name() {
     let roots = crate::file_access::AutomationRoots::new(&[in_root.as_path()], &[]).unwrap();
     let client = crate::file_access::confine(roots.as_ref(), || run(&mut s, "file.package", json!({})));
     let text = report(&client);
-    assert!(text.contains("From: poster.vectorcraft\n"), "{text}");
+    assert!(text.contains("From: poster.ka\n"), "{text}");
     assert!(text.contains("\nred.png → Links/red.png\n") && text.contains("\nblue.png: not found (blue.png), not copied\n"), "{text}");
     let base = dir.0.to_string_lossy().into_owned();
     assert!(!text.contains(&base), "{text}");

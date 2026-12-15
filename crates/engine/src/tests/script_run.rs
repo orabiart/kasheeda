@@ -1233,14 +1233,14 @@ fn undo_in_a_run_reaches_only_the_runs_own_steps_and_old_ids_stay_dead() {
 
 #[test]
 fn a_string_over_the_crossing_limit_does_not_cross() {
-    let limits = vectorcraft_js::DataLimits { bytes: 20, ..vectorcraft_js::DataLimits::default() };
+    let limits = vectorcraft_js::DataLimits { bytes: 20, ..ka_js::DataLimits::default() };
     assert!(script::to_data(&json!("four"), &limits, 0, &mut (0, 0)).is_ok());
     assert_eq!(script::to_data(&json!("fives"), &limits, 0, &mut (0, 0)), Err(String::new()));
 }
 
 #[test]
 fn a_result_too_large_to_cross_names_its_place() {
-    let limits = vectorcraft_js::DataLimits { bytes: 90, ..vectorcraft_js::DataLimits::default() };
+    let limits = vectorcraft_js::DataLimits { bytes: 90, ..ka_js::DataLimits::default() };
     let v = json!({"a": [1, {"name": "x".repeat(40)}]});
     assert_eq!(script::to_data(&v, &limits, 0, &mut (0, 0)), Err(".a[1].name".to_string()));
 }

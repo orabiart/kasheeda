@@ -20,7 +20,7 @@ use super::arrowheads::{may_reach, read, same_file, shown_error};
 use super::{CommandSpec, Result, Session, always, bad, cmd};
 
 /// The bevels file's name, in the folder of the preferences.
-pub const FILE_NAME: &str = "Bevels.vectorcraft";
+pub const FILE_NAME: &str = "Bevels.ka";
 /// The most bevels read from the file; symbols past it are skipped.
 pub const MAX_BEVELS: usize = 256;
 /// The most anchors a bevel's path may have; a symbol past it is skipped.

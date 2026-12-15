@@ -21,7 +21,7 @@ use vectorcraft_pathops::BoolOp;
 use super::{CommandSpec, EngineError, Result, Session, always, bad, cmd};
 
 /// The arrowheads file's name, in the folder of the preferences.
-pub const FILE_NAME: &str = "Arrowheads.vectorcraft";
+pub const FILE_NAME: &str = "Arrowheads.ka";
 /// The largest arrowheads file read, and the most its document or its images may unpack to when
 /// compressed.
 pub const MAX_FILE_BYTES: u64 = 64 << 20;

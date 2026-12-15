@@ -610,7 +610,7 @@ fn automatic_pens_list_the_plotted_art_s_colors_in_pen_order() {
 fn a_placed_document_s_pens_are_those_of_its_file_s_art() {
     use crate::tests_links::{Folder, open, save, session, write};
     let dir = Folder::new("hpgl-placed");
-    let src = dir.file("logo.vectorcraft");
+    let src = dir.file("logo.ka");
     let mut d = vectorcraft_doc::Document::new(100.0, 50.0);
     let layer = d.layers[0].id;
     let id = d.alloc_id();
@@ -621,7 +621,7 @@ fn a_placed_document_s_pens_are_those_of_its_file_s_art() {
     write(&src, &vectorcraft_format::save_file(&d));
     let mut s = session();
     s.execute("file.place", &json!({"path": src, "at": [200, 150]})).unwrap();
-    let poster = dir.file("poster.vectorcraft");
+    let poster = dir.file("poster.ka");
     save(&mut s, &poster);
     open(&mut s, &poster);
     let doc = &s.doc().unwrap().doc;

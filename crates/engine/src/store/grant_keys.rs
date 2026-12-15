@@ -286,7 +286,7 @@ impl Default for OsGrantKeys {
 
 #[cfg(not(target_arch = "wasm32"))]
 impl OsGrantKeys {
-    const SERVICE: &str = "org.storytold.vectorcraft.plugin-grants";
+    const SERVICE: &str = "org.storytold.ka.plugin-grants";
     const ACCOUNT: &str = "hmac-sha256-v1";
 
     /// The system's key store: the connection made before, else a new one.

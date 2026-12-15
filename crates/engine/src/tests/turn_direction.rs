@@ -14,6 +14,8 @@ const NOT_A_TURN: &[(&str, &str, &str)] = &[
     ("addon.shapes.configure", "angleX", "a tilt out of the page: the description says which side turns away"),
     ("addon.shapes.configure", "angleY", "a tilt out of the page: the description says which side turns away"),
     ("object.path.simplify", "cornerAngle", "the angle a corner's sides meet at"),
+    ("path.arabicPen", "angleEnd", "the nib’s angle on the page, not a turn of the stroke"),
+    ("path.arabicPen", "angleStart", "the nib’s angle on the page, not a turn of the stroke"),
     ("perspective.grid.define", "angle", "the viewing angle, 0 to 90°"),
 ];
 

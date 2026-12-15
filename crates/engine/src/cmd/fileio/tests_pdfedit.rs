@@ -280,7 +280,7 @@ fn save_as_template_names_its_file_after_the_template_format() {
     let mut s = rich();
     for (name, format, saved) in [
         ("card.png", None, "card.katemp"),
-        ("card.vectorcraft", None, "card.katemp"),
+        ("card.ka", None, "card.katemp"),
         ("card.ait", Some("template"), "card.katemp"),
         ("card.pdf", Some("ait"), "card.ait"),
         ("card v1.2", None, "card v1.2.katemp"),
@@ -369,7 +369,7 @@ fn standards_and_screens_leave_the_editing_data_out() {
 fn save_dialogs_offer_every_format_save_writes() {
     let labels = |name: &str| save_filters(name).into_iter().map(|(l, _)| l).collect::<Vec<_>>();
     assert_eq!(labels("a.ai")[0], "PDF-compatible .ai");
-    assert_eq!(labels("a.vectorcraft").len(), SAVE_FORMATS.len());
+    assert_eq!(labels("a.ka").len(), SAVE_FORMATS.len());
     assert_eq!(labels("a.svg")[0], "SVG");
     assert!(labels("a.png").is_empty() && labels("noext").is_empty(), "exports pick their own name");
     assert_eq!(save_format(Some("ai"), None).unwrap().id, "ai");

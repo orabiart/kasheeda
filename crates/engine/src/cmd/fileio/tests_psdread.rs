@@ -751,7 +751,7 @@ fn update_links_after_reopening_from_the_preview_replaces_the_files_clipping_pat
         }
         let node = |s: &Session| s.doc().unwrap().doc.node(image).unwrap().clone();
         let corners = node(&s).image_corners().unwrap();
-        let doc_path = dir.join("poster.vectorcraft").to_string_lossy().into_owned();
+        let doc_path = dir.join("poster.ka").to_string_lossy().into_owned();
         s.execute("document.save", &json!({"path": doc_path})).unwrap();
         std::fs::write(&cut, big(&square_resources())).unwrap();
         s.execute("document.open", &json!({"postScriptAI": true, "path": doc_path})).unwrap();

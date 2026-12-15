@@ -1303,7 +1303,7 @@ mod tests {
     fn batch_does_not_save_artboard_files_over_another_source_file() {
         let src = tmp("in-place-artboards");
         let mut s = Session::new();
-        for (name, width) in [("a.vectorcraft", 20), ("a-Artboard-1.vectorcraft", 30)] {
+        for (name, width) in [("a.ka", 20), ("a-Artboard-1.ka", 30)] {
             s.execute("file.new", &json!({"width": width, "height": 20, "artboards": 1})).unwrap();
             s.execute("document.save", &json!({"path": src.join(name).to_string_lossy()})).unwrap();
         }
@@ -1320,10 +1320,10 @@ mod tests {
         assert_eq!(r["failed"], 0, "{r}");
         assert_eq!(
             file_names(&src),
-            ["a-2-Artboard-1.vectorcraft", "a-2.vectorcraft", "a-Artboard-1-Artboard-1.vectorcraft", "a-Artboard-1.vectorcraft", "a.vectorcraft"],
+            ["a-2-Artboard-1.ka", "a-2.ka", "a-Artboard-1-Artboard-1.ka", "a-Artboard-1.ka", "a.ka"],
             "{r}"
         );
-        s.execute("document.open", &json!({"postScriptAI": true, "path": src.join("a-Artboard-1.vectorcraft").to_string_lossy()})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "path": src.join("a-Artboard-1.ka").to_string_lossy()})).unwrap();
         assert_eq!(s.doc().unwrap().doc.artboards[0].rect.width(), 30.0, "{r}");
     }
 
@@ -1534,17 +1534,17 @@ mod tests {
     #[test]
     fn batch_data_set_naming_choices_and_omitted_default() {
         for (i, (naming, want)) in [
-            (Some("fileNumber"), ["source001.vectorcraft", "source002.vectorcraft"]),
-            (Some("fileDataSetName"), ["source_Alpha.vectorcraft", "source_Beta.vectorcraft"]),
-            (Some("dataSetName"), ["Alpha.vectorcraft", "Beta.vectorcraft"]),
-            (None, ["source_Alpha.vectorcraft", "source_Beta.vectorcraft"]),
+            (Some("fileNumber"), ["source001.ka", "source002.ka"]),
+            (Some("fileDataSetName"), ["source_Alpha.ka", "source_Beta.ka"]),
+            (Some("dataSetName"), ["Alpha.ka", "Beta.ka"]),
+            (None, ["source_Alpha.ka", "source_Beta.ka"]),
         ]
         .into_iter()
         .enumerate()
         {
             let dest = tmp(&format!("choice-{i}"));
             let mut s = with_data_sets(&["Alpha", "Beta"]);
-            let saved = tmp(&format!("saved-{i}")).join("source.vectorcraft");
+            let saved = tmp(&format!("saved-{i}")).join("source.ka");
             s.execute("document.save", &json!({"path": saved.to_string_lossy()})).unwrap();
             let r = named_batch(&mut s, &dest, naming);
             assert_eq!(r["failed"], 0, "{r}");
@@ -1576,10 +1576,10 @@ mod tests {
         let dest = tmp("unsaved-number");
         let mut s = with_data_sets(&["Alpha"]);
         assert_eq!(named_batch(&mut s, &dest, Some("fileNumber"))["failed"], 0);
-        assert_eq!(file_names(&dest), ["Untitled001.vectorcraft"]);
+        assert_eq!(file_names(&dest), ["Untitled001.ka"]);
         let dest = tmp("unsaved-name");
         assert_eq!(named_batch(&mut s, &dest, Some("fileDataSetName"))["failed"], 0);
-        assert_eq!(file_names(&dest), ["Untitled_Alpha.vectorcraft"]);
+        assert_eq!(file_names(&dest), ["Untitled_Alpha.ka"]);
         let run = Run {
             label: "Test",
             steps: &[],
@@ -1600,14 +1600,14 @@ mod tests {
         let mut s = with_data_sets(&["a:b", "a-b"]);
         let r = named_batch(&mut s, &clear, Some("dataSetName"));
         assert_eq!(r["failed"], 0, "{r}");
-        assert_eq!(file_names(&clear), ["a-b-2.vectorcraft", "a-b.vectorcraft"]);
+        assert_eq!(file_names(&clear), ["a-b-2.ka", "a-b.ka"]);
         let dest = tmp("choice-collision");
-        std::fs::write(dest.join("a-b.vectorcraft"), b"keep").unwrap();
+        std::fs::write(dest.join("a-b.ka"), b"keep").unwrap();
         let mut s = with_data_sets(&["a:b", "a-b"]);
         let r = named_batch(&mut s, &dest, Some("dataSetName"));
         assert_eq!(r["failed"], 0, "{r}");
-        assert_eq!(std::fs::read(dest.join("a-b.vectorcraft")).unwrap(), b"keep");
-        assert_eq!(file_names(&dest), ["a-b-2.vectorcraft", "a-b-3.vectorcraft", "a-b.vectorcraft"]);
+        assert_eq!(std::fs::read(dest.join("a-b.ka")).unwrap(), b"keep");
+        assert_eq!(file_names(&dest), ["a-b-2.ka", "a-b-3.ka", "a-b.ka"]);
     }
 
     #[test]
@@ -1616,7 +1616,7 @@ mod tests {
         let mut s = with_data_sets(&["CON"]);
         let r = named_batch(&mut s, &dest, Some("dataSetName"));
         assert_eq!(r["failed"], 0, "{r}");
-        assert_eq!(file_names(&dest), ["CON-.vectorcraft"]);
+        assert_eq!(file_names(&dest), ["CON-.ka"]);
     }
 
     #[test]
@@ -1668,9 +1668,9 @@ mod tests {
         let dest = tmp("choice-remembered-separate-dest");
         let mut s = Session::new();
         s.execute("file.new", &json!({"width": 20, "height": 20, "artboards": 2})).unwrap();
-        s.execute("document.save", &json!({"path": source.join("source.vectorcraft").to_string_lossy(), "separateArtboards": true})).unwrap();
-        assert!(source.join("source-Artboard-1.vectorcraft").exists());
-        let existing = dest.join("Alpha-Artboard-1.vectorcraft");
+        s.execute("document.save", &json!({"path": source.join("source.ka").to_string_lossy(), "separateArtboards": true})).unwrap();
+        assert!(source.join("source-Artboard-1.ka").exists());
+        let existing = dest.join("Alpha-Artboard-1.ka");
         std::fs::write(&existing, b"keep").unwrap();
         s.execute("dataset.new", &json!({"name": "Alpha"})).unwrap();
         let r = s
@@ -1687,7 +1687,7 @@ mod tests {
         assert_eq!(std::fs::read(existing).unwrap(), b"keep");
         assert_eq!(
             file_names(&dest),
-            ["Alpha-2-Artboard-1.vectorcraft", "Alpha-2-Artboard-2.vectorcraft", "Alpha-2.vectorcraft", "Alpha-Artboard-1.vectorcraft",]
+            ["Alpha-2-Artboard-1.ka", "Alpha-2-Artboard-2.ka", "Alpha-2.ka", "Alpha-Artboard-1.ka",]
         );
     }
 
@@ -1700,14 +1700,14 @@ mod tests {
         s.execute(
             "document.save",
             &json!({
-                "path": source.join("source.vectorcraft").to_string_lossy(),
+                "path": source.join("source.ka").to_string_lossy(),
                 "separateArtboards": true
             }),
         )
         .unwrap();
-        assert!(source.join("source-Artboard-1.vectorcraft").exists());
+        assert!(source.join("source-Artboard-1.ka").exists());
 
-        let existing = dest.join("Alpha-Artboard-1.vectorcraft");
+        let existing = dest.join("Alpha-Artboard-1.ka");
         std::fs::write(&existing, b"keep").unwrap();
         s.execute("dataset.new", &json!({"name": "Alpha"})).unwrap();
         let r = s
@@ -1722,7 +1722,7 @@ mod tests {
             .unwrap();
         assert_eq!(r["failed"], 0, "{r}");
         assert_eq!(std::fs::read(existing).unwrap(), b"keep");
-        assert_eq!(file_names(&dest), ["Alpha-2-Artboard-1.vectorcraft", "Alpha-2.vectorcraft", "Alpha-Artboard-1.vectorcraft"]);
+        assert_eq!(file_names(&dest), ["Alpha-2-Artboard-1.ka", "Alpha-2.ka", "Alpha-Artboard-1.ka"]);
     }
 
     #[test]
@@ -1768,7 +1768,7 @@ mod tests {
             .unwrap();
         assert_eq!(r["failed"], 0, "{r}");
         assert_eq!(std::fs::read(unrelated).unwrap(), b"keep");
-        assert_eq!(file_names(&dest), ["Alpha-Artboard-1.vectorcraft", "Alpha-Artboard-2.vectorcraft", "Alpha-photo.png", "Alpha.vectorcraft"]);
+        assert_eq!(file_names(&dest), ["Alpha-Artboard-1.ka", "Alpha-Artboard-2.ka", "Alpha-photo.png", "Alpha.ka"]);
     }
 
     #[test]
@@ -1789,8 +1789,8 @@ mod tests {
             )
             .unwrap();
         assert_eq!(r["failed"], 0, "{r}");
-        assert!(dest.join("Alpha-Artboard-1.vectorcraft").exists());
-        assert!(dest.join("Alpha-Artboard-1-2.vectorcraft").exists());
+        assert!(dest.join("Alpha-Artboard-1.ka").exists());
+        assert!(dest.join("Alpha-Artboard-1-2.ka").exists());
     }
 
     #[test]
@@ -1889,7 +1889,7 @@ mod tests {
         let mut s = with_data_sets(&[".", ".."]);
         let r = named_batch(&mut s, &output, Some("dataSetName"));
         assert_eq!(r["failed"], 0, "{r}");
-        assert_eq!(file_names(&output), ["Untitled001.vectorcraft", "Untitled002.vectorcraft"]);
+        assert_eq!(file_names(&output), ["Untitled001.ka", "Untitled002.ka"]);
     }
 
     #[test]
@@ -1946,7 +1946,7 @@ mod tests {
             )
             .unwrap();
         assert_eq!(r["failed"], 0, "{r}");
-        assert_eq!(file_names(&dest), ["Untitled_..-y.vectorcraft", "Untitled_a", "Untitled_a-..-..-x.vectorcraft"], "{r}");
+        assert_eq!(file_names(&dest), ["Untitled_..-y.ka", "Untitled_a", "Untitled_a-..-..-x.ka"], "{r}");
         assert_eq!(file_names(&root), ["out"], "nothing is written outside the destination folder");
     }
 
@@ -1968,7 +1968,7 @@ mod tests {
             )
             .unwrap();
         assert_eq!(r["failed"], 0, "{r}");
-        assert_eq!(file_names(&dest), ["Untitled_a-b.vectorcraft", "Untitled_c-d.vectorcraft", "Untitled_e-f.vectorcraft"], "{r}");
+        assert_eq!(file_names(&dest), ["Untitled_a-b.ka", "Untitled_c-d.ka", "Untitled_e-f.ka"], "{r}");
         // Override Export points each data set's export at the destination folder under the same name.
         let r = s
             .execute(
@@ -2006,7 +2006,7 @@ mod tests {
         assert_eq!(r["failed"], 0, "{r}");
         assert_eq!(
             file_names(&dest),
-            ["Untitled_a-b.vectorcraft", "Untitled_c-d-e-.vectorcraft", "Untitled_f-g-h.vectorcraft", "Untitled_i-j.vectorcraft"],
+            ["Untitled_a-b.ka", "Untitled_c-d-e-.ka", "Untitled_f-g-h.ka", "Untitled_i-j.ka"],
             "{r}"
         );
     }
@@ -2027,7 +2027,7 @@ mod tests {
             )
             .unwrap();
         assert_eq!(r["failed"], 0, "{r}");
-        assert_eq!(file_names(&dest), ["Untitled_A-B-3.vectorcraft", "Untitled_a-b-2.vectorcraft", "Untitled_a-b.vectorcraft"], "{r}");
+        assert_eq!(file_names(&dest), ["Untitled_A-B-3.ka", "Untitled_a-b-2.ka", "Untitled_a-b.ka"], "{r}");
     }
 
     /// A saved document with a text object bound to `Name` and two data sets, `A` and `B`.
@@ -2053,14 +2053,14 @@ mod tests {
 
     #[test]
     fn batch_save_and_close_over_data_sets_saves_each_over_the_template_and_warns() {
-        let path = tmp("save-close-sets").join("template.vectorcraft");
+        let path = tmp("save-close-sets").join("template.ka");
         let mut s = saved_with_two_data_sets(&path);
         std::fs::write(&path, b"stale").unwrap();
         let r = save_and_close_over_data_sets(&mut s).unwrap();
         assert_eq!((r["count"].as_u64(), r["failed"].as_u64()), (Some(2), Some(0)), "{r}");
         assert_eq!(r["warning"], ONE_FILE_WARNING, "{r}");
         assert_ne!(std::fs::read(&path).unwrap(), b"stale", "the template's file is saved over");
-        assert_eq!(file_names(path.parent().unwrap()), ["template.vectorcraft"], "{r}");
+        assert_eq!(file_names(path.parent().unwrap()), ["template.ka"], "{r}");
         let st = s.doc().unwrap();
         assert_eq!(st.doc.variables.active_dataset.as_deref(), Some("B"), "the last data set is applied");
         assert_eq!(st.path.as_deref(), Some(path.to_string_lossy().as_ref()), "the template stays open");
@@ -2069,7 +2069,7 @@ mod tests {
 
     #[test]
     fn batch_warns_when_a_recorded_save_writes_one_file_for_every_data_set() {
-        let path = tmp("recorded-save-sets").join("template.vectorcraft");
+        let path = tmp("recorded-save-sets").join("template.ka");
         let mut s = saved_with_two_data_sets(&path);
         let save = json!([{"command": "document.save", "params": {}}]);
         let r = s.execute("action.batch", &json!({"source": "datasets", "commands": save})).unwrap();
@@ -2094,7 +2094,7 @@ mod tests {
                 "commands": [{"command": "document.save", "params": {}}]
             })
         };
-        let path = tmp("redirected-save-close").join("template.vectorcraft");
+        let path = tmp("redirected-save-close").join("template.ka");
         let mut s = saved_with_two_data_sets(&path);
         let bytes = std::fs::read(&path).unwrap();
         let dest = tmp("redirected-save-close-dest");
@@ -2105,7 +2105,7 @@ mod tests {
         let r = s.execute("action.batch", &p).unwrap();
         assert_eq!(r["failed"], 0, "{r}");
         assert!(r.get("warning").is_none(), "{r}");
-        assert_eq!(file_names(&dest), ["template_A.vectorcraft", "template_B.vectorcraft"], "{r}");
+        assert_eq!(file_names(&dest), ["template_A.ka", "template_B.ka"], "{r}");
         assert_eq!(std::fs::read(&path).unwrap(), bytes, "the template's file stays as it was");
         // A document never saved gets its files from the redirected save too.
         let mut unsaved = with_data_sets(&["a", "b"]);
@@ -2113,7 +2113,7 @@ mod tests {
         let r = unsaved.execute("action.batch", &save_close(&dest)).unwrap();
         assert_eq!(r["failed"], 0, "{r}");
         assert!(r.get("warning").is_none(), "{r}");
-        assert_eq!(file_names(&dest), ["Untitled_a.vectorcraft", "Untitled_b.vectorcraft"], "{r}");
+        assert_eq!(file_names(&dest), ["Untitled_a.ka", "Untitled_b.ka"], "{r}");
         // A template save writes a copy: Save and Close still saves over the document's own file.
         let mut template = save_close(&dest);
         template["commands"] = json!([{"command": "document.save", "params": {"format": "template"}}]);
@@ -2123,7 +2123,7 @@ mod tests {
         assert!(msg.ends_with("the document has never been saved"), "{msg}");
         // A recorded Save As with its own path gives a never-saved document its file, the same one
         // for every data set.
-        let one = tmp("save-as-then-close").join("one.vectorcraft");
+        let one = tmp("save-as-then-close").join("one.ka");
         let p = json!({
             "source": "datasets",
             "destination": "saveAndClose",
@@ -2137,7 +2137,7 @@ mod tests {
 
     #[test]
     fn one_file_rule_covers_save_and_close_and_steps_left_in_place() {
-        let saved = saved_with_two_data_sets(&tmp("one-file-rule").join("template.vectorcraft"));
+        let saved = saved_with_two_data_sets(&tmp("one-file-rule").join("template.ka"));
         let unsaved = with_data_sets(&["a"]);
         let with = |extra: Value| {
             let mut p = json!({"source": "datasets", "commands": [{"command": "document.export", "params": {"path": "/x/a.png"}}]});
@@ -2157,7 +2157,7 @@ mod tests {
         assert!(!with(json!({"destination": "folder", "destinationFolder": "/out", "commands": saved_as["commands"]})));
         assert!(!with(json!({"commands": [{"command": "file.saveAs", "params": {}}]})), "no path: the data comes back");
         assert!(!with(json!({"commands": [{"command": "document.export", "params": {"format": "png"}}]})), "no path: the data comes back");
-        let copy = json!([{"command": "file.saveCopy", "params": {"path": "/x/a.vectorcraft"}}]);
+        let copy = json!([{"command": "file.saveCopy", "params": {"path": "/x/a.ka"}}]);
         assert!(with(json!({"destination": "folder", "destinationFolder": "/out", "commands": copy})), "Override Save leaves copies alone");
         let save = |format: Option<&str>| {
             let params = format.map_or(json!({}), |f| json!({"format": f}));
@@ -2191,7 +2191,7 @@ mod tests {
     #[test]
     fn batch_refuses_save_and_close_over_data_sets_of_a_converted_or_recovered_document() {
         for converted in [true, false] {
-            let path = tmp(if converted { "converted-sets" } else { "recovered-sets" }).join("template.vectorcraft");
+            let path = tmp(if converted { "converted-sets" } else { "recovered-sets" }).join("template.ka");
             let mut s = saved_with_two_data_sets(&path);
             let bytes = std::fs::read(&path).unwrap();
             let (active, revision) = {
