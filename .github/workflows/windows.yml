@@ -71,8 +71,9 @@ jobs:
           set -euo pipefail
           out="dist/kasheeda-windows-x64"
           mkdir -p "$out"
+          # The program alone: the CLI is built beside it for the record, but a person opening
+          # this folder needs one file, and the folder is what gets uploaded.
           cp target/x86_64-pc-windows-msvc/release/kasheeda.exe "$out/"
-          cp target/x86_64-pc-windows-msvc/release/kasheeda-cli.exe "$out/"
           cp packaging/windows/portable.txt "$out/"
           echo "== the folder:"
           ls -l "$out"
