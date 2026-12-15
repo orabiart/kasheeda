@@ -363,7 +363,9 @@ fn load_into(p: &Value, cmd: &str, board: Option<Rect>, link_pdf: bool, slices_o
     let anchored = format.id == "dxf" && (opts.dxf.fit || !opts.dxf.center);
     let (mut doc, warnings) = {
         // Of the open options, only a DXF drawing's apply (the colour mode stays the file's).
-        let o = fileio::LoadOptions { dxf: opts.dxf, ..Default::default() };
+        // KASHEEDA: a placed PostScript .ai is still read, as it was before File › Open began
+        // refusing one that has no PDF part.
+        let o = fileio::LoadOptions { dxf: opts.dxf, postscript_ai: true, ..Default::default() };
         let mut l = fileio::load_with(src.name, &src.bytes, &o)?;
         // An Affinity file whose native document couldn't be read is only its preview: it
         // must never silently stand in for the art.

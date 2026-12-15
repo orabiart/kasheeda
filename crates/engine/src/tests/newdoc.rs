@@ -1146,7 +1146,7 @@ fn profile_errors_name_the_file_by_its_name_outside_the_read_roots() {
     // A file reset cannot delete (a folder in its place) is named by its file name too.
     std::fs::create_dir_all(dir.join("Print.ka")).unwrap();
     let e = run(&mut s, &write_only, "file.newProfiles.reset");
-    assert!(e.starts_with("Print.vectorcraft: ") && !e.contains(&whole), "{e}");
+    assert!(e.starts_with("Print.ka: ") && !e.contains(&whole), "{e}");
     // Inside the read roots the error names the whole path.
     let inside = crate::file_access::AutomationRoots::new(&[dir.as_path()], &[dir.as_path()]).unwrap().unwrap();
     let e = run(&mut s, &inside, "file.newProfiles.reset");
