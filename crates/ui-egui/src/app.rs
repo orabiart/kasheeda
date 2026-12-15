@@ -712,6 +712,8 @@ impl VectorcraftApp {
     /// Lay out the whole window, once per pass. The guard confines a pass that carries injected
     /// input to the automation roots and turns a panic into an error message.
     pub fn ui(&mut self, ui: &mut egui::Ui) {
+        // KASHEEDA: the launch ends at the first frame; silent unless asked for.
+        crate::startup_timing::first_frame();
         let ctx = ui.ctx().clone();
         if ctx.current_pass_index() == 0 && self.ticked_pass != Some(ctx.cumulative_pass_nr()) {
             self.perf.early_events_ms = 0.0;

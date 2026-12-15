@@ -574,6 +574,9 @@ fn finish_pending_update(nightly: bool) {
 }
 
 fn main() -> std::process::ExitCode {
+    // KASHEEDA: the phase-0 startup measurement starts here (KASHEEDA_STARTUP_TIMING=1 says so).
+    vectorcraft_ui_egui::startup_timing::start();
+    vectorcraft_ui_egui::startup_timing::reached_main();
     // The launch profile first: a nightly build self-isolates or uses the Launcher's profile here,
     // before the update helper, the logger, fonts or any saved state, and `--version` is answered
     // here too.

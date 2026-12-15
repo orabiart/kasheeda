@@ -1,0 +1,173 @@
+name: bench
+# KASHEEDA: phase-0 measurements — the numbers a performance and size plan is built on. Nothing
+# here changes the program: it builds it, times it, weighs it and prints the result.
+on:
+  workflow_dispatch:
+concurrency:
+  group: bench
+  cancel-in-progress: true
+jobs:
+  engine:
+    name: engine numbers
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk and add swap on the big volume
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift || true
+          sudo swapoff -a || true
+          sudo fallocate -l 8G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile
+          free -m; df -h /
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+      - name: Build and run the bench
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo build --release -p kasheeda-bench 2>&1 | tail -20
+          echo "== numbers"
+          ./target/release/kasheeda-bench
+          echo "== again, warm caches"
+          ./target/release/kasheeda-bench
+
+  bloat:
+    name: what the code weighs
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk and add swap on the big volume
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift || true
+          sudo swapoff -a || true
+          sudo fallocate -l 8G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile
+          free -m; df -h /
+      - name: System libraries
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev libxcb1-dev libgtk-3-dev libssl-dev pkg-config mesa-vulkan-drivers libvulkan1
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+      - name: Install cargo-bloat
+        run: cargo install cargo-bloat --locked
+      - name: Per-crate size of the program
+        shell: bash
+        env:
+          CARGO_PROFILE_RELEASE_STRIP: none
+          CARGO_PROFILE_RELEASE_DEBUG: "1"
+        run: |
+          set -o pipefail
+          echo "== per crate"
+          cargo bloat --release -p kasheeda --crates -n 80 2>&1 | tail -100
+          echo "== biggest functions"
+          cargo bloat --release -p kasheeda -n 40 2>&1 | tail -50
+
+  sizes:
+    name: size variant ${{ matrix.variant }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - variant: base
+            opt: ""
+            lto: ""
+            panic: ""
+            cgu: ""
+          - variant: opt-s
+            opt: s
+            lto: ""
+            panic: ""
+            cgu: ""
+          - variant: lto-fat
+            opt: ""
+            lto: fat
+            panic: ""
+            cgu: ""
+          - variant: panic-abort
+            opt: ""
+            lto: ""
+            panic: abort
+            cgu: ""
+          - variant: small-combo
+            opt: s
+            lto: fat
+            panic: abort
+            cgu: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk and add swap on the big volume
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift || true
+          sudo swapoff -a || true
+          sudo fallocate -l 8G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile
+          free -m; df -h /
+      - name: System libraries
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev libxcb1-dev libgtk-3-dev libssl-dev pkg-config mesa-vulkan-drivers libvulkan1
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: size-${{ matrix.variant }}
+          cache-on-failure: true
+      - name: Build the program
+        shell: bash
+        env:
+          OPT: ${{ matrix.opt }}
+          LTO: ${{ matrix.lto }}
+          PANIC: ${{ matrix.panic }}
+          CGU: ${{ matrix.cgu }}
+        run: |
+          set -o pipefail
+          export CARGO_PROFILE_RELEASE_OPT_LEVEL="${OPT:-3}"
+          if [ -n "$LTO" ]; then export CARGO_PROFILE_RELEASE_LTO="$LTO"; fi
+          if [ -n "$PANIC" ]; then export CARGO_PROFILE_RELEASE_PANIC="$PANIC"; fi
+          if [ -n "$CGU" ]; then export CARGO_PROFILE_RELEASE_CODEGEN_UNITS="$CGU"; fi
+          echo "variant ${{ matrix.variant }}: opt=$CARGO_PROFILE_RELEASE_OPT_LEVEL lto=${CARGO_PROFILE_RELEASE_LTO:-default} panic=${CARGO_PROFILE_RELEASE_PANIC:-default} cgu=${CARGO_PROFILE_RELEASE_CODEGEN_UNITS:-default}"
+          cargo build --release -p kasheeda 2>&1 | tail -20
+          echo "== size"
+          stat -c '%s bytes  %n' target/release/kasheeda
+          size target/release/kasheeda
+          echo "== sections"
+          readelf -SW target/release/kasheeda | awk '$2 ~ /^\./ {print $2, $6, $7}' | sort -k3 -n -r | head -12
+
+  startup:
+    name: startup under xvfb
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk and add swap on the big volume
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift || true
+          sudo swapoff -a || true
+          sudo fallocate -l 8G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile
+          free -m; df -h /
+      - name: System libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libxkbcommon-dev libwayland-dev libxcb1-dev libgtk-3-dev libssl-dev pkg-config mesa-vulkan-drivers libvulkan1 fonts-noto-core
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+      - name: Build the program
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo build --release -p kasheeda 2>&1 | tail -20
+          ls -l target/release/kasheeda
+      - name: Time a launch
+        shell: bash
+        run: |
+          set -o pipefail
+          export KASHEEDA_STARTUP_TIMING=1
+          # A fresh profile folder each run: no saved window, no plugin cache.
+          export XDG_CONFIG_HOME="$PWD/.bench-config" XDG_DATA_HOME="$PWD/.bench-data"
+          for i in 1 2 3; do
+            echo "== launch $i"
+            xvfb-run -a -s "-screen 0 1440x900x24" timeout 45 ./target/release/kasheeda 2>&1 | grep -E "\[startup\]|panicked|error" | head -10 || true
+          done

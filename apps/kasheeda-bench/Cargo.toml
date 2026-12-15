@@ -1,0 +1,16 @@
+[package]
+name = "kasheeda-bench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+# KASHEEDA: phase-0 measurements (opening, editing, exporting, memory). A bench that prints a table
+# of numbers, not a test: it changes nothing and nothing depends on it.
+[[bin]]
+name = "kasheeda-bench"
+path = "src/main.rs"
+
+[dependencies]
+vectorcraft-engine = { path = "../../crates/engine" }
+serde_json.workspace = true
