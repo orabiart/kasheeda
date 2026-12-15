@@ -126,7 +126,7 @@ fn pathless_save_rejection_hides_document_folder() {
     st.imported_from = Some(own.clone());
     st.import_losses = vec!["hidden text".into()];
     let e = confine(roots.as_ref(), || s.execute("document.save", &json!({}))).unwrap_err().to_string();
-    assert!(e.starts_with("invalid parameters for `document.save`: doc.vectorcraft is the file this document was read from"), "{e}");
+    assert!(e.starts_with("invalid parameters for `document.save`: doc.ka is the file this document was read from"), "{e}");
     assert!(!e.contains(&hidden), "{e}");
     let e = confine(roots.as_ref(), || s.execute("document.save", &json!({"path": own}))).unwrap_err().to_string();
     assert!(e.contains(&format!("{own} is the file this document was read from")), "{e}");

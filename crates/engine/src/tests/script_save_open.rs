@@ -294,9 +294,9 @@ fn save_as_template_preserves_the_document_file_and_saved_state() {
         &format!(
             "Folder.userData; var d = app.documents.add(); d.saveAs(new File({dir} + '/drawing.svg'));\n\
              var original = d.fullName.fsName;\n\
-             d.saveAs(new File({dir} + '/clean.vctemplate')); vc.log([d.fullName.fsName === original, d.saved]);\n\
+             d.saveAs(new File({dir} + '/clean.katemp')); vc.log([d.fullName.fsName === original, d.saved]);\n\
              vc.run('shape.rectangle', {{x: 10, y: 10, width: 50, height: 20}});\n\
-             d.saveAs(new File({dir} + '/dirty.vctemplate')); vc.log([d.fullName.fsName === original, d.saved]);",
+             d.saveAs(new File({dir} + '/dirty.katemp')); vc.log([d.fullName.fsName === original, d.saved]);",
             dir = quoted(&dir),
         ),
     );

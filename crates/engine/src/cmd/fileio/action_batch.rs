@@ -1479,7 +1479,7 @@ mod tests {
             std::fs::create_dir_all(f).unwrap();
         }
         let mut s = with_data_sets(&["Alpha", "Beta"]);
-        let own = outside.join("doc.vectorcraft").to_string_lossy().into_owned();
+        let own = outside.join("doc.ka").to_string_lossy().into_owned();
         s.execute("document.save", &json!({"path": own})).unwrap();
         let roots = AutomationRoots::new(&[inside.as_path()], &[inside.as_path()]).unwrap();
         let root = crate::cmd::findfiles::plain(std::fs::canonicalize(&inside).unwrap()).display().to_string();
@@ -1491,7 +1491,7 @@ mod tests {
             for row in r["processed"].as_array().unwrap() {
                 let e = row["error"].as_str().unwrap_or_default();
                 let want =
-                    format!("action step 1 (`document.save`) failed: automation path rejected: outside the write root {root}: doc.vectorcraft");
+                    format!("action step 1 (`document.save`) failed: automation path rejected: outside the write root {root}: doc.ka");
                 assert_eq!(e, want, "{r}");
             }
             assert!(!r.to_string().contains(&hidden), "{r}");

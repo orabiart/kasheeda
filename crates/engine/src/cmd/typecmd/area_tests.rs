@@ -1780,23 +1780,23 @@ fn character_kashidas_default_on_and_round_trip_by_range() {
         NodeKind::Text(t) => t.runs.clone(),
         _ => panic!("text"),
     };
-    assert!(runs(&s)[0].style.kashidas);
+    assert!(runs(&s)[0].style.kas);
     let old = serde_json::to_value(&runs(&s)[0].style).unwrap();
     assert!(old.get("kashidas").is_none());
-    assert!(serde_json::from_value::<vectorcraft_doc::CharStyle>(old).unwrap().kashidas);
+    assert!(serde_json::from_value::<vectorcraft_doc::CharStyle>(old).unwrap().kas);
     s.execute("text.setRangeStyle", &json!({"id": id, "start": 4, "end": 6, "kashidas": false})).unwrap();
-    assert_eq!(runs(&s).iter().map(|r| r.style.kashidas).collect::<Vec<_>>(), [true, false, true]);
+    assert_eq!(runs(&s).iter().map(|r| r.style.kas).collect::<Vec<_>>(), [true, false, true]);
     let err = s.execute("text.setRangeStyle", &json!({"id": id, "kashidas": "off"})).unwrap_err().to_string();
     assert!(err.contains("kashidas"));
     s.execute("edit.undo", &json!({})).unwrap();
-    assert!(runs(&s).iter().all(|r| r.style.kashidas));
+    assert!(runs(&s).iter().all(|r| r.style.kas));
     s.execute("edit.redo", &json!({})).unwrap();
     let back = vectorcraft_format::load(&vectorcraft_format::save(&s.doc().unwrap().doc, false)).unwrap();
     let NodeKind::Text(t) = &back.node(NodeId(id)).unwrap().kind else { panic!("text") };
-    assert_eq!(t.runs.iter().map(|r| r.style.kashidas).collect::<Vec<_>>(), [true, false, true]);
+    assert_eq!(t.runs.iter().map(|r| r.style.kas).collect::<Vec<_>>(), [true, false, true]);
     s.execute("select.set", &json!({"ids": [id]})).unwrap();
     s.execute("text.setFormat", &json!({"kashidas": true})).unwrap();
-    assert!(runs(&s).iter().all(|r| r.style.kashidas));
+    assert!(runs(&s).iter().all(|r| r.style.kas));
     assert_eq!(super::super::textstyles::char_attrs(&runs(&s)[0].style)["kashidas"], true);
 }
 
