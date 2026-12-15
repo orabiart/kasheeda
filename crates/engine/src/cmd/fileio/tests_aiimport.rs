@@ -62,7 +62,7 @@ fn an_illustrator_eps_opens_with_its_layers() {
     assert_eq!((&r["format"], &r["warnings"]), (&json!("eps"), &json!([])), "{r}");
     check_sample(&s);
     // Saved as EPS and opened again, it comes back the same.
-    let eps = s.execute("document.exportEps", &json!({"postScriptAI": true})).unwrap();
+    let eps = s.execute("document.exportEps", &json!({})).unwrap();
     let bytes = vectorcraft_format::base64_decode(eps["dataBase64"].as_str().unwrap()).unwrap();
     let r = open(&mut s, "again.eps", &bytes, json!({"postScriptAI": true})).unwrap();
     assert_eq!(r["restored"], json!(true), "{r}");
@@ -559,7 +559,7 @@ fn swatch_library_documents_without_swatches_or_damaged_are_refused() {
         Ok(())
     })
     .unwrap();
-    let b64 = s.execute("document.serialize", &json!({"postScriptAI": true})).unwrap()["dataBase64"].as_str().unwrap().to_string();
+    let b64 = s.execute("document.serialize", &json!({})).unwrap()["dataBase64"].as_str().unwrap().to_string();
     let e = s.execute("swatch.library.load", &json!({"dataBase64": b64, "name": "Bare.vectorcraft"})).unwrap_err().to_string();
     assert!(e.contains("`Bare.vectorcraft` has no swatches of its own"), "{e}");
     let data = ai::editing_data(200.0, 100.0, &ai::layer("Art", &format!("0 0 0 1 k\n{}f\n", ai::rect(10.0, 50.0, 40.0, 90.0))));
@@ -568,7 +568,7 @@ fn swatch_library_documents_without_swatches_or_damaged_are_refused() {
     assert!(e.contains("`art.ai` has no swatches of its own"), "{e}");
     let damaged = json!({"data": "%PDF-1.4\n%damaged\n", "name": "damaged.ai"});
     assert!(s.execute("swatch.library.load", &damaged).is_err());
-    let list = s.execute("swatch.library.list", &json!({"postScriptAI": true})).unwrap();
+    let list = s.execute("swatch.library.list", &json!({})).unwrap();
     assert!(list["libraries"].as_array().unwrap().iter().all(|l| l["category"] != "loaded"), "{list}");
     // A library file without swatches still loads, as an empty library.
     let r = s.execute("swatch.library.load", &json!({"data": "GIMP Palette\nName: Empty\n#\n", "name": "Empty.gpl"})).unwrap();
@@ -802,7 +802,7 @@ const SQUARE_AND_TYPE: &str = "0 g 10 10 40 40 re f BT /F1 12 Tf 100 50 Td (Hi) 
 fn paste(s: &mut Session, file: &[u8], editing_data: bool) -> (Value, Vec<Node>) {
     let p = json!({"dataBase64": vectorcraft_format::base64_encode(file), "editingData": editing_data});
     let r = s.execute("clipboard.importPdf", &p).unwrap();
-    s.execute("edit.paste", &json!({"postScriptAI": true})).unwrap();
+    s.execute("edit.paste", &json!({})).unwrap();
     let st = s.doc().unwrap();
     (r, st.selection.in_paint_order(&st.doc).into_iter().filter_map(|id| st.doc.node(id).cloned()).collect())
 }
@@ -837,7 +837,7 @@ fn a_copied_ai_file_pastes_from_its_editing_data() {
     // The same editing data in an EPS: the same objects, the hidden layer's objects hidden.
     let eps = ai::eps(&ai::sample_data(), ai::page_ps());
     s.execute("clipboard.importEps", &json!({"dataBase64": vectorcraft_format::base64_encode(&eps)})).unwrap();
-    s.execute("edit.paste", &json!({"postScriptAI": true})).unwrap();
+    s.execute("edit.paste", &json!({})).unwrap();
     let st = s.doc().unwrap();
     let shown = |nodes: Vec<&Node>| nodes.iter().map(|n| (n.name.clone().unwrap_or_default(), n.visible)).collect::<Vec<_>>();
     assert_eq!(shown(st.selection.in_paint_order(&st.doc).into_iter().filter_map(|id| st.doc.node(id)).collect()), shown(pasted.iter().collect()));
@@ -866,7 +866,7 @@ fn a_copied_ai_file_pastes_from_its_editing_data() {
     for x in [10, 100] {
         other.execute("shape.rectangle", &json!({"x": x, "y": 10, "width": 40, "height": 40})).unwrap();
     }
-    other.execute("object.hide", &json!({"postScriptAI": true})).unwrap();
+    other.execute("object.hide", &json!({})).unwrap();
     let saved = other.execute("document.export", &json!({"format": "ai"})).unwrap();
     let saved = vectorcraft_format::base64_decode(saved["dataBase64"].as_str().unwrap()).unwrap();
     let (r, pasted) = paste(&mut s, &saved, true);
@@ -1080,7 +1080,7 @@ fn a_copied_file_whose_pdf_part_cant_be_read_pastes_from_its_editing_data() {
 #[test]
 fn a_file_whose_pdf_part_cant_be_read_places_from_its_editing_data() {
     let mut s = Session::new();
-    s.execute("file.new", &json!({"postScriptAI": true})).unwrap();
+    s.execute("file.new", &json!({})).unwrap();
     for (name, file) in refused_files(&compressed(&ai::sample_data()), ai::page_pdf()) {
         let data = vectorcraft_format::base64_encode(&file);
         let r = s.execute("file.place", &json!({"name": name, "dataBase64": data, "link": false})).unwrap();
@@ -1171,7 +1171,7 @@ fn an_ai_file_opens_its_variable_library() {
         json!(format!("the file's variable bindings weren't all read (bindings skipped: {n}): those objects aren't bound to their variables"))
     };
     let check = |s: &mut Session, bound: usize| {
-        let r = s.execute("variable.list", &json!({"postScriptAI": true})).unwrap();
+        let r = s.execute("variable.list", &json!({})).unwrap();
         assert_eq!(
             r,
             json!({"variables": [
@@ -1182,7 +1182,7 @@ fn an_ai_file_opens_its_variable_library() {
                 {"name": "v_unbound", "kind": "unknown", "bindings": 0},
             ], "locked": true, "sort": {"by": "none", "descending": false}})
         );
-        let r = s.execute("dataset.list", &json!({"postScriptAI": true})).unwrap();
+        let r = s.execute("dataset.list", &json!({})).unwrap();
         assert_eq!(r["active"], "ds_two", "{r}");
         let names: Vec<&str> = r["datasets"].as_array().unwrap().iter().map(|d| d["name"].as_str().unwrap()).collect();
         assert_eq!(names, ["ds_one", "ds_two", "ds_three"]);
@@ -1228,7 +1228,7 @@ fn an_ai_file_opens_its_variable_library() {
     let plain = ai::editing_data(200.0, 100.0, &ai::layer("Art", &square));
     let r = open(&mut s, "plain.ai", &ai::ai(&compressed(plain.as_bytes()), "1 0 0 rg 10 50 30 40 re f"), json!({"postScriptAI": true})).unwrap();
     assert!(notes(&r).is_empty(), "{r}");
-    assert_eq!(s.execute("variable.list", &json!({"postScriptAI": true})).unwrap()["variables"], json!([]));
+    assert_eq!(s.execute("variable.list", &json!({})).unwrap()["variables"], json!([]));
 }
 
 /// An Objects on Path group in a `.ai` file opens as one: its record names the group's children by
@@ -1299,12 +1299,12 @@ fn placeholder_files() -> [String; 3] {
 fn an_ai_file_saved_without_its_pdf_part_pastes_from_its_editing_data() {
     let [sample, damaged, plain] = placeholder_files();
     let mut s = Session::new();
-    s.execute("file.new", &json!({"postScriptAI": true})).unwrap();
+    s.execute("file.new", &json!({})).unwrap();
     // clipboard.importPdf (the PDF flavor's command) takes every object of both layers, as
     // document.open reads them.
     let r = s.execute("clipboard.importPdf", &json!({"dataBase64": sample})).unwrap();
     assert_eq!(r["count"], json!(7), "{r}");
-    s.execute("edit.paste", &json!({"postScriptAI": true})).unwrap();
+    s.execute("edit.paste", &json!({})).unwrap();
     let art = s.doc().unwrap().doc.layers[0].children().unwrap().clone();
     assert_eq!(names(&art), ["Pair", "Ring", "Window", "Shaded", "", "Sub", ""]);
     assert_eq!(art.iter().map(|n| n.visible).collect::<Vec<_>>(), [true, true, true, false, false, false, false], "the hidden layer's objects");
@@ -1323,7 +1323,7 @@ fn an_ai_file_saved_without_its_pdf_part_places_in_the_encoding_picked() {
     data.splice(at..at + 4, br"\273\241\260\255".iter().copied());
     let file = vectorcraft_format::base64_encode(&ai::ai(&compressed(&data), PLACEHOLDER));
     let mut s = Session::new();
-    s.execute("file.new", &json!({"postScriptAI": true})).unwrap();
+    s.execute("file.new", &json!({})).unwrap();
     let r = s.execute("file.place", &json!({"name": "art.ai", "dataBase64": file, "link": false, "legacyNameEncoding": "windows-949"})).unwrap();
     let placed = s.doc().unwrap().doc.layers[0].children().unwrap()[0].clone();
     assert_eq!(names(&placed.children().unwrap()[1..]), ["빨강", "Ring", "Window"], "{r}");
@@ -1333,7 +1333,7 @@ fn an_ai_file_saved_without_its_pdf_part_places_in_the_encoding_picked() {
 fn an_ai_file_saved_without_its_pdf_part_places_from_its_editing_data() {
     let [sample, damaged, plain] = placeholder_files();
     let mut s = Session::new();
-    s.execute("file.new", &json!({"postScriptAI": true})).unwrap();
+    s.execute("file.new", &json!({})).unwrap();
     // The place takes the art of the layers that show on the artboard and clips it to the artboard.
     let r = s.execute("file.place", &json!({"name": "art.ai", "dataBase64": sample, "link": false})).unwrap();
     assert_eq!((r["width"].as_f64(), r["height"].as_f64()), (Some(200.0), Some(100.0)), "{r}");
@@ -1491,7 +1491,7 @@ fn an_ai_file_whose_pdf_part_is_only_text_opens_from_it_when_its_editing_data_ca
     let e = open(&mut s, "text.ai", &ai::ai(unreadable, TEXT_ART), json!({"editingData": false})).unwrap_err().to_string();
     assert!(e.contains("placeholder"), "{e}");
     // Placed, it is read as its page too.
-    let r = s.execute("file.new", &json!({"postScriptAI": true})).and_then(|_| {
+    let r = s.execute("file.new", &json!({})).and_then(|_| {
         let data = vectorcraft_format::base64_encode(&ai::ai_with(unreadable, TEXT_ART, "/ArtBox [0 0 200 100]"));
         s.execute("file.place", &json!({"name": "text.ai", "dataBase64": data, "link": false}))
     });
@@ -1705,7 +1705,7 @@ fn outlined_threaded_type_of_the_editing_data_shows_the_text_of_every_frame() {
         s.execute("text.create", &json!({"x": 10, "y": 10, "text": story, "area": {"width": 150, "height": 60}})).unwrap()["id"].as_u64().unwrap();
     let b = s.execute("shape.rectangle", &json!({"x": 200, "y": 10, "width": 150, "height": 200})).unwrap()["id"].as_u64().unwrap();
     s.execute("select.set", &json!({"ids": [a, b]})).unwrap();
-    s.execute("text.thread.create", &json!({"postScriptAI": true})).unwrap();
+    s.execute("text.thread.create", &json!({})).unwrap();
     // As the editing data gives it: the first frame holds the story, the second nothing yet.
     let mut doc = s.doc().unwrap().doc.as_ref().clone();
     let runs = |id: u64| match &doc.node(NodeId(id)).unwrap().kind {
@@ -1795,7 +1795,7 @@ fn fit_to_artwork_bounds_leaves_out_the_hidden_art_and_guides_the_editing_data_h
     let kids = layer.children().unwrap();
     assert_eq!(kids.len(), 3, "{r}");
     assert!(!kids[1].visible && matches!(kids[2].kind, NodeKind::Path { guide: true, .. }));
-    s.execute("artboard.fitToArt", &json!({"postScriptAI": true})).unwrap();
+    s.execute("artboard.fitToArt", &json!({})).unwrap();
     // The square, 50 to 90 down the 100-point page.
     assert_eq!(s.doc().unwrap().doc.artboards[0].rect, vectorcraft_geom::Rect::new(10.0, 50.0, 50.0, 90.0));
 }
