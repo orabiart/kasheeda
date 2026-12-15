@@ -32,7 +32,7 @@
 	Preferences	التفضيلات
 	Preferences…	التفضيلات…
 	Layers	الطبقات
-	Stroke	الحدود
+	Stroke	حد
 	Fill	التعبئة
 	Color	اللون
 	Width	العرض
@@ -410,7 +410,7 @@
 	Options…	خيارات…
 	Other Layers	طبقات أخرى
 	Other…	أخرى…
-	Outline Stroke	تحويل الحدود إلى مسار
+	Outline Stroke	تحويل الحد إلى مسار
 	Overprint Black…	طبع أسود فوقي…
 	Overprint Preview	معاينة الطبع الفوقي
 	PDF Presets…	إعدادات PDF المسبقة…
@@ -508,8 +508,8 @@
 	Start Global Edit	بدء التحرير العام
 	Step and Repeat…	تكرار متدرج…
 	Stray Points	نقاط شاردة
-	Stroke Color	لون الحدود
-	Stroke Weight	سُمك الحدود
+	Stroke Color	لون الحد
+	Stroke Weight	سُمك الحد
 	Swatch Libraries	مكتبات عينات الألوان
 	Symbol Instance	نسخة رمز
 	Symbol Libraries	مكتبات الرموز
@@ -533,7 +533,7 @@
 	Trim View	عرض القص
 	Two Point Perspective	منظور بنقطتين
 	Type Orientation	اتجاه النص
-	Type on a Path	نص على مسار
+	Type on a Path	النص على مسار
 	Type on a Path Options…	خيارات النص على مسار…
 	UPPERCASE	أحرف كبيرة
 	Unselected Artwork	عمل فني غير محدد
@@ -589,7 +589,7 @@
 	No document open	لا يوجد مستند مفتوح
 	Offset Path	إزاحة المسار
 	Open a document to see its properties.	افتح مستندًا لعرض خصائصه.
-	Pathfinder	دمج المسارات
+	Pathfinder	عمليات الأشكال
 	Quick Actions	إجراءات سريعة
 	Recolor	إعادة تلوين
 	Remove Background	إزالة الخلفية
@@ -675,7 +675,7 @@
 	Delete Fill	حذف التعبئة
 	Delete Items	حذف العناصر
 	Delete Selected Item	حذف العنصر المحدد
-	Delete Stroke	حذف الحدود
+	Delete Stroke	حذف الحد
 	Double-click to edit	انقر نقرًا مزدوجًا للتحرير
 	Double-click to edit the characters' paint	نقر مزدوج لتحرير طلاء الأحرف
 	Double-click to target the contents	نقر مزدوج لاستهداف المحتويات
@@ -685,11 +685,11 @@
 	Duplicate Item	تكرار العنصر
 	Duplicate Items	تكرار العناصر
 	Duplicate Selected Item	تكرار العنصر المحدد
-	Duplicate Stroke	تكرار الحدود
+	Duplicate Stroke	تكرار الحد
 	Fill:	التعبئة:
 	Hide Effect	إخفاء التأثير
 	Hide Fill	إخفاء التعبئة
-	Hide Stroke	إخفاء الحدود
+	Hide Stroke	إخفاء الحد
 	Hide Thumbnail	إخفاء المصغرة
 	Mixed	مختلط
 	Mixed Appearances	مظاهر مختلطة
@@ -702,9 +702,9 @@
 	Remove Item	إزالة العنصر
 	Show Effect	إظهار التأثير
 	Show Fill	إظهار التعبئة
-	Show Stroke	إظهار الحدود
+	Show Stroke	إظهار الحد
 	Show Thumbnail	إظهار المصغرة
-	Stroke:	الحدود:
+	Stroke:	حد:
 	{row} swatch	عينة {row}
 	Add to Profiles…	إضافة إلى ملفات العرض…
 	Arrowheads	رؤوس الأسهم
@@ -718,10 +718,10 @@
 	Reset Profiles	إعادة ضبط ملفات العرض
 	Show Options	إظهار الخيارات
 	Start arrowhead	رأس السهم الابتدائي
-	Stroke Options	خيارات الحدود
-	Stroke options	خيارات الحدود
+	Stroke Options	خيارات الحد
+	Stroke options	خيارات الحد
 	Swap start and end arrowheads	تبديل رأسَي السهم
-	The stroke's brush keeps its own size, so a width profile does not change it. Remove the brush to use a profile.	فرشاة الحدود تحتفظ بحجمها، فملف العرض لا يغيّره. أزل الفرشاة لاستخدام ملف عرض.
+	The stroke's brush keeps its own size, so a width profile does not change it. Remove the brush to use a profile.	فرشاة الحد تحتفظ بحجمها، فملف العرض لا يغيّره. أزل الفرشاة لاستخدام ملف عرض.
 	Variable Width Profile	ملف عرض متغير السماكة
 	Weight	السُمك
 	Delete Swatch	حذف العينة
@@ -781,7 +781,7 @@
 	Advanced Options	خيارات متقدمة
 	Align New Objects to Pixel Grid	محاذاة الكائنات الجديدة لشبكة البكسل
 	Artboard Layout	تخطيط لوحات العمل
-	Bleed	الخروج عن القص
+	Bleed	هامش القص
 	Change to Right-to-Left Layout	التحويل إلى تخطيط من اليمين لليسار
 	Color Mode	وضع الألوان
 	Columns	الأعمدة
@@ -795,7 +795,7 @@
 	The profile's file is a link or a folder, so new documents get the default settings	ملف التعريف رابط أو مجلد، لذا تأخذ المستندات الجديدة الإعدادات الافتراضية
 	There is no window to show New Document in.	لا توجد نافذة لعرض «مستند جديد» فيها.
 	Assign Profile	تعيين ملف تعريف
-	Bleed:	الخروج عن القص:
+	Bleed:	هامش القص:
 	CMYK:	CMYK:
 	Color Mode:	وضع الألوان:
 	Discard White Overprint in Output	تجاهل الطبع الأبيض الفوقي في المخرجات
@@ -942,7 +942,7 @@
 	Tool Options	خيارات الأداة
 	Object Options	خيارات الكائن
 	Image Options	خيارات الصورة
-	Fill and Stroke	التعبئة والحدود
+	Fill and Stroke	التعبئة والحد
 	Vertical Alignment	المحاذاة الرأسية
 	Align and Distribute	المحاذاة والتوزيع
 	Artboard Options	خيارات لوحة العمل
@@ -1116,7 +1116,7 @@
 	Fully Enclosed	مغلق تمامًا
 	Touching	ملامس
 	Character Alternates	بدائل الحروف
-	Show all alternates in the Glyphs panel	إظهار كل البدائل في لوحة الحروف
+	Show all alternates in the Glyphs panel	إظهار كل البدائل في لوحة رموز الخط
 	Artwork	العمل الفني
 	Canvas	اللوحة
 	A linked color swatch can only be applied in its own document.	عينة اللون المرتبطة تُطبَّق في مستندها فقط.
@@ -1229,9 +1229,9 @@
 	Draw	رسم
 	Lines	أسطر
 	Edit Gradient	تحرير التدرج
-	Gradient within stroke	تدرج داخل الحدود
-	Gradient along stroke	تدرج بطول الحدود
-	Gradient across stroke	تدرج بعرض الحدود
+	Gradient within stroke	تدرج داخل الحد
+	Gradient along stroke	تدرج بطول الحد
+	Gradient across stroke	تدرج بعرض الحد
 	Reverse Gradient	عكس التدرج
 	Dither	تنقيط
 	Fine noise hides banding in the gradient fill	الضجيج الدقيق يخفي التدرج الشريطي في تعبئة التدرج
@@ -1581,7 +1581,7 @@
 	Double-click to replace	انقر نقرًا مزدوجًا للاستبدال
 	Figures	الأرقام
 	Fractions	الكسور
-	Glyphs	الحروف
+	Glyphs	رموز الخط وحروفه الخاصة
 	Insert Glyph	إدراج حرف
 	Inserted {base} (U+{code}) instead of a presentation form: the font joins it to its neighbors by position.	أُدرج {base} (U+{code}) بدلًا من الشكل العرضي: الخط يصله بجيرانه حسب موضعه.
 	Ligatures	الوصلات
@@ -1718,7 +1718,7 @@
 	YakumonoHankaku	YakumonoHankaku
 	YakumonoZenkaku	YakumonoZenkaku
 	Expand Compound Shape	وسّع الشكل المركّب
-	Pathfinders:	أدوات دمج المسارات:
+	Pathfinders:	أدوات عمليات الأشكال:
 	Select two or more objects, or a group	حدد كائنين أو أكثر، أو مجموعة
 	Shape Modes:	أنماط الأشكال:
 	Trap…	المصيدة…
@@ -2210,7 +2210,7 @@
 	Artboard {number}	لوحة العمل {number}
 	Auto-Rotate (turn the paper to each artboard)	تدوير تلقائي (أدر الورق مع كل لوحة عمل)
 	Automatic flatness	تسوية تلقائية
-	Bleeds	الخروج عن القص
+	Bleeds	هوامش القص
 	Bottom:	أسفل:
 	CMYK colours print with their own values; off, they go through the colour settings too.	ألوان CMYK تُطبع بقيمها الخاصة؛ وعند الإيقاف تمر عبر إعدادات الألوان أيضًا.
 	Can't print these settings: see the Summary	تعذّرت طباعة هذه الإعدادات: انظر الملخص
@@ -2423,7 +2423,7 @@
 	Full Document	المستند كله
 	Grid View	عرض شبكي
 	Include Artboard Fill	ضمّن تعبئة لوحة العمل
-	Include Bleed	ضمّن الخروج عن القص
+	Include Bleed	ضمّن هامش القص
 	List View	عرض قائمة
 	Multiple Files	ملفات متعددة
 	Open Location after Export	افتح الموقع بعد التصدير
@@ -3087,7 +3087,7 @@
 	Cove	تجويف
 	No Shading	بلا تظليل
 	Ogee	قوس متعرج
-	Pathfinder Options	خيارات دمج المسارات
+	Pathfinder Options	خيارات عمليات الأشكال
 	Plastic	بلاستيكي
 	Step	درجة
 	Justify all lines	اضبط كل الأسطر
@@ -4595,7 +4595,7 @@ anchor	Points:	النقاط:
 	Patchwork…	ترقيع…
 	Path Eraser	ممحاة المسار
 	Path Eraser Tool	أداة ممحاة المسار
-	Pathfinder Options…	خيارات دمج المسارات…
+	Pathfinder Options…	خيارات عمليات الأشكال…
 	Pattern Borders	حدود الأنماط
 	Pattern Editing	تحرير الأنماط
 	Perspective Grid Preset	إعداد شبكة المنظور المسبق
@@ -4747,7 +4747,7 @@ anchor	Points:	النقاط:
 	Render Threads (-1 = Automatic)	خيوط التصيير (-1 = تلقائي)
 	Reorder	أعد الترتيب
 	Reorder Appearance Item	أعد ترتيب عنصر المظهر
-	Repeat Pathfinder	كرّر دمج المسارات
+	Repeat Pathfinder	كرّر عمليات الأشكال
 	Replace Brush Art	استبدل رسم الفرشاة
 	Replace Font	استبدل الخط
 	Replace Image	استبدل الصورة
@@ -5146,7 +5146,7 @@ anchor	Points:	النقاط:
 	Width Point Edit…	تحرير نقطة العرض…
 	Width Profile	ملف العرض التعريفي
 	Width Profiles	ملفات العرض التعريفية
-	Width Tool	أداة العرض
+	Width Tool	تغيير سُمك الحد عند نقاط
 	Wrinkle Tool	أداة التجاعيد
 	XML ID	معرّف XML
 	Zig Zag…	تمويج متعرّج…
@@ -5639,7 +5639,7 @@ swatch	[Registration]	[تسجيل]
 @msg	One path lies inside the other, so they have no internal tangents	يقع أحد المسارين داخل الآخر، لذا لا يوجد بينهما مماسات داخلية
 @msg	Only Image Trace can make a tracing	لا يمكن إنشاء تتبع إلا باستخدام ميزة "تتبع الصورة"
 @msg	Only linear dimensions are horizontal or vertical	الأبعاد الخطية فقط هي التي تكون أفقية أو رأسية
-@msg	Only the fill, stroke, opacity and blend of a path, compound path or type selected in a symbol instance can change	لا يمكن تغيير سوى خصائص التعبئة أو الحدود أو العتامة أو المزج للمسارات أو المسارات المركبة أو النصوص المحددة داخل نسخة من رمز
+@msg	Only the fill, stroke, opacity and blend of a path, compound path or type selected in a symbol instance can change	لا يمكن تغيير سوى خصائص التعبئة أو الحد أو العتامة أو المزج للمسارات أو المسارات المركبة أو النصوص المحددة داخل نسخة من رمز
 @msg	Only the person at the keyboard can allow a script's file access	لا يمكن السماح للنص البرمجي بالوصول إلى الملفات إلا من خلال الشخص الموجود أمام لوحة المفاتيح
 @msg	Only the person at the keyboard can approve installing a plug-in	لا يمكن الموافقة على تثبيت إضافة إلا من خلال الشخص الموجود أمام لوحة المفاتيح
 @msg	Only the person at the keyboard can print a script's print jobs	لا يمكن تنفيذ مهام الطباعة الخاصة بنص برمجي إلا من خلال الشخص الموجود أمام لوحة المفاتيح
@@ -6949,9 +6949,9 @@ swatch	[Registration]	[تسجيل]
 @msg	a string holds a control character	تحتوي السلسلة النصية على رمز تحكم
 @msg	a string holds an escape sequence JSON does not have	تحتوي السلسلة النصية على تسلسل هروب غير مدعوم في صيغة JSON
 @msg	a string is not closed	السلسلة النصية ليست مغلق
-@msg	a stroke has only `paint`, `width`, `join`, `cap` and `miterLimit`	يجب أن يكون الحدود واحداً من القيم التالية فقط: `paint`، و`width`، و`join`، و`cap`، و`miterLimit`
-@msg	a stroke has only `paint`, `width`, `join`, `cap`, `miterLimit`, `opacity`, `blend` and `effects`	يجب أن يكون الحدود واحداً من القيم التالية فقط: `paint`، و`width`، و`join`، و`cap`، و`miterLimit`، و`opacity`، و`blend`، و`effects`
-@msg	a stroke must be {{"paint", "width"?, "join"?, "cap"?, "miterLimit"?}}	يجب أن يكون الحدود ضمن المجموعة: {{"paint", "width"?, "join"?, "cap"?, "miterLimit"?}}
+@msg	a stroke has only `paint`, `width`, `join`, `cap` and `miterLimit`	يجب أن يكون الحد واحداً من القيم التالية فقط: `paint`، و`width`، و`join`، و`cap`، و`miterLimit`
+@msg	a stroke has only `paint`, `width`, `join`, `cap`, `miterLimit`, `opacity`, `blend` and `effects`	يجب أن يكون الحد واحداً من القيم التالية فقط: `paint`، و`width`، و`join`، و`cap`، و`miterLimit`، و`opacity`، و`blend`، و`effects`
+@msg	a stroke must be {{"paint", "width"?, "join"?, "cap"?, "miterLimit"?}}	يجب أن يكون الحد ضمن المجموعة: {{"paint", "width"?, "join"?, "cap"?, "miterLimit"?}}
 @msg	a style name must be a string	يجب أن يكون اسم النمط عبارة عن سلسلة نصية
 @msg	a style name must be at most {MAX_STYLE_NAME} characters	يجب ألا يتجاوز طول اسم النمط القيمة {MAX_STYLE_NAME} من حيث عدد الأحرف
 @msg	a style name must not be empty	يجب ألا يكون اسم النمط فارغاً
@@ -7289,7 +7289,7 @@ swatch	[Registration]	[تسجيل]
 @msg	changeLineWidths must not be negative	يجب ألا تكون قيمة changeLineWidths سالبة
 @msg	changeLineWidths other than 100 or the scale itself ({own}) is not available yet	استخدام قيمة changeLineWidths غير 100 أو غير قيمة المقياس نفسها ({own}) غير متاح حالياً
 @msg	changeLineWidths other than 100 with changePositions false is not available yet	استخدام قيمة changeLineWidths غير 100 مع ضبط changePositions على false غير متاح حالياً
-@msg	changeLineWidths would make the stroke weight more than 1000 points	ستؤدي قيمة changeLineWidths إلى جعل سمك الحدود أكبر من 1000 نقطة
+@msg	changeLineWidths would make the stroke weight more than 1000 points	ستؤدي قيمة changeLineWidths إلى جعل سُمك الحد أكبر من 1000 نقطة
 @msg	character dimensions cannot be represented with the source text transform	لا يمكن تمثيل أبعاد الأحرف باستخدام تحويل النص المصدري
 @msg	character dimensions cannot be represented with the target text transform	لا يمكن تمثيل أبعاد الأحرف باستخدام تحويل النص المستهدف
 @msg	check an artboard to export	يرجى تحديد لوحة عمل لتصديره
@@ -7630,7 +7630,7 @@ swatch	[Registration]	[تسجيل]
 @msg	give exactly one of `path` and `source`	اختر واحداً فقط من: `path`، أو `source`
 @msg	give exactly one of `path`, `data` and `dataBase64`	اختر واحداً فقط من: `path`، أو `data`، أو `dataBase64`
 @msg	give exactly one of `through` and `toward`	اختر واحداً فقط من: `through`، أو `toward`
-@msg	give fill, stroke, opacity and/or blend	حدد التعبئة، أو الحدود، أو العتامة، و/أو نمط المزج
+@msg	give fill, stroke, opacity and/or blend	حدد التعبئة، أو الحد، أو العتامة، و/أو نمط المزج
 @msg	give fonts: [{{name, parts}}…]	حدد الخطوط: [{{name, parts}}…]
 @msg	give formats or a preset, not both	حدد التنسيقات أو إعداداً مسبقاً - لا يمكن تحديد كليهما معاً
 @msg	give horizontal or vertical	حدد الاتجاه: أفقي أو عمودي
@@ -9078,8 +9078,8 @@ swatch	[Registration]	[تسجيل]
 @msg	the action “{_1}” has no included steps	الإجراء "{_1}" لا يتضمن أي خطوات
 @msg	the action “{_1}” sets the folder preference {_2}; delete that step to save the set	الإجراء "{_1}" يقوم بتعيين تفضيل المجلد "{_2}"؛ احذف هذه الخطوة لحفظ المجموعة
 @msg	the active document changed while the question was open; nothing was deleted	تغير المستند النشط أثناء فتح السؤال؛ لم يتم حذف أي شيء
-@msg	the active fill or stroke is drawn through an opacity mask: give `color`	يتم رسم التعبئة أو الحدود النشط من خلال قناع عتامة: راجع `color`
-@msg	the active fill or stroke is hidden: give `color`	التعبئة أو الحدود النشط مخفي: راجع `color`
+@msg	the active fill or stroke is drawn through an opacity mask: give `color`	يتم رسم التعبئة أو الحد النشط من خلال قناع عتامة: راجع `color`
+@msg	the active fill or stroke is hidden: give `color`	التعبئة أو الحد النشط مخفي: راجع `color`
 @msg	the active paint is not a gradient	عنصر الرسم النشط ليس تدرجاً لونياً
 @msg	the argument list is not an object	قائمة الوسائط ليست كائناً
 @msg	the array buffer is too large	المخزن المؤقت للمصفوفة كبير جداً
@@ -9467,7 +9467,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the selected objects' colors differ: give `color`	ألوان الكائنات المحددة مختلفة: حدد `color`
 @msg	the selected objects' colors differ: give `opacity` or `color`	ألوان الكائنات المحددة مختلفة: حدد `opacity` أو `color`
 @msg	the selected paths are painted with brushes of different types	المسارات المحددة مرسومة باستخدام فُرش من أنواع مختلفة
-@msg	the selected stroke's profile is already listed as {_1}	ملف تعريف الحدود المحدد مدرج بالفعل تحت الاسم {_1}
+@msg	the selected stroke's profile is already listed as {_1}	ملف تعريف الحد المحدد مدرج بالفعل تحت الاسم {_1}
 @msg	the selection does not fit the sheet	العناصر المحددة لا تتناسب مع مساحة الورقة
 @msg	the selection draws nothing	العناصر المحددة لا تشكل أي رسم
 @msg	the selection has more than {MAX_LISTED} objects	تحتوي التحديدات على أكثر من {MAX_LISTED} كائناً
@@ -9509,7 +9509,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the spine has no segments	المسار الرئيسي لا يحتوي على أي أجزاء
 @msg	the spot colour couldn't be added	تعذّرت إضافة اللون الموضعي
 @msg	the startup preset's name is too long	اسم الإعداد المسبق عند بدء التشغيل طويل جداً
-@msg	the stroke has no weight	الحدود ليس لها سمك
+@msg	the stroke has no weight	الحد ليس له سُمك
 @msg	the styles of a text range cannot be added or removed	لا يمكن إضافة أو إزالة أنماط من نطاق نصي معين
 @msg	the subpath has no ends to extend (it is closed or a single point)	المسار الفرعي لا يملك نهايات قابلة للتمديد (إما أنه مغلق أو يتكون من نقطة واحدة)
 @msg	the subpath is closed	المسار الفرعي مغلق
@@ -9997,7 +9997,7 @@ swatch	[Registration]	[تسجيل]
 @msg	{_1} is not a file	{_1} ليس ملفاً
 @msg	{_1} is not a folder: {e}	{_1} ليس مجلداً: {e}
 @msg	{_1} is not a language tag like nl or pt-br	{_1} ليس وسماً للغة (مثل nl أو pt-br)
-@msg	{_1} is not a raster effect; a fill or stroke takes raster effects only	{_1} ليس تأثيراً نقطياً؛ لا يقبل عنصر التعبئة أو الحدود سوى تأثيرات النقطية
+@msg	{_1} is not a raster effect; a fill or stroke takes raster effects only	{_1} ليس تأثيراً نقطياً؛ لا يقبل عنصر التعبئة أو الحد سوى تأثيرات النقطية
 @msg	{_1} is not a type object	{_1} ليس كائن نص
 @msg	{_1} is not the id of an input object	{_1} ليس مُعرِّفاً لكائن مُدخل
 @msg	{_1} is not type, an image or a symbol instance	{_1} ليس نصاً، ولا صورة، ولا نسخة من رمز
@@ -10149,7 +10149,7 @@ swatch	[Registration]	[تسجيل]
 @msg	{label} on a group needs paths, compound paths, type, groups, clipping groups, blends and symbol instances: release or expand its {what} first.	{label} المطبق على مجموعة يتطلب وجود مسارات، أو مسارات مركبة، أو نصوصاً، أو مجموعات، أو مجموعات قص، أو أشكالاً مدمجة، أو نسخاً من الرموز؛ لذا يجب أولاً تحرير أو توسيع عناصر {what} الموجودة ضمنها.
 @msg	{label} on a group takes at most {MAX_MEMBERS} objects	{label} المطبق على مجموعة يمكن أن يضم بحد أقصى {MAX_MEMBERS} من الكائنات
 @msg	{label} produced an empty result	{label} أنتج نتيجة فارغة
-@msg	{label} produced an empty result: a line or other open path encloses no area; to include it, apply Object › Path › Outline Stroke to it first	{label} أنتج نتيجة فارغة: الحدود أو أي مسار مفتوح آخر لا يحيط بأي مساحة؛ لتضمينه، قم أولاً بتطبيق الأمر "Object › Path › Outline Stroke" (كائن > مسار > تحويل الحدود إلى مسارات) عليه
+@msg	{label} produced an empty result: a line or other open path encloses no area; to include it, apply Object › Path › Outline Stroke to it first	{label} أنتج نتيجة فارغة: الخط أو أي مسار مفتوح آخر لا يحيط بأي مساحة؛ لتضمينه، قم أولاً بتطبيق الأمر "Object › Path › Outline Stroke" (كائن > مسار > تحويل الحد إلى مسارات) عليه
 @msg	{label} requires a group holding a shape with at least two anchors	{label} يتطلب وجود مجموعة تحتوي على شكل يضم نقطتي ربط على الأقل
 @msg	{label} requires a shape with at least two anchors	{label} يتطلب وجود شكل يضم نقطتي ربط على الأقل
 @msg	{label}: lost track of a shape's style	{label}: فُقدت معلومات نمط أحد الأشكال
