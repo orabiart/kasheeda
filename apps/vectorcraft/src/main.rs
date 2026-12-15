@@ -907,6 +907,11 @@ fn main() -> std::process::ExitCode {
                 // would install this program's own updater over the nightly build.
                 app.set_startup_update_check(!nightly);
                 load_prefs(&mut app, &settings);
+                // KASHEEDA: the picture of the floating cards is taken from this program running, so
+                // CI starts it on a page with a selected word (KASHEEDA_CARDS_DEMO=1).
+                if std::env::var_os("KASHEEDA_CARDS_DEMO").is_some() {
+                    cards_demo(&mut app);
+                }
                 safe_mode::after_start(&mut app, stopped);
                 // Loads started later (a preference change, the end of Safe Mode) are waited for,
                 // after the launch's own.
@@ -1115,6 +1120,21 @@ fn main() -> std::process::ExitCode {
             log::error!("Kasheeda stopped: {e}");
             std::process::ExitCode::FAILURE
         }
+    }
+}
+
+/// KASHEEDA: the document the floating-cards picture is taken of: a page with a word of Arabic
+/// type selected, so the Properties card stands beside it and the Layers and History cards sit at
+/// the canvas's bottom end. A selection is all the cards need, so a page whose type could not be
+/// made still shows them with a shape.
+fn cards_demo(app: &mut VectorcraftApp) {
+    let _ = app.run("file.new", serde_json::json!({ "width": 560, "height": 400 }));
+    let word = app.run("text.create", serde_json::json!({ "x": 90, "y": 150, "text": "كشيدة", "size": 110 }));
+    let id = word.ok().and_then(|v| v["id"].as_u64()).or_else(|| {
+        app.run("shape.rectangle", serde_json::json!({ "x": 90, "y": 150, "width": 300, "height": 120 })).ok().and_then(|v| v["id"].as_u64())
+    });
+    if let Some(id) = id {
+        let _ = app.run("select.set", serde_json::json!({ "ids": [id] }));
     }
 }
 

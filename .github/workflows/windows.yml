@@ -47,6 +47,8 @@ jobs:
         run: |
           $exe = "target/x86_64-pc-windows-msvc/release/kasheeda.exe"
           New-Item -ItemType Directory -Force -Path dist | Out-Null
+          # KASHEEDA: the picture shows the floating cards, so the page starts with a word selected.
+          $env:KASHEEDA_CARDS_DEMO = "1"
           $p = Start-Process -FilePath $exe -PassThru
           Start-Sleep -Seconds 25
           Add-Type -AssemblyName System.Windows.Forms,System.Drawing
