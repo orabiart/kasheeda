@@ -457,9 +457,10 @@ fn a_cmyk_swatch_keeps_its_space_through_a_save_and_open() {
     let mut app = app();
     let typed = Color::cmyk(0.15, 0.35, 0.05, 0.2);
     app.run("swatch.new", json!({"name": "Ink", "color": crate::panels::color_json(&typed), "keepModel": true})).unwrap();
-    let saved = vectorcraft_format::save(app.session.active().unwrap().doc(), false);
+    let saved = vectorcraft_format::save(&app.session.active().unwrap().doc, false);
     app.run("document.open", json!({"name": "ink.ka", "dataBase64": vectorcraft_format::base64_encode(&saved)})).unwrap();
-    let swatch = app.session.active().unwrap().doc.swatches.iter().find(|s| s.name == "Ink").expect("the swatch");
+    let doc = &app.session.active().unwrap().doc;
+    let swatch = doc.swatches.iter().find(|s| s.name == "Ink").expect("the swatch");
     assert_eq!(swatch.paint.color(), Some(typed), "the swatch keeps its CMYK numbers");
 }
 
@@ -471,7 +472,7 @@ fn a_mode_change_leaves_a_colour_that_is_already_in_that_model_alone() {
     let typed = Color::cmyk(0.12, 0.34, 0.56, 0.07);
     app.run("paint.setFill", json!({"color": crate::panels::color_json(&typed), "keepModel": true})).unwrap();
     let tgt = target_now(&app);
-    assert!(keeps_its_model(ColorPanelMode::Cmyk, &tgt), "a CMYK colour in CMYK mode keeps its numbers");
-    assert!(!keeps_its_model(ColorPanelMode::Rgb, &tgt), "picking RGB converts it");
+    assert!(keeps_its_model(ColorPanelMode::CmykSliders, &tgt), "a CMYK colour in CMYK mode keeps its numbers");
+    assert!(!keeps_its_model(ColorPanelMode::RgbSliders, &tgt), "picking RGB converts it");
     assert_eq!(tgt.color(), Some(typed));
 }
