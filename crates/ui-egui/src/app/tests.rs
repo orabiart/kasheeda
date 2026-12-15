@@ -131,7 +131,10 @@ fn arabic_word_window_shot() {
     frames(&mut fixture, 4);
     let count = vectorcraft_engine::inspect::document(&app.borrow().session).to_string().len();
     println!("document json bytes before {before} after {count}");
-    app.borrow_mut().run("shape.arabicWord", serde_json::json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "naskh", "size": 260, "x": 120, "y": 420})).unwrap();
+    let word = app
+        .borrow_mut()
+        .run("shape.arabicWord", serde_json::json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "naskh", "size": 260, "x": 120, "y": 420}))
+        .unwrap();
     app.borrow_mut().run("shape.arabicWord", serde_json::json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "thuluth", "size": 200, "x": 120, "y": 700})).unwrap();
     app.borrow_mut().run("select.none", serde_json::json!({})).unwrap();
     app.borrow_mut().run("window.panel.close", serde_json::json!({"panel": "arabicWord"})).unwrap();
@@ -147,6 +150,20 @@ fn arabic_word_window_shot() {
         println!("saved {}x{}", img.width(), img.height());
     }
     assert!(count > before, "Place Word added nothing");
+    // KASHEEDA: the floating cards, with the first word selected: the Properties card beside it and
+    // the Layers and History cards at the canvas's bottom end. Last, so the picture above is whole.
+    if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+        let id = word["id"].as_u64().expect("the placed word's id");
+        app.borrow_mut().run("select.set", serde_json::json!({ "ids": [id] })).unwrap();
+        frames(&mut fixture, 4);
+        let mut paint = fixture.take_paint().expect("paint");
+        let _render = crate::testing::render_lock();
+        let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/kasheeda-cards.png")).expect("save");
+        println!("saved cards {}x{}", img.width(), img.height());
+    }
 }
 
 /// Every dockable panel in an Arabic window: the runs each one paints that read English, so the catalog work follows

@@ -96,9 +96,9 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
             placed = Some(rect);
             pressed = press_inside(ui, rect);
             ui.set_width(CARD_W);
-            egui::ScrollArea::vertical().max_height(room).show(ui, |ui| {
-                crate::panels::properties::show(app, ui);
-            });
+            // The panel's own collections own their scrolling, so the card gives them a bounded
+            // body instead of a scroll area of its own.
+            ui.allocate_ui(vec2(CARD_W, room), |ui| crate::panels::properties::show(app, ui));
             notch(ui, rect, sel, flipped);
         });
     if let Some(rect) = placed {
