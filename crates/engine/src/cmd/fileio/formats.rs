@@ -670,6 +670,7 @@ const WORD_EXTS: &[&str] = &["docx", "doc"];
 /// Every extension File → Place reads: [`OPEN_EXTS`], [`TEXT_EXTS`], [`RTF_EXTS`],
 /// [`DOCX_EXTS`] and [`DOC_EXTS`].
 pub const PLACE_EXTS: &[&str] = &[
+    "ka",
     "vectorcraft",
     "drawcraft",
     "svg",

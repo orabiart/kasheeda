@@ -1359,7 +1359,11 @@ pub(crate) fn outline_strokes(d: &mut Document, brushes: &[vectorcraft_brush::Br
     }
     // One plain stroke on one plain path keeps the stroke it came from: the outline can go back to
     // it (`object.path.returnToStroke`), and the object knows which of the two its tools edit.
-    let record = match l.appearance.items.as_slice() {
+    // A fill that paints nothing (a line's look keeps one, saying it is not filled) does not stand
+    // between the outline and the stroke it came from.
+    let empty_fill = |i: &AppearanceItem| matches!(i, AppearanceItem::Fill(f) if !f.visible || f.paint.is_none());
+    let painted: Vec<&AppearanceItem> = l.appearance.items.iter().filter(|i| !empty_fill(i)).collect();
+    let record = match painted.as_slice() {
         [AppearanceItem::Stroke(st)] if st.effects.is_empty() && l.appearance.effects.is_empty() => Some(OutlinedStroke {
             source: path.clone(),
             rule,

@@ -169,7 +169,9 @@ fn opened_document_art(
     }
     // A Kasheeda document, or an EPS or PostScript file: the document our EPS files carry, else
     // what its PostScript draws.
-    let mut l = fileio::load(name, bytes)?;
+    // KASHEEDA: placing keeps reading a PostScript .ai as it did; only File › Open refuses one
+    // that has no PDF part, because that read is the slow one.
+    let mut l = fileio::load_with(name, bytes, &fileio::LoadOptions { postscript_ai: true, ..Default::default() })?;
     // Its linked images show their files; its placed documents stay as they are, unless their
     // stored bytes are lost, when resolving reads their files, which can place this one again.
     // A document already being read further up, or past [`MAX_NESTED_READS`] of them, has its links
