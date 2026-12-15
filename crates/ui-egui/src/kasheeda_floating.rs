@@ -88,7 +88,7 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
     let mut pressed = false;
     let mut placed = None;
     let _ = Popover::new(tl!("Properties"), Bind::given(true))
-        .overlay(|_| Overlay::floating().modeless().bounds(canvas).placed_at(at))
+        .overlay(|_| Overlay::floating().modeless().body_scroll(false).bounds(canvas).placed_at(at))
         .dismiss(Dismiss::new().outside(Outside::Keep))
         .escape(false)
         .show(ui, |ui, cx| {
@@ -140,7 +140,7 @@ fn card(
     let mut placed = None;
     let mut pressed = false;
     let _ = Popover::new(title, Bind::given(true))
-        .overlay(|_| Overlay::floating().modeless().bounds(canvas).placed_at(at).movable(true).drag_bounds(DragBounds::Inside))
+        .overlay(|_| Overlay::floating().modeless().body_scroll(false).bounds(canvas).placed_at(at).movable(true).drag_bounds(DragBounds::Inside))
         .dismiss(Dismiss::new().outside(Outside::Keep))
         .escape(false)
         .show(ui, |ui, cx| {
