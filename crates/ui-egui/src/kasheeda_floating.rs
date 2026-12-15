@@ -99,7 +99,10 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
     let least = canvas.min.y + EDGE;
     let most = (canvas.max.y - EDGE - 120.0).max(least);
     let y = sel.min.y.clamp(least, most);
-    let room = (canvas.max.y - EDGE - y).max(120.0);
+    // Over the bottom cards, the card stops above them so all three stay reachable; elsewhere it
+    // runs to the canvas's bottom edge.
+    let over = x < bottom_x(canvas) + BOTTOM_W && x + CARD_W > bottom_x(canvas);
+    let room = if over { (bottom_top(canvas) - GAP - y).max(160.0) } else { (canvas.max.y - EDGE - y).max(120.0) };
     let id = Id::new("kasheeda-properties-card");
     let pressed = ui.input(|i| i.pointer.any_pressed() && i.pointer.interact_pos().is_some());
     let mut card = None;
@@ -124,11 +127,23 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
     }
 }
 
+/// The bottom cards' left edge: their home corner at the canvas's bottom end.
+fn bottom_x(canvas: Rect) -> f32 {
+    (canvas.max.x - EDGE - BOTTOM_W).max(canvas.min.x + EDGE)
+}
+
+/// The top edge of the upper bottom card (Layers), which the Properties card stops above when it
+/// stands over them.
+fn bottom_top(canvas: Rect) -> f32 {
+    let history_y = (canvas.max.y - EDGE - HISTORY_H).max(canvas.min.y + EDGE);
+    (history_y - BETWEEN - LAYERS_H).max(canvas.min.y + EDGE)
+}
+
 /// The Layers and History cards, stacked at the canvas's bottom end.
 fn bottom(app: &mut VectorcraftApp, ui: &mut Ui, canvas: Rect) {
-    let x = (canvas.max.x - EDGE - BOTTOM_W).max(canvas.min.x + EDGE);
+    let x = bottom_x(canvas);
     let history_at = pos2(x, (canvas.max.y - EDGE - HISTORY_H).max(canvas.min.y + EDGE));
-    let layers_at = pos2(x, (history_at.y - BETWEEN - LAYERS_H).max(canvas.min.y + EDGE));
+    let layers_at = pos2(x, bottom_top(canvas));
     card(app, ui, canvas, Card::Layers, tl!("Layers"), layers_at, vec2(BOTTOM_W, LAYERS_H), crate::panels::layers::show);
     card(app, ui, canvas, Card::History, tl!("History"), history_at, vec2(BOTTOM_W, HISTORY_H), crate::panels::history::show);
 }
