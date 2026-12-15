@@ -13,15 +13,11 @@
 ## الملفات والصيغ
 
 - الملف الأصلي: `.ka` (JSON موثّق)، والقالب: `.katemp`.
-- تُفتح أيضاً ملفات `.vectorcraft` و`.kashida` و`.drawcraft` القديمة، وكذلك SVG وPDF وAI/EPS وDXF والصور النقطية.
+- تُفتح أيضاً ملفات الإصدارات السابقة من كشيدة، وكذلك SVG وPDF وAI/EPS وDXF والصور النقطية.
 
 ## البناء
 
-مستودع Rust متعدد الحِزم. تفاصيل الأدوات والاختبارات في [`docs/development.md`](docs/development.md).
-
-```sh
-cargo run --release -p vectorcraft        # التطبيق المكتبي
-```
+مستودع Rust متعدد الحِزم؛ أوامر البناء والاختبارات وتشغيل الأدوات في [`docs/development.md`](docs/development.md).
 
 ## الترخيص والاعتمادات
 
@@ -35,5 +31,5 @@ An Arabic-first vector illustration app: paths, shapes and type, colour managed 
 
 **Download (Windows x64):** https://github.com/orabiart/kasheeda/releases/tag/v0.1.2-arabic
 
-- Native documents use `.ka`, templates `.katemp`; legacy `.vectorcraft`, `.kashida` and `.drawcraft` files open too, as do SVG, PDF, AI/EPS, DXF and common raster images.
+- Native documents use `.ka`, templates `.katemp`; files from earlier releases open too, as do SVG, PDF, AI/EPS, DXF and common raster images.
 - Built on the open-source `craft-libs` framework (MIT or Apache-2.0); Kasheeda's changes are listed in `vendor/craft-libs/KASHEEDA-PATCHES.md`, and the original notices are kept in [`NOTICE`](NOTICE).
