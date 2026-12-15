@@ -161,6 +161,10 @@ struct Body {
 /// background got a press this pass, which asks for a pane's window to become the current one.
 pub(crate) fn show_document(app: &mut VectorcraftApp, ui: &mut Ui, win: Win, kind: BodyKind) -> bool {
     let area = ui.available_rect_before_wrap();
+    // KASHEEDA: Escape closes the floating card the pointer last pressed, and reaches nothing else.
+    if kind == BodyKind::Live {
+        crate::kasheeda_floating::escape(app, ui.ctx());
+    }
     let presenting = app.ui.screen_mode == 3;
     let scaling = app.ui_scaling();
     let target = view_target(app, win);
@@ -315,6 +319,8 @@ pub(crate) fn show_document(app: &mut VectorcraftApp, ui: &mut Ui, win: Win, kin
     if kind == BodyKind::Pane || presenting {
         return pressed;
     }
+    // KASHEEDA: the comp's floating cards over the canvas.
+    crate::kasheeda_floating::show(app, ui, &view_now, area);
     if let Some(space) = output.space.as_ref() {
         context_menu::show(app, ui, space, &output.response, request);
     }

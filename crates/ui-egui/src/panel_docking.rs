@@ -158,6 +158,9 @@ pub(crate) fn default_workspace(fronts: &[&str]) -> Workspace<String> {
     builtin_workspace(fronts, 2)
 }
 
+/// KASHEEDA: the panels the comp shows as floating cards rather than a dock column.
+const CARDED: [&str; 3] = ["properties", "layers", "libraries"];
+
 /// [`default_workspace`] with the Tools panel laying its tools out in `tools_steps` columns, as a
 /// built-in workspace defines it.
 pub(crate) fn builtin_workspace(fronts: &[&str], tools_steps: u16) -> Workspace<String> {
@@ -168,7 +171,9 @@ pub(crate) fn builtin_workspace(fronts: &[&str], tools_steps: u16) -> Workspace<
         let active = fresh.iter().position(|p| fronts.contains(&p.as_str())).unwrap_or(0);
         (!fresh.is_empty()).then(|| Group::new(fresh, active))
     };
-    let main: Vec<&str> = DockTab::ALL.iter().map(|tab| tab.info().0).collect();
+    // KASHEEDA: the comp shows Properties, Layers and Libraries as floating cards over the canvas
+    // (crate::kasheeda_floating), not as a column beside it; they open from the Window menu still.
+    let main: Vec<&str> = DockTab::ALL.iter().map(|tab| tab.info().0).filter(|id| !CARDED.contains(id)).collect();
     let mut columns: Vec<Column<String>> = group(main.as_slice()).into_iter().map(|g| Column::new(vec![g])).collect();
     let icons: Vec<Group<String>> = ICON_PANEL_GROUPS.iter().filter_map(|row| group(row)).collect();
     if !icons.is_empty() {
