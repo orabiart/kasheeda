@@ -63,7 +63,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119
 ## This repository
 <!-- craft-agents:end -->
 
-VectorCraft is an open-source, Rust-native vector illustration app (Illustrator-class) for macOS, Windows, Linux and the web (WASM). It was named DrawCraft until 2026-10-01: old `.drawcraft` files and `"format": "drawcraft"` headers still open (`vectorcraft_format::LEGACY_EXTENSION`) and preferences migrate from the old config folder.
+Kasheeda is an open-source, Rust-native vector illustration app (Illustrator-class) for macOS, Windows, Linux and the web (WASM). It was named DrawCraft until 2026-10-01: old `.drawcraft` files and `"format": "drawcraft"` headers still open (`vectorcraft_format::LEGACY_EXTENSION`) and preferences migrate from the old config folder.
 
 ### Layout
 - `crates/*`: engine, tools, format, svg, pdf, text, theme, mcp and the egui frontend `crates/ui-egui`; `apps/{vectorcraft, vectorcraft-cli, vectorcraft-web}`; `xtask`. `cargo xtask layers` enforces the layering: nothing below L6 depends on egui, eframe, winit or rfd.

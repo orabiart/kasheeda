@@ -1,4 +1,4 @@
-# Hosting VectorCraft for the web
+# Hosting Kasheeda for the web
 
 `vectorcraft-web-<version>.zip` (from the GitHub release, or `packaging/web/package.sh`) holds a
 static site in `vectorcraft-web-<version>/`:
@@ -54,7 +54,7 @@ files need revalidation.
     files blocks these requests, and neither the app nor the plug-in worker starts.
 - **HTTPS:** WebGPU (and the clipboard) only work in a secure context, which means `https://`
   or `http://localhost`. Over plain HTTP elsewhere, the app falls back to WebGL2.
-- **No special isolation headers:** VectorCraft doesn't use `SharedArrayBuffer`, so it doesn't
+- **No special isolation headers:** Kasheeda doesn't use `SharedArrayBuffer`, so it doesn't
   need `Cross-Origin-Opener-Policy` or `Cross-Origin-Embedder-Policy`. If your site already sends
   COEP `require-corp`, also send `Cross-Origin-Resource-Policy: same-origin` (or `cross-origin`
   when the files live on a CDN) on the app's files.
@@ -86,7 +86,7 @@ The wasm is built with WebAssembly SIMD (`-C target-feature=+simd128`, `.cargo/c
 
 Source: caniuse `wasm-simd` and the WebAssembly feature table (webassembly.org/features). An older
 browser can't compile the module. There is no fallback build and no message: the page stays on
-"Loading VectorCraft..." and the console shows a WebAssembly compile error. The app also needs
+"Loading Kasheeda..." and the console shows a WebAssembly compile error. The app also needs
 WebGPU or WebGL2 (see "Renderer selection" below). If you must serve older browsers, put a
 version check in front of the app on your own page.
 
@@ -108,7 +108,7 @@ the other families load in the background and appear in the font menus as they a
 ```html
 <iframe
   src="https://example.com/vectorcraft/"
-  title="VectorCraft vector illustration app"
+  title="Kasheeda vector illustration app"
   style="width: 100%; height: 720px; border: 0;"
   allow="fullscreen; clipboard-read; clipboard-write"
   allowfullscreen>
@@ -128,7 +128,7 @@ the other families load in the background and appear in the font menus as they a
 
 ## Renderer selection and fallback flags
 
-VectorCraft renders with wgpu. It uses **WebGPU** when the browser has it and falls back to
+Kasheeda renders with wgpu. It uses **WebGPU** when the browser has it and falls back to
 **WebGL2** on its own. URL query flags override this, and they work on the iframe `src` too:
 
 | Flag | Effect |

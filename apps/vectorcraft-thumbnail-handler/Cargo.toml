@@ -1,6 +1,6 @@
 [package]
 name = "vectorcraft-thumbnail-handler"
-description = "Windows Explorer thumbnail handler for VectorCraft documents and templates"
+description = "Windows Explorer thumbnail handler for Kasheeda documents and templates"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

@@ -1,6 +1,6 @@
 [package]
 name = "vectorcraft-plugins"
-description = "Sandboxed plug-ins for VectorCraft: a resource-limited wasmi host for object filters and live effects, and JavaScript object filters"
+description = "Sandboxed plug-ins for Kasheeda: a resource-limited wasmi host for object filters and live effects, and JavaScript object filters"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

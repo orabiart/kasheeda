@@ -51,7 +51,7 @@ switch between `release` and `nightly-signer`, so the switch happens before the 
 
 **Registry admission.** The signer requires the protected policy's `platforms` map to equal the
 run app's admitted targets in craft-common-actions' `nightly-apps.json`, and it refuses rather
-than sign a subset. VectorCraft's row admits `linux-x86_64`, `windows-x86_64` and `macos-aarch64`, with
+than sign a subset. Kasheeda's row admits `linux-x86_64`, `windows-x86_64` and `macos-aarch64`, with
 each target's entrypoint and asset pattern, since craft-common-actions #370 (in the pin).
 
 **Manual actors.** `bflatastic`, `dylanmtaylor`, `echelon`, `FredApps` and `skylartaylor`, in the
@@ -88,7 +88,7 @@ this policy. Candidates whose CI ran five shards should be signed before that ad
 ## Ownership and interface
 
 - `.github/workflows/nightly.yml`: default-main registration of the unsigned producer, named
-  `VectorCraft unsigned nightly`, enabled for manual dispatch by `manual-actors`; no signing secrets
+  `Kasheeda unsigned nightly`, enabled for manual dispatch by `manual-actors`; no signing secrets
   may be passed or inherited.
 - `.github/workflows/nightly-sign.yml`: top-level registration on `nightly-signer`, enabled for manual dispatch,
   and only ever fast-forwards to reviewed main commits. It rejects wrong repository/event/actual branch,
@@ -160,8 +160,8 @@ to cargo. A nightly build without that identity refuses to build.
 
 The executable answers `--version`, `-V` and the Launcher's `--launch-profile nightly-v1
 --profile-root <abs> --version` before root validation, logging, IPC or any window, with exactly
-`VectorCraft <version> (nightly-v1)`. A nightly without a profile is refused (exit 2) with the
-message to open VectorCraft Nightly from ArtCraft Launcher; a stable build refuses the profile. That
+`Kasheeda <version> (nightly-v1)`. A nightly without a profile is refused (exit 2) with the
+message to open Kasheeda Nightly from ArtCraft Launcher; a stable build refuses the profile. That
 refusal goes to standard error, which a Launcher launch records: a release build has no console, so
 a Nightly started outside the Launcher exits 2 without a dialog. A native message box would need a
 new dependency (the workspace denies `unsafe_code`, and a cross-platform dialog crate would change
