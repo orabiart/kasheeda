@@ -14,7 +14,7 @@
 use craft::behavior::CanvasView;
 use craft::ui::runtime::env::Env;
 use craft::ui::style::StyleCx;
-use egui::{Align, Area, Color32, CornerRadius, Frame, Id, Layout, Margin, Order, Pos2, Rect, Sense, Shadow, Stroke, Ui, Vec2, pos2, vec2};
+use egui::{Area, Color32, CornerRadius, Frame, Id, Margin, Order, Pos2, Rect, Sense, Shadow, Stroke, Ui, Vec2, pos2, vec2};
 use vectorcraft_geom::Rect as DocRect;
 
 use crate::VectorcraftApp;
@@ -103,7 +103,7 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
     let id = Id::new("kasheeda-properties-card");
     let pressed = ui.input(|i| i.pointer.any_pressed() && i.pointer.interact_pos().is_some());
     let mut card = None;
-    Area::new(id).order(Order::Middle).fixed_pos(pos2(x, y)).show(ui.ctx(), |ui| {
+    Area::new(id).order(Order::Middle).fade_in(false).fixed_pos(pos2(x, y)).show(ui.ctx(), |ui| {
         let shown = frame(ui)
             .show(ui, |ui| {
                 ui.set_width(CARD_W);
@@ -156,7 +156,7 @@ fn card(
     let mut close = false;
     let mut fold = None;
     let mut rect = None;
-    Area::new(id).order(Order::Middle).fixed_pos(at).show(ui.ctx(), |ui| {
+    Area::new(id).order(Order::Middle).fade_in(false).fixed_pos(at).show(ui.ctx(), |ui| {
         let shown = frame(ui)
             .show(ui, |ui| {
                 ui.set_width(size.x);
@@ -197,26 +197,28 @@ fn card(
     }
 }
 
-/// The card's title row: the title (a click folds the card, a drag moves it) at the reading-order
-/// start and the × at the far edge. `width` is the card's own width: the row never reads the room
-/// it is given, which in a floating area is unbounded.
+/// The card's title row: the title at the reading-order start, the × at the far edge. A click on
+/// the row folds the card and a drag moves it. `width` is the card's inner width: a floating area
+/// gives no room of its own to measure against.
 fn header(ui: &mut Ui, id: Id, title: &'static str, width: f32, collapsed: bool, close: &mut bool, fold: &mut Option<bool>) -> egui::Response {
-    let top = ui.cursor().min;
-    let mut clicked = false;
-    ui.allocate_ui_with_layout(vec2(width, HEAD), Layout::right_to_left(Align::Center), |ui| {
-        let label = ui.add(egui::Label::new(egui::RichText::new(title).strong()).sense(Sense::click()));
-        clicked = label.clicked();
-        let rest = (width - label.rect.width() - 22.0).max(0.0);
-        ui.add_space(rest);
-        let button = ui.add(egui::Button::new(egui::RichText::new("×").size(14.0)).frame(false).small());
-        if button.clicked() {
-            *close = true;
-        }
-    });
-    if clicked {
+    let row = Rect::from_min_size(ui.cursor().min, vec2(width, HEAD));
+    let env = Env::of(ui);
+    let cx = StyleCx::of_env(ui.ctx(), &env);
+    let ink = cx.color(env.tokens.color.text.normal).egui();
+    // The window reads right to left: the title sits at the row's right edge.
+    ui.painter().text(pos2(row.max.x, row.center().y), egui::Align2::RIGHT_CENTER, title, egui::FontId::proportional(13.0), ink);
+    let button = Rect::from_min_size(pos2(row.min.x, row.center().y - 8.0), vec2(22.0, 16.0));
+    let hit = ui.interact(button, id.with("close"), Sense::click());
+    ui.painter().text(button.center(), egui::Align2::CENTER_CENTER, "×", egui::FontId::proportional(15.0), ink);
+    if hit.clicked() {
+        *close = true;
+    }
+    ui.advance_cursor_after_rect(row);
+    let head = ui.interact(row, id.with("head"), Sense::click_and_drag());
+    if head.clicked() {
         *fold = Some(!collapsed);
     }
-    ui.interact(Rect::from_min_size(top, vec2(width, HEAD)), id.with("head"), Sense::click_and_drag())
+    head
 }
 
 /// The small arrow on the card's edge facing the selection.
