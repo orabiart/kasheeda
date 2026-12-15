@@ -4,7 +4,26 @@
 //! so the rest of the framework differs only where a `KASHEEDA:` line calls in here. Deleting this
 //! file and its calls (`grep -rn KASHEEDA crates`) returns the tree to stock.
 
+use egui::layers::ShapeIdx;
+use egui::{Color32, CornerRadius, Rect, Shadow, Shape, Ui};
+
 use crate::style::UiTokens;
+
+/// The comp's shadow under the active tool's tile: `0 4px 10px rgba(255,92,51,.28)`.
+pub const TILE_SHADOW: Shadow =
+    Shadow { offset: [0, 4], blur: 10, spread: 0, color: Color32::from_rgba_unmultiplied(255, 92, 51, 71) };
+
+/// Reserves the place of the active tile's shadow, painted under the tile once its rect is known.
+pub fn reserve_tile_shadow(ui: &Ui, active: bool) -> Option<ShapeIdx> {
+    active.then(|| ui.painter().add(Shape::Noop))
+}
+
+/// Paints the reserved shadow under the tile at `rect`, rounded as the tile is.
+pub fn paint_tile_shadow(ui: &Ui, at: Option<ShapeIdx>, rect: Option<Rect>) {
+    let (Some(at), Some(rect)) = (at, rect) else { return };
+    let radius = CornerRadius::same((rect.height() * 0.25).round().clamp(0.0, 255.0) as u8);
+    ui.painter().set(at, Shape::Rect(TILE_SHADOW.as_shape(rect, radius)));
+}
 
 /// The side of a rail button: two of them and the padding make the comp's 78 px rail.
 pub const BUTTON: f32 = 32.0;

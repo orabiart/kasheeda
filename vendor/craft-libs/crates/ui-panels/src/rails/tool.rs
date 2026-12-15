@@ -482,6 +482,8 @@ fn grid<T: Value + MemoProps + PlainData>(props: &mut GridProps<'_, T>, ui: &mut
                                 match visible.get(k) {
                                     Some((index, tools)) => {
                                         let slot = &slots[*index];
+                                        // KASHEEDA: the active tool's tile casts the comp's shadow under it.
+                                        let tile_shadow = super::kasheeda::reserve_tile_shadow(ui, tools.iter().any(|own| own.id == *current));
                                         let row_of = |tool: Option<&T>| tool.and_then(|tool| tools.iter().position(|own| own.id == *tool));
                                         let tips = tips.map(|tips| HostTips::new(tips, std::slice::from_ref(slot)));
                                         let mut events = Vec::new();
@@ -505,6 +507,7 @@ fn grid<T: Value + MemoProps + PlainData>(props: &mut GridProps<'_, T>, ui: &mut
                                         // of the rail's view stays a focus stop and an accessibility node.
                                         let view = MemoView::new(("slot", slot.id), props, slot_button::<T>).shown_out_of_view();
                                         let shown = view.show(ui).flatten();
+                                        super::kasheeda::paint_tile_shadow(ui, tile_shadow, shown);
                                         if let Some(rect) = shown {
                                             shown_at.push((*index, rect));
                                         }
