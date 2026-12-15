@@ -35,6 +35,8 @@ const HISTORY_H: f32 = 196.0;
 const BETWEEN: f32 = 10.0;
 /// The title row's height.
 const HEAD: f32 = 22.0;
+/// The frame's margin on each side: a card's content is this much narrower than its outer width.
+const INNER: f32 = 20.0;
 
 /// Escape closes the active card, before the canvas pass reads the key. Without an active card the
 /// key is left for the canvas, as before.
@@ -53,8 +55,9 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
     if app.ui.screen_mode >= 3 || app.any_dialog_open() {
         return;
     }
-    properties(app, ui, view, canvas);
+    // The bottom cards first: a tall Properties card stands over them, as the comp shows it.
     bottom(app, ui, canvas);
+    properties(app, ui, view, canvas);
 }
 
 /// The selection's box in screen points.
@@ -66,7 +69,9 @@ fn screen_box(view: &CanvasView, b: DocRect) -> Rect {
 fn frame(ui: &Ui) -> Frame {
     let env = Env::of(ui);
     let cx = StyleCx::of_env(ui.ctx(), &env);
-    let fill = cx.color(env.tokens.color.surface.raised).egui();
+    // Opaque: the theme's raised surface is translucent, and a card over the canvas must not show it.
+    let raised = cx.color(env.tokens.color.surface.raised).egui();
+    let fill = Color32::from_rgb(raised.r(), raised.g(), raised.b());
     let edge = cx.color(env.tokens.color.line.border).egui();
     Frame::new()
         .fill(fill)
@@ -104,7 +109,7 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
                 ui.set_width(CARD_W);
                 // The panel's own collections own their scrolling, so the card gives them a bounded
                 // body rather than a scroll area of its own.
-                ui.allocate_ui(vec2(CARD_W, room), |ui| crate::panels::properties::show(app, ui));
+                ui.allocate_ui(vec2((CARD_W - INNER).max(40.0), room), |ui| crate::panels::properties::show(app, ui));
             })
             .response;
         card = Some(shown.rect);
@@ -155,13 +160,14 @@ fn card(
         let shown = frame(ui)
             .show(ui, |ui| {
                 ui.set_width(size.x);
-                let head = header(ui, id, title, size.x, collapsed, &mut close, &mut fold);
+                let inner = (size.x - INNER).max(40.0);
+                let head = header(ui, id, title, inner, collapsed, &mut close, &mut fold);
                 if head.dragged() {
                     next = at + head.drag_delta();
                     moved = true;
                 }
                 if !collapsed {
-                    ui.allocate_ui(vec2(size.x, (size.y - HEAD).max(80.0)), |ui| body(app, ui));
+                    ui.allocate_ui(vec2(inner, (size.y - HEAD).max(80.0)), |ui| body(app, ui));
                 }
             })
             .response;
