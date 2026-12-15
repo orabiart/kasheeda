@@ -3,6 +3,11 @@ name: bench
 # here changes the program: it builds it, times it, weighs it and prints the result.
 on:
   workflow_dispatch:
+  # The workflow lives on the work branch only, and a dispatch by name needs it on the default
+  # branch: a push that touches it (or the bench itself) runs it.
+  push:
+    branches: [kasheeda/svg-mark]
+    paths: [".github/workflows/bench.yml", "apps/kasheeda-bench/**", "crates/ui-egui/src/startup_timing.rs"]
 concurrency:
   group: bench
   cancel-in-progress: true
