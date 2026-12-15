@@ -68,7 +68,7 @@ fn hide_white() -> Value {
 /// A session with `bytes` opened as a document, its image selected.
 fn open(bytes: &[u8]) -> (Session, NodeId) {
     let mut s = Session::new();
-    s.execute("document.open", &json!({"name": "art.png", "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "art.png", "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap();
     s.execute("select.all", &json!({})).unwrap();
     let id = s.doc().unwrap().selection.objects[0];
     (s, id)
@@ -1043,7 +1043,7 @@ fn a_pattern_tile_with_a_masked_image_counts_as_see_through() {
         r##"<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="100" viewBox="0 0 100 100"><defs><pattern id="p" patternUnits="userSpaceOnUse" width="12" height="10"><image width="12" height="10" xlink:href="{href}"/></pattern></defs><rect width="100" height="100" fill="url(#p)"/></svg>"##
     );
     let mut s = Session::new();
-    s.execute("document.open", &json!({"name": "p.svg", "dataBase64": vectorcraft_format::base64_encode(svg.as_bytes())})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "p.svg", "dataBase64": vectorcraft_format::base64_encode(svg.as_bytes())})).unwrap();
     let mut d = doc(&s).clone();
     let see_through =
         |d: &Document| crate::cmd::expand::has_transparent_image_patterns(d, &crate::cmd::flatten::see_through_images(d), &|_, _| false);

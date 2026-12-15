@@ -13,7 +13,7 @@ fn the_permissions_password_opens_a_protected_pdf_too() {
     let info = |s: &mut Session, pw: &str| s.execute("document.pdfInfo", &json!({"dataBase64": locked, "password": pw})).unwrap();
     assert_eq!(info(&mut s, "pw-owner")["pages"], 1);
     assert_eq!(info(&mut s, "pw-owners")["wrongPassword"], true);
-    let open = |s: &mut Session, pw: &str| s.execute("document.open", &json!({"name": "locked.pdf", "dataBase64": locked, "password": pw}));
+    let open = |s: &mut Session, pw: &str| s.execute("document.open", &json!({"postScriptAI": true, "name": "locked.pdf", "dataBase64": locked, "password": pw}));
     let e = open(&mut s, "nope").unwrap_err().to_string();
     assert!(e.contains("password is wrong"), "{e}");
     open(&mut s, "pw-owner").unwrap();
@@ -39,7 +39,7 @@ fn export_with_passwords_writes_a_pdf_that_only_its_passwords_open() {
         }
         // The open password restores the editable document (Preserve Editing is on by default).
         let mut r = Session::new();
-        r.execute("document.open", &json!({"name": "locked.pdf", "dataBase64": data, "password": "open"})).unwrap();
+        r.execute("document.open", &json!({"postScriptAI": true, "name": "locked.pdf", "dataBase64": data, "password": "open"})).unwrap();
         assert!(r.doc().unwrap().doc.node_count() >= 2, "{compatibility}: the art came back");
     }
 }

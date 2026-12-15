@@ -26,7 +26,7 @@ fn picture() -> Vec<u8> {
 #[test]
 fn document_open_reads_a_picture() {
     let mut s = Session::new();
-    let r = s.execute("document.open", &json!({"name": "logo.pct", "dataBase64": b64(&picture())})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "name": "logo.pct", "dataBase64": b64(&picture())})).unwrap();
     assert_eq!((r["format"].as_str(), r["title"].as_str()), (Some("pict"), Some("logo.pct")), "{r}");
     assert_eq!(r["warnings"], json!([]));
     let st = s.doc().unwrap();
@@ -45,7 +45,7 @@ fn document_open_reads_a_picture() {
 
     // A picture opens by its content under a name no format reads, and in each of its names.
     for name in ["logo.PICT", "logo.pic", "logo.bin", "logo"] {
-        let r = Session::new().execute("document.open", &json!({"name": name, "dataBase64": b64(&picture())})).unwrap();
+        let r = Session::new().execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": b64(&picture())})).unwrap();
         assert_eq!(r["format"].as_str(), Some("pict"), "{name}: {r}");
     }
     assert_eq!(detect("logo.dat", &picture()).map(|f| f.id), Some("pict"));
@@ -74,7 +74,7 @@ fn file_place_places_a_picture_as_one_clipped_group() {
 fn files_that_are_not_pictures_are_refused() {
     let mut s = Session::new();
     s.execute("file.new", &json!({"width": 100, "height": 50})).unwrap();
-    let e = s.execute("document.open", &json!({"name": "old.pct", "dataBase64": b64(&[0; 600])})).expect_err("refused");
+    let e = s.execute("document.open", &json!({"postScriptAI": true, "name": "old.pct", "dataBase64": b64(&[0; 600])})).expect_err("refused");
     assert!(e.to_string().contains("not a PICT file"), "{e}");
     assert_eq!(s.doc().unwrap().doc.artboards[0].rect.size(), (100.0, 50.0).into());
     assert!(s.execute("file.place", &json!({"name": "old.pct", "dataBase64": b64(&[0; 600])})).is_err());

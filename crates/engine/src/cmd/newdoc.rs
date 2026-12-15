@@ -1198,7 +1198,7 @@ fn edit_profile(s: &mut Session, p: &Value) -> Result<Value> {
                 .map_err(|e| profile_error(format!("{path}: {e}"), &path))?;
         }
     }
-    s.execute("document.open", &json!({ "path": path }))
+    s.execute("document.open", &json!({ "postScriptAI": true, "path": path }))
 }
 
 fn reset_profile(s: &mut Session, p: &Value) -> Result<Value> {

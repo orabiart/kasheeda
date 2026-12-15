@@ -356,7 +356,7 @@ fn a_differing_object_keeps_the_layers_with_a_note() {
     std::fs::write(&path, &file).unwrap();
     let path = path.to_string_lossy().to_string();
     let mut s = Session::new();
-    s.execute("document.open", &json!({"path": path})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     let e = s.execute("document.export", &json!({"path": path})).unwrap_err().to_string();
     assert!(e.contains("left things out") && e.contains("objects that drew differently"), "{e}");
     assert_eq!(std::fs::read(&path).unwrap(), file);
@@ -461,7 +461,7 @@ fn a_swatch_library_in_a_ai_file_without_layers_loads_its_palette() {
     let swatches: Vec<&str> = lib["swatches"].as_array().unwrap().iter().map(|w| w["name"].as_str().unwrap()).collect();
     assert_eq!(swatches, ["Sky", "White", "Pink ink", "Red ink", "Yellow ink"], "{lib}");
     assert_eq!(lib["groups"][0]["name"], json!("Inks"), "{lib}");
-    let doc = s.execute("document.open", &json!({"name": "inks.ai", "dataBase64": p["dataBase64"]}));
+    let doc = s.execute("document.open", &json!({"postScriptAI": true, "name": "inks.ai", "dataBase64": p["dataBase64"]}));
     assert!(doc.is_ok(), "{doc:?}");
     let sky = s.doc().unwrap().doc.swatch("Sky").map(|w| w.paint.clone());
     assert!(matches!(sky, Some(vectorcraft_color::Paint::Gradient(_))), "{sky:?}");
@@ -561,7 +561,7 @@ fn swatch_library_documents_without_swatches_or_damaged_are_refused() {
     .unwrap();
     let b64 = s.execute("document.serialize", &json!({})).unwrap()["dataBase64"].as_str().unwrap().to_string();
     let e = s.execute("swatch.library.load", &json!({"dataBase64": b64, "name": "Bare.vectorcraft"})).unwrap_err().to_string();
-    assert!(e.contains("`Bare.kashida` has no swatches of its own"), "{e}");
+    assert!(e.contains("`Bare.ka` has no swatches of its own"), "{e}");
     let data = ai::editing_data(200.0, 100.0, &ai::layer("Art", &format!("0 0 0 1 k\n{}f\n", ai::rect(10.0, 50.0, 40.0, 90.0))));
     let p = json!({"dataBase64": vectorcraft_format::base64_encode(&ai::ai(&compressed(data.as_bytes()), "1 0 0 rg 10 50 30 40 re f")), "name": "art.ai"});
     let e = s.execute("swatch.library.load", &p).unwrap_err().to_string();
@@ -920,7 +920,7 @@ fn a_file_whose_editing_data_cant_be_decompressed_is_not_written_over_unasked() 
         std::fs::write(&path, &file).unwrap();
         let path = path.to_string_lossy().to_string();
         let mut s = Session::new();
-        let r = s.execute("document.open", &json!({"path": path})).unwrap();
+        let r = s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
         assert!(r["warnings"].to_string().contains("layers weren't read from its editing data (its zlib compression is damaged)"), "{name}: {r}");
         let e = s.execute("document.export", &json!({"path": path})).unwrap_err().to_string();
         assert!(e.contains("left things out") && e.contains("layers weren't read"), "{name}: {e}");
@@ -1387,10 +1387,10 @@ fn link_pages_refuses_an_ai_file_saved_without_its_pdf_part() {
     };
     let (plain, compatible) = (file("plain.ai", PLACEHOLDER), file("compatible.ai", "0 g 10 10 40 40 re f"));
     let mut s = Session::new();
-    let e = s.execute("document.open", &json!({"path": plain, "linkPages": true})).unwrap_err().to_string();
+    let e = s.execute("document.open", &json!({"postScriptAI": true, "path": plain, "linkPages": true})).unwrap_err().to_string();
     assert!(e.contains("isn't a PDF or a PDF-compatible .ai file"), "{e}");
     assert!(s.documents().is_empty(), "nothing opened");
-    s.execute("document.open", &json!({"path": compatible, "linkPages": true})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": compatible, "linkPages": true})).unwrap();
     assert!(s.doc().unwrap().doc.has_placed());
     let _ = std::fs::remove_dir_all(&d);
 }
@@ -1406,7 +1406,7 @@ fn link_pages_open_an_ai_file_on_its_trim_box_with_its_bleed() {
     std::fs::write(&path, ai::ai_with(&compressed(&ai::sample_data()), "0 g 10 10 40 40 re f", boxes)).unwrap();
     let path = path.to_string_lossy().to_string();
     let mut s = Session::new();
-    s.execute("document.open", &json!({"path": path, "linkPages": true})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path, "linkPages": true})).unwrap();
     let doc = &s.doc().unwrap().doc;
     let board = doc.artboards[0].rect;
     assert_eq!((board.width(), board.height()), (180.0, 80.0), "the trim box");
@@ -1441,7 +1441,7 @@ fn link_pages_on_their_trim_boxes_keep_the_bleed_between_the_artboards() {
     std::fs::write(&path, pdf_with(&[first, second], &["<< /Length 4 >>\nstream\ndata\nendstream"], None)).unwrap();
     let path = path.to_string_lossy().to_string();
     let mut s = Session::new();
-    s.execute("document.open", &json!({"path": path, "linkPages": true})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path, "linkPages": true})).unwrap();
     let doc = &s.doc().unwrap().doc;
     assert_eq!(doc.setup.bleed, [60.0, 60.0, 72.0, 60.0], "top, bottom, left, right");
     // The first page's bleed ends at 160; the second's starts 36 pt later, 80 pt left of its trim box.

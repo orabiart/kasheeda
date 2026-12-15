@@ -1658,7 +1658,7 @@ fn new_type_takes_the_japanese_defaults_while_the_interface_is_japanese() {
     // Imported text keeps the Roman baseline.
     s.ui_language = Some("ja".into());
     let svg = r#"<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><text x="10" y="50">雅楽</text></svg>"#;
-    s.execute("document.open", &json!({"name": "t.svg", "dataBase64": vectorcraft_format::base64_encode(svg.as_bytes())})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "t.svg", "dataBase64": vectorcraft_format::base64_encode(svg.as_bytes())})).unwrap();
     let mut found = vec![];
     s.doc().unwrap().doc.walk(|n| {
         if let NodeKind::Text(t) = &n.kind {

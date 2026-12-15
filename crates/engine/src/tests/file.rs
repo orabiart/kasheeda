@@ -54,7 +54,7 @@ fn serialize_and_reopen() {
     let b64 = s.execute("document.serialize", &json!({"format": "vectorcraft"})).unwrap()["dataBase64"].as_str().unwrap().to_string();
     let svg = s.execute("document.serialize", &json!({"format": "svg"})).unwrap()["text"].as_str().unwrap().to_string();
     assert!(svg.contains("<svg"));
-    s.execute("document.open", &json!({"name": "copy.ka", "dataBase64": b64})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "copy.ka", "dataBase64": b64})).unwrap();
     assert_eq!(s.documents().len(), 2);
     assert_eq!(s.doc().unwrap().doc.node_count(), 2);
     let png = s.execute("document.serialize", &json!({"format": "png", "scale": 0.5})).unwrap()["dataBase64"].as_str().unwrap().to_string();
@@ -99,7 +99,7 @@ fn save_and_open_path() {
     let path = dir.join("t.ka");
     s.execute("document.save", &json!({"path": path.to_string_lossy()})).unwrap();
     assert!(!s.doc().unwrap().is_dirty());
-    s.execute("document.open", &json!({"path": path.to_string_lossy()})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path.to_string_lossy()})).unwrap();
     assert_eq!(s.doc().unwrap().path.as_deref(), Some(path.to_string_lossy().as_ref()));
     let svg = dir.join("t.svg");
     s.execute("document.export", &json!({"path": svg.to_string_lossy()})).unwrap_or_default();
@@ -113,7 +113,7 @@ fn pdf_roundtrip_through_engine() {
     let mut s = session();
     s.execute("shape.rectangle", &json!({"x": 10, "y": 10, "width": 80, "height": 40})).unwrap();
     let b64 = s.execute("document.serialize", &json!({"format": "pdf"})).unwrap()["dataBase64"].as_str().unwrap().to_string();
-    s.execute("document.open", &json!({"name": "x.pdf", "dataBase64": b64})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "x.pdf", "dataBase64": b64})).unwrap();
     assert!(s.doc().unwrap().doc.node_count() >= 2);
 }
 
@@ -664,7 +664,7 @@ fn template_opens_as_untitled() {
     let path = dir.join("letterhead.ka");
     let r = s.execute("file.saveAsTemplate", &json!({"path": path.to_str().unwrap()})).unwrap();
     assert_eq!(r["path"], dir.join("letterhead.katemp").to_str().unwrap(), "saved with the template's extension");
-    s.execute("document.open", &json!({"path": r["path"]})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": r["path"]})).unwrap();
     let st = s.doc().unwrap();
     assert!(st.path.is_none() && !st.doc.template);
     assert!(st.doc.title.starts_with("Untitled-"), "{}", st.doc.title);
@@ -708,7 +708,7 @@ fn japanese_file_names_save_open_and_export() {
     s.execute("document.save", &json!({"path": path.to_string_lossy()})).unwrap();
     assert!(path.exists());
     assert_eq!(s.doc().unwrap().title(), "運動会カード（最終版）・2024.ka", "the tab names the file as typed");
-    s.execute("document.open", &json!({"path": path.to_string_lossy()})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path.to_string_lossy()})).unwrap();
     let d = s.doc().unwrap();
     assert_eq!(d.path.as_deref(), Some(path.to_string_lossy().as_ref()));
     let mut found = false;

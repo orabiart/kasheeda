@@ -474,7 +474,7 @@ fn edit(s: &mut Session, _: &Value) -> Result<Value> {
         }
         None => {
             // Opened in the request's own scope, so the document keeps the roots it was opened under.
-            s.execute("document.open", &json!({ "path": path }))?;
+            s.execute("document.open", &json!({ "postScriptAI": true, "path": path }))?;
         }
     }
     Ok(json!({"path": path, "created": created}))

@@ -102,7 +102,7 @@ fn preview_opens_with_a_warning_and_never_saves_to_the_source() {
 #[test]
 fn preview_reaches_the_document_open_command() {
     let mut s = Session::new();
-    let r = s.execute("document.open", &json!({"name":"test.af", "dataBase64":vectorcraft_format::base64_encode(&file(&png()))})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "name":"test.af", "dataBase64":vectorcraft_format::base64_encode(&file(&png()))})).unwrap();
     assert_eq!(r["format"], "affinity");
     assert_eq!(r["warnings"].as_array().unwrap().len(), 1);
 }
@@ -189,7 +189,7 @@ fn a_previewless_file_fails_without_replacing_the_active_document() {
     let original = s.doc().unwrap().doc.clone();
     let mut bytes = file(&png());
     bytes[24..32].copy_from_slice(&0u64.to_le_bytes());
-    let e = s.execute("document.open", &json!({"name":"no-preview.af", "dataBase64":vectorcraft_format::base64_encode(&bytes)})).unwrap_err();
+    let e = s.execute("document.open", &json!({"postScriptAI": true, "name":"no-preview.af", "dataBase64":vectorcraft_format::base64_encode(&bytes)})).unwrap_err();
     assert!(e.to_string().contains("no embedded preview"));
     assert_eq!(s.documents().len(), 1);
     assert_eq!(s.doc().unwrap().doc, original);

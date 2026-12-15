@@ -358,7 +358,7 @@ fn import_slices_false_leaves_them_out_and_must_be_a_switch() {
     let (s, _) = open(&f, json!({"importSlices": false}));
     assert!(slices(&s).is_empty());
     let mut s = Session::new();
-    let e = s.execute("document.open", &json!({"name": "poster.psd", "dataBase64": b64(&f), "importSlices": "yes"})).unwrap_err();
+    let e = s.execute("document.open", &json!({"postScriptAI": true, "name": "poster.psd", "dataBase64": b64(&f), "importSlices": "yes"})).unwrap_err();
     assert!(e.to_string().contains("importSlices must be true or false"), "{e}");
 }
 
@@ -527,7 +527,7 @@ fn damaged_slices_never_panic() {
             let mut s = Session::new();
             // The engine's guard reports a panic as an internal error.
             for r in [
-                s.execute("document.open", &json!({"name": "poster.psd", "dataBase64": b64(&f)})),
+                s.execute("document.open", &json!({"postScriptAI": true, "name": "poster.psd", "dataBase64": b64(&f)})),
                 s.execute("document.psdInfo", &json!({"dataBase64": b64(&f)})),
             ] {
                 assert!(!matches!(r, Err(crate::EngineError::Internal { .. })), "byte {at} set to {v}: {r:?}");

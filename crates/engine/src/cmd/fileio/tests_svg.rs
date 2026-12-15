@@ -63,7 +63,7 @@ pub(super) fn image_session() -> Session {
     }
     .unwrap();
     let mut s = Session::new();
-    s.execute("document.open", &json!({"name": "dot.png", "dataBase64": vectorcraft_format::base64_encode(&png)})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "dot.png", "dataBase64": vectorcraft_format::base64_encode(&png)})).unwrap();
     s
 }
 
@@ -221,7 +221,7 @@ fn preserve_editing_reopens_the_native_document() {
     let mut s = session(2);
     s.execute("artboard.setProps", &json!({"index": 1, "name": "Back"})).unwrap();
     let text = svg(&mut s, json!({"preserveEditing": true}));
-    let r = s.execute("document.open", &json!({"name": "both.svg", "dataBase64": vectorcraft_format::base64_encode(text.as_bytes())})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "name": "both.svg", "dataBase64": vectorcraft_format::base64_encode(text.as_bytes())})).unwrap();
     assert_eq!(r["format"], "svg");
     let doc = &s.doc().unwrap().doc;
     assert_eq!(doc.artboards.len(), 2, "both artboards came back");
@@ -229,7 +229,7 @@ fn preserve_editing_reopens_the_native_document() {
     assert_eq!(doc.title, "both.svg");
     // Without it the SVG is imported (one artboard).
     let text = svg(&mut s, json!({}));
-    s.execute("document.open", &json!({"name": "plain.svg", "dataBase64": vectorcraft_format::base64_encode(text.as_bytes())})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "plain.svg", "dataBase64": vectorcraft_format::base64_encode(text.as_bytes())})).unwrap();
     assert_eq!(s.doc().unwrap().doc.artboards.len(), 1);
 }
 
@@ -258,11 +258,11 @@ fn reopened_preserve_editing_svg_saves_as_the_full_document() {
     let path = dir.join("keep.svg").to_string_lossy().to_string();
     session(3).execute("document.save", &json!({"path": path, "svg": {"preserveEditing": true}})).unwrap();
     let mut s = Session::new();
-    s.execute("document.open", &json!({"path": path})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     assert_eq!(s.doc().unwrap().doc.artboards.len(), 3);
     s.execute("document.save", &json!({})).unwrap();
     let mut t = Session::new();
-    let r = t.execute("document.open", &json!({"path": path})).unwrap();
+    let r = t.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     assert_eq!(r["restored"], json!(true), "{r}");
     assert_eq!(t.doc().unwrap().doc.artboards.len(), 3, "every artboard survives open and Save");
     let _ = std::fs::remove_dir_all(dir);
@@ -338,7 +338,7 @@ fn formats_list_the_svg_options_with_their_defaults() {
 fn fewer_tspans_reaches_the_writer() {
     let mut s = Session::new();
     let src = r##"<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><text x="10" y="40" font-size="12">plain <tspan fill="#ff0000">red</tspan> plain</text></svg>"##;
-    s.execute("document.open", &json!({"name": "two-runs.svg", "dataBase64": vectorcraft_format::base64_encode(src.as_bytes())})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "two-runs.svg", "dataBase64": vectorcraft_format::base64_encode(src.as_bytes())})).unwrap();
     let placed = |svg: &str| svg.matches("<tspan x=").count();
     assert_eq!(placed(&svg(&mut s, json!({}))), 3, "a tspan per style run");
     assert_eq!(placed(&svg(&mut s, json!({"fewerTspans": true}))), 1, "a tspan per line");
@@ -376,7 +376,7 @@ fn svgz_opens_and_pastes_like_svg() {
     s.execute("shape.ellipse", &json!({"x": 100, "y": 20, "width": 40, "height": 30})).unwrap();
     let text = svg(&mut s, json!({}));
     let open = |s: &mut Session, name: &str, bytes: &[u8]| {
-        s.execute("document.open", &json!({"name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap();
         let mut doc = (*s.doc().unwrap().doc).clone();
         doc.title.clear();
         vectorcraft_format::save(&doc, false)
@@ -387,7 +387,7 @@ fn svgz_opens_and_pastes_like_svg() {
     assert_eq!(open(&mut s, "a.svgz", &vectorcraft_svg::compress(&text)), plain);
     let r = s.execute("clipboard.importSvg", &json!({"dataBase64": vectorcraft_format::base64_encode(&vectorcraft_svg::compress(&text))})).unwrap();
     assert_eq!(r["count"], 2);
-    assert!(s.execute("document.open", &json!({"name": "bad.svgz", "dataBase64": vectorcraft_format::base64_encode(&[0x1f, 0x8b, 1, 2])})).is_err());
+    assert!(s.execute("document.open", &json!({"postScriptAI": true, "name": "bad.svgz", "dataBase64": vectorcraft_format::base64_encode(&[0x1f, 0x8b, 1, 2])})).is_err());
 }
 
 #[test]
@@ -503,7 +503,7 @@ fn svg_round_trip_preserves_document_units() {
             _ => {}
         }
         let b64 = vectorcraft_format::base64_encode(svg_text.as_bytes());
-        s.execute("document.open", &json!({"name": "test.svg", "dataBase64": b64})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "name": "test.svg", "dataBase64": b64})).unwrap();
         let doc_state = s.doc().unwrap();
         assert_eq!(doc_state.doc.units, *expected, "unit mismatch after round-trip for '{name}'");
     }
@@ -516,6 +516,6 @@ fn svg_round_trip_preserves_document_units() {
     let svg_text = r["text"].as_str().unwrap();
     assert!(svg_text.contains("width=\"200\" height=\"100\""), "{svg_text}");
     let b64 = vectorcraft_format::base64_encode(svg_text.as_bytes());
-    s.execute("document.open", &json!({"name": "test.svg", "dataBase64": b64})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "test.svg", "dataBase64": b64})).unwrap();
     assert_eq!(s.doc().unwrap().doc.units, vectorcraft_doc::Unit::Pixels);
 }

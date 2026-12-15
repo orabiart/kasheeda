@@ -259,7 +259,11 @@ fn a_postscript_ai_file_says_it_cannot_be_opened_yet() {
     // with no preview to fall back on, still says so.
     let ps = b"%!PS-3.0\n%%BoundingBox: 0 0 100 100\n%%EndComments\n0 0 moveto 100 100 frobnicate stroke\nshowpage\n%%EOF\n";
     let mut s = Session::new();
-    for name in ["legacy.ai", "art.eps", "named.pdf", "template.ait"] {
+    for name in ["legacy.ai", "template.ait"] {
+        let e = s.execute("document.open", &json!({"name": name, "dataBase64": b64(ps)})).unwrap_err().to_string();
+        assert!(e.contains(name) && e.contains("PostScript") && e.contains("not-pdf-ai"), "{name}: {e}");
+    }
+    for name in ["art.eps", "named.pdf"] {
         let e = s.execute("document.open", &json!({"name": name, "dataBase64": b64(ps)})).unwrap_err().to_string();
         assert!(e.contains(name) && e.contains("PostScript") && e.contains("save it as PDF"), "{name}: {e}");
     }
@@ -289,7 +293,7 @@ fn postscript_read_as_a_pdf_names_open_and_place() {
     assert!(e.contains("PostScript") && e.contains("not a PDF: File › Open and File › Place read it as EPS"), "{e}");
     assert!(!e.contains("can't be opened"), "{e}");
     for name in ["legacy.ai", "art.eps"] {
-        let r = s.execute("document.open", &json!({"name": name, "dataBase64": b64(ps)})).unwrap();
+        let r = s.execute("document.open", &json!({"name": name, "dataBase64": b64(ps), "postScriptAI": true})).unwrap();
         assert_eq!(r["warnings"], json!([]), "{name}: {r}");
         let r = s.execute("file.place", &json!({"name": name, "dataBase64": b64(ps)})).unwrap();
         assert_eq!(r["ids"].as_array().map(Vec::len), Some(1), "{name}: {r}");
@@ -342,7 +346,7 @@ fn pdf_info_reads_postscript_as_one_page() {
         v["thumbnail"] = json!("png");
         let page = json!({"width": size.0, "height": size.1, "rotation": 0, "boxes": {}});
         assert_eq!(v, json!({"pages": 1, "needsPassword": false, "pageInfo": [page], "thumbnail": "png"}), "{name}");
-        s.execute("document.open", &json!({"name": name, "dataBase64": b64(bytes), "editingData": false})).unwrap();
+        s.execute("document.open", &json!({"name": name, "dataBase64": b64(bytes), "editingData": false, "postScriptAI": true})).unwrap();
         let board = s.doc().unwrap().doc.artboards[0].rect;
         assert_eq!((board.width(), board.height()), size, "{name}: the page document.open reads");
     }

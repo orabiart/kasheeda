@@ -162,7 +162,7 @@ fn an_images_pixels_bend_with_effect_warp() {
 /// bent.
 fn opens_bent(name: &str, out: &Value) {
     let mut back = session();
-    back.execute("document.open", &json!({"name": name, "dataBase64": out["dataBase64"]})).unwrap();
+    back.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": out["dataBase64"]})).unwrap();
     assert_eq!(wrong(&drawn(&back), &|u, v| arced(50.0, u, v)), vec![], "{name}");
 }
 
@@ -467,7 +467,7 @@ fn a_half_transparent_warped_image_has_no_darker_seams() {
     // overlap draw a green of about 64 there.
     let pdf = s.execute("document.export", &json!({"format": "pdf", "preserveEditing": false})).unwrap();
     let mut back = session();
-    back.execute("document.open", &json!({"name": "half.pdf", "dataBase64": pdf["dataBase64"]})).unwrap();
+    back.execute("document.open", &json!({"postScriptAI": true, "name": "half.pdf", "dataBase64": pdf["dataBase64"]})).unwrap();
     assert_eq!(not_half_red(&back, 120..=152), vec![], "pdf");
 }
 
@@ -498,6 +498,6 @@ fn opaque_pixels_of_a_partly_transparent_warped_image_have_no_lighter_seams() {
     assert_eq!(not_red(&s), vec![], "canvas");
     let pdf = s.execute("document.export", &json!({"format": "pdf", "preserveEditing": false})).unwrap();
     let mut back = session();
-    back.execute("document.open", &json!({"name": "mixed.pdf", "dataBase64": pdf["dataBase64"]})).unwrap();
+    back.execute("document.open", &json!({"postScriptAI": true, "name": "mixed.pdf", "dataBase64": pdf["dataBase64"]})).unwrap();
     assert_eq!(not_red(&back), vec![], "pdf");
 }

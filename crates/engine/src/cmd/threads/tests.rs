@@ -939,7 +939,7 @@ fn a_paragraph_continued_into_the_next_frame_starts_it_without_its_first_line_in
         } else {
             vectorcraft_format::save(&s.doc().unwrap().doc, false)
         };
-        let r = s.execute("document.open", &json!({"name": name, "dataBase64": vectorcraft_format::base64_encode(&bytes)})).unwrap();
+        let r = s.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": vectorcraft_format::base64_encode(&bytes)})).unwrap();
         assert_eq!(r["restored"], name.ends_with(".eps"), "{r}");
         assert_eq!(threads(&s), [[a, b]], "{name}");
         assert_eq!((first_line(&s, a), first_line(&s, b)), ((false, 24.0, 0), (true, 0.0, 0)), "{name}");
@@ -1572,7 +1572,7 @@ fn the_anti_aliasing_method_is_set_for_each_frame_of_a_thread() {
         } else {
             vectorcraft_format::save(&s.doc().unwrap().doc, false)
         };
-        let r = s.execute("document.open", &json!({"name": name, "dataBase64": vectorcraft_format::base64_encode(&bytes)})).unwrap();
+        let r = s.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": vectorcraft_format::base64_encode(&bytes)})).unwrap();
         assert_eq!(r["restored"], name.ends_with(".eps"), "{r}");
         assert_eq!(threads(&s), [[a, b]], "{name}");
         assert_eq!((method(&s, a), method(&s, b)), (Some(one[0]), Some(one[1])), "{name}, frame methods");
@@ -1596,7 +1596,7 @@ fn a_thread_saved_with_differing_frames_opens_with_the_first_frames_setting() {
         } else {
             vectorcraft_format::save(&s.doc().unwrap().doc, false)
         };
-        let r = s.execute("document.open", &json!({"name": name, "dataBase64": vectorcraft_format::base64_encode(&bytes)})).unwrap();
+        let r = s.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": vectorcraft_format::base64_encode(&bytes)})).unwrap();
         assert_eq!(r["restored"], name.ends_with(".eps"), "{r}");
         assert_eq!(threads(&s), [[a, b]], "{name}");
         assert_eq!((optical(&s, a), optical(&s, b)), ((first, first), (first, first)), "{name}, first frame {first}");
@@ -1713,7 +1713,7 @@ fn a_thread_saved_with_differing_orientations_opens_with_the_first_frames() {
         } else {
             vectorcraft_format::save(&s.doc().unwrap().doc, false)
         };
-        let r = s.execute("document.open", &json!({"name": name, "dataBase64": vectorcraft_format::base64_encode(&bytes)})).unwrap();
+        let r = s.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": vectorcraft_format::base64_encode(&bytes)})).unwrap();
         assert_eq!(r["restored"], name.ends_with(".eps"), "{r}");
         assert_eq!(threads(&s), [[a, b]], "{name}");
         assert_eq!(vertical(&s, [a, b]), [first, first], "{name}, first frame vertical: {first}");
@@ -1737,7 +1737,7 @@ fn a_restored_thread_in_one_direction_keeps_its_text_as_saved() {
     }
     let r = s.execute("document.exportEps", &json!({})).unwrap();
     let bytes = vectorcraft_format::base64_decode(r["dataBase64"].as_str().unwrap()).unwrap();
-    let r = s.execute("document.open", &json!({"name": "saved.eps", "dataBase64": vectorcraft_format::base64_encode(&bytes)})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "name": "saved.eps", "dataBase64": vectorcraft_format::base64_encode(&bytes)})).unwrap();
     assert_eq!(r["restored"], true, "{r}");
     assert_eq!((text(&s, a), text(&s, b)), (story[..10].to_string(), story[10..].to_string()));
 }
@@ -1762,7 +1762,7 @@ fn a_restored_threaded_frame_with_auto_size_keeps_its_size_when_it_turns_horizon
         let saved = frame_box(&s, b);
         let r = s.execute("document.exportEps", &json!({})).unwrap();
         let bytes = vectorcraft_format::base64_decode(r["dataBase64"].as_str().unwrap()).unwrap();
-        let r = s.execute("document.open", &json!({"name": "saved.eps", "dataBase64": vectorcraft_format::base64_encode(&bytes)})).unwrap();
+        let r = s.execute("document.open", &json!({"postScriptAI": true, "name": "saved.eps", "dataBase64": vectorcraft_format::base64_encode(&bytes)})).unwrap();
         assert_eq!(r["restored"], true, "{r}");
         if first_vertical {
             s.execute("select.set", &json!({"ids": [a]})).unwrap();

@@ -23,7 +23,7 @@ fn b64(v: &Value) -> Vec<u8> {
 }
 
 fn open(s: &mut Session, name: &str, bytes: &[u8]) -> Value {
-    s.execute("document.open", &json!({"name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)}))
+    s.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)}))
         .unwrap_or_else(|e| panic!("{name}: {e}"))
 }
 
@@ -101,7 +101,7 @@ fn opens_every_readable_format() {
         let mime = &doc.images[&im.key].mime;
         assert_eq!(mime, if name.ends_with("tif") || name.ends_with("bmp") { "image/png" } else { format_for_name(name).unwrap().mime });
     }
-    assert!(s.execute("document.open", &json!({"name": "x.txt", "dataBase64": "aGVsbG8="})).is_err());
+    assert!(s.execute("document.open", &json!({"postScriptAI": true, "name": "x.txt", "dataBase64": "aGVsbG8="})).is_err());
 }
 
 #[test]
@@ -431,7 +431,7 @@ fn templates_open_untitled() {
     let path = dir.join("t.ka").to_string_lossy().to_string();
     // A template under a native file name still opens untitled.
     std::fs::write(&path, b64(&s.execute("file.saveAsTemplate", &json!({})).unwrap())).unwrap();
-    let r = s.execute("document.open", &json!({"path": path})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     assert!(r["title"].as_str().unwrap().starts_with("Untitled-"), "{r}");
     assert_eq!(s.doc().unwrap().path, None);
     assert!(!s.doc().unwrap().doc.template);
@@ -439,7 +439,7 @@ fn templates_open_untitled() {
     let pdf = b64(&s.execute("document.serialize", &json!({"format": "pdf"})).unwrap());
     let ait = dir.join("t.ait").to_string_lossy().to_string();
     std::fs::write(&ait, pdf).unwrap();
-    let r = s.execute("document.open", &json!({"path": ait})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "path": ait})).unwrap();
     assert_eq!(r["format"], "ait");
     assert!(r["title"].as_str().unwrap().starts_with("Untitled-"), "{r}");
     assert_eq!(s.doc().unwrap().path, None);
@@ -806,7 +806,7 @@ fn a_native_save_streams_the_bytes_the_encoder_makes() {
         let job = save_job(&mut s, plan).unwrap();
         assert!(job.streams());
         assert_eq!(written, job.encode().unwrap().files[0].1, "{name}");
-        assert_eq!(vectorcraft_format::load(&written).unwrap().template, name.ends_with("kashtemplate"));
+        assert_eq!(vectorcraft_format::load(&written).unwrap().template, name.ends_with("katemp"));
     }
     // A save with the default options streams a file that carries its PDF.
     let path = d.join("d.ka").to_string_lossy().to_string();

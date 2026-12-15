@@ -752,7 +752,7 @@ fn open_reads_linked_files_only_where_the_script_may() {
     let dir = data_folder(&mut s, &base);
     let linked = base.join("outside/linked.svg");
     std::fs::write(&linked, "<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4'><rect width='4' height='4'/></svg>").unwrap();
-    s.execute("document.open", &json!({"path": linked.to_string_lossy()})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": linked.to_string_lossy()})).unwrap();
     assert!(s.active().unwrap().path.is_some(), "the linked file is an open document's file");
     let href = linked.to_string_lossy().replace('\\', "/").replace('&', "&amp;").replace('<', "&lt;").replace('\'', "&apos;");
     std::fs::write(
@@ -779,7 +779,7 @@ fn open_reads_linked_files_only_where_the_script_may() {
     assert_eq!(ims(&s), vec![(64, 64, Some((false, false)))], "the linked file is a placeholder: {:?}", kinds(&s));
     // Opened by the app, a copy of the file reads its image.
     std::fs::copy(dir.join("page.svg"), dir.join("copy.svg")).unwrap();
-    s.execute("document.open", &json!({"path": dir.join("copy.svg").to_string_lossy()})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": dir.join("copy.svg").to_string_lossy()})).unwrap();
     assert!(ims(&s).is_empty() && kinds(&s).iter().any(|k| k.starts_with("Path")), "{:?}", kinds(&s));
     let _ = std::fs::remove_dir_all(base);
 }
@@ -1122,7 +1122,7 @@ fn explicit_crop_box_opens_the_bleed_outside_an_editable_files_trim_box() {
         logged(&mut s, &base, &format!("Folder.userData; app.open(new File({path}), undefined, {{pDFCropToBox: PDFBoxType.PDFCROPBOX}});"));
         let crop = s.active().unwrap().doc.artboards[0].rect;
         // Without the embedded document and without a crop box, the file opens at its trim box too.
-        s.execute("document.open", &json!({"path": file.to_string_lossy(), "editingData": false})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "path": file.to_string_lossy(), "editingData": false})).unwrap();
         let implicit = s.active().unwrap().doc.artboards[0].rect;
         assert_eq!((implicit.width(), implicit.height()), (trim.width(), trim.height()), "{extension}");
         assert_eq!((default.width(), default.height()), (trim.width(), trim.height()), "{extension}");
@@ -1469,7 +1469,7 @@ fn closing_with_save_changes_saves_files_that_keep_every_artboard() {
         );
         assert!(s.documents().is_empty(), "{name}");
         assert_ne!(std::fs::read(&file).unwrap(), before, "{name}");
-        s.execute("document.open", &json!({"path": file.to_string_lossy()})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "path": file.to_string_lossy()})).unwrap();
         assert_eq!(s.active().unwrap().doc.artboards.len(), 2, "{name} keeps both artboards");
     }
     let _ = std::fs::remove_dir_all(base);

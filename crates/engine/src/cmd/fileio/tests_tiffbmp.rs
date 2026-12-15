@@ -81,10 +81,10 @@ fn tiff_options_reach_the_file() {
     assert_eq!((tags(&gray)[&262].2, tags(&gray)[&277].2), (1, 1), "grey, no alpha");
     assert!(s.execute("document.export", &json!({"format": "tiff", "byteOrder": "middle"})).is_err());
     // The file opens again.
-    let r = s.execute("document.open", &json!({"name": "back.tif", "dataBase64": vectorcraft_format::base64_encode(&mm)})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "name": "back.tif", "dataBase64": vectorcraft_format::base64_encode(&mm)})).unwrap();
     assert_eq!(r["format"], "tiff");
     for file in [&cmyk, &gray, &rgb] {
-        s.execute("document.open", &json!({"name": "back.tif", "dataBase64": vectorcraft_format::base64_encode(file)})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "name": "back.tif", "dataBase64": vectorcraft_format::base64_encode(file)})).unwrap();
     }
 }
 
@@ -124,7 +124,7 @@ fn bmp_options_reach_the_file() {
         let e = s.execute("document.export", &merge(json!({"format": "bmp"}), bad.clone())).unwrap_err();
         assert!(matches!(e, EngineError::BadParams { .. }), "{bad}: {e}");
     }
-    let r = s.execute("document.open", &json!({"name": "back.bmp", "dataBase64": vectorcraft_format::base64_encode(&rle)})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "name": "back.bmp", "dataBase64": vectorcraft_format::base64_encode(&rle)})).unwrap();
     assert_eq!(r["format"], "bmp");
 }
 
@@ -175,7 +175,7 @@ fn targa_files_open_and_place() {
     // bits are flattened on white) and the black rectangle stays black.
     for depth in [16, 24, 32] {
         let tga = export(&mut s, json!({"format": "tga", "depth": depth}));
-        let r = s.execute("document.open", &json!({"name": "art.tga", "dataBase64": b64(&tga)})).unwrap();
+        let r = s.execute("document.open", &json!({"postScriptAI": true, "name": "art.tga", "dataBase64": b64(&tga)})).unwrap();
         assert_eq!((&r["format"], &r["warnings"]), (&json!("tga"), &json!([])), "{depth} bits: {r}");
         assert_eq!(s.doc().unwrap().doc.artboards[0].rect.size(), vectorcraft_geom::Size::new(60.0, 40.0));
         let px = stored_pixels(&s);
@@ -192,7 +192,7 @@ fn targa_files_open_and_place() {
     }
     let tga = export(&mut s, json!({"format": "tga", "depth": 32}));
     for name in ["art.vda", "ART.ICB", "art.vst"] {
-        let r = s.execute("document.open", &json!({"name": name, "dataBase64": b64(&tga)})).unwrap();
+        let r = s.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": b64(&tga)})).unwrap();
         assert_eq!(r["format"], "tga", "{name}: {r}");
     }
     s.execute("file.new", &json!({"width": 600, "height": 600})).unwrap();
@@ -231,7 +231,7 @@ fn dib_rle_and_pns_files_open_and_place() {
         ("ART.PNS", &png, "png"),
     ] {
         assert_eq!(readable_format_for_name(name).map(|f| f.id), Some(id), "{name}");
-        let r = s.execute("document.open", &json!({"name": name, "dataBase64": b64(bytes)})).unwrap();
+        let r = s.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": b64(bytes)})).unwrap();
         assert_eq!((&r["format"], &r["warnings"]), (&json!(id), &json!([])), "{name}: {r}");
         assert_eq!(stored_pixels(&s).dimensions(), (60, 40), "{name}");
         s.execute("file.new", &json!({"width": 600, "height": 600})).unwrap();

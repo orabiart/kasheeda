@@ -152,7 +152,7 @@ fn an_svg_path_writes_svg_and_save_writes_it_back() {
     assert!(!s.doc().unwrap().is_dirty());
     // A reopened SVG keeps its path and saves as SVG again.
     let mut s = Session::new();
-    s.execute("document.open", &json!({"path": svg})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": svg})).unwrap();
     assert_eq!((s.doc().unwrap().path.as_deref(), s.doc().unwrap().format), (Some(svg.as_str()), "svg"));
     rect(&mut s);
     assert_eq!(s.execute("document.save", &json!({})).unwrap()["format"], "svg");
@@ -182,7 +182,7 @@ fn save_as_takes_on_path_format_and_options() {
     let svgz = path(&d, "doc.svgz");
     s.execute("file.saveAs", &json!({"path": svgz})).unwrap();
     assert_eq!(&std::fs::read(&svgz).unwrap()[..2], [0x1f, 0x8b]);
-    s.execute("document.open", &json!({"path": svgz})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": svgz})).unwrap();
     assert_eq!(s.doc().unwrap().format, "svgz");
     // Export formats aren't save formats.
     let e = s.execute("file.saveAs", &json!({"path": path(&d, "x.png")})).unwrap_err().to_string();
@@ -292,7 +292,7 @@ fn templates_suggest_a_name_in_the_templates_folder_and_open_untitled() {
     s.execute("file.saveAsTemplate", &json!({"path": tpl})).unwrap();
     assert_eq!(s.doc().unwrap().path.as_deref(), Some(source.as_str()));
     assert!(s.doc().unwrap().is_dirty());
-    let r = s.execute("document.open", &json!({"path": tpl})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "path": tpl})).unwrap();
     assert_eq!(r["format"], "template");
     assert!(r["title"].as_str().unwrap().starts_with("Untitled-"), "{r}");
     assert_eq!(s.doc().unwrap().path, None);
@@ -328,23 +328,23 @@ fn older_native_files_open_converted_and_save_under_a_new_name() {
     let v1 = path(&d, "badge.ka");
     std::fs::write(&v1, old_file(false)).unwrap();
     let mut s = Session::new();
-    s.execute("document.open", &json!({"path": legacy})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": legacy})).unwrap();
     assert_eq!(s.doc().unwrap().title(), "logo [Converted]");
     // Save doesn't overwrite the old file: it asks for a .vectorcraft name.
     let r = s.execute("document.save", &json!({})).unwrap();
     assert_eq!((r["name"].as_str(), r.get("path")), (Some("logo.ka"), None));
     assert_eq!(std::fs::read(&legacy).unwrap(), old_file(true));
-    let r = s.execute("document.open", &json!({"path": v1})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "path": v1})).unwrap();
     assert_eq!(r["title"], "badge [Converted]");
     let saved = path(&d, "badge2.ka");
     s.execute("file.saveAs", &json!({"path": saved})).unwrap();
     assert_eq!(s.doc().unwrap().title(), "badge2.ka");
     assert!(!s.doc().unwrap().converted);
     // A current file isn't converted; with the preference off old files open as they are.
-    s.execute("document.open", &json!({"path": saved})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": saved})).unwrap();
     assert_eq!(s.doc().unwrap().title(), "badge2.ka");
     s.prefs.append_converted = false;
-    s.execute("document.open", &json!({"path": legacy})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": legacy})).unwrap();
     assert_eq!(s.doc().unwrap().title(), "logo.drawcraft");
     assert_eq!(s.execute("document.save", &json!({})).unwrap()["path"].as_str(), Some(legacy.as_str()));
     let _ = std::fs::remove_dir_all(d);
@@ -360,14 +360,14 @@ fn the_saved_view_round_trips_without_dirtying() {
     let native = path(&d, "v.ka");
     s.execute("document.save", &json!({"path": native})).unwrap();
     assert_eq!(s.doc().unwrap().doc.last_view, None, "only the written file carries it");
-    s.execute("document.open", &json!({"path": native})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": native})).unwrap();
     assert_eq!(s.doc().unwrap().view.as_ref(), Some(&view));
     // Files without a view (older ones) open with none; SVG doesn't carry it.
     let doc = vectorcraft_format::load(&vectorcraft_format::save(&vectorcraft_doc::Document::new(5.0, 5.0), false)).unwrap();
     assert_eq!(doc.last_view, None);
     let svg = path(&d, "v.svg");
     s.execute("document.save", &json!({"path": svg})).unwrap();
-    s.execute("document.open", &json!({"path": svg})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": svg})).unwrap();
     assert_eq!(s.doc().unwrap().view, None);
     let _ = std::fs::remove_dir_all(d);
 }
@@ -394,7 +394,7 @@ fn open_layers_rows_round_trip_without_dirtying() {
     s.execute("document.save", &json!({"path": native})).unwrap();
     assert_eq!(s.doc().unwrap().doc.layers_open, None, "only the written file carries it");
     let mut again = session();
-    again.execute("document.open", &json!({"path": native})).unwrap();
+    again.execute("document.open", &json!({"postScriptAI": true, "path": native})).unwrap();
     let open = &again.doc().unwrap().layers_open;
     assert!(open.contains(g) && !open.contains(layer));
     // Older files (none saved) open with the top-level layers open.
@@ -463,11 +463,11 @@ fn a_pdf_opened_in_part_is_not_saved_back_over_the_whole_file() {
     let pdf = path(&d, "two.pdf");
     s.execute("document.export", &json!({"path": pdf, "format": "pdf"})).unwrap();
     // The whole file: Save writes it back as PDF.
-    s.execute("document.open", &json!({"path": pdf})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": pdf})).unwrap();
     let st = s.doc().unwrap();
     assert_eq!((st.path.as_deref(), st.format), (Some(pdf.as_str()), "pdf"));
     // One page of it: Save asks for a name instead of dropping the other page.
-    s.execute("document.open", &json!({"path": pdf, "pages": "1"})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": pdf, "pages": "1"})).unwrap();
     let st = s.doc().unwrap();
     assert_eq!((st.path.as_deref(), st.format), (None, "vectorcraft"));
     assert!(s.execute("document.save", &json!({})).unwrap().get("dataBase64").is_some());
@@ -495,16 +495,16 @@ fn transparency_grid_round_trips_without_dirtying() {
         s.execute("view.transparencyGrid", &json!({"on": on})).unwrap();
         assert!(!s.doc().unwrap().is_dirty(), "the grid is view state, not an edit");
         s.execute("document.save", &json!({"path": native})).unwrap();
-        s.execute("document.open", &json!({"path": native})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "path": native})).unwrap();
         assert_eq!(s.doc().unwrap().transparency_grid, on);
         assert!(s.doc().unwrap().history.undo.is_empty());
         assert!(!s.doc().unwrap().is_dirty());
         if on {
             let svg = path(&d, "grid.svg");
             s.execute("file.saveCopy", &json!({"path": svg})).unwrap();
-            s.execute("document.open", &json!({"path": svg})).unwrap();
+            s.execute("document.open", &json!({"postScriptAI": true, "path": svg})).unwrap();
             assert!(!s.doc().unwrap().transparency_grid, "SVG does not store view state");
-            s.execute("document.open", &json!({"path": native})).unwrap();
+            s.execute("document.open", &json!({"postScriptAI": true, "path": native})).unwrap();
             assert!(s.doc().unwrap().transparency_grid);
         }
     }
@@ -513,7 +513,7 @@ fn transparency_grid_round_trips_without_dirtying() {
     let bytes = vectorcraft_format::save(&Document::new(5.0, 5.0), false);
     assert!(!String::from_utf8_lossy(&bytes).contains("transparency_grid"));
     std::fs::write(&old, bytes).unwrap();
-    s.execute("document.open", &json!({"path": old})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": old})).unwrap();
     assert!(!s.doc().unwrap().transparency_grid);
     let _ = std::fs::remove_dir_all(d);
 }
@@ -534,7 +534,7 @@ fn opened_eps_saves_to_its_own_file_around_its_art_or_on_its_page() {
     let source = b"%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 200 100\n0 0 1 setrgbcolor 30 20 40 30 rectfill\nshowpage\n%%EOF\n";
     std::fs::write(&eps_path, source).unwrap();
     let mut s = Session::new();
-    s.execute("document.open", &json!({"path": eps_path})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": eps_path})).unwrap();
     assert_eq!(s.doc().unwrap().format, "eps");
     assert_eq!(s.doc().unwrap().path.as_deref(), Some(eps_path.as_str()));
     let board = s.doc().unwrap().doc.artboards[0].rect;
@@ -555,7 +555,7 @@ fn opened_eps_saves_to_its_own_file_around_its_art_or_on_its_page() {
     assert_eq!(editing.artboards[0].rect, board);
     assert_eq!(editing.layers, edited_layers);
     assert!(!s.doc().unwrap().is_dirty());
-    let opened = s.execute("document.open", &json!({"path": eps_path})).unwrap();
+    let opened = s.execute("document.open", &json!({"postScriptAI": true, "path": eps_path})).unwrap();
     assert_eq!(opened["restored"], true);
     assert_eq!(s.doc().unwrap().doc.layers, edited_layers);
     assert_eq!(s.doc().unwrap().doc.artboards[0].rect, board);
@@ -719,7 +719,7 @@ fn partially_read_eps_requires_confirmation_before_save_back() {
     let original = b"%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 200 100\n0 0 1 setrgbcolor 30 20 40 30 rectfill\nunsupportedMockyOperator\n1 0 0 setrgbcolor 80 20 40 30 rectfill\nshowpage\n%%EOF\n";
     std::fs::write(&eps_path, original).unwrap();
     let mut s = Session::new();
-    let opened = s.execute("document.open", &json!({"path": eps_path})).unwrap();
+    let opened = s.execute("document.open", &json!({"postScriptAI": true, "path": eps_path})).unwrap();
     assert!(opened["warnings"].as_array().unwrap().iter().any(|w| w.as_str().unwrap().starts_with("the file was read up to an error")), "{opened}");
     rect(&mut s);
     assert!(s.execute("document.save", &json!({})).unwrap_err().to_string().contains("acknowledgeLoss"));
@@ -740,7 +740,7 @@ fn eps_with_damaged_editing_data_requires_confirmation_before_save_back() {
     let at = bytes.windows(9).position(|w| w == b"native\n% ").unwrap() + 12;
     bytes[at] = b'z';
     std::fs::write(&eps_path, &bytes).unwrap();
-    let opened = s.execute("document.open", &json!({"path": eps_path})).unwrap();
+    let opened = s.execute("document.open", &json!({"postScriptAI": true, "path": eps_path})).unwrap();
     assert_eq!(opened["restored"], false);
     assert!(opened["warnings"].as_array().unwrap().iter().any(|w| w.as_str().unwrap().contains("editing data can't be read")), "{opened}");
     rect(&mut s);
@@ -798,7 +798,7 @@ fn units_and_ruler_guides_survive_save_and_reopen() {
         let p = path(&d, &format!("a.{ext}"));
         s.execute("document.save", &json!({"path": p})).unwrap();
         s.execute("file.close", &json!({})).unwrap();
-        s.execute("document.open", &json!({"path": p})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "path": p})).unwrap();
         let doc = &s.doc().unwrap().doc;
         let guides: Vec<_> = doc.ruler_guides().iter().map(|g| (g.vertical, g.pos)).collect();
         assert_eq!((doc.units, guides), (vectorcraft_doc::Unit::Millimeters, vec![(true, 50.0), (false, 30.0)]), "{ext}");
@@ -825,7 +825,7 @@ fn a_guide_hidden_or_locked_on_its_own_survives_save_and_reopen() {
         let p = path(&d, &format!("a.{ext}"));
         s.execute("document.save", &json!({"path": p})).unwrap();
         s.execute("file.close", &json!({})).unwrap();
-        s.execute("document.open", &json!({"path": p})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "path": p})).unwrap();
         let flags: Vec<_> = s.doc().unwrap().doc.ruler_guides().iter().map(|g| (g.pos, g.hidden, g.locked)).collect();
         assert_eq!(flags, [(10.0, false, false), (20.0, true, false), (30.0, false, true)], "{ext}");
     }

@@ -69,7 +69,7 @@ fn ai_files_save_each_artboard_too_and_reopen_editable() {
     let path = dir.file("Set.ai");
     let r = s.execute("file.saveAs", &json!({"path": path, "separateArtboards": true, "range": "1, 3"})).unwrap();
     assert_eq!(r["files"], json!([path, dir.file("Set-A.ai"), dir.file("Set-C.ai")]));
-    let r = s.execute("document.open", &json!({"path": dir.file("Set-C.ai")})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "path": dir.file("Set-C.ai")})).unwrap();
     assert_eq!(r["restored"], true);
     let d = &s.doc().unwrap().doc;
     assert_eq!((d.artboards.len(), d.artboards[0].name.as_str(), objects(d)), (1, "C", 1));
@@ -100,7 +100,7 @@ fn a_linked_pngs_bytes_are_embedded() {
     assert_eq!(vectorcraft_format::base64_decode(image["data"].as_str().unwrap()).unwrap(), bytes);
     // With the file gone the document still shows the full pixels.
     std::fs::remove_file(&pic).unwrap();
-    let r = s.execute("document.open", &json!({"name": "copy.ka", "dataBase64": r["dataBase64"]})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "name": "copy.ka", "dataBase64": r["dataBase64"]})).unwrap();
     assert_eq!(r["missingLinks"].as_array().unwrap().len(), 1);
     let d = &s.doc().unwrap().doc;
     let blob = d.images.values().next().unwrap();
@@ -135,7 +135,7 @@ fn an_embedded_profile_is_restored() {
     let moved = String::from_utf8(file).unwrap().replace(&name, &elsewhere);
     assert!(cms::profile(&elsewhere).is_none());
     let r =
-        s.execute("document.open", &json!({"name": "moved.ka", "dataBase64": vectorcraft_format::base64_encode(moved.as_bytes())})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "name": "moved.ka", "dataBase64": vectorcraft_format::base64_encode(moved.as_bytes())})).unwrap();
     assert!(r["warnings"].as_array().unwrap().is_empty(), "{r}");
     assert_eq!(cms::profile(&elsewhere).map(|p| p.kind), Some(cms::ProfileKind::Rgb));
     assert_eq!(s.doc().unwrap().doc.color_profiles.rgb.as_deref(), Some(elsewhere.as_str()));
@@ -146,7 +146,7 @@ fn an_embedded_profile_is_restored() {
     let r = s
         .execute(
             "document.open",
-            &json!({"name": "b.ka", "dataBase64": vectorcraft_format::base64_encode(&serde_json::to_vec(&v).unwrap())}),
+            &json!({"postScriptAI": true, "name": "b.ka", "dataBase64": vectorcraft_format::base64_encode(&serde_json::to_vec(&v).unwrap())}),
         )
         .unwrap();
     assert!(r["warnings"][0].as_str().unwrap().contains(&broken), "{r}");
@@ -184,11 +184,11 @@ fn native_saves_carry_all_artboards_as_pdf_by_default() {
     s.execute("shape.rectangle", &json!({"x": 60, "y": 10, "width": 10, "height": 10})).unwrap();
     s.execute("document.save", &json!({})).unwrap();
     assert!(vectorcraft_format::pdf_content(&std::fs::read(&path).unwrap()).is_none());
-    let options = s.execute("file.formatOptions", &json!({"format":"vectorcraft"})).unwrap();
+    let options = s.execute("file.formatOptions", &json!({"format":"ka"})).unwrap();
     assert_eq!(options["options"]["pdfCompatible"]["value"], false);
     s.execute("document.save", &json!({"compress": true})).unwrap();
     assert!(vectorcraft_format::pdf_content(&std::fs::read(&path).unwrap()).is_none());
-    s.execute("document.open", &json!({"path": path})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     assert_eq!(s.doc().unwrap().save_options["pdfCompatible"], false);
     let options = s.execute("file.formatOptions", &json!({"format": "vectorcraft"})).unwrap();
     assert_eq!(options["options"]["pdfCompatible"]["value"], false);
@@ -208,7 +208,7 @@ fn native_saves_without_artboards_keep_the_editable_document() {
     assert!(restored.artboards.is_empty());
     assert_eq!(restored.node_count(), s.doc().unwrap().doc.node_count());
     assert!(vectorcraft_format::pdf_content(&file).is_none());
-    s.execute("document.open", &json!({"name": "no-artboards.ka", "dataBase64": vectorcraft_format::base64_encode(&file)})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "no-artboards.ka", "dataBase64": vectorcraft_format::base64_encode(&file)})).unwrap();
     assert_eq!(s.doc().unwrap().save_options["pdfCompatible"], true);
     s.execute("artboard.new", &json!({"x": 0, "y": 0, "width": 100, "height": 80})).unwrap();
     let result = s.execute("file.saveCopy", &json!({})).unwrap();
@@ -276,7 +276,7 @@ fn reopening_native_files_keeps_each_files_pdf_compatibility() {
     let copy = s.execute("file.saveCopy", &json!({})).unwrap();
     assert!(vectorcraft_format::pdf_content(&bytes_of(&copy["dataBase64"])).is_none(), "new files use the last native preference");
     for (path, expected) in [(&pdf, true), (&compact, false)] {
-        s.execute("document.open", &json!({"path": path})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
         let options = s.execute("file.formatOptions", &json!({"format": "vectorcraft"})).unwrap();
         assert_eq!(options["options"]["pdfCompatible"]["value"], expected);
         s.execute("document.save", &json!({})).unwrap();
@@ -345,12 +345,12 @@ fn ai_without_pdf_content_and_compression() {
     assert!(says(&plain, "Kasheeda opens it as before") && !says(&plain, "editing data"), "{plain}");
     // The pages are empty (an import of a page finds no art), the document comes back whole.
     let page = |s: &mut Session, b: &[u8]| {
-        s.execute("document.open", &json!({"name": "x.ai", "dataBase64": vectorcraft_format::base64_encode(b), "pages": "1"})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "name": "x.ai", "dataBase64": vectorcraft_format::base64_encode(b), "pages": "1"})).unwrap();
         objects(&s.doc().unwrap().doc)
     };
     assert!(page(&mut s, &full) > 0);
     assert_eq!(page(&mut s, &blank), 0);
-    s.execute("document.open", &json!({"name": "x.ai", "dataBase64": vectorcraft_format::base64_encode(&blank)})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "x.ai", "dataBase64": vectorcraft_format::base64_encode(&blank)})).unwrap();
     assert_eq!(objects(&s.doc().unwrap().doc), 3);
     // Use Compression off writes the content uncompressed: a larger file.
     let mut s = three_boards();
@@ -434,7 +434,7 @@ fn an_ai_save_refuses_an_artboard_the_document_does_not_have_as_an_export_does()
         p.as_object_mut().unwrap().extend(pick.as_object().unwrap().clone());
         let r = s.execute("file.saveCopy", &p).unwrap();
         let mut o = Session::new();
-        o.execute("document.open", &json!({"name": "x.ai", "dataBase64": r["dataBase64"]})).unwrap();
+        o.execute("document.open", &json!({"postScriptAI": true, "name": "x.ai", "dataBase64": r["dataBase64"]})).unwrap();
         assert_eq!(o.doc().unwrap().doc.artboards.len(), 3, "{p}");
     }
 }
@@ -655,7 +655,7 @@ fn a_ai_file_ignores_precision_as_save_does() {
         for precision in [json!(3), json!(10)] {
             let r = s.execute(cmd, &json!({"format": "ai", "precision": precision})).unwrap();
             let mut t = Session::new();
-            t.execute("document.open", &json!({"name": "x.ai", "dataBase64": r["dataBase64"]})).unwrap();
+            t.execute("document.open", &json!({"postScriptAI": true, "name": "x.ai", "dataBase64": r["dataBase64"]})).unwrap();
             let NodeKind::Path { path, .. } = &t.doc().unwrap().doc.layers[0].children().unwrap()[0].kind else { panic!("not a path") };
             let got: Vec<_> = path.subpaths.iter().flat_map(|sp| sp.anchors.iter().map(|a| a.p)).collect();
             assert_eq!(got, want, "{cmd} {precision}");
@@ -683,7 +683,7 @@ fn the_preview_and_pdf_of_a_save_at_a_precision_show_the_rounded_art() {
     // The embedded PDF, opened, has the path on whole points.
     let pdf = vectorcraft_format::pdf_content(&file).unwrap();
     let mut t = Session::new();
-    t.execute("document.open", &json!({"name": "x.pdf", "dataBase64": vectorcraft_format::base64_encode(&pdf)})).unwrap();
+    t.execute("document.open", &json!({"postScriptAI": true, "name": "x.pdf", "dataBase64": vectorcraft_format::base64_encode(&pdf)})).unwrap();
     let mut got = vec![];
     for l in &t.doc().unwrap().doc.layers {
         all_anchors(l, &mut got);

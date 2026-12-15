@@ -307,17 +307,17 @@ fn dwg_and_pagemaker_say_what_to_use_instead() {
     let e = s.execute("document.export", &json!({"format": "pict"})).unwrap_err().to_string();
     assert!(e.contains("PICT files can be opened but not written"), "{e}");
     let e = s
-        .execute("document.open", &json!({"name": "old.pct", "dataBase64": vectorcraft_format::base64_encode(&[0u8; 600])}))
+        .execute("document.open", &json!({"postScriptAI": true, "name": "old.pct", "dataBase64": vectorcraft_format::base64_encode(&[0u8; 600])}))
         .unwrap_err()
         .to_string();
     assert!(e.contains("not a PICT file"), "{e}");
     let e = s
-        .execute("document.open", &json!({"name": "site.dwg", "dataBase64": vectorcraft_format::base64_encode(b"AC1032\0\0")}))
+        .execute("document.open", &json!({"postScriptAI": true, "name": "site.dwg", "dataBase64": vectorcraft_format::base64_encode(b"AC1032\0\0")}))
         .unwrap_err()
         .to_string();
     assert!(e.contains("DWG is not available"), "{e}");
     let e = s
-        .execute("document.open", &json!({"name": "brochure.PMD", "dataBase64": vectorcraft_format::base64_encode(b"PageMaker")}))
+        .execute("document.open", &json!({"postScriptAI": true, "name": "brochure.PMD", "dataBase64": vectorcraft_format::base64_encode(b"PageMaker")}))
         .unwrap_err()
         .to_string();
     assert!(e.contains("brochure.PMD") && e.contains("PageMaker"), "{e}");

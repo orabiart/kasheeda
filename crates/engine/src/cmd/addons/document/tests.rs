@@ -47,7 +47,7 @@ fn a_timestamped_copy_goes_next_to_the_document_which_stays_as_it_was() {
     assert_eq!((st.history.undo.len(), &st.doc.title, st.is_dirty()), (steps, &title, true), "no step; still modified");
     // The copy holds the document as it is now: the ellipse too.
     let mut other = Session::new();
-    other.execute("document.open", &json!({"path": copy})).unwrap();
+    other.execute("document.open", &json!({"postScriptAI": true, "path": copy})).unwrap();
     assert_eq!(other.doc().unwrap().doc.layers[0].children().unwrap().len(), 2);
     // The same minute again: numbered.
     let r = stamp(&mut s, json!({"time": TIME})).unwrap();

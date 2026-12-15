@@ -291,7 +291,7 @@ fn a_missing_file_keeps_its_relative_path_in_the_new_document() {
     std::fs::remove_dir_all(&b.0).unwrap();
     std::fs::rename(&a.0, &b.0).unwrap();
     std::fs::rename(b.0.join("art"), away.0.join("art")).unwrap();
-    let r = s.execute("document.open", &json!({"path": b.file("poster.ka")})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "path": b.file("poster.ka")})).unwrap();
     assert_eq!(r["missingLinks"][0]["name"], "photo.png", "{r}");
     s.execute(CMD, &json!({})).unwrap();
     let copy = b.file("copy.ka");
@@ -315,7 +315,7 @@ fn a_file_back_beside_the_source_it_was_read_from_is_found_from_the_new_document
     std::fs::remove_dir_all(&b.0).unwrap();
     std::fs::rename(&a.0, &b.0).unwrap();
     std::fs::rename(b.0.join("art"), away.0.join("art")).unwrap();
-    s.execute("document.open", &json!({"path": b.file("poster.ka")})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": b.file("poster.ka")})).unwrap();
     std::fs::create_dir_all(b.0.join("saved")).unwrap();
     s.execute("document.save", &json!({"path": b.file("saved/poster.ka")})).unwrap();
     std::fs::rename(away.0.join("art"), b.0.join("art")).unwrap();

@@ -1528,7 +1528,7 @@ fn include_bleed_native_files_hold_the_bleed_once() {
     let [(media, bleed, ..)] = page_sizes(pdf)[..] else { panic!("one page") };
     let reopened = |name: &str, bytes: &[u8]| -> (Session, Vec<PageSizes>) {
         let mut t = Session::new();
-        t.execute("document.open", &json!({"name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap();
+        t.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap();
         let r = t.execute("document.exportPdf", &json!({"bleed": {"useDocument": true}, "preserveEditing": false})).unwrap();
         let pages = page_sizes(&b64(&r));
         (t, pages)

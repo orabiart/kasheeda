@@ -1237,7 +1237,7 @@ fn shape_builder_cuts_gradient_shapes_from_a_pdf_along_their_outlines() {
     };
     let bytes = pdf(&[page], None);
     let mut s = Session::new();
-    s.execute("document.open", &json!({"name": "diamonds.pdf", "dataBase64": vectorcraft_format::base64_encode(&bytes)})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "diamonds.pdf", "dataBase64": vectorcraft_format::base64_encode(&bytes)})).unwrap();
     s.execute("select.all", &json!({})).unwrap();
     let r = s.execute("shapeBuilder.merge", &json!({"points": [[250, 100]]})).unwrap();
     let mut pieces: Vec<(f64, Rect, Paint)> =

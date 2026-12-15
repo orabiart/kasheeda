@@ -306,7 +306,7 @@ fn ai_export_preserves_placed_links_while_drawing_full_art_or_previews() {
                 }
                 let mut restored = session();
                 let result = restored
-                    .execute("document.open", &json!({"name": "export.ai", "dataBase64": vectorcraft_format::base64_encode(&bytes)}))
+                    .execute("document.open", &json!({"postScriptAI": true, "name": "export.ai", "dataBase64": vectorcraft_format::base64_encode(&bytes)}))
                     .unwrap();
                 assert_eq!(result["restored"], true);
                 assert_eq!(placed(&restored, id), original, "link metadata stays editable");
@@ -393,7 +393,7 @@ fn native_included_links_keep_missing_placed_documents_editable() {
         if missing {
             std::fs::remove_file(&src).unwrap();
         }
-        s.execute("document.open", &json!({"name": "parent.ka", "dataBase64": vectorcraft_format::base64_encode(&parent)})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "name": "parent.ka", "dataBase64": vectorcraft_format::base64_encode(&parent)})).unwrap();
         let original = placed(&s, id);
         assert!(s.doc().unwrap().doc.images[&original.key].is_proxy());
         let before = s.execute("document.json", &json!({})).unwrap();
@@ -419,7 +419,7 @@ fn native_included_links_keep_missing_placed_documents_editable() {
                         restored
                             .execute(
                                 "document.open",
-                                &json!({"name": "included.ka", "dataBase64": vectorcraft_format::base64_encode(&bytes)}),
+                                &json!({"postScriptAI": true, "name": "included.ka", "dataBase64": vectorcraft_format::base64_encode(&bytes)}),
                             )
                             .unwrap();
                         assert_eq!(placed(&restored, id), original);
@@ -677,7 +677,7 @@ fn link_pages_opens_each_picked_pdf_page_as_a_linked_placed_document() {
     let src = dir.file("flyer.pdf");
     pdf_source(&src, "pdf", &[RED, BLUE, RED], 0);
     let mut s = Session::new();
-    let r = s.execute("document.open", &json!({"path": src, "linkPages": true, "pages": "2-3"})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "path": src, "linkPages": true, "pages": "2-3"})).unwrap();
     assert_eq!((r["format"].as_str(), r["restored"].as_bool()), (Some("pdf"), Some(false)), "{r}");
     let st = s.doc().unwrap();
     assert_eq!(st.path, None, "Save asks for a name instead of writing over the PDF");
@@ -707,7 +707,7 @@ fn link_pages_opens_each_picked_pdf_page_as_a_linked_placed_document() {
     assert_eq!(bounds(&s, ids[0]), boards[0]);
     assert!(near(colour_at(d, boards[0]), BLUE));
     // Every page, with the art's bounds as the artboard.
-    s.execute("document.open", &json!({"path": src, "linkPages": true, "cropTo": "bounding"})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": src, "linkPages": true, "cropTo": "bounding"})).unwrap();
     let d = &s.doc().unwrap().doc;
     assert_eq!(d.artboards.len(), 3);
     assert!(d.layers.iter().flat_map(|l| l.children().unwrap()).all(|n| matches!(&n.kind, NodeKind::PlacedDocument(p) if p.bounding)));
@@ -721,13 +721,13 @@ fn linked_pages_share_one_copy_of_the_file_and_open_in_the_pages_color_mode() {
     let page = || PdfPage::new(100.0, 50.0, "0 0.5 1 0 k 0 0 100 50 re f");
     write(&src, &pdf(&[page(), page(), page()], None));
     let mut s = Session::new();
-    s.execute("document.open", &json!({"path": src, "linkPages": true})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": src, "linkPages": true})).unwrap();
     let d = &s.doc().unwrap().doc;
     assert_eq!(d.color_mode, vectorcraft_doc::ColorMode::Cmyk, "pages painted in CMYK open as a CMYK document");
     let blobs: Vec<_> = d.images.values().map(|b| b.bytes.clone()).collect();
     assert_eq!(blobs.len(), 3);
     assert!(blobs.iter().all(|b| std::sync::Arc::ptr_eq(b, &blobs[0])), "one copy of the file for every page");
-    s.execute("document.open", &json!({"path": src, "linkPages": true, "colorMode": "rgb"})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": src, "linkPages": true, "colorMode": "rgb"})).unwrap();
     assert_eq!(s.doc().unwrap().doc.color_mode, vectorcraft_doc::ColorMode::Rgb, "colorMode wins");
 }
 
@@ -741,7 +741,7 @@ fn linked_pages_read_the_file_once_and_a_blank_page_keeps_its_crop_box() {
     let mut s = Session::new();
     // A freed buffer that had the blob's address may have been read before, in another test.
     let mark = vectorcraft_pdf::read_mark();
-    s.execute("document.open", &json!({"path": src, "linkPages": true, "cropTo": "bounding"})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": src, "linkPages": true, "cropTo": "bounding"})).unwrap();
     let d = &s.doc().unwrap().doc;
     let boards: Vec<Rect> = d.artboards.iter().map(|a| a.rect).collect();
     assert_eq!(boards.len(), 3, "{boards:?}");
@@ -776,7 +776,7 @@ fn link_pages_is_refused_without_a_path_for_other_files_and_with_a_password_or_o
     }
     assert!(s.documents().is_empty(), "nothing opened");
     // Off, the pages open as editable art.
-    s.execute("document.open", &json!({"path": src, "linkPages": false})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": src, "linkPages": false})).unwrap();
     assert!(!s.doc().unwrap().doc.has_placed());
 }
 
@@ -1288,10 +1288,10 @@ fn documents_that_place_each_other_dont_loop() {
     let mut s = session();
     place(&mut s, &a);
     save(&mut s, &b);
-    s.execute("document.open", &json!({"path": a})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": a})).unwrap();
     place(&mut s, &b);
     save(&mut s, &a);
-    s.execute("document.open", &json!({"path": b})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": b})).unwrap();
     let u = s.execute("links.update", &json!({})).unwrap();
     assert_eq!(u["updated"].as_array().map(Vec::len), Some(1), "{u}");
     // Drawn and output a few levels deep, then their previews.
@@ -1557,7 +1557,7 @@ fn saving_a_document_refreshes_the_open_documents_that_place_it() {
     let id = place(&mut s, &src);
     let parent = s.active_index().unwrap();
     // Open the file, recolour it and save it.
-    s.execute("document.open", &json!({"path": src})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": src})).unwrap();
     s.execute("select.all", &json!({})).unwrap();
     s.execute("paint.setFill", &json!({"color": "#1414e6"})).unwrap();
     s.execute("document.save", &json!({})).unwrap();
@@ -1587,7 +1587,7 @@ fn saving_a_document_refreshes_its_placed_copies_inside_symbols_and_patterns() {
     let mut in_layers = 0;
     s.doc().unwrap().doc.walk(|n| in_layers += usize::from(matches!(n.kind, NodeKind::PlacedDocument(_))));
     assert_eq!(in_layers, 0, "no placed document in the layers");
-    s.execute("document.open", &json!({"path": src})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": src})).unwrap();
     s.execute("select.all", &json!({})).unwrap();
     s.execute("paint.setFill", &json!({"color": "#1414e6"})).unwrap();
     s.execute("document.save", &json!({})).unwrap();
@@ -1612,7 +1612,7 @@ fn saving_a_document_refreshes_its_placed_copy_in_a_stored_brush() {
     s.execute("brush.new", &json!({"type": "scatter", "name": "Logos", "ids": [id.0]})).unwrap();
     s.execute("edit.clear", &json!({"ids": [id.0]})).unwrap();
     let parent = s.active_index().unwrap();
-    s.execute("document.open", &json!({"path": src})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": src})).unwrap();
     s.execute("select.all", &json!({})).unwrap();
     s.execute("paint.setFill", &json!({"color": "#1414e6"})).unwrap();
     s.execute("document.save", &json!({})).unwrap();
@@ -1845,7 +1845,7 @@ fn pdf_editing_keeps_placed_links_separate_from_drawn_previews() {
         if missing {
             std::fs::remove_file(&src).unwrap();
         }
-        s.execute("document.open", &json!({"name": "parent.ka", "dataBase64": vectorcraft_format::base64_encode(&parent)})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "name": "parent.ka", "dataBase64": vectorcraft_format::base64_encode(&parent)})).unwrap();
         let original = placed(&s, id);
         assert!(s.doc().unwrap().doc.images[&original.key].is_proxy());
         let before = s.execute("document.json", &json!({})).unwrap();
@@ -1868,7 +1868,7 @@ fn pdf_editing_keeps_placed_links_separate_from_drawn_previews() {
             );
             let mut restored = Session::new();
             assert_eq!(
-                restored.execute("document.open", &json!({"name":"editable.pdf","dataBase64":vectorcraft_format::base64_encode(&bytes)})).unwrap()["restored"],
+                restored.execute("document.open", &json!({"postScriptAI": true, "name":"editable.pdf","dataBase64":vectorcraft_format::base64_encode(&bytes)})).unwrap()["restored"],
                 true
             );
             assert_eq!(placed(&restored, id), original);
@@ -1906,11 +1906,11 @@ fn eps_editing_keeps_placed_links_and_requested_source_bytes() {
         let mut s = session();
         parent_star(&mut s);
         let id = place(&mut s, &src);
-        let parent = decode(&s.execute("document.serialize", &json!({"format":"vectorcraft"})).unwrap());
+        let parent = decode(&s.execute("document.serialize", &json!({"format":"ka"})).unwrap());
         if missing {
             std::fs::remove_file(&src).unwrap();
         }
-        s.execute("document.open", &json!({"name":"parent.ka","dataBase64":vectorcraft_format::base64_encode(&parent)})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "name":"parent.ka","dataBase64":vectorcraft_format::base64_encode(&parent)})).unwrap();
         let original = placed(&s, id);
         assert!(s.doc().unwrap().doc.images[&original.key].is_proxy());
         let before = s.execute("document.json", &json!({})).unwrap();
@@ -1951,7 +1951,7 @@ fn eps_editing_keeps_placed_links_and_requested_source_bytes() {
                 let mut restored = Session::new();
                 assert_eq!(
                     restored
-                        .execute("document.open", &json!({"name":"editable.eps","dataBase64":vectorcraft_format::base64_encode(&bytes)}))
+                        .execute("document.open", &json!({"postScriptAI": true, "name":"editable.eps","dataBase64":vectorcraft_format::base64_encode(&bytes)}))
                         .unwrap()["restored"],
                     true
                 );
@@ -1987,7 +1987,7 @@ fn svg_editing_keeps_placed_links_separate_from_drawn_previews() {
         if missing {
             std::fs::remove_file(&src).unwrap();
         }
-        s.execute("document.open", &json!({"name": "parent.ka", "dataBase64": vectorcraft_format::base64_encode(&parent)})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "name": "parent.ka", "dataBase64": vectorcraft_format::base64_encode(&parent)})).unwrap();
         let original = placed(&s, id);
         assert!(s.doc().unwrap().doc.images[&original.key].is_proxy());
         let before = s.execute("document.json", &json!({})).unwrap();
@@ -2007,7 +2007,7 @@ fn svg_editing_keeps_placed_links_separate_from_drawn_previews() {
                 );
                 let mut restored = Session::new();
                 let opened = restored
-                    .execute("document.open", &json!({"name": format!("editable.{format}"), "dataBase64": vectorcraft_format::base64_encode(&bytes)}))
+                    .execute("document.open", &json!({"postScriptAI": true, "name": format!("editable.{format}"), "dataBase64": vectorcraft_format::base64_encode(&bytes)}))
                     .unwrap();
                 assert_eq!(opened["restored"], true, "{opened}");
                 eprintln!("SVG_EDITING_RESTORED_READY missing={missing} format={format} command={command}");
@@ -2030,7 +2030,7 @@ fn svg_editing_keeps_placed_links_separate_from_drawn_previews() {
             let mut reopened = Session::new();
             assert_eq!(
                 reopened
-                    .execute("document.open", &json!({"name": format!("plain.{format}"), "dataBase64": vectorcraft_format::base64_encode(&bytes)}))
+                    .execute("document.open", &json!({"postScriptAI": true, "name": format!("plain.{format}"), "dataBase64": vectorcraft_format::base64_encode(&bytes)}))
                     .unwrap()["restored"],
                 false
             );
@@ -2043,7 +2043,7 @@ fn svg_editing_keeps_placed_links_separate_from_drawn_previews() {
             restored
                 .execute(
                     "document.open",
-                    &json!({"name": format!("alias.{format}"), "dataBase64": vectorcraft_format::base64_encode(&enc.files[0].1)}),
+                    &json!({"postScriptAI": true, "name": format!("alias.{format}"), "dataBase64": vectorcraft_format::base64_encode(&enc.files[0].1)}),
                 )
                 .unwrap();
             assert_eq!(placed(&restored, id), original, "{alias}");

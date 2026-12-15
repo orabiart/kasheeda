@@ -397,7 +397,7 @@ fn members(s: &Session, id: NodeId) -> Vec<NodeId> {
 fn reopened(s: &Session) -> Session {
     let bytes = vectorcraft_format::save(&s.active().unwrap().doc, false);
     let mut o = Session::new();
-    o.execute("document.open", &json!({"name": "traced.ka", "dataBase64": vectorcraft_format::base64_encode(&bytes)})).unwrap();
+    o.execute("document.open", &json!({"postScriptAI": true, "name": "traced.ka", "dataBase64": vectorcraft_format::base64_encode(&bytes)})).unwrap();
     o
 }
 

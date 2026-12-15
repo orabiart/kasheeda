@@ -38,7 +38,7 @@ pub(crate) fn opaque(r: &Rendered, x: u32, y: u32) -> bool {
 fn reopened(s: &mut Session, format: &str) -> Rendered {
     let data = s.execute("document.export", &json!({"format": format})).unwrap()["dataBase64"].clone();
     let mut o = Session::new();
-    o.execute("document.open", &json!({"name": format!("clip.{format}"), "dataBase64": data})).unwrap();
+    o.execute("document.open", &json!({"postScriptAI": true, "name": format!("clip.{format}"), "dataBase64": data})).unwrap();
     render(&o)
 }
 
@@ -220,7 +220,7 @@ const SVG: &str = r##"<svg xmlns="http://www.w3.org/2000/svg" width="100" height
 #[test]
 fn imported_multi_shape_and_even_odd_clip_paths_clip() {
     let mut s = Session::new();
-    s.execute("document.open", &json!({"name": "clips.svg", "dataBase64": vectorcraft_format::base64_encode(SVG.as_bytes())})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "clips.svg", "dataBase64": vectorcraft_format::base64_encode(SVG.as_bytes())})).unwrap();
     let d = &s.doc().unwrap().doc;
     let mut kinds = vec![];
     d.walk(|n| {

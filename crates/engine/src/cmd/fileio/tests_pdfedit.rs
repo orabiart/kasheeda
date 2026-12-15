@@ -12,7 +12,7 @@ fn b64(v: &Value) -> Vec<u8> {
 }
 
 fn open(s: &mut Session, name: &str, bytes: &[u8]) -> Value {
-    s.execute("document.open", &json!({"name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap()
+    s.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap()
 }
 
 /// The path of `name` in the test's folder `dir`.
@@ -42,7 +42,7 @@ fn a_pdf_saved_with_preserve_editing_reopens_as_the_same_document() {
     assert_eq!(comparable(&s.doc().unwrap().doc), before, "the document came back exactly");
     assert_eq!(s.doc().unwrap().path, None, "a PDF is not saved over");
     // Picking pages imports them as artwork.
-    let r = s.execute("document.open", &json!({"name": "rich.pdf", "dataBase64": vectorcraft_format::base64_encode(&pdf), "pages": "1"})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "name": "rich.pdf", "dataBase64": vectorcraft_format::base64_encode(&pdf), "pages": "1"})).unwrap();
     assert_eq!(r["restored"], false, "{r}");
     // Off: the pages import as artwork.
     let plain = b64(&s.execute("document.exportPdf", &json!({"preserveEditing": false})).unwrap());
@@ -62,7 +62,7 @@ fn opening_a_preserve_editing_pdf_without_editing_data_imports_its_pages() {
         .execute(
             "document.open",
             &json!({
-                "name": "rich.pdf",
+                "postScriptAI": true, "name": "rich.pdf",
                 "dataBase64": exported["dataBase64"],
                 "cropTo": "media",
                 "editingData": false,
@@ -146,7 +146,7 @@ fn ai_files_are_pdfs_that_save_and_reopen_editable() {
     assert!(vectorcraft_pdf::editing(&bytes).is_some_and(|e| e.intact), "always carries the document");
     assert_eq!(s.doc().unwrap().path.as_deref(), Some(path.as_str()), "the document takes the path");
     // Reopening restores it and keeps the path: Save writes .ai again.
-    let r = s.execute("document.open", &json!({"path": path})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     assert_eq!((&r["format"], &r["restored"]), (&json!("ai"), &json!(true)), "{r}");
     assert_eq!(comparable(&s.doc().unwrap().doc), before);
     assert_eq!(s.doc().unwrap().path.as_deref(), Some(path.as_str()));
@@ -161,7 +161,7 @@ fn ai_files_are_pdfs_that_save_and_reopen_editable() {
     let plain = b64(&s.execute("document.exportPdf", &json!({"preserveEditing": false})).unwrap());
     let plain_path = tmp(&scratch, "plain.ai");
     std::fs::write(&plain_path, plain).unwrap();
-    let r = s.execute("document.open", &json!({"path": plain_path})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "path": plain_path})).unwrap();
     assert_eq!(r["restored"], false);
     assert_eq!(s.doc().unwrap().path, None);
 }
@@ -179,7 +179,7 @@ fn exports_write_ai_as_save_as_does() {
     let bytes = std::fs::read(&path).unwrap();
     assert!(bytes.starts_with(b"%PDF") && vectorcraft_pdf::editing(&bytes).is_some_and(|e| e.intact), "PDF-compatible, carrying the document");
     assert_eq!(s.doc().unwrap().path, None, "an export doesn't give the document a path");
-    let r = s.execute("document.open", &json!({"path": path})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     assert_eq!((&r["format"], &r["restored"]), (&json!("ai"), &json!(true)), "{r}");
     assert_eq!(comparable(&s.doc().unwrap().doc), before);
     // Its options as Save As takes them; no path gives the bytes.
@@ -204,7 +204,7 @@ fn an_ai_with_an_artboard_past_14400_pt_reopens_at_its_size() {
     assert_eq!(open(&mut s, "big.ai", &ai)["restored"], true);
     assert_eq!(size(&s), (20_000.0, 10_000.0));
     // Picking its page opens the PDF part.
-    let r = s.execute("document.open", &json!({"name": "big.ai", "dataBase64": vectorcraft_format::base64_encode(&ai), "pages": "1"})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "name": "big.ai", "dataBase64": vectorcraft_format::base64_encode(&ai), "pages": "1"})).unwrap();
     assert_eq!(r["restored"], false, "{r}");
     assert_eq!(size(&s), (20_000.0, 10_000.0));
 }

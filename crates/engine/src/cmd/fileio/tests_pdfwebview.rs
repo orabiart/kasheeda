@@ -87,7 +87,7 @@ fn fast_web_view_through_every_pdf_path() {
     assert!(linearised(&pdf) && warnings.is_empty(), "{warnings:?}");
     // Reopened: the pages, and the document the editing data carries.
     s.execute("document.close", &json!({"force": true})).ok();
-    let v = s.execute("document.open", &json!({"dataBase64": vectorcraft_format::base64_encode(&pdf), "name": "web.pdf"})).unwrap();
+    let v = s.execute("document.open", &json!({"postScriptAI": true, "dataBase64": vectorcraft_format::base64_encode(&pdf), "name": "web.pdf"})).unwrap();
     assert!(v.is_object());
     assert_eq!(s.doc().unwrap().doc.artboards.len(), 3);
     assert!(s.doc().unwrap().doc.layers[0].children().unwrap().iter().any(|n| n.path_data().is_some()), "the ellipse is back");

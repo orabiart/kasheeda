@@ -128,7 +128,7 @@ pub(crate) fn save(s: &mut Session, path: &str) {
 }
 
 pub(crate) fn open(s: &mut Session, path: &str) -> Value {
-    s.execute("document.open", &json!({"path": path})).unwrap()
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap()
 }
 
 #[test]
@@ -2081,7 +2081,7 @@ fn without_a_file_system_the_saved_preview_shows() {
     let doc = vectorcraft_format::load(&saved).unwrap();
     assert!(doc.images.values().all(|b| b.is_proxy()));
     assert!(near(centre_colour(&doc), RED), "the preview renders");
-    let r = s.execute("document.open", &json!({"name": "poster.ka", "dataBase64": vectorcraft_format::base64_encode(&saved)})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "name": "poster.ka", "dataBase64": vectorcraft_format::base64_encode(&saved)})).unwrap();
     assert_eq!(r["missingLinks"][0]["ids"], json!([id.0]));
     assert!(near(centre_colour(&s.doc().unwrap().doc), RED));
     // Exports carry the preview.

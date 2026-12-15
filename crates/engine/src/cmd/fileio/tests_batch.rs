@@ -143,11 +143,11 @@ fn document_formats_write_one_artboard_each() {
     s.execute("shape.ellipse", &json!({"x": second.x0 + 5.0, "y": 5, "width": 10, "height": 10})).unwrap();
     let r = export(&mut s, json!({"formats": [{"format": "vectorcraft"}, {"format": "ai"}, {"format": "eps"}]}));
     let n = names(&r);
-    assert_eq!(n, ["Artboard-1.vectorcraft", "Artboard-1.ai", "Artboard-1.eps", "Artboard-2.vectorcraft", "Artboard-2.ai", "Artboard-2.eps"]);
+    assert_eq!(n, ["Artboard-1.ka", "Artboard-1.ai", "Artboard-1.eps", "Artboard-2.ka", "Artboard-2.ai", "Artboard-2.eps"]);
     let all = files(&r);
     for (name, bytes) in &all {
         let mut t = Session::new();
-        t.execute("document.open", &json!({"name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap();
+        t.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap();
         let d = &t.doc().unwrap().doc;
         assert_eq!(d.artboards.len(), 1, "{name}: that artboard alone");
         let objects: usize = d.layers.iter().filter_map(|l| l.children()).map(|c| c.len()).sum();

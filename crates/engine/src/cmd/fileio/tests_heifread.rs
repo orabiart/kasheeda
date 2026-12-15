@@ -61,7 +61,7 @@ fn quadrants_open_and_place_as_their_pixels() {
     for name in ["photo.heic", "photo.heif", "unknown.bin"] {
         let mut s = Session::new();
         let encoded = vectorcraft_format::base64_encode(QUADRANTS);
-        let opened = s.execute("document.open", &json!({"name": name, "dataBase64": encoded})).unwrap();
+        let opened = s.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": encoded})).unwrap();
         assert_eq!(opened["format"], "heif", "{name}");
         assert_eq!(s.doc().unwrap().doc.artboards[0].rect.size(), vectorcraft_geom::Size::new(32.0, 32.0));
         let blob = s.doc().unwrap().doc.images.values().next().unwrap();
@@ -160,7 +160,7 @@ fn the_containers_rotation_is_applied() {
     assert!(close(img.get_pixel(8, 4).0, [255, 0, 0, 255], 8), "{:?}", img.get_pixel(8, 4));
     assert!(close(img.get_pixel(8, 27).0, [0, 0, 255, 255], 8), "{:?}", img.get_pixel(8, 27));
     let mut s = Session::new();
-    s.execute("document.open", &json!({"name": "a.heic", "dataBase64": vectorcraft_format::base64_encode(ROTATED)})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "a.heic", "dataBase64": vectorcraft_format::base64_encode(ROTATED)})).unwrap();
     assert_eq!(s.doc().unwrap().doc.artboards[0].rect.size(), vectorcraft_geom::Size::new(16.0, 32.0));
 }
 
@@ -202,7 +202,7 @@ fn exif_resolution_sizes_the_image_and_72_ppi_without_it() {
     assert!((got.0 - 300.0).abs() < 0.01 && (got.1 - 300.0).abs() < 0.01, "{got:?}");
     assert_eq!(ppi::resolution(QUADRANTS), None);
     let mut s = Session::new();
-    s.execute("document.open", &json!({"name": "a.heic", "dataBase64": vectorcraft_format::base64_encode(PPI300)})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "a.heic", "dataBase64": vectorcraft_format::base64_encode(PPI300)})).unwrap();
     let size = s.doc().unwrap().doc.artboards[0].rect.size();
     assert!((size.width - 7.68).abs() < 0.001 && (size.height - 7.68).abs() < 0.001, "{size:?}");
     let blob = s.doc().unwrap().doc.images.values().next().unwrap();
@@ -214,7 +214,7 @@ fn exif_resolution_sizes_the_image_and_72_ppi_without_it() {
     let img = load::raster_image(ROTATED_300X150).unwrap();
     assert_eq!((img.width, img.height, img.ppi), (16, 32, Some((150.0, 300.0))));
     let mut s = Session::new();
-    s.execute("document.open", &json!({"name": "a.heic", "dataBase64": vectorcraft_format::base64_encode(ROTATED_300X150)})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "a.heic", "dataBase64": vectorcraft_format::base64_encode(ROTATED_300X150)})).unwrap();
     let size = s.doc().unwrap().doc.artboards[0].rect.size();
     assert!((size.width - 7.68).abs() < 0.001 && (size.height - 7.68).abs() < 0.001, "{size:?}");
 }

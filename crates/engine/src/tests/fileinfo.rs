@@ -150,7 +150,7 @@ fn inspect_and_open_report_the_file_info_title_beside_the_file_name() {
     assert_eq!((r["title"].as_str(), r["fileInfoTitle"].as_str()), (Some("poster.ka"), Some("Poster: final")));
     // Opened from the file, in another session.
     let mut s = Session::new();
-    let opened = s.execute("document.open", &json!({"path": path.to_str().unwrap()})).unwrap();
+    let opened = s.execute("document.open", &json!({"postScriptAI": true, "path": path.to_str().unwrap()})).unwrap();
     assert_eq!((opened["title"].as_str(), opened["fileInfoTitle"].as_str()), (Some("poster.ka"), Some("Poster: final")));
     let r = s.execute("document.inspect", &json!({"depth": 0})).unwrap();
     assert_eq!((r["title"].as_str(), r["fileInfoTitle"].as_str()), (Some("poster.ka"), Some("Poster: final")));
@@ -177,7 +177,7 @@ fn an_exported_pdf_opens_with_its_file_info() {
     let mut s = session();
     s.execute("file.info", &info()).unwrap();
     let exported = s.execute("document.export", &json!({"format": "pdf", "preserveEditing": false})).unwrap();
-    let r = s.execute("document.open", &json!({"name": "poster.pdf", "dataBase64": exported["dataBase64"]})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "name": "poster.pdf", "dataBase64": exported["dataBase64"]})).unwrap();
     assert_eq!(r["restored"], false, "opened from its pages");
     let back = s.execute("file.info", &json!({})).unwrap();
     assert_eq!(back["author"], "Ada Lovelace");
@@ -293,7 +293,7 @@ fn a_pdf_compatible_ai_opens_with_the_file_info_of_its_xmp_packet() {
     let catalog = format!("/Metadata {} 0 R ", first_extra(1));
     let bytes = pdf_with_catalog(&[PdfPage::new(100.0, 100.0, "0 0 1 rg 10 10 50 50 re f")], &[&stream], &catalog, None);
     let mut s = Session::new();
-    s.execute("document.open", &json!({"name": "notes.ai", "dataBase64": vectorcraft_format::base64_encode(&bytes)})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "notes.ai", "dataBase64": vectorcraft_format::base64_encode(&bytes)})).unwrap();
     let m = &s.doc().unwrap().doc.metadata;
     assert_eq!((m.author.as_str(), m.keywords.clone()), ("Grace Hopper", vec!["navy".to_string(), "cobol".into()]));
     assert_eq!((m.copyright_status, m.copyright_notice.as_str()), (CopyrightStatus::PublicDomain, "No rights reserved"));
@@ -334,7 +334,7 @@ fn pdf_titled(info: Option<&str>, xmp_title: Option<&str>) -> Vec<u8> {
 /// A document called `name` with content `bytes` opened (as `document.open` with no path: the tab
 /// shows the document's name), `s` holding it.
 fn open_named(s: &mut Session, name: &str, bytes: &[u8]) -> Value {
-    s.execute("document.open", &json!({"name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap()
+    s.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap()
 }
 
 /// The document's name (its tab) and its File Info title.
@@ -412,7 +412,7 @@ fn a_file_with_a_title_opened_from_a_path_is_named_after_the_file() {
     let path = dir.join("box.svg");
     std::fs::write(&path, svg_titled("<title>Access paths</title>")).unwrap();
     let mut s = Session::new();
-    let r = s.execute("document.open", &json!({"path": path.to_str().unwrap()})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "path": path.to_str().unwrap()})).unwrap();
     assert_eq!((r["title"].as_str(), r["fileInfoTitle"].as_str()), (Some("box.svg"), Some("Access paths")));
     let r = s.execute("document.inspect", &json!({"depth": 0})).unwrap();
     assert_eq!((r["title"].as_str(), r["fileInfoTitle"].as_str()), (Some("box.svg"), Some("Access paths")));
@@ -586,7 +586,7 @@ fn an_untitled_document_saved_to_a_file_exports_titled_after_it() {
     assert!(!pdf.contains("/DisplayDocTitle true"), "{pdf}");
     // Opened from that file, in another session.
     let mut s = Session::new();
-    s.execute("document.open", &json!({"path": path.to_str().unwrap()})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path.to_str().unwrap()})).unwrap();
     for pdf in pdf_texts(&mut s) {
         assert!(pdf.contains("/Title(Document C)") && !pdf.contains("Untitled"), "{}", xmp_title(&pdf));
     }

@@ -409,7 +409,7 @@ fn process_one_file(
     ext: &str,
     stem_for: impl FnOnce(&vectorcraft_doc::Document) -> String,
 ) -> Result<Value> {
-    s.execute("document.open", &json!({"path": path}))?;
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path}))?;
     let stem = stem_for(&s.doc()?.doc);
     let rewritten = rewrite_paths(run.steps, run.override_save, run.override_export, run.dest_folder, &stem, ext);
     let batch = play_steps(s, run, places, rewritten)?;
@@ -1323,7 +1323,7 @@ mod tests {
             ["a-2-Artboard-1.vectorcraft", "a-2.vectorcraft", "a-Artboard-1-Artboard-1.vectorcraft", "a-Artboard-1.vectorcraft", "a.vectorcraft"],
             "{r}"
         );
-        s.execute("document.open", &json!({"path": src.join("a-Artboard-1.vectorcraft").to_string_lossy()})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "path": src.join("a-Artboard-1.vectorcraft").to_string_lossy()})).unwrap();
         assert_eq!(s.doc().unwrap().doc.artboards[0].rect.width(), 30.0, "{r}");
     }
 

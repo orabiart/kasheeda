@@ -861,7 +861,7 @@ fn a_saved_document_reads_the_plates_again_and_prints_the_spot_ink() {
     assert!(!unused["names"].as_array().unwrap().iter().any(|n| n == "PANTONE 185 C"), "the plate's swatch is in use: {unused}");
     s.execute("document.save", &json!({ "path": saved })).unwrap();
     let mut s = Session::new();
-    s.execute("document.open", &json!({ "path": saved })).unwrap();
+    s.execute("document.open", &json!({ "postScriptAI": true, "path": saved })).unwrap();
     let list = s.execute("links.list", &json!({})).unwrap();
     assert_eq!(list["links"][0]["format"], "DCS");
     assert_eq!(list["links"][0]["status"], "ok");
@@ -892,7 +892,7 @@ fn a_saved_document_reads_the_plates_again_with_the_low_resolution_eps_proxy() {
     s.execute("document.save", &json!({ "path": saved })).unwrap();
     let mut s = Session::new();
     s.execute("prefs.set", &json!({"key": "lowResProxyEps", "value": true})).unwrap();
-    s.execute("document.open", &json!({ "path": saved })).unwrap();
+    s.execute("document.open", &json!({ "postScriptAI": true, "path": saved })).unwrap();
     let list = s.execute("links.list", &json!({})).unwrap();
     assert_eq!(list["links"][0]["format"], "DCS", "{list}");
     let id = NodeId(list["links"][0]["id"].as_u64().unwrap());

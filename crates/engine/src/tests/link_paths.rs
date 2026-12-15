@@ -57,7 +57,7 @@ fn linked_files_on_other_computers_are_never_read() {
     let doc = save_linked(&dir, &paths);
 
     let mut s = Session::new();
-    let (r, seen) = touched(|| s.execute("document.open", &json!({"path": doc})).unwrap());
+    let (r, seen) = touched(|| s.execute("document.open", &json!({"postScriptAI": true, "path": doc})).unwrap());
     assert_eq!(far_reads(&seen), Vec::<&String>::new());
     // The far paths are missing, saying why; the file beside the document is found.
     assert_eq!(names(&r["missingLinks"]), far.iter().map(String::as_str).collect::<Vec<_>>(), "{r}");
@@ -293,7 +293,7 @@ fn svg_images_on_other_computers_are_never_read() {
     std::fs::write(&path, &svg).unwrap();
 
     let mut s = Session::new();
-    let (r, seen) = touched(|| s.execute("document.open", &json!({"path": path})).unwrap());
+    let (r, seen) = touched(|| s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap());
     assert_eq!(far_reads(&seen), Vec::<&String>::new());
     // Every far image is a placeholder; only the one beside the SVG is read.
     let warnings = r["warnings"].as_array().unwrap();

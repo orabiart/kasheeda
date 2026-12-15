@@ -101,7 +101,7 @@ fn a_file_the_open_left_things_out_of_is_not_written_over_unasked() {
     let original = riff(&children);
     std::fs::write(&src, &original).unwrap();
     let mut s = Session::new();
-    s.execute("document.open", &json!({ "path": src.to_string_lossy() })).unwrap();
+    s.execute("document.open", &json!({ "postScriptAI": true, "path": src.to_string_lossy() })).unwrap();
     let e = s.execute("document.export", &json!({ "path": src.to_string_lossy(), "format": "svg" })).unwrap_err().to_string();
     assert!(e.contains("acknowledgeLoss"), "{e}");
     assert_eq!(std::fs::read(&src).unwrap(), original);
