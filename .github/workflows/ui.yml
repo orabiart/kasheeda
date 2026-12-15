@@ -135,6 +135,6 @@ jobs:
           set -o pipefail
           df -h /; free -m
           # The engine's unit tests, then the Arabic-word integration test: no name filter alone.
-          cargo test -p vectorcraft-engine --lib --no-fail-fast -j 1 2>&1 | tail -12000 | tee engine.log
+          cargo test -p vectorcraft-engine --lib --no-fail-fast -j 1 -- --test-threads=1 2>&1 | tail -12000 | tee engine.log
           cargo test -p vectorcraft-engine arabicword -j 1 2>&1 | tail -40 | tee -a engine.log
           df -h /; free -m
