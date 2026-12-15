@@ -141,7 +141,7 @@ pub fn keep_grant_keys_in_memory() {
 
 /// Keep the key in the system's key store: Keychain on macOS, Credential Manager on Windows, the
 /// Secret Service on Linux and the BSDs, as the generic secret `hmac-sha256-v1` of the service
-/// `org.storytold.vectorcraft.plugin-grants`.
+/// `org.storytold.ka.plugin-grants`.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn use_os_grant_keys() {
     set_grant_key_store(Some(Arc::new(OsGrantKeys::default())));

@@ -84,7 +84,7 @@ fn pages_changed_elsewhere_open_as_artwork_with_a_warning() {
     assert_eq!((&r["warnings"][0], &r["restored"]), (&json!(load::EDITING_STALE), &json!(false)), "{r}");
     assert!(s.doc().unwrap().doc.symbols.is_empty(), "plain import: no symbols");
     // Editing data that isn't a native document can't be read.
-    let damaged = patched(&pdf, b"{\"format\":\"vectorcraft\"", b"{\"format\":\"vectorcrafX\"");
+    let damaged = patched(&pdf, b"{\"format\":\"ka\"", b"{\"format\":\"kx\"");
     let r = open(&mut s, "damaged.pdf", &damaged);
     assert_eq!(r["warnings"][0], load::EDITING_DAMAGED, "{r}");
 }
@@ -724,7 +724,7 @@ fn transparency_clipping_and_opacity_masks_come_back_from_the_editing_copy() {
     }
     // Version 7 has no transparency; it keeps the compound path and the clipping group.
     let r = s.execute("document.export", &json!({"format": "ai", "aiVersion": 7})).unwrap();
-    let legacy = load::load_with("art.ai", &b64(&r), &LoadOptions::default()).unwrap();
+    let legacy = load::load_with("art.ai", &b64(&r), &LoadOptions { postscript_ai: true, ..Default::default() }).unwrap();
     let kinds = see_through_outline(&legacy.doc);
     assert!(kinds.iter().any(|l| l.contains(" compound ")) && kinds.iter().any(|l| l.contains("group clip=true")), "{kinds:#?}");
 }
@@ -1084,7 +1084,7 @@ fn gradients_and_patterns_come_back_from_the_editing_copy() {
         assert_eq!(paint_outline(&editing_copy(&std::fs::read(f).unwrap())), want, "{f}");
     }
     let r = s.execute("document.export", &json!({"format": "ai", "aiVersion": 7})).unwrap();
-    let legacy = load::load_with("art.ai", &b64(&r), &LoadOptions::default()).unwrap();
+    let legacy = load::load_with("art.ai", &b64(&r), &LoadOptions { postscript_ai: true, ..Default::default() }).unwrap();
     // Each gradient the art paints with, by its kind and its stops' places, and its stops' colors
     // within 5% (version 7 writes a gradient stroke as its filled outline, so the objects differ),
     // except a spot color's tint, which version 7 writes through its CMYK equivalent: 70% of that
