@@ -40,6 +40,37 @@ jobs:
           set -o pipefail
           cargo test -p vectorcraft-ui-egui --no-run -j 2 2>&1 | tail -400
           free -m; df -h /
+      # A shot of the real window (rail, icons and all) on its own, before the suite: the suite runs
+      # for tens of minutes and a runner that is taken away mid-run leaves no picture behind. This
+      # step is a picture, not a verdict: the suite below is what decides the build.
+      - name: Rail screenshot, real window
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p shots
+          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui arabic_word_window_shot -- --nocapture 2>&1 | tail -40 | tee shot-window.log
+          ls -la shots
+      - name: Publish the rail screenshot
+        continue-on-error: true
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -o pipefail
+          if [ -z "$(ls -A shots 2>/dev/null)" ]; then echo "no shot to publish"; exit 0; fi
+          rm -rf /tmp/shot-branch && mkdir -p /tmp/shot-branch && cd /tmp/shot-branch
+          git init -q
+          git config user.name "kasheeda ci"
+          git config user.email "ci@kasheeda.invalid"
+          cp "$GITHUB_WORKSPACE"/shots/* . 2>/dev/null || true
+          cp "$GITHUB_WORKSPACE"/shot-window.log . 2>/dev/null || true
+          printf '%s\n' "${GITHUB_SHA}" > COMMIT
+          git add -A
+          git commit -q -m "rail shot for ${GITHUB_SHA}"
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/shots
+          echo "published $(ls | tr '\n' ' ')"
+
       - name: Window screenshot test
         shell: bash
         run: |
