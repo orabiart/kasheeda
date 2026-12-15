@@ -110,9 +110,7 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
         let shown = frame(ui)
             .show(ui, |ui| {
                 ui.set_width(CARD_W);
-                // The panel's own collections own their scrolling, so the card gives them a bounded
-                // body rather than a scroll area of its own.
-                ui.allocate_ui(vec2((CARD_W - INNER).max(40.0), room), |ui| crate::panels::properties::show(app, ui));
+                body_box(app, ui, vec2((CARD_W - INNER).max(40.0), room), crate::panels::properties::show);
             })
             .response;
         card = Some(shown.rect);
@@ -182,7 +180,7 @@ fn card(
                     moved = true;
                 }
                 if !collapsed {
-                    ui.allocate_ui(vec2(inner, (size.y - HEAD).max(80.0)), |ui| body(app, ui));
+                    body_box(app, ui, vec2(inner, (size.y - HEAD).max(80.0)), body);
                 }
             })
             .response;
@@ -210,6 +208,16 @@ fn card(
             }
         }
     }
+}
+
+/// A panel's body in a box of `size`, clipped to it: the panels own their scrolling and would
+/// otherwise draw past the card and over what lies under it.
+fn body_box(app: &mut VectorcraftApp, ui: &mut Ui, size: Vec2, body: fn(&mut VectorcraftApp, &mut Ui)) {
+    let rect = Rect::from_min_size(ui.cursor().min, size);
+    let mut child = ui.new_child(egui::UiBuilder::new().max_rect(rect));
+    child.set_clip_rect(rect.intersect(ui.clip_rect()));
+    body(app, &mut child);
+    ui.advance_cursor_after_rect(rect);
 }
 
 /// The card's title row: the title at the reading-order start, the × at the far edge. A click on
