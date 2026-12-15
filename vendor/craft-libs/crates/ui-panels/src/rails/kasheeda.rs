@@ -10,8 +10,8 @@ use egui::{Color32, CornerRadius, Rect, Shadow, Shape, Ui};
 use crate::style::UiTokens;
 
 /// The comp's shadow under the active tool's tile: `0 4px 10px rgba(255,92,51,.28)`.
-pub const TILE_SHADOW: Shadow =
-    Shadow { offset: [0, 4], blur: 10, spread: 0, color: Color32::from_rgba_unmultiplied(255, 92, 51, 71) };
+/// `rgba(255, 92, 51, .28)`, premultiplied as the constant egui's `Shadow` takes.
+pub const TILE_SHADOW: Shadow = Shadow { offset: [0, 4], blur: 10, spread: 0, color: Color32::from_rgba_premultiplied(71, 26, 14, 71) };
 
 /// Reserves the place of the active tile's shadow, painted under the tile once its rect is known.
 pub fn reserve_tile_shadow(ui: &Ui, active: bool) -> Option<ShapeIdx> {
