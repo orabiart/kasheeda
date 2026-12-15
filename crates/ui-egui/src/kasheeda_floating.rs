@@ -155,7 +155,7 @@ fn card(
         let shown = frame(ui)
             .show(ui, |ui| {
                 ui.set_width(size.x);
-                let head = header(ui, id, title, collapsed, &mut close, &mut fold);
+                let head = header(ui, id, title, size.x, collapsed, &mut close, &mut fold);
                 if head.dragged() {
                     next = at + head.drag_delta();
                     moved = true;
@@ -192,27 +192,25 @@ fn card(
 }
 
 /// The card's title row: the title (a click folds the card, a drag moves it) at the reading-order
-/// start and the × at the far edge.
-fn header(ui: &mut Ui, id: Id, title: &'static str, collapsed: bool, close: &mut bool, fold: &mut Option<bool>) -> egui::Response {
-    let mut clicked = false;
-    let width = ui.available_width();
+/// start and the × at the far edge. `width` is the card's own width: the row never reads the room
+/// it is given, which in a floating area is unbounded.
+fn header(ui: &mut Ui, id: Id, title: &'static str, width: f32, collapsed: bool, close: &mut bool, fold: &mut Option<bool>) -> egui::Response {
     let top = ui.cursor().min;
-    ui.allocate_ui(vec2(width, HEAD), |ui| {
-        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-            let label = ui.add(egui::Label::new(egui::RichText::new(title).strong()).sense(Sense::click()));
-            clicked = label.clicked();
-            let gap = (ui.available_width() - 24.0).max(0.0);
-            ui.add_space(gap);
-            if ui.add(egui::Button::new("✕").frame(false).small()).clicked() {
-                *close = true;
-            }
-        });
+    let mut clicked = false;
+    ui.allocate_ui_with_layout(vec2(width, HEAD), Layout::right_to_left(Align::Center), |ui| {
+        let label = ui.add(egui::Label::new(egui::RichText::new(title).strong()).sense(Sense::click()));
+        clicked = label.clicked();
+        let rest = (width - label.rect.width() - 22.0).max(0.0);
+        ui.add_space(rest);
+        let button = ui.add(egui::Button::new(egui::RichText::new("×").size(14.0)).frame(false).small());
+        if button.clicked() {
+            *close = true;
+        }
     });
     if clicked {
         *fold = Some(!collapsed);
     }
-    let rect = Rect::from_min_size(top, vec2(width, HEAD));
-    ui.interact(rect, id.with("head"), Sense::click_and_drag())
+    ui.interact(Rect::from_min_size(top, vec2(width, HEAD)), id.with("head"), Sense::click_and_drag())
 }
 
 /// The small arrow on the card's edge facing the selection.

@@ -141,9 +141,10 @@ fn arabic_word_window_shot() {
     fixture.key(egui::Key::Escape, egui::Modifiers::NONE);
     frames(&mut fixture, 4);
     let mut paint = fixture.take_paint().expect("paint");
+    // One renderer for both pictures: a second one has no textures allocated for the second pass.
+    let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
     if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
         let _render = crate::testing::render_lock();
-        let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
         renderer.handle_delta(&mut paint.textures_delta);
         let img = renderer.render(fixture.ctx(), &paint).expect("render");
         img.save(format!("{dir}/arabic_word_window.png")).expect("save");
@@ -158,7 +159,6 @@ fn arabic_word_window_shot() {
         frames(&mut fixture, 4);
         let mut paint = fixture.take_paint().expect("paint");
         let _render = crate::testing::render_lock();
-        let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
         renderer.handle_delta(&mut paint.textures_delta);
         let img = renderer.render(fixture.ctx(), &paint).expect("render");
         img.save(format!("{dir}/kasheeda-cards.png")).expect("save");
