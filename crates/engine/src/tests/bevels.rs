@@ -228,7 +228,7 @@ fn a_replay_draws_the_custom_bevel_the_command_recorded() {
     let (_, set_recorded) = s.journal.last().unwrap().clone();
     assert_eq!(set_recorded[bevels::SAVED_BEVEL], applied[effects::BEVEL_PROFILE]);
     // The bevels file no longer has the bevel: by name it is refused, and the replays draw it.
-    s.attach_bevels_file(dir.join("Other.kashida").to_string_lossy().to_string());
+    s.attach_bevels_file(dir.join("Other.ka").to_string_lossy().to_string());
     assert!(s.execute("effect.apply", &apply).is_err());
     s.execute("edit.undo", &json!({})).unwrap();
     s.execute("edit.undo", &json!({})).unwrap();
@@ -261,7 +261,7 @@ fn a_document_keeps_its_custom_bevels_without_the_bevels_file() {
     // Saved and opened in a session that has no bevels file: the bevel is drawn the same.
     let saved = s.execute("document.export", &json!({"format": "vectorcraft"})).unwrap()["dataBase64"].clone();
     let mut o = Session::new();
-    o.execute("document.open", &json!({"name": "a.kashida", "dataBase64": saved})).unwrap();
+    o.execute("document.open", &json!({"name": "a.ka", "dataBase64": saved})).unwrap();
     assert_eq!(params(&o, id)[effects::BEVEL_PROFILE], params(&s, id)[effects::BEVEL_PROFILE]);
     assert_eq!(ink(&o).pixels, with_bevel.pixels);
     // The classic chamfer draws differently.

@@ -513,7 +513,7 @@ fn export_extensions_name_every_writable_format() {
     assert_eq!(
         exts,
         [
-            "vectorcraft",
+            "ka",
             "svg",
             "svgz",
             "pdf",
@@ -524,7 +524,7 @@ fn export_extensions_name_every_writable_format() {
             "webp",
             "tif",
             "bmp",
-            "kashtemplate",
+            "katemp",
             "txt",
             "dxf",
             "eps",

@@ -234,7 +234,7 @@ fn a_story_range_is_stale_after_another_change_to_the_story() {
 #[test]
 fn a_story_range_made_before_file_revert_is_stale_even_when_the_text_is_the_same() {
     let (mut s, _, _) = threaded(STORY);
-    let path = std::env::temp_dir().join(format!("vc-story-revert-{}.kashida", std::process::id()));
+    let path = std::env::temp_dir().join(format!("vc-story-revert-{}.ka", std::process::id()));
     s.execute("document.save", &json!({"path": path.to_string_lossy()})).unwrap();
     let out = log(
         &mut s,

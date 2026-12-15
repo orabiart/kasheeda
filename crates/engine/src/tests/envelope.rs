@@ -495,7 +495,7 @@ fn warped_type_in_a_symbol_reopens_unchanged() {
     let before = render(&s);
     let dir = std::env::temp_dir().join(format!("vectorcraft-1738-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("warped.kashida");
+    let path = dir.join("warped.ka");
     s.execute("document.save", &json!({"path": path})).unwrap();
     let mut o = Session::new();
     o.execute("document.open", &json!({"path": path})).unwrap();
@@ -677,7 +677,7 @@ fn a_saved_envelope_of_type_reopens_mapped_from_its_glyphs() {
     let before = render(&s);
     let dir = std::env::temp_dir().join(format!("vectorcraft-envelope-ink-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("type.kashida");
+    let path = dir.join("type.ka");
     s.execute("document.save", &json!({"path": path})).unwrap();
     let mut o = Session::new();
     o.execute("document.open", &json!({"path": path})).unwrap();

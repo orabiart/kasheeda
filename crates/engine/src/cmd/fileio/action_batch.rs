@@ -1006,7 +1006,7 @@ mod tests {
     fn batch_override_export_names_files_with_the_format_s_extension() {
         let src = tmp("ext-src");
         write_svg(&src, "a.svg", "#f00");
-        let cases = [(".svg", "a.svg"), ("SVG", "a.svg"), ("svg", "a.svg"), ("png8", "a.png"), ("template", "a.vctemplate"), (".JPEG", "a.jpeg")];
+        let cases = [(".svg", "a.svg"), ("SVG", "a.svg"), ("svg", "a.svg"), ("png8", "a.png"), ("template", "a.katemp"), (".JPEG", "a.jpeg")];
         for (i, (format, want)) in cases.into_iter().enumerate() {
             let dest = tmp(&format!("ext-out-{i}"));
             let mut s = Session::new();

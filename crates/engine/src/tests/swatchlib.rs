@@ -324,7 +324,7 @@ fn another_documents_swatches_load_as_a_library() {
     let mut s = session();
     run(&mut s, "swatch.new", json!({"name": "Signal", "color": "#ff3300"}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let r = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Poster.kashida"}));
+    let r = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Poster.ka"}));
     assert_eq!(r["name"], "Poster");
     let (_, lib) = cmd::swatchlib::library(&s, r["library"].as_str().unwrap()).unwrap();
     assert!(lib.swatch("Signal").is_some() && lib.swatch("[None]").is_none());
@@ -357,7 +357,7 @@ fn another_documents_pattern_swatches_of_one_pattern_add_as_separate_swatches() 
     })
     .unwrap();
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Dots.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Dots.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     let r = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Tiles", "More tiles", "Turned tiles"]}));
     assert_eq!(r["added"], json!(["Tiles", "More tiles", "Turned tiles"]), "{r}");
@@ -392,7 +392,7 @@ fn a_pattern_swatch_named_after_its_pattern_reuses_one_added_in_the_same_call() 
     })
     .unwrap();
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Dots.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Dots.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     let r = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Tiles", "Dots"]}));
     assert_eq!((&r["added"], &r["existing"]), (&json!(["Tiles"]), &json!(["Tiles"])), "{r}");
@@ -426,7 +426,7 @@ fn a_pattern_painted_with_another_pattern_is_not_matched_by_the_inner_patterns_n
     })
     .unwrap();
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Dots.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Dots.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     s.edit("Pattern", |d, _| {
         make(d, 5.0);
@@ -468,7 +468,7 @@ fn a_color_a_pattern_brings_is_not_added_twice_in_one_call() {
     })
     .unwrap();
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Squares.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Squares.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     let r = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Tiles", "Inks"]}));
     let d = doc(&s);
@@ -501,7 +501,7 @@ fn a_library_pattern_keeps_its_global_color_when_the_document_has_that_name_in_a
     })
     .unwrap();
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Squares.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Squares.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#ff0000", "global": true}));
     let r = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Tiles", "Ink"]}));
@@ -535,7 +535,7 @@ fn squares_library_and_a_red_ink(s: &mut Session) -> Value {
     })
     .unwrap();
     let b64 = run(s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(s, "swatch.library.load", json!({"dataBase64": b64, "name": "Squares.kashida"}))["library"].clone();
+    let id = run(s, "swatch.library.load", json!({"dataBase64": b64, "name": "Squares.ka"}))["library"].clone();
     let r = run(s, "shape.rectangle", json!({"x": 0, "y": 0, "width": 40, "height": 40}))["id"].clone();
     run(s, "paint.setFill", json!({"swatch": "Tiles", "ids": [r]}));
     run(s, "select.set", json!({"ids": [r]}));
@@ -649,7 +649,7 @@ fn tinted_ink_library_and_a_red_ink(s: &mut Session) -> Value {
     run(s, "swatch.new", json!({"name": "Ink", "color": "#0000ff", "global": true}));
     run(s, "swatch.new", json!({"name": "Ink half", "swatch": "Ink", "tint": 50}));
     let b64 = run(s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(s, "swatch.library.load", json!({"dataBase64": b64, "name": "Inks.kashida"}))["library"].clone();
+    let id = run(s, "swatch.library.load", json!({"dataBase64": b64, "name": "Inks.ka"}))["library"].clone();
     run(s, "file.new", json!({"width": 100, "height": 100}));
     run(s, "swatch.new", json!({"name": "Ink", "color": "#ff0000", "global": true}));
     id
@@ -702,7 +702,7 @@ fn a_library_tint_added_alone_skips_another_library_colors_copy() {
     run(&mut s, "swatch.new", json!({"name": "Ink 2", "color": "#0000ff", "global": true}));
     run(&mut s, "swatch.new", json!({"name": "Ink half", "swatch": "Ink", "tint": 50}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Inks.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Inks.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#ff0000", "global": true}));
     run(&mut s, "swatch.new", json!({"name": "Ink 2", "color": "#0000ff", "global": true}));
@@ -740,7 +740,7 @@ fn a_pattern_after_its_tint_in_one_call_does_not_copy_the_tint() {
     run(&mut s, "object.pattern.make", json!({"name": "Squares", "width": 8, "height": 8}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Squares.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Squares.ka"}))["library"].clone();
     for names in [json!(["Ink", "Ink half", "Squares"]), json!(["Ink half", "Ink", "Squares"]), json!(["Ink half", "Squares"])] {
         run(&mut s, "file.new", json!({"width": 100, "height": 100}));
         run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#ff0000", "global": true}));
@@ -758,7 +758,7 @@ fn a_library_colors_copy_skips_the_librarys_other_names() {
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#0000ff", "global": true}));
     run(&mut s, "swatch.new", json!({"name": "Ink 2", "color": "#0000ff", "global": true}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Inks.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Inks.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#ff0000", "global": true}));
     let r = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Ink"]}));
@@ -781,7 +781,7 @@ fn a_library_tint_links_to_the_global_color_a_pattern_brought() {
     run(&mut s, "object.pattern.make", json!({"name": "Tiles", "width": 8, "height": 8}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     for names in [json!(["Ink", "Tiles", "Ink half"]), json!(["Ink", "Ink half", "Tiles"])] {
         run(&mut s, "file.new", json!({"width": 100, "height": 100}));
         run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#0000ff"}));
@@ -807,7 +807,7 @@ fn a_library_tint_follows_the_color_a_pattern_brought() {
     run(&mut s, "object.pattern.make", json!({"name": "Tiles", "width": 8, "height": 8}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#ff0000", "global": true}));
     let r = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Tiles", "Ink half"]}));
@@ -823,7 +823,7 @@ fn a_numbered_copy_the_library_also_names_is_not_shared() {
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#0000ff", "global": true}));
     run(&mut s, "swatch.new", json!({"name": "Ink 2", "color": "#0000ff", "global": true}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Inks.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Inks.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#ff0000", "global": true}));
     run(&mut s, "swatch.new", json!({"name": "Ink 2", "color": "#0000ff", "global": true}));
@@ -885,7 +885,7 @@ fn a_deleted_color_a_found_tint_links_to_keeps_its_name_beside_a_pattern() {
     run(&mut s, "object.pattern.make", json!({"name": "Tiles", "width": 8, "height": 8}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#ff0000", "global": true}));
     run(&mut s, "swatch.new", json!({"name": "Ink 2", "color": "#0000ff", "global": true}));
@@ -917,7 +917,7 @@ fn a_library_tint_linked_to_the_copy_a_pattern_took_is_found_again() {
     run(&mut s, "object.pattern.make", json!({"name": "Tiles", "width": 8, "height": 8}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#ff0000", "global": true}));
     run(&mut s, "swatch.new", json!({"name": "Ink 2", "color": "#0000ff", "global": true}));
@@ -946,7 +946,7 @@ fn a_tint_linked_to_a_copy_the_library_names_is_not_another_colors_tint() {
     run(&mut s, "swatch.new", json!({"name": "Ink 2", "color": "#0000ff", "global": true}));
     run(&mut s, "swatch.new", json!({"name": "Ink half", "swatch": "Ink", "tint": 50}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Inks.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Inks.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#ff0000", "global": true}));
     run(&mut s, "swatch.new", json!({"name": "Ink 2", "color": "#0000ff", "global": true}));
@@ -967,7 +967,7 @@ fn a_numbered_copy_named_like_another_library_color_is_found() {
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#0000ff", "global": true}));
     run(&mut s, "swatch.new", json!({"name": "Ink 2", "color": "#00ff00", "global": true}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Inks.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Inks.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#ff0000", "global": true}));
     run(&mut s, "swatch.new", json!({"name": "Ink 2", "color": "#0000ff", "global": true}));
@@ -1004,7 +1004,7 @@ fn a_library_spot_tint_links_to_the_spot_color_not_a_process_one() {
     run(&mut s, "object.pattern.make", json!({"name": "Tiles", "width": 8, "height": 8}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     for names in [json!(["Ink", "Tiles", "Ink half"]), json!(["Ink half", "Tiles"])] {
         run(&mut s, "file.new", json!({"width": 100, "height": 100}));
         run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#0000ff", "global": true}));
@@ -1023,7 +1023,7 @@ fn a_numbered_process_color_of_the_library_is_not_the_documents_global_copy() {
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#0000ff", "global": true}));
     run(&mut s, "swatch.new", json!({"name": "Ink 2", "color": "#0000ff"}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Inks.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Inks.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#ff0000", "global": true}));
     run(&mut s, "swatch.new", json!({"name": "Ink 2", "color": "#0000ff", "global": true}));
@@ -1045,7 +1045,7 @@ fn a_library_tint_follows_the_numbered_color_a_pattern_took() {
     run(&mut s, "object.pattern.make", json!({"name": "Tiles", "width": 8, "height": 8}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     for names in [json!(["Tiles", "Ink half"]), json!(["Ink half", "Tiles"])] {
         run(&mut s, "file.new", json!({"width": 100, "height": 100}));
         run(&mut s, "swatch.new", json!({"name": "Ink 2", "color": "#0000ff", "global": true}));
@@ -1066,7 +1066,7 @@ fn a_numbered_tint_the_library_has_is_not_shared() {
     run(&mut s, "swatch.new", json!({"name": "Half", "swatch": "Ink", "tint": 50}));
     run(&mut s, "swatch.new", json!({"name": "Half 2", "swatch": "Ink", "tint": 50}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Inks.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Inks.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#ff0000", "global": true}));
     run(&mut s, "swatch.new", json!({"name": "Half", "color": "#00ff00"}));
@@ -1131,7 +1131,7 @@ fn a_library_spot_tint_is_not_the_documents_tint_of_a_process_namesake() {
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#0000ff", "spot": true}));
     run(&mut s, "swatch.new", json!({"name": "Ink half", "swatch": "Ink", "tint": 50}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Inks.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Inks.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#0000ff", "global": true}));
     run(&mut s, "swatch.new", json!({"name": "Ink half", "swatch": "Ink", "tint": 50}));
@@ -1157,7 +1157,7 @@ fn a_library_spot_tint_is_not_a_process_tint_a_pattern_brought() {
     run(&mut s, "object.pattern.make", json!({"name": "Tiles", "width": 8, "height": 8}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     let r = run(&mut s, "shape.rectangle", json!({"x": 0, "y": 0, "width": 40, "height": 40}))["id"].clone();
     run(&mut s, "paint.setFill", json!({"swatch": "Tiles", "ids": [r]}));
     run(&mut s, "select.set", json!({"ids": [r]}));
@@ -1191,7 +1191,7 @@ fn a_library_spot_tint_is_not_linked_to_the_process_color_a_merged_pattern_takes
     run(&mut s, "object.pattern.make", json!({"name": "Tiles", "width": 8, "height": 8}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     let r = run(&mut s, "shape.rectangle", json!({"x": 0, "y": 0, "width": 40, "height": 40}))["id"].clone();
     run(&mut s, "paint.setFill", json!({"swatch": "Tiles", "ids": [r]}));
     run(&mut s, "select.set", json!({"ids": [r]}));
@@ -1225,7 +1225,7 @@ fn a_color_a_pattern_brings_skips_the_librarys_numbered_names() {
     run(&mut s, "object.pattern.make", json!({"name": "Tiles", "width": 8, "height": 8}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#ff0000", "global": true}));
     let first = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Tiles"]}));
@@ -1255,7 +1255,7 @@ fn a_pattern_bringing_a_color_and_its_numbered_namesake_keeps_the_librarys_name(
     run(&mut s, "object.pattern.make", json!({"name": "Tiles", "width": 8, "height": 8}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#ff0000", "global": true}));
     let r = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Tiles"]}));
@@ -1278,7 +1278,7 @@ fn a_numbered_library_pattern_keeps_its_name() {
     run(&mut s, "object.pattern.make", json!({"name": "Tiles 2", "width": 8, "height": 8}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     let r = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Tiles 2"]}));
     assert!(r["added"].as_array().is_some_and(|a| a.contains(&json!("Tiles 2"))), "{r}");
@@ -1299,7 +1299,7 @@ fn a_color_a_pattern_brings_leaves_links_to_a_deleted_color_alone() {
     run(&mut s, "object.pattern.make", json!({"name": "Tiles", "width": 8, "height": 8}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#ff0000", "global": true}));
     run(&mut s, "swatch.new", json!({"name": "Ink 2", "color": "#ffff00", "global": true}));
@@ -1331,7 +1331,7 @@ fn a_numbered_tint_or_gradient_a_pattern_brings_keeps_the_librarys_name() {
         run(&mut s, "object.pattern.make", json!({"name": "Tiles", "width": 8, "height": 8}));
         run(&mut s, "object.pattern.done", json!({}));
         let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-        let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+        let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
         run(&mut s, "file.new", json!({"width": 100, "height": 100}));
         run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#ff0000", "global": true}));
         let first = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Tiles"]}));
@@ -1361,7 +1361,7 @@ fn a_library_pattern_swatchs_copy_skips_the_librarys_other_names() {
     .unwrap();
     run(&mut s, "swatch.new", json!({"name": "Dots 2", "color": "#00ff00", "global": true}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Squares.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Squares.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "swatch.new", json!({"name": "Dots", "color": "#ff0000"}));
     let first = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Dots"]}));
@@ -1420,7 +1420,7 @@ fn a_library_tint_skips_a_namesake_the_pattern_brings(global_color: &str) {
     let art_links: Vec<Option<String>> = doc(&s).pattern("Tiles").unwrap().art.iter().map(|n| tint_link(&n.appearance.fill_paint())).collect();
     assert_eq!(art_links, [Some("Ink".to_string()), Some("Ink".to_string())]);
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#0000ff"}));
     run(&mut s, "swatch.new", json!({"name": "Ink 2", "color": "#0000ff", "spot": true}));
@@ -1443,7 +1443,7 @@ fn a_numbered_color_a_pattern_brings_keeps_its_name_beside_a_copy_of_it() {
     run(&mut s, "object.pattern.make", json!({"name": "Tiles", "width": 8, "height": 8}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "swatch.new", json!({"name": "Ink 2 2", "color": "#00ff00", "global": true}));
     let first = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Tiles"]}));
@@ -1469,7 +1469,7 @@ fn a_nested_pattern_a_library_pattern_brings_skips_the_librarys_names() {
     run(&mut s, "object.pattern.done", json!({}));
     run(&mut s, "swatch.new", json!({"name": "Inner 2", "color": "#00ff00", "global": true}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Outer.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Outer.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "swatch.new", json!({"name": "Inner", "color": "#ff0000"}));
     let first = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Outer"]}));
@@ -1493,7 +1493,7 @@ fn a_pasted_pattern_linked_to_a_copy_of_a_numbered_color_is_found() {
     run(&mut s, "object.pattern.make", json!({"name": "Tiles", "width": 8, "height": 8}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     let r = run(&mut s, "shape.rectangle", json!({"x": 0, "y": 0, "width": 40, "height": 40}))["id"].clone();
     run(&mut s, "paint.setFill", json!({"swatch": "Tiles", "ids": [r]}));
     run(&mut s, "select.set", json!({"ids": [r]}));
@@ -1518,7 +1518,7 @@ fn a_new_patterns_swatch_takes_the_library_swatchs_free_name() {
     run(&mut s, "object.pattern.make", json!({"name": "Tiles 2", "width": 8, "height": 8}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     let own = run(&mut s, "shape.rectangle", json!({"x": 0, "y": 0, "width": 9, "height": 9}))["id"].clone();
     run(&mut s, "select.set", json!({"ids": [own]}));
@@ -1548,7 +1548,7 @@ fn a_new_patterns_swatch_of_an_unnumbered_name_is_named_after_its_pattern() {
     run(&mut s, "object.pattern.make", json!({"name": "Tiles", "width": 8, "height": 8}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     let own = run(&mut s, "shape.rectangle", json!({"x": 0, "y": 0, "width": 9, "height": 9}))["id"].clone();
     run(&mut s, "select.set", json!({"ids": [own]}));
@@ -1579,7 +1579,7 @@ fn a_numbered_name_is_kept_for_the_library_swatch_it_names() {
     run(&mut s, "object.pattern.done", json!({}));
     group_as(&mut s, "Crimson", "Ink 2");
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     let first = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Tiles"]}));
     let r = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Ink 2"]}));
@@ -1604,7 +1604,7 @@ fn a_pasted_pattern_is_not_reused_by_taking_a_librarys_name() {
         run(&mut s, "object.pattern.make", json!({"name": "Tiles", "width": 8, "height": 8}));
         run(&mut s, "object.pattern.done", json!({}));
         let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-        let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+        let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
         let r = run(&mut s, "shape.rectangle", json!({"x": 0, "y": 0, "width": 40, "height": 40}))["id"].clone();
         run(&mut s, "paint.setFill", json!({"swatch": "Tiles", "ids": [r]}));
         run(&mut s, "select.set", json!({"ids": [r]}));
@@ -1652,7 +1652,7 @@ fn a_color_a_pattern_brings_again_does_not_reuse_a_copy_the_library_names() {
         run(&mut s, "object.pattern.make", json!({"name": "Tiles", "width": 12, "height": 6}));
         run(&mut s, "object.pattern.done", json!({}));
         let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-        let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+        let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
         run(&mut s, "file.new", json!({"width": 100, "height": 100}));
         run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#ff0000", "global": true}));
         let first = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Tiles"]}));
@@ -1682,7 +1682,7 @@ fn a_color_a_pattern_brings_reuses_a_copy_that_is_not_the_librarys_namesake() {
     run(&mut s, "object.pattern.make", json!({"name": "Tiles", "width": 12, "height": 6}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#ff0000", "global": true}));
     run(&mut s, "swatch.new", json!({"name": "Ink 2", "color": "#0000ff", "global": true}));
@@ -1706,7 +1706,7 @@ fn a_color_a_pattern_brings_does_not_reuse_another_library_colors_copy() {
     run(&mut s, "object.pattern.make", json!({"name": "Tiles", "width": 8, "height": 8}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#ff0000", "global": true}));
     let first = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Ink 2"]}));
@@ -1733,7 +1733,7 @@ fn a_pasted_pattern_is_not_reused_by_giving_a_librarys_name_to_another_color() {
     run(&mut s, "object.pattern.make", json!({"name": "Tiles", "width": 8, "height": 8}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     let r = run(&mut s, "shape.rectangle", json!({"x": 0, "y": 0, "width": 40, "height": 40}))["id"].clone();
     run(&mut s, "paint.setFill", json!({"swatch": "Tiles", "ids": [r]}));
     run(&mut s, "select.set", json!({"ids": [r]}));
@@ -1775,7 +1775,7 @@ fn alike_gradients_a_pattern_brings_keep_their_names_when_their_color_is_renamed
     run(&mut s, "object.pattern.make", json!({"name": "Tiles", "width": 12, "height": 6}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#ff0000", "global": true}));
     let r = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Tiles"]}));
@@ -1802,7 +1802,7 @@ fn a_pattern_pasted_with_add_and_with_merge_is_found_as_the_copy_with_its_colors
     run(&mut s, "object.pattern.make", json!({"name": "Tiles", "width": 12, "height": 6}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     let r = run(&mut s, "shape.rectangle", json!({"x": 0, "y": 0, "width": 40, "height": 40}))["id"].clone();
     run(&mut s, "paint.setFill", json!({"swatch": "Tiles", "ids": [r]}));
     run(&mut s, "select.set", json!({"ids": [r]}));
@@ -1847,7 +1847,7 @@ fn a_grouped_pattern_swatch_leaves_a_numbered_name_to_the_librarys_color() {
     })
     .unwrap();
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Dots.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Dots.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     let first = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Group"]}));
     let r = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Tiles 2"]}));
@@ -1878,7 +1878,7 @@ fn a_grouped_swatch_of_a_reused_pattern_leaves_a_numbered_name_to_the_librarys_c
     })
     .unwrap();
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     run(&mut s, "edit.paste", json!({}));
     run(&mut s, "swatch.delete", json!({"names": ["Tiles 2"]}));
@@ -1914,7 +1914,7 @@ fn a_nested_pattern_leaves_its_name_to_a_library_swatch_that_places_it_otherwise
         })
         .unwrap();
         let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-        let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Outer.kashida"}))["library"].clone();
+        let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Outer.ka"}))["library"].clone();
         run(&mut s, "file.new", json!({"width": 100, "height": 100}));
         let picks = if outer_first { ["Outer", "Inner 2"] } else { ["Inner 2", "Outer"] };
         let first = run(&mut s, "swatch.library.add", json!({"library": id, "names": [picks[0]]}));
@@ -1940,7 +1940,7 @@ fn a_nested_patterns_swatch_takes_the_library_swatchs_free_name() {
     run(&mut s, "object.pattern.make", json!({"name": "Outer", "width": 12, "height": 12}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Outer.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Outer.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     let own = run(&mut s, "shape.rectangle", json!({"x": 0, "y": 0, "width": 9, "height": 9}))["id"].clone();
     run(&mut s, "paint.setFill", json!({"color": "#ff0000", "ids": [own]}));
@@ -1979,7 +1979,7 @@ fn a_grouped_namesake_of_a_pattern_swatch_leaves_it_the_name() {
     })
     .unwrap();
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     let first = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Group"]}));
     let r = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Tiles 2"]}));
@@ -2006,7 +2006,7 @@ fn a_nested_pattern_does_not_take_a_name_the_library_gives_a_color() {
     assert!(doc(&s).pattern("Inner 2").is_some(), "the library keeps the pattern");
     run(&mut s, "swatch.new", json!({"name": "Inner 2", "color": "#00ff00", "global": true}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Outer.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Outer.ka"}))["library"].clone();
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     let first = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Outer"]}));
     let r = run(&mut s, "swatch.library.add", json!({"library": id, "names": ["Inner 2"]}));
@@ -2031,7 +2031,7 @@ fn a_pasted_pattern_is_not_reused_by_bringing_back_a_librarys_name() {
     run(&mut s, "object.pattern.done", json!({}));
     group_as(&mut s, "Crimson", "Ink 2");
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
     let r = run(&mut s, "shape.rectangle", json!({"x": 0, "y": 0, "width": 40, "height": 40}))["id"].clone();
     run(&mut s, "paint.setFill", json!({"swatch": "Tiles", "ids": [r]}));
     run(&mut s, "select.set", json!({"ids": [r]}));
@@ -2094,7 +2094,7 @@ fn a_pattern_swatch_named_after_its_numbered_pattern_skips_the_librarys_names() 
         run(&mut s, "object.pattern.done", json!({}));
         run(&mut s, "swatch.new", json!({"name": "Tiles 2", "color": "#00ff00", "global": true}));
         let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-        let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+        let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
         let r = run(&mut s, "shape.rectangle", json!({"x": 0, "y": 0, "width": 40, "height": 40}))["id"].clone();
         run(&mut s, "paint.setFill", json!({"swatch": "Tiles", "ids": [r]}));
         run(&mut s, "select.set", json!({"ids": [r]}));
@@ -2151,7 +2151,7 @@ fn a_library_tint_with_a_pattern_the_document_has_is_added_once() {
     })
     .unwrap();
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Squares.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Squares.ka"}))["library"].clone();
     let r = run(&mut s, "shape.rectangle", json!({"x": 20, "y": 20, "width": 40, "height": 40}))["id"].clone();
     run(&mut s, "paint.setFill", json!({"swatch": "Squares", "ids": [r]}));
     run(&mut s, "select.set", json!({"ids": [r]}));
@@ -2182,7 +2182,7 @@ fn a_gradient_with_a_registration_stop_before_its_pattern_is_not_copied() {
     run(&mut s, "object.pattern.make", json!({"name": "Squares", "width": 8, "height": 8}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Squares.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Squares.ka"}))["library"].clone();
     for names in [json!(["Fade", "Squares"]), json!(["Squares", "Fade"])] {
         run(&mut s, "file.new", json!({"width": 100, "height": 100}));
         run(&mut s, "swatch.new", json!({"name": "Ink", "color": "#ff0000", "global": true}));
@@ -2207,7 +2207,7 @@ fn a_library_tint_follows_its_picked_color_not_the_copy_a_pattern_took() {
         run(&mut s, "object.pattern.make", json!({"name": "Tiles", "width": 8, "height": 8}));
         run(&mut s, "object.pattern.done", json!({}));
         let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-        let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.kashida"}))["library"].clone();
+        let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Tiles.ka"}))["library"].clone();
         run(&mut s, "file.new", json!({"width": 100, "height": 100}));
         run(&mut s, "swatch.new", json!({"name": "Ink 2", "color": "#0000ff", "global": true}));
         let names = json!(["Tiles", "Ink half", "Ink"]);
@@ -2236,7 +2236,7 @@ fn a_library_tint_is_not_the_one_a_merged_pattern_brought() {
     run(&mut s, "object.pattern.make", json!({"name": "Squares", "width": 8, "height": 8}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Squares.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Squares.ka"}))["library"].clone();
     let r = run(&mut s, "shape.rectangle", json!({"x": 20, "y": 20, "width": 40, "height": 40}))["id"].clone();
     run(&mut s, "paint.setFill", json!({"swatch": "Squares", "ids": [r]}));
     run(&mut s, "select.set", json!({"ids": [r]}));
@@ -2268,7 +2268,7 @@ fn a_library_gradient_is_not_the_one_a_merged_pattern_brought() {
     run(&mut s, "object.pattern.make", json!({"name": "Squares", "width": 8, "height": 8}));
     run(&mut s, "object.pattern.done", json!({}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Squares.kashida"}))["library"].clone();
+    let id = run(&mut s, "swatch.library.load", json!({"dataBase64": b64, "name": "Squares.ka"}))["library"].clone();
     let r = run(&mut s, "shape.rectangle", json!({"x": 20, "y": 20, "width": 40, "height": 40}))["id"].clone();
     run(&mut s, "paint.setFill", json!({"swatch": "Squares", "ids": [r]}));
     run(&mut s, "select.set", json!({"ids": [r]}));
@@ -2441,7 +2441,7 @@ fn loaded_libraries_copy_into_the_user_folder_without_replacing_files() {
     // A document's swatches and a library loaded from data are written as .vcswatches.
     run(&mut s, "swatch.new", json!({"name": "Signal", "color": "#ff3300"}));
     let b64 = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
-    let poster = elsewhere.join("Poster.kashida");
+    let poster = elsewhere.join("Poster.ka");
     std::fs::write(&poster, vectorcraft_format::base64_decode(&b64).unwrap()).unwrap();
     let loaded = run(&mut s, "swatch.library.load", json!({ "path": poster.to_string_lossy() }))["library"].clone();
     let r = run(&mut s, "swatch.library.copyToUser", json!({ "library": loaded }));

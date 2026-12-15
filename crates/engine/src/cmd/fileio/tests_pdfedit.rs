@@ -279,11 +279,11 @@ fn save_as_template_names_its_file_after_the_template_format() {
     let scratch = vectorcraft_testkit::TempDir::new("pdfedit");
     let mut s = rich();
     for (name, format, saved) in [
-        ("card.png", None, "card.vctemplate"),
-        ("card.vectorcraft", None, "card.vctemplate"),
-        ("card.ait", Some("template"), "card.vctemplate"),
+        ("card.png", None, "card.katemp"),
+        ("card.vectorcraft", None, "card.katemp"),
+        ("card.ait", Some("template"), "card.katemp"),
         ("card.pdf", Some("ait"), "card.ait"),
-        ("card v1.2", None, "card v1.2.vctemplate"),
+        ("card v1.2", None, "card v1.2.katemp"),
     ] {
         let (typed, want) = (tmp(&scratch, &format!("named/{name}")), tmp(&scratch, &format!("named/{saved}")));
         let _ = std::fs::create_dir_all(std::path::Path::new(&typed).parent().unwrap());

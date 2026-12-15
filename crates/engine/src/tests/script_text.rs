@@ -162,7 +162,7 @@ fn ranges_follow_model_edits_and_go_stale_after_other_edits() {
 #[test]
 fn ranges_made_before_file_revert_go_stale_even_when_the_text_is_the_same() {
     let (mut s, _) = doc_with("one two");
-    let path = std::env::temp_dir().join(format!("vc-text-revert-{}.kashida", std::process::id()));
+    let path = std::env::temp_dir().join(format!("vc-text-revert-{}.ka", std::process::id()));
     s.execute("document.save", &json!({"path": path.to_string_lossy()})).unwrap();
     let out = log(
         &mut s,
@@ -181,7 +181,7 @@ fn ranges_made_before_file_revert_go_stale_even_when_the_text_is_the_same() {
 #[test]
 fn a_frame_and_its_ranges_held_across_file_revert_go_stale() {
     let (mut s, _) = doc_with("one two");
-    let path = std::env::temp_dir().join(format!("vc-text-revert-held-{}.kashida", std::process::id()));
+    let path = std::env::temp_dir().join(format!("vc-text-revert-held-{}.ka", std::process::id()));
     s.execute("document.save", &json!({"path": path.to_string_lossy()})).unwrap();
     let out = log(
         &mut s,

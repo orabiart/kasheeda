@@ -565,6 +565,7 @@ pub const FORMATS: &[Format] = &[
 
 /// Every extension `document.open` reads (the "All readable files" filter of open dialogs).
 pub const OPEN_EXTS: &[&str] = &[
+    "ka",
     "vectorcraft",
     "drawcraft",
     "svg",

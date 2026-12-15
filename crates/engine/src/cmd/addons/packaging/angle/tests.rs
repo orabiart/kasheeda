@@ -317,7 +317,7 @@ fn native_save_and_preserve_editing_keep_the_angle_and_svg_leaves_it_out() {
     t.execute("document.open", &json!({"name": "box.svg", "dataBase64": vectorcraft_format::base64_encode(editing.as_bytes())})).unwrap();
     assert_eq!(stored(&t, creases[0]).as_deref(), Some("120"));
     let saved = s.execute("document.export", &json!({"format": "vectorcraft"})).unwrap();
-    s.execute("document.open", &json!({"name": "box.kashida", "dataBase64": saved["dataBase64"]})).unwrap();
+    s.execute("document.open", &json!({"name": "box.ka", "dataBase64": saved["dataBase64"]})).unwrap();
     assert_eq!(stored(&s, creases[0]).as_deref(), Some("120"));
     let r = s.execute("addon.packaging.fold", &json!({})).unwrap();
     let angles: Vec<f64> = r["hinges"].as_array().unwrap().iter().map(|h| h["angle"].as_f64().unwrap()).collect();
