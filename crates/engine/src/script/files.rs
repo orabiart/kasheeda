@@ -2754,7 +2754,7 @@ pub(super) fn install(realm: &mut Realm, link: &super::Link) -> Result<(), RunEr
             HostItem::FunctionWithLimits {
                 limits: vectorcraft_js::DataLimits {
                     bytes: 3 * vectorcraft_js::XMP_MAX_BYTES + (128 << 10),
-                    ..ka_js::DataLimits::default()
+                    ..vectorcraft_js::DataLimits::default()
                 },
                 function: call_function(link, xmp_write),
             },
