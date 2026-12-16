@@ -44,6 +44,24 @@ fn zigzag(anchors: usize) -> String {
     d
 }
 
+/// `bytes` in base64, for the command that opens a document from its own bytes.
+fn base64(bytes: &[u8]) -> String {
+    const TABLE: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = String::with_capacity(bytes.len().div_ceil(3) * 4);
+    for chunk in bytes.chunks(3) {
+        let b = [chunk[0], *chunk.get(1).unwrap_or(&0), *chunk.get(2).unwrap_or(&0)];
+        let n = (u32::from(b[0]) << 16) | (u32::from(b[1]) << 8) | u32::from(b[2]);
+        for i in 0..4 {
+            if i <= chunk.len() {
+                out.push(char::from(TABLE[(n >> (18 - 6 * i) & 0x3f) as usize]));
+            } else {
+                out.push('=');
+            }
+        }
+    }
+    out
+}
+
 fn main() {
     let dir = std::env::temp_dir().join("kasheeda-bench");
     if let Err(e) = std::fs::create_dir_all(&dir) {
@@ -88,13 +106,25 @@ fn main() {
         }
     }
 
-    // Opening that document again, in a session of its own.
+    // Opening that document again, in a session of its own: by path, else from its bytes.
     let ka = dir.join("bench.ka");
     let mut fresh = Session::new();
     let start = Instant::now();
-    match fresh.execute("file.open", &json!({ "path": ka.to_string_lossy() })) {
+    let by_path = fresh.execute("document.open", &json!({ "path": ka.to_string_lossy() }));
+    match by_path {
         Ok(_) => row("open .ka (10k objects)", start.elapsed(), &format!("peak RSS {:.0} MB", peak_rss_mb())),
-        Err(e) => fail("open .ka (10k objects)", e),
+        Err(e) => {
+            let bytes = std::fs::read(&ka).unwrap_or_default();
+            let mut again = Session::new();
+            let start = Instant::now();
+            match again.execute("document.open", &json!({ "name": "bench.ka", "dataBase64": base64(&bytes) })) {
+                Ok(_) => row("open .ka (bytes, 10k objects)", start.elapsed(), &format!("peak RSS {:.0} MB", peak_rss_mb())),
+                Err(e2) => {
+                    fail("open .ka by path", e);
+                    fail("open .ka from bytes", e2);
+                }
+            }
+        }
     }
 
     // One long path: 10 000 anchors, then the two edits a person makes most.

@@ -174,5 +174,10 @@ jobs:
           export XDG_CONFIG_HOME="$PWD/.bench-config" XDG_DATA_HOME="$PWD/.bench-data"
           for i in 1 2 3; do
             echo "== launch $i"
-            xvfb-run -a -s "-screen 0 1440x900x24" timeout 45 ./target/release/kasheeda 2>&1 | grep -E "\[startup\]|panicked|error" | head -10 || true
+            xvfb-run -a -s "-screen 0 1440x900x24" timeout 45 ./target/release/kasheeda > "launch-$i.log" 2>&1 || true
+            grep -E "\[startup\]" "launch-$i.log" || echo "no startup line"
+            echo "-- last lines"
+            tail -25 "launch-$i.log"
+            echo "-- the program's own log"
+            find "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" -name "*.log" 2>/dev/null | head -5 | while read -r f; do echo "($f)"; tail -20 "$f"; done
           done
