@@ -40,6 +40,13 @@ jobs:
           set -o pipefail
           cargo test -p vectorcraft-ui-egui --no-run -j 2 2>&1 | tail -400
           free -m; df -h /
+      # The Arabic catalog, on its own and before anything long: one test says every row of ar.tsv
+      # loads and the catalog raises no warning, and it is the first thing to know about a build.
+      - name: The Arabic catalog loads every row
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo test -p vectorcraft-ui-egui --lib i18n::tests::the_arabic_catalog_loads_every_row -- --nocapture 2>&1 | tail -40
       # A shot of the real window (rail, icons and all) on its own, before the suite: the suite runs
       # for tens of minutes and a runner that is taken away mid-run leaves no picture behind. This
       # step is a picture, not a verdict: the suite below is what decides the build.
