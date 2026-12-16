@@ -137,7 +137,7 @@ fn run_once(dir: &std::path::Path) -> Vec<Step> {
 
     // One long path: 10 000 anchors, then the two edits a person makes most.
     let start = Instant::now();
-    let long: Result<Value, String> = s.execute("path.create", &json!({ "d": zigzag(10_000) }));
+    let long = s.execute("path.create", &json!({ "d": zigzag(10_000) }));
     let id = match &long {
         Ok(v) => v["id"].as_u64(),
         Err(e) => {
