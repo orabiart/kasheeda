@@ -87,12 +87,22 @@ jobs:
           cargo build --release -p kasheeda-bench 2>&1 | tail -3
           cp target/release/kasheeda-bench /tmp/bench-new
           ls -l /tmp/bench-new
-      - name: Old, new, old, new
+      # KASHEEDA: the middle profile — the old code generation (opt-level 3) with the new LTO,
+      # abort and four codegen units. It keeps most of the size cut without the size-first code.
+      - name: Build the bench, middle profile
+        shell: bash
+        run: |
+          set -o pipefail
+          export CARGO_PROFILE_RELEASE_OPT_LEVEL=3
+          cargo build --release -p kasheeda-bench 2>&1 | tail -3
+          cp target/release/kasheeda-bench /tmp/bench-mid
+          ls -l /tmp/bench-mid
+      - name: Old, new, mid, old, new, mid
         shell: bash
         run: |
           set -o pipefail
           for round in 1 2; do
-            for which in old new; do
+            for which in old new mid; do
               echo "== round $round, $which"
               /tmp/bench-$which
             done
