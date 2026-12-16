@@ -4733,6 +4733,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "kasheeda-bench"
+version = "0.1.3"
+dependencies = [
+ "serde_json",
+ "vectorcraft-engine",
+]
+
+[[package]]
 name = "kasheeda-cli"
 version = "0.1.3"
 dependencies = [
