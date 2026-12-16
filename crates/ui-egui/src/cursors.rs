@@ -78,6 +78,14 @@ fn turn_toward(octant: u8) -> cb::Cursor {
     PaintedCursor::turn(Vec2::new(-angle.sin(), angle.cos())).into()
 }
 
+/// KASHEEDA: a round brush or eraser tip at its own size: a ring of `radius` points (the tip's
+/// radius times the zoom, screen points per document unit) with the small crosshair that says where
+/// the tip is centred. A tip too small to see keeps a half-point ring, so it is never invisible.
+pub fn brush_cursor(radius: f32, zoom: f32) -> cb::Cursor {
+    let r = (radius * zoom).max(0.5);
+    PaintedCursor::circle(r).marked(true, None).into()
+}
+
 /// The cursor service's cursor for the tools' cursor `c`. A cursor not drawn yet shows the one it
 /// borrows ([`Cursor::stand_in`]).
 pub fn tool_cursor(c: Cursor) -> cb::Cursor {

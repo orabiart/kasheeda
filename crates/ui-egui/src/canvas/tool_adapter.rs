@@ -587,7 +587,14 @@ impl CanvasTool for SessionTool<'_> {
             self.ctx.request_repaint_after_secs(secs as f32);
         }
         // PLAN: assumed the engine's own precise step is dropped (canvas-w25); the canvas's Caps Lock/preference state arrives as `cx.precise()`.
-        tool_cursor(if cx.precise() { c.precise() } else { c })
+        let shown = if cx.precise() { c.precise() } else { c };
+        // KASHEEDA: a brush or eraser tip shows its own size on the canvas — a ring the brush's
+        // diameter at this zoom, so it grows and shrinks with the size and the zoom.
+        if matches!(shown, vectorcraft_tools::Cursor::BlobBrush | vectorcraft_tools::Cursor::Eraser) {
+            let size = brush_size_pt(&app, shown);
+            return crate::cursors::brush_cursor(size / 2.0, space.view.zoom as f32);
+        }
+        tool_cursor(shown)
     }
 
     fn takes_every_move(&self) -> bool {
@@ -871,3 +878,16 @@ fn activate_panel(app: &mut VectorcraftApp, panel: &str) {
 
 #[cfg(test)]
 mod tests;
+
+/// KASHEEDA: the tip size in points the brush or eraser is set to: the `size` of its Tool Options,
+/// 1 pt when the tool keeps none (a ring is still drawn, so the pointer is never just an arrow).
+fn brush_size_pt(app: &VectorcraftApp, c: vectorcraft_tools::Cursor) -> f32 {
+    let tool = if matches!(c, vectorcraft_tools::Cursor::Eraser) { "eraser" } else { "blobBrush" };
+    app.session
+        .prefs
+        .tool_settings
+        .get(tool)
+        .and_then(|v| v.get("size"))
+        .and_then(serde_json::Value::as_f64)
+        .map_or(1.0, |v| v as f32)
+}
