@@ -122,6 +122,21 @@ fn run_once(dir: &std::path::Path) -> Vec<Step> {
             }
         }
         steps.push(Step::done("  the call, params reused (10 000)", start.elapsed(), format!("{made} made")));
+
+        // The same 10 000 objects from one command: a per-call cost, not a per-object one.
+        let mut grid = Session::new();
+        let _ = grid.execute("file.new", &json!({ "width": 1000.0, "height": 800.0 }));
+        let start = Instant::now();
+        match grid.execute("shape.rectangularGrid", &json!({ "x": 20.0, "y": 20.0, "width": 900.0, "height": 700.0, "rows": 100, "columns": 100, "fill": true })) {
+            Ok(_) => steps.push(Step::done("  the same 10 000 in one grid command", start.elapsed(), String::new())),
+            Err(e) => steps.push(Step::failed("  the same 10 000 in one grid command", e)),
+        }
+        // A command that changes nothing: the floor a call costs before any work.
+        let start = Instant::now();
+        for _ in 0..OBJECTS {
+            let _ = grid.execute("document.info", &json!({}));
+        }
+        steps.push(Step::done("  10 000 calls that only read", start.elapsed(), String::new()));
     }
 
     // Saving and exporting the same document.
