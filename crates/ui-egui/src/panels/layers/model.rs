@@ -575,7 +575,7 @@ impl LayerTree for LayerRows {
         let RowId::Node(node) = *id else { return None };
         let n = self.doc.node(node)?;
         let adjustments: Vec<&vectorcraft_doc::Effect> =
-            n.appearance.effects.iter().filter(|e| vectorcraft_effects::adjust::is_adjustment(&e.id)).collect();
+            n.appearance.effects.iter().filter(|e| vectorcraft_effects::is_adjustment(&e.id)).collect();
         if adjustments.is_empty() {
             return None;
         }

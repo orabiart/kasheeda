@@ -449,7 +449,7 @@ fn adjustment_index(n: &Node, shown: usize) -> Option<usize> {
         .effects
         .iter()
         .enumerate()
-        .filter(|(_, e)| vectorcraft_effects::adjust::is_adjustment(&e.id))
+        .filter(|(_, e)| vectorcraft_effects::is_adjustment(&e.id))
         .map(|(i, _)| i)
         .rev()
         .nth(shown)
@@ -469,7 +469,7 @@ fn adjustments_named(st: &DocState, toggle: &LayerToggle<RowId>) -> Vec<(u64, Ve
                 .effects
                 .iter()
                 .enumerate()
-                .filter(|(_, e)| vectorcraft_effects::adjust::is_adjustment(&e.id))
+                .filter(|(_, e)| vectorcraft_effects::is_adjustment(&e.id))
                 .map(|(i, _)| i)
                 .collect(),
         };
