@@ -20,7 +20,10 @@ concurrency:
 jobs:
   portable:
     runs-on: windows-latest
-    timeout-minutes: 240
+    # KASHEEDA: fat LTO over the whole program took this build to four hours and the job was
+    # cancelled on its old 240-minute limit at the moment it reached the tests. The cap is six
+    # hours; leave room for the suite after the build.
+    timeout-minutes: 350
     env:
       CARGO_INCREMENTAL: 0
       CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: "-C target-feature=+crt-static"
