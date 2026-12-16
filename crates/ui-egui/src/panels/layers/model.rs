@@ -10,7 +10,7 @@ pub(super) use craft::layers::ui::filter::{FilterObject, FilterState};
 use craft::layers::ui::filter::{LayerFilter, SmartSource};
 use craft::layers::ui::panel::MenuTarget;
 use craft::layers::ui::tree::{
-    LayerInfo, LayerKind, LayerPart, LayerProperties, LayerRowKey, LayerSelection, LayerTree, LayerView, SubRowGroup, SubRows,
+    LayerInfo, LayerKind, LayerPart, LayerProperties, LayerRowKey, LayerSelection, LayerTree, LayerView, SubRow, SubRowGroup, SubRows,
 };
 use craft::ui::contract::{Entry, PlainData, ReorderMove};
 use craft::ui::list::LabelUnderline;
@@ -564,8 +564,34 @@ impl LayerTree for LayerRows {
         LayerSelection::new(rows, current, LayerPart::Pixels)
     }
 
-    fn sub_rows(&self, _: &RowId, _: SubRowGroup) -> Option<SubRows> {
-        None
+    /// KASHEEDA: an object's colour adjustments as rows under it, the way PhotoCraft shows an
+    /// adjustment layer: an "Effects" header whose eye turns them all on or off, then one row per
+    /// adjustment, top first, each with its own eye. Only adjustments get rows; a shadow or a
+    /// warp stays in the Appearance panel.
+    fn sub_rows(&self, id: &RowId, group: SubRowGroup) -> Option<SubRows> {
+        if group != SubRowGroup::Effects {
+            return None;
+        }
+        let RowId::Node(node) = *id else { return None };
+        let n = self.doc.node(node)?;
+        let adjustments: Vec<&vectorcraft_doc::Effect> =
+            n.appearance.effects.iter().filter(|e| vectorcraft_effects::adjust::is_adjustment(&e.id)).collect();
+        if adjustments.is_empty() {
+            return None;
+        }
+        let mut header = SubRow::new(crate::i18n::tr(self.lang, "Effects").to_string());
+        header.on = adjustments.iter().all(|e| e.visible);
+        // The panel lists sub-rows top first; the effect stack is bottom first.
+        let items = adjustments
+            .iter()
+            .rev()
+            .map(|e| {
+                let mut row = SubRow::new(crate::panels::appearance::shown_effect_label(&e.id));
+                row.on = e.visible;
+                row
+            })
+            .collect();
+        Some(SubRows::new(header, items))
     }
 
     fn properties(&self) -> Option<LayerProperties> {

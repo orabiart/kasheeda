@@ -309,6 +309,14 @@ fn commands(app: &VectorcraftApp, st: &DocState, event: LayersEvent<RowId>) -> V
             art_drop(st, &payload, target, position, copy).into_iter().collect()
         }
         LayersEvent::Rename { layer: RowId::Node(id), text, .. } => vec![("layer.setProps".into(), json!({"ids": [id.0], "name": text}))],
+        // KASHEEDA: a double click on an adjustment row opens that adjustment's editor.
+        LayersEvent::Activate { row: LayerRowKey::Effects(RowId::Node(id), Some(shown)), on: ActivateOn::Row, .. } => {
+            let Some(st) = app.session.active() else { return Vec::new() };
+            let Some(n) = st.doc.node(id) else { return Vec::new() };
+            let Some(index) = adjustment_index(n, shown) else { return Vec::new() };
+            let Some(e) = n.appearance.effects.get(index) else { return Vec::new() };
+            vec![("effect.dialog".into(), json!({"effect": e.id, "index": index, "item": null}))]
+        }
         LayersEvent::Activate { row: LayerRowKey::Layer(RowId::Node(id)), on: ActivateOn::Row | ActivateOn::Thumbnail(_), .. } => {
             vec![("ui.layerOptions".into(), json!({"ids": [id.0]}))]
         }
@@ -411,6 +419,11 @@ fn cell_click(st: &DocState, row: &RowId, column: LayerColumn, mods: Mods) -> Op
 /// A sweep down the eye or lock column: live while it runs, one undo step at its release, taken
 /// back by Escape. A ruler guide's row sets its guide alone.
 fn apply_toggle(app: &mut VectorcraftApp, toggle: &LayerToggle<RowId>) {
+    // KASHEEDA: an adjustment row's eye, or the Effects header's, which turns them all.
+    if toggle.rows.iter().any(|key| matches!(key, LayerRowKey::Effects(..))) {
+        apply_adjustment_toggle(app, toggle);
+        return;
+    }
     let Some(st) = app.session.active() else { return };
     let ids: Vec<u64> = toggle
         .rows
@@ -426,6 +439,58 @@ fn apply_toggle(app: &mut VectorcraftApp, toggle: &LayerToggle<RowId>) {
     };
     apply_event(app, &toggle.edit, &EditPath::Preview, &mut |app: &mut VectorcraftApp, on: &bool, phase: Live| {
         crate::panels::live_run(app, label, "layer.setProps", json!({"ids": ids, prop: on}), phase);
+    });
+}
+
+/// The index in `n`'s effect list of the adjustment the panel shows at `shown`: its sub-rows are
+/// top first, the stack bottom first, and only adjustments have rows.
+fn adjustment_index(n: &Node, shown: usize) -> Option<usize> {
+    n.appearance
+        .effects
+        .iter()
+        .enumerate()
+        .filter(|(_, e)| vectorcraft_effects::adjust::is_adjustment(&e.id))
+        .map(|(i, _)| i)
+        .rev()
+        .nth(shown)
+}
+
+/// The adjustments to show or hide for one toggle: each listed object and the effects its rows
+/// name, or every adjustment it has when the header row was clicked.
+fn adjustments_named(st: &DocState, toggle: &LayerToggle<RowId>) -> Vec<(u64, Vec<usize>)> {
+    let mut work: Vec<(u64, Vec<usize>)> = Vec::new();
+    for key in &toggle.rows {
+        let LayerRowKey::Effects(row, shown) = key else { continue };
+        let Some(n) = row_node(st, row) else { continue };
+        let indices: Vec<usize> = match shown {
+            Some(i) => adjustment_index(n, *i).into_iter().collect(),
+            None => n
+                .appearance
+                .effects
+                .iter()
+                .enumerate()
+                .filter(|(_, e)| vectorcraft_effects::adjust::is_adjustment(&e.id))
+                .map(|(i, _)| i)
+                .collect(),
+        };
+        work.push((n.id.0, indices));
+    }
+    work
+}
+
+/// An adjustment row's eye: that effect's own visibility, one undo step for the sweep.
+fn apply_adjustment_toggle(app: &mut VectorcraftApp, toggle: &LayerToggle<RowId>) {
+    let Some(st) = app.session.active() else { return };
+    let work = adjustments_named(st, toggle);
+    if work.is_empty() {
+        return;
+    }
+    apply_event(app, &toggle.edit, &EditPath::Preview, &mut |app: &mut VectorcraftApp, on: &bool, phase: Live| {
+        for (id, indices) in &work {
+            for i in indices {
+                crate::panels::live_run(app, "Visibility", "effect.setParams", json!({"ids": [id], "index": i, "visible": on}), phase);
+            }
+        }
     });
 }
 
