@@ -100,6 +100,30 @@ fn run_once(dir: &std::path::Path) -> Vec<Step> {
     let build = start.elapsed();
     steps.push(Step::done("create 10 000 objects", build, format!("{:.0} objects/s, {made} made", made as f64 / build.as_secs_f64())));
 
+    // KASHEEDA: where that time goes. A fresh document, so the build above is not measured twice:
+    // first the params the caller builds, then the same call with one param object reused. What is
+    // left between the two totals is the command layer and the work itself.
+    {
+        let mut fresh = Session::new();
+        let _ = fresh.execute("file.new", &json!({ "width": 1000.0, "height": 800.0 }));
+        let start = Instant::now();
+        for i in 0..OBJECTS {
+            let x = 20.0 + (i % 100) as f64 * 9.0;
+            let y = 20.0 + (i / 100) as f64 * 7.0;
+            std::hint::black_box(json!({ "x": x, "y": y, "width": 8.0, "height": 6.0 }));
+        }
+        steps.push(Step::done("  params alone (10 000)", start.elapsed(), String::new()));
+        let params = json!({ "x": 20.0, "y": 20.0, "width": 8.0, "height": 6.0 });
+        let start = Instant::now();
+        let mut made = 0usize;
+        for _ in 0..OBJECTS {
+            if fresh.execute("shape.rectangle", &params).is_ok() {
+                made += 1;
+            }
+        }
+        steps.push(Step::done("  the call, params reused (10 000)", start.elapsed(), format!("{made} made")));
+    }
+
     // Saving and exporting the same document.
     for (name, file) in
         [("save .ka (10k objects)", "bench.ka"), ("export .svg (10k objects)", "bench.svg"), ("export .pdf (10k objects)", "bench.pdf")]
