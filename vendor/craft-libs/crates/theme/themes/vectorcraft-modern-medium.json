@@ -2,7 +2,7 @@
   "schema": "craft-design-theme",
   "schema_version": 1,
   "id": "craft.vectorcraft-modern-medium",
-  "name": "VectorCraft Modern Medium",
+  "name": "Modern Medium",
   "version": 1,
   "variants": "both",
   "contrast_intent": "standard",

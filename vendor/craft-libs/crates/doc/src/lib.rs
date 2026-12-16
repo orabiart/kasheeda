@@ -109,7 +109,8 @@ pub enum Error {
     /// [`sniff`] does not recognize the bytes as a Craft document, or a ZIP archive's
     /// `manifest.json` is a JSON object without `format_version`, so the archive is not a
     /// PhotoCraft bundle.
-    #[error("not a PhotoCraft, VectorCraft or EffectCraft document")]
+    // KASHEEDA: what the user is told when a file is not one Kasheeda can open.
+    #[error("not a Kasheeda document")]
     Unrecognized,
     /// The file is damaged or does not follow its format.
     #[error("malformed document: {0}")]

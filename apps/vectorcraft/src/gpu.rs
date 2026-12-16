@@ -81,9 +81,10 @@ const CRASHED_LIMIT: usize = 16;
 /// wgpu's variable for choosing an adapter by (part of) its name, any case.
 const NAME_ENV: &str = "WGPU_ADAPTER_NAME";
 
-/// Where to read how to choose another adapter, for the error that ends the app.
+/// What to do about the graphics adapter, for the error that ends the app.
+// KASHEEDA: the message names no upstream page; it says what to set instead.
 const HELP: &str =
-    "to choose a graphics adapter, see https://github.com/storytold/vectorcraft/blob/main/docs/development.md#desktop-graphics-processor";
+    "set WGPU_ADAPTER_NAME to part of an adapter's name to choose another one, or install a driver that provides Vulkan";
 
 /// Frames the UI ran before the failure, below which it was still starting up. The failure in
 /// #502 came on the first or second frame; later, the adapter has proved itself, and a lost

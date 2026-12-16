@@ -8,7 +8,8 @@ use crate::app::App;
 /// PhotoCraft, the image editor.
 pub const PHOTOCRAFT: App = App::new("photocraft", "PhotoCraft", "Image editing", "storytold/photocraft");
 /// VectorCraft, the vector illustration app.
-pub const VECTORCRAFT: App = App::new("vectorcraft", "VectorCraft", "Vector illustration", "storytold/vectorcraft");
+// KASHEEDA: the name the suite shows for this app is Kasheeda; the id and repository stay as they are.
+pub const VECTORCRAFT: App = App::new("vectorcraft", "Kasheeda", "Vector illustration", "storytold/vectorcraft");
 /// FilmCraft, the video editor.
 pub const FILMCRAFT: App = App::new("filmcraft", "FilmCraft", "Video editing, color and sound", "storytold/filmcraft");
 /// LightCraft, the photo library and raw developer.

@@ -84,7 +84,8 @@ pub const MAX_ENTRY: u64 = 1 << 30;
 pub enum Error {
     /// The `format` member is none of [`EXTENSION`], [`FORMER_EXTENSION`] or [`LEGACY_EXTENSION`]; it holds
     /// the value found.
-    #[error("not a VectorCraft file: format is `{0}`")]
+    // KASHEEDA: the file the reader refuses is the user's own Kasheeda file, so the message names Kasheeda.
+    #[error("not a Kasheeda file: format is `{0}`")]
     Format(String),
     /// The file's version is newer than [`VERSION`]; it holds the file's version.
     #[error("file version {0} is newer than this reader supports ({VERSION})")]
