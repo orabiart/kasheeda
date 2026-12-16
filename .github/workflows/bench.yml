@@ -41,10 +41,15 @@ jobs:
   # KASHEEDA: the two profiles on one runner. Bench numbers on this repository vary by up to 60%
   # between runners, so an old number from one machine and a new one from another say nothing. This
   # job builds both binaries here, runs each three times, and prints them side by side.
+  # KASHEEDA: the two profiles on one runner. Bench numbers on this repository vary by up to 60%
+  # between runners, so an old number from one machine and a new one from another say nothing. This
+  # job builds the bench twice here, under the old profile and under the new one, and runs each
+  # three times, old, new, old, new. It builds the bench alone: the app's four-hour build is what
+  # the runner kept being taken away during.
   against:
     name: old profile against new
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - name: Free disk and add swap on the big volume
@@ -54,15 +59,17 @@ jobs:
           sudo fallocate -l 8G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile
           free -m; df -h /
       - name: System libraries
-        run: |
-          sudo apt-get update || echo "apt update reported an error; the Ubuntu lists are loaded"
-          sudo apt-get install -y xvfb libxkbcommon-dev libxkbcommon-x11-0 libwayland-dev libxcb1-dev libgtk-3-dev libssl-dev pkg-config mesa-vulkan-drivers libvulkan1 fonts-noto-core
+        run: (sudo apt-get update || echo "apt update reported an error") && sudo apt-get install -y libxkbcommon-dev libwayland-dev libxcb1-dev libgtk-3-dev libssl-dev pkg-config mesa-vulkan-drivers libvulkan1
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
           key: against
           cache-on-failure: true
-      - name: Build the bench and the program, old profile
+      - name: What this runner is
+        shell: bash
+        run: |
+          nproc; grep -m1 'model name' /proc/cpuinfo || true; free -g | head -2
+      - name: Build the bench, old profile
         shell: bash
         run: |
           set -o pipefail
@@ -70,18 +77,16 @@ jobs:
           export CARGO_PROFILE_RELEASE_LTO=thin
           export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
           export CARGO_PROFILE_RELEASE_PANIC=unwind
-          cargo build --release -p kasheeda-bench -p kasheeda 2>&1 | tail -5
+          cargo build --release -p kasheeda-bench 2>&1 | tail -3
           cp target/release/kasheeda-bench /tmp/bench-old
-          cp target/release/kasheeda /tmp/app-old
-          stat -c 'old: %s bytes' /tmp/app-old
-      - name: Build the bench and the program, new profile
+          ls -l /tmp/bench-old
+      - name: Build the bench, new profile
         shell: bash
         run: |
           set -o pipefail
-          cargo build --release -p kasheeda-bench -p kasheeda 2>&1 | tail -5
+          cargo build --release -p kasheeda-bench 2>&1 | tail -3
           cp target/release/kasheeda-bench /tmp/bench-new
-          cp target/release/kasheeda /tmp/app-new
-          stat -c 'new: %s bytes' /tmp/app-new
+          ls -l /tmp/bench-new
       - name: Old, new, old, new
         shell: bash
         run: |
@@ -90,19 +95,6 @@ jobs:
             for which in old new; do
               echo "== round $round, $which"
               /tmp/bench-$which
-            done
-          done
-      - name: Startup, old and new, three launches each
-        shell: bash
-        run: |
-          set -o pipefail
-          export KASHEEDA_STARTUP_TIMING=1
-          for which in old new; do
-            for i in 1 2 3; do
-              export XDG_CONFIG_HOME="$PWD/.cfg-$which-$i" XDG_DATA_HOME="$PWD/.data-$which-$i"
-              xvfb-run -a -s "-screen 0 1440x900x24" timeout 45 "/tmp/app-$which" > "launch-$which-$i.log" 2>&1 || true
-              echo "== $which launch $i"
-              grep -E "\[startup\]" "launch-$which-$i.log" || echo "no startup line"
             done
           done
 
