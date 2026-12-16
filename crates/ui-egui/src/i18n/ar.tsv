@@ -5875,7 +5875,7 @@ swatch	[Registration]	[تسجيل]
 @msg	TracingOptions.tracingMode has no value for this tracing's mode	لا توجد قيمة لـ TracingOptions.tracingMode تتوافق مع نمط التتبع الحالي
 @msg	TracingOptions.tracingMode must be a TracingModeType value	يجب أن تكون قيمة TracingOptions.tracingMode من نوع TracingModeType
 @msg	TracingOptions.{method} needs a preset name, as a string	يتطلب TracingOptions.{method} اسم إعداد مسبق بصيغة نصية
-@msg	TracingOptions.{method}: a preset name cannot hold / \ : or control characters	TracingOptions.{method}: لا يمكن أن يحتوي اسم الإعداد المسبق على الرموز / \ : أو رموز التحكم
+@msg	TracingOptions.{method}: a preset name cannot hold / \\ : or control characters	TracingOptions.{method}: لا يمكن أن يحتوي اسم الإعداد المسبق على الرموز / \\ : أو رموز التحكم
 @msg	TracingOptions.{method}: a preset name has at most {MAX_PRESET_NAME} bytes	TracingOptions.{method}: يجب ألا يتجاوز طول اسم الإعداد المسبق {MAX_PRESET_NAME} بايت
 @msg	TracingOptions.{method}: the preset name is empty	TracingOptions.{method}: اسم الإعداد المسبق فارغ
 @msg	TracingOptions.{name} has an invalid value	يحتوي {name} على قيمة غير صالحة
@@ -5905,7 +5905,7 @@ swatch	[Registration]	[تسجيل]
 @msg	You must choose a side pattern.	يجب عليك اختيار نمط جانبي.
 @msg	[x, y] (two numbers)	[x, y] (رقمان)
 @msg	[{j}] `{_1}`: {why}	[{j}] `{_1}`: {why}
-@msg	\ at end of pattern	\ في نهاية النمط
+@msg	\\ at end of pattern	\\ في نهاية النمط
 @msg	`Custom` stands for changed settings: save the preset under another name	`Custom` تشير إلى إعدادات مُعدَّلة: احفظ الإعداد المسبق باسم آخر
 @msg	`Face` and `Edge` name the faces and edges of a Live Paint group: give the path another name	`Face` و`Edge` تسميان أوجه وحواف مجموعة "الرسم المباشر": أعطِ المسار اسماً آخر
 @msg	`__category` takes text	`__category` تقبل نصاً
@@ -6738,7 +6738,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a PDF presets file with over {_1} presets	ملف إعدادات PDF مسبقة يحتوي على أكثر من {_1} إعداداً مسبقاً
 @msg	a ScriptUI dialog opens with show()	يتم فتح مربع حوار ScriptUI باستخدام الدالة show()
 @msg	a WebAssembly module's manifest leaves `runtime` out: "js" is for a JavaScript plug-in	ملف البيان الخاص بوحدة WebAssembly يغفل العنصر `runtime`: "js" مخصصة لإضافة برمجية بلغة JavaScript
-@msg	a \u escape needs four hexadecimal digits	a يتطلب رمز الهروب \u أربعة أرقام ست عشرية
+@msg	a \\u escape needs four hexadecimal digits	a يتطلب رمز الهروب \\u أربعة أرقام ست عشرية
 @msg	a batch preview cannot switch documents	a لا يمكن تبديل المستندات أثناء المعاينة المجمعة
 @msg	a bristle brush has no options of its own on a path	a لا توجد خيارات خاصة بفرشاة الشعيرات عند تطبيقها على مسار
 @msg	a bristle brush name can have at most {max} characters: `{name}` has {count}	a يجب ألا يتجاوز اسم فرشاة الشعيرات {max} من الأحرف؛ بينما يحتوي الاسم الحالي `{name}` على {count} حرفاً
@@ -7668,22 +7668,22 @@ swatch	[Registration]	[تسجيل]
 @msg	give x, y, or a handle's length or angle	حدد الإحداثيات x أو y، أو طول المقبض أو زاويته
 @msg	give {{key, value}} or {{values}}	حدد {{key, value}} أو {{values}}
 @msg	global must be true or false	يجب أن تكون القيمة global إما true (صحيح) أو false (خطأ)
-@msg	glyph {_1} is not drawn for {ch} with the character's style (such as All Caps, Small Caps or a numeral system)	لا يتم رسم الرمز {{_1}} لـ {{ch}} وفقاً لنمط المحرف (مثل الأحرف الكبيرة بالكامل All Caps، أو الأحرف الكبيرة الصغيرة Small Caps، أو نظام ترقيم معين)
-@msg	glyph {g} is not an alternate of {ch} in {_1} {_2}	الرمز {{g}} ليس بديلاً لـ {{ch}} في {{_1}} {{_2}}
+@msg	glyph {_1} is not drawn for {ch} with the character's style (such as All Caps, Small Caps or a numeral system)	لا يتم رسم الرمز {_1} لـ {ch} وفقاً لنمط المحرف (مثل الأحرف الكبيرة بالكامل All Caps، أو الأحرف الكبيرة الصغيرة Small Caps، أو نظام ترقيم معين)
+@msg	glyph {g} is not an alternate of {ch} in {_1} {_2}	الرمز {g} ليس بديلاً لـ {ch} في {_1} {_2}
 @msg	gradient must be "objects" or "mesh"	يجب أن تكون قيمة التدرج اللوني إما "objects" أو "mesh"
-@msg	grays must be "profile" or "black", not `{g}`	يجب أن تكون قيمة التدرج الرمادي إما "profile" أو "black"، ولا يمكن أن تكون {`{g}`}
+@msg	grays must be "profile" or "black", not `{g}`	يجب أن تكون قيمة التدرج الرمادي إما "profile" أو "black"، ولا يمكن أن تكون `{g}`
 @msg	grayscale profiles can't be working spaces yet	لا يمكن استخدام ملفات تعريف التدرج الرمادي كمساحات عمل حالياً
 @msg	gridColors must be a preset name or two colours	يجب أن تكون قيمة gridColors اسماً لنمط مُعد مسبقاً أو لونين محددين
 @msg	gridSize must be small, medium or large	يجب أن تكون قيمة gridSize إما small (صغير) أو medium (متوسط) أو large (كبير)
 @msg	gridlineIntersection must be true or false	يجب أن تكون قيمة gridlineIntersection إما true (صحيح) أو false (خطأ)
 @msg	group must be the id of a Shaper Group	يجب أن تكون قيمة group هي المعرّف الخاص بـ Shaper Group (مجموعة تشكيل)
-@msg	guide {g} is not selected	الدليل {{g}} غير محدد
+@msg	guide {g} is not selected	الدليل {g} غير محدد
 @msg	guides are locked	الأدلة مقفلة
 @msg	handle must be 0..3	يجب أن تكون قيمة handle في النطاق من 0 إلى 3
 @msg	handle must be in or out	يجب أن تكون قيمة handle إما in (داخل) أو out (خارج)
-@msg	handler at {_1} expects {_2} values but its range starts with {d}	يتوقع المعالج عند {{_1}} قيماً من النوع {{_2}}، لكن نطاقه يبدأ بـ {{d}}
+@msg	handler at {_1} expects {_2} values but its range starts with {d}	يتوقع المعالج عند {_1} قيماً من النوع {_2}، لكن نطاقه يبدأ بـ {d}
 @msg	handler depth too large	عمق المعالج كبير جداً
-@msg	handler range {_1}..{_2} out of range	نطاق المعالج {{_1}}..{{_2}} خارج الحدود نطاق
+@msg	handler range {_1}..{_2} out of range	نطاق المعالج {_1}..{_2} خارج الحدود نطاق
 @msg	handles[{i}] must be an object	يجب أن يكون handles[{i}] كائناً
 @msg	handles[{i}]: `which` must be "in" or "out"	handles[{i}]: يجب أن تكون قيمة `which` إما "in" أو "out"
 @msg	handles[{i}]: missing anchor	handles[{i}]: نقطة الربط مفقودة
@@ -8370,7 +8370,7 @@ swatch	[Registration]	[تسجيل]
 @msg	not a Kasheeda file: {0}	ليس ملفاً بتنسيق كشيدة: {0}
 @msg	not a Kasheeda proof setup file	ليس ملف إعدادات تجربة طباعة بتنسيق كشيدة
 @msg	not a Kasheeda shortcut set (missing `overrides`)	ليس مجموعة اختصارات بتنسيق كشيدة (يفتقد إلى `overrides`)
-@msg	not a WebAssembly binary (missing \0asm header)	ليس ملفاً ثنائياً بتنسيق WebAssembly (يفتقد إلى ترويسة \0asm)
+@msg	not a WebAssembly binary (missing \\0asm header)	ليس ملفاً ثنائياً بتنسيق WebAssembly (يفتقد إلى ترويسة \\0asm)
 @msg	not a Word document: its WordDocument stream doesn't start with a file information block	ليس مستند Word: دفق "WordDocument" الخاص به لا يبدأ بكتلة معلومات الملف
 @msg	not a Word document: its compound file has no WordDocument stream	ليس مستند Word: ملفه المركب لا يحتوي على دفق "WordDocument"
 @msg	not a Word document: its main part is not a WordprocessingML document	ليس مستند Word: جزؤه الرئيسي ليس مستنداً بتنسيق WordprocessingML
@@ -8415,7 +8415,7 @@ swatch	[Registration]	[تسجيل]
 @msg	not a valid plug-in module: {0}	ليس وحدة إضافية صالحة: {0}
 @msg	not an EMF or WMF file	ليس ملفاً من نوع EMF أو WMF
 @msg	not an HP-GL file	ليس ملفاً من نوع HP-GL
-@msg	not an RTF file: it doesn't start with {{\rtf	ليس ملفاً من نوع RTF: لا يبدأ بالصيغة {{\rtf
+@msg	not an RTF file: it doesn't start with {\\rtf	ليس ملفاً من نوع RTF: لا يبدأ بالصيغة {\\rtf
 @msg	not an action set file	ليس ملف مجموعة إجراءات
 @msg	not an action set file ({e})	ليس ملف مجموعة إجراءات ({e})
 @msg	not an action set: the text doesn't start with /version and a number	ليس مجموعة إجراءات: النص لا يبدأ بـ /version متبوعاً برقم

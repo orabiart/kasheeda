@@ -4,22 +4,34 @@
 //! measurement of the engine as it stands, or `ERR` with the engine's own message, so a wrong guess
 //! about a command's parameters shows up in the log instead of passing silently.
 //!
-//! Run it with `cargo run --release -p kasheeda-bench`. It writes its documents under the temporary
-//! folder and prints one line per step, then the peak resident memory.
+//! Run it with `cargo run --release -p kasheeda-bench`. It measures three times and prints the mean,
+//! because the same step on two runners of one kind differs by more than half.
+//!
+//! It writes its documents under the temporary folder.
 
 use std::time::{Duration, Instant};
 
 use serde_json::{Value, json};
 use vectorcraft_engine::Session;
 
-/// A step's time, printed as one aligned line.
-fn row(name: &str, took: Duration, extra: &str) {
-    println!("{name:<46}{:>10.2} ms   {extra}", took.as_secs_f64() * 1000.0);
+/// How many times every step is measured: the mean is what a plan is built on.
+const RUNS: usize = 3;
+
+/// One measured step: what it was, how long it took, and what it found.
+struct Step {
+    name: &'static str,
+    took: Option<Duration>,
+    note: String,
 }
 
-/// A step the engine refused: its own message, so the run says what to fix.
-fn fail(name: &str, why: impl std::fmt::Display) {
-    println!("{name:<46}{:>10}      ERR: {why}", "");
+impl Step {
+    fn done(name: &'static str, took: Duration, note: String) -> Self {
+        Self { name, took: Some(took), note }
+    }
+
+    fn failed(name: &'static str, why: impl std::fmt::Display) -> Self {
+        Self { name, took: None, note: format!("ERR: {why}") }
+    }
 }
 
 /// The peak resident set of this process in megabytes (`VmHWM`), 0 where the system does not say.
@@ -62,21 +74,16 @@ fn base64(bytes: &[u8]) -> String {
     out
 }
 
-fn main() {
-    let dir = std::env::temp_dir().join("kasheeda-bench");
-    if let Err(e) = std::fs::create_dir_all(&dir) {
-        eprintln!("no bench folder: {e}");
-        return;
-    }
-    println!("== kasheeda bench: {}", dir.display());
+/// One pass over every step.
+fn run_once(dir: &std::path::Path) -> Vec<Step> {
+    let mut steps = Vec::new();
 
     // The engine alone: a session and its first document.
     let start = Instant::now();
     let mut s = Session::new();
-    let new = s.execute("file.new", &json!({ "width": 1000.0, "height": 800.0 }));
-    match &new {
-        Ok(_) => row("session + new document", start.elapsed(), ""),
-        Err(e) => fail("session + new document", e),
+    match s.execute("file.new", &json!({ "width": 1000.0, "height": 800.0 })) {
+        Ok(_) => steps.push(Step::done("session + new document", start.elapsed(), String::new())),
+        Err(e) => steps.push(Step::failed("session + new document", e)),
     }
 
     // A large document: 10 000 rectangles, the build every later step reads.
@@ -91,18 +98,20 @@ fn main() {
         }
     }
     let build = start.elapsed();
-    row("create 10 000 objects", build, &format!("{:.0} objects/s, {made} made", made as f64 / build.as_secs_f64()));
+    steps.push(Step::done("create 10 000 objects", build, format!("{:.0} objects/s, {made} made", made as f64 / build.as_secs_f64())));
 
     // Saving and exporting the same document.
-    for (name, file) in [("save .ka (10k objects)", "bench.ka"), ("export .svg (10k objects)", "bench.svg"), ("export .pdf (10k objects)", "bench.pdf")] {
+    for (name, file) in
+        [("save .ka (10k objects)", "bench.ka"), ("export .svg (10k objects)", "bench.svg"), ("export .pdf (10k objects)", "bench.pdf")]
+    {
         let path = dir.join(file);
         let start = Instant::now();
         match s.execute("document.save", &json!({ "path": path.to_string_lossy() })) {
             Ok(_) => {
                 let bytes = std::fs::metadata(&path).map(|m| m.len()).unwrap_or(0);
-                row(name, start.elapsed(), &format!("{:.1} MB on disk", bytes as f64 / 1_048_576.0));
+                steps.push(Step::done(name, start.elapsed(), format!("{:.1} MB on disk", bytes as f64 / 1_048_576.0)));
             }
-            Err(e) => fail(name, e),
+            Err(e) => steps.push(Step::failed(name, e)),
         }
     }
 
@@ -110,18 +119,17 @@ fn main() {
     let ka = dir.join("bench.ka");
     let mut fresh = Session::new();
     let start = Instant::now();
-    let by_path = fresh.execute("document.open", &json!({ "path": ka.to_string_lossy() }));
-    match by_path {
-        Ok(_) => row("open .ka (10k objects)", start.elapsed(), &format!("peak RSS {:.0} MB", peak_rss_mb())),
+    match fresh.execute("document.open", &json!({ "path": ka.to_string_lossy() })) {
+        Ok(_) => steps.push(Step::done("open .ka (10k objects)", start.elapsed(), format!("peak RSS {:.0} MB", peak_rss_mb()))),
         Err(e) => {
             let bytes = std::fs::read(&ka).unwrap_or_default();
             let mut again = Session::new();
             let start = Instant::now();
             match again.execute("document.open", &json!({ "name": "bench.ka", "dataBase64": base64(&bytes) })) {
-                Ok(_) => row("open .ka (bytes, 10k objects)", start.elapsed(), &format!("peak RSS {:.0} MB", peak_rss_mb())),
+                Ok(_) => steps.push(Step::done("open .ka (bytes, 10k objects)", start.elapsed(), format!("peak RSS {:.0} MB", peak_rss_mb()))),
                 Err(e2) => {
-                    fail("open .ka by path", e);
-                    fail("open .ka from bytes", e2);
+                    steps.push(Step::failed("open .ka by path", e));
+                    steps.push(Step::failed("open .ka from bytes", e2));
                 }
             }
         }
@@ -129,16 +137,16 @@ fn main() {
 
     // One long path: 10 000 anchors, then the two edits a person makes most.
     let start = Instant::now();
-    let long = s.execute("path.create", &json!({ "d": zigzag(10_000) }));
+    let long: Result<Value, String> = s.execute("path.create", &json!({ "d": zigzag(10_000) }));
     let id = match &long {
         Ok(v) => v["id"].as_u64(),
         Err(e) => {
-            fail("path.create (10 000 anchors)", e);
+            steps.push(Step::failed("path.create (10 000 anchors)", e));
             None
         }
     };
     if let Some(id) = id {
-        row("path.create (10 000 anchors)", start.elapsed(), "");
+        steps.push(Step::done("path.create (10 000 anchors)", start.elapsed(), String::new()));
 
         let start = Instant::now();
         let mut inserted = 0;
@@ -148,7 +156,7 @@ fn main() {
                 inserted += 1;
             }
         }
-        row("path.insertAnchor ×100", start.elapsed(), &format!("{inserted} inserted"));
+        steps.push(Step::done("path.insertAnchor ×100", start.elapsed(), format!("{inserted} inserted")));
 
         let start = Instant::now();
         let mut moved = 0;
@@ -160,8 +168,45 @@ fn main() {
             }
         }
         let drag = start.elapsed();
-        row("path.moveAnchor ×1000", drag, &format!("{moved} moved, {:.3} ms each", drag.as_secs_f64() * 1000.0 / 1000.0));
+        steps.push(Step::done("path.moveAnchor ×1000", drag, format!("{moved} moved, {:.3} ms each", drag.as_secs_f64() * 1000.0 / 1000.0)));
     }
 
+    steps
+}
+
+fn main() {
+    let dir = std::env::temp_dir().join("kasheeda-bench");
+    if let Err(e) = std::fs::create_dir_all(&dir) {
+        eprintln!("no bench folder: {e}");
+        return;
+    }
+    println!("== kasheeda bench: {} — {RUNS} runs, then the mean", dir.display());
+
+    let mut passes: Vec<Vec<Step>> = Vec::new();
+    for run in 1..=RUNS {
+        println!("-- run {run}");
+        let steps = run_once(&dir);
+        for step in &steps {
+            match step.took {
+                Some(took) => println!("{:<46}{:>10.2} ms   {}", step.name, took.as_secs_f64() * 1000.0, step.note),
+                None => println!("{:<46}{:>10}      {}", step.name, "", step.note),
+            }
+        }
+        passes.push(steps);
+    }
+
+    println!("-- mean of {RUNS} runs");
+    let first = &passes[0];
+    for (i, step) in first.iter().enumerate() {
+        let times: Vec<f64> = passes.iter().filter_map(|p| p[i].took).map(|d| d.as_secs_f64() * 1000.0).collect();
+        if times.is_empty() {
+            println!("{:<46}{:>10}      {}", step.name, "", step.note);
+            continue;
+        }
+        let mean = times.iter().sum::<f64>() / times.len() as f64;
+        let low = times.iter().cloned().fold(f64::INFINITY, f64::min);
+        let high = times.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
+        println!("{:<46}{mean:>10.2} ms   min {low:.2}, max {high:.2}, {}", step.name, step.note);
+    }
     println!("== peak RSS: {:.0} MB", peak_rss_mb());
 }

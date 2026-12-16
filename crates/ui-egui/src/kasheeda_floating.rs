@@ -26,6 +26,9 @@ const CARD_W: f32 = 264.0;
 const GAP: f32 = 16.0;
 /// The card's own margin from the canvas edge.
 const EDGE: f32 = 8.0;
+/// The least of the Properties card a person can use: below it the card moves beside the bottom
+/// cards rather than stopping this short above them.
+const LEAST_ROOM: f32 = 220.0;
 /// The notch's reach past the card's edge, and its half height.
 const NOTCH: f32 = 6.0;
 /// The bottom cards' width and heights.
@@ -95,14 +98,29 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
         x = sel.min.x - GAP - CARD_W;
         flipped = true;
     }
-    let x = x.max(canvas.min.x + EDGE);
+    let mut x = x.max(canvas.min.x + EDGE);
     let least = canvas.min.y + EDGE;
     let most = (canvas.max.y - EDGE - 120.0).max(least);
     let y = sel.min.y.clamp(least, most);
-    // Over the bottom cards, the card stops above them so all three stay reachable; elsewhere it
-    // runs to the canvas's bottom edge.
+    // Over the bottom cards the card stops above them so all three stay reachable. Where that
+    // leaves too little of the panel to be useful (a short window), it stands beside their column
+    // instead, on the side that has room.
     let over = x < bottom_x(canvas) + BOTTOM_W && x + CARD_W > bottom_x(canvas);
-    let room = if over { (bottom_top(canvas) - GAP - y).max(160.0) } else { (canvas.max.y - EDGE - y).max(120.0) };
+    let above = bottom_top(canvas) - GAP - y;
+    let mut room = (canvas.max.y - EDGE - y).max(120.0);
+    if over {
+        if above >= LEAST_ROOM {
+            room = above;
+        } else {
+            let left = bottom_x(canvas) - GAP - CARD_W;
+            if left >= canvas.min.x + EDGE {
+                x = left;
+                flipped = true;
+            } else {
+                room = above.max(LEAST_ROOM);
+            }
+        }
+    }
     let id = Id::new("kasheeda-properties-card");
     let pressed = ui.input(|i| i.pointer.any_pressed() && i.pointer.interact_pos().is_some());
     let mut card = None;
