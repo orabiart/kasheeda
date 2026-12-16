@@ -29,6 +29,10 @@ const EDGE: f32 = 8.0;
 /// The least of the Properties card a person can use: below it the card moves beside the bottom
 /// cards rather than stopping this short above them.
 const LEAST_ROOM: f32 = 220.0;
+/// The height below which the card's body scrolls: a short window leaves fewer points than the
+/// panel's rows need, and a card that clips them puts the fields under the transform row out of
+/// reach. Above this the panel fits and nothing scrolls.
+const SCROLL_BELOW: f32 = 340.0;
 /// The notch's reach past the card's edge, and its half height.
 const NOTCH: f32 = 6.0;
 /// The bottom cards' width and heights.
@@ -128,7 +132,12 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
         let shown = frame(ui)
             .show(ui, |ui| {
                 ui.set_width(CARD_W);
-                body_box(app, ui, vec2((CARD_W - INNER).max(40.0), room), crate::panels::properties::show);
+                let size = vec2((CARD_W - INNER).max(40.0), room);
+                if room < SCROLL_BELOW {
+                    body_scrolled(app, ui, size, crate::panels::properties::show);
+                } else {
+                    body_box(app, ui, size, crate::panels::properties::show);
+                }
             })
             .response;
         card = Some(shown.rect);
@@ -230,6 +239,23 @@ fn card(
 
 /// A panel's body in a box of `size`, clipped to it: the panels own their scrolling and would
 /// otherwise draw past the card and over what lies under it.
+/// The card's body inside a scroll area of `size`: the panel draws its rows at their own height
+/// and the card scrolls to the ones below the fold, which is what a short window needs.
+fn body_scrolled(app: &mut VectorcraftApp, ui: &mut Ui, size: Vec2, body: fn(&mut VectorcraftApp, &mut Ui)) {
+    let rect = Rect::from_min_size(ui.cursor().min, size);
+    let mut child = ui.new_child(egui::UiBuilder::new().max_rect(rect));
+    child.set_clip_rect(rect.intersect(ui.clip_rect()));
+    egui::ScrollArea::vertical()
+        .id_salt("kasheeda-properties-scroll")
+        .max_height(rect.height())
+        .auto_shrink([false, false])
+        .show(&mut child, |ui| {
+            ui.set_width(rect.width());
+            body(app, ui);
+        });
+    ui.advance_cursor_after_rect(rect);
+}
+
 fn body_box(app: &mut VectorcraftApp, ui: &mut Ui, size: Vec2, body: fn(&mut VectorcraftApp, &mut Ui)) {
     let rect = Rect::from_min_size(ui.cursor().min, size);
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(rect));

@@ -192,8 +192,12 @@ opt-level = 1
 debug = "line-tables-only"
 
 [profile.release]
-lto = "thin"
-codegen-units = 1
+# KASHEEDA: the shipped build is the small one — size-first code generation, one LTO pass over the
+# whole program, and a panic that aborts instead of unwinding (the app catches nothing).
+opt-level = "s"
+lto = "fat"
+codegen-units = 4
+panic = "abort"
 # The portable build ships without symbols: smaller on disk, same behaviour.
 strip = "symbols"
 
