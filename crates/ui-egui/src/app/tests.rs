@@ -271,8 +271,9 @@ fn the_floating_arabic_word_panel_shows_its_whole_hint() {
     }
 }
 
-/// An interface in Arabic mirrors and reads in Arabic: the menu bar starts at the right edge, the File menu says
-/// «ملف», the Arabic Word panel's labels are Arabic, and the window's shot lands in `KASHEEDA_SHOT_DIR`.
+/// An Arabic interface reads right to left and keeps the comp's physical sides: the tools rail on the left, the panel
+/// column on the right, the File menu saying «ملف», the Arabic Word panel's labels in Arabic, and the window's shot
+/// landing in `KASHEEDA_SHOT_DIR`. Mohammed's call, 17 December 2026, after the two pictures of the dock's sides.
 #[test]
 fn arabic_interface_mirrors_and_reads_in_arabic() {
     use egui_kittest::TestRenderer;
@@ -311,13 +312,20 @@ fn arabic_interface_mirrors_and_reads_in_arabic() {
     }
     for name in ["الخصائص", "الطبقات", "المكتبات", "الالتصاق", "أداة التحديد"] {
         if let Some((_, x)) = painted.iter().find(|(t, _)| t == name) {
-            println!("mirror check: {name} at x={x} (a mirrored shell puts the panel tabs left of 720 and the status bar's right)");
+            println!("panel check: {name} at x={x} (an Arabic window keeps the panel column on the right, past 720)");
         }
     }
     assert!(arabic_runs >= 8, "the shell reads Arabic: {arabic_runs} of {} runs: {runs:?}", runs.len());
-    // The shell mirrors: the panel group the default workspace docks at the end sits on the left in an Arabic window.
+    // The comp's physical sides stay in an Arabic window (Mohammed, 17 December 2026): the tools rail on the left and
+    // the panel column on the right, while the text reads right to left.
+    let docking = crate::panel_docking::inspect(&app.borrow(), fixture.ctx());
+    let column_left = |panel: &str| {
+        docking["columns"].as_array()?.iter().find(|c| c["panel"] == panel).and_then(|c| c["rect"][0].as_f64())
+    };
+    let tools = column_left(crate::toolbar::TOOLS);
+    assert!(tools.is_some_and(|x| x < 720.0), "the tools rail sits left of the middle: {tools:?}");
     let panel = painted.iter().find(|(t, _)| t == "الخصائص").map(|(_, x)| *x);
-    assert!(panel.is_some_and(|x| x < 720.0), "an Arabic shell mirrors: the panel tabs sit left of the middle, الخصائص at x={panel:?}");
+    assert!(panel.is_some_and(|x| x > 720.0), "the panel tabs sit right of the middle in an Arabic window, الخصائص at x={panel:?}");
     for english in ["Properties", "Layers", "Libraries", "No Selection", "Document Setup"] {
         assert!(!runs.contains(&english), "{english} still reads English: {runs:?}");
     }
