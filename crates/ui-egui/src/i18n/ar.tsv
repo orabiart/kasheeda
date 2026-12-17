@@ -5414,7 +5414,7 @@ swatch	[Registration]	[تسجيل]
 @msg	A graphic's art may be nested at most {MAX_LEVELS} levels deep: simplify the symbol's art	يجب ألا يتجاوز عمق تداخل العناصر في الرسم {MAX_LEVELS} مستوى؛ بسّط مكونات الرمز
 @msg	A graphic's art may nest symbols at most {MAX_NESTING} levels deep: simplify the symbol's art	يجب ألا يتجاوز عمق تداخل الرموز داخل الرسم {MAX_NESTING} مستوى؛ بسّط مكونات الرمز
 @msg	A plane has one face: map its graphics onto the front	للمستوى وجه واحد فقط؛ لذا يجب تعيين رسوماته على الوجه الأمامي
-@msg	A preset with this name already exists.	يوجد بالفعل قالب جاهز يحمل هذا الاسم
+@msg	A preset with this name already exists.	يوجد بالفعل قالب جاهز يحمل هذا الاسم.
 @msg	A print job from an earlier script still waits for approval	توجد مهمة طباعة من برنامج نصي سابق لا تزال بانتظار الموافقة
 @msg	A profile supports one Revolve effect. Edit the existing effect's options instead.	يدعم الملف الشخصي تأثير تدوير واحدًا فقط؛ عدّل خيارات التأثير الموجود حاليًا بدلاً من ذلك
 @msg	A tag is added to a page item's tags, not to the document's	يُضاف الوسم إلى وسوم عنصر الصفحة
@@ -5645,8 +5645,8 @@ swatch	[Registration]	[تسجيل]
 @msg	Only the person at the keyboard can print a script's print jobs	لا يمكن تنفيذ مهام الطباعة الخاصة بنص برمجي إلا من خلال الشخص الموجود أمام لوحة المفاتيح
 @msg	Only the person at the keyboard can turn off the external script warning	لا يمكن إيقاف تشغيل تحذير النصوص البرمجية الخارجية إلا من خلال الشخص الموجود أمام لوحة المفاتيح
 @msg	Open a document before drawing a graph	افتح مستنداً قبل رسم مخطط بياني
-@msg	Open a document before editing paths.	افتح مستنداً قبل تعديل المسارات
-@msg	Open a document before using Split Into Grid.	افتح مستنداً قبل استخدام ميزة "التقسيم إلى شبكة"
+@msg	Open a document before editing paths.	افتح مستنداً قبل تعديل المسارات.
+@msg	Open a document before using Split Into Grid.	افتح مستنداً قبل استخدام ميزة "التقسيم إلى شبكة".
 @msg	Opened {url}	تم فتح {url}
 @msg	Optimize to File Size: there is no image to measure	تحسين حجم الملف: لا توجد صورة لقياسها
 @msg	Outline Stroke: no stroked paths selected	تحويل الحد إلى مسار: لم يتم تحديد أي مسارات ذات حدود
@@ -5861,9 +5861,9 @@ swatch	[Registration]	[تسجيل]
 @msg	The shape is too complex for a 3D effect	الشكل معقد للغاية بحيث لا يمكن تطبيق تأثير ثلاثي الأبعاد عليه
 @msg	The {name} profile could not be read, so the new document has the default settings: {reason}	تعذّرت قراءة الملف التعريفي {name}، لذا سيتم إنشاء المستند الجديد بالإعدادات الافتراضية: {reason}
 @msg	There is no default printer: set PrintOptions.printerName	لا توجد طابعة افتراضية؛ حدد قيمة لـ PrintOptions.printerName
-@msg	There is no window to show the dialog in.	لا توجد نافذة لعرض مربع الحوار فيها
+@msg	There is no window to show the dialog in.	لا توجد نافذة لعرض مربع الحوار فيها.
 @msg	This name can't be used.	لا يمكن استخدام هذا الاسم
-@msg	This shortcut file is in a form Kasheeda can't read.	ملف الاختصار هذا بتنسيق لا يمكن لبرنامج كشيدة قراءته
+@msg	This shortcut file is in a form Kasheeda can't read.	ملف الاختصار هذا بتنسيق لا يمكن لبرنامج كشيدة قراءته.
 @msg	Too many Revolve faces for visibility evaluation	عدد كبير جدًا من أوجه التدوير لتقييم الرؤية
 @msg	Too many breaks to remove at once	عدد كبير جدًا من الفواصل المراد إزالتها دفعة واحدة
 @msg	Too many pieces to make at once	عدد كبير جدًا من الأجزاء المراد إنشاؤها دفعة واحدة
@@ -6140,7 +6140,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`id` is an object id, not {v}	`id` هو مُعرِّف كائن، وليس {v}
 @msg	`id` is not a path	`id` ليس مساراً
 @msg	`id` is the step reference {r}, which only `run` and `command_batch` resolve	`id` هو مرجع الخطوة {r}، والذي لا يتم حله إلا بواسطة `run` و `command_batch`
-@msg	`id` must be a node id	يجب أن تكون قيمة `id` مُعرِّف عقدة (node ​​id)
+@msg	`id` must be a node id	يجب أن تكون قيمة `id` مُعرِّف عقدة (node id)
 @msg	`id` must be an effect id of 1-{MAX_EFFECT_ID} bytes	يجب أن تكون قيمة `id` مُعرِّف تأثير بطول 1 إلى {MAX_EFFECT_ID} بايت
 @msg	`id` must be an object id	يجب أن تكون قيمة `id` مُعرِّف كائن
 @msg	`id` must be an object id, not {v}	يجب أن تكون قيمة `id` مُعرِّف كائن، وليس {v}
@@ -6461,7 +6461,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`{KEY}` entry {n} sets neither `leftIndent` nor `firstLineIndent`	`{KEY}` المدخل {n} لا يحدد أياً من `leftIndent` أو `firstLineIndent`
 @msg	`{KEY}` entry {n}: `id` must be an object id	`{KEY}` المدخل {n}: يجب أن يكون `id` معرف كائن
 @msg	`{KEY}` entry {n}: `start` must be a byte offset	`{KEY}` المدخل {n}: يجب أن يكون `start` إزاحة بالبايت
-@msg	`{KEY}` entry {n}: `{k}` must be a number from -{MAX_PARA} to {MAX_PARA} pt	`{KEY}` المدخل {n}: يجب أن يكون `{k}` رقماً يتراوح بين -{MAX_PARA} ​​و {MAX_PARA} نقطة
+@msg	`{KEY}` entry {n}: `{k}` must be a number from -{MAX_PARA} to {MAX_PARA} pt	`{KEY}` المدخل {n}: يجب أن يكون `{k}` رقماً يتراوح بين -{MAX_PARA} و {MAX_PARA} نقطة
 @msg	`{KEY}` entry {n}: no paragraph of {_1} starts at byte {start}	`{KEY}` المدخل {n}: لا توجد فقرة في {_1} تبدأ عند البايت {start}
 @msg	`{KEY}` entry {n}: unknown key `{k}`	`{KEY}` المدخل {n}: مفتاح غير معروف `{k}`
 @msg	`{KEY}` entry {n}: {_1} is not a type object	`{KEY}` المدخل {n}:‏ {_1} ليس كائن نوع
@@ -6842,7 +6842,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a multi-layer mask's operators are out of order	عوامل التشغيل في القناع متعدد الطبقات مرتبة بشكل غير صحيح
 @msg	a name names one asset: give multiple: false, or one object	الاسم يشير إلى أصل واحد؛ حدد multiple: false أو توفير كائن واحد
 @msg	a namespace declaration uses a reserved prefix or URI	يستخدم تعريف مساحة الاسم بادئة أو معرف موارد موحداً محجوزاً
-@msg	a namespace qualifier is undefined	محدد مساحة الاسم ​​غير معرف
+@msg	a namespace qualifier is undefined	محدد مساحة الاسم غير معرف
 @msg	a namespace with an empty URI cannot have a prefix	لا يمكن أن يكون لمساحة الاسم ذات معرف موارد موحد فارغ بادئة
 @msg	a negative `aspect` applies to conic gradients	تم تطبيق قيمة سالبة `aspect` على التدرجات اللونية المخروطية
 @msg	a negative gap must be smaller than the width or height it is between	يجب أن تكون الفجوة السالبة أصغر من العرض أو الارتفاع الذي تقع بينهما
@@ -7089,7 +7089,7 @@ swatch	[Registration]	[تسجيل]
 @msg	anchor is required	anchor مطلوب
 @msg	anchorPoint must be true or false	يجب أن تكون قيمة anchorPoint إما true أو false
 @msg	angles must be a list as long as pins (degrees or null)	يجب أن تكون angles قائمة بنفس طول pins (بالدرجات أو null)
-@msg	antiAlias `{id}`: none, art or type	قيمة antiAlias ​​(تنعيم الحواف) `{id}` يجب أن تكون: none (بلا)، أو art (رسوم)، أو type (نصوص)
+@msg	antiAlias `{id}`: none, art or type	قيمة antiAlias (تنعيم الحواف) `{id}` يجب أن تكون: none (بلا)، أو art (رسوم)، أو type (نصوص)
 @msg	app.preferences holds at most {MAX_KEYS} keys	يمكن لـ app.preferences احتواء ما يصل إلى {MAX_KEYS} من المفاتيح كحد أقصى
 @msg	app.preferences holds at most {MAX_TOTAL_BYTES} bytes	يمكن لـ app.preferences احتواء ما يصل إلى {MAX_TOTAL_BYTES} من البايتات كحد أقصى
 @msg	appearance must be flat|center|edge	يجب أن تكون قيمة appearance واحدة من: flat أو center أو edge
@@ -7398,7 +7398,7 @@ swatch	[Registration]	[تسجيل]
 @msg	decimals must be {_1}–{_2} (got {_3})	يجب أن تكون قيمة المنازل العشرية ضمن النطاق {_1}–{_2} (القيمة المُدخلة: {_3})
 @msg	decoded data is too large	البيانات المُفككة كبيرة جداً
 @msg	default is not one of the options	القيمة الافتراضية ليست ضمن الخيارات المتاحة
-@msg	defaultStrokeCap must be a StrokeCap value	يجب أن تكون قيمة defaultStrokeCap ​​من نوع StrokeCap
+@msg	defaultStrokeCap must be a StrokeCap value	يجب أن تكون قيمة defaultStrokeCap من نوع StrokeCap
 @msg	defaultStrokeDashOffset must be from -1000000 to 1000000 points	يجب أن تتراوح قيمة defaultStrokeDashOffset بين -1,000,000 و1,000,000 نقطة
 @msg	defaultStrokeDashOffset needs defaultStrokeDashes first	يتطلب defaultStrokeDashOffset تحديد defaultStrokeDashes أولاً
 @msg	defaultStrokeJoin must be a StrokeJoin value	يجب أن تكون قيمة defaultStrokeJoin من نوع StrokeJoin
@@ -7561,7 +7561,7 @@ swatch	[Registration]	[تسجيل]
 @msg	give `anchor` or `guide`, not both	يجب توفير `anchor` أو `guide`، وليس كليهما معًا
 @msg	give `anchor`, the index of the anchor to slide	يجب توفير `anchor`، وهو فهرس العقدة المراد تحريكها
 @msg	give `angle` or `reset: true`, not both	يجب توفير `angle` أو `reset: true`، وليس كليهما معًا
-@msg	give `at` only with `toward`	لا يمكن توفير `at` إلا ​​مع `toward`
+@msg	give `at` only with `toward`	لا يمكن توفير `at` إلا مع `toward`
 @msg	give `at` or `clear`, not both	يجب توفير `at` أو `clear`، وليس كليهما معًا
 @msg	give `before` or `after`, not both	يجب توفير `before` أو `after`، وليس كليهما معًا
 @msg	give `char`, `text`, `code` or `unicode`	يجب توفير `char` أو `text` أو `code` أو `unicode`
@@ -8454,7 +8454,7 @@ swatch	[Registration]	[تسجيل]
 @msg	nothing to warp	لا يوجد شيء لتشويهه
 @msg	nothing to wrap	لا يوجد شيء لتغليفه
 @msg	numArtBoards must be a whole number from 1 to 100	يجب أن تكون قيمة numArtBoards عدداً صحيحاً يتراوح بين 1 و100
-@msg	numbers out of order in {{}} quantifier	الأرقام غير مرتبة في المُحدد الكمي ​​{{}}
+@msg	numbers out of order in {{}} quantifier	الأرقام غير مرتبة في المُحدد الكمي {{}}
 @msg	object budget (more than {MAX_OBJECTS} read-only objects)	تجاوز حد الكائنات (أكثر من {MAX_OBJECTS} من الكائنات المخصصة للقراءة فقط)
 @msg	object has no weighted stroke	الكائن لا يحتوي على حد ذي وزن
 @msg	object ids are non-negative integers, not {v}	معرّفات الكائنات يجب أن تكون أعداداً صحيحة غير سالبة، وليست {v}
@@ -8513,7 +8513,7 @@ swatch	[Registration]	[تسجيل]
 @msg	only a filter or a live effect declares `commands`	المرشح أو التأثير المباشر فقط هو من يعرّف `commands`
 @msg	only a filter with the usual budget declares `commandAllowlist`	المرشح ذو الميزانية المعتادة فقط هو من يعرّف `commandAllowlist`
 @msg	only an exporter or an importer declares `extensions`	عنصر التصدير أو الاستيراد فقط هو من يعرّف `extensions`
-@msg	only an importer declares `outputKinds`	لا يمكن التصريح بـ `outputKinds` إلا ​​من قِبل مستورد
+@msg	only an importer declares `outputKinds`	لا يمكن التصريح بـ `outputKinds` إلا من قِبل مستورد
 @msg	only an object of the Global Edit other than the one it started from can be left out	لا يمكن استبعاد أي كائن من عملية "التحرير الشامل" إلا إذا كان مختلفاً عن العنصر الذي بدأت منه العملية
 @msg	only groups, layers, type and images have a Contents (Characters) row	المجموعات والطبقات والنصوص والصور فقط هي التي تحتوي على صف "المحتويات"
 @msg	only http, https and mailto URLs open in the browser, not “{url}”	روابط http و https و mailto فقط هي التي تُفتح في المتصفح، أما "{url}" فلا
@@ -8844,7 +8844,7 @@ swatch	[Registration]	[تسجيل]
 @msg	select the objects to bind	حدد الكائنات المراد ربطها
 @msg	select the objects to transform in perspective	حدد الكائنات المراد تحويلها ضمن منظور
 @msg	select two closed paths	حدد مسارين مغلقين
-@msg	select two open path ends, or two open paths, to average and join	حدد طرفي مسارين مفتوحين، أو مسارين مفتوحين، لدمجهما (عن طريق حساب المتوسط ​​والربط)
+@msg	select two open path ends, or two open paths, to average and join	حدد طرفي مسارين مفتوحين، أو مسارين مفتوحين، لدمجهما (عن طريق حساب المتوسط والربط)
 @msg	select two or more circles to bridge	حدد دائرتين أو أكثر لإنشاء رابط بينهما
 @msg	select two or more circles to bridge: {why}	حدد دائرتين أو أكثر لإنشاء رابط بينهما: {why}
 @msg	select two or more graphic styles to merge	حدد نمطين رسوميين أو أكثر لدمجهما
@@ -8928,7 +8928,7 @@ swatch	[Registration]	[تسجيل]
 @msg	stopped before the archive was finished	تم التوقف قبل اكتمال الأرشيف
 @msg	stops must be in order of `offset`	يجب أن تكون نقاط التوقف مرتبة وفقاً لـ `offset`
 @msg	stroke cannot be set on a symbol instance	لا يمكن تعيين حد على نسخة من رمز
-@msg	strokeCap must be a StrokeCap value	يجب أن تكون قيمة strokeCap ​​من نوع StrokeCap
+@msg	strokeCap must be a StrokeCap value	يجب أن تكون قيمة strokeCap من نوع StrokeCap
 @msg	strokeDashOffset must be from -1000000 to 1000000 points	يجب أن تتراوح قيمة strokeDashOffset بين -1,000,000 و1,000,000 نقطة
 @msg	strokeDashOffset needs strokeDashes first	يتطلب strokeDashOffset وجود strokeDashes أولاً
 @msg	strokeJoin must be a StrokeJoin value	يجب أن تكون قيمة strokeJoin من نوع StrokeJoin القيمة
@@ -9246,7 +9246,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the graphic's data is damaged	بيانات الرسم تالفة
 @msg	the graphic's document has no artboard	مستند الرسم لا يحتوي على مساحة عمل
 @msg	the graphics could not be drawn	تعذّر رسم العناصر الرسومية
-@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	تتطلب العناصر الرسومية مساحة قوام تزيد عن {MAX_TEXTURE_PIXELS} ​​بكسل: قلّل قيمة textureSize (الحالية هي {size})
+@msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	تتطلب العناصر الرسومية مساحة قوام تزيد عن {MAX_TEXTURE_PIXELS} بكسل: قلّل قيمة textureSize (الحالية هي {size})
 @msg	the grommet inset is too large for the banner	مسافة إزاحة الحلقة المعدنية كبيرة جداً بالنسبة للافتة
 @msg	the guide is hidden or locked	خط الإرشاد مخفي أو مقفل
 @msg	the guide is on a hidden or locked layer	الخط الإرشادي موجود على طبقة مخفية أو مقفلة
@@ -9665,7 +9665,7 @@ swatch	[Registration]	[تسجيل]
 @msg	threaded type can't be numbered: its frames share one story	لا يمكن ترقيم النصوص المتسلسلة؛ لأن إطاراتها تشترك في سلسلة نصية واحدة
 @msg	three shapes set the radius themselves: leave `radius` out	هناك ثلاثة أشكال تحدد نصف القطر تلقائياً؛ لذا استبعد `radius`
 @msg	through applies to scope "connected"	ينطبق الخيار "through" على النطاق "connected"
-@msg	through must be an array of at most 4096 edge ids	يجب أن يكون "through" مصفوفة تحتوي على 4096 معرفاً للحواف (edge ​​ids) كحد أقصى
+@msg	through must be an array of at most 4096 edge ids	يجب أن يكون "through" مصفوفة تحتوي على 4096 معرفاً للحواف (edge ids) كحد أقصى
 @msg	through: {id} is not an edge of {g}, or is given twice	في "through": العنصر {id} ليس حافة من حواف {g}، أو أنه مذكور مرتين
 @msg	thumbnail: no page {v} (the {what} has {count})	الصورة المصغرة: لا توجد صفحة تحمل الرقم {v} (يحتوي {what} على {count})
 @msg	tileRange of {what}: {e}	نطاق التبليط لـ {what}: {e}
@@ -10234,7 +10234,7 @@ swatch	[Registration]	[تسجيل]
 @msg	{what} can't be intertwined	{what} لا يمكن تشابكه
 @msg	{what} doesn't fit the paper with its bleed and marks	{what} لا يتناسب مع مساحة الورقة عند احتساب هوامش القص والعلامات
 @msg	{what} is at most {max}	{what} قيمته القصوى هي {max}
-@msg	{what} is larger than {_1} MiB	{what} أكبر من {_1} ميبي بايت
+@msg	{what} is larger than {_1} MiB	{what} أكبر من {_1} ميجابايت
 @msg	{what} is not a function	{what} ليس دالة
 @msg	{what} is not available yet	{what} غير متاح بعد
 @msg	{what} is not iterable	{what} غير قابل للتكرار
