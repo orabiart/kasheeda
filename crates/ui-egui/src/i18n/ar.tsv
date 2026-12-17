@@ -386,7 +386,7 @@
 	Make and Expand	إنشاء وتوسيع
 	Make with Mesh…	إنشاء بشبكة…
 	Make with Top Object	إنشاء بالكائن الأعلى
-	Make with Warp…	إنشاء بتشويه…
+	Make with Warp…	إنشاء بتحوير…
 	Marker…	علامة…
 	Merge	دمج
 	Mirror	مرآة
@@ -455,7 +455,7 @@
 	Reset Bounding Box	إعادة ضبط إطار التحديد
 	Reset Rotate View	إعادة ضبط تدوير العرض
 	Reset with Mesh…	إعادة الضبط بشبكة…
-	Reset with Warp…	إعادة الضبط بتشويه…
+	Reset with Warp…	إعادة الضبط بتحوير…
 	Retype	إعادة الكتابة
 	Reverse Front to Back	عكس الترتيب من الأمام للخلف
 	Reverse Path Direction	عكس اتجاه المسار
@@ -1339,7 +1339,7 @@
 	 to remove points	 لإزالة النقاط
 	 the art to add a pin  |  	 العمل الفني لإضافة دبوس  |  
 	 to select more pins  |  	 لتحديد دبابيس أخرى  |  
-	 a pin to warp  |  	 دبوسًا لتشويهه  |  
+	 a pin to warp  |  	 دبوسًا لتحويره  |  
 	 near a selected pin to rotate  |  	 قرب دبوس محدد للتدوير  |  
 	 to remove pins	 لإزالة الدبابيس
 	 across paths to push them along  |  	 عبر المسارات لدفعها  |  
@@ -2453,7 +2453,7 @@
 	Show Code	أظهر الشيفرة
 	Show in Browser	أظهر في المتصفح
 	Styling:	التنسيق:
-	The document has no artboards	لا مساحات عمل في المستند
+	The document has no artboards	لا توجد مساحات عمل في المستند
 	Write each artboard, or the bounds of all art when off	اكتب كل مساحة عمل، أو حدود كل العمل الفني عند الإيقاف
 	Author Title:	لقب المؤلف:
 	Author:	المؤلف:
@@ -2543,7 +2543,7 @@
 	Vertically Scaled	محجّم رأسيًا
 	Add space to fit	أضف مسافة للملاءمة
 	Approximate path	قرّب المسار
-	Art Brush Options	خيارات فرشاة الرسم
+	Art Brush Options	خيارات الفرشاة الفنية
 	Auto-Between	تلقائي بين
 	Auto-Centered	تلقائي في الوسط
 	Auto-Overlap	تداخل تلقائي
@@ -2603,7 +2603,7 @@
 	Luminosity	الإضاءة
 	Merge colors into one row	ادمج الألوان في صف واحد
 	New Row	صف جديد
-	No colors to recolor (preserved colors are left out).	لا ألوان لإعادة تلوينها (الألوان المحفوظة مستبعدة).
+	No colors to recolor (preserved colors are left out).	لا توجد ألوان لإعادة تلوينها (الألوان المحفوظة)
 	Pick from Swatches	اختر من العينات
 	Preserve:	احفظ:
 	Randomly change color order	غيّر ترتيب الألوان عشوائيًا
@@ -2653,7 +2653,7 @@
 	Return to the original drawing to apply the envelope	ارجع إلى الرسم الأصلي لتطبيق الغلاف
 	V:	ر:
 	Vertical:	رأسي:
-	Warp Options	خيارات التشويه
+	Warp Options	خيارات التحوير
 	Bracket never closed	قوس لم يُغلق
 	Changes the reference app's preferences	يغيّر تفضيلات التطبيق المرجعي
 	Check Script	افحص النص البرمجي
@@ -3578,7 +3578,7 @@
 	Unlock Selected	أزل قفل المحدد
 	Video	فيديو
 	View N	عرض N
-	Warp	تشويه شبكي
+	Warp	تحوير شبكي
 	3D Ribbon	شريط ثلاثي الأبعاد
 	6 pt	6 pt
 	8 pt	8 pt
@@ -8451,7 +8451,7 @@ swatch	[Registration]	[تسجيل]
 @msg	nothing to repeat	لا يوجد شيء لتكراره
 @msg	nothing to save: the document has no visible art	لا يوجد شيء للحفظ: المستند لا يحتوي على عناصر مرئية
 @msg	nothing to undo	لا يوجد شيء للتراجع عنه
-@msg	nothing to warp	لا يوجد شيء لتشويهه
+@msg	nothing to warp	لا يوجد شيء لتحويره
 @msg	nothing to wrap	لا يوجد شيء لتغليفه
 @msg	numArtBoards must be a whole number from 1 to 100	يجب أن تكون قيمة numArtBoards عدداً صحيحاً يتراوح بين 1 و100
 @msg	numbers out of order in {{}} quantifier	الأرقام غير مرتبة في المُحدد الكمي {{}}
@@ -8832,7 +8832,7 @@ swatch	[Registration]	[تسجيل]
 @msg	select the art to collect (or give its ids)	حدد العناصر الفنية المراد تجميعها (أو أدخل مُعرِّفاتها)
 @msg	select the art to repeat	حدد العمل الفني المراد تكراره
 @msg	select the art to weed	حدد العمل الفني المراد إزالته
-@msg	select the artwork to warp	حدد العمل الفني المراد تشويهه
+@msg	select the artwork to warp	حدد العمل الفني المراد تحويره
 @msg	select the banner, or mark every artboard	حدد اللافتة، أو حدد جميع مساحات العمل
 @msg	select the content and a path on top	حدد المحتوى ومساراً يقع فوقه
 @msg	select the images to relink, or pass ids	حدد الصور المراد إعادة ربطها، أو أدخل مُعرِّفاتها
@@ -9661,7 +9661,7 @@ swatch	[Registration]	[تسجيل]
 @msg	this question has no such choice	هذا السؤال لا يتضمن خياراً كهذا
 @msg	this system has no screen color sampler	هذا النظام لا يحتوي على أداة لاختيار الألوان من الشاشة
 @msg	this trace would make more than {max} anchor points, more than the document can show smoothly: raise Noise, lower Paths or Colors, or pick a lower-fidelity preset	ستؤدي عملية التتبع هذه إلى إنشاء أكثر من {max} عقدة، وهو عدد يفوق ما يمكن للمستند عرضه بسلاسة؛ يُرجى زيادة قيمة «الضجيج»، أو تقليل عدد «المسارات» أو «الألوان»، أو اختيار قالب جاهز ذي دقة أقل
-@msg	this warp's points can't be edited: use Reset with Mesh first	لا يمكن تعديل نقاط هذا التشويه؛ استخدم خيار «إعادة التعيين مع الشبكة» أولاً
+@msg	this warp's points can't be edited: use Reset with Mesh first	لا يمكن تعديل نقاط هذا التحوير؛ استخدم خيار «إعادة التعيين مع الشبكة» أولاً
 @msg	threaded type can't be numbered: its frames share one story	لا يمكن ترقيم النصوص المتسلسلة؛ لأن إطاراتها تشترك في سلسلة نصية واحدة
 @msg	three shapes set the radius themselves: leave `radius` out	هناك ثلاثة أشكال تحدد نصف القطر تلقائياً؛ لذا استبعد `radius`
 @msg	through applies to scope "connected"	ينطبق الخيار "through" على النطاق "connected"
@@ -9759,7 +9759,7 @@ swatch	[Registration]	[تسجيل]
 @msg	unknown OpenType feature `{t}` in featureChanges (the tags `features` takes)	ميزة OpenType غير معروفة `{t}` في featureChanges (الوسوم التي تقبلها `features`)
 @msg	unknown PDF preset `{name}` (presets: {_1})	قالب جاهز لملف PDF غير معروف `{name}` (القوالب الجاهزة: {_1})
 @msg	unknown RGB profile `{name}`	ملف تعريف RGB غير معروف `{name}`
-@msg	unknown Warp style	نمط تشويه غير معروف
+@msg	unknown Warp style	نمط تحوير غير معروف
 @msg	unknown `by` "{name}": expected one of {_1}	غير معروف `by` "{name}": كان يُتوقع أحد القيم التالية: {_1}
 @msg	unknown align `{other}`	محاذاة غير معروفة `{other}`
 @msg	unknown alignToPath `{a}`	محاذاة إلى مسار غير معروفة `{a}`
@@ -9852,9 +9852,9 @@ swatch	[Registration]	[تسجيل]
 @msg	unknown parameter `{path}`; it takes: {keys}	معامل غير معروف `{path}`؛ يقبل: {keys}
 @msg	unknown parameter `{path}`; the object takes no keys	معامل غير معروف `{path}`؛ لا يقبل الكائن أي مفاتيح
 @msg	unknown permission `{shown}`	صلاحية غير معروفة `{shown}`
-@msg	unknown pieLegend `{v}` (none, standard or wedges)	نمط توضيح دائري غير معروف `{v}` (none، أو standard، أو wedges)
-@msg	unknown piePosition `{v}` (even, ratio or stacked)	موضع توضيح دائري غير معروف `{v}` (even، أو ratio، أو stacked)
-@msg	unknown pieSort `{v}` (none, all or first)	ترتيب توضيح دائري غير معروف `{v}` (none، أو all، أو first)
+@msg	unknown pieLegend `{v}` (none, standard or wedges)	نمط مفتاح الرسم الدائري غير معروف `{v}` (none، أو standard، أو wedges)
+@msg	unknown piePosition `{v}` (even, ratio or stacked)	موضع مفتاح الرسم الدائري غير معروف `{v}` (even، أو ratio، أو stacked)
+@msg	unknown pieSort `{v}` (none, all or first)	ترتيب مفتاح الرسم الدائري غير معروف `{v}` (none، أو all، أو first)
 @msg	unknown plate `{n}`	لوح غير معروف `{n}`
 @msg	unknown preference `{key}`	تفضيل غير معروف `{key}`
 @msg	unknown preference `{k}`	تفضيل غير معروف `{k}`
@@ -9887,7 +9887,7 @@ swatch	[Registration]	[تسجيل]
 @msg	unknown units `{u}`	وحدات غير معروفة `{u}`
 @msg	unknown value axis `{v}` (left, right or both)	محور قيم غير معروف `{v}` (يسار، يمين، أو كلاهما)
 @msg	unknown variation `{v}` (tintsShades|warmCool|vividMuted)	تنوع غير معروف `{v}`
-@msg	unknown warp style `{s}`	نمط تشويه غير معروف `{s}`
+@msg	unknown warp style `{s}`	نمط تحوير غير معروف `{s}`
 @msg	unknown workspace (one of {_1})	بيئة عمل غير معروفة (واحدة من {_1})
 @msg	unknown {key} `{v}` (none, short or full)	عنصر غير معروف {key} `{v}` (لا شيء، قصير، أو كامل)
 @msg	unknown {key} profile `{n}`	ملف تعريف غير معروف {key} `{n}`
@@ -9933,7 +9933,7 @@ swatch	[Registration]	[تسجيل]
 @msg	view is required	يجب تحديد view (العرض/المنظور)
 @msg	view must be one of {_1}	يجب أن تكون قيمة view واحدة من القيم التالية: {_1}
 @msg	viewed must be true or false	يجب أن تكون قيمة viewed إما true (صواب) أو false (خطأ)
-@msg	warpStyle can only edit an applied Warp effect	لا يمكن استخدام warpStyle إلا لتعديل تأثير «التشويه» المطبق بالفعل
+@msg	warpStyle can only edit an applied Warp effect	لا يمكن استخدام warpStyle إلا لتعديل تأثير «التحوير» المطبق بالفعل
 @msg	width and height are at least 1 pixel	يجب ألا يقل العرض والارتفاع عن بكسل واحد
 @msg	width and height must be more than 0 and at most {limit}	يجب أن تكون قيمة العرض والارتفاع أكبر من 0 وبحد أقصى {limit}
 @msg	width and height must be positive	يجب أن تكون قيم العرض والارتفاع موجبة
@@ -10202,7 +10202,7 @@ swatch	[Registration]	[تسجيل]
 @msg	{none} (give ids, id or item to edit an object's)	{none} (حدد المعرفات، أو المعرف، أو العنصر المراد تعديله)
 @msg	{noun} {_1} cannot be distorted this way: it is being edited flat in Edit Text	{noun} {_1} لا يمكن تشويهه بهذه الطريقة: فهو قيد التعديل في وضع «تحرير النص» بشكل مسطح
 @msg	{noun} {_1} cannot be distorted this way: its corners would be too close together for a perspective map	{noun} {_1} لا يمكن تشويهه بهذه الطريقة: ستصبح زواياه متقاربة جداً بحيث لا تصلح لإنشاء منظور
-@msg	{noun} {_1} cannot be distorted this way: its corners would cross the warp's horizon	{noun} {_1} لا يمكن تشويهه بهذه الطريقة: ستتجاوز زواياه أفق عملية التشويه
+@msg	{noun} {_1} cannot be distorted this way: its corners would cross the warp's horizon	{noun} {_1} لا يمكن تحويره بهذه الطريقة: ستتجاوز زواياه أفق عملية التحوير
 @msg	{noun} {_1} cannot be distorted this way: its corners would not make a convex shape	{noun} {_1} لا يمكن تشويهه بهذه الطريقة: لن تشكل زواياه شكلاً محدباً
 @msg	{paragraphs} paragraphs (limit {MAX_INPUT_RUNS})	{paragraphs} فقرات (الحد الأقصى {MAX_INPUT_RUNS})
 @msg	{path} can't be found: relink it first	{path} غير موجود: يجب إعادة ربطه أولاً
