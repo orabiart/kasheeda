@@ -2288,6 +2288,6 @@ fn pass_diagnostic() -> String {
         "\npass diagnostic (settled, select two, select one, select two):\n{}\n{columns}\nrerun log of the last configuration, Properties closed ({} lines):\n{}",
         table.join("\n"),
         logged.len(),
-        logged.iter().rev().take(12).cloned().collect::<Vec<_>>().join("\n")
+        logged.iter().rev().take(20).cloned().collect::<Vec<_>>().join("\n")
     )
 }

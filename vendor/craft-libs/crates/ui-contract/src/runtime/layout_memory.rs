@@ -714,6 +714,8 @@ fn kept_differs(last: &Found, now: &Recorded, pass: u64, tolerance: f32) -> Opti
         return None;
     }
     #[cfg(feature = "testing")]
+    log::debug!(target: sizing::RERUN_LOG, "a run of this pass found {now:?}, the kept record of {from:?} said {was:?}");
+    #[cfg(feature = "testing")]
     if std::env::var_os("CRAFT_UI_TRACE_KEPT").is_some() {
         eprintln!("layout memory: a run of this pass found {now:?}, the kept record of {from:?} said {was:?}");
     }
