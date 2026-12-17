@@ -5806,7 +5806,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Stale path point	نقطة مسار قديمة (غير محدثة)
 @msg	Stale print options	خيارات طباعة قديمة (غير محدثة)
 @msg	Stale printer	طابعة قديمة (غير محدثة)
-@msg	Stale story	نص (قصة/story) قديم (غير محدث)
+@msg	Stale story	نص متسلسل قديم (غير محدث)
 @msg	Stale style	نمط قديم (غير محدث)
 @msg	Stale tag	وسم قديم (غير محدث)
 @msg	Stale text font	خط نصي قديم (غير محدث)
@@ -5820,7 +5820,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Symbol.prototype.{name} was called on a value that is not a Symbol	تم استدعاء Symbol.prototype.{name} على قيمة ليست من نوع "رمز"
 @msg	TIFF colour profile: {e}	ملف تعريف ألوان TIFF: {e}
 @msg	TIFF encoding failed: the pixel buffer doesn't match the image size	فشل ترميز TIFF: لا يتطابق مخزن البكسلات المؤقت مع حجم الصورة
-@msg	Tab has hidden the toolbars: press Tab to show them	أدت علامة الجدولة إلى إخفاء أشرطة الأدوات: اضغط على مفتاح Tab لإظهارها
+@msg	Tab has hidden the toolbars: press Tab to show them	مفتاح Tab أخفى أشرطة الأدوات: اضغط على مفتاح Tab لإظهارها
 @msg	Targa depth {_1}: 16, 24 or 32 bits per pixel	عمق ألوان Targa في {_1}: 16 أو 24 أو 32 بت لكل بكسل
 @msg	Targa encoding failed: the pixel buffer doesn't match the image size	فشل ترميز ملف Targa: المخزن المؤقت للبكسلات لا يتطابق مع حجم الصورة
 @msg	Targa files are RGB: colorModel rgb	ملفات Targa تستخدم نظام الألوان RGB
@@ -5851,7 +5851,7 @@ swatch	[Registration]	[تسجيل]
 @msg	The preferences file is larger than 1 MB	ملف التفضيلات أكبر من 1 ميجابايت
 @msg	The preferences file is not valid UTF-8	ملف التفضيلات ليس بتنسيق UTF-8 صالح
 @msg	The printer {_1} is no longer installed: the script's print jobs were not sent	الطابعة {_1} لم تعد مثبتة؛ لذا لم يتم إرسال مهام الطباعة الخاصة بالبرنامج النصي
-@msg	The script changed after its warning opened: check the warning again	تغيرت البرنامج النصي بعد ظهور تحذير بشأنها؛ راجع التحذير مجددًا
+@msg	The script changed after its warning opened: check the warning again	تغيّر البرنامج النصي بعد ظهور التحذير الخاص به
 @msg	The script file access was already revoked	تم إلغاء صلاحية الوصول إلى ملف البرنامج النصي
 @msg	The script was stopped and its changes were undone	تم إيقاف البرنامج النصي والتراجع عن التغييرات التي أجرتها
 @msg	The script's print jobs were not sent	لم يتم إرسال مهام الطباعة الخاصة بالبرنامج النصي
@@ -5867,7 +5867,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Too many Revolve faces for visibility evaluation	عدد كبير جدًا من أوجه التدوير لتقييم الرؤية
 @msg	Too many breaks to remove at once	عدد كبير جدًا من الفواصل المراد إزالتها دفعة واحدة
 @msg	Too many pieces to make at once	عدد كبير جدًا من الأجزاء المراد إنشاؤها دفعة واحدة
-@msg	Too many type objects to change at once	عدد كبير جدًا من كائنات النوع المراد تغييرها دفعة واحدة
+@msg	Too many type objects to change at once	عدد كبير جدًا من كائنات النص المراد تغييرها دفعة واحدة
 @msg	TracingObject.expandTracing(true) is not implemented	الدالة TracingObject.expandTracing غير مُنفَّذة
 @msg	TracingOptions requires fills or strokes	تتطلب TracingOptions وجود تعبئات أو حدود
 @msg	TracingOptions.loadFromPreset: no built-in or saved preset has that name	TracingOptions.loadFromPreset: لا يوجد قالب جاهز -سواء كان مدمجًا أو محفوظًا- يحمل هذا الاسم
@@ -5882,8 +5882,8 @@ swatch	[Registration]	[تسجيل]
 @msg	TracingOptions.{name} has no value for the Split view	لا توجد قيمة لـ {name} في وضع العرض المقسم
 @msg	TracingOptions.{name} is out of range: {range}	القيمة {name} خارج النطاق المسموح: {range}
 @msg	TracingOptions.{name} must be a {kind} value	يجب أن تكون قيمة TracingOptions.{name} من نوع {kind}
-@msg	Trap: no edges of different colours meet among the selected objects	عملية الدمج: لا توجد حواف ذات ألوان مختلفة تلتقي ضمن الكائنات المحددة
-@msg	Trap: select two or more objects filled with solid colours	عملية الدمج: حدد كائنين أو أكثر مملوءين بألوان صلبة
+@msg	Trap: no edges of different colours meet among the selected objects	التراكب: لا توجد حواف ذات ألوان مختلفة تلتقي ضمن الكائنات المحددة
+@msg	Trap: select two or more objects filled with solid colours	التراكب: حدد كائنين أو أكثر مملوءين بألوان صلبة
 @msg	Trim View hides the guides and the grid; turn it off first	عرض القص يخفي الخطوط الإرشادية والشبكة؛ أوقفه أولاً
 @msg	TypedArray cannot be called or constructed; use a typed array constructor such as Uint8Array	لا يمكن استدعاء أو إنشاء كائن من النوع TypedArray؛ استخدم مُنشئ مصفوفة مُحددة النوع، مثل Uint8Array
 @msg	TypedArray.from must be called on a typed array constructor	يجب استدعاء TypedArray.from على مُنشئ مصفوفة مُحددة النوع
@@ -5895,8 +5895,8 @@ swatch	[Registration]	[تسجيل]
 @msg	Unknown dimension mode	نمط بُعد غير معروف
 @msg	Unknown dimension option {k}	خيار بُعد غير معروف: {k}
 @msg	Unknown dimension orientation	اتجاه بُعد غير معروف
-@msg	Kasheeda doesn't search other apps' or the system's folders: {path}	لا يقوم كشيدة بالبحث في مجلدات التطبيقات الأخرى أو مجلدات النظام: {path}
-@msg	Kasheeda doesn't search the Shared or Public folder in Users: {path}	لا يقوم كشيدة بالبحث في المجلدات المشتركة أو العامة ضمن مجلد المستخدمين: {path}
+@msg	Kasheeda doesn't search other apps' or the system's folders: {path}	لا يبحث كشيدة في مجلدات التطبيقات الأخرى أو مجلدات النظام: {path}
+@msg	Kasheeda doesn't search the Shared or Public folder in Users: {path}	لا يبحث كشيدة في المجلدات المشتركة أو العامة ضمن مجلد المستخدمين: {path}
 @msg	Kasheeda reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	يقرأ كشيدة بحد أقصى {ASE_MAX_ENTRIES} من الألوان والمجموعات من ملف تبادل العينات، بينما يحتوي هذا الملف على {entries}
 @msg	Kasheeda's Fonts folder isn't set here: the desktop app and kasheeda-cli set it	مجلد الخطوط الخاص بـ كشيدة غير مُحدد هنا؛ حيث يتم تحديده بواسطة تطبيق سطح المكتب أو واجهة سطر الأوامر
 @msg	WebP encoding failed: the image is too large for lossy WebP: lower the resolution or choose Lossless	فشل ترميز WebP: الصورة كبيرة جداً بالنسبة لترميز WebP مع فقدان في الجودة؛ قلّل الدقة أو اختيار وضع "بدون فقدان"
@@ -6013,8 +6013,8 @@ swatch	[Registration]	[تسجيل]
 @msg	`colors` must be a count of at least 1	`colors` يجب أن يمثل عدداً لا يقل عن 1
 @msg	`colors` must be a whole number from 2 to 256	يجب أن تكون قيمة `colors` عدداً صحيحاً يتراوح بين 2 و256
 @msg	`colors` must be an array of colors, not {v}	يجب أن تكون قيمة `colors` مصفوفة من الألوان، وليس {v}
-@msg	`colors` must be at least 9 for the uniform reduction	يجب أن تكون قيمة `colors` قيمته 9 على الأقل من أجل الاختزال الموحد
-@msg	`colors` must be between 1 and {MAX_THEME_COLORS} (got {n})	يجب أن تكون قيمة `colors` قيمته بين 1 و{MAX_THEME_COLORS} (تم الحصول على {n})
+@msg	`colors` must be at least 9 for the uniform reduction	يجب أن تكون قيمة `colors` 9 على الأقل من أجل الاختزال الموحد
+@msg	`colors` must be between 1 and {MAX_THEME_COLORS} (got {n})	يجب أن تكون قيمة `colors` بين 1 و{MAX_THEME_COLORS} (تم الحصول على {n})
 @msg	`colors` must list 1 to 16 colors, each hex (#rrggbb or #rgb) or black, white, red, green or blue	`colors` يجب أن يتضمن ما بين 1 إلى 16 لوناً، بحيث يكون كل لون بصيغة ست عشرية (#rrggbb أو #rgb) أو أحد الأسماء التالية: black، white، red، green، أو blue
 @msg	`columnType` is vertical, uniform, repeating or sliding	`columnType` يكون من النوع: عمودي، أو موحد، أو متكرر، أو منزلق
 @msg	`columns` must be a whole number 1..50	يجب أن تكون قيمة `columns` عدد صحيح من 1 إلى 50
@@ -6106,7 +6106,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`from.byte` must be a whole number	يجب أن تكون قيمة `from.byte` عدداً صحيحاً
 @msg	`from.id` must be a type object's id	يجب أن تكون قيمة `from.id` مُعرِّفاً لكائن من نوع "type object"
 @msg	`from.id` {id} is not a type object	`from.id` الكائن {id} ليس كائنًا من نوع "type object"
-@msg	`from.id` {id} is not one of the type objects checked	`from.id` العنصر {id} ليس واحداً من كائنات "type object" التي تم فحصها
+@msg	`from.id` {id} is not one of the type objects checked	`from.id` الكائن {id} ليس واحداً من كائنات "type object" التي تم فحصها
 @msg	`from` and `to` must differ	`from` و `to` يجب أن يكونا مختلفين
 @msg	`from` has an empty frame	`from` يحتوي على إطار فارغ
 @msg	`from` must be a graphic style name	يجب أن تكون قيمة `from` اسماً لنمط رسومي
@@ -6207,8 +6207,8 @@ swatch	[Registration]	[تسجيل]
 @msg	`limit` must be a whole number from 1 to {MAX_SIMILAR}	يجب أن تكون قيمة `limit` عدداً صحيحاً يتراوح بين 1 و {MAX_SIMILAR}
 @msg	`lineWidth` must be a number, not {w}	يجب أن تكون قيمة `lineWidth` رقماً، وليس {w}
 @msg	`lineWidth` must be from {min} to {max} pt, not {w}	يجب أن تكون قيمة `lineWidth` ضمن النطاق من {min} إلى {max}، وليس {w}
-@msg	`line` must be true or false	يجب أن تكون قيمة `line` قيمته "صحيح" أو "خطأ"
-@msg	`linear` must be true or false	يجب أن تكون قيمة `linear` قيمته "صحيح" أو "خطأ"
+@msg	`line` must be true or false	يجب أن تكون قيمة `line` "صحيح" أو "خطأ"
+@msg	`linear` must be true or false	يجب أن تكون قيمة `linear` "صحيح" أو "خطأ"
 @msg	`link` and `independent` cannot both be true	لا يمكن أن تكون كل من `link` و `independent` صحيحتين في آنٍ واحد
 @msg	`link` and `symmetric` cannot both be true	لا يمكن أن تكون كل من `link` و `symmetric` صحيحتين في آنٍ واحد
 @msg	`link` places a handle: give `handle`	`link` يحدد مقبضاً: مرّر `handle`
@@ -6229,7 +6229,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`minAngle` ({min_angle}°) can't be more than `maxAngle` ({max_angle}°)	`minAngle` ({min_angle}°) لا يمكن أن يتجاوز `maxAngle` ({max_angle}°)
 @msg	`minItems` and `maxItems` must be 0-{MAX_LIST}, `maxItems` at least 1, and the default that many	`minItems` و `maxItems` يجب أن يكونا ضمن النطاق من 0 إلى {MAX_LIST}، ويجب أن تكون قيمة `maxItems` على الأقل 1، وهي أيضاً القيمة الافتراضية
 @msg	`min` and `max` go with scheme tint or gray	`min` و `max` مرتبطان بنمط التلوين من نوع tint أو gray
-@msg	`min` is greater than `max`	يجب أن تكون قيمة `min` قيمته أكبر من `max`
+@msg	`min` is greater than `max`	يجب أن تكون قيمة `min` أكبر من `max`
 @msg	`mode` applies to freeform gradients	`mode` ينطبق على التدرجات ذات الشكل الحر
 @msg	`mode` must be "free", "keepAngles" or "symmetric"	يجب أن تكون قيمة `mode` أحد الخيارات التالية: "free"، أو "keepAngles"، أو "symmetric"
 @msg	`mode` must be "handles", "straight" or "smooth"	يجب أن تكون قيمة `mode` أحد الخيارات التالية: "handles"، أو "straight"، أو "smooth"
@@ -6270,7 +6270,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`outputKinds` needs plug-in API level {OUTPUT_KINDS_API}: give `api` {OUTPUT_KINDS_API}	`outputKinds` يتطلب مستوى واجهة برمجة تطبيقات للملحق البرمجي {OUTPUT_KINDS_API}: حدد `api` كـ {OUTPUT_KINDS_API}
 @msg	`pageSize` must be one of {_1}	يجب أن تكون قيمة `pageSize` أحد القيم التالية: {_1}
 @msg	`paintOutput` is only for a live effect (`kind` "effect") at `api` 2	`paintOutput` مخصص فقط لتأثير مباشر (`kind` "effect") عند `api` 2
-@msg	`paintOutput` may only be true	يجب أن تكون قيمة `paintOutput` قيمته true فقط
+@msg	`paintOutput` may only be true	يجب أن تكون قيمة `paintOutput` true فقط
 @msg	`panel` is swatches, graphicStyles or symbols	يجب أن تكون قيمة `panel` من نوع swatches أو graphicStyles أو symbols
 @msg	`params` must be an object	يجب أن تكون قيمة `params` كائناً
 @msg	`path` is empty	`path` فارغ
@@ -6505,7 +6505,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`{field}` can't take {value}	`{field}` لا يمكنه قبول {value}
 @msg	`{field}` must be an object of options, not {value}	يجب أن تكون قيمة `{field}` كائناً من الخيارات، وليس {value}
 @msg	`{field}` must be one of {_1}	يجب أن تكون قيمة `{field}` واحداً من {_1}
-@msg	`{field}` must be true or false	يجب أن تكون قيمة `{field}` قيمته true (صحيح) أو false (خطأ)
+@msg	`{field}` must be true or false	يجب أن تكون قيمة `{field}` true (صحيح) أو false (خطأ)
 @msg	`{field}` takes a string	`{field}` يقبل سلسلة نصية
 @msg	`{field}` takes no input now: its row is hidden or disabled	`{field}` لا يقبل أي مدخلات حالياً: صفّه مخفي أو معطل
 @msg	`{file}` has no art to place	`{file}` لا يحتوي على عناصر فنية لإضافتها
@@ -6589,14 +6589,14 @@ swatch	[Registration]	[تسجيل]
 @msg	`{key}` must be an array of at most {MAX_ITEMS} entries	يجب أن تكون قيمة `{key}` مصفوفة تحتوي على ما لا يزيد عن {MAX_ITEMS} من العناصر
 @msg	`{key}` must be an array of these names: {_1}	يجب أن تكون قيمة `{key}` مصفوفة تتضمن الأسماء التالية: {_1}
 @msg	`{key}` must be an object	يجب أن تكون قيمة `{key}` كائناً
-@msg	`{key}` must be between {min} and {max} (got {x})	يجب أن تكون قيمة `{key}` قيمته بين {min} و{max} (القيمة الحالية: {x})
+@msg	`{key}` must be between {min} and {max} (got {x})	يجب أن تكون قيمة `{key}` بين {min} و{max} (القيمة الحالية: {x})
 @msg	`{key}` must be four numbers not below 0: [tl, tr, br, bl]	يجب أن تتكون قيمة `{key}` من أربعة أرقام لا تقل عن 0: [tl, tr, br, bl]
-@msg	`{key}` must be from -{MAX_VALUE} to {MAX_VALUE}	يجب أن تكون قيمة `{key}` قيمته ضمن النطاق من -{MAX_VALUE} إلى {MAX_VALUE}
-@msg	`{key}` must be from 0 to 100	يجب أن تكون قيمة `{key}` قيمته بين 0 و100
-@msg	`{key}` must be from 0 to 180 degrees, not {a}	يجب أن تكون قيمة `{key}` قيمته بين 0 و180 درجة، ولا يمكن أن تكون {a}
-@msg	`{key}` must be from 0 to {MAX_DISTANCE} pt	يجب أن تكون قيمة `{key}` قيمته بين 0 و{MAX_DISTANCE} نقطة
-@msg	`{key}` must be from 0 to {max} pt	يجب أن تكون قيمة `{key}` قيمته بين 0 و{max} نقطة
-@msg	`{key}` must be from 0 to {max}, not {n}	يجب أن تكون قيمة `{key}` قيمته بين 0 و{max}، ولا يمكن أن تكون {n}
+@msg	`{key}` must be from -{MAX_VALUE} to {MAX_VALUE}	يجب أن تكون قيمة `{key}` ضمن النطاق من -{MAX_VALUE} إلى {MAX_VALUE}
+@msg	`{key}` must be from 0 to 100	يجب أن تكون قيمة `{key}` بين 0 و100
+@msg	`{key}` must be from 0 to 180 degrees, not {a}	يجب أن تكون قيمة `{key}` بين 0 و180 درجة، ولا يمكن أن تكون {a}
+@msg	`{key}` must be from 0 to {MAX_DISTANCE} pt	يجب أن تكون قيمة `{key}` بين 0 و{MAX_DISTANCE} نقطة
+@msg	`{key}` must be from 0 to {max} pt	يجب أن تكون قيمة `{key}` بين 0 و{max} نقطة
+@msg	`{key}` must be from 0 to {max}, not {n}	يجب أن تكون قيمة `{key}` بين 0 و{max}، ولا يمكن أن تكون {n}
 @msg	`{key}` must be from 0.01 to 1000 pt	يجب أن تكون القيمة `{key}` ضمن النطاق من 0.01 إلى 1000 نقطة
 @msg	`{key}` must be from {_1} to {_2}	يجب أن تكون قيمة `{key}` ضمن النطاق من {_1} إلى {_2}
 @msg	`{key}` must be from {lo} to {hi}	يجب أن تكون قيمة `{key}` ضمن النطاق من {lo} إلى {hi}
@@ -6609,7 +6609,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`{key}` must be one of {_1}	يجب أن تكون قيمة `{key}` إحدى القيم التالية: {_1}
 @msg	`{key}` must be one word of at most {_1} characters	يجب أن تتكون قيمة `{key}` من كلمة واحدة بحد أقصى {_1} من الأحرف
 @msg	`{key}` must be six finite numbers within ±{MAX_COORD} that don't flatten the object	يجب أن تتكون قيمة `{key}` من ستة أرقام محددة ضمن النطاق ±{MAX_COORD}، بشرط ألا تؤدي إلى تسطيح الكائن
-@msg	`{key}` must be true or false	يجب أن تكون قيمة `{key}` قيمته true (صواب) أو false (خطأ)
+@msg	`{key}` must be true or false	يجب أن تكون قيمة `{key}` true (صواب) أو false (خطأ)
 @msg	`{key}` must contain whole numbers	يجب أن تحتوي قيمة `{key}` على أعداد صحيحة
 @msg	`{key}` must hold 1 to {max} entries (it holds {n})	`{key}` يجب أن يتضمن ما بين 1 إلى {max} من المدخلات (يحتوي حالياً على {n})
 @msg	`{key}` must hold single words of at most {_1} characters	`{key}` يجب أن يتضمن كلمات مفردة، بحيث لا يتجاوز طول كل منها {_1} من الأحرف
@@ -10257,11 +10257,11 @@ swatch	[Registration]	[تسجيل]
 @msg	{what} must be an array of two numbers	يجب أن تكون قيمة {what} مصفوفة مكونة من رقمين
 @msg	{what} must be an integer from 0 to 2^53 - 1	يجب أن تكون قيمة {what} عدداً صحيحاً يتراوح بين 0 و 2^53 - 1
 @msg	{what} must be an object	يجب أن تكون قيمة {what} كائناً
-@msg	{what} must be at least 1 and at most 776.19	يجب أن تكون قيمة {what} قيمته 1 على الأقل و776.19 على الأكثر
+@msg	{what} must be at least 1 and at most 776.19	يجب أن تكون قيمة {what} 1 على الأقل و776.19 على الأكثر
 @msg	{what} must be from 0 to 3999856 points	{what} يجب أن تتراوح قيمته بين 0 و3999856 نقطة
 @msg	{what} must be from {lo} to {hi}	{what} يجب أن تقع قيمته ضمن النطاق من {lo} إلى {hi}
-@msg	{what} must be more than 0 and at most 3999856 points	يجب أن تكون قيمة {what} قيمته أكبر من 0 وبحد أقصى 3999856 نقطة
-@msg	{what} must be true or false	يجب أن تكون قيمة {what} قيمته "صحيح" أو "خطأ"
+@msg	{what} must be more than 0 and at most 3999856 points	يجب أن تكون قيمة {what} أكبر من 0 وبحد أقصى 3999856 نقطة
+@msg	{what} must be true or false	يجب أن تكون قيمة {what} "صحيح" أو "خطأ"
 @msg	{what} must name a {kind}	{what} يجب أن يشير إلى اسم {kind}
 @msg	{what} names no {kind}: {name}	{what} لا يشير إلى أي {kind}: {name}
 @msg	{what} needs a File	{what} يتطلب ملفاً
