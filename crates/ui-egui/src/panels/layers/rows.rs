@@ -621,7 +621,9 @@ fn adjustment_move_command(st: &DocState, mv: &SubRowMove<RowId>) -> Option<(Str
     } else {
         adjustments.first().map_or(0, |lowest| below(*lowest))
     };
-    Some(("effect.move".into(), json!({"from": moved, "fromItem": null, "to": to, "toItem": null, "copy": mv.copy})))
+    // `ids` names the object: without it the command takes the selection, which the rows' highlight
+    // is not.
+    Some(("effect.move".into(), json!({"ids": [id.0], "from": moved, "fromItem": null, "to": to, "toItem": null, "copy": mv.copy})))
 }
 
 /// The selected art carried by a row's selection square, dropped on `target`: the selection's top
