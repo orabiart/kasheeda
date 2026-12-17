@@ -2043,7 +2043,7 @@
 	Changes made since it was last saved will be lost.	ستفقد التغييرات التي أُجريت منذ آخر حفظ.
 	File SHA-256: {hash}	بصمة الملف SHA-256: {hash}
 	ID: {id}	المعرّف: {id}
-	Install “{name}” in place of the plug-in with the same ID?	أثبّت «{name}» بدل الملحق الذي يحمل المعرّف نفسه؟
+	Install “{name}” in place of the plug-in with the same ID?	أثبّت «{name}» بدل المكون الإضافي الذي يحمل المعرّف نفسه؟
 	Install “{name}”, which asks for a heavy budget?	أثبّت «{name}»، وهو يطلب رصيدًا كبيرًا؟
 	Install “{name}”, which asks for these permissions?	أثبّت «{name}»، وهو يطلب هذه الأذونات؟
 	Keep a cache of its own, which you can clear	يحتفظ بذاكرة تخزين خاصة يمكنك مسحها
@@ -2057,7 +2057,7 @@
 	Run on its own when the selection, a document or a layer changes	يعمل تلقائيًا عندما يتغيّر التحديد أو المستند أو الطبقة
 	Run these commands on the document: {ids}	شغّل هذه الأوامر على المستند: {ids}
 	Show its progress, see Cancel and write log lines	يعرض تقدمه، ويرى «إلغاء»، ويكتب أسطر سجل
-	This file is not the plug-in installed before with this ID. It gets the settings and cache kept for that ID.	هذا الملف ليس الملحق المثبّت سابقًا بالمعرّف نفسه. سيحصل على الإعدادات وذاكرة التخزين المحفوظة لذلك المعرّف.
+	This file is not the plug-in installed before with this ID. It gets the settings and cache kept for that ID.	هذا الملف ليس المكون الإضافي المثبّت سابقًا بالمعرّف نفسه. سيحصل على الإعدادات وذاكرة التخزين المحفوظة لذلك المعرّف.
 	Version: {version}	الإصدار: {version}
 	Write the document as a file in its own format	يكتب المستند كملف بصيغته
 	Can't export “{name}”.	تعذّر تصدير «{name}».
@@ -3002,21 +3002,21 @@
 	Remove Graphic	أزل الرسم
 	Select a 3D object to map the graphic onto it.	حدد كائنًا ثلاثي الأبعاد لتعيين الرسم عليه.
 	The selected objects have different graphics.	الكائنات المحددة لها رسوم مختلفة.
-	Disable Listed Plug-ins and Continue	عطّل الملحقات المسرودة وتابع
+	Disable Listed Plug-ins and Continue	عطّل المكونات الإضافية المسرودة وتابع
 	Disable and Continue	عطّل وتابع
-	Disabled plug-ins	الملحقات المعطّلة
+	Disabled plug-ins	المكونات الإضافية المعطّلة
 	Enable on Re-launch	شغّلها عند إعادة التشغيل
-	No plug-ins are disabled.	لا ملحقات معطّلة.
+	No plug-ins are disabled.	لا توجد مكونات إضافية معطّلة.
 	Start Normally	ابدأ عاديًا
 	Start in Safe Mode	ابدأ في الوضع الآمن
-	The last launch of Kasheeda stopped while the plug-in {name} was loading. It may not be what stopped it.	توقف تشغيل كشيدة الأخير أثناء تحميل الملحق {name}. وقد لا يكون هو السبب.
-	The last launch of Kasheeda stopped while these plug-ins were loading. Any one of them, or none, may be what stopped it.	توقف تشغيل كشيدة الأخير أثناء تحميل هذه الملحقات. وقد يكون أحدها أو لا شيء منها هو السبب.
-	Kasheeda is in Safe Mode: no plug-ins load or run until it starts normally.	كشيدة في الوضع الآمن: لا تُحمَّل ملحقات ولا تعمل حتى يبدأ تشغيله عاديًا.
+	The last launch of Kasheeda stopped while the plug-in {name} was loading. It may not be what stopped it.	توقف تشغيل كشيدة الأخير أثناء تحميل المكون الإضافي {name}. وقد لا يكون هو السبب.
+	The last launch of Kasheeda stopped while these plug-ins were loading. Any one of them, or none, may be what stopped it.	توقف تشغيل كشيدة الأخير أثناء تحميل هذه المكونات الإضافية. وقد يكون أحدها أو لا شيء منها هو السبب.
+	Kasheeda is in Safe Mode: no plug-ins load or run until it starts normally.	كشيدة في الوضع الآمن: لا تُحمَّل مكونات إضافية ولا تعمل حتى يبدأ تشغيله عاديًا.
 	Add Around Object	أضف حول الكائن
 	Anti-alias	نعومة الحواف
 	Background:	الخلفية:
 	Changing these settings changes how raster effects look when exported, flattened or expanded.	تغيير هذه الإعدادات يغيّر مظهر التأثيرات النقطية عند التصدير أو التسوية أو التوسيع.
-	Create Clipping Mask	أنشئ قناع اقتصاص
+	Create Clipping Mask	أنشئ قناع قص
 	Document Raster Effects Settings	إعدادات التأثيرات النقطية للمستند
 	Curve Tolerance:	تفاوت المنحنيات:
 	Draw Inner Paths First	ارسم المسارات الداخلية أولًا
@@ -3235,15 +3235,15 @@
 	Open Export As from the drawing you want to export	افتح «تصدير باسم» من الرسم الذي تريد تصديره
 	Return to the original drawing to export it	ارجع إلى الرسم الأصلي لتصديره
 	The bounds of the visible art.	حدود العمل الفني الظاهر.
-	The plug-in writes the whole document.	الملحق يكتب المستند كله.
+	The plug-in writes the whole document.	المكون الإضافي يكتب المستند كله.
 	Return to the original drawing to continue	ارجع إلى الرسم الأصلي للمتابعة
 	Eyedropper Applies:	القطارة تطبّق:
 	Eyedropper Options	خيارات القطارة
 	Eyedropper Picks Up:	القطارة تأخذ:
 	Raster Sample Size:	حجم عينة النقطي:
-	No plug-in failed to load	لم يفشل تحميل أي ملحق
-	Plug-ins loaded on retry: {loaded} of {count}	ملحقات حُمّلت عند إعادة المحاولة: {loaded} من {count}
-	Plug-ins that didn't load: {count}	ملحقات لم تُحمَّل: {count}
+	No plug-in failed to load	لم يفشل تحميل أي مكون إضافي
+	Plug-ins loaded on retry: {loaded} of {count}	مكونات إضافية حُمّلت عند إعادة المحاولة: {loaded} من {count}
+	Plug-ins that didn't load: {count}	مكونات إضافية لم تُحمَّل: {count}
 	Retry All	أعد المحاولة للكل
 	{count} more	{count} أخرى
 	{file}: {error}	{file}: {error}
@@ -3259,7 +3259,7 @@
 	Built-in presets don't change: New makes a copy you can edit.	القوالب الجاهزة المدمجة لا تتغير: «جديد» يصنع نسخة قابلة للتحرير.
 	Transparency Flattener Presets	قوالب تسوية الشفافية الجاهزة
 	Color mode	وضع اللون
-	The document has no colour swatches.	لا عينات ألوان في المستند.
+	The document has no colour swatches.	لا توجد عينات ألوان في المستند.
 	Graphic Style Options	خيارات نمط الرسم
 	This graphic style belongs to the document that opened the dialog.	نمط الرسم هذا يخص المستند الذي فتح الحوار.
 	Clip to Art	اقتص إلى العمل الفني
@@ -3278,7 +3278,7 @@
 	Return to the original drawing to convert its images	ارجع إلى الرسم الأصلي لتحويل صوره
 	JavaScript Files	ملفات JavaScript
 	Linked files	الملفات المرتبطة
-	No JavaScript files linked	لا ملفات JavaScript مرتبطة
+	No JavaScript files linked	لا توجد ملفات JavaScript مرتبطة
 	To link a script here, enter its URL.	لربط نص برمجي هنا، أدخل عنوانه.
 	Glyph Scaling	تحجيم المحارف
 	Letter Spacing	تباعد الحروف
@@ -3316,7 +3316,7 @@
 	Return to the original drawing to create this swatch	ارجع إلى الرسم الأصلي لإنشاء هذه العينة
 	New Character Style	نمط محارف جديد
 	New Paragraph Style	نمط فقرات جديد
-	Pivot:	المحور:
+	Pivot:	محور الدوران:
 	Rotate:	التدوير:
 	Artboard:	مساحة العمل:
 	Save for Office Documents	احفظ لمستندات أوفيس
@@ -3354,8 +3354,8 @@
 	Clip to Bounding Box	اقتص إلى الإطار المحيط
 	Placement Options	خيارات الوضع
 	Placement Options can only change the document where it was opened.	«خيارات الوضع» تغيّر فقط المستند الذي فُتحت فيه.
-	Automation asked to install this plug-in. To install it, choose Object › Plug-ins › Install Plug-in… yourself.	طلبت الأتمتة تثبيت هذا الملحق. لتثبيته، اختر كائن › الملحقات › تثبيت ملحق… بنفسك.
-	Install Plug-in	ثبّت الملحق
+	Automation asked to install this plug-in. To install it, choose Object › Plug-ins › Install Plug-in… yourself.	طلبت الأتمتة تثبيت هذا المكون الإضافي. لتثبيته، اختر كائن › المكونات الإضافيةت › تثبيت ملحق… بنفسك.
+	Install Plug-in	ثبّت المكون الإضافي
 	It may take minutes, so it runs in the background, where you can cancel it.	قد يستغرق دقائق، لذا يعمل في الخلفية حيث يمكنك إلغاؤه.
 	The drawing was closed while its export options were open	أُغلق الرسم بينما كانت خيارات تصديره مفتوحة
 	The drawing was reverted while its export options were open	أُعيد الرسم إلى نسخته السابقة بينما كانت خيارات تصديره مفتوحة
@@ -3401,7 +3401,7 @@
 	A File…	ملف…
 	Return to the original drawing to save its library	ارجع إلى الرسم الأصلي لحفظ مكتبته
 	Save To:	احفظ في:
-	User Defined Libraries	مكتبات معرّفة من المستخدم
+	User Defined Libraries	مكتبات محدّدة من المستخدم
 	Save Graphic Style Library	احفظ مكتبة أنماط الرسم
 	Selected Styles Only	الأنماط المحددة فقط
 	GPL palettes keep solid colours only, as RGB.	لوحات GPL تحفظ الألوان الصلبة فقط، بصيغة RGB.
@@ -3467,7 +3467,7 @@
 	Bring All to Front	أحضر الكل إلى الأمام
 	Bullet	تعداد
 	Bullets and Numbering…	التعداد والترقيم…
-	Cancel Plug-in Run	ألغِ تشغيل الملحق
+	Cancel Plug-in Run	ألغِ تشغيل المكون الإضافي
 	Change to Artboard Rulers	غيّر إلى مساطر مساحات العمل
 	Color Adjustments	ضبط الألوان
 	Color Effects	تأثيرات الألوان
@@ -3518,7 +3518,7 @@
 	Materials…	المواد…
 	Minimize	تصغير
 	New View	عرض جديد
-	No Suggestions	لا اقتراحات
+	No Suggestions	لا توجد اقتراحات
 	Nonbreaking Hyphen	شرطة غير فاصلة
 	Nonbreaking Space	مسافة غير فاصلة
 	OpenType	OpenType
@@ -3550,7 +3550,7 @@
 	Show Guides	أظهر الخطوط الإرشادية
 	Show Slices	أظهر الشرائح
 	Show Template	أظهر القالب
-	Show Text Threads	أظهر خيوط النص
+	Show Text Threads	أظهر تسلسلات النص
 	Single Left Quotation Mark	علامة اقتباس مفردة يسرى
 	Single Right Quotation Mark	علامة اقتباس مفردة يمنى
 	Sixth Space	مسافة سُدس
@@ -3567,7 +3567,7 @@
 	Texture	ملمس
 	Thin Space	مسافة رقيقة
 	Third Space	مسافة ثلث
-	Toggle Line Composer	بدّل مؤلف الأسطر
+	Toggle Line Composer	بدّل مُنشئ الأسطر
 	Trademark Symbol	رمز علامة تجارية
 	Trim View hides the guides and the grid; turn it off first	عرض القص يخفي الخطوط الإرشادية والشبكة؛ أوقفه أولاً
 	Undo {}	تراجع {}
@@ -6121,7 +6121,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`glyphAlternate` takes only null, which takes a glyph choice away (text.setGlyphAlternate makes one)	`glyphAlternate` يقبل القيمة null فقط، مما يؤدي إلى إزالة خيار رمز - (بينما تقوم text.setGlyphAlternate بإنشاء خيار)
 @msg	`glyphForm` must be one of {_1}	يجب أن تكون قيمة `glyphForm` واحداً من {_1}
 @msg	`gradient` must be an object	يجب أن تكون قيمة `gradient` كائناً
-@msg	`grant` and `allowHeavy` take effect only in a session started with --allow-plugin-grants: approve the plug-in in the desktop app	`grant` و `allowHeavy` لا يسريان إلا في جلسة بدأت باستخدام الخيار --allow-plugin-grants: وافق على الملحق البرمجي في تطبيق سطح المكتب
+@msg	`grant` and `allowHeavy` take effect only in a session started with --allow-plugin-grants: approve the plug-in in the desktop app	`grant` و `allowHeavy` لا يسريان إلا في جلسة بدأت باستخدام الخيار --allow-plugin-grants: وافق على المكون الإضافي في تطبيق سطح المكتب
 @msg	`grant` must be a list of permission names	يجب أن تكون قيمة `grant` قائمة بأسماء الأذونات
 @msg	`grant` names an unknown permission `{shown}`	`grant` يشير إلى إذن غير معروف `{shown}`
 @msg	`groupColors` must be an array	يجب أن تكون قيمة `groupColors` مصفوفة
@@ -10308,10 +10308,10 @@ swatch	[Registration]	[تسجيل]
 @msg	{w} × {h} pixels take {rgba} bytes as RGBA	{w} × تتطلب وحدات البكسل في "{h}" مساحة تخزينية قدرها "{rgba}" بايت بتنسيق RGBA
 @msg	“{name}” asks for a heavy budget (each run up to {minutes} minutes and {times} times the usual instructions): a person has to approve it in the desktop app, or pass `allowHeavy: true` in a session started with --allow-plugin-grants	يطلب "{name}" تخصيص موارد كبيرة (قد تستغرق كل عملية تشغيل ما يصل إلى "{minutes}" دقيقة، وتتطلب عددًا من التعليمات يعادل "{times}" ضعف المعدل المعتاد)؛ لذا يجب على المستخدم الموافقة على ذلك عبر تطبيق سطح المكتب، أو تمرير "`allowHeavy: true`" في جلسة تم بدؤها باستخدام الخيار --allow-plugin-grants
 @msg	“{name}” asks for the permissions {asked}: a person has to approve them in the desktop app, or pass `grant` in a session started with --allow-plugin-grants	يطلب "{name}" الحصول على الأذونات التالية: "{asked}"؛ يجب على المستخدم الموافقة عليها عبر تطبيق سطح المكتب، أو تمرير "`grant`" في جلسة تم بدؤها باستخدام الخيار --allow-plugin-grants
-@msg	“{name}” is another module than the plug-in with id {_1} and would get the settings and cache kept for it: install it with `replace: true` once the user agrees	"{name}" هو وحدة برمجية مختلفة عن الملحق ذي المعرّف "{_1}"، وسيرث الإعدادات وذاكرة التخزين المؤقت الخاصة بذلك الملحق؛ يمكن تثبيته باستخدام "`replace: true`" بمجرد موافقة المستخدم
+@msg	“{name}” is another module than the plug-in with id {_1} and would get the settings and cache kept for it: install it with `replace: true` once the user agrees	"{name}" هو وحدة برمجية مختلفة عن المكون الإضافي ذي المعرّف "{_1}"، وسيرث الإعدادات وذاكرة التخزين المؤقت الخاصة بذلك المكون الإضافي؛ يمكن تثبيته باستخدام "`replace: true`" بمجرد موافقة المستخدم
 @msg	“{name}” is not a file	"{name}" ليس ملفًا
 @msg	“{name}” is not a word the custom dictionary takes	"{name}" ليست كلمة مقبولة في القاموس المخصص
-@msg	“{name}” lists `{id}` in `commandAllowlist`, which a plug-in may not call	يدرج "{name}" العنصر "`{id}`" ضمن "`commandAllowlist`"، وهو أمر لا يُسمح للملحق باستدعائه
+@msg	“{name}” lists `{id}` in `commandAllowlist`, which a plug-in may not call	يدرج "{name}" العنصر "`{id}`" ضمن "`commandAllowlist`"، وهو أمر لا يُسمح للمكون الإضافي باستدعائه
 @msg	“{name}” wasn't granted `{p}`, which its output needs: nothing was changed	لم يحصل "{name}" على الإذن "`{p}`" اللازم لمعالجة مخرجاته؛ ونتيجة لذلك، لم يتم إجراء أي تغييرات
 @msg	“{name}” › {label}: {e}	"{name}" › {label}: {e}
 @msg	“{shown}” opens files but doesn't place them: its manifest doesn't set `place`	يقوم "{shown}" بفتح الملفات دون تحديد موقعها؛ حيث لا يتضمن ملف البيان الخاص به إعدادًا لـ "`place`"
@@ -10355,7 +10355,7 @@ swatch	[Registration]	[تسجيل]
 @msg	pdfCompatible: false needs the artboards to keep the editable artwork when useArtboards is false	pdfCompatible: false يحتاج إلى أن تحتفظ مساحات العمل بالفن القابل للتحرير عندما تكون useArtboards مساوية false
 @msg	pdfs `single` writes artboards as the pages of one PDF: assets, layers and selection `each` write a PDF each	pdfs `single` يكتب مساحات العمل كصفحات ملف PDF واحد: أما assets وlayers وselection فـ`each` يكتب لكل منها ملف PDF مستقلًا
 @msg	pdfs `{m}`: single or multiple	pdfs `{m}`: single أو multiple
-@msg	permission `{permission}` needs plug-in API level {PROGRESS_API}: give `api` {PROGRESS_API}	الإذن `{permission}` يحتاج إلى مستوى واجهة الملحقات {PROGRESS_API}: أعطِ `api` بالقيمة {PROGRESS_API}
+@msg	permission `{permission}` needs plug-in API level {PROGRESS_API}: give `api` {PROGRESS_API}	الإذن `{permission}` يحتاج إلى مستوى واجهة المكونات الإضافية {PROGRESS_API}: أعطِ `api` بالقيمة {PROGRESS_API}
 @msg	{key} must be a string	يجب أن تكون {key} سلسلة نصية
 @msg	{kind} images can't be opened (see document.formats)	صور {kind} لا يمكن فتحها (انظر document.formats)
 	Return to Stroke	إرجاع إلى مسار
