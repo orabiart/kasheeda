@@ -20,6 +20,7 @@ from upstream. The patched upstream files only call into it, each call marked `K
 | `crates/ui-widgets/src/buttons/face.rs` | Adds `ActiveLook::SolidAccent`, the solid accent tile the active tool wears, and its strong ink. |
 | `crates/ui-widgets/src/buttons/mod.rs` | Builds the rail's on look from the accent's solid fill and the strong ink, and the icon face's solid accent. |
 | `crates/ui-widgets/src/choice/segmented.rs` | The rail's solid accent on look for the segmented control. |
+| `crates/layers/src/ui/panel/drag.rs` | Lets an object's effects rows be dragged among themselves, not only a smart object's Smart Filter rows: `layer_drop` reports `LayerDrop::SubRows` for the `Effects` group too. |
 
 ## Reverting to stock craft-libs
 

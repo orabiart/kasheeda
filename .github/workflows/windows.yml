@@ -42,14 +42,6 @@ jobs:
         run: |
           set -o pipefail
           cargo build --release --locked -p kasheeda -p kasheeda-cli --target x86_64-pc-windows-msvc 2>&1 | tail -40
-      # The Arabic catalog's own test, on the runner that stays: the Linux runner has been taken
-      # away mid-build of ui-egui, and this step is where the answer comes from. One test: every
-      # row of ar.tsv loads and the catalog raises no warning.
-      - name: The Arabic catalog loads every row
-        shell: bash
-        run: |
-          set -o pipefail
-          cargo test -p vectorcraft-ui-egui --lib i18n::tests::the_arabic_catalog_loads_every_row --target x86_64-pc-windows-msvc -- --nocapture 2>&1 | tail -60
       # The shipped binary itself, opened once on this machine: the picture is what the build
       # looks like when it runs, not what a test's window looks like.
       - name: Open it once and photograph it
@@ -102,6 +94,14 @@ jobs:
           path: dist/kasheeda-windows-x64.zip
           if-no-files-found: error
 
+      # The Arabic catalog's own test, on the runner that stays: the Linux runner has been taken
+      # away mid-build of ui-egui, and this step is where the answer comes from. One test: every
+      # row of ar.tsv loads and the catalog raises no warning.
+      - name: The Arabic catalog loads every row
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo test -p vectorcraft-ui-egui --lib i18n::tests::the_arabic_catalog_loads_every_row --target x86_64-pc-windows-msvc -- --nocapture 2>&1 | tail -60
       # KASHEEDA: the unit tests, after the artifacts are safe. The whole suite runs for hours on
       # this runner and the run was taken away during it once already, which lost the build; the
       # shipped files go up first. A failure here is printed, not swallowed.

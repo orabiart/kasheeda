@@ -128,7 +128,10 @@ jobs:
           cache-on-failure: true
       - name: Install cargo-bloat
         run: cargo install cargo-bloat --locked
+      # KASHEEDA: weighing every crate needs a second full build with debug info, which the runner
+      # has not had time for; a missing breakdown is a note, not a verdict on the measurements.
       - name: Per-crate size of the program
+        continue-on-error: true
         shell: bash
         env:
           CARGO_PROFILE_RELEASE_STRIP: none
@@ -252,5 +255,7 @@ jobs:
             echo "-- last lines"
             tail -25 "launch-$i.log"
             echo "-- the program's own log"
-            find "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" -name "*.log" 2>/dev/null | head -5 | while read -r f; do echo "($f)"; tail -20 "$f"; done
+            # KASHEEDA: head closes the pipe, find then exits on SIGPIPE and pipefail fails the step
+            # after the launch it was measuring; the listing is a note, not the measurement.
+            find "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" -name "*.log" 2>/dev/null | head -5 | while read -r f; do echo "($f)"; tail -20 "$f"; done || true
           done

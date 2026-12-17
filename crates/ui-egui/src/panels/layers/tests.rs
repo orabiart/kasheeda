@@ -4,10 +4,10 @@ use vectorcraft_engine::Session;
 use super::*;
 use crate::i18n::LangExt;
 // PLAN: assumed paths for the framework and keymap types the table tests build events from.
-use craft::behavior::SelectionChange;
+use craft::behavior::{EditEvent, Mixed, SelectionChange};
 use craft::keymap::{Chord, Mods};
-use craft::layers::ui::panel::{LayerColumn, LayerSelect, LayersEvent};
-use craft::layers::ui::tree::LayerRowKey;
+use craft::layers::ui::panel::{LayerColumn, LayerDrop, LayerSelect, LayersEvent, SubRowMove};
+use craft::layers::ui::tree::{LayerRowKey, SubRowGroup};
 use craft::layers::ui::tree::LayerTree;
 
 /// A generated `<Kind>` name is translated where painted; an unnamed text object's text never
@@ -1570,4 +1570,67 @@ fn the_order_revision_follows_what_the_display_order_reads() {
     assert_ne!(closed, left, "closing a row moves it");
     name_row(&mut app, a, "A");
     assert_ne!(order(&app), closed, "an edit moves it");
+}
+
+/// A rectangle with the colour adjustments `effects` applied in order, bottom first.
+fn with_adjustments(effects: &[&str]) -> (VectorcraftApp, NodeId) {
+    let (mut app, _, [rect, _]) = two_rects();
+    for effect in effects {
+        app.session.execute("effect.apply", &json!({"id": rect.0, "effect": effect, "item": null})).unwrap();
+    }
+    (app, rect)
+}
+
+/// The object's effect stack, bottom first.
+fn stack(app: &VectorcraftApp, node: NodeId) -> Vec<String> {
+    app.session.active().unwrap().doc.node(node).unwrap().appearance.effects.iter().map(|e| e.id.clone()).collect()
+}
+
+/// An adjustment row dropped at another place among its object's rows: the rows are top first and
+/// the stack bottom first, so the top row dropped at the bottom becomes the stack's first effect.
+#[test]
+fn an_adjustment_row_drops_where_it_lands() {
+    let (mut app, rect) = with_adjustments(&["adjust.levels", "adjust.hueSaturation", "adjust.brightnessContrast"]);
+    assert_eq!(stack(&app, rect), ["adjust.levels", "adjust.hueSaturation", "adjust.brightnessContrast"]);
+    let drop = |app: &mut VectorcraftApp, from: usize, to: usize| {
+        let mv = SubRowMove::new(RowId::Node(rect), SubRowGroup::Effects, from, to, false);
+        let after = LayerDrop::SubRows(mv.clone());
+        feed(app, vec![LayersEvent::Drop(EditEvent::set(Mixed::Same(after.clone()), after, "Move".into(), None))]);
+    };
+    // Row 0 is the last effect applied: dropped at the bottom it is the stack's first effect.
+    drop(&mut app, 0, 3);
+    assert_eq!(stack(&app, rect), ["adjust.brightnessContrast", "adjust.levels", "adjust.hueSaturation"]);
+    // The bottom row dropped at the top is the last effect in the stack.
+    drop(&mut app, 2, 0);
+    assert_eq!(stack(&app, rect), ["adjust.levels", "adjust.hueSaturation", "adjust.brightnessContrast"]);
+    // A row dropped where it already is changes nothing, and leaves no undo step behind.
+    let reverts = app.session.active().unwrap().reverts;
+    drop(&mut app, 1, 1);
+    assert_eq!(stack(&app, rect), ["adjust.levels", "adjust.hueSaturation", "adjust.brightnessContrast"]);
+    assert_eq!(app.session.active().unwrap().reverts, reverts, "no undo step for a drop in place");
+}
+
+/// Delete on an adjustment row removes that adjustment alone, as its row in the Appearance panel
+/// does, and the object stays.
+#[test]
+fn an_adjustment_row_deletes_its_effect() {
+    let (mut app, rect) = with_adjustments(&["adjust.levels", "adjust.hueSaturation", "adjust.brightnessContrast"]);
+    // Row 1 is the middle effect, hue/saturation.
+    feed(&mut app, vec![LayersEvent::Delete(vec![LayerRowKey::Effects(RowId::Node(rect), Some(1))])]);
+    assert_eq!(stack(&app, rect), ["adjust.levels", "adjust.brightnessContrast"]);
+    assert!(app.session.active().unwrap().doc.node(rect).is_some(), "the object stays");
+    // The row left behind is the top one, and deleting it leaves the bottom effect.
+    feed(&mut app, vec![LayersEvent::Delete(vec![LayerRowKey::Effects(RowId::Node(rect), Some(0))])]);
+    assert_eq!(stack(&app, rect), ["adjust.levels"]);
+}
+
+/// A layer row's Delete still deletes the layer: an adjustment row's does not take that path.
+#[test]
+fn a_layer_row_still_deletes_its_layer() {
+    let mut app = VectorcraftApp::new(Session::new(), Default::default());
+    app.session.execute("file.new", &json!({"width": 200, "height": 200})).unwrap();
+    app.session.execute("layer.new", &json!({})).unwrap();
+    let empty = app.session.active().unwrap().doc.layers.last().unwrap().id;
+    feed(&mut app, vec![LayersEvent::Delete(vec![LayerRowKey::Layer(RowId::Node(empty))])]);
+    assert!(app.session.active().unwrap().doc.node(empty).is_none());
 }

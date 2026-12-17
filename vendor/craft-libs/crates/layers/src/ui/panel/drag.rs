@@ -163,16 +163,25 @@ pub(super) fn layer_drop<K: Clone + PartialEq>(
     if let Some(landing) = landing.filter(|landing| *landing != owner) {
         return Some(LayerDrop::Transfer(RowTransfer { rows: mv.keys.clone(), to: landing.clone(), copy: mv.copy }));
     }
-    if group != SubRowGroup::SmartFilters {
-        return None;
-    }
-    let [LayerRowKey::Filters(_, Some(from))] = mv.keys.as_slice() else { return None };
-    let header = remaining.iter().position(|key| matches!(key, LayerRowKey::Filters(on, None) if on == owner))?;
+    // KASHEEDA: an object's effects rows reorder among themselves as a smart object's Smart Filter rows do.
+    let from = match mv.keys.as_slice() {
+        [LayerRowKey::Filters(_, Some(from))] | [LayerRowKey::Effects(_, Some(from))] => *from,
+        _ => return None,
+    };
+    let is_header = |key: &&LayerRowKey<K>| {
+        let key: &LayerRowKey<K> = key;
+        key.layer() == owner && sub_row_group(key) == Some(group) && matches!(key, LayerRowKey::Filters(_, None) | LayerRowKey::Effects(_, None))
+    };
+    let header = remaining.iter().position(is_header)?;
     if to <= header {
         return None;
     }
-    let slot = remaining[..to].iter().filter(|key| matches!(key, LayerRowKey::Filters(on, Some(_)) if on == owner)).count();
-    (slot != *from || mv.copy).then(|| LayerDrop::SubRows(SubRowMove { layer: owner.clone(), group, from: *from, to: slot, copy: mv.copy }))
+    let is_item = |key: &&LayerRowKey<K>| {
+        let key: &LayerRowKey<K> = key;
+        key.layer() == owner && sub_row_group(key) == Some(group) && matches!(key, LayerRowKey::Filters(_, Some(_)) | LayerRowKey::Effects(_, Some(_)))
+    };
+    let slot = remaining[..to].iter().copied().filter(is_item).count();
+    (slot != from || mv.copy).then(|| LayerDrop::SubRows(SubRowMove { layer: owner.clone(), group, from, to: slot, copy: mv.copy }))
 }
 
 /// Whether the dragged rows may land before position `insert` of the display order, with the

@@ -155,6 +155,16 @@ fn arabic_word_window_shot() {
     // the Layers and History cards at the canvas's bottom end. Last, so the picture above is whole.
     if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
         let id = word["id"].as_u64().expect("the placed word's id");
+        // KASHEEDA: the adjustment rows in the picture: the word carries two colour adjustments and
+        // its row is open, so the Layers card lists them under it as rows of their own.
+        for effect in ["adjust.levels", "adjust.hueSaturation"] {
+            if let Err(why) = app.borrow_mut().run("effect.apply", json!({"id": id, "effect": effect, "item": null})) {
+                println!("no {effect} on the word: {why}");
+            }
+        }
+        if let Some(st) = app.borrow_mut().session.active_mut() {
+            st.layers_open.set(vectorcraft_doc::NodeId(id), true);
+        }
         app.borrow_mut().run("select.set", serde_json::json!({ "ids": [id] })).unwrap();
         frames(&mut fixture, 4);
         let mut paint = fixture.take_paint().expect("paint");
