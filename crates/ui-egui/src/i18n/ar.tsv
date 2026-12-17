@@ -6738,27 +6738,27 @@ swatch	[Registration]	[تسجيل]
 @msg	a PDF presets file with over {_1} presets	ملف قوالب PDF الجاهزة يحتوي على أكثر من {_1} قالباً جاهزاً
 @msg	a ScriptUI dialog opens with show()	يتم فتح مربع حوار ScriptUI باستخدام الدالة show()
 @msg	a WebAssembly module's manifest leaves `runtime` out: "js" is for a JavaScript plug-in	ملف البيان الخاص بوحدة WebAssembly يغفل العنصر `runtime`: "js" مخصصة لمكون إضافي بلغة JavaScript
-@msg	a \\u escape needs four hexadecimal digits	a يتطلب رمز الهروب \\u أربعة أرقام ست عشرية
-@msg	a batch preview cannot switch documents	a لا يمكن تبديل المستندات أثناء المعاينة المجمعة
-@msg	a bristle brush has no options of its own on a path	a لا توجد خيارات خاصة بفرشاة الشعيرات عند تطبيقها على مسار
-@msg	a bristle brush name can have at most {max} characters: `{name}` has {count}	a يجب ألا يتجاوز اسم فرشاة الشعيرات {max} من الأحرف؛ بينما يحتوي الاسم الحالي `{name}` على {count} حرفاً
-@msg	a brush named `{nn}` exists	a توجد بالفعل فرشاة تحمل الاسم `{nn}`
-@msg	a button label has at most {MAX_LABEL} characters	a يجب ألا يتجاوز تسمية الزر عدد {MAX_LABEL} من الأحرف
-@msg	a change's `value` must be a string, a number or null	a يجب أن تكون قيمة `value` في التغيير إما سلسلة نصية أو رقماً أو قيمة فارغة
-@msg	a class can extend only a constructor or null	a لا يمكن للفئة أن ترث إلا من مُنشئ أو قيمة فارغة
-@msg	a class constructor cannot be called without 'new'	a لا يمكن استدعاء مُنشئ الفئة دون استخدام الكلمة المفتاحية 'new'
-@msg	a clipping path can't change its place in the stacking order	a لا يمكن تغيير موقع مسار القص ضمن ترتيب التراكم
-@msg	a color (a string, [r, g, b] or an object)	a لون (سلسلة نصية، أو مصفوفة [r, g, b]، أو كائن)
-@msg	a color component	a مكوّن لوني
-@msg	a color default must be a color object or a hex string such as "#3a7bd5"	a يجب أن يكون اللون الافتراضي كائناً لونياً أو سلسلة نصية بنظام ست عشري مثل "#3a7bd5"
-@msg	a color object or a hex string such as "#3a7bd5"	a كائن لوني أو سلسلة نصية بنظام ست عشري مثل "#3a7bd5"
-@msg	a colour index is 0 to {_1}, not {n}	a يجب أن يتراوح مؤشر اللون بين 0 و {_1}، وليس {n}
-@msg	a colour is an index, #rrggbb or a preset name, not {v}	a يجب أن يكون اللون إما مؤشراً، أو قيمة بصيغة #rrggbb، أو اسماً قالباً جاهزاً؛ ولا يمكن أن يكون {v}
-@msg	a comma in an XPath expression must separate function arguments	a يجب أن تُستخدم الفاصلة في تعبير XPath للفصل بين وسائط الدالة
-@msg	a composite font keeps at most {CUSTOM_SETS_MAX} character sets	a يمكن للخط المركب أن يضم بحد أقصى {CUSTOM_SETS_MAX} من مجموعات الأحرف
-@msg	a container of the listed objects is gone	a لم يعد الحاوية التي تضم الكائنات المذكورة موجودة
-@msg	a content stream can't be read	a تعذّرت قراءة تدفق المحتوى
-@msg	a content stream isn't a stream	a تدفق المحتوى ليس تدفقاً فعلياً
+@msg	a \\u escape needs four hexadecimal digits	يتطلب رمز الهروب \\u أربعة أرقام ست عشرية
+@msg	a batch preview cannot switch documents	لا يمكن تبديل المستندات أثناء المعاينة المجمعة
+@msg	a bristle brush has no options of its own on a path	لا توجد خيارات خاصة بفرشاة الشعيرات عند تطبيقها على مسار
+@msg	a bristle brush name can have at most {max} characters: `{name}` has {count}	يجب ألا يتجاوز اسم فرشاة الشعيرات {max} من الأحرف؛ بينما يحتوي الاسم الحالي `{name}` على {count} حرفاً
+@msg	a brush named `{nn}` exists	توجد بالفعل فرشاة تحمل الاسم `{nn}`
+@msg	a button label has at most {MAX_LABEL} characters	يجب ألا يتجاوز تسمية الزر عدد {MAX_LABEL} من الأحرف
+@msg	a change's `value` must be a string, a number or null	يجب أن تكون قيمة `value` في التغيير إما سلسلة نصية أو رقماً أو قيمة فارغة
+@msg	a class can extend only a constructor or null	لا يمكن للفئة أن ترث إلا من مُنشئ أو قيمة فارغة
+@msg	a class constructor cannot be called without 'new'	لا يمكن استدعاء مُنشئ الفئة دون استخدام الكلمة المفتاحية 'new'
+@msg	a clipping path can't change its place in the stacking order	لا يمكن تغيير موقع مسار القص ضمن ترتيب التراكم
+@msg	a color (a string, [r, g, b] or an object)	لون (سلسلة نصية، أو مصفوفة [r, g, b]، أو كائن)
+@msg	a color component	مكوّن لوني
+@msg	a color default must be a color object or a hex string such as "#3a7bd5"	يجب أن يكون اللون الافتراضي كائناً لونياً أو سلسلة نصية بنظام ست عشري مثل "#3a7bd5"
+@msg	a color object or a hex string such as "#3a7bd5"	كائن لوني أو سلسلة نصية بنظام ست عشري مثل "#3a7bd5"
+@msg	a colour index is 0 to {_1}, not {n}	يجب أن يتراوح مؤشر اللون بين 0 و {_1}، وليس {n}
+@msg	a colour is an index, #rrggbb or a preset name, not {v}	يجب أن يكون اللون إما مؤشراً، أو قيمة بصيغة #rrggbb، أو اسماً قالباً جاهزاً؛ ولا يمكن أن يكون {v}
+@msg	a comma in an XPath expression must separate function arguments	يجب أن تُستخدم الفاصلة في تعبير XPath للفصل بين وسائط الدالة
+@msg	a composite font keeps at most {CUSTOM_SETS_MAX} character sets	يمكن للخط المركب أن يضم بحد أقصى {CUSTOM_SETS_MAX} من مجموعات الأحرف
+@msg	a container of the listed objects is gone	لم يعد الحاوية التي تضم الكائنات المذكورة موجودة
+@msg	a content stream can't be read	تعذّرت قراءة تدفق المحتوى
+@msg	a content stream isn't a stream	تدفق المحتوى ليس تدفقاً فعلياً
 @msg	a control is not a value	العنصر ليس قيمة
 @msg	a curved bridge is always connected: leave `connect` out or set it true	الجسر المنحني يكون متصلاً دائماً: استبعد `connect` أو اضبط القيمة على «صحيح»
 @msg	a derived class constructor must return an object or undefined	يجب أن يُرجع مُنشئ الفئة المشتقة كائناً أو قيمة غير محددة
@@ -6867,7 +6867,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a number >= {_1} and < {_2}	رقم >= {_1} و < {_2}
 @msg	a number >= {_1} and < {_2} ({_3})	رقم >= {_1} و < {_2} ({_3})
 @msg	a number cannot be read	لا يمكن قراءة الرقم
-@msg	a number has no digits	a رقم لا يحتوي على أي خانات
+@msg	a number has no digits	رقم لا يحتوي على أي خانات
 @msg	a number is out of range (limit ±{MAX_COORD})	رقم خارج النطاق (الحد ±{MAX_COORD})
 @msg	a number {_1} to {_2}	رقم يقع بين {_1} و {_2}
 @msg	a number {_1} to {_2} ({_3})	رقم يقع بين {_1} و {_2} ({_3})
@@ -8502,12 +8502,12 @@ swatch	[Registration]	[تسجيل]
 @msg	object {value} is not the stored path: it changed, or the document is another one	الكائن {value} ليس هو المسار المخزن: إما أنه قد تغير، أو أن المستند الحالي مختلف
 @msg	object {value} is too complex to measure	الكائن {value} معقد للغاية بحيث يتعذّر قياسه
 @msg	objects can't be nested more than 32 deep	لا يمكن أن يتجاوز عمق تداخل الكائنات 32 مستوى
-@msg	objects must be none, move or copy	يجب أن تكون الكائنات من نوع: لا شيء، أو نقل، أو نسخ
+@msg	objects must be none, move or copy	يجب أن تكون قيمة objects إما none أو move أو copy
 @msg	objects were left out	تم استبعاد بعض الكائنات
 @msg	offset out of range	الإزاحة خارج النطاق المسموح به
 @msg	on must be true or false	يجب أن تكون القيمة إما صحيحة أو خاطئة
 @msg	one circle is inside the other	إحدى الدائرتين تقع داخل الأخرى
-@msg	one of {_1}	واحد من {_1}
+@msg	one of {_1}	أحد {_1}
 @msg	only a filter declares `inputs`	المرشح فقط هو من يعرّف `inputs`
 @msg	only a filter declares `writes`	المرشح فقط هو من يعرّف `writes`
 @msg	only a filter or a live effect declares `commands`	المرشح أو التأثير المباشر فقط هو من يعرّف `commands`
