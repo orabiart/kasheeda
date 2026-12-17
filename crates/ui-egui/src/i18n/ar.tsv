@@ -2755,7 +2755,7 @@
 	Show Brush Size and Intensity	أظهر حجم الفرشاة وشدة الضغط
 	Spin:	اللف:
 	Stain:	التلوين:
-	Symbol Set Density:	كثافة مجموعة الرموز:
+	Symbol Set Density:	كثافة مجموعة المحارف:
 	Symbol Sizer Options	خيارات محجّم الرموز
 	Symbol Sprayer Options	خيارات مرشّة الرموز
 	Symbolism Tools Options	خيارات أدوات الرموز
@@ -5041,7 +5041,7 @@ anchor	Points:	النقاط:
 	Symbol Options…	خيارات الرمز…
 	Symbol Screener Tool	أداة حجب الرمز
 	Symbol Scruncher Tool	أداة ضغط الرمز
-	Symbol Set Density	كثافة مجموعة الرموز
+	Symbol Set Density	كثافة مجموعة المحارف
 	Symbol Shifter Tool	أداة إزاحة الرمز
 	Symbol Sizer Tool	أداة تحجيم الرمز
 	Symbol Spinner Tool	أداة تدوير الرمز
@@ -5565,7 +5565,7 @@ swatch	[Registration]	[تسجيل]
 @msg	HTML Text applies to object slices of type only	ينطبق نص HTML على شرائح الكائنات من هذا النوع فقط
 @msg	History Options… is not available	خيار "السجل…" غير متاح
 @msg	Identify Objects By is XML ID: the name must be a valid XML ID (start with a letter, underscore or colon; no spaces)	تحديد الكائنات بواسطة "معرّف XML": يجب أن يكون الاسم معرّف XML صالحاً (يبدأ بحرف أو شرطة سفلية أو نقطتين رأسيتين؛ ولا يحتوي على مسافات)
-@msg	Image Trace failed: internal error: its thread stopped (please report this bug)	فشلت عملية "التتبع": خطأ داخلي، توقف المسار الخاص بها (أبلغ عن هذا الخطأ)
+@msg	Image Trace failed: internal error: its thread stopped (please report this bug)	فشلت عملية "التتبع": خطأ داخلي، توقف خيط المعالجة الخاص بها (أبلغ عن هذا الخطأ)
 @msg	Image Trace failed: {e}	فشلت عملية "التتبع": {e}
 @msg	Image Trace finished, but its document was closed	اكتملت عملية "التتبع"، ولكن تم إغلاق المستند الخاص بها
 @msg	Image Trace finished, but its document was reverted: trace it again	اكتملت عملية "التتبع"، ولكن تمت استعادة المستند إلى حالته السابقة: أعد إجراء التتبع
@@ -5681,7 +5681,7 @@ swatch	[Registration]	[تسجيل]
 @msg	PrintJobOptions.artboardRange: {e}	PrintJobOptions.artboardRange: {e}
 @msg	PrintOptions.printerName names no installed printer: {name}	الاسم المحدد في PrintOptions.printerName لا يطابق أي طابعة مثبتة: {name}
 @msg	PrintPaperOptions.width and height apply only to custom paper, not {name}	ينطبق الخياران PrintPaperOptions.width وPrintPaperOptions.height على أحجام الورق المخصصة فقط، ولا ينطبقان على {name}
-@msg	Printing from scripts is not available here: the script's print jobs were not sent	الطباعة عبر البرمجيات النصية غير متاحة هنا: لم يتم إرسال مهام الطباعة الخاصة بالبرمجية النصية
+@msg	Printing from scripts is not available here: the script's print jobs were not sent	الطباعة عبر البرمجيات النصية غير متاحة هنا: لم يتم إرسال مهام الطباعة الخاصة بالبرنامج النصي
 @msg	Printing to a printer is not available here: set jobOptions.file to print to a file	الطباعة باستخدام طابعة غير متاحة هنا: اضبط jobOptions.file للطباعة إلى ملف
 @msg	Promise must be called with new	يجب استدعاء Promise باستخدام الكلمة المفتاحية new
 @msg	Promise.prototype.finally was called on a value that is not an object	تم استدعاء Promise.prototype.finally على قيمة ليست كائناً
@@ -5850,12 +5850,12 @@ swatch	[Registration]	[تسجيل]
 @msg	The point type is aligned that way already	نوع النقطة مضبوط بالفعل على هذا النحو
 @msg	The preferences file is larger than 1 MB	ملف التفضيلات أكبر من 1 ميجابايت
 @msg	The preferences file is not valid UTF-8	ملف التفضيلات ليس بتنسيق UTF-8 صالح
-@msg	The printer {_1} is no longer installed: the script's print jobs were not sent	الطابعة {_1} لم تعد مثبتة؛ لذا لم يتم إرسال مهام الطباعة الخاصة بالبرمجية النصية
-@msg	The script changed after its warning opened: check the warning again	تغيرت البرمجية النصية بعد ظهور تحذير بشأنها؛ راجع التحذير مجددًا
-@msg	The script file access was already revoked	تم إلغاء صلاحية الوصول إلى ملف البرمجية النصية
-@msg	The script was stopped and its changes were undone	تم إيقاف البرمجية النصية والتراجع عن التغييرات التي أجرتها
-@msg	The script's print jobs were not sent	لم يتم إرسال مهام الطباعة الخاصة بالبرمجية النصية
-@msg	The scripts waiting to run were not run	لم يتم تنفيذ البرمجيات النصية التي كانت بانتظار التشغيل
+@msg	The printer {_1} is no longer installed: the script's print jobs were not sent	الطابعة {_1} لم تعد مثبتة؛ لذا لم يتم إرسال مهام الطباعة الخاصة بالبرنامج النصي
+@msg	The script changed after its warning opened: check the warning again	تغيرت البرنامج النصي بعد ظهور تحذير بشأنها؛ راجع التحذير مجددًا
+@msg	The script file access was already revoked	تم إلغاء صلاحية الوصول إلى ملف البرنامج النصي
+@msg	The script was stopped and its changes were undone	تم إيقاف البرنامج النصي والتراجع عن التغييرات التي أجرتها
+@msg	The script's print jobs were not sent	لم يتم إرسال مهام الطباعة الخاصة بالبرنامج النصي
+@msg	The scripts waiting to run were not run	لم يتم تنفيذ النصوص البرمجية التي كانت بانتظار التشغيل
 @msg	The selected art has no islands to bridge	العناصر المحددة لا تحتوي على أجزاء منفصلة يمكن ربطها
 @msg	The shape contains invalid coordinates	الشكل يحتوي على إحداثيات غير صالحة
 @msg	The shape is too complex for a 3D effect	الشكل معقد للغاية بحيث لا يمكن تطبيق تأثير ثلاثي الأبعاد عليه
@@ -6493,7 +6493,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`{_1}` is the name of an installed font	`{_1}` هو اسم لخط مثبت على النظام
 @msg	`{_1}` would be overwritten by the package: choose a different folder or name	`{_1}` سيتم استبداله (الكتابة فوقه) بواسطة الحزمة: اختر مجلد أو اسم مختلف
 @msg	`{_1}`: U+{_2} is a control character or past U+FFFF	`{_1}`: الرمز U+{_2} هو رمز تحكم أو يقع خارج نطاق U+FFFF
-@msg	`{_1}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{_1}`: مجموعة الرموز يمكن أن تحتوي على {CUSTOM_CHARS_MAX} رمزًا كحد أقصى
+@msg	`{_1}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{_1}`: مجموعة المحارف يمكن أن تحتوي على {CUSTOM_CHARS_MAX} رمزًا كحد أقصى
 @msg	`{_1}`: the document has no Kinsoku set named `{f}`	`{_1}`: لا يحتوي المستند على مجموعة "كينسوكو" تحمل الاسم `{f}`
 @msg	`{_1}`: {_2} is set in `{font}`, a composite font	`{_1}`: تم ضبط {_2} ضمن `{font}`، وهو خط مركب
 @msg	`{_1}`: {msg}	`{_1}`: {msg}
@@ -6512,7 +6512,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`{file}` has no swatches of its own	`{file}` لا يحتوي على عينات ألوان خاصة به
 @msg	`{file}` is over {_1} MB	`{file}` يتجاوز {_1} ميجابايت
 @msg	`{file}` isn't a Kasheeda document, a PDF or a PDF-compatible .ai file	`{file}` ليس مستنداً من نوع كشيدة، أو ملف PDF، أو ملف .ai متوافقاً مع PDF
-@msg	`{font}`: `{name}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{font}`: `{name}`: مجموعة الرموز يمكن أن تحتوي على {CUSTOM_CHARS_MAX} رمزاً كحد أقصى
+@msg	`{font}`: `{name}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{font}`: `{name}`: مجموعة المحارف يمكن أن تحتوي على {CUSTOM_CHARS_MAX} محرفًا كحد أقصى
 @msg	`{font}`: `{name}`: characters must be a string	`{font}`: `{name}`: يجب أن تكون الرموز سلسلة نصية
 @msg	`{font}`: `{name}`: {e}	`{font}`: `{name}`: {e}
 @msg	`{font}`: each character set must be {{name, characters, font…}}	`{font}`: يجب أن تكون كل مجموعة رموز {{name, characters, font…}}
@@ -6675,7 +6675,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`{name}`: Minimum must not exceed Desired, nor Desired Maximum	`{name}`: يجب ألا تتجاوز القيمة الدنيا القيمة المطلوبة أو الحد الأقصى المطلوب
 @msg	`{name}`: U+{code} is a control character or past U+FFFF	`{name}`: الرمز U+{code} هو رمز تحكم أو يقع خارج نطاق U+FFFF
 @msg	`{name}`: U+{code} is listed twice	`{name}`: الرمز U+{code} مذكور مرتين
-@msg	`{name}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{name}`: يمكن لمجموعة الرموز أن تحتوي على ما لا يزيد عن {CUSTOM_CHARS_MAX} رمزاً
+@msg	`{name}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{name}`: يمكن لمجموعة المحارف أن تحتوي على ما لا يزيد عن {CUSTOM_CHARS_MAX} رمزاً
 @msg	`{name}`: a composite font keeps at most {CUSTOM_SETS_MAX} character sets	`{name}`: يمكن للخط المركب أن يحتوي على ما لا يزيد عن {CUSTOM_SETS_MAX} مجموعة رموز
 @msg	`{name}`: custom must be a list of character sets	`{name}`: يجب أن تكون القيمة المخصصة قائمةً من مجموعات الرموز
 @msg	`{name}`: from must be text	`{name}`: يجب أن تكون القيمة المحددة في "from" نصاً
@@ -7109,7 +7109,7 @@ swatch	[Registration]	[تسجيل]
 @msg	artboard must be a 0-based index	يجب أن يكون artboard فهرساً يبدأ من 0
 @msg	artboard name `{shown}` is used twice	تم تكرار اسم `{shown}` لـ artboard
 @msg	artboard {0} does not exist	مساحة العمل المسماة {0} غير موجودة
-@msg	artboard {i} doesn't print	مساحة العمل المسماة {i} غير قابلة للطباعة
+@msg	artboard {i} doesn't print	مساحة العمل {i} غير قابلة للطباعة
 @msg	artboardLayout must be a DocumentArtboardLayout value	يجب أن تكون قيمة artboardLayout إحدى قيم DocumentArtboardLayout
 @msg	artboardLayout must be {{layout?, columns?, rows?, spacing?, rightToLeft?}}	يجب أن يكون artboardLayout من النوع {{layout?, columns?, rows?, spacing?, rightToLeft?}}
 @msg	artboardLayout.columns must be a whole number from 1 to {MAX_ARTBOARDS}	يجب أن تكون قيمة artboardLayout.columns عدداً صحيحاً يتراوح بين 1 و {MAX_ARTBOARDS}
@@ -8445,7 +8445,7 @@ swatch	[Registration]	[تسجيل]
 @msg	nothing to mark: the selection is too small for corner marks	لا يوجد شيء لوضع علامات عليه: العنصر المحدد صغير جداً لإضافة علامات الزوايا
 @msg	nothing to preview	لا يوجد شيء للمعاينة
 @msg	nothing to print	لا يوجد شيء للطباعة
-@msg	nothing to print: every artboard picked is blank	لا يوجد شيء للطباعة: كل مساحات العمل المختارة فارغة
+@msg	nothing to print: every artboard picked is blank	لا يوجد شيء للطباعة: كل مساحة عمل مختارة فارغة
 @msg	nothing to print: the document has no art that prints	لا يوجد شيء للطباعة: المستند لا يحتوي على عناصر قابلة للطباعة
 @msg	nothing to redo	لا يوجد شيء لإعادة تنفيذه
 @msg	nothing to repeat	لا يوجد شيء لتكراره
@@ -9582,11 +9582,11 @@ swatch	[Registration]	[تسجيل]
 @msg	the window has not drawn a frame	لم يتم رسم إطار للنافذة
 @msg	the window launch identity was already selected	تم بالفعل تحديد هوية تشغيل النافذة
 @msg	the wireframe has more than {MAX_WIRE_EDGES} edges	يحتوي الهيكل السلكي على أكثر من {MAX_WIRE_EDGES} حافة
-@msg	the written PDF has no catalog	ملف PDF المُنشأ لا يحتوي على فهرس
+@msg	the written PDF has no catalog	ملف PDF المُنشأ لا يحتوي على الكتالوج
 @msg	the written PDF has no cross-reference table	ملف PDF المُنشأ لا يحتوي على جدول إحالات مرجعية
 @msg	the written PDF's metadata can't be edited	لا يمكن تعديل البيانات الوصفية لملف PDF المُنشأ
 @msg	the {_1} file holds no records	الملف {_1} لا يحتوي على أي سجلات
-@msg	the {_1} header is damaged	رأس الملف {_1} تالف
+@msg	the {_1} header is damaged	ترويسة الملف {_1} تالفة
 @msg	the {_1} plate can't be read: {e}	لا يمكن قراءة اللوح {_1}: {e}
 @msg	the {_1} plate lies outside the file	اللوح {_1} يقع خارج نطاق الملف
 @msg	the {_1} slider has no field `{field}`	عنصر التحكم {_1} لا يحتوي على الحقل `{field}`
@@ -9598,7 +9598,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the {tool} tool has no options	الأداة {tool} لا تحتوي على خيارات
 @msg	the {what} is too long	العنصر {what} طويل جداً
 @msg	there are no colour swatches to draw	لا توجد عينات ألوان لرسمها
-@msg	there are no objects to release	لا توجد كائنات يمكن تحريرها أو فصلها
+@msg	there are no objects to release	لا توجد كائنات لإلغائها
 @msg	there are no printer settings to open here	لا توجد إعدادات طابعة يمكن فتحها هنا
 @msg	there is already a design named `{name}`	يوجد بالفعل تصميم يحمل الاسم `{name}`
 @msg	there is already a design named `{to}`	يوجد بالفعل تصميم يحمل الاسم `{to}`
@@ -9628,13 +9628,13 @@ swatch	[Registration]	[تسجيل]
 @msg	this file was saved without PDF compatibility, and its editing data can't be read ({why})	حُفظ هذا الملف دون توافق مع صيغة PDF، ولا يمكن قراءة بيانات التحرير ({why})
 @msg	this format holds one artboard: export several as PDF or with document.exportForScreens	يحتوي هذا التنسيق على مساحة عمل واحدة فقط؛ لتصدير عدة مساحات عمل، استخدم خيار التصدير بصيغة PDF أو الدالة document.exportForScreens
 @msg	this function's script run has ended	انتهى تنفيذ البرنامج النصي لهذه الدالة
-@msg	this host takes no effects here	لا يعمل هذا المضيف في هذا السياق
+@msg	this host takes no effects here	هذا المضيف لا يقبل تأثيرات هنا
 @msg	this is a DWG drawing, which can't be read: save it from the CAD app as a DXF and open that	هذا ملف رسم بصيغة DWG ولا يمكن قراءته؛ احفظه من برنامج CAD بصيغة DXF ثم فتحه
 @msg	this is a PostScript file (an .ai saved in an older format or without PDF compatibility, or an EPS file), not a PDF: File › Open and File › Place read it as EPS	هذا ملف PostScript (ملف .ai محفوظ بتنسيق قديم أو بدون توافقية PDF، أو ملف EPS) وليس ملف PDF؛ يمكن فتحه أو إدراجه عبر القائمة "ملف" كملف EPS
 @msg	this is a compiled script, which cannot be run; use its source text	هذا برنامج نصي مُجمَّع ولا يمكن تشغيله؛ استخدم النص المصدري الخاص به
 @msg	this is not a CharacterStyles	هذا ليس كائن "أنماط أحرف"
 @msg	this is not a DocumentPreset	هذا ليس كائن "قوالب جاهزة للمستند"
-@msg	this is not a Layer	هذا ليس "طبقة"
+@msg	this is not a Layer	هذا ليس "طبقةً"
 @msg	this is not a PathItem	هذا ليس "عنصر مسار"
 @msg	this is not a PathPoint	هذا ليس "نقطة مسار"
 @msg	this is not a PathPoints	هذا ليس مجموعة "نقاط مسار"
@@ -9642,7 +9642,7 @@ swatch	[Registration]	[تسجيل]
 @msg	this is not a PluginItem	هذا ليس "عنصر إضافة برمجية"
 @msg	this is not a PostScript file	هذا ليس ملف PostScript
 @msg	this is not a Preferences object	هذا ليس كائن "تفضيلات"
-@msg	this is not a Printer	هذا ليس "طابعة"
+@msg	this is not a Printer	هذا ليس "طابعةً"
 @msg	this is not a Story	هذا ليس "نصًا متسلسلاً"
 @msg	this is not a Tag	هذا ليس "وسمًا"
 @msg	this is not a Tags collection	هذا ليس مجموعة "وسوم"
@@ -9694,7 +9694,7 @@ swatch	[Registration]	[تسجيل]
 @msg	tolerance must be 0 or more	يجب أن تكون قيمة التسامح 0 أو أكثر
 @msg	tolerance must be a number from 0 to 0.05	يجب أن تكون قيمة التسامح رقماً يتراوح بين 0 و0.05
 @msg	too large for a zip archive: package to a folder	حجم كبير جداً بالنسبة لأرشيف مضغوط: ضعه في مجلد بدلاً من ذلك
-@msg	too many Shaper edits	عدد كبير جداً تعديلات أداة التشكيل
+@msg	too many Shaper edits	عدد كبير جدًا من تعديلات أداة التشكيل
 @msg	too many `points` (at most 100000)	عدد كبير جداً من `points` (الحد الأقصى 100000)
 @msg	too many anchor points (limit {MAX_ANCHORS})	عدد كبير جداً من العقد (الحد الأقصى {MAX_ANCHORS})
 @msg	too many arguments	عدد كبير جداً من الوسائط
@@ -9721,8 +9721,8 @@ swatch	[Registration]	[تسجيل]
 @msg	tracking must be from -1000 to 10000	يجب أن تتراوح قيمة تباعد الأحرف بين -1000 و10000
 @msg	transparencyDither must be {IDS}, not {v}	يجب أن تكون قيمة transparencyDither هي {IDS}، وليس {v}
 @msg	transparencyDitherAmount must be a whole number from 0 to 100, not {v}	يجب أن تكون قيمة transparencyDitherAmount عدداً صحيحاً يتراوح بين 0 و100، وليس {v}
-@msg	transparentImages {v}: "flatten" (the default) or "omit"	صور شفافة {v}: "دمج" -وهو الخيار الافتراضي- أو "استبعاد"
-@msg	trim keeps the image's pixels as they are: leave out ppi	قص: يُبقي على وحدات بكسل الصورة كما هي؛ مع استبعاد بيانات الـ ppi
+@msg	transparentImages {v}: "flatten" (the default) or "omit"	صور شفافة {v}: "تسوية" -وهو الخيار الافتراضي- أو "استبعاد"
+@msg	trim keeps the image's pixels as they are: leave out ppi	القص: يبقي وحدات بكسل الصورة كما هي؛ مع استبعاد بيانات ppi
 @msg	true or false	صواب أو خطأ
 @msg	truncated	مبتور
 @msg	turn on Use Monitor Profile for Canvas first	يجب أولاً تفعيل خيار "استخدام ملف تعريف الشاشة للوحة الرسم"
