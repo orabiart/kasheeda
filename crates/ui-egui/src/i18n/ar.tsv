@@ -4757,7 +4757,7 @@ anchor	Points:	النقاط:
 	Reset Actions	صفّر الإجراءات
 	Reset Bar Actions	صفّر إجراءات الشريط
 	Reset Bar Position	صفّر موضع الشريط
-	Reset Horizontal Scale	صفّر القياس الأفقي
+	Reset Horizontal Scale	صفّر التحجيم الأفقي
 	Reset Keyboard Shortcuts	صفّر اختصارات لوحة المفاتيح
 	Reset Learn Progress	صفّر تقدّم التعلّم
 	Reset Profile	صفّر ملف التعريف
@@ -4768,18 +4768,18 @@ anchor	Points:	النقاط:
 	Reset Tracking and Kerning	صفّر تباعد الأحرف وتقنين الأزواج
 	Reshape	أعد التشكيل
 	Reshape Segment	أعد تشكيل المقطع
-	Reshape Spine Segment	أعد تشكيل مقطع العمود الفقري
+	Reshape Spine Segment	أعد تشكيل مقطع المحور
 	Reshape Tool	أداة إعادة التشكيل
 	Reshape Type Area	أعد تشكيل منطقة النص
 	Reshape Type Path	أعد تشكيل مسار النص
 	Restore Recovered Documents	استعد المستندات المستعادة
 	Reticulation…	شبكية…
 	Retract Handles…	اسحب المقابض…
-	Retry Plug-in	أعد محاولة الإضافة
+	Retry Plug-in	أعد محاولة المكون الإضافي
 	Retype Preview	معاينة إعادة الكتابة
 	Reverse Direction	اعكس الاتجاه
 	Revoke Script File Permissions	اسحب أذونات ملفات البرامج النصية
-	Revolve (Classic)…	تدوير (كلاسيكي)…
+	Revolve (Classic)…	تدوير محوري (كلاسيكي)…
 	Rise…	ارتفاع…
 	Role Swatches…	عينات الدور…
 	Rotate (Classic)…	تدوير (كلاسيكي)…
@@ -4793,7 +4793,7 @@ anchor	Points:	النقاط:
 	Rounded Rectangle…	مستطيل مستدير…
 	Ruby…	ياقوتي…
 	Ruler Origin	أصل المسطرة
-	Run Plug-in	شغّل الإضافة
+	Run Plug-in	شغّل المكون الإضافي
 	Run Startup Scripts	شغّل برامج البدء النصية
 	Russian	الروسية
 	SVG Filter	مرشّح SVG
@@ -4817,7 +4817,7 @@ anchor	Points:	النقاط:
 	Save Save for Web Preset	احفظ قالب الحفظ للويب الجاهز
 	Save Summary…	احفظ الملخّص…
 	Save Symbol Library…	احفظ مكتبة الرموز…
-	Save Theme	احفظ السمة
+	Save Theme	احفظ النسق
 	Save Transparency Flattener Preset	احفظ قالب تسوية الشفافية الجاهز
 	Save for Web	احفظ للويب
 	Save for Web Presets	قوالب الحفظ للويب الجاهزة
@@ -4826,7 +4826,7 @@ anchor	Points:	النقاط:
 	Saved Proof Setups	إعدادات المعاينة المحفوظة
 	Saved Views	العروض المحفوظة
 	Scale Cursor Proportional to UI	قياس المؤشر بما يتناسب مع الواجهة
-	Scale Tool	تغيير الحجم
+	Scale Tool	أداة التحجيم
 	Scallop Tool	أداة التسنين
 	Scatter Graph Tool	أداة رسم بياني مبعثر
 	Scatter Shapes	أشكال مبعثرة
@@ -4834,7 +4834,7 @@ anchor	Points:	النقاط:
 	Scratch Disks	أقراص العمل المؤقت
 	Scribble…	خربشة…
 	Scroll Sideways with Cmd/Ctrl + Wheel	تمرير جانبي بـ Cmd/Ctrl + العجلة
-	Scrub Numeric Fields by Dragging	امسح الحقول الرقمية بالسحب
+	Scrub Numeric Fields by Dragging	مرّر الحقول الرقمية بالسحب
 	Secondary	ثانوي
 	Select All Instances	حدّد كل النسخ
 	Select All Unused	حدّد كل غير المستخدم
@@ -4843,7 +4843,7 @@ anchor	Points:	النقاط:
 	Select Art	حدّد العمل الفني
 	Select Data Set	حدّد مجموعة البيانات
 	Select Embedded	حدّد المضمّن
-	Select Freeform Point	حدّد النقطة الحرة
+	Select Freeform Point	حدّد علامة التدرج
 	Select Gradient Stop	حدّد نقطة التدرج
 	Select Guides	حدّد الخطوط الإرشادية
 	Select Last Selection Tool	حدّد أداة التحديد الأخيرة
@@ -5641,7 +5641,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Only linear dimensions are horizontal or vertical	الأبعاد الخطية فقط هي التي تكون أفقية أو رأسية
 @msg	Only the fill, stroke, opacity and blend of a path, compound path or type selected in a symbol instance can change	لا يمكن تغيير سوى خصائص التعبئة أو الحد أو العتامة أو الدمج للمسارات أو المسارات المركبة أو النصوص المحددة داخل نسخة من رمز
 @msg	Only the person at the keyboard can allow a script's file access	لا يمكن السماح للنص البرمجي بالوصول إلى الملفات إلا من خلال الشخص الموجود أمام لوحة المفاتيح
-@msg	Only the person at the keyboard can approve installing a plug-in	لا يمكن الموافقة على تثبيت إضافة إلا من خلال الشخص الموجود أمام لوحة المفاتيح
+@msg	Only the person at the keyboard can approve installing a plug-in	لا يمكن الموافقة على تثبيت مكون إضافي إلا من خلال الشخص الموجود أمام لوحة المفاتيح
 @msg	Only the person at the keyboard can print a script's print jobs	لا يمكن تنفيذ مهام الطباعة الخاصة بنص برمجي إلا من خلال الشخص الموجود أمام لوحة المفاتيح
 @msg	Only the person at the keyboard can turn off the external script warning	لا يمكن إيقاف تشغيل تحذير النصوص البرمجية الخارجية إلا من خلال الشخص الموجود أمام لوحة المفاتيح
 @msg	Open a document before drawing a graph	افتح مستنداً قبل رسم مخطط بياني
@@ -6151,7 +6151,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`ids` names an object twice	`ids` يشير إلى كائن ما مرتين
 @msg	`ids` takes at most {MAX_INSPECT_IDS} ids	`ids` يقبل بحد أقصى {MAX_INSPECT_IDS} من المُعرِّفات
 @msg	`imageMap` must be none, rectangle or polygon	يجب أن تكون قيمة `imageMap` أحد القيم: none أو rectangle أو polygon
-@msg	`importer` must be a plug-in format id (see document.formats)	يجب أن تكون قيمة `importer` مُعرِّف تنسيق إضافة برمجية (راجع document.formats)
+@msg	`importer` must be a plug-in format id (see document.formats)	يجب أن تكون قيمة `importer` مُعرِّف تنسيق مكون إضافي برمجية (راجع document.formats)
 @msg	`includeArtboardFill` must be true or false	يجب أن تكون قيمة `includeArtboardFill` قيمة منطقية (true أو false)
 @msg	`includeSubdirs` must be true or false	يجب أن تكون قيمة `includeSubdirs` قيمة منطقية (true أو false)
 @msg	`independent` and `symmetric` cannot both be true	`independent` و`symmetric` لا يمكن أن تكونا كلتاهما صحيحتين في آنٍ واحد
@@ -6482,9 +6482,9 @@ swatch	[Registration]	[تسجيل]
 @msg	`{_1}` has pattern swatches, which a .vcswatches file can't hold	`{_1}` يحتوي على نماذج، وهو ما لا يمكن لملف .vcswatches احتواؤه
 @msg	`{_1}` is a generator: draw its art with plugin.generate {{"id": "{_2}"}}	`{_1}` هو مُنشئ: ارسم عناصره باستخدام الأمر plugin.generate {{"id": "{_2}"}}
 @msg	`{_1}` is a live effect: apply it with effect.apply {{"effect": "{_2}"}}	`{_1}` هو تأثير حي: طبّقه باستخدام الأمر effect.apply {{"effect": "{_2}"}}
-@msg	`{_1}` is a plug-in of kind `{_2}`, not a generator	`{_1}` هو إضافة من النوع `{_2}`، وليس مولدًا
-@msg	`{_1}` is a plug-in of kind `{_2}`, not an exporter	`{_1}` هو إضافة من النوع `{_2}`، وليس أداة تصدير
-@msg	`{_1}` is a plug-in of kind `{_2}`, not an importer	`{_1}` هو إضافة من النوع `{_2}`، وليس أداة استيراد
+@msg	`{_1}` is a plug-in of kind `{_2}`, not a generator	`{_1}` هو مكون إضافي من النوع `{_2}`، وليس مولدًا
+@msg	`{_1}` is a plug-in of kind `{_2}`, not an exporter	`{_1}` هو مكون إضافي من النوع `{_2}`، وليس أداة تصدير
+@msg	`{_1}` is a plug-in of kind `{_2}`, not an importer	`{_1}` هو مكون إضافي من النوع `{_2}`، وليس أداة استيراد
 @msg	`{_1}` is an exporter: export with document.export {{"format": "{_2}"}}	`{_1}` هو أداة تصدير: يتم التصدير باستخدام الأمر document.export {{"format": "{_2}"}}
 @msg	`{_1}` is an importer: open a file with document.open {{"importer": "{_2}"}}	`{_1}` هو أداة استيراد: يتم فتح ملف باستخدام الأمر document.open {{"importer": "{_2}"}}
 @msg	`{_1}` is built in and always listed	`{_1}` مدمج ويظهر دائمًا في القائمة
@@ -8209,9 +8209,9 @@ swatch	[Registration]	[تسجيل]
 @msg	no perspective grid preset named `{b}` (see perspective.presets.list)	لا يوجد قالب جاهز لشبكة المنظور يحمل الاسم `{b}` (راجع perspective.presets.list)
 @msg	no perspective grid preset named `{name}`	لا يوجد قالب جاهز لشبكة المنظور يحمل الاسم `{name}`
 @msg	no perspective grid preset named `{n}`	لا يوجد قالب جاهز لشبكة المنظور يحمل الاسم `{n}`
-@msg	no plug-in effect is deferred	لا يوجد تأثير إضافة برمجية مؤجل التنفيذ
-@msg	no plug-in filter to repeat: run one from Object › Plug-ins first	لا يوجد مرشح إضافة برمجية لتكراره: شغّل أحدها أولاً من القائمة: كائن > إضافات برمجية
-@msg	no plug-in {0} is installed	لا توجد إضافة برمجية {0} تم التثبيت
+@msg	no plug-in effect is deferred	لا يوجد تأثير المكون الإضافي مؤجل التنفيذ
+@msg	no plug-in filter to repeat: run one from Object › Plug-ins first	لا يوجد مرشح المكون الإضافي لتكراره: شغّل أحدها أولاً من القائمة: كائن > إضافات برمجية
+@msg	no plug-in {0} is installed	لا يوجد مكون إضافي {0} تم التثبيت
 @msg	no plug-in {id} is installed	لم يتم تثبيت المكون الإضافي {id}
 @msg	no point selected (give `index`)	لم يتم تحديد أي نقطة (مرّر `index`)
 @msg	no point {i} (the gradient has {_1})	لا توجد نقطة {i} (يحتوي التدرج على {_1})
