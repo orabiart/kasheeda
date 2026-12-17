@@ -1907,7 +1907,7 @@
 	Link the mask	اربط القناع
 	Make Mask	اصنع قناعًا
 	Make Opacity Mask	اصنع قناع عتامة
-	Opacity & Mask Define Knockout Shape	العتامة والقناع يحددان شكل التفريغ
+	Opacity & Mask Define Knockout Shape	العتامة والقناع يحددان شكل الإقصاء
 	Opacity mask thumbnails	مصغرات قناع العتامة
 	Release Opacity Mask	إلغاء قناع العتامة
 	Select the art (and, on top of it, the mask object)	حدد العمل الفني (ومعه كائن القناع فوقه)
@@ -4498,7 +4498,7 @@ anchor	Points:	النقاط:
 	Move Plane	انقل المستوى
 	Move Rows	انقل الصفوف
 	Move Slices	انقل الشرائح
-	Move Spine Point	انقل نقطة العمود الفقري
+	Move Spine Point	انقل نقطة المحور
 	Move Swatch	انقل العينة
 	Move Type Path Handle	انقل مقبض مسار النص
 	Move in Perspective	انقل في المنظور
@@ -4530,8 +4530,8 @@ anchor	Points:	النقاط:
 	New Without Dialog	جديد دون مربع حوار
 	Next Document	المستند التالي
 	Next Tutorial	الدرس التالي
-	No filter plug-ins installed	لا توجد إضافات مرشّحات مثبّتة
-	No importer plug-ins installed	لا توجد إضافات استيراد مثبّتة
+	No filter plug-ins installed	لا توجد مكونات إضافية للمرشحات مثبتة
+	No importer plug-ins installed	لا توجد مكونات إضافية للاستيراد مثبتة
 	Norwegian	النرويجية
 	Note Paper…	ورق ملاحظات…
 	Nudge	إزاحة دقيقة
@@ -4578,7 +4578,7 @@ anchor	Points:	النقاط:
 	PDF Text	نص PDF
 	PSD Info	معلومات PSD
 	Page Isolated Blending	دمج معزول للصفحة
-	Page Knockout Group	مجموعة إخراج الصفحة
+	Page Knockout Group	مجموعة إقصاء الصفحة
 	Paint	رسم
 	Paint Daubs…	لطخات طلاء…
 	Paintbrush	فرشاة الطلاء
@@ -4589,7 +4589,7 @@ anchor	Points:	النقاط:
 	Panels	اللوحات
 	Panels Except Tools and Control	اللوحات عدا الأدوات والتحكم
 	Paper Cutouts	قصاصات ورق
-	Parametric Shape Tool	أداة الشكل الوسيطي
+	Parametric Shape Tool	أداة الشكل البارامتري
 	Parse Color	تحليل اللون
 	Paste Offset	إزاحة اللصق
 	Patchwork…	ترقيع…
@@ -4615,10 +4615,10 @@ anchor	Points:	النقاط:
 	Plastic Wrap…	غلاف بلاستيكي…
 	Play Action	شغّل الإجراء
 	Playback Options	خيارات التشغيل
-	Plug-in Info	معلومات الإضافة
-	Plug-in Instruction Budget	ميزانية تعليمات الإضافة
+	Plug-in Info	معلومات المكون الإضافي
+	Plug-in Instruction Budget	ميزانية تعليمات المكون الإضافي
 	Plug-ins & Scratch Disks	المكونات الإضافية وأقراص العمل المؤقت
-	Plug-in…	إضافة…
+	Plug-in…	مكون إضافي…
 	Pointillize…	تنقيط…
 	Polar Grid Tool	أداة الشبكة القطبية
 	Polish	صقل
@@ -4647,9 +4647,9 @@ anchor	Points:	النقاط:
 	Pucker & Bloat…	تجعيد وانتفاخ…
 	Pucker Tool	أداة التجعيد
 	Punjabi	البنجابية
-	Puppet Warp	التواء الدمية
-	Puppet Warp Pins	دبابيس التواء الدمية
-	Puppet Warp Tool	أداة التواء الدمية
+	Puppet Warp	تحوير الدمية
+	Puppet Warp Pins	دبابيس تحوير الدمية
+	Puppet Warp Tool	أداة تحوير الدمية
 	Quick Pen Tool	أداة القلم السريع
 	Quit Kasheeda	اخرج من كشيدة
 	RGB Images	صور RGB
@@ -4683,7 +4683,7 @@ anchor	Points:	النقاط:
 	Remove Guide	أزل خط الإرشاد
 	Remove JavaScript File	أزل ملف JavaScript
 	Remove Language Pack	أزل حزمة اللغة
-	Remove Plug-in	أزل الإضافة
+	Remove Plug-in	أزل المكون الإضافي
 	Remove from Selection	أزل من التحديد
 	Remove from Shaper Group	أزل من مجموعة التشكيل
 	Rename Action	أعد تسمية الإجراء
@@ -5623,7 +5623,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Not found	غير موجود
 @msg	Nothing to split at the cursor	لا يوجد شيء يمكن تقسيمه عند موقع المؤشر
 @msg	Number.prototype.{name} was called on a value that is not a number	تم استدعاء Number.prototype.{name} على قيمة ليست رقماً
-@msg	OK was not filed	OK لم يُدرج
+@msg	OK was not filed	لم يُسجَّل ضغط OK
 @msg	OKLCH needs sRGB as the working RGB space	OKLCH يتطلب استخدام sRGB كنطاق لوني للعمل
 @msg	Object.create's prototype must be an object or null	يجب أن يكون النموذج الأولي في Object.create كائناً أو قيمة فارغة
 @msg	Object.preventExtensions: the proxy did not stop being extensible	Object.preventExtensions: لم يتوقف الكائن الوكيل عن كونه قابلاً للتوسع
@@ -6117,7 +6117,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`gap` must be from 0 to 6 pt	`gap` يجب أن تتراوح قيمته بين 0 و 6 نقاط
 @msg	`gid` must be a glyph id, not {v}	يجب أن تكون قيمة `gid` مُعرِّفاً لرمز، وليس {v}
 @msg	`globalAdjust` must be an object	يجب أن تكون قيمة `globalAdjust` كائناً
-@msg	`glyphAlternate` belongs to one character, not to a character style (text.setGlyphAlternate sets it)	`glyphAlternate` يخص حرفاً واحداً، وليس نمط حرف - (يتم تعيينه بواسطة text.setGlyphAlternate)
+@msg	`glyphAlternate` belongs to one character, not to a character style (text.setGlyphAlternate sets it)	`glyphAlternate` يخص محرفًا واحدًا، وليس نمط محرف - (يتم تعيينه بواسطة text.setGlyphAlternate)
 @msg	`glyphAlternate` takes only null, which takes a glyph choice away (text.setGlyphAlternate makes one)	`glyphAlternate` يقبل القيمة null فقط، مما يؤدي إلى إزالة خيار رمز - (بينما تقوم text.setGlyphAlternate بإنشاء خيار)
 @msg	`glyphForm` must be one of {_1}	يجب أن تكون قيمة `glyphForm` واحداً من {_1}
 @msg	`gradient` must be an object	يجب أن تكون قيمة `gradient` كائناً
@@ -6820,7 +6820,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a layer's form can't be read	تعذّر قراءة شكل الطبقة
 @msg	a layer's form has no box	شكل الطبقة لا يحتوي على صندوق
 @msg	a layer's form has no dictionary	شكل الطبقة لا يحتوي على قاموس
-@msg	a legend draws at most {MAX_CHIPS} swatches	يمكن لعنصر التوضيح عرض ما يصل إلى {MAX_CHIPS} من نماذج الألوان
+@msg	a legend draws at most {MAX_CHIPS} swatches	يمكن للمفتاح عرض ما يصل إلى {MAX_CHIPS} من نماذج الألوان
 @msg	a line can't run from a point to itself	لا يمكن رسم خط من نقطة إلى نفسها
 @msg	a line needs at least two points	يتطلب الخط نقطتين على الأقل
 @msg	a linked JavaScript file is outside the read roots	يقع ملف JavaScript المرتبط خارج نطاق جذور القراءة
@@ -7468,7 +7468,7 @@ swatch	[Registration]	[تسجيل]
 @msg	ellipse with inscribed true is not available yet	خيار "inscribed" للشكل البيضاوي غير متاح حالياً
 @msg	embedded must be true or false	يجب أن تكون قيمة embedded إما true أو false
 @msg	embeddedFonts must be true or false	يجب أن تكون قيمة embeddedFonts إما true أو false
-@msg	empty brush stroke	ضربة فرشاة فارغة
+@msg	empty brush stroke	حد فرشاة فارغ
 @msg	empty cutter	أداة قص فارغة
 @msg	empty header in column {_1}	رأس عمود فارغ في العمود {_1}
 @msg	empty path	مسار فارغ
@@ -7827,8 +7827,8 @@ swatch	[Registration]	[تسجيل]
 @msg	kind must be 1, 2 or 3, or give a preset `name` (see perspective.presets.list)	يجب أن تكون القيمة 1 أو 2 أو 3، أو حدد اسم قالب جاهز `name` (راجع perspective.presets.list)
 @msg	kind must be a VariableKind value	يجب أن تكون القيمة من نوع VariableKind
 @msg	kind must be graphic, fillColor, strokeColor, fillGradient, strokeGradient, fillPattern, strokePattern, charStyle or paraStyle	يجب أن تكون القيمة واحدة من: graphic، أو fillColor، أو strokeColor، أو fillGradient، أو strokeGradient، أو fillPattern، أو strokePattern، أو charStyle، أو paraStyle
-@msg	knockout groups with too many overlapping translucent elements are written as PDF knockout groups: their translucent elements knock out what they cover fully	مجموعات التفريغ التي تحتوي على عدد كبير جداً من العناصر شبه الشفافة المتداخلة تُكتب بصيغة مجموعات تفريغ PDF: حيث تقوم عناصرها شبه الشفافة بتفريغ (إخفاء) كل ما تغطيه بالكامل
-@msg	knockout must be "on", "off", "neutral" or a bool, not {v}	يجب أن تكون قيمة التفريغ واحدة من: "on" أو "off" أو "neutral" أو قيمة منطقية، وليست {v}
+@msg	knockout groups with too many overlapping translucent elements are written as PDF knockout groups: their translucent elements knock out what they cover fully	مجموعات الإقصاء التي تحتوي على عدد كبير جداً من العناصر شبه الشفافة المتداخلة تُكتب بصيغة مجموعات تفريغ PDF: حيث تقوم عناصرها شبه الشفافة بتفريغ (إخفاء) كل ما تغطيه بالكامل
+@msg	knockout must be "on", "off", "neutral" or a bool, not {v}	يجب أن تكون قيمة الإقصاء واحدة من: "on" أو "off" أو "neutral" أو قيمة منطقية، وليست {v}
 @msg	label must be a string (got {v})	يجب أن تكون التسمية سلسلة نصية (تم الحصول على {v})
 @msg	lang must be one of {_1}	يجب أن تكون قيمة lang واحدة من {_1}
 @msg	larger than 256 MB	أكبر من 256 ميجابايت
