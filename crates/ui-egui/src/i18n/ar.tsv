@@ -1612,7 +1612,7 @@
 	Limited	محدود
 	Low Color	ألوان قليلة
 	Outlines with Source Image	المسارات مع الصورة الأصلية
-	Paths: {paths}    Anchors: {anchors}    Colors: {colors}	المسارات: {paths}    المراسي: {anchors}    الألوان: {colors}
+	Paths: {paths}    Anchors: {anchors}    Colors: {colors}	المسارات: {paths}    العقد: {anchors}    الألوان: {colors}
 	Press and hold to view the source image	اضغط باستمرار لعرض الصورة الأصلية
 	Reset to Default	أعد إلى الافتراضي
 	Select an image to trace	حدد صورة لتتبعها
@@ -1658,7 +1658,7 @@
 	Short hands-on tutorials for the essential tools, grouped by skill. Choose a skill to see its tutorials.	دروس عملية قصيرة للأدوات الأساسية، مجمّعة حسب المهارة. اختر مهارة لعرض دروسها.
 	Show where this tool is	أظهر مكان هذه الأداة
 	Skills	المهارات
-	View more	عرض المزيد
+	View more	اعرض المزيد
 	You finished the last tutorial in this skill.	أنهيت آخر درس في هذه المهارة.
 	Locate Library…	حدّد موقع المكتبة…
 	Missing: {path}	مفقود: {path}
@@ -1721,7 +1721,7 @@
 	Pathfinders:	عمليات الأشكال:
 	Select two or more objects, or a group	حدد كائنين أو أكثر، أو مجموعة
 	Shape Modes:	أنماط الأشكال:
-	Trap…	المصيدة…
+	Trap…	التراكب…
 	Brick Offset:	إزاحة الطوب:
 	Copies:	النسخ:
 	Dim Copies to:	عتّم النسخ إلى:
@@ -1777,19 +1777,19 @@
 	Select outlined text, then Find Matching Fonts.	حدد نصًا محوّلًا إلى مسارات، ثم «ابحث عن خطوط مطابقة».
 	Shapes past the first 2,048, or more than 16 groups deep, were not compared.	الأشكال بعد أول 2,048، أو الأعمق من 16 مجموعة، لم تُقارن.
 	Type your text to preview	اكتب نصك للمعاينة
-	Copy All	نسخ الكل
-	Copy Selected	نسخ المحدد
+	Copy All	انسخ الكل
+	Copy Selected	انسخ المحدد
 	Ended at a host limit	انتهى عند حد المضيف
 	Ended at a limit	انتهى عند حد
 	Ended by an internal fault	انتهى بخلل داخلي
 	Ended with an error	انتهى بخطأ
-	Out of fuel	نفد الرصيد
-	Script Console	طرفية النصوص البرمجية
+	Out of fuel	نفدت ميزانية التنفيذ
+	Script Console	وحدة تحكم النصوص البرمجية
 	Stopped	متوقف
 	slowest: {commands}	الأبطأ: {commands}
 	time unavailable	الوقت غير متاح
 	{dropped}, {cut}	{dropped}، {cut}
-	{ms} ms	{ms} م.ث
+	{ms} ms	{ms} مللي ثانية
 	{time}, {calls}	{time}، {calls}
 	Ask When Opening	اسأل عند الفتح
 	Ask When Pasting	اسأل عند اللصق
@@ -2114,23 +2114,23 @@
 	Open a document to mark its fold lines.	افتح مستندًا لتحديد خطوط طيه.
 	Open a document to preview its folded shape.	افتح مستندًا لمعاينة شكله مطويًا.
 	Add Points	أضف نقاطًا
-	Anchor Inspector	مفتش المراسي
+	Anchor Inspector	مفتش العقد
 	Anchors selected: {count}	مراسٍ محددة: {count}
 	Ask For Circle Radius	اسأل عن نصف قطر الدائرة
 	Auto-Update Default	حدّث الافتراضي تلقائيًا
 	Circle Center	مركز الدائرة
 	Circle Radii Lines	خطوط أنصاف أقطار الدائرة
 	Close Path:	أغلق المسار:
-	Direct-select anchor points to edit them.	حدد نقاط المراسي مباشرة لتحريرها.
+	Direct-select anchor points to edit them.	حدد نقاط العقد مباشرة لتحريرها.
 	Length	الطول
 	Mode	الوضع
-	Open a document to edit its anchor points.	افتح مستندًا لتحرير نقاط مراسيه.
+	Open a document to edit its anchor points.	افتح مستندًا لتحرير عقده.
 	Points per segment	النقاط لكل مقطع
 	Snap Tolerance	تفاوت الالتصاق
 	Snap When Smart Guides Are Off	التصق حتى مع إيقاف الخطوط الإرشادية الذكية
 	Tolerance	التفاوت
 	{tool} Options	خيارات {tool}
-	Apply to Selected Anchors	طبّق على المراسي المحددة
+	Apply to Selected Anchors	طبّق على العقد المحددة
 	Corners selected: {count}	أركان محددة: {count}
 	Set Corners…	اضبط الأركان…
 	Dash:	الشرطة:
@@ -3652,7 +3652,7 @@
 	Remove Line Breaks	أزل فواصل الأسطر
 	Remove Paragraph Breaks	أزل فواصل الفقرات
 	Replace Missing Fonts…	استبدل الخطوط المفقودة…
-	Simplify Anchors (Keep Shape)…	بسّط المراسي (مع الحفاظ على الشكل)…
+	Simplify Anchors (Keep Shape)…	بسّط العقد (مع الحفاظ على الشكل)…
 	Rejoin Path Pieces…	أعد وصل قطع المسار…
 	Deep Ungroup…	فك تجميع عميق…
 	Cut Line	خط قطع
@@ -3879,7 +3879,7 @@ anchor	Points:	النقاط:
 	Add Anchor (Pen)	أضف عقدة (القلم)
 	Add Anchor Point	أضف عقدة
 	Add Anchor Point Tool	أداة إضافة عقدة
-	Add Anchors…	أضف مراسي…
+	Add Anchors…	أضف عقد…
 	Add Bounding Circle	أضف دائرة محيطة
 	Add Bounding Rectangle	أضف مستطيلًا محيطًا
 	Add Effect	أضف تأثيرًا
@@ -3903,10 +3903,10 @@ anchor	Points:	النقاط:
 	Additional Fonts Folder	مجلد خطوط إضافية
 	Additional Plug-ins Folder	مجلد إضافات إضافية
 	Amber	كهرماني
-	Anchor Eraser Brush	فرشاة محو المراسي
+	Anchor Eraser Brush	فرشاة محو العقد
 	Anchor Point Tool	أداة العقدة
 	Anchor Points, Handle, and Bounding Box Display	عرض العقد والمقابض والإطار المحيط
-	Anchor/Path Labels	تسميات المراسي والمسارات
+	Anchor/Path Labels	تسميات العقد والمسارات
 	Angled Strokes…	ضربات مائلة…
 	Angles	الزوايا
 	Animated Zoom	تكبير متحرك
@@ -4311,7 +4311,7 @@ anchor	Points:	النقاط:
 	Highlight Substituted Fonts	أبرز الخطوط المستبدلة
 	Highlight Tracking	أبرز التتبع
 	Highlight Variable	أبرز المتغيّر
-	Highlight anchors on mouse over	أبرز المراسي عند مرور المؤشر
+	Highlight anchors on mouse over	أبرز العقد عند مرور المؤشر
 	Hindi	الهندية
 	History States	حالات السجل
 	Hold Shortcut Delay	مهلة استمرار الاختصار
@@ -4355,7 +4355,7 @@ anchor	Points:	النقاط:
 	Inspect Plug-in	افحص الإضافة
 	Install Language Pack	ثبّت حزمة اللغة
 	Interface Language	لغة الواجهة
-	Interpolate Control Points When Moving Anchors	استيفاء نقاط التحكم عند تحريك المراسي
+	Interpolate Control Points When Moving Anchors	استيفاء نقاط التحكم عند تحريك العقد
 	Inventory Icons	أيقونات الجرد
 	Invoke Distance Guides	استدعِ خطوط إرشاد المسافة
 	Italian	الإيطالية
@@ -4475,7 +4475,7 @@ anchor	Points:	النقاط:
 	Mosaic Tiles…	بلاط فسيفساء…
 	Move Action Step	انقل خطوة الإجراء
 	Move Anchor Point	انقل العقدة
-	Move Anchors	انقل المراسي
+	Move Anchors	انقل العقد
 	Move Appearance	انقل المظهر
 	Move Artboard	انقل مساحة العمل
 	Move Artboard Up/Down	انقل مساحة العمل لأعلى/لأسفل
@@ -4838,7 +4838,7 @@ anchor	Points:	النقاط:
 	Secondary	ثانوي
 	Select All Instances	حدّد كل النسخ
 	Select All Unused	حدّد كل غير المستخدم
-	Select Anchors	حدّد المراسي
+	Select Anchors	حدّد العقد
 	Select Appearance Item	حدّد عنصر المظهر
 	Select Art	حدّد العمل الفني
 	Select Data Set	حدّد مجموعة البيانات
@@ -4862,7 +4862,7 @@ anchor	Points:	النقاط:
 	Select Tool	أداة التحديد
 	Select by Color	حدّد بحسب اللون
 	Select by Note	حدّد بحسب الملاحظة
-	Selection & Anchor Display	التحديد وعرض المراسي
+	Selection & Anchor Display	التحديد وعرض العقد
 	Selection Size in Units	حجم التحديد بالوحدات
 	Serbian: Cyrillic	الصربية: السيريلية
 	Serbian: Latin	الصربية: اللاتينية
@@ -4918,7 +4918,7 @@ anchor	Points:	النقاط:
 	Saved View 24	العرض المحفوظ 24
 	Saved Selection 25	التحديد المحفوظ 25
 	Saved View 25	العرض المحفوظ 25
-	Set Anchors	اضبط المراسي
+	Set Anchors	اضبط العقد
 	Set Bounds	اضبط الحدود
 	Set Current Layer	اضبط الطبقة الحالية
 	Set Keyboard Shortcut	اضبط اختصار لوحة المفاتيح
@@ -4973,7 +4973,7 @@ anchor	Points:	النقاط:
 	Show handles when multiple anchors are selected	اعرض المقابض عند تحديد عدة عقد
 	Show samples on white	اعرض العينات على أبيض
 	Simple	بسيط
-	Simplify Anchors…	بسّط المراسي…
+	Simplify Anchors…	بسّط العقد…
 	Sindhi	السندية
 	Size/Leading	الحجم/تباعد الأسطر
 	Skill Icons	أيقونات المهارات
@@ -4982,7 +4982,7 @@ anchor	Points:	النقاط:
 	Slide Anchor Along Path	حرّك العقدة على المسار
 	Smart Blur…	تمويه ذكي…
 	Smart Guides (View → Smart Guides)	الخطوط الإرشادية الذكية (عرض ← الخطوط الإرشادية الذكية)
-	Smooth Anchors…	نعّم المراسي…
+	Smooth Anchors…	نعّم العقد…
 	Smooth Bridge	جسر ناعم
 	Smooth Tool	أداة التنعيم
 	Smudge Stick…	عود التلطيخ…
@@ -5007,7 +5007,7 @@ anchor	Points:	النقاط:
 	Spiral Tool	أداة الحلزون
 	Split Freeform Line	اقسِم الخط الحر
 	Split Path	اقسِم المسار
-	Split at Anchors…	اقسِم عند المراسي…
+	Split at Anchors…	اقسِم عند العقد…
 	Sponge…	إسفنج…
 	Spot Colors…	الألوان الخاصة…
 	Sprayed Strokes…	ضربات مرشوشة…
