@@ -955,12 +955,16 @@ fn check(ctx: &Context, moment: &Moment, id: Id, made: &[Call], mut ask: impl Fn
     let mut changed = String::new();
     if !transcript.leaves.contains_key(&id) {
         let want = format!("{id:?}");
-        let near = want.len().saturating_sub(48);
-        let cut = (0..=near.min(want.len())).rev().find(|at| want.is_char_boundary(*at)).unwrap_or(0);
-        let prefix = &want[..cut];
-        let siblings: Vec<String> =
-            transcript.leaves.keys().map(|k| format!("{k:?}")).filter(|k| k.len() > near && k.starts_with(prefix)).take(6).collect();
-        changed = format!("the transcript holds no leaf for it; its nearest leaves are {siblings:?}");
+        let stem = match want.rfind(").with(") {
+            Some(at) => want[..at + 1].to_string(),
+            None => want.clone(),
+        };
+        let mut siblings: Vec<String> =
+            transcript.leaves.keys().map(|k| format!("{k:?}")).filter(|k| k.starts_with(&stem)).collect();
+        let total = siblings.len();
+        siblings.sort();
+        siblings.truncate(12);
+        changed = format!("the transcript holds no leaf for it; {total} leaves share its parent: {siblings:?}");
     }
     let same = transcript.leaves.get(&id).is_some_and(|leaf| {
         leaf.calls.iter().enumerate().all(|(at, call)| {

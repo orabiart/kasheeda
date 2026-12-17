@@ -33,6 +33,19 @@ impl ListRow<'_> {
     pub(super) fn paint_trailing(&mut self, ui: &mut PaintUi<'_>, cx: &Cx<'_, Self>, placed: &Placed) {
         let side = Vec2::splat(cx.style.sizes.icon);
         let selected = cx.resolved.selected == Some(true) || cx.env.facts_of(cx.id).is_some_and(|facts| facts.flags.contains(Flags::SELECTED));
+        if selected {
+            let keys: Vec<String> = self
+                .trailing
+                .iter()
+                .map(|t| match &t.item {
+                    TrailingItem::Part { part, revealed, .. } => {
+                        format!("{:?}:shown={}", part.part(), Self::part_shown(cx, part.part(), *revealed, selected, self.menu_open))
+                    }
+                    other => format!("not-a-part:{:?}", std::mem::discriminant(other)),
+                })
+                .collect();
+            log::debug!(target: "craft_ui::rerun", "selected row {:?}: {} trailing items {keys:?}", cx.id, self.trailing.len());
+        }
         let drags = &self.drags;
         let handle = |part: &super::TrailingPart| drags.iter().any(|(spot, _)| *spot == super::RowDragSpot::Trailing(*part));
         for (at, (trailing, slot)) in self.trailing.iter_mut().zip(&placed.items).enumerate() {
