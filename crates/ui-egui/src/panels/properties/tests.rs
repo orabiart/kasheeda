@@ -2197,6 +2197,10 @@ impl log::Log for RerunLog {
     fn flush(&self) {}
 }
 
+thread_local! {
+    static RERUN_COLUMNS: std::cell::RefCell<String> = const { std::cell::RefCell::new(String::new()) };
+}
+
 fn pass_diagnostic() -> String {
     let _ = log::set_logger(&RERUN_LOGGER);
     log::set_max_level(log::LevelFilter::Debug);
@@ -2227,11 +2231,26 @@ fn pass_diagnostic() -> String {
         if let Ok(mut lines) = RERUN_LINES.lock() {
             lines.retain(|(t, _, _)| *t != thread);
         }
+        let columns = |app: &VectorcraftApp| -> String {
+            let docking = crate::panel_docking::inspect(app, &ctx);
+            docking["columns"]
+                .as_array()
+                .map(|c| {
+                    c.iter()
+                        .map(|c| format!("{}=[{:.1},{:.1},{:.1}x{:.1}]", c["panel"], c["rect"][0].as_f64().unwrap_or(0.0), c["rect"][1].as_f64().unwrap_or(0.0), c["rect"][2].as_f64().unwrap_or(0.0), c["rect"][3].as_f64().unwrap_or(0.0)))
+                        .collect::<Vec<_>>()
+                        .join(" ")
+                })
+                .unwrap_or_default()
+        };
+        let before = columns(&app);
         let mut out = vec![passes(&mut app)];
         for ids in [json!([a, b]), json!([b]), json!([a, b])] {
             app.run("select.set", json!({ "ids": ids })).unwrap();
             out.push(passes(&mut app));
         }
+        let after = columns(&app);
+        RERUN_COLUMNS.with(|c| *c.borrow_mut() = format!("columns before: {before}\ncolumns after: {after}"));
         out
     }
     let setups: [(&str, fn(&mut VectorcraftApp)); 4] = [
@@ -2264,8 +2283,9 @@ fn pass_diagnostic() -> String {
                 .collect()
         })
         .unwrap_or_default();
+    let columns = RERUN_COLUMNS.with(|c| c.borrow().clone());
     format!(
-        "\npass diagnostic (settled, select two, select one, select two):\n{}\nrerun log of the last configuration, Properties closed ({} lines):\n{}",
+        "\npass diagnostic (settled, select two, select one, select two):\n{}\n{columns}\nrerun log of the last configuration, Properties closed ({} lines):\n{}",
         table.join("\n"),
         logged.len(),
         logged.iter().rev().take(12).cloned().collect::<Vec<_>>().join("\n")
