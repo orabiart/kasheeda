@@ -5273,7 +5273,7 @@ swatch	[Registration]	[تسجيل]
 	Add Points to Segments	أضف نقاط إلى المقاطع
 	Adjust Colors	ضبط الألوان
 	Apply Data Set	طبّق مجموعة بيانات
-	Area Type	نص مساحة
+	Area Type	نص مساحي
 	Attach Objects on Path	إرفاق كائنات على المسار
 	Bloat	انتفاخ
 	Cancel Pattern Editing	إلغاء تحرير النمط
@@ -5305,7 +5305,7 @@ swatch	[Registration]	[تسجيل]
 	Expand Objects on Path	توسيع الكائنات على المسار
 	Fix Issues	إصلاح المشكلات
 	Group by Column	تجميع بحسب العمود
-	Image Trace (Make and Expand)	صورة إلى مسار (إنشاء وتوسيع)
+	Image Trace (Make and Expand)	التتبع (إنشاء وتوسيع)
 	Live Shape	شكل حي
 	Load All Styles	تحميل كل الأنماط
 	Load Character Styles	تحميل أنماط المحارف
@@ -5336,7 +5336,7 @@ swatch	[Registration]	[تسجيل]
 	Release Repeat	إلغاء التكرار
 	Release Slice	إلغاء الشريحة
 	Release Text Wrap	إلغاء التفاف النص
-	Release Threaded Text	إلغاء النص المسلّك
+	Release Threaded Text	إلغاء النص المتسلسل
 	Remove Effects	أزل التأثيرات
 	Rename Design	أعد تسمية التصميم
 	Rename Style	أعد تسمية النمط
@@ -5344,13 +5344,13 @@ swatch	[Registration]	[تسجيل]
 	Reorder Appearance	إعادة ترتيب المظهر
 	Reorder Artboards	إعادة ترتيب مساحات العمل
 	Reset Fold Angle	تصفير زاوية الطي
-	Reshape Spine	إعادة تشكيل العمود الفقري
+	Reshape Spine	إعادة تشكيل المحور
 	Resize Artboard	تغيير حجم مساحة العمل
 	Resize Slice	تغيير حجم الشريحة
 	Resize Type Area	تغيير حجم منطقة النص
 	Role Swatches	عينات الدور
 	Ruby	ياقوتي
-	Scale in Perspective	قياس في المنظور
+	Scale in Perspective	تحجيم في المنظور
 	Scallop	تسنين
 	Shape Builder Delete	حذف باني الأشكال
 	Sort Swatches	ترتيب العينات
