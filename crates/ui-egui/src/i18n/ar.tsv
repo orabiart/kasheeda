@@ -10361,6 +10361,6 @@ swatch	[Registration]	[تسجيل]
 	Return to Stroke	إرجاع إلى مسار
 	Start Angle:	زاوية البداية:
 @msg	Reading page {done} of {total}	قراءة الصفحة {done} من {total}
-@msg	This file isn't PDF-compatible. Reading it means interpreting its PostScript, which can take a long time and may not succeed.	الملف ده مش متوافق مع PDF: مفيش جواه جزء PDF ولا نسخة التحرير بتاعة إليستريتور، فقراءته معناها تفسير الـPostScript بتاعه، وده ممكن ياخد وقت طويل وممكن ما ينجحش.
+@msg	This file isn't PDF-compatible. Reading it means interpreting its PostScript, which can take a long time and may not succeed.	هذا الملف غير متوافق مع PDF: لا يحتوي على جزء PDF ولا نسخة تحرير، لذا تتطلب قراءته تفسير PostScript الخاص به، وهو ما قد يستغرق وقتاً طويلاً وقد لا ينجح.
 @msg	{n} more file waiting	{n} ملف في الانتظار
 @msg	{n} more files waiting	{n} ملفات في الانتظار
