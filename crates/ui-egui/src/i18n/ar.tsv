@@ -5852,7 +5852,7 @@ swatch	[Registration]	[تسجيل]
 @msg	The preferences file is not valid UTF-8	ملف التفضيلات ليس بتنسيق UTF-8 صالح
 @msg	The printer {_1} is no longer installed: the script's print jobs were not sent	الطابعة {_1} لم تعد مثبتة؛ لذا لم يتم إرسال مهام الطباعة الخاصة بالبرنامج النصي
 @msg	The script changed after its warning opened: check the warning again	تغيّر البرنامج النصي بعد ظهور التحذير الخاص به
-@msg	The script file access was already revoked	تم إلغاء صلاحية الوصول إلى ملف البرنامج النصي
+@msg	The script file access was already revoked	سبق إلغاء صلاحية الوصول إلى ملف البرنامج النصي
 @msg	The script was stopped and its changes were undone	تم إيقاف البرنامج النصي والتراجع عن التغييرات التي أجرتها
 @msg	The script's print jobs were not sent	لم يتم إرسال مهام الطباعة الخاصة بالبرنامج النصي
 @msg	The scripts waiting to run were not run	لم يتم تنفيذ النصوص البرمجية التي كانت بانتظار التشغيل
@@ -6737,7 +6737,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a Live Paint group's sources group stays in the group: move the paths in it instead	تبقى مجموعة المصادر الخاصة بمجموعة «الرسم المباشر» داخل المجموعة نفسها؛ بدلاً من ذلك، انقل المسارات الموجودة بداخلها
 @msg	a PDF presets file with over {_1} presets	ملف قوالب PDF الجاهزة يحتوي على أكثر من {_1} قالباً جاهزاً
 @msg	a ScriptUI dialog opens with show()	يتم فتح مربع حوار ScriptUI باستخدام الدالة show()
-@msg	a WebAssembly module's manifest leaves `runtime` out: "js" is for a JavaScript plug-in	ملف البيان الخاص بوحدة WebAssembly يغفل العنصر `runtime`: "js" مخصصة لإضافة برمجية بلغة JavaScript
+@msg	a WebAssembly module's manifest leaves `runtime` out: "js" is for a JavaScript plug-in	ملف البيان الخاص بوحدة WebAssembly يغفل العنصر `runtime`: "js" مخصصة لمكون إضافي بلغة JavaScript
 @msg	a \\u escape needs four hexadecimal digits	a يتطلب رمز الهروب \\u أربعة أرقام ست عشرية
 @msg	a batch preview cannot switch documents	a لا يمكن تبديل المستندات أثناء المعاينة المجمعة
 @msg	a bristle brush has no options of its own on a path	a لا توجد خيارات خاصة بفرشاة الشعيرات عند تطبيقها على مسار
@@ -7292,8 +7292,8 @@ swatch	[Registration]	[تسجيل]
 @msg	changeLineWidths would make the stroke weight more than 1000 points	ستؤدي قيمة changeLineWidths إلى جعل سُمك الحد أكبر من 1000 نقطة
 @msg	character dimensions cannot be represented with the source text transform	لا يمكن تمثيل أبعاد الأحرف باستخدام تحويل النص المصدري
 @msg	character dimensions cannot be represented with the target text transform	لا يمكن تمثيل أبعاد الأحرف باستخدام تحويل النص المستهدف
-@msg	check an artboard to export	حدد مساحة عمل لتصديره
-@msg	check an asset to export	حدد أصل لتصديره
+@msg	check an artboard to export	أشّر مساحة عمل لتصديرها
+@msg	check an asset to export	أشّر أصلًا لتصديره
 @msg	choices must be 1-64 non-empty, printable strings	يجب أن تكون الخيارات 1-64 سلسلة نصية غير فارغة وقابلة للطباعة
 @msg	choose a destination folder	اختر مجلد الوجهة
 @msg	choose a folder to export to	اختر مجلدًا للتصدير إليه
@@ -7321,8 +7321,8 @@ swatch	[Registration]	[تسجيل]
 @msg	colorTable.shifted: `{k}` names a color another key names	colorTable.shifted: الاسم `{k}` يشير إلى لون يستخدمه مفتاح آخر
 @msg	colorTable.{what}: `{h}` is not a colour such as "#ff8800"	colorTable.{what}: `{h}` ليس لوناً، مثل "#ff8800"
 @msg	colour groups can't go into colour groups	لا يمكن وضع مجموعات الألوان داخل مجموعات ألوان أخرى
-@msg	colour, mode and spot apply to solid-colour swatches only	لا يمكن وضع مجموعات الألوان داخل مجموعات ألوان أخرى
-@msg	column must be true or a number from 1	تنطبق خصائص اللون والنمط واللون الموضعي على عينات الألوان المصمتة فقط
+@msg	colour, mode and spot apply to solid-colour swatches only	تنطبق خصائص اللون والنمط واللون الموضعي على عينات الألوان المصمتة فقط
+@msg	column must be true or a number from 1	يجب أن تكون قيمة column إما true أو رقمًا يبدأ من 1
 @msg	column {column}: `{cell}` names no variable	العمود {column}: يشير `{cell}` إلى متغير غير موجود
 @msg	column {column}: the variable name is longer than {MAX_NAME} characters	العمود {column}: اسم المتغير يتجاوز {MAX_NAME} من حيث عدد الأحرف
 @msg	column: true floats the whole column and takes no onto, above or below	column: عند ضبط القيمة على true، يصبح العمود عائماً ولا يقبل معاملات التموضع مثل onto أو above أو below
@@ -8157,7 +8157,7 @@ swatch	[Registration]	[تسجيل]
 @msg	no format to export to	لا يوجد تنسيق للتصدير إليه
 @msg	no formats to export	لا توجد تنسيقات للتصدير
 @msg	no free data set file name in destination folder	لا يوجد اسم ملف متاح لمجموعة البيانات في المجلد الوجهة
-@msg	no free recovery area	لا تتوفر إمكانية الاسترداد منطقة
+@msg	no free recovery area	لا توجد منطقة استرداد حرة
 @msg	no gradient preset `{name}` (see gradient.presets.list)	لا يوجد قالب جاهز للتدرج اللوني `{name}` (راجع gradient.presets.list)
 @msg	no gradient swatch `{name}`	لا توجد عينة تدرج لوني `{name}`
 @msg	no graphic style `{name}`	لا يوجد نمط رسومي `{name}`
@@ -9639,7 +9639,7 @@ swatch	[Registration]	[تسجيل]
 @msg	this is not a PathPoint	هذا ليس «نقطة مسار»
 @msg	this is not a PathPoints	هذا ليس مجموعة «نقاط مسار»
 @msg	this is not a PlacedItem	هذا ليس «عنصرًا مُدرجًا»
-@msg	this is not a PluginItem	هذا ليس «عنصر إضافة برمجية»
+@msg	this is not a PluginItem	هذا ليس «عنصر مكون إضافي»
 @msg	this is not a PostScript file	هذا ليس ملف PostScript
 @msg	this is not a Preferences object	هذا ليس كائن «تفضيلات»
 @msg	this is not a Printer	هذا ليس «طابعةً»
