@@ -3354,7 +3354,7 @@
 	Clip to Bounding Box	اقتص إلى الإطار المحيط
 	Placement Options	خيارات الوضع
 	Placement Options can only change the document where it was opened.	«خيارات الوضع» تغيّر فقط المستند الذي فُتحت فيه.
-	Automation asked to install this plug-in. To install it, choose Object › Plug-ins › Install Plug-in… yourself.	طلبت الأتمتة تثبيت هذا المكون الإضافي. لتثبيته، اختر كائن › المكونات الإضافيةت › تثبيت ملحق… بنفسك.
+	Automation asked to install this plug-in. To install it, choose Object › Plug-ins › Install Plug-in… yourself.	طلبت الأتمتة تثبيت هذا المكون الإضافي. لتثبيته، اختر كائن › المكونات الإضافية › تثبيت مكون إضافي… بنفسك.
 	Install Plug-in	ثبّت المكون الإضافي
 	It may take minutes, so it runs in the background, where you can cancel it.	قد يستغرق دقائق، لذا يعمل في الخلفية حيث يمكنك إلغاؤه.
 	The drawing was closed while its export options were open	أُغلق الرسم بينما كانت خيارات تصديره مفتوحة
@@ -6071,7 +6071,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`event` must be one of {_1}	يجب أن تكون قيمة `event` إحدى القيم المذكورة في {_1}
 @msg	`events` lists `{shown}` twice	`events` يتضمن العنصر `{shown}` مرتين
 @msg	`events` names an unknown event `{shown}`: use selection.changed, document.opened, document.saved or layer.changed	`events` يشير إلى حدث غير معروف `{shown}`؛ استخدم بدلاً منه: selection.changed، أو document.opened، أو document.saved، أو layer.changed
-@msg	`events` needs plug-in API level {EVENTS_API}: give `api` {EVENTS_API}	`events` يتطلب مستوى واجهة برمجة تطبيقات للملحق البرمجي يساوي {EVENTS_API}؛ حدد `api` كـ {EVENTS_API}
+@msg	`events` needs plug-in API level {EVENTS_API}: give `api` {EVENTS_API}	`events` يتطلب مستوى واجهة برمجة تطبيقات للمكون الإضافي يساوي {EVENTS_API}؛ حدد `api` كـ {EVENTS_API}
 @msg	`events` needs the permission `events`, and `events` needs a list of `events`	`events` يتطلب الإذن `events`، كما يتطلب `events` قائمة بـ `events`
 @msg	`every` must be "all", "odd" or "even", not {v}	يجب أن تكون قيمة `every` "all"، أو "odd"، أو "even"، ولا يمكن أن تكون {v}
 @msg	`expand` must be true or false	يجب أن تكون قيمة `expand` قيمة منطقية (true أو false)
@@ -6267,7 +6267,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`origin` must be [x, y] in points	يجب أن تكون قيمة `origin` بصيغة [x, y] (بالنقاط)
 @msg	`outputKinds` lists `{shown}` twice	`outputKinds` يتضمن `{shown}` مرتين
 @msg	`outputKinds` names an unknown kind `{shown}`: use type, image, layer or artboard	`outputKinds` يشير إلى نوع غير معروف `{shown}`: استخدم type أو image أو layer أو artboard
-@msg	`outputKinds` needs plug-in API level {OUTPUT_KINDS_API}: give `api` {OUTPUT_KINDS_API}	`outputKinds` يتطلب مستوى واجهة برمجة تطبيقات للملحق البرمجي {OUTPUT_KINDS_API}: حدد `api` كـ {OUTPUT_KINDS_API}
+@msg	`outputKinds` needs plug-in API level {OUTPUT_KINDS_API}: give `api` {OUTPUT_KINDS_API}	`outputKinds` يتطلب مستوى واجهة برمجة تطبيقات للمكون الإضافي {OUTPUT_KINDS_API}: حدد `api` كـ {OUTPUT_KINDS_API}
 @msg	`pageSize` must be one of {_1}	يجب أن تكون قيمة `pageSize` أحد القيم التالية: {_1}
 @msg	`paintOutput` is only for a live effect (`kind` "effect") at `api` 2	`paintOutput` مخصص فقط لتأثير مباشر (`kind` "effect") عند `api` 2
 @msg	`paintOutput` may only be true	يجب أن تكون قيمة `paintOutput` true فقط
