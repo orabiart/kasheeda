@@ -86,6 +86,32 @@ jobs:
         run: |
           set -o pipefail
           cargo test -p vectorcraft-ui-egui --lib panels::layers -- --nocapture 2>&1 | tail -60
+      # KASHEEDA: the suite in parts, then whole. The runner has been taken away 16 to 45 minutes into
+      # one long run three times (exit 143), and each time the run left no verdict at all. The parts
+      # answer first, so a kill costs the whole run's verdict and not every test's; the last step is
+      # still the whole suite, and it is the one that decides the build.
+      - name: Window screenshot test: the panels
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p shots
+          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib panels:: --no-fail-fast -- --nocapture 2>&1 | tail -400 | tee shot-panels.log
+      - name: Window screenshot test: the app and its dialogs
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p shots
+          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib app:: --no-fail-fast -- --nocapture 2>&1 | tail -400 | tee shot-app.log
+          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib dialogs:: --no-fail-fast -- --nocapture 2>&1 | tail -400 | tee shot-dialogs.log
+      - name: Window screenshot test: the integration tests
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p shots
+          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --tests --no-fail-fast -- --nocapture 2>&1 | tail -400 | tee shot-tests.log
       - name: Window screenshot test
         shell: bash
         run: |
@@ -113,7 +139,7 @@ jobs:
           git config user.name "kasheeda ci"
           git config user.email "ci@kasheeda.invalid"
           cp "$GITHUB_WORKSPACE"/shots/* . 2>/dev/null || true
-          cp "$GITHUB_WORKSPACE"/shot.log . 2>/dev/null || true
+          cp "$GITHUB_WORKSPACE"/shot*.log . 2>/dev/null || true
           git add -A
           git commit -q -m "shots for ${GITHUB_SHA}"
           git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/shots
