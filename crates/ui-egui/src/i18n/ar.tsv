@@ -5417,7 +5417,7 @@ swatch	[Registration]	[تسجيل]
 @msg	A preset with this name already exists.	يوجد بالفعل قالب جاهز يحمل هذا الاسم.
 @msg	A print job from an earlier script still waits for approval	توجد مهمة طباعة من برنامج نصي سابق لا تزال بانتظار الموافقة
 @msg	A profile supports one Revolve effect. Edit the existing effect's options instead.	يدعم الملف الشخصي تأثير تدوير واحدًا فقط؛ عدّل خيارات التأثير الموجود حاليًا بدلاً من ذلك
-@msg	A tag is added to a page item's tags, not to the document's	يُضاف الوسم إلى وسوم عنصر الصفحة
+@msg	A tag is added to a page item's tags, not to the document's	يُضاف الوسم إلى وسوم عنصر الصفحة، لا إلى وسوم المستند
 @msg	Add Points at Crossings: a path went missing	إضافة نقاط عند التقاطعات: فُقد أحد المسارات
 @msg	Align to Key Object isn't available with the Artboard tool	خيار «المحاذاة إلى كائن رئيسي» غير متاح عند استخدام أداة «مساحة العمل»
 @msg	An object takes one 3D effect. Edit the existing effect's options, or remove it first.	لا يمكن تطبيق سوى تأثير ثلاثي الأبعاد واحد على الكائن؛ لذا يجب تعديل خيارات التأثير الموجود حالياً أو إزالته أولاً.
@@ -9886,7 +9886,7 @@ swatch	[Registration]	[تسجيل]
 @msg	unknown units	وحدات غير معروفة
 @msg	unknown units `{u}`	وحدات غير معروفة `{u}`
 @msg	unknown value axis `{v}` (left, right or both)	محور قيم غير معروف `{v}` (يسار، يمين، أو كلاهما)
-@msg	unknown variation `{v}` (tintsShades|warmCool|vividMuted)	تنوع غير معروف `{v}`
+@msg	unknown variation `{v}` (tintsShades|warmCool|vividMuted)	تنوع غير معروف `{v}` (tintsShades أو warmCool أو vividMuted)
 @msg	unknown warp style `{s}`	نمط تحوير غير معروف `{s}`
 @msg	unknown workspace (one of {_1})	بيئة عمل غير معروفة (واحدة من {_1})
 @msg	unknown {key} `{v}` (none, short or full)	عنصر غير معروف {key} `{v}` (لا شيء، قصير، أو كامل)
@@ -9990,8 +9990,8 @@ swatch	[Registration]	[تسجيل]
 @msg	{_1} finished, but the document or the plug-in changed meanwhile: run it again	{_1} اكتملت العملية، ولكن المستند أو المكون الإضافي تغير في هذه الأثناء: شغّل مجدداً
 @msg	{_1} font families available	{_1} عائلات الخطوط المتاحة
 @msg	{_1} has no {_2} style	{_1} لا يحتوي على النمط {_2}
-@msg	{_1} is a live effect (Effect › Plug-ins)	{_1} هو تأثير مباشر
-@msg	{_1} is an exporter (File › Export › Export As…)	{_1} هو أداة تصدير
+@msg	{_1} is a live effect (Effect › Plug-ins)	{_1} هو تأثير مباشر (تأثير › المكونات الإضافية)
+@msg	{_1} is an exporter (File › Export › Export As…)	{_1} هو أداة تصدير (ملف › تصدير › تصدير باسم…)
 @msg	{_1} is an importer (File › Open With)	{_1} هو أداة استيراد
 @msg	{_1} is listed twice	{_1} مدرج مرتين
 @msg	{_1} is not a file	{_1} ليس ملفاً
@@ -10026,7 +10026,7 @@ swatch	[Registration]	[تسجيل]
 @msg	{at} gives two options the same label	{at} يعطي خيارين بالتسمية نفسها
 @msg	{at} has the unknown key `{_1}`	{at} يحتوي على المفتاح غير المعروف `{_1}`
 @msg	{at} is a command.batch inside a command.batch	{at} command.batch داخل command.batch آخر
-@msg	{at} is not a language code such as `de` or `pt-BR`, or repeats one given before it	{at} ليس رمز لغة (مثل `de` أو `pt-BR`)
+@msg	{at} is not a language code such as `de` or `pt-BR`, or repeats one given before it	{at} ليس رمز لغة (مثل `de` أو `pt-BR`)، أو أنه يكرر رمزاً ورد قبله
 @msg	{at} must be 1-{max} printable characters, without direction or line-separator characters	يجب أن تتكون قيمة {at} من 1 إلى {max} من المحارف القابلة للطباعة، دون تضمين محارف التحكم في الاتجاه أو فواصل الأسطر
 @msg	{at} must be an object	يجب أن تكون قيمة {at} كائناً
 @msg	{at} names or translates something the manifest doesn't declare	{at} يشير إلى عنصر أو يترجم عنصراً لم يتم التصريح عنه في ملف البيان
