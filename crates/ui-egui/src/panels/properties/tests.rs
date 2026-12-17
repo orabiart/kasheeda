@@ -2177,7 +2177,7 @@ fn canceled_property_corner_kind_keeps_the_selected_anchors_and_undo() {
 /// cause is fixed.
 #[test]
 fn zz_selection_pass_diagnostic() {
-    fn counts(setup: fn(&mut VectorcraftApp)) -> Vec<usize> {
+    fn counts(setup: fn(&mut VectorcraftApp)) -> Vec<u64> {
         let mut app = new_app();
         let (a, b) = (rect(&mut app, 20.0, 20.0, 40.0, 40.0), rect(&mut app, 120.0, 20.0, 60.0, 30.0));
         app.run("select.set", json!({"ids": [a]})).unwrap();
