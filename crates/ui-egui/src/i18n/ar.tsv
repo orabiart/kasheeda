@@ -1959,7 +1959,7 @@
 	The defaults are applied when you click OK in Preferences. Cancel there keeps your current preferences.	تُطبّق الافتراضيات عند الضغط على «موافق» في التفضيلات. و«إلغاء» هناك يبقي تفضيلاتك الحالية.
 	Applies the next time Kasheeda starts.	يُطبّق عند التشغيل التالي لكشيدة.
 	Export Preferences…	تصدير التفضيلات…
-	If a drawing tablet's pen doesn't draw, choose an X11 (XWayland) option.	إذا لم يرسم قلم لوح الرسم، فاختر خيار X11 (XWayland).
+	If a drawing tablet's pen doesn't draw, choose an X11 (XWayland) option.	إذا لم يرسم قلم اللوح الرقمي، فاختر خيار X11 (XWayland).
 	Import Preferences…	استيراد التفضيلات…
 	Reset All Warning Dialogs	صفّر كل حوارات التحذير
 	Reset Preferences	صفّر التفضيلات
@@ -2578,7 +2578,7 @@
 	Side Tile	بلاطة الجانب
 	Start	البداية
 	Start Tile	بلاطة البداية
-	Stretch Between Guides	مدّ بين الدليلين
+	Stretch Between Guides	مدّ بين خطي الإرشاد
 	Stretch to Fit Stroke Length	مدّ ليطابق طول الحد
 	Stretch to fit	مدّ للملاءمة
 	The art keeps its own colors.	العمل الفني يحتفظ بألوانه.
@@ -2617,7 +2617,7 @@
 	Temperature	حرارة اللون
 	Tint	تظليل
 	Undo Changes	تراجع عن التغييرات
-	Add Guides	أضف أدلة
+	Add Guides	أضف خطوط إرشاد
 	Average	توسط
 	Average & Join	توسط وصِل
 	Convert to Straight Lines	حوّل إلى خطوط مستقيمة
@@ -2947,7 +2947,7 @@
 	Artboard Options can only change the document where it was opened.	«خيارات مساحة العمل» تغيّر فقط المستند الذي فُتحت فيه.
 	Fade Region Outside Artboard	بهت المنطقة خارج مساحة العمل
 	Global	عام
-	Guide Label:	تسمية الدليل:
+	Guide Label:	تسمية خط الإرشاد:
 	Reference Point:	نقطة المرجع:
 	Show Center Mark	أظهر علامة المركز
 	Show Cross Hairs	أظهر تقاطع الشعر
@@ -3047,7 +3047,7 @@
 	Text Import Options	خيارات استيراد النص
 	or more spaces with a tab	أو أكثر بعلامة جدولة
 	Dynamic Symbol	رمز ديناميكي
-	Enable Guides for 9-Slice Scaling	شغّل الأدلة لتحجيم 9 شرائح
+	Enable Guides for 9-Slice Scaling	شغّل خطوط الإرشاد لتحجيم 9 شرائح
 	Export Type:	نوع التصدير:
 	Movie Clip	مقطع فيلم
 	Registration:	التسجيل:
@@ -3547,7 +3547,7 @@
 	Show Corner Widget	أظهر عنصر تحكم الأركان
 	Show Edges	أظهر الحواف
 	Show Gradient Annotator	أظهر موضّح التدرج
-	Show Guides	أظهر الأدلة
+	Show Guides	أظهر الخطوط الإرشادية
 	Show Slices	أظهر الشرائح
 	Show Template	أظهر القالب
 	Show Text Threads	أظهر خيوط النص
@@ -3569,12 +3569,12 @@
 	Third Space	مسافة ثلث
 	Toggle Line Composer	بدّل مؤلف الأسطر
 	Trademark Symbol	رمز علامة تجارية
-	Trim View hides the guides and the grid; turn it off first	عرض الاقتصاص يخفي الأدلة والشبكة؛ أوقفه أولًا
+	Trim View hides the guides and the grid; turn it off first	عرض القص يخفي الخطوط الإرشادية والشبكة؛ أوقفه أولاً
 	Undo {}	تراجع {}
 	Unlock All	أزل قفل الكل
 	Unlock Artboards	أزل قفل مساحات العمل
 	Unlock Grid	أزل قفل الشبكة
-	Unlock Guides	أزل قفل الأدلة
+	Unlock Guides	أزل قفل الخطوط الإرشادية
 	Unlock Selected	أزل قفل المحدد
 	Video	فيديو
 	View N	عرض N
@@ -3746,7 +3746,7 @@ anchor	Points:	النقاط:
 @plural	{n} preset|{n} presets	{n} قالب|{n} قالب|{n} قالبين|{n} قوالب|{n} قالبًا|{n} قالب
 @plural	{n} glyph|{n} glyphs	{n} محرف|{n} محرف|{n} محرفين|{n} محارف|{n} محرفًا|{n} محرف
 @msg	Check the fold lines first.	افحص خطوط الطي أولًا.
-@msg	Two panels pass through each other.	لوحان يمرّان عبر بعضهما.
+@msg	Two panels pass through each other.	لوحتان تمرّان عبر بعضهما.
 @msg	Panels: {panels}, hinges: {hinges}	الألواح: {panels}، المفاصل: {hinges}
 @msg	Other blanks not shown: {count}	أشكال أخرى غير معروضة: {count}
 @msg	A joint does not close by {gap} pt.	مفصل لا يُغلق بفارق {gap} نقطة.
@@ -3887,7 +3887,7 @@ anchor	Points:	النقاط:
 	Add Font Files	أضف ملفات خطوط
 	Add Freeform Line	أضف خطًا حرًا
 	Add Freeform Point	أضف نقطة حرة
-	Add Guide	أضف دليلًا
+	Add Guide	أضف خط إرشاد
 	Add JavaScript File	أضف ملف JavaScript
 	Add Mesh Line	أضف خط شبكة
 	Add Points to Segments…	أضف نقاطًا إلى المقاطع…
@@ -4033,7 +4033,7 @@ anchor	Points:	النقاط:
 	Complement	مكمّل
 	Configure Shape	اضبط الشكل
 	Constrain Angle	زاوية التقييد
-	Construction Guides	أدلة الإنشاء
+	Construction Guides	خطوط إرشاد الإنشاء
 	Continue Action	تابع الإجراء
 	Continue in Background	تابع في الخلفية
 	Contrast	التباين
@@ -4264,7 +4264,7 @@ anchor	Points:	النقاط:
 	Gaussian Blur…	تمويه غاوسي…
 	Generate Art	ولّد رسمًا
 	Generated Art Info	معلومات الرسم المولّد
-	Geometric Guides	أدلة هندسية
+	Geometric Guides	خطوط إرشاد هندسية
 	German	الألمانية
 	German: Swiss	الألمانية: السويسرية
 	Get Preferences	احصل على التفضيلات
@@ -4289,7 +4289,7 @@ anchor	Points:	النقاط:
 	Grids In Back	الشبكات في الخلف
 	Group Selection Tool	أداة تحديد المجموعة
 	Group by Row	تجميع بحسب الصف
-	Guides & Grid	الأدلة والشبكة
+	Guides & Grid	الخطوط الإرشادية والشبكة
 	Gujarati	الغوجاراتية
 	HP-GL Options Dialog	مربع حوار خيارات HP-GL
 	Halftone Pattern…	نمط التنصيف…
@@ -4357,7 +4357,7 @@ anchor	Points:	النقاط:
 	Interface Language	لغة الواجهة
 	Interpolate Control Points When Moving Anchors	استيفاء نقاط التحكم عند تحريك المراسي
 	Inventory Icons	أيقونات الجرد
-	Invoke Distance Guides	استدعِ أدلة المسافة
+	Invoke Distance Guides	استدعِ خطوط إرشاد المسافة
 	Italian	الإيطالية
 	Japanese	اليابانية
 	Join Tool	أداة الوصل
@@ -4428,7 +4428,7 @@ anchor	Points:	النقاط:
 	Load SVG into Clipboard	حمّل SVG إلى الحافظة
 	Load Text into Clipboard	حمّل نصًا إلى الحافظة
 	Loading scripts…	جارٍ تحميل البرامج النصية…
-	Lock Guides by Default	اقفل الأدلة افتراضيًا
+	Lock Guides by Default	اقفل الخطوط الإرشادية افتراضيًا
 	Low-Latency Drawing	رسم منخفض التأخير
 	Magic Wand Options	خيارات العصا السحرية
 	Magic Wand Settings	إعدادات العصا السحرية
@@ -4486,7 +4486,7 @@ anchor	Points:	النقاط:
 	Move Effect	انقل التأثير
 	Move Envelope Mesh Point	انقل نقطة شبكة المغلف
 	Move Graphic Style	انقل نمط الرسم
-	Move Guide	انقل الدليل
+	Move Guide	انقل خط الإرشاد
 	Move Guide to Layer	انقل الخط الإرشادي إلى طبقة
 	Move Library Group	انقل مجموعة المكتبة
 	Move Library Item to Group	انقل عنصر المكتبة إلى مجموعة
@@ -4680,7 +4680,7 @@ anchor	Points:	النقاط:
 	Remove Breaks	أزل الفواصل
 	Remove Color Profile…	أزل ملف تعريف اللون…
 	Remove Corners	أزل الزوايا
-	Remove Guide	أزل الدليل
+	Remove Guide	أزل خط الإرشاد
 	Remove JavaScript File	أزل ملف JavaScript
 	Remove Language Pack	أزل حزمة اللغة
 	Remove Plug-in	أزل الإضافة
@@ -4845,7 +4845,7 @@ anchor	Points:	النقاط:
 	Select Embedded	حدّد المضمّن
 	Select Freeform Point	حدّد النقطة الحرة
 	Select Gradient Stop	حدّد نقطة التدرج
-	Select Guides	حدّد الأدلة
+	Select Guides	حدّد الخطوط الإرشادية
 	Select Last Selection Tool	حدّد أداة التحديد الأخيرة
 	Select Linked	حدّد المرتبط
 	Select Missing	حدّد المفقود
@@ -4981,7 +4981,7 @@ anchor	Points:	النقاط:
 	Slice Tool	أداة الشرائح
 	Slide Anchor Along Path	حرّك العقدة على المسار
 	Smart Blur…	تمويه ذكي…
-	Smart Guides (View → Smart Guides)	الأدلة الذكية (عرض ← الأدلة الذكية)
+	Smart Guides (View → Smart Guides)	الخطوط الإرشادية الذكية (عرض ← الخطوط الإرشادية الذكية)
 	Smooth Anchors…	نعّم المراسي…
 	Smooth Bridge	جسر ناعم
 	Smooth Tool	أداة التنعيم
@@ -4999,7 +4999,7 @@ anchor	Points:	النقاط:
 	Sort Variables	رتّب المتغيّرات
 	Sort by Kind	رتّب بحسب النوع
 	Sort by Name	رتّب بحسب الاسم
-	Spacing Guides	أدلة التباعد
+	Spacing Guides	خطوط إرشاد التباعد
 	Spanish	الإسبانية
 	Sparkle	لمعان
 	Spatter…	ترشيش…
@@ -5278,16 +5278,16 @@ swatch	[Registration]	[تسجيل]
 	Bloat	انتفاخ
 	Cancel Pattern Editing	إلغاء تحرير النمط
 	Copy Appearance	نسخ المظهر
-	Copy Guide	نسخ الدليل
+	Copy Guide	انسخ خط الإرشاد
 	Copy in Perspective	نسخ في المنظور
 	Create Slice from Selection	إنشاء شريحة من التحديد
-	Create Slices from Guides	إنشاء شرائح من الأدلة
+	Create Slices from Guides	إنشاء شرائح من الخطوط الإرشادية
 	Crystallize	تبلور
 	Delete All Slices	احذف كل الشرائح
 	Delete Data Sets	احذف مجموعات البيانات
 	Delete Graphic Styles	احذف أنماط الرسم
-	Delete Guide	احذف الدليل
-	Delete Guides	احذف الأدلة
+	Delete Guide	احذف خط الإرشاد
+	Delete Guides	احذف الخطوط الإرشادية
 	Delete Slice	احذف الشريحة
 	Delete Style	احذف النمط
 	Delete Styles	احذف الأنماط
@@ -5324,7 +5324,7 @@ swatch	[Registration]	[تسجيل]
 	Move Plane and Objects	انقل المستوى والكائنات
 	Move Slice	انقل الشريحة
 	Move Type on a Path	انقل النص على مسار
-	New Guide	دليل جديد
+	New Guide	خط إرشاد جديد
 	Place from Library	إدراج من المكتبة
 	Pucker	تجعيد
 	Rearrange Artboards	إعادة ترتيب مساحات العمل
@@ -5448,21 +5448,21 @@ swatch	[Registration]	[تسجيل]
 @msg	CSV is not UTF-16	ملف CSV ليس بتنسيق UTF-16
 @msg	CSV is not UTF-8	ملف CSV ليس UTF-8
 @msg	CSV would be larger than {MAX_CSV_BYTES} bytes	سيكون ملف CSV أكبر من {MAX_CSV_BYTES} بايت
-@msg	Cannot change guides on PathItem {_1}: guides are locked	لا يمكن تغيير الأدلة في عنصر المسار {_1}: الأدلة مقفلة
+@msg	Cannot change guides on PathItem {_1}: guides are locked	لا يمكن تغيير الخطوط الإرشادية في عنصر المسار {_1}: الخطوط الإرشادية مقفلة
 @msg	Cannot duplicate {name} {_1}	لا يمكن استنساخ {name} {_1}
 @msg	Cannot edit PathItem {_1}: it is on a locked artboard	لا يمكن تحرير عنصر المسار {_1}: فهو موجود على مساحة عمل مقفلة
 @msg	Cannot edit PathItem {_1}: it, or a layer or group it is in, is hidden or locked	لا يمكن تحرير عنصر المسار {_1}: العنصر نفسه، أو إحدى الطبقات أو المجموعات التي ينتمي إليها، مخفية أو مقفلة
 @msg	Cannot edit page item {_1}	لا يمكن تحرير عنصر الصفحة {_1}
 @msg	Cannot edit {name} {_1}: {why}	لا يمكن تحرير {name} {_1}: {why}
-@msg	Cannot make PathItem {_1} a guide: it is a clipping path	لا يمكن تحويل عنصر المسار {_1} إلى دليل: فهو يمثل مسار قص
+@msg	Cannot make PathItem {_1} a guide: it is a clipping path	لا يمكن تحويل عنصر المسار {_1} إلى خط إرشاد: فهو يمثل مسار قص
 @msg	Cannot move {name} {_1}	لا يمكن نقل {name} {_1}
 @msg	Cannot select PathItem {_1}	لا يمكن تحديد عنصر المسار {_1}
-@msg	Cannot select PathItem {_1}: guides are locked	لا يمكن تحديد عنصر المسار {_1}: الأدلة مقفلة
+@msg	Cannot select PathItem {_1}: guides are locked	لا يمكن تحديد عنصر المسار {_1}: الخطوط الإرشادية مقفلة
 @msg	Cannot select {name} {_1}	تعذَّر تحديد {name} {_1}
 @msg	Cannot set {what}: new art's pattern `{pattern}` has a placement of its own, which is not available yet	تعذَّر تعيين {what}: نمط العنصر الفني الجديد `{pattern}` له موضع خاص به، وهو غير متاح حالياً
 @msg	Cannot set {what}: new art's pattern `{pattern}` is not in this document	تعذَّر تعيين {what}: نمط العنصر الفني الجديد `{pattern}` غير موجود في هذا المستند
 @msg	Cannot write to the location of “{name}”; choose where to save it	تعذَّر الكتابة في الموقع "{name}"؛ اختر مكان الحفظ
-@msg	Changing guides on a path inside a compound path is not available yet	لا يمكن تغيير الأدلة الموجودة على مسار داخل مسار مركب حالياً
+@msg	Changing guides on a path inside a compound path is not available yet	لا يمكن تغيير الخطوط الإرشادية الموجودة على مسار داخل مسار مركب حالياً
 @msg	Choose a .js, .mjs or .jsx script	اختر ملف نص برمجي بصيغة .js أو .mjs أو .jsx
 @msg	Choose a circle or a perfect arc	اختر دائرة أو قوساً منتظماً
 @msg	Choose a precision from 0 to 6	حدد درجة الدقة (من 0 إلى 6)
@@ -5500,8 +5500,8 @@ swatch	[Registration]	[تسجيل]
 @msg	Couldn't save recovery data: {e}. Copies go to {folder}, the folder set in Preferences; to use another folder, set Preferences → File Handling → Data Recovery → Folder (recoveryFolder)	تعذّر حفظ بيانات الاسترداد: {e}. يتم حفظ النسخ في {folder}، وهو المجلد المحدد في التفضيلات. لاستخدام مجلد آخر، انتقل إلى التفضيلات ← معالجة الملفات ← استعادة البيانات ← المجلد
 @msg	Couldn't save the disabled plug-ins for the next launch	تعذّر حفظ المكونات الإضافية المعطلة لاستخدامها عند التشغيل التالي
 @msg	Create Outlines: select text objects	تحويل النص إلى مسارات: يرجى تحديد كائنات نصية
-@msg	Create from Guides: the document has no artboard	الإنشاء من الأدلة: المستند لا يحتوي على مساحة عمل
-@msg	Create from Guides: the guides make more than {MAX_PIECES} slices	الإنشاء من الأدلة: تؤدي الأدلة إلى إنشاء أكثر من {MAX_PIECES} شريحة
+@msg	Create from Guides: the document has no artboard	الإنشاء من الخطوط الإرشادية: المستند لا يحتوي على مساحة عمل
+@msg	Create from Guides: the guides make more than {MAX_PIECES} slices	الإنشاء من الخطوط الإرشادية: تؤدي الخطوط الإرشادية إلى إنشاء أكثر من {MAX_PIECES} شريحة
 @msg	Create from Selection: the selection has no area	الإنشاء من التحديد: التحديد لا يشغل أي مساحة
 @msg	Create needs fills, strokes or both	يتطلب الإنشاء وجود تعبئات أو حدود أو كليهما
 @msg	Cross-document placement is not available	الإدراج عبر المستندات غير متاح
@@ -5600,7 +5600,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Live Paint: select paths or compound paths	التلوين المباشر: حدد مسارات أو مسارات مركبة
 @msg	Live Paint: these paths are too degenerate to paint	التلوين المباشر: هذه المسارات معقدة أو تالفة لدرجة تمنع تلوينها
 @msg	Live Paint: {e} to paint	التلوين المباشر: استخدم {e} للتلوين
-@msg	Make Guides: select paths	إنشاء أدلة: حدد المسارات
+@msg	Make Guides: select paths	إنشاء خطوط إرشاد: حدد المسارات
 @msg	Map Art maps symbols onto Extrude & Bevel (Classic) and Revolve (Classic)	ميزة "تعيين العمل الفني" تقوم بتعيين الرموز على الأشكال الناتجة عن "البثق والشطب" أو "التدوير"
 @msg	Measured anchor no longer exists	العقدة المقاسة لم تعد موجودة
 @msg	Measured path no longer exists	المسار المقاس لم يعد موجوداً
@@ -5701,7 +5701,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Reflect.{function}: the target is not an object	Reflect.{function}: الهدف ليس كائناً
 @msg	RegExp.prototype.{name} was called on a value that is not a RegExp object	تم استدعاء RegExp.prototype.{name} على قيمة ليست كائناً من نوع RegExp
 @msg	Rejoin Path Pieces: too many paths to rejoin at once	إعادة دمج أجزاء المسار: عدد المسارات المراد دمجها في آن واحد كبير جداً
-@msg	Release Guides: no guides	تحرير الأدلة: لا توجد أدلة
+@msg	Release Guides: no guides	تحرير الخطوط الإرشادية: لا توجد خطوط إرشاد
 @msg	Release: no layer to put the rectangle in	إلغاء: لا توجد طبقة لوضع المستطيل فيها
 @msg	Reordering a path inside a compound path is not available yet	إعادة ترتيب مسار داخل مسار مركب غير متاحة حالياً
 @msg	Replace Spine: select a blend and a path	استبدال المحور: يرجى تحديد دمج تدريجي ومسار
@@ -5884,7 +5884,7 @@ swatch	[Registration]	[تسجيل]
 @msg	TracingOptions.{name} must be a {kind} value	يجب أن تكون قيمة TracingOptions.{name} من نوع {kind}
 @msg	Trap: no edges of different colours meet among the selected objects	عملية الدمج: لا توجد حواف ذات ألوان مختلفة تلتقي ضمن الكائنات المحددة
 @msg	Trap: select two or more objects filled with solid colours	عملية الدمج: يرجى تحديد كائنين أو أكثر مملوءين بألوان صلبة
-@msg	Trim View hides the guides and the grid; turn it off first	وضع العرض "Trim View" يخفي الأدلة والشبكة؛ يرجى إيقاف تشغيله أولاً
+@msg	Trim View hides the guides and the grid; turn it off first	عرض القص يخفي الخطوط الإرشادية والشبكة؛ أوقفه أولاً
 @msg	TypedArray cannot be called or constructed; use a typed array constructor such as Uint8Array	لا يمكن استدعاء أو إنشاء كائن من النوع TypedArray؛ استخدم مُنشئ مصفوفة مُحددة النوع، مثل Uint8Array
 @msg	TypedArray.from must be called on a typed array constructor	يجب استدعاء TypedArray.from على مُنشئ مصفوفة مُحددة النوع
 @msg	TypedArray.of must be called on a typed array constructor	يجب استدعاء TypedArray.of على مُنشئ مصفوفة مُحددة النوع
@@ -5952,7 +5952,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`args` must be an object	يجب أن تكون قيمة `args` كائناً
 @msg	`args{place}` is nested more than 64 levels deep	`args{place}` تتجاوز 64 مستوى من التداخل
 @msg	`artboard` must be a whole number	يجب أن تكون قيمة `artboard` عدداً صحيحاً
-@msg	`artboard` must be an artboard's index	يجب أن تكون قيمة `artboard` فهرساً للوحة فنية
+@msg	`artboard` must be an artboard's index	يجب أن تكون قيمة `artboard` فهرس مساحة عمل
 @msg	`artboard` must be the index of an artboard of the document	يجب أن تكون قيمة `artboard` فهرساً لمساحة عمل في المستند
 @msg	`artboardsAt` must be [x, y]	يجب أن تكون قيمة `artboardsAt` بصيغة [x, y]
 @msg	`artboards` must be a list of artboard indices	يجب أن تكون قيمة `artboards` قائمة بفهارس مساحات العمل
@@ -6131,7 +6131,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`group` must be one of {_1}	يجب أن تكون قيمة `group` أحد القيم التالية: {_1}
 @msg	`group` must be the Objects on Path group of `member` and `target`	يجب أن تكون قيمة `group` مجموعة "العناصر على المسار" الخاصة بـ `member` و `target`
 @msg	`guideLabel` is null, a layer color's name or #rrggbb	يجب أن تكون قيمة `guideLabel` قيمة فارغة، أو اسم لون طبقة، أو قيمة بصيغة #rrggbb
-@msg	`guide` must be a guide index (guide.list)	يجب أن تكون قيمة `guide` فهرس دليل
+@msg	`guide` must be a guide index (guide.list)	يجب أن تكون قيمة `guide` فهرس خط إرشاد
 @msg	`hAlign` must be default, left, center or right	يجب أن تكون قيمة `hAlign` أحد القيم: default أو left أو center أو right
 @msg	`handles` is empty	`handles` فارغ
 @msg	`handles` must be an array	يجب أن تكون قيمة `handles` مصفوفة
@@ -6804,7 +6804,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a graph has at most {_1} series, so it transposes with at most that many categories	يحتوي الرسم البياني على {_1} من السلاسل كحد أقصى، لذا عند تبديل المحاور فإنه يتعامل مع هذا العدد كحد أقصى من الفئات
 @msg	a graphic style named `{to}` already exists	يوجد بالفعل نمط رسومي يحمل الاسم `{to}`
 @msg	a group crosses a multi-layer mask	تتقاطع مجموعة مع قناع متعدد الطبقات
-@msg	a guide has no curvature circle	لا يوجد دليل يحتوي على دائرة انحناء
+@msg	a guide has no curvature circle	لا يوجد خط إرشاد يحتوي على دائرة انحناء
 @msg	a heavy filter runs in the background, so it can't declare `commands`	يعمل مرشح ثقيل في الخلفية، لذا لا يمكنه الإعلان عن `commands`
 @msg	a host function returned a Symbol in a realm without Symbol	أرجعت دالة مضيفة قيمة من نوع "رمز" في بيئة لا تدعم هذا النوع
 @msg	a host function waited for its result where the run cannot pause	انتظرت دالة مضيفة الحصول على نتيجتها في سياق لا يمكن فيه إيقاف التنفيذ مؤقتاً
@@ -6988,7 +6988,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a {sw} × {sh} image can't be resized to {width} × {height} pixels	لا يمكن تغيير أبعاد صورة بحجم {sw} × {sh} لتصبح {width} × {height} بكسل
 @msg	a {width} × {height} image is too large	الصورة ذات الأبعاد {width} × {height} كبيرة جداً
 @msg	a {width} × {height} image: {e}	صورة بأبعاد {width} × {height}: {e}
-@msg	absolute needs objects selected: ruler guides have no bounding box angle	يتطلب الأمر تحديد كائنات؛ فأدلة المسطرة لا تملك زاوية لصندوق الإحاطة
+@msg	absolute needs objects selected: ruler guides have no bounding box angle	يتطلب الأمر تحديد كائنات؛ فخطوط إرشاد المسطرة لا تملك زاوية لصندوق الإحاطة
 @msg	action is required	هذا الإجراء مطلوب
 @msg	action step {_1} (`{id}`) failed: {reason}	فشلت خطوة الإجراء {_1} (`{id}`): {reason}
 @msg	activeDataset must be a Dataset	يجب أن يكون activeDataset من النوع Dataset
@@ -7018,7 +7018,7 @@ swatch	[Registration]	[تسجيل]
 @msg	an XML value cannot be inserted into itself or its descendants	لا يمكن إدراج قيمة XML داخل نفسها أو داخل العناصر التابعة لها
 @msg	an XML value's children cannot be assigned by position	لا يمكن تعيين العناصر التابعة لقيمة XML بناءً على موقعها
 @msg	an XML value's children cannot be deleted by position	لا يمكن حذف العناصر التابعة لقيمة XML بناءً على موقعها
-@msg	an XMLList converts to XML only when it has one item	عنصر لا يتم تحويل XMLList إلى XML إلا عندما يحتوي على عنصر واحد فقط
+@msg	an XMLList converts to XML only when it has one item	لا يُحوَّل XMLList إلى XML إلا عندما يحتوي على عنصر واحد فقط
 @msg	an XPath node test is missing	اختبار عقدة XPath مفقود
 @msg	an XPath operand is missing	معامل XPath مفقود
 @msg	an XPath operator is missing	عامل تشغيل XPath مفقود
@@ -7587,7 +7587,7 @@ swatch	[Registration]	[تسجيل]
 @msg	give `name` or `path`, not both	قدِّم `name` أو `path`، وليس كليهما
 @msg	give `name`, an SVG filter's name	قدِّم `name`، وهو اسم مرشح (فلتر) SVG
 @msg	give `params` or `reset`, not both	قدِّم `params` أو `reset`، وليس كليهما
-@msg	give `path` (a .wasm file) or `dataBase64` (the module)	قدِّم `path` (ملف .wasm) ملف) أو `dataBase64` (الوحدة النمطية)
+@msg	give `path` (a .wasm file) or `dataBase64` (the module)	قدِّم `path` (ملف .wasm) أو `dataBase64` (الوحدة النمطية)
 @msg	give `path` or `data`	حدد `path` أو `data`
 @msg	give `path` or `name`, not both	حدد `path` أو `name` (وليس كلاهما)
 @msg	give `path`, `data` or `dataBase64`	حدد `path` أو `data` أو `dataBase64`
@@ -7677,8 +7677,8 @@ swatch	[Registration]	[تسجيل]
 @msg	gridSize must be small, medium or large	يجب أن تكون قيمة gridSize إما small (صغير) أو medium (متوسط) أو large (كبير)
 @msg	gridlineIntersection must be true or false	يجب أن تكون قيمة gridlineIntersection إما true (صحيح) أو false (خطأ)
 @msg	group must be the id of a Shaper Group	يجب أن تكون قيمة group هي المعرّف الخاص بـ Shaper Group (مجموعة تشكيل)
-@msg	guide {g} is not selected	الدليل {g} غير محدد
-@msg	guides are locked	الأدلة مقفلة
+@msg	guide {g} is not selected	خط الإرشاد {g} غير محدد
+@msg	guides are locked	الخطوط الإرشادية مقفلة
 @msg	handle must be 0..3	يجب أن تكون قيمة handle في النطاق من 0 إلى 3
 @msg	handle must be in or out	يجب أن تكون قيمة handle إما in (داخل) أو out (خارج)
 @msg	handler at {_1} expects {_2} values but its range starts with {d}	يتوقع المعالج عند {_1} قيماً من النوع {_2}، لكن نطاقه يبدأ بـ {d}
@@ -8164,9 +8164,9 @@ swatch	[Registration]	[تسجيل]
 @msg	no graphic style `{n}`	لا يوجد نمط رسومي `{n}`
 @msg	no graphic style `{n}` in `{_1}`	لا يوجد نمط رسومي `{n}` في `{_1}`
 @msg	no graphic style library `{key}` (see graphicStyle.libraries)	لا توجد مكتبة أنماط رسومية `{key}` (راجع graphicStyle.libraries)
-@msg	no guide selected	لم يتم تحديد دليل
-@msg	no guide selected (or give an index)	لم يتم تحديد دليل (أو يرجى تقديم فهرس)
-@msg	no guide {i}	لا يوجد دليل {i}
+@msg	no guide selected	لم يتم تحديد خط إرشاد
+@msg	no guide selected (or give an index)	لم يتم تحديد خط إرشاد (أو مرّر فهرسًا)
+@msg	no guide {i}	لا يوجد خط إرشاد {i}
 @msg	no history state {v}	لا توجد حالة في السجل {v}
 @msg	no history to clear	لا يوجد سجل لمسحه
 @msg	no images in the folder	لا توجد صور في المجلد
@@ -8709,7 +8709,7 @@ swatch	[Registration]	[تسجيل]
 @msg	rows and cols must be 1..50	يجب أن يكون عدد الصفوف والأعمدة بين 1 و50
 @msg	rows and columns must be 1..500	يجب أن يكون عدد الصفوف والأعمدة بين 1 و500
 @msg	rows of objects whose appearances differ can't be reordered together	لا يمكن إعادة ترتيب صفوف العناصر التي تختلف في مظهرها معاً
-@msg	ruler guides can't be isolated	لا يمكن عزل خطوط الإرشاد (أدلة المسطرة)
+@msg	ruler guides can't be isolated	لا يمكن عزل الخطوط الإرشادية (خطوط إرشاد المسطرة)
 @msg	sampled text would exceed the canvas (coordinates out of range)	النص المأخوذ كعينة سيتجاوز لوحة الرسم (الإحداثيات خارج النطاق)
 @msg	save the document first: Package collects a saved document	احفظ المستند أولاً: تتطلب عملية التجميع وجود مستند محفوظ
 @msg	save the document first: copy puts the file in its folder	احفظ المستند أولاً: عملية النسخ تضع الملف في مجلده الخاص
@@ -8800,7 +8800,7 @@ swatch	[Registration]	[تسجيل]
 @msg	select members of a compound shape	حدد عناصر ضمن شكل مركب
 @msg	select objects or give `color`	حدد كائنات أو أدخل `color`
 @msg	select objects or give ids	حدد كائنات أو أدخل المعرفات
-@msg	select objects to align to the guide	حدد كائنات لمحاذاتها مع الدليل
+@msg	select objects to align to the guide	حدد كائنات لمحاذاتها مع خط الإرشاد
 @msg	select objects, not layers	حدد كائنات، وليس طبقات
 @msg	select one Intertwine group	حدد مجموعة "تشابك" واحدة
 @msg	select one generated art object	حدد كائناً فنياً مُنشأً واحداً
@@ -9222,7 +9222,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the file is version {n}, made by a newer Kasheeda	الملف من الإصدار {n}، وقد أُنشئ بواسطة إصدار أحدث من برنامج كشيدة
 @msg	the file isn't valid SVG: {e}	الملف ليس ملف SVG صالحاً: {e}
 @msg	the file names no device to simulate	الملف لا يحدد جهازاً لمحاكاته
-@msg	the file names no plate	الملف لا يحدد لوحة
+@msg	the file names no plate	الملف لا يحدد لوحًا
 @msg	the file names no rendering intent	الملف لا يحدد نمط عرض
 @msg	the file stopped being read (please report this bug)	توقفت عملية قراءة الملف (يرجى الإبلاغ عن هذا الخطأ البرمجي)
 @msg	the file was saved by a newer version of Kasheeda (version {v})	تم حفظ الملف بواسطة إصدار أحدث من برنامج كشيدة (الإصدار {v})
@@ -9248,7 +9248,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the graphics could not be drawn	تعذّر رسم العناصر الرسومية
 @msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	تتطلب العناصر الرسومية مساحة قوام تزيد عن {MAX_TEXTURE_PIXELS} ​​بكسل: يرجى تقليل قيمة textureSize (الحالية هي {size})
 @msg	the grommet inset is too large for the banner	مسافة إزاحة الحلقة المعدنية كبيرة جداً بالنسبة للافتة
-@msg	the guide is hidden or locked	الدليل مخفي أو مقفل
+@msg	the guide is hidden or locked	خط الإرشاد مخفي أو مقفل
 @msg	the guide is on a hidden or locked layer	الخط الإرشادي موجود على طبقة مخفية أو مقفلة
 @msg	the header `{cell}` for `{name}` would read back as the variable `{other}`: rename one of them	العنصر `{cell}` (المخصص لـ `{name}`) سيظهر عند القراءة كمتغير يحمل الاسم `{other}`: يرجى إعادة تسمية أحد العنصرين
 @msg	the hem is too deep for the banner	عمق الحافة المطوية كبير جداً بالنسبة للافتة
@@ -9587,8 +9587,8 @@ swatch	[Registration]	[تسجيل]
 @msg	the written PDF's metadata can't be edited	لا يمكن تعديل البيانات الوصفية لملف PDF المُنشأ
 @msg	the {_1} file holds no records	الملف {_1} لا يحتوي على أي سجلات
 @msg	the {_1} header is damaged	رأس الملف {_1} تالف
-@msg	the {_1} plate can't be read: {e}	لا يمكن قراءة اللوحة {_1}: {e}
-@msg	the {_1} plate lies outside the file	اللوحة {_1} تقع خارج نطاق الملف
+@msg	the {_1} plate can't be read: {e}	لا يمكن قراءة اللوح {_1}: {e}
+@msg	the {_1} plate lies outside the file	اللوح {_1} يقع خارج نطاق الملف
 @msg	the {_1} slider has no field `{field}`	عنصر التحكم {_1} لا يحتوي على الحقل `{field}`
 @msg	the {kind} tool has no options	الأداة {kind} لا تحتوي على خيارات
 @msg	the {kind} tool has no size dialog	الأداة {kind} لا تحتوي على مربع حوار لتحديد الحجم
