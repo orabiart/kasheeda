@@ -5601,10 +5601,10 @@ swatch	[Registration]	[تسجيل]
 @msg	Live Paint: these paths are too degenerate to paint	التلوين المباشر: هذه المسارات معقدة أو تالفة لدرجة تمنع تلوينها
 @msg	Live Paint: {e} to paint	التلوين المباشر: استخدم {e} للتلوين
 @msg	Make Guides: select paths	إنشاء خطوط إرشاد: حدد المسارات
-@msg	Map Art maps symbols onto Extrude & Bevel (Classic) and Revolve (Classic)	ميزة "تعيين العمل الفني" تقوم بتعيين الرموز على الأشكال الناتجة عن "البثق والشطب" أو "التدوير"
+@msg	Map Art maps symbols onto Extrude & Bevel (Classic) and Revolve (Classic)	تعيّن ميزة "تعيين العمل الفني" الرموز على الأشكال الناتجة عن "البثق والشطب" أو "التدوير"
 @msg	Measured anchor no longer exists	العقدة المقاسة لم تعد موجودة
 @msg	Measured path no longer exists	المسار المقاس لم يعد موجوداً
-@msg	Measured segment no longer exists	المقطع المقاسة لم تعد موجودة
+@msg	Measured segment no longer exists	المقطع المقاس لم يعد موجودًا
 @msg	Multichannel PSD files can't be read: save it in RGB, CMYK or Grayscale mode	لا يمكن قراءة ملفات PSD متعددة القنوات: احفظ الملف بنمط RGB أو CMYK أو التدرج الرمادي
 @msg	Namespace.prototype.toString needs a Namespace	تتطلب الدالة Namespace.prototype.toString وجود Namespace (نطاق اسم)
 @msg	New Document profiles need the preferences folder, which this run doesn't have	تتطلب ملفات تعريف المستندات الجديدة وجود مجلد التفضيلات، وهو غير متاح في هذه الجلسة
@@ -5647,7 +5647,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Open a document before drawing a graph	افتح مستنداً قبل رسم مخطط بياني
 @msg	Open a document before editing paths.	افتح مستنداً قبل تعديل المسارات
 @msg	Open a document before using Split Into Grid.	افتح مستنداً قبل استخدام ميزة "التقسيم إلى شبكة"
-@msg	Opened {url}	تم الفتح {url}
+@msg	Opened {url}	تم فتح {url}
 @msg	Optimize to File Size: there is no image to measure	تحسين حجم الملف: لا توجد صورة لقياسها
 @msg	Outline Stroke: no stroked paths selected	تحويل الحد إلى مسار: لم يتم تحديد أي مسارات ذات حدود
 @msg	PCX files with {bits}-bit pixels in {planes} planes can't be read	لا يمكن قراءة ملفات PCX التي تحتوي على وحدات بكسل بعمق {bits} بت عبر {planes} من المستويات
@@ -5681,7 +5681,7 @@ swatch	[Registration]	[تسجيل]
 @msg	PrintJobOptions.artboardRange: {e}	PrintJobOptions.artboardRange: {e}
 @msg	PrintOptions.printerName names no installed printer: {name}	الاسم المحدد في PrintOptions.printerName لا يطابق أي طابعة مثبتة: {name}
 @msg	PrintPaperOptions.width and height apply only to custom paper, not {name}	ينطبق الخياران PrintPaperOptions.width وPrintPaperOptions.height على أحجام الورق المخصصة فقط، ولا ينطبقان على {name}
-@msg	Printing from scripts is not available here: the script's print jobs were not sent	الطباعة عبر البرمجيات النصية غير متاحة هنا: لم يتم إرسال مهام الطباعة الخاصة بالبرنامج النصي
+@msg	Printing from scripts is not available here: the script's print jobs were not sent	الطباعة عبر النصوص البرمجية غير متاحة هنا: لم يتم إرسال مهام الطباعة الخاصة بالبرنامج النصي
 @msg	Printing to a printer is not available here: set jobOptions.file to print to a file	الطباعة باستخدام طابعة غير متاحة هنا: اضبط jobOptions.file للطباعة إلى ملف
 @msg	Promise must be called with new	يجب استدعاء Promise باستخدام الكلمة المفتاحية new
 @msg	Promise.prototype.finally was called on a value that is not an object	تم استدعاء Promise.prototype.finally على قيمة ليست كائناً
@@ -5701,7 +5701,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Reflect.{function}: the target is not an object	Reflect.{function}: الهدف ليس كائناً
 @msg	RegExp.prototype.{name} was called on a value that is not a RegExp object	تم استدعاء RegExp.prototype.{name} على قيمة ليست كائناً من نوع RegExp
 @msg	Rejoin Path Pieces: too many paths to rejoin at once	إعادة دمج أجزاء المسار: عدد المسارات المراد دمجها في آن واحد كبير جداً
-@msg	Release Guides: no guides	تحرير الخطوط الإرشادية: لا توجد خطوط إرشاد
+@msg	Release Guides: no guides	إلغاء الخطوط الإرشادية: لا توجد خطوط إرشاد
 @msg	Release: no layer to put the rectangle in	إلغاء: لا توجد طبقة لوضع المستطيل فيها
 @msg	Reordering a path inside a compound path is not available yet	إعادة ترتيب مسار داخل مسار مركب غير متاحة حالياً
 @msg	Replace Spine: select a blend and a path	استبدال المحور: حدد دمج تدريجي ومسار
@@ -5713,7 +5713,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Revolve cap must be a boolean	يجب أن تكون قيمة غطاء التدوير منطقية
 @msg	Revolve edge must be left or right	يجب أن تكون حافة التدوير إما "يسار" أو "يمين"
 @msg	Revolve maps graphics onto its side: map them onto the front	تقوم عملية التدوير بتعيين الرسومات على الجانب؛ عيّنها على الواجهة الأمامية
-@msg	Revolve paint is too complex for this surface; reduce Segments or simplify the gradient	طلاء التدوير معقد للغاية بالنسبة لهذا السطح؛ قلل عدد القطاعات أو بسّط التدرج اللوني
+@msg	Revolve paint is too complex for this surface; reduce Segments or simplify the gradient	تلوين التدوير معقد للغاية بالنسبة لهذا السطح؛ قلل عدد القطاعات أو بسّط التدرج اللوني
 @msg	Revolve profile contains invalid coordinates	يحتوي ملف تعريف التدوير على إحداثيات غير صالحة
 @msg	Revolve profile is too complex	ملف تعريف التدوير معقد للغاية
 @msg	Revolve projection is not finite	إسقاط التدوير ليس قيمة محدودة
@@ -6470,7 +6470,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`{KEY}` takes at most {MAX_PARAGRAPH_INDENTS} entries (got {_1})	`{KEY}` يقبل بحد أقصى {MAX_PARAGRAPH_INDENTS} من المدخلات (تم تلقي {_1})
 @msg	`{KEY}` takes no `{other}` beside it	`{KEY}` لا يقبل وجود `{other}` بجانبه
 @msg	`{MAP_ART}` entries take surface, symbol, x, y, scaleX, scaleY and rotation, not `{k}`	`{MAP_ART}` تقبل المدخلات التالية: surface، وsymbol، وx، وy، وscaleX، وscaleY، وrotation؛ ولا تقبل `{k}`
-@msg	`{MAP_ART}` maps surface {_1} more than once	`{MAP_ART}` تقوم بتعيين السطح {_1} أكثر من مرة
+@msg	`{MAP_ART}` maps surface {_1} more than once	`{MAP_ART}` تعيّن السطح {_1} أكثر من مرة
 @msg	`{MAP_ART}` must be an array	يجب أن تكون قيمة `{MAP_ART}` مصفوفة
 @msg	`{MAP_ART}` takes at most {MAX_MAPS} maps	`{MAP_ART}` يقبل بحد أقصى {MAX_MAPS} من التعيينات
 @msg	`{MAP_ART}` {key} must be a number from {lo} to {hi}	يجب أن تكون قيمة `{MAP_ART}` القيمة {key} رقماً يتراوح بين {lo} و{hi}
@@ -6917,7 +6917,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a ruler guide goes only directly in a layer or sublayer	لا يمكن وضع خط إرشاد المسطرة إلا مباشرةً داخل طبقة أو طبقة فرعية
 @msg	a run makes at most {MAX_PENDING} placed items with PlacedItems.add	يمكن لعملية تنفيذ واحدة إنشاء ما لا يزيد عن {MAX_PENDING} عنصراً باستخدام الدالة PlacedItems.add
 @msg	a run must be {{"text", "style", "inline"?}}	يجب أن تكون عملية التنفيذ من النوع {{"text", "style", "inline"?}}
-@msg	a run traces a tracing again at most {MAX_RETRACES} times	لا يمكن لعملية تنفيذ أن تقوم بتتبع مسار أكثر من {MAX_RETRACES} مرة
+@msg	a run traces a tracing again at most {MAX_RETRACES} times	لا يمكن لعملية تنفيذ أن تتبّع مسارًا أكثر من {MAX_RETRACES} مرة
 @msg	a script can hold at most {MAX_HANDLES} {what} objects in one run	يمكن لبرنامج نصي أن يحتوي على ما لا يزيد عن {MAX_HANDLES} من كائنات {what} في عملية تنفيذ واحدة
 @msg	a script can make at most {MAX_OPTION_OBJECTS} print option objects in a run	يمكن لبرنامج نصي إنشاء ما لا يزيد عن {MAX_OPTION_OBJECTS} من كائنات خيارات الطباعة في عملية تنفيذ واحدة
 @msg	a script can make at most {MAX_PRESETS} DocumentPresets	يمكن لبرنامج نصي إنشاء ما لا يزيد عن {MAX_PRESETS} من قوالب المستند الجاهزة
