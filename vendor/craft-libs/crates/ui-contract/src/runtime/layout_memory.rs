@@ -964,7 +964,13 @@ fn check(ctx: &Context, moment: &Moment, id: Id, made: &[Call], mut ask: impl Fn
         let total = siblings.len();
         siblings.sort();
         siblings.truncate(12);
-        changed = format!("the transcript holds no leaf for it; {total} leaves share its parent: {siblings:?}");
+        let mut panel: Vec<String> =
+            transcript.leaves.keys().map(|k| format!("{k:?}")).filter(|k| k.contains("scroll_region")).collect();
+        panel.sort();
+        panel.truncate(40);
+        changed = format!(
+            "the transcript holds no leaf for it; {total} leaves share its parent: {siblings:?}; the panel's leaves: {panel:?}"
+        );
     }
     let same = transcript.leaves.get(&id).is_some_and(|leaf| {
         leaf.calls.iter().enumerate().all(|(at, call)| {
