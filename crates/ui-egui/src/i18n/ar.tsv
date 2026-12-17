@@ -4309,7 +4309,7 @@ anchor	Points:	النقاط:
 	Highlight Kerning	أبرز تقنين الأزواج
 	Highlight Rows	أبرز الصفوف
 	Highlight Substituted Fonts	أبرز الخطوط المستبدلة
-	Highlight Tracking	أبرز التتبع
+	Highlight Tracking	أبرز تباعد الأحرف
 	Highlight Variable	أبرز المتغيّر
 	Highlight anchors on mouse over	أبرز العقد عند مرور المؤشر
 	Hindi	الهندية
@@ -4318,7 +4318,7 @@ anchor	Points:	النقاط:
 	Hold Shortcuts	اختصارات الاستمرار
 	Hold a Tool Shortcut to Use the Tool Temporarily	استمر على اختصار أداة لاستخدامها مؤقتًا
 	Hollow	مجوّف
-	Hue/Saturation…	تدرج اللون/التشبّع…
+	Hue/Saturation…	درجة اللون/التشبّع…
 	Identify Objects By	عرّف الكائنات بحسب
 	Image Brush	فرشاة صورة
 	Image Info	معلومات الصورة
@@ -4352,7 +4352,7 @@ anchor	Points:	النقاط:
 	Insert Stop	أدرج نقطة توقف
 	Inspect Document	افحص المستند
 	Inspect Object	افحص الكائن
-	Inspect Plug-in	افحص الإضافة
+	Inspect Plug-in	افحص المكون الإضافي
 	Install Language Pack	ثبّت حزمة اللغة
 	Interface Language	لغة الواجهة
 	Interpolate Control Points When Moving Anchors	استيفاء نقاط التحكم عند تحريك العقد
@@ -4366,8 +4366,8 @@ anchor	Points:	النقاط:
 	Keep Plain Text	احتفظ بالنص العادي
 	Keyboard Shortcut Conflicts	تعارضات اختصارات لوحة المفاتيح
 	Keyboard Shortcut Set	مجموعة اختصارات لوحة المفاتيح
-	Kinsoku Set Base	أساس مجموعة كينسوكو
-	Kinsoku Sets	مجموعات كينسوكو
+	Kinsoku Set Base	أساس مجموعة Kinsoku
+	Kinsoku Sets	مجموعات Kinsoku
 	Knife	سكين
 	Konkani	الكونكانية
 	Language Options	خيارات اللغة
@@ -4423,7 +4423,7 @@ anchor	Points:	النقاط:
 	Load Metafile into Clipboard	حمّل ملفًا وصفيًا إلى الحافظة
 	Load PDF into Clipboard	حمّل PDF إلى الحافظة
 	Load Paragraph Styles…	حمّل أنماط الفقرات…
-	Load Place Cursor	حمّل مؤشر الإدراج
+	Load Place Cursor	حمّل مؤشر الوضع
 	Load Proof Setup…	حمّل إعداد المعاينة…
 	Load SVG into Clipboard	حمّل SVG إلى الحافظة
 	Load Text into Clipboard	حمّل نصًا إلى الحافظة
@@ -4440,9 +4440,9 @@ anchor	Points:	النقاط:
 	Make Perforation Line	أنشئ خط تخريم
 	Malayalam	المالايالامية
 	Manually	يدويًا
-	Map Art	إسقاط الرسم
-	Map Graphic	إسقاط الرسم البياني
-	Map Markers	إسقاط العلامات
+	Map Art	تعيين العمل الفني
+	Map Graphic	تعيين الرسم البياني
+	Map Markers	تعيين العلامات
 	Marathi	الماراثية
 	Mark Bounds of Each	حدّد حدود كل واحد
 	Mark Older Files as [Converted] When Opened	علّم الملفات الأقدم كـ [محوّلة] عند فتحها
@@ -6494,7 +6494,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`{_1}` would be overwritten by the package: choose a different folder or name	`{_1}` سيتم استبداله (الكتابة فوقه) بواسطة الحزمة: اختر مجلد أو اسم مختلف
 @msg	`{_1}`: U+{_2} is a control character or past U+FFFF	`{_1}`: الرمز U+{_2} هو رمز تحكم أو يقع خارج نطاق U+FFFF
 @msg	`{_1}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{_1}`: مجموعة المحارف يمكن أن تحتوي على {CUSTOM_CHARS_MAX} محرفًا كحد أقصى
-@msg	`{_1}`: the document has no Kinsoku set named `{f}`	`{_1}`: لا يحتوي المستند على مجموعة «كينسوكو» تحمل الاسم `{f}`
+@msg	`{_1}`: the document has no Kinsoku set named `{f}`	`{_1}`: لا يحتوي المستند على مجموعة «Kinsoku» تحمل الاسم `{f}`
 @msg	`{_1}`: {_2} is set in `{font}`, a composite font	`{_1}`: تم ضبط {_2} ضمن `{font}`، وهو خط مركب
 @msg	`{_1}`: {msg}	`{_1}`: {msg}
 @msg	`{action}` is no save command	`{action}` لا يتضمن أمر حفظ
@@ -6705,7 +6705,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`{path}` is nested too deeply	`{path}` متداخل بعمق كبير جداً
 @msg	`{path}` must be a bool or an object of bools	يجب أن تكون قيمة `{path}` قيمة منطقية أو كائنًا من القيم المنطقية
 @msg	`{path}` must be {expected}, not {got}	يجب أن تكون قيمة `{path}` {expected}، وليس {got}
-@msg	`{raw}` can't name a Kinsoku set (1 to {KINSOKU_NAME_MAX} characters, no control characters, not None, Hard or Soft)	`{raw}` لا يمكن استخدامه كتسمية لمجموعة «كينسوكو» - (يجب أن يتراوح الطول بين 1 و{KINSOKU_NAME_MAX} من الرموز، مع خلوه من رموز التحكم، وألا تكون قيمته "None" أو "Hard" أو "Soft")
+@msg	`{raw}` can't name a Kinsoku set (1 to {KINSOKU_NAME_MAX} characters, no control characters, not None, Hard or Soft)	`{raw}` لا يمكن استخدامه كتسمية لمجموعة «Kinsoku» - (يجب أن يتراوح الطول بين 1 و{KINSOKU_NAME_MAX} من الرموز، مع خلوه من رموز التحكم، وألا تكون قيمته "None" أو "Hard" أو "Soft")
 @msg	`{raw}` can't name a character set (1 to {COMPOSITE_NAME_MAX} characters, no control characters)	`{raw}` لا يمكن استخدامه كتسمية لمجموعة رموز (يجب أن يتراوح الطول بين 1 و{COMPOSITE_NAME_MAX} من الرموز، مع خلوه من رموز التحكم)
 @msg	`{raw}` can't name a composite font (1 to {COMPOSITE_NAME_MAX} characters, no control characters)	`{raw}` لا يمكن استخدامه كتسمية لخط مركب (يجب أن يتراوح الطول بين 1 و{COMPOSITE_NAME_MAX} من الرموز، مع خلوه من رموز التحكم)
 @msg	`{swatch}` needs a global or spot base swatch `{base}`	`{swatch}` يتطلب عينة أساسية من نوع «عام» أو «خاص» - `{base}`
@@ -6770,7 +6770,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a document holds at most {_1} SVG filters	يمكن للمستند أن يحتوي على ما لا يزيد عن {_1} من مرشحات (فلاتر) SVG
 @msg	a document holds at most {_1} SVG filters, and applying a default filter adds it	يمكن للمستند أن يحتوي على ما لا يزيد عن {_1} من مرشحات (فلاتر) SVG، وتؤدي إضافة مرشح افتراضي إلى إدراجه ضمنها
 @msg	a document keeps at most {COMPOSITE_FONTS_MAX} composite fonts	يحتفظ المستند بحد أقصى {COMPOSITE_FONTS_MAX} من الخطوط المركبة
-@msg	a document keeps at most {KINSOKU_SETS_MAX} Kinsoku sets	يحتفظ المستند بحد أقصى {KINSOKU_SETS_MAX} من مجموعات «كينسوكو»
+@msg	a document keeps at most {KINSOKU_SETS_MAX} Kinsoku sets	يحتفظ المستند بحد أقصى {KINSOKU_SETS_MAX} من مجموعات «Kinsoku»
 @msg	a document keeps at most {_1} graph designs	يحتفظ المستند بحد أقصى {_1} من تصميمات الرسوم البيانية
 @msg	a document keeps at most {_1} saved selections	يحتفظ المستند بحد أقصى {_1} من التحديدات المحفوظة
 @msg	a document keeps at most {_1} views	يحتفظ المستند بحد أقصى {_1} من طرق العرض
@@ -8273,7 +8273,7 @@ swatch	[Registration]	[تسجيل]
 @msg	no startup preset called {name}	لا يوجد قالب جاهز للبدء يحمل الاسم {name}
 @msg	no stop {i} (the gradient has {n})	لا توجد نقطة توقف تحمل الاسم {i} (التدرج اللوني يحتوي على {n})
 @msg	no style `{name}`	لا يوجد نمط يحمل الاسم `{name}`
-@msg	no such Kinsoku set	مجموعة «كينسوكو» غير موجودة
+@msg	no such Kinsoku set	مجموعة «Kinsoku» غير موجودة
 @msg	no such action	إجراء غير موجود
 @msg	no such action set	مجموعة إجراءات غير موجودة
 @msg	no such action step	خطوة إجراء غير موجودة
@@ -9161,7 +9161,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the document has another SVG filter named {name}: use svgFilter.apply, or svgFilter.define with `replace` to edit it	يحتوي المستند على مرشح SVG آخر يحمل الاسم {name}: استخدم svgFilter.apply، أو svgFilter.define مع `replace` لتعديله
 @msg	the document has never been saved	لم يتم حفظ المستند مطلقاً
 @msg	the document has never been saved: give `folder`	لم يتم حفظ المستند مطلقاً: وفّر `folder`
-@msg	the document has no Kinsoku set named '{shown}'	لا يحتوي المستند على مجموعة «كينسوكو» تحمل الاسم '{shown}'
+@msg	the document has no Kinsoku set named '{shown}'	لا يحتوي المستند على مجموعة «Kinsoku» تحمل الاسم '{shown}'
 @msg	the document has no SVG filter named {name}	لا يحتوي المستند على مرشح SVG يحمل الاسم {name}
 @msg	the document has no SVG filter named {r}	لا يحتوي المستند على مرشح SVG يحمل الاسم {r}
 @msg	the document has no artboard	لا يحتوي المستند على مساحة عمل
@@ -9483,7 +9483,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the session is gone	الجلسة لم تعد موجودة
 @msg	the set “{_1}” has more than one action “{_2}”	المجموعة "{_1}" تحتوي على أكثر من إجراء يحمل الاسم "{_2}"
 @msg	the set “{_1}” has no action “{_2}”	المجموعة "{_1}" لا تحتوي على الإجراء "{_2}"
-@msg	the sets must be a list of Kinsoku sets	يجب أن تكون المجموعات قائمة من مجموعات «كينسوكو»
+@msg	the sets must be a list of Kinsoku sets	يجب أن تكون المجموعات قائمة من مجموعات «Kinsoku»
 @msg	the shape is not an editable original shape of that Shaper Group	الشكل ليس شكلاً أصلياً قابلاً للتعديل ضمن مجموعة التشكيل هذه
 @msg	the shape would reach past the edge of the canvas	الشكل سيتجاوز حافة لوحة الرسم
 @msg	the shape's numbers are out of range	قيم الشكل تقع خارج النطاق المسموح به
@@ -9728,8 +9728,8 @@ swatch	[Registration]	[تسجيل]
 @msg	turn on Use Monitor Profile for Canvas first	يجب أولاً تفعيل خيار «استخدام ملف تعريف الشاشة للوحة الرسم»
 @msg	turn on at least one side	يجب تفعيل جانب واحد على الأقل
 @msg	tutorial `{id}` has no practice sample	درس تعليمي `{id}` لا يتضمن نموذجاً للتطبيق العملي
-@msg	two Kinsoku sets are named `{_1}`	هناك مجموعتا «كينسوكو» تحملان الاسم `{_1}`
-@msg	two Kinsoku sets come from `{f}`	مجموعتا «كينسوكو» تأتيان من `{f}`
+@msg	two Kinsoku sets are named `{_1}`	هناك مجموعتا «Kinsoku» تحملان الاسم `{_1}`
+@msg	two Kinsoku sets come from `{f}`	مجموعتا «Kinsoku» تأتيان من `{f}`
 @msg	two character sets are named `{name}`	هناك مجموعتا محارف تحملان الاسم `{name}`
 @msg	two composite fonts are named `{_1}`	هناك مجموعتا خطوط مركبة تحملان الاسم `{_1}`
 @msg	two saved selections would be named `{_1}`	سيكون هناك تحديدان محفوظان يحملان الاسم `{_1}`
