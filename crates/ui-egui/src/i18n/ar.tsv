@@ -2076,7 +2076,7 @@
 	Toolbar	شريط أدوات
 	{toolbar}, in the {tool} group	{toolbar}، في مجموعة {tool}
 	Cycle Display Sizes	بدّل أحجام العرض
-	Invalid panel layout; restored the default dock	تخطيط لوحات غير صالح؛ أُعيد الرصيف الافتراضي
+	Invalid panel layout; restored the default dock	تخطيط لوحات غير صالح؛ أُعيدت منطقة الإرساء الافتراضية
 	Choose Size, Rotation or Stacking Order.	اختر الحجم أو الدوران أو ترتيب التكويم.
 	Columns:	الأعمدة:
 	Reference Point	نقطة المرجع
@@ -4343,7 +4343,7 @@ anchor	Points:	النقاط:
 	Increase Arc Size	كبّر حجم القوس
 	Increase Font Size	كبّر حجم الخط
 	Increase Font Size by Five Steps	كبّر حجم الخط خمس خطوات
-	Ink Outlines…	حدود الحبر…
+	Ink Outlines…	مسارات الحبر…
 	Ink and Wash	حبر وغسل
 	Inner Glow…	توهج داخلي…
 	Insert Character	أدرج محرفًا
@@ -4975,7 +4975,7 @@ anchor	Points:	النقاط:
 	Simple	بسيط
 	Simplify Anchors…	بسّط المراسي…
 	Sindhi	السندية
-	Size/Leading	الحجم/المسافة بين الأسطر
+	Size/Leading	الحجم/تباعد الأسطر
 	Skill Icons	أيقونات المهارات
 	Slice Selection Tool	أداة تحديد الشرائح
 	Slice Tool	أداة الشرائح
@@ -5459,8 +5459,8 @@ swatch	[Registration]	[تسجيل]
 @msg	Cannot select PathItem {_1}	لا يمكن تحديد عنصر المسار {_1}
 @msg	Cannot select PathItem {_1}: guides are locked	لا يمكن تحديد عنصر المسار {_1}: الخطوط الإرشادية مقفلة
 @msg	Cannot select {name} {_1}	تعذَّر تحديد {name} {_1}
-@msg	Cannot set {what}: new art's pattern `{pattern}` has a placement of its own, which is not available yet	تعذَّر تعيين {what}: نمط العنصر الفني الجديد `{pattern}` له موضع خاص به، وهو غير متاح حالياً
-@msg	Cannot set {what}: new art's pattern `{pattern}` is not in this document	تعذَّر تعيين {what}: نمط العنصر الفني الجديد `{pattern}` غير موجود في هذا المستند
+@msg	Cannot set {what}: new art's pattern `{pattern}` has a placement of its own, which is not available yet	تعذَّر تعيين {what}: نمط العمل الفني الجديد `{pattern}` له موضع خاص به، وهو غير متاح حالياً
+@msg	Cannot set {what}: new art's pattern `{pattern}` is not in this document	تعذَّر تعيين {what}: نمط العمل الفني الجديد `{pattern}` غير موجود في هذا المستند
 @msg	Cannot write to the location of “{name}”; choose where to save it	تعذَّر الكتابة في الموقع "{name}"؛ اختر مكان الحفظ
 @msg	Changing guides on a path inside a compound path is not available yet	لا يمكن تغيير الخطوط الإرشادية الموجودة على مسار داخل مسار مركب حالياً
 @msg	Choose a .js, .mjs or .jsx script	اختر ملف نص برمجي بصيغة .js أو .mjs أو .jsx
@@ -5532,7 +5532,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Duplicating a path inside a compound path is not available yet	نسخ مسار داخل مسار مركب غير متاح بعد
 @msg	EPS Options is no longer open	خيارات EPS لم تعد مفتوحة
 @msg	EPS Save writes all artwork: use document.export for selected-only EPS	حفظ ملف EPS يتضمن كافة الأعمال الفنية؛ استخدم document.export لتصدير العناصر المحددة فقط بصيغة EPS
-@msg	EPS flattener: {e}	أداة تسطيح ملفات EPS: {e}
+@msg	EPS flattener: {e}	أداة تسوية ملفات EPS: {e}
 @msg	EPS options: {e}	خيارات EPS: {e}
 @msg	EPS {field} `{s}`: {allowed}	EPS {field} `{s}`: {allowed}
 @msg	Edit Original opens image and document files only; “{name}” is not one	يفتح خيار "تعديل الأصل" ملفات الصور والمستندات فقط؛ “{name}” ليس خياراً صالحاً
@@ -5649,10 +5649,10 @@ swatch	[Registration]	[تسجيل]
 @msg	Open a document before using Split Into Grid.	افتح مستنداً قبل استخدام ميزة "التقسيم إلى شبكة"
 @msg	Opened {url}	تم الفتح {url}
 @msg	Optimize to File Size: there is no image to measure	تحسين حجم الملف: لا توجد صورة لقياسها
-@msg	Outline Stroke: no stroked paths selected	تحويل المسار إلى حدود: لم يتم تحديد أي مسارات ذات حدود
+@msg	Outline Stroke: no stroked paths selected	تحويل الحد إلى مسار: لم يتم تحديد أي مسارات ذات حدود
 @msg	PCX files with {bits}-bit pixels in {planes} planes can't be read	لا يمكن قراءة ملفات PCX التي تحتوي على وحدات بكسل بعمق {bits} بت عبر {planes} من المستويات
 @msg	PDF content is incomplete or exceeds the reader's limits; no document was imported	محتوى ملف PDF غير مكتمل أو يتجاوز حدود البرنامج؛ لم يتم استيراد أي مستند
-@msg	PDF flattener: {e}	أداة تسطيح ملفات PDF: {e}
+@msg	PDF flattener: {e}	أداة تسوية ملفات PDF: {e}
 @msg	PDF open options require a PDF file	تتطلب خيارات فتح ملفات PDF وجود ملف PDF
 @msg	PDF options: {e}	خيارات PDF: {e}
 @msg	PDF writer error: {0}	خطأ في أداة إنشاء ملفات PDF: {0}
@@ -7366,7 +7366,7 @@ swatch	[Registration]	[تسجيل]
 @msg	could not decode image: {_1}	تعذّر فك ترميز الصورة: {_1}
 @msg	couldn't start the download: {e}	تعذّر بدء التنزيل: {e}
 @msg	counterPer `{c}`: item or file	المُعامل counterPer `{c}`: عنصر أو ملف
-@msg	crop `{_1}`: only PDF pages have art, trim, bleed and media boxes; use "crop" or "bounding"	المُعامل crop `{_1}`: صفحات PDF فقط هي التي تحتوي على حدود (art, trim, bleed, media boxes)؛ استخدم "crop" أو "bounding"
+@msg	crop `{_1}`: only PDF pages have art, trim, bleed and media boxes; use "crop" or "bounding"	المُعامل crop `{_1}`: صفحات PDF فقط هي التي تحتوي على صناديق (art, trim, bleed, media boxes)؛ استخدم "crop" أو "bounding"
 @msg	crop rectangle doesn't overlap the image	مستطيل القص لا يتداخل مع الصورة
 @msg	cropTo is not a crop box	المُعامل cropTo ليس مربع قص
 @msg	cross-reference and object streams aren't supported	لا يتم دعم المراجع التبادلية أو تدفقات الكائنات
@@ -7517,7 +7517,7 @@ swatch	[Registration]	[تسجيل]
 @msg	file.info gave no fields	لم تُرجع الدالة file.info أي حقول
 @msg	files can't be read here	لا يمكن قراءة الملفات هنا
 @msg	files must be {{name, dataBase64}}	يجب أن تكون الملفات من النوع {{name, dataBase64}}
-@msg	fill on a symbol instance must be a solid color or none	يجب أن يكون التعبئة في مثيل الرمز لوناً مصمتاً أو لا شيء
+@msg	fill on a symbol instance must be a solid color or none	يجب أن يكون التعبئة في نسخة الرمز لوناً مصمتاً أو لا شيء
 @msg	finally table {t} out of range	جدول النهاية {t} خارج النطاق
 @msg	finish `{id}` first (see learn.finish)	أنهِ `{id}` أولاً (راجع learn.finish)
 @msg	finish editing the pattern first	أنهِ تحرير النمط أولاً
@@ -7700,7 +7700,7 @@ swatch	[Registration]	[تسجيل]
 @msg	highlight two or more rows to merge	حدد صفين أو أكثر لدمجهما
 @msg	horizontalScale	horizontalScale (المقياس الأفقي)
 @msg	hvcC	hvcC
-@msg	icon docks a panel in the icon column: use window.panel.dock	أيقونة لتثبيت لوحة في عمود الأيقونات: استخدم window.panel.dock
+@msg	icon docks a panel in the icon column: use window.panel.dock	أيقونة لإرساء لوحة في عمود الأيقونات: استخدم window.panel.dock
 @msg	icon must be true or false	يجب أن تكون قيمة icon إما true (صواب) أو false (خطأ)
 @msg	id must be a dimension id	يجب أن يكون المعرف معرفاً لبعد
 @msg	id {value} is a layer, not an object	المعرف {value} يمثل طبقة، وليس كائناً
@@ -8381,8 +8381,8 @@ swatch	[Registration]	[تسجيل]
 @msg	not a composite fonts file: no compositeFonts list	ليس ملف خطوط مركبة: لا يحتوي على قائمة compositeFonts
 @msg	not a composite fonts file: {e}	ليس ملف خطوط مركبة: {e}
 @msg	not a file	ليس ملفاً
-@msg	not a flattener presets file (format `{_1}`)	ليس ملف قوالب جاهزة لعملية التسطيح (بتنسيق `{_1}`)
-@msg	not a flattener presets file: {e}	ليس ملف قوالب جاهزة لعملية التسطيح: {e}
+@msg	not a flattener presets file (format `{_1}`)	ليس ملف قوالب جاهزة لعملية التسوية (بتنسيق `{_1}`)
+@msg	not a flattener presets file: {e}	ليس ملف قوالب جاهزة لعملية التسوية: {e}
 @msg	not a font file	ليس ملف خط
 @msg	not a graphic style library (format `{_1}`)	ليس مكتبة أنماط رسومية (بتنسيق `{_1}`)
 @msg	not a graphic style library: {e}	ليس مكتبة أنماط رسومية: {e}
@@ -8711,7 +8711,7 @@ swatch	[Registration]	[تسجيل]
 @msg	rows of objects whose appearances differ can't be reordered together	لا يمكن إعادة ترتيب صفوف العناصر التي تختلف في مظهرها معاً
 @msg	ruler guides can't be isolated	لا يمكن عزل الخطوط الإرشادية (خطوط إرشاد المسطرة)
 @msg	sampled text would exceed the canvas (coordinates out of range)	النص المأخوذ كعينة سيتجاوز لوحة الرسم (الإحداثيات خارج النطاق)
-@msg	save the document first: Package collects a saved document	احفظ المستند أولاً: تتطلب عملية التجميع وجود مستند محفوظ
+@msg	save the document first: Package collects a saved document	احفظ المستند أولاً: تتطلب عملية الحزمة وجود مستند محفوظ
 @msg	save the document first: copy puts the file in its folder	احفظ المستند أولاً: عملية النسخ تضع الملف في مجلده الخاص
 @msg	save the document with Save As before Save and Close	احفظ المستند باستخدام "حفظ باسم" قبل إجراء "حفظ وإغلاق"
 @msg	saveAs options must be IllustratorSaveOptions, EPSSaveOptions or PDFSaveOptions	يجب أن تكون خيارات "حفظ باسم" من نوع IllustratorSaveOptions أو EPSSaveOptions أو PDFSaveOptions
@@ -8827,11 +8827,11 @@ swatch	[Registration]	[تسجيل]
 @msg	select text to redefine the style from	حدد نصاً لإعادة تعريف النمط بناءً عليه
 @msg	select the art and, on top of it, the mask object	حدد العمل الفني، وضع فوقه كائن القناع
 @msg	select the art for the design	حدد العمل الفني للتصميم
-@msg	select the art for the pattern tile	حدد العنصر الفني لاستخدامه في بلاطة النمط
-@msg	select the art to add first	حدد العنصر الفني المراد إضافته أولاً
+@msg	select the art for the pattern tile	حدد العمل الفني لاستخدامه في بلاطة النمط
+@msg	select the art to add first	حدد العمل الفني المراد إضافته أولاً
 @msg	select the art to collect (or give its ids)	حدد العناصر الفنية المراد تجميعها (أو أدخل مُعرِّفاتها
-@msg	select the art to repeat	حدد العنصر الفني المراد تكراره
-@msg	select the art to weed	حدد العنصر الفني المراد إزالته
+@msg	select the art to repeat	حدد العمل الفني المراد تكراره
+@msg	select the art to weed	حدد العمل الفني المراد إزالته
 @msg	select the artwork to warp	حدد العمل الفني المراد تشويهه
 @msg	select the banner, or mark every artboard	حدد اللافتة، أو حدد جميع مساحات العمل
 @msg	select the content and a path on top	حدد المحتوى ومساراً يقع فوقه
@@ -9005,7 +9005,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the PICT file is damaged	ملف PICT تالف
 @msg	the PSD file has an unknown colour mode ({m})	يحتوي ملف PSD على نمط ألوان غير معروف ({m})
 @msg	the PSD file is cut short	ملف PSD غير مكتمل (مبتور)
-@msg	the PSD file's header is damaged	رأس ملف PSD تالف
+@msg	the PSD file's header is damaged	ترويسة ملف PSD تالف
 @msg	the PSD file's image data can't be read: {e}	تعذّرت قراءة بيانات الصورة في ملف PSD: {e}
 @msg	the PSD file's image data uses an unknown compression ({m})	تستخدم بيانات الصورة في ملف PSD نمط ضغط غير معروف ({m})
 @msg	the PSD file's layer data uses an unknown compression ({m})	تستخدم بيانات الطبقات في ملف PSD نمط ضغط غير معروف ({m})
@@ -9014,23 +9014,23 @@ swatch	[Registration]	[تسجيل]
 @msg	the PSD file's layers take more memory to read than allowed	تتطلب طبقات ملف PSD ذاكرة للقراءة تفوق الحد المسموح به
 @msg	the PSD image is too large to read ({_1} × {_2} pixels)	صورة PSD كبيرة جداً بحيث يتعذّر قراءتها ({_1} × {_2} بكسل)
 @msg	the Pixar file is cut short	ملف Pixar غير مكتمل (مبتور)
-@msg	the Pixar file's header is damaged	رأس ملف Pixar تالف
+@msg	the Pixar file's header is damaged	ترويسة ملف Pixar تالف
 @msg	the Pixar file's image data is damaged	بيانات الصورة في ملف Pixar تالفة
 @msg	the Placement Options target is missing	الهدف في "خيارات الوضع" مفقود
-@msg	the Promise executor is not a function	منفذ الوعود ليس دالة
+@msg	the Promise executor is not a function	منفّذ الـ Promise ليس دالة
 @msg	the RGB policy can't be {_1}	لا يمكن أن تكون سياسة RGB هي {_1}
 @msg	the RTF file has too many paragraphs or formatting changes to place as type (at most {MAX_PARAGRAPHS} paragraphs and {MAX_RUNS} runs)	يحتوي ملف RTF على عدد كبير جداً من الفقرات أو تغييرات التنسيق التي تمنع إدراجه كنص (الحد الأقصى هو {MAX_PARAGRAPHS} فقرة و{MAX_RUNS} وحدة تنسيق/سلسلة تنسيق)
 @msg	the RTF file is too large to place as type (at most {_1} MB)	ملف RTF كبير جداً بحيث يتعذّر إدراجه كنص (الحد الأقصى هو {_1} ميجابايت)
-@msg	the Recolor with Preset target is missing	الـ هدف "إعادة التلوين باستخدام قالب جاهز" مفقود
+@msg	the Recolor with Preset target is missing	هدف "إعادة التلوين باستخدام قالب جاهز" مفقود
 @msg	the SVG Filter dialog is gone	مربع حوار "مرشح SVG" غير موجود
-@msg	the SVG expands to more than {0} nested SVG images	يتوسع ملف SVG ليشمل أكثر من {0} من صور SVG المتداخلة
-@msg	the SVG expands to more than {0} objects	يتوسع ملف SVG ليشمل أكثر من {0} من الكائنات
+@msg	the SVG expands to more than {0} nested SVG images	يتوسع ملف SVG ليشمل أكثر من {0} صورة SVG متداخلة
+@msg	the SVG expands to more than {0} objects	يتوسع ملف SVG ليشمل أكثر من {0} كائن
 @msg	the SVG expands to more than {0} objects, more than the {1} MB of memory available has room for	يتوسع ملف SVG ليشمل أكثر من {0} من الكائنات، وهو عدد يتجاوز سعة الذاكرة المتاحة البالغة {1} ميجابايت
 @msg	the SVG file is larger than {MAX_IMPORT_BYTES} bytes	حجم ملف SVG أكبر من {MAX_IMPORT_BYTES} بايت
 @msg	the SVG filter can't be drawn: check its primitives and their inputs	تعذّر رسم مرشح SVG: تحقق من عناصره الأولية ومدخلاتها
 @msg	the SVG filter has no primitives	مرشح SVG لا يحتوي على أي عناصر أولية
 @msg	the SVG filter is too large once its attributes are written out	حجم مرشح SVG يصبح كبيراً جداً بعد كتابة سماته
-@msg	the SVG filter isn't valid XML: {e}	ملف SVG ليس ملف XML صالحاً: {e}
+@msg	the SVG filter isn't valid XML: {e}	مرشح SVG ليس XML صالحًا: {e}
 @msg	the SVG has no drawable objects	ملف SVG لا يحتوي على كائنات قابلة للرسم
 @msg	the SVG's elements are nested more than {0} deep	عناصر ملف SVG متداخلة بعمق يتجاوز {0}
 @msg	the SVG's style sheets take too long to match	تستغرق عملية مطابقة أوراق أنماط ملف SVG وقتاً طويلاً جداً
@@ -9064,9 +9064,9 @@ swatch	[Registration]	[تسجيل]
 @msg	the XPath name functions need a node-set	تتطلب دوال الأسماء في XPath مدخلاً من نوع "مجموعة عقد"
 @msg	the XPath prefix {shown} is not bound to a namespace	البادئة {shown} في تعبير XPath غير مرتبطة بأي مساحة اسم
 @msg	the XPath variable ${shown} is not bound	المتغير ${shown} في تعبير XPath غير مرتبط بقيمة
-@msg	the action already has 10,000 steps	تحتوي الإجراءات بالفعل على 10,000 خطوة
-@msg	the action has no included steps	لا تتضمن الإجراءات أي خطوات فرعية
-@msg	the action has no steps	لا تحتوي الإجراءات على أي خطوات
+@msg	the action already has 10,000 steps	يحتوي الإجراء بالفعل على 10,000 خطوة
+@msg	the action has no included steps	لا يتضمن الإجراء أي خطوات
+@msg	the action has no steps	لا يحتوي الإجراء على أي خطوات
 @msg	the action set file can't be read in full	تعذّر قراءة ملف مجموعة الإجراءات بالكامل
 @msg	the action set file holds more than 1,000 actions	يحتوي ملف مجموعة الإجراءات على أكثر من 1,000 إجراء
 @msg	the action set file is larger than 8 MiB	يتجاوز حجم ملف مجموعة الإجراءات 8 ميجابايت
@@ -9080,23 +9080,23 @@ swatch	[Registration]	[تسجيل]
 @msg	the active document changed while the question was open; nothing was deleted	تغير المستند النشط أثناء فتح السؤال؛ لم يتم حذف أي شيء
 @msg	the active fill or stroke is drawn through an opacity mask: give `color`	يتم رسم التعبئة أو الحد النشط من خلال قناع عتامة: راجع `color`
 @msg	the active fill or stroke is hidden: give `color`	التعبئة أو الحد النشط مخفي: راجع `color`
-@msg	the active paint is not a gradient	عنصر الرسم النشط ليس تدرجاً لونياً
+@msg	the active paint is not a gradient	التلوين النشط ليس تدرجًا لونيًا
 @msg	the argument list is not an object	قائمة الوسائط ليست كائناً
 @msg	the array buffer is too large	المخزن المؤقت للمصفوفة كبير جداً
 @msg	the array's length is read-only	طول المصفوفة للقراءة فقط
-@msg	the art behind the selection is not one color where it is read, and the color blends with it: give `against`	العنصر الفني الموجود خلف التحديد ليس بلون واحد في المنطقة التي يتم أخذ العينة منها، واللون يمتزج معه: راجع `against`
-@msg	the art could not be sampled	تعذّر أخذ عينة من العنصر الفني
-@msg	the art has no bounds	العنصر الفني ليس له حدود
-@msg	the art is too light for any dots	العنصر الفني فاتح جداً بحيث لا يمكن وضع أي نقاط عليه
-@msg	the art of a graph design in a graph series is drawn again from the design: edit the design to change it	يتم إعادة رسم العنصر الفني الخاص بتصميم الرسم البياني استناداً إلى التصميم الأصلي: عدّل التصميم لإجراء تغييرات عليه
-@msg	the art on them differs from the page's in {_1}% of it	يختلف العنصر الفني الموجود عليها عن ذلك الموجود في الصفحة بنسبة {_1}%
+@msg	the art behind the selection is not one color where it is read, and the color blends with it: give `against`	العمل الفني الموجود خلف التحديد ليس بلون واحد في المنطقة التي يتم أخذ العينة منها، واللون يمتزج معه: راجع `against`
+@msg	the art could not be sampled	تعذّر أخذ عينة من العمل الفني
+@msg	the art has no bounds	العمل الفني ليس له حدود
+@msg	the art is too light for any dots	العمل الفني فاتح جداً بحيث لا يمكن وضع أي نقاط عليه
+@msg	the art of a graph design in a graph series is drawn again from the design: edit the design to change it	يتم إعادة رسم العمل الفني الخاص بتصميم الرسم البياني استناداً إلى التصميم الأصلي: عدّل التصميم لإجراء تغييرات عليه
+@msg	the art on them differs from the page's in {_1}% of it	يختلف العمل الفني الموجود عليها عن ذلك الموجود في الصفحة بنسبة {_1}%
 @msg	the artboard is locked	مساحة العمل مقفلة
 @msg	the artboard to fit must be a positive size up to {_1} pt	يجب أن يكون حجم مساحة العمل المراد مطابقته قيمة موجبة تصل إلى {_1} نقطة
 @msg	the artboards don't fit on the canvas: fewer artboards, less spacing or a smaller size	لا تتسع مساحات العمل داخل لوحة الرسم: قلل عدد المساحات، أو قلل المسافات بينها، أو صغّر حجمها
-@msg	the artwork is too large for EPS: what follows 256 MB of PostScript was left out	العنصر الفني كبير جداً بالنسبة لصيغة EPS: تم استبعاد ما يتجاوز 256 ميجابايت من بيانات PostScript
-@msg	the background worker stopped	توقفت العملية التي تعمل في الخلفية
+@msg	the artwork is too large for EPS: what follows 256 MB of PostScript was left out	العمل الفني كبير جداً بالنسبة لصيغة EPS: تم استبعاد ما يتجاوز 256 ميجابايت من بيانات PostScript
+@msg	the background worker stopped	توقف العامل في الخلفية
 @msg	the banner has no width or height	اللافتة ليس لها عرض أو ارتفاع
-@msg	the blend has no spine	الدمج التدريجي ليس له مسار توجيهي
+@msg	the blend has no spine	الدمج التدريجي ليس له محور
 @msg	the bridged circles are too complex to unite	الدوائر الموصولة معقدة للغاية بحيث لا يمكن دمجها معاً
 @msg	the buffer's length must be a multiple of {size}	يجب أن يكون طول المخزن المؤقت مضاعفاً للرقم {size}
 @msg	the built version is empty	النسخة المُنشأة فارغة
@@ -9105,7 +9105,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the byte offset of a {_1} must be a multiple of {size}	يجب أن يكون إزاحة البايت من النوع {_1} مضاعفاً للقيمة {size}
 @msg	the character at byte {start} is not drawn: it falls before its path's start	لم يتم رسم المحرف الموجود عند البايت {start}: لأنه يقع قبل نقطة بداية مساره
 @msg	the character's size can't be measured	تعذّر قياس حجم المحرف
-@msg	the characters of threaded type can't be changed	لا يمكن تغيير المحارف ذات النمط المتسلسل
+@msg	the characters of threaded type can't be changed	لا يمكن تغيير محارف النص المتسلسل
 @msg	the characters of type with ruby can't be changed	لا يمكن تغيير المحارف التي تحتوي على نص توضيحي صغير
 @msg	the circle is too small to draw at these coordinates	الدائرة صغيرة جداً بحيث لا يمكن رسمها عند هذه الإحداثيات
 @msg	the circle that matches the path there would reach past the canvas	الدائرة التي تطابق المسار في ذلك الموضع ستتجاوز حدود لوحة الرسم
@@ -9136,7 +9136,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the curve tolerance must be from 0.01 to 10 points	يجب أن تتراوح قيمة تفاوت المنحنى بين 0.01 و10 نقاط
 @msg	the custom dictionary couldn't be saved to {_1}: {e}	تعذّر حفظ القاموس المخصص في {_1}: {e}
 @msg	the custom dictionary {_1} can't be read ({why}), so it is left as it is	تعذّر قراءة القاموس المخصص {_1} ({why})، لذا سيتم الإبقاء عليه كما هو
-@msg	the cut cannot be made on this art: {e}	لا يمكن إجراء القص على هذا العنصر الفني: {e}
+@msg	the cut cannot be made on this art: {e}	لا يمكن إجراء القص على هذا العمل الفني: {e}
 @msg	the data isn't an EMF or WMF picture	البيانات ليست صورة بتنسيق EMF أو WMF
 @msg	the data isn't an EPS or PostScript picture	البيانات ليست صورة بتنسيق EPS أو PostScript
 @msg	the data set is in another document	مجموعة البيانات موجودة في مستند آخر
@@ -9461,9 +9461,9 @@ swatch	[Registration]	[تسجيل]
 @msg	the script's run is no longer available	لم تعد عملية تشغيل البرنامج النصي متاحة
 @msg	the search couldn't start: try again in a moment	تعذّر بدء البحث: حاول مجددًا بعد قليل
 @msg	the segment can't be bent that far	لا يمكن ثني القطعة إلى هذا الحد
-@msg	the selected art has no width	العنصر الفني المختار ليس له عرض
-@msg	the selected art is nested more than {MAX_DEPTH} levels deep	العنصر الفني المختار متداخل بعمق يتجاوز الحد المسموح به ({MAX_DEPTH})
-@msg	the selected art is too large to measure	العنصر الفني المختار كبير جدًا بحيث يتعذّر قياسه
+@msg	the selected art has no width	العمل الفني المختار ليس له عرض
+@msg	the selected art is nested more than {MAX_DEPTH} levels deep	العمل الفني المختار متداخل بعمق يتجاوز الحد المسموح به ({MAX_DEPTH})
+@msg	the selected art is too large to measure	العمل الفني المختار كبير جدًا بحيث يتعذّر قياسه
 @msg	the selected objects' colors differ: give `color`	ألوان الكائنات المحددة مختلفة: حدد `color`
 @msg	the selected objects' colors differ: give `opacity` or `color`	ألوان الكائنات المحددة مختلفة: حدد `opacity` أو `color`
 @msg	the selected paths are painted with brushes of different types	المسارات المحددة مرسومة باستخدام فُرش من أنواع مختلفة
@@ -9518,7 +9518,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the surface has no map	السطح لا يحتوي على خريطة
 @msg	the swatch exchange file holds more than {ASE_MAX_ENTRIES} colors and groups	يحتوي ملف تبادل العينات على عدد يتجاوز {ASE_MAX_ENTRIES} الألوان والمجموعات
 @msg	the swatch exchange file is cut short	ملف تبادل العينات غير مكتمل
-@msg	the symbols are nested too deeply to expand their instances	الرموز متداخلة بعمق كبير يمنع توسيع مثيلاتها
+@msg	the symbols are nested too deeply to expand their instances	الرموز متداخلة بعمق كبير يمنع توسيع نسخها
 @msg	the tab stops were not set	لم يتم ضبط نقاط التوقف
 @msg	the tag was not added	لم تتم إضافة الوسم
 @msg	the target layer is locked or hidden	الطبقة المستهدفة مقفلة أو مخفية
@@ -9578,7 +9578,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the weeding lines cross the art's outlines too many times to measure; use fewer lines	خطوط الإزالة تتقاطع مع الخطوط الخارجية للتصميم مرات كثيرة جداً بحيث يتعذّر قياسها؛ قلّل عدد الخطوط
 @msg	the weeding lines pass too close to too many outline segments to measure; use fewer lines or a smaller gap	خطوط الإزالة تمر بالقرب جداً من عدد كبير من أجزاء الخطوط الخارجية، مما يجعل القياس متعذّراً؛ استخدم عدداً أقل من الخطوط أو مسافة أصغر
 @msg	the weeding lines would be more than {max_pieces} pieces	ستتجاوز خطوط التنقية عدد {max_pieces} قطعة
-@msg	the window has no dock	النافذة لا تحتوي على منطقة تثبيت
+@msg	the window has no dock	النافذة لا تحتوي على منطقة إرساء
 @msg	the window has not drawn a frame	لم يتم رسم إطار للنافذة
 @msg	the window launch identity was already selected	تم بالفعل تحديد هوية تشغيل النافذة
 @msg	the wireframe has more than {MAX_WIRE_EDGES} edges	يحتوي الهيكل السلكي على أكثر من {MAX_WIRE_EDGES} حافة
@@ -9788,7 +9788,7 @@ swatch	[Registration]	[تسجيل]
 @msg	unknown command {SET_FOLD_ANGLE}	أمر غير معروف {SET_FOLD_ANGLE}
 @msg	unknown control `{name}`: fillStroke, coloring, drawMode or screenMode	عنصر تحكم غير معروف `{name}`: fillStroke، أو coloring، أو drawMode، أو screenMode
 @msg	unknown dither `{d}` (diffusion, pattern, noise or none)	نمط تنقيط غير معروف `{d}` (diffusion، أو pattern، أو noise، أو none)
-@msg	unknown docking command `{id}`	أمر تثبيت غير معروف `{id}`
+@msg	unknown docking command `{id}`	أمر إرساء غير معروف `{id}`
 @msg	unknown effect `{effect}`	تأثير غير معروف `{effect}`
 @msg	unknown effect `{e}`	تأثير غير معروف `{e}`
 @msg	unknown effect `{id}`	تأثير غير معروف `{id}`
@@ -9796,7 +9796,7 @@ swatch	[Registration]	[تسجيل]
 @msg	unknown end {e}	نهاية غير معروفة {e}
 @msg	unknown field `{field}`	حقل غير معروف `{field}`
 @msg	unknown field `{key}`	حقل غير معروف `{key}`
-@msg	unknown flattenerPreset `{name}` (High Resolution, Medium Resolution, Low Resolution or a saved one: see flattener.presets.list)	قالب جاهز لعملية التسطيح غير معروف `{name}` (دقة عالية، أو متوسطة، أو منخفضة، أو إعداد محفوظ: راجع flattener.presets.list)
+@msg	unknown flattenerPreset `{name}` (High Resolution, Medium Resolution, Low Resolution or a saved one: see flattener.presets.list)	قالب جاهز لعملية التسوية غير معروف `{name}` (دقة عالية، أو متوسطة، أو منخفضة، أو إعداد محفوظ: راجع flattener.presets.list)
 @msg	unknown format	تنسيق غير معروف
 @msg	unknown format `{f}` (Save writes {_1})	تنسيق غير معروف `{f}` (عمليات الحفظ تستخدم {_1})
 @msg	unknown format `{f}` (vcswatches, gpl, ase or css)	تنسيق غير معروف `{f}` (vcswatches، أو gpl، أو ase، أو css)
