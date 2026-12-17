@@ -426,7 +426,7 @@
 	Pixel Preview	معاينة البكسل
 	Pixel Snapping Options…	خيارات الالتصاق بالبكسل…
 	Place…	وضع…
-	Plug-ins	الإضافات
+	Plug-ins	المكونات الإضافية
 	Point Text Objects	كائنات النص النقطي
 	Presentation Mode	وضع العرض التقديمي
 	Print Presets…	قوالب الطباعة الجاهزة…
@@ -3600,7 +3600,7 @@
 	6up	6 في ورقة
 
 	Alignment	المحاذاة
-	Caps	أطراف الخط
+	Caps	أغطية الحد
 	Miter limit	حد الزاوية الحادة
 	Dashed line	خط متقطع
 	Complementary	متكامل
@@ -3636,10 +3636,10 @@
 	[Normal Paragraph Style]	[نمط الفقرات العادي]
 	Entire Font	الخط كله
 	Recently Used	المستخدمة حديثًا
-	Edit text to insert glyphs	حرّر نصًا لإدراج حروف
+	Edit text to insert glyphs	حرّر نصًا لإدراج محارف
 	Artwork Cleanup	تنظيف العمل الفني
 	Fold Lines	خطوط الطي
-	Parametric Shape	شكل وسيطي
+	Parametric Shape	شكل بارامتري
 	Smart Pen	القلم الذكي
 	Unit Converter	محوّل الوحدات
 	Break Text into:	قسّم النص إلى:
@@ -3765,7 +3765,7 @@ anchor	Points:	النقاط:
 	Arrange in Grid…	رتّب في شبكة…
 	Banner Hems and Grommets…	حواشي اللافتات وحلقاتها…
 	Batch Trace Folder	تتبّع مجلد دفعة واحدة
-	Break Text into Glyphs	قسّم النص إلى حروف
+	Break Text into Glyphs	قسّم النص إلى محارف
 	Break Text into Lines	قسّم النص إلى أسطر
 	Break Text into Paragraphs	قسّم النص إلى فقرات
 	Break Text into Words	قسّم النص إلى كلمات
@@ -3785,7 +3785,7 @@ anchor	Points:	النقاط:
 	Document Health Check	فحص سلامة المستند
 	Document Tools	أدوات المستند
 	Double Column	عمودان
-	Each run may take up to {minutes} minutes and do {times} times the work other plug-ins may. It runs in the background, and you can cancel it.	قد تستغرق كل جولة حتى {minutes} دقيقة وتؤدي عملًا يساوي {times} أضعاف ما تؤديه الإضافات الأخرى. تعمل في الخلفية ويمكنك إلغاؤها.
+	Each run may take up to {minutes} minutes and do {times} times the work other plug-ins may. It runs in the background, and you can cancel it.	قد تستغرق كل جولة حتى {minutes} دقيقة وتؤدي عملًا يساوي {times} أضعاف ما تؤديه المكونات الإضافية الأخرى. تعمل في الخلفية ويمكنك إلغاؤها.
 	Edit Points Only…	حرّر النقاط فقط…
 	Enclosing Lasso	لاسو محيط
 	Enclosing Lasso Tool	أداة اللاسو المحيط
@@ -3800,7 +3800,7 @@ anchor	Points:	النقاط:
 	Group by Row…	جمّع بحسب الصف…
 	Image Tools	أدوات الصور
 	Import SVG Filter…	استورد مرشّح SVG…
-	Install Plug-in…	ثبّت إضافة…
+	Install Plug-in…	ثبّت مكونًا إضافيًا…
 	Last Filter…	آخر مرشّح…
 	Make Compound Shape	أنشئ شكلًا مركّبًا
 	Make Numbers Sequence…	أنشئ تسلسل أرقام…
@@ -3817,14 +3817,14 @@ anchor	Points:	النقاط:
 	Other Script…	برنامج نصي آخر…
 	Packaging Tools	أدوات التغليف
 	Path Precision Tools	أدوات دقة المسارات
-	Plug-ins That Didn't Load…	الإضافات التي لم تُحمّل…
+	Plug-ins That Didn't Load…	المكونات الإضافية التي لم تُحمّل…
 	Polygonal Lasso	لاسو متعدد الأضلاع
 	Polygonal Lasso Tool	أداة اللاسو متعدد الأضلاع
 	Randomize Fill Colors…	عشوائية ألوان التعبئة…
 	Randomize Opacity…	عشوائية العتامة…
 	Release Compound Shape	إلغاء الشكل المركّب
 	Release Type on a Path…	إلغاء النص على المسار…
-	Reload Plug-ins	أعد تحميل الإضافات
+	Reload Plug-ins	أعد تحميل المكونات الإضافية
 	Remove Background…	أزل الخلفية…
 	Remove Color Mask	أزل قناع اللون
 	Replace with Top Object…	استبدل بالكائن الأعلى…
@@ -3891,7 +3891,7 @@ anchor	Points:	النقاط:
 	Add JavaScript File	أضف ملف JavaScript
 	Add Mesh Line	أضف خط شبكة
 	Add Points to Segments…	أضف نقاطًا إلى المقاطع…
-	Add Spine Point	أضف نقطة عمود فقري
+	Add Spine Point	أضف نقطة محور
 	Add Used Colors	أضف الألوان المستخدمة
 	Add to Brushes	أضف إلى الفُرَش
 	Add to Custom Dictionary	أضف إلى القاموس المخصص
@@ -4002,7 +4002,7 @@ anchor	Points:	النقاط:
 	Circle Tool	أداة الدائرة
 	Clear Actions	امسح الإجراءات
 	Clear Events	امسح الأحداث
-	Clear Plug-in Cache	امسح ذاكرة الإضافات المؤقتة
+	Clear Plug-in Cache	امسح ذاكرة المكونات الإضافية المؤقتة
 	Clear Recent Commands	امسح الأوامر الأخيرة
 	Clear Script Console	امسح وحدة البرامج النصية
 	Clipboard Formats	صيغ الحافظة
@@ -4399,7 +4399,7 @@ anchor	Points:	النقاط:
 	List Keyboard Shortcuts	اعرض اختصارات لوحة المفاتيح
 	List Matching Fonts	اعرض الخطوط المطابقة
 	List Patterns	اعرض الأنماط
-	List Plug-ins	اعرض الإضافات
+	List Plug-ins	اعرض المكونات الإضافية
 	List Preferences	اعرض التفضيلات
 	List Script Engines	اعرض محركات البرامج النصية
 	List Script File Permissions	اعرض أذونات ملفات البرامج النصية
@@ -4617,7 +4617,7 @@ anchor	Points:	النقاط:
 	Playback Options	خيارات التشغيل
 	Plug-in Info	معلومات الإضافة
 	Plug-in Instruction Budget	ميزانية تعليمات الإضافة
-	Plug-ins & Scratch Disks	الإضافات وأقراص العمل المؤقت
+	Plug-ins & Scratch Disks	المكونات الإضافية وأقراص العمل المؤقت
 	Plug-in…	إضافة…
 	Pointillize…	تنقيط…
 	Polar Grid Tool	أداة الشبكة القطبية
@@ -5835,7 +5835,7 @@ swatch	[Registration]	[تسجيل]
 @msg	The SVG file is larger than 16 MB	حجم ملف SVG يتجاوز 16 ميجابايت
 @msg	The action library changed. Reopen Options to edit it.	تم تغيير مكتبة الإجراءات. أعد فتح «الخيارات» لتعديلها.
 @msg	The active document changed while the Color Picker was open	تم تغيير المستند النشط أثناء فتح أداة اختيار الألوان
-@msg	The add-on settings apply only to the drawing where the dialog opened.	تنطبق إعدادات الإضافات فقط على الرسم الذي فُتح فيه مربع الحوار.
+@msg	The add-on settings apply only to the drawing where the dialog opened.	تنطبق إعدادات المكونات الإضافية فقط على الرسم الذي فُتح فيه مربع الحوار.
 @msg	The document was reverted. Reopen this dialog to continue.	تمت استعادة المستند إلى حالته السابقة. أعد فتح مربع الحوار هذا للمتابعة.
 @msg	The export returned no file contents	لم تُرجع عملية التصدير أي محتوى للملف
 @msg	The file is not an image	الملف ليس صورة
@@ -5945,7 +5945,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`answers` is only for a run with nobody to ask: in the app, the person answers each dialog	`answers` مخصص فقط للحالات التي لا يوجد فيها أحد للرد على الاستفسارات: ففي التطبيق، يقوم المستخدم بالرد على كل مربع حوار
 @msg	`answers` must be a list of answers	يجب أن تكون قيمة `answers` قائمةً من الإجابات
 @msg	`antiAlias` must be "none", "sharp", "crisp" or "strong"	يجب أن تكون قيمة `antiAlias` إحدى القيم التالية: "none"، أو "sharp"، أو "crisp"، أو "strong"
-@msg	`api` is {_1}; this host implements plug-in API levels 1 to {API_LEVEL}	`api` هي {_1}؛ يدعم هذا المضيف مستويات واجهة برمجة تطبيقات الإضافات من 1 إلى {API_LEVEL}
+@msg	`api` is {_1}; this host implements plug-in API levels 1 to {API_LEVEL}	`api` هي {_1}؛ يدعم هذا المضيف مستويات واجهة برمجة تطبيقات المكونات الإضافية من 1 إلى {API_LEVEL}
 @msg	`appearanceOutput` is only for a live effect that declares `paintOutput`, at `api` 3	`appearanceOutput` مخصصة فقط للتأثيرات المباشرة التي تعلن عن `paintOutput`، عند `api` 3
 @msg	`appearanceOutput` may only be true	`appearanceOutput` لا يمكن أن تكون إلا "true"
 @msg	`args` is larger than 1 MiB	`args` أكبر من 1 ميجابايت
@@ -6327,7 +6327,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`rows` must be lists of numbers or nulls, not {r}	يجب أن تكون قيمة `rows` قوائم من الأرقام أو القيم الفارغة، ولا يمكن أن تكون {r}
 @msg	`rule` must be nonZero or evenOdd	يجب أن تكون قيمة `rule` إما "nonZero" أو "evenOdd"
 @msg	`runtime` "js" is for an object filter (`kind` "filter"), not `kind` "{kind}"	`runtime` القيمة "js" مخصصة لمرشح كائن (`kind` "filter")، ولا يمكن أن تكون `kind` "{kind}"
-@msg	`runtime` "js" needs `script`: the name of the plug-in's .js file, next to the manifest	`runtime` القيمة "js" تتطلب `script`: وهو اسم ملف .js الخاص بالإضافة البرمجية، والذي يجب أن يتواجد بجانب ملف البيان
+@msg	`runtime` "js" needs `script`: the name of the plug-in's .js file, next to the manifest	`runtime` القيمة "js" تتطلب `script`: وهو اسم ملف .js الخاص بالمكون الإضافي البرمجي، والذي يجب أن يتواجد بجانب ملف البيان
 @msg	`sampleSize` must be 1, 3 or 5	يجب أن تكون قيمة `sampleSize` القيمة 1 أو 3 أو 5
 @msg	`saved` must be true or false	يجب أن تكون قيمة `saved` قيمة منطقية (true أو false)
 @msg	`scale` must be a number from 0.001 to 1000	يجب أن تكون قيمة `scale` رقماً يتراوح بين 0.001 و 1000
@@ -8152,7 +8152,7 @@ swatch	[Registration]	[تسجيل]
 @msg	no file writer	لا يوجد كاتب ملفات
 @msg	no files to place	لا توجد ملفات لإدراجها
 @msg	no folder picked	لم يتم اختيار مجلد
-@msg	no folder: pass `path` or set Preferences › Plug-ins & Scratch Disks › Additional Plug-ins Folder	لا يوجد مجلد: حدد `path` أو اضبط «التفضيلات» > «الإضافات وأقراص العمل المؤقتة» > «مجلد الإضافات الإضافي»
+@msg	no folder: pass `path` or set Preferences › Plug-ins & Scratch Disks › Additional Plug-ins Folder	لا يوجد مجلد: حدد `path` أو اضبط «التفضيلات» > «المكونات الإضافية وأقراص العمل المؤقتة» > «مجلد المكونات الإضافية الإضافي»
 @msg	no fonts to look for: they are all available	لا توجد خطوط للبحث عنها: جميعها متاحة
 @msg	no format to export to	لا يوجد تنسيق للتصدير إليه
 @msg	no formats to export	لا توجد تنسيقات للتصدير
@@ -8970,7 +8970,7 @@ swatch	[Registration]	[تسجيل]
 @msg	that makes too many bridges (at most 8000): lower the reach	هذا يؤدي إلى إنشاء عدد كبير جداً من الجسور (بحد أقصى 8000): قلل من نطاق التأثير
 @msg	that makes too many pieces (at most 100000) or dash steps: simplify the dash pattern or make the dashes longer	هذا يؤدي إلى إنشاء عدد كبير جداً من القطع (بحد أقصى 100000) أو خطوات في النمط المتقطع: بسّط نمط الخط المتقطع أو اجعل الشرطات أطول
 @msg	that object is not in the overlap	هذا الكائن ليس ضمن منطقة التداخل
-@msg	that plug-in isn't disabled (see plugin.safeMode)	هذه الإضافة البرمجية ليست معطلة (راجع plugin.safeMode)
+@msg	that plug-in isn't disabled (see plugin.safeMode)	هذا المكون الإضافي البرمجي ليس معطلًا (راجع plugin.safeMode)
 @msg	the .pcraft document has no full-size image or preview, and its layers can't be combined: {reason}	مستند .pcraft لا يحتوي على صورة بالحجم الكامل أو معاينة، ولا يمكن دمج طبقاته: {reason}
 @msg	the .pcraft document's canvas of {w} × {h} pixels is empty	لوحة الرسم في مستند .pcraft، والتي تبلغ أبعادها {w} × {h} بكسل، فارغة
 @msg	the .pcraft document's full-size image is {_1} × {_2} pixels, not {w} × {h} as its canvas	الصورة بالحجم الكامل في مستند .pcraft هي {_1} × {_2} بكسل، وليس {w} × {h}، باعتبارها لوحة الرسم الخاصة بها
@@ -9216,7 +9216,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the file is larger than the {MAX_INPUT_BYTES} bytes an importer reads	حجم الملف أكبر من عدد البايتات ({MAX_INPUT_BYTES}) التي يمكن لأداة الاستيراد قراءتها
 @msg	the file is larger than {_1} MB	حجم الملف أكبر من {_1} ميجابايت
 @msg	the file is larger than {_1} MiB	حجم الملف أكبر من {_1} ميبي بايت
-@msg	the file is no longer in the plug-in store	لم يعد الملف موجوداً في متجر الإضافات
+@msg	the file is no longer in the plug-in store	لم يعد الملف موجوداً في متجر المكونات الإضافية
 @msg	the file is not an XMP metadata template	الملف ليس قالب بيانات وصفية بتنسيق XMP
 @msg	the file is too large	حجم الملف كبير جداً
 @msg	the file is version {n}, made by a newer Kasheeda	الملف من الإصدار {n}، وقد أُنشئ بواسطة إصدار أحدث من برنامج كشيدة
@@ -9412,8 +9412,8 @@ swatch	[Registration]	[تسجيل]
 @msg	the pixel buffer doesn't match the image size	لا يتطابق مخزن البكسلات مع حجم الصورة
 @msg	the place cursor that asked for these import options is no longer loaded	مؤشر الوضع الذي طلب خيارات الاستيراد هذه لم يعد محمّلًا
 @msg	the plates can't be kept	لا يمكن الاحتفاظ بالألواح
-@msg	the plug-in store can't be locked	لا يمكن تأمين مخزن الإضافات البرمجية
-@msg	the plug-in's grant can't be removed from the plug-in store	لا يمكن إزالة صلاحية الإضافة البرمجية من مخزن الإضافات
+@msg	the plug-in store can't be locked	لا يمكن تأمين مخزن المكونات الإضافية البرمجية
+@msg	the plug-in's grant can't be removed from the plug-in store	لا يمكن إزالة صلاحية المكون الإضافي البرمجي من مخزن المكونات الإضافية
 @msg	the point in `points` is on `center`	النقطة الموجودة في `points` تقع على `center`
 @msg	the point to transform about must be a Transformation value	يجب أن تكون النقطة المراد إجراء التحويل حولها قيمة تحويل
 @msg	the pointer is beyond the plane's horizon	يقع المؤشر خارج أفق المستوى
@@ -10057,7 +10057,7 @@ swatch	[Registration]	[تسجيل]
 @msg	{e}; its editing data couldn't be read either ({why})	{e}; تعذّرت أيضاً قراءة بيانات التحرير الخاصة به ({why})
 @msg	{field} takes text	{field} يقبل نصاً
 @msg	{field}: {e}	{field}: {e}
-@msg	{file} is not a plug-in that failed to load (see plugin.list's failed)	{file} ليس إضافة فشل تحميلها (راجع قائمة الإضافات التي فشل تحميلها في ملف plugin.list)
+@msg	{file} is not a plug-in that failed to load (see plugin.list's failed)	{file} ليس مكونًا إضافيًا فشل تحميله (راجع قائمة المكونات الإضافية التي فشل تحميلها في ملف plugin.list)
 @msg	{file} isn't linked	{file} غير مرتبط
 @msg	{file} names more than one linked JavaScript file	{file} يشير إلى أكثر من ملف JavaScript مرتبط
 @msg	{file}: larger than {MAX_FILE} bytes	{file}: أكبر من {MAX_FILE} بايت
