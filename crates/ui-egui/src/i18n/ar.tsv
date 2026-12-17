@@ -70,8 +70,8 @@
 	Properties	الخصائص
 	Appearance	المظهر
 	Swatches	عينات الألوان
-	Artboard	لوحة العمل
-	Artboards	لوحات العمل
+	Artboard	مساحة العمل
+	Artboards	مساحات العمل
 	Character	الحرف
 	Paragraph	الفقرة
 	Settings	الإعدادات
@@ -199,12 +199,12 @@
 	About Kasheeda	عن كشيدة
 	Add Anchor Points	إضافة عقد
 	Adjust Color Balance…	ضبط توازن الألوان…
-	Align to Artboard	محاذاة إلى لوحة العمل
+	Align to Artboard	محاذاة إلى مساحة العمل
 	Align to Key Object	محاذاة إلى الكائن الأساسي
 	Align to Selection	محاذاة إلى التحديد
 	All Artwork Above	كل العمل الفني أعلى
 	All Text Objects	كل كائنات النص
-	All on Active Artboard	الكل في لوحة العمل النشطة
+	All on Active Artboard	الكل في مساحة العمل النشطة
 	All on Same Layers	الكل في نفس الطبقات
 	Appearance Attribute	خاصية المظهر
 	Apply Bullets	تطبيق نقاط تعداد
@@ -247,7 +247,7 @@
 	Clear	مسح
 	Clear Guides	مسح الخطوط الإرشادية
 	Clear Recent Files	مسح الملفات الأخيرة
-	Clip to Artboard	قص على لوحة العمل
+	Clip to Artboard	قص على مساحة العمل
 	Clipping Mask	قناع القص
 	Clipping Masks	أقنعة القص
 	Close All	إغلاق الكل
@@ -266,7 +266,7 @@
 	Control	التحكم
 	Convert To Area Type	تحويل إلى نص مساحي
 	Convert To Point Type	تحويل إلى نص نقطي
-	Convert to Artboards	تحويل إلى لوحات عمل
+	Convert to Artboards	تحويل إلى مساحات عمل
 	Convert to CMYK	تحويل إلى CMYK
 	Convert to Grayscale	تحويل إلى تدرج رمادي
 	Convert to Indexed Color…	تحويل إلى لون مفهرس…
@@ -324,7 +324,7 @@
 	Find Next	بحث عن التالي
 	Find and Replace…	بحث واستبدال…
 	Fit All in Window	ملاءمة الكل في النافذة
-	Fit Artboard in Window	ملاءمة لوحة العمل في النافذة
+	Fit Artboard in Window	ملاءمة مساحة العمل في النافذة
 	Fit Headline	ملاءمة العنوان
 	Fit to Artwork Bounds	ملاءمة حدود العمل الفني
 	Fit to Selected Art	ملاءمة العمل المحدد
@@ -343,7 +343,7 @@
 	Graphic Style Libraries	مكتبات الأنماط الرسومية
 	Hairline Slivers…	شرائح شعرية…
 	Help Bar	شريط المساعدة
-	Hide Artboards	إخفاء لوحات العمل
+	Hide Artboards	إخفاء مساحات العمل
 	Hide Bounding Box	إخفاء إطار التحديد
 	Hide Corner Widget	إخفاء أداة الزاوية
 	Hide Edges	إخفاء الحواف
@@ -418,7 +418,7 @@
 	Paste in Back	لصق في الخلف
 	Paste in Front	لصق في الأمام
 	Paste in Place	لصق في المكان
-	Paste on All Artboards	لصق في كل لوحات العمل
+	Paste on All Artboards	لصق في كل مساحات العمل
 	Paste without Formatting	لصق بدون تنسيق
 	Perspective	منظور
 	Perspective Grid	شبكة المنظور
@@ -436,7 +436,7 @@
 	RGB Color	لون RGB
 	Radial	شعاعي
 	Rasterize…	تحويل إلى نقطي…
-	Rearrange All Artboards…	إعادة ترتيب كل لوحات العمل…
+	Rearrange All Artboards…	إعادة ترتيب كل مساحات العمل…
 	Recent File	ملف أخير
 	Recent Font	خط أخير
 	Recent Fonts	الخطوط الأخيرة
@@ -550,7 +550,7 @@
 	Vertical Distribute Space	توزيع المسافات رأسيًا
 	Vertical Distribute Top	توزيع رأسي من الأعلى
 	Working CMYK	CMYK العمل
-	Workspace	مساحة العمل
+	Workspace	بيئة العمل
 	lowercase	أحرف صغيرة
 	3D (Classic)	ثلاثي الأبعاد (الكلاسيكي)
 	Apply Last Effect	تطبيق التأثير الأخير
@@ -780,7 +780,7 @@
 	Wheel View	عرض العجلة
 	Advanced Options	خيارات متقدمة
 	Align New Objects to Pixel Grid	محاذاة الكائنات الجديدة لشبكة البكسل
-	Artboard Layout	تخطيط لوحات العمل
+	Artboard Layout	تخطيط مساحات العمل
 	Bleed	هامش القص
 	Change to Right-to-Left Layout	التحويل إلى تخطيط من اليمين لليسار
 	Color Mode	وضع الألوان
@@ -802,7 +802,7 @@
 	Document Setup	إعداد المستند
 	Document Setup can only change the document where it was opened.	إعداد المستند يغيّر المستند الذي فُتح فيه فقط.
 	Double Quotes:	علامات تنصيص مزدوجة:
-	Edit Artboards	تحرير لوحات العمل
+	Edit Artboards	تحرير مساحات العمل
 	Export and Clipboard Transparency Flattener Settings	إعدادات تسوية الشفافية للتصدير والحافظة
 	Export:	التصدير:
 	Grid Colors:	ألوان الشبكة:
@@ -827,17 +827,17 @@
 	Transparency Grid	شبكة الشفافية
 	Units:	الوحدات:
 	Use Typographer's Quotes	استخدام علامات تنصيص الطباعة
-	Artboard Name	اسم لوحة العمل
+	Artboard Name	اسم مساحة العمل
 	Current Tool	الأداة الحالية
 	Date and Time	التاريخ والوقت
 	Document Color Profile	ملف ألوان المستند
-	First Artboard	أول لوحة عمل
+	First Artboard	أول مساحة عمل
 	Fit All	ملاءمة الكل
 	Fit on Screen	ملاءمة الشاشة
-	Last Artboard	آخر لوحة عمل
-	Next Artboard	لوحة العمل التالية
+	Last Artboard	آخر مساحة عمل
+	Next Artboard	مساحة العمل التالية
 	Number of Undos	عدد التراجعات
-	Previous Artboard	لوحة العمل السابقة
+	Previous Artboard	مساحة العمل السابقة
 	Redos	إعادات
 	Rotation	الدوران
 	Status Bar	شريط الحالة
@@ -945,7 +945,7 @@
 	Fill and Stroke	التعبئة والحد
 	Vertical Alignment	المحاذاة الرأسية
 	Align and Distribute	المحاذاة والتوزيع
-	Artboard Options	خيارات لوحة العمل
+	Artboard Options	خيارات مساحة العمل
 	Document Options	خيارات المستند
 	Dock to Top	إرساء في الأعلى
 	Dock to Bottom	إرساء في الأسفل
@@ -1042,10 +1042,10 @@
 	Appearance panel	لوحة المظهر
 	Remove Effect	إزالة التأثير
 	Match	مطابقة
-	On Artboards	على لوحات العمل
-	All Artboards	كل لوحات العمل
+	On Artboards	على مساحات العمل
+	All Artboards	كل مساحات العمل
 	Range:	النطاق:
-	Include Objects On Canvas	تضمين الكائنات على اللوحة
+	Include Objects On Canvas	تضمين الكائنات على لوحة الرسم
 	Sharp	حاد
 	Round	دائري
 	Square	مربع
@@ -1083,8 +1083,8 @@
 	Scale Strokes & Effects	تحجيم الحدود والتأثيرات
 	Corner Radius	نصف قطر الزاوية
 	Name:	الاسم:
-	New Artboard	لوحة عمل جديدة
-	Delete Artboard	حذف لوحة العمل
+	New Artboard	مساحة عمل جديدة
+	Delete Artboard	حذف مساحة العمل
 	Rearrange All	إعادة ترتيب الكل
 	Opacity Mask	قناع العتامة
 	Documents	المستندات
@@ -1118,7 +1118,7 @@
 	Character Alternates	بدائل الحروف
 	Show all alternates in the Glyphs panel	إظهار كل البدائل في لوحة المحارف
 	Artwork	العمل الفني
-	Canvas	اللوحة
+	Canvas	لوحة الرسم
 	A linked color swatch can only be applied in its own document.	عينة اللون المرتبطة تُطبَّق في مستندها فقط.
 	Selection widgets	عناصر التحديد
 	Shape widgets	عناصر الشكل
@@ -1139,8 +1139,8 @@
 	Save As	حفظ باسم
 	Legacy .ai Options	خيارات ملف .ai القديم
 	{format} Options	خيارات {format}
-	Save each artboard to a separate file	حفظ كل لوحة عمل في ملف منفصل
-	Use Artboards	استخدام لوحات العمل
+	Save each artboard to a separate file	حفظ كل مساحة عمل في ملف منفصل
+	Use Artboards	استخدام مساحات العمل
 	Include Linked Files	تضمين الملفات المرتبطة
 	Embed ICC Profiles	تضمين ملفات ICC
 	Create PDF-Compatible File	إنشاء ملف متوافق مع PDF
@@ -1171,9 +1171,9 @@
 	Kasheeda {release} and later (version {n})	كشيدة {release} وما بعده (الإصدار {n})
 	Opaque	معتم
 	Type is written as glyph outlines, which need no fonts.	يُكتب النص كحدود حروف، لا تحتاج إلى خطوط.
-	A legacy .ai file holds one artboard: each artboard you check is saved as a separate file.	ملف .ai القديم يحمل لوحة عمل واحدة: كل لوحة تحددها تُحفظ في ملف منفصل.
-	{count} of {total} artboards	{count} من {total} لوحة عمل
-	Check an artboard to save.	حدد لوحة عمل لحفظها.
+	A legacy .ai file holds one artboard: each artboard you check is saved as a separate file.	ملف .ai القديم يحمل مساحة عمل واحدة: كل مساحة تحددها تُحفظ في ملف منفصل.
+	{count} of {total} artboards	{count} من {total} مساحة عمل
+	Check an artboard to save.	حدد مساحة عمل لحفظها.
 	(No artwork selected)	(لا يوجد عمل فني محدد)
 	{title} (selection)	{title} (تحديد)
 	Calligraphic Brush	فرشاة خطية
@@ -1329,9 +1329,9 @@
 	 to apply the selection's to it  |  	 لتطبيق سمات التحديد عليه  |  
 	 to sample a color	 لأخذ عينة لون
 	 across a selected object to set the gradient direction	 عبر كائن محدد لتعيين اتجاه التدرج
-	 to select an artboard  |  	 لتحديد لوحة عمل  |  
+	 to select an artboard  |  	 لتحديد مساحة عمل  |  
 	 on the canvas to create one (	 على لوحة الرسم لإنشاء واحدة (
-	 selects several, or draws one inside an artboard)	 يحدد عدة، أو يرسم واحدة داخل لوحة عمل)
+	 selects several, or draws one inside an artboard)	 يحدد عدة، أو يرسم واحدة داخل مساحة عمل)
 	 a stroke to add a width point  |  	 حدًا لإضافة نقطة عرض  |  
 	 to change one side  |  	 لتغيير جانب واحد  |  
 	 to select more points  |  	 لتحديد نقاط أخرى  |  
@@ -1419,15 +1419,15 @@
 	Distribute Spacing:	توزيع المسافات:
 	Point Text	نص نقطي
 	Use Preview Bounds	استخدم حدود المعاينة
-	Artboard Options…	خيارات لوحة العمل…
-	Delete Artboards	حذف لوحات العمل
-	Delete Empty Artboards	حذف لوحات العمل الفارغة
-	Duplicate Artboards	استنساخ لوحات العمل
-	Move Artwork with Artboard	نقل العمل الفني مع لوحة العمل
-	Open a document to see its artboards.	افتح مستندًا لعرض لوحات عمله.
-	Rearrange All Artboards	إعادة ترتيب كل لوحات العمل
+	Artboard Options…	خيارات مساحة العمل…
+	Delete Artboards	حذف مساحات العمل
+	Delete Empty Artboards	حذف مساحات العمل الفارغة
+	Duplicate Artboards	استنساخ مساحات العمل
+	Move Artwork with Artboard	نقل العمل الفني مع مساحة العمل
+	Open a document to see its artboards.	افتح مستندًا لعرض مساحات عمله.
+	Rearrange All Artboards	إعادة ترتيب كل مساحات العمل
 	Rearrange…	إعادة ترتيب…
-	Scale Artwork with Artboard	تحجيم العمل الفني مع لوحة العمل
+	Scale Artwork with Artboard	تحجيم العمل الفني مع مساحة العمل
 	Add Selected Artwork (Alt: as one asset)	أضف العمل الفني المحدد (Alt: كأصل واحد)
 	Add Selected Artwork as Multiple Assets	أضف العمل الفني المحدد كأصول متعددة
 	Add Selected Artwork as One Asset	أضف العمل الفني المحدد كأصل واحد
@@ -1690,7 +1690,7 @@
 	Tolerance:	التفاوت:
 	Navigator	الملاح
 	Open a document to navigate it.	افتح مستندًا للتنقل فيه.
-	View Artboard Contents Only	اعرض محتويات لوحة العمل فقط
+	View Artboard Contents Only	اعرض محتويات مساحة العمل فقط
 	Contextual Alternates	البدائل السياقية
 	Discretionary Ligatures	الوصلات الخطية الاختيارية
 	Figure:	الأرقام:
@@ -1739,7 +1739,7 @@
 	Tile Type:	نوع البلاطة:
 	V Spacing:	التباعد الرأسي:
 	Width:	العرض:
-	Active Artboard Only	لوحة العمل النشطة فقط
+	Active Artboard Only	مساحة العمل النشطة فقط
 	Checks update after edits. Linked files are rechecked every two seconds.	تتحدث الفحوص بعد التعديلات. تُفحص الملفات المرتبطة كل ثانيتين.
 	Findings	النتائج
 	Fonts	الخطوط
@@ -1765,7 +1765,7 @@
 	Resolution inside resource art or placed documents is not checked.	الدقة داخل الأعمال المضمّنة أو المستندات الموضوعة لا تُفحص.
 	Screen	الشاشة
 	Select and Zoom	حدد وقرّب
-	Some affected artwork could not be selected. Unlock it or its artboard, or leave isolation mode, then try again.	تعذّر تحديد بعض الأعمال المتأثرة. أزل قفلها أو قفل لوحة عملها، أو اخرج من وضع العزل، ثم حاول مجددًا.
+	Some affected artwork could not be selected. Unlock it or its artboard, or leave isolation mode, then try again.	تعذّر تحديد بعض الأعمال المتأثرة. أزل قفلها أو قفل مساحة عملها، أو اخرج من وضع العزل، ثم حاول مجددًا.
 	Text Overflow	فيضان النص
 	Text past the frame will be left out	النص الذي يتجاوز الإطار سيُستبعد
 	These checks do not certify an exported file.	هذه الفحوص لا تعتمد ملفًا مصدَّرًا.
@@ -1978,8 +1978,8 @@
 	Update check is not supported in the web browser.	فحص التحديثات غير مدعوم في متصفح الويب.
 	Kasheeda Nightly's updates come from ArtCraft Launcher.	تحديثات كشيدة نايتلي تأتي من مشغّل كشيدة.
 	Kasheeda Updates	تحديثات كشيدة
-	Manage Workspaces	إدارة مساحات العمل
-	Artboard {n} of {total}	لوحة العمل {n} من {total}
+	Manage Workspaces	إدارة بيئات العمل
+	Artboard {n} of {total}	مساحة العمل {n} من {total}
 	Encoding and writing the file…	جارٍ ترميز الملف وكتابته…
 	File {n} of {total}	الملف {n} من {total}
 	Scroll	تمرير
@@ -2052,7 +2052,7 @@
 	Manifest name: {name}	اسم البيان: {name}
 	Read files you open in its format and make documents from them	يقرأ الملفات التي تفتحها بصيغته ويصنع منها مستندات
 	Read the objects it is given	يقرأ الكائنات التي تُعطى له
-	Read the objects it is given, and the document's settings, artboards, layers and swatches	يقرأ الكائنات التي تُعطى له، وإعدادات المستند ولوحات العمل والطبقات والبطاقات
+	Read the objects it is given, and the document's settings, artboards, layers and swatches	يقرأ الكائنات التي تُعطى له، وإعدادات المستند ومساحات العمل والطبقات والبطاقات
 	Revert to the saved version of “{name}”?	أعد «{name}» إلى نسخته المحفوظة؟
 	Run on its own when the selection, a document or a layer changes	يعمل تلقائيًا عندما يتغيّر التحديد أو المستند أو الطبقة
 	Run these commands on the document: {ids}	شغّل هذه الأوامر على المستند: {ids}
@@ -2169,9 +2169,9 @@
 	Retract Handles	اسحب المقابض للداخل
 	Straight	مستقيم
 	Chosen: {n} of {total}	المختار: {n} من {total}
-	No artboards match.	لا لوحات عمل مطابقة.
-	Search artboards	ابحث في لوحات العمل
-	Select by Artboards	حدد حسب لوحات العمل
+	No artboards match.	لا مساحات عمل مطابقة.
+	Search artboards	ابحث في مساحات العمل
+	Select by Artboards	حدد حسب مساحات العمل
 	Select:	التحديد:
 	No images match.	لا صور مطابقة.
 	Search images	ابحث في الصور
@@ -2207,8 +2207,8 @@
 	Side	الضلع
 	0.2 (quality) to 100 (speed)	0.2 (جودة) إلى 100 (سرعة)
 	All the art	كل العمل الفني
-	Artboard {number}	لوحة العمل {number}
-	Auto-Rotate (turn the paper to each artboard)	تدوير تلقائي (أدر الورق مع كل لوحة عمل)
+	Artboard {number}	مساحة العمل {number}
+	Auto-Rotate (turn the paper to each artboard)	تدوير تلقائي (أدر الورق مع كل مساحة عمل)
 	Automatic flatness	تسوية تلقائية
 	Bleeds	هوامش القص
 	Bottom:	أسفل:
@@ -2231,7 +2231,7 @@
 	Frequency	التردد
 	Gutter:	المسافة بين الصفحات:
 	How colours outside the press's gamut are separated.	كيف تُفصل الألوان الخارجة عن نطاق المطبعة.
-	Ignore Artboards (all the art as one page)	تجاهل لوحات العمل (كل العمل الفني صفحة واحدة)
+	Ignore Artboards (all the art as one page)	تجاهل مساحات العمل (كل العمل الفني صفحة واحدة)
 	Image:	الصورة:
 	Ink	الحبر
 	Keep {name} as spot	أبقِ {name} لونًا خاصًا
@@ -2263,7 +2263,7 @@
 	Scaling:	التحجيم:
 	Send PDF directly (bypass driver)	أرسل PDF مباشرة (تجاوز المشغّل)
 	Separations list the document's inks here: one page per ink that prints.	يسرد فصل الألوان أحبار المستند هنا: صفحة لكل حبر يُطبع.
-	Skip Blank Artboards	تجاوز لوحات العمل الفارغة
+	Skip Blank Artboards	تجاوز مساحات العمل الفارغة
 	The Print Tiling tool placed the pages (uncheck to place them with the placement again)	أداة تجزيء الطباعة وضعت الصفحات (ألغِ التحديد لإعادة وضعها بخيار الوضع)
 	The edge of the paper the printer can't reach: the art goes inside it, and the preview shows it dashed.	حافة الورق التي لا تصلها الطابعة: يدخل العمل الفني داخلها، وتعرضها المعاينة متقطعة.
 	Tile Range:	نطاق التجزيء:
@@ -2415,14 +2415,14 @@
 	Clear Selection	امسح التحديد
 	Create Sub-folders	أنشئ مجلدات فرعية
 	Download	تنزيل
-	Export Artboard	صدّر لوحة العمل
+	Export Artboard	صدّر مساحة العمل
 	Export Asset	صدّر الأصل
 	Export PDFs As:	صدّر ملفات PDF كـ:
 	Export for Screens	تصدير للشاشات
 	Export to:	صدّر إلى:
 	Full Document	المستند كله
 	Grid View	عرض شبكي
-	Include Artboard Fill	ضمّن تعبئة لوحة العمل
+	Include Artboard Fill	ضمّن تعبئة مساحة العمل
 	Include Bleed	ضمّن هامش القص
 	List View	عرض قائمة
 	Multiple Files	ملفات متعددة
@@ -2432,7 +2432,7 @@
 	Single File	ملف واحد
 	The active document changed. Review the export selection and try again.	تغيّر المستند النشط. راجع تحديد التصدير وحاول مجددًا.
 	Your browser downloads the files (several as one .zip).	متصفحك ينزّل الملفات (وعدة ملفات في .zip واحد).
-	Artboards:	لوحات العمل:
+	Artboards:	مساحات العمل:
 	Code	الشيفرة
 	Decimal:	المنازل العشرية:
 	Embed Fonts (Glyphs Used)	ضمّن الخطوط (المحارف المستخدمة)
@@ -2453,8 +2453,8 @@
 	Show Code	أظهر الشيفرة
 	Show in Browser	أظهر في المتصفح
 	Styling:	التنسيق:
-	The document has no artboards	لا لوحات عمل في المستند
-	Write each artboard, or the bounds of all art when off	اكتب كل لوحة عمل، أو حدود كل العمل الفني عند الإيقاف
+	The document has no artboards	لا مساحات عمل في المستند
+	Write each artboard, or the bounds of all art when off	اكتب كل مساحة عمل، أو حدود كل العمل الفني عند الإيقاف
 	Author Title:	لقب المؤلف:
 	Author:	المؤلف:
 	Choose how to merge the template first.	اختر كيف تُدمج القوالب أولًا.
@@ -2910,18 +2910,18 @@
 	Smart Spaces	المسافات الذكية
 	ff, fi, ffi Ligatures	الوصلات الخطية ff وfi وffi
 	ff, fl, ffl Ligatures	الوصلات الخطية ff وfl وffl
-	An artboard selected when the dialog opened was removed.	أُزيلت لوحة عمل كانت محددة عند فتح الحوار.
+	An artboard selected when the dialog opened was removed.	أُزيلت مساحة عمل كانت محددة عند فتح الحوار.
 	Arrange by Column	رتّب حسب العمود
 	Arrange by Row	رتّب حسب الصف
-	Artboards: {n}	لوحات العمل: {n}
+	Artboards: {n}	مساحات العمل: {n}
 	Change to Left-to-Right Layout	غيّر إلى تخطيط من اليسار إلى اليمين
 	Grid by Column	شبكة حسب العمود
 	Grid by Row	شبكة حسب الصف
 	Layout Order:	ترتيب التخطيط:
 	Layout:	التخطيط:
-	Rearrange Artboards can only change the document where it was opened.	«إعادة ترتيب لوحات العمل» تغيّر فقط المستند الذي فُتحت فيه.
-	Reopen Rearrange Artboards after reverting the drawing	أعد فتح «إعادة ترتيب لوحات العمل» بعد إعادة الرسم
-	Selected Artboards: {n}	لوحات العمل المحددة: {n}
+	Rearrange Artboards can only change the document where it was opened.	«إعادة ترتيب مساحات العمل» تغيّر فقط المستند الذي فُتحت فيه.
+	Reopen Rearrange Artboards after reverting the drawing	أعد فتح «إعادة ترتيب مساحات العمل» بعد إعادة الرسم
+	Selected Artboards: {n}	مساحات العمل المحددة: {n}
 	Complexity:	التعقيد:
 	Detail:	التفصيل:
 	Global Brush Dimensions	أبعاد الفرشاة العامة
@@ -2944,15 +2944,15 @@
 	no document	لا مستند
 	no variable to rename	لا متغير لإعادة التسمية
 	no window	لا نافذة
-	Artboard Options can only change the document where it was opened.	«خيارات لوحة العمل» تغيّر فقط المستند الذي فُتحت فيه.
-	Fade Region Outside Artboard	بهت المنطقة خارج لوحة العمل
+	Artboard Options can only change the document where it was opened.	«خيارات مساحة العمل» تغيّر فقط المستند الذي فُتحت فيه.
+	Fade Region Outside Artboard	بهت المنطقة خارج مساحة العمل
 	Global	عام
 	Guide Label:	تسمية الدليل:
 	Reference Point:	نقطة المرجع:
 	Show Center Mark	أظهر علامة المركز
 	Show Cross Hairs	أظهر تقاطع الشعر
 	Show Video Safe Areas	أظهر مناطق أمان الفيديو
-	This artboard was removed.	أُزيلت لوحة العمل هذه.
+	This artboard was removed.	أُزيلت مساحة العمل هذه.
 	Update While Dragging	حدّث أثناء السحب
 	Video Ruler Pixel Aspect Ratio:	نسبة أبعاد بكسل مسطرة الفيديو:
 	Add Fonts	أضف خطوطًا
@@ -3057,7 +3057,7 @@
 	This symbol belongs to the document that opened the dialog.	هذا الرمز يخص المستند الذي فتح الحوار.
 	Every Other Column	كل عمود ثانٍ
 	Every Other Row	كل صف ثانٍ
-	Fill the Artboard	املأ لوحة العمل
+	Fill the Artboard	املأ مساحة العمل
 	Horizontal Gap	الفجوة الأفقية
 	Margin	الهامش
 	Rotate 180°	أدر 180°
@@ -3201,7 +3201,7 @@
 	DXF Import Options	خيارات استيراد DXF
 	Merge Layers	ادمج الطبقات
 	Place DXF	ضع DXF
-	Scale to Fit Artboard	حجّم للملاءمة مع لوحة العمل
+	Scale to Fit Artboard	حجّم للملاءمة مع مساحة العمل
 	Scaling	التحجيم
 	Edit Selection	تحرير التحديد
 	Saved Selections	التحديدات المحفوظة
@@ -3230,8 +3230,8 @@
 	Return to the original drawing to expand the artwork	ارجع إلى الرسم الأصلي لتوسيع العمل الفني
 	Specify:	حدد:
 	Export As	تصدير باسم
-	One file per artboard: <name>-<artboard>.{ext}	ملف لكل لوحة عمل: <name>-<artboard>.{ext}
-	One page per artboard.	صفحة لكل لوحة عمل.
+	One file per artboard: <name>-<artboard>.{ext}	ملف لكل مساحة عمل: <name>-<artboard>.{ext}
+	One page per artboard.	صفحة لكل مساحة عمل.
 	Open Export As from the drawing you want to export	افتح «تصدير باسم» من الرسم الذي تريد تصديره
 	Return to the original drawing to export it	ارجع إلى الرسم الأصلي لتصديره
 	The bounds of the visible art.	حدود العمل الفني الظاهر.
@@ -3318,7 +3318,7 @@
 	New Paragraph Style	نمط فقرات جديد
 	Pivot:	المحور:
 	Rotate:	التدوير:
-	Artboard:	لوحة العمل:
+	Artboard:	مساحة العمل:
 	Save for Office Documents	حفظ لمستندات Office
 	Transparent Background	خلفية شفافة
 	Preview is paused. Return to the document this dialog was opened for.	المعاينة متوقفة مؤقتًا. ارجع إلى المستند الذي فُتح له هذا الحوار.
@@ -3328,7 +3328,7 @@
 	Built-in presets are read-only: New… starts an editable copy.	الإعدادات المسبقة المدمجة للقراءة فقط: «جديد…» يبدأ نسخة قابلة للتحرير.
 	Differences from {preset}:	الفروق عن {preset}:
 	PDF Presets	إعدادات PDF المسبقة
-	1 {unit} on the artboard stands for {real} {unit} in the scene.	{unit} واحد على لوحة العمل يمثل {real} {unit} في المشهد.
+	1 {unit} on the artboard stands for {real} {unit} in the scene.	{unit} واحد على مساحة العمل يمثل {real} {unit} في المشهد.
 	Define Grid can only change the document where it was opened.	«تعريف الشبكة» يغيّر فقط المستند الذي فُتح فيه.
 	Anchor Point of Perspective Artwork	نقطة إرساء العمل الفني المنظوري
 	Automatic Plane Positioning	وضع المستوى تلقائيًا
@@ -3390,9 +3390,9 @@
 	Missing Links from This Folder	الروابط المفقودة من هذا المجلد
 	Relink can only change links in the document where it was opened.	«إعادة الربط» تغيّر الروابط فقط في المستند الذي فُتحت فيه.
 	Selected Instances	النسخ المحددة
-	One of the artboards being renamed no longer exists.	إحدى لوحات العمل التي تُعاد تسميتها لم تعد موجودة.
-	The artboards being renamed could not be found.	تعذّر العثور على لوحات العمل التي تُعاد تسميتها.
-	The document was reverted. Reopen the dialog to rename artboards.	أُعيد المستند. أعد فتح الحوار لإعادة تسمية لوحات العمل.
+	One of the artboards being renamed no longer exists.	إحدى مساحات العمل التي تُعاد تسميتها لم تعد موجودة.
+	The artboards being renamed could not be found.	تعذّر العثور على مساحات العمل التي تُعاد تسميتها.
+	The document was reverted. Reopen the dialog to rename artboards.	أُعيد المستند. أعد فتح الحوار لإعادة تسمية مساحات العمل.
 	Drag a light to move it. The arrow keys move the focused light; Shift steps 15°.	اسحب ضوءًا لتحريكه. ومفاتيح الأسهم تحرّك الضوء المركّز عليه؛ وShift يحرّكه 15°.
 	Move Light to Back	حرّك الضوء إلى الخلف
 	Move Light to Front	حرّك الضوء إلى الأمام
@@ -3468,7 +3468,7 @@
 	Bullet	تعداد
 	Bullets and Numbering…	التعداد والترقيم…
 	Cancel Plug-in Run	ألغِ تشغيل الملحق
-	Change to Artboard Rulers	غيّر إلى مساطر لوحات العمل
+	Change to Artboard Rulers	غيّر إلى مساطر مساحات العمل
 	Color Adjustments	ضبط الألوان
 	Color Effects	تأثيرات الألوان
 	Color Mask	قناع اللون
@@ -3511,7 +3511,7 @@
 	Isolate Selected Path	اعزل المسار المحدد
 	Lock All	اقفل الكل
 	Lock All Except Selected	اقفل الكل عدا المحدد
-	Lock Artboards	اقفل لوحات العمل
+	Lock Artboards	اقفل مساحات العمل
 	Lock Selected	اقفل المحدد
 	Magic Wand	العصا السحرية
 	Make Compound Path	أنشئ مسارًا مركّبًا
@@ -3537,12 +3537,12 @@
 	SVG Filters	مرشحات SVG
 	SVG Interactivity	تفاعلية SVG
 	Section Symbol	رمز القسم
-	Select All Artboards	حدد كل لوحات العمل
+	Select All Artboards	حدد كل مساحات العمل
 	Selection N	التحديد N
 	Services	الخدمات
 	Sharpen	زيادة الحدّة
 	Show All	أظهر الكل
-	Show Artboards	أظهر لوحات العمل
+	Show Artboards	أظهر مساحات العمل
 	Show Bounding Box	أظهر الإطار المحيط
 	Show Corner Widget	أظهر عنصر تحكم الأركان
 	Show Edges	إظهار الحواف
@@ -3572,7 +3572,7 @@
 	Trim View hides the guides and the grid; turn it off first	عرض الاقتصاص يخفي الأدلة والشبكة؛ أوقفه أولًا
 	Undo {}	تراجع {}
 	Unlock All	أزل قفل الكل
-	Unlock Artboards	أزل قفل لوحات العمل
+	Unlock Artboards	أزل قفل مساحات العمل
 	Unlock Grid	أزل قفل الشبكة
 	Unlock Guides	أزل قفل الأدلة
 	Unlock Selected	أزل قفل المحدد
@@ -3608,7 +3608,7 @@
 	Brights	ألوان زاهية
 	Smooth Color	لون ناعم
 	Unite and Simplify	اتحد وبسّط
-	Center on Artboard	وسّط على لوحة العمل
+	Center on Artboard	وسّط على مساحة العمل
 	Rotate 90° CW	أدر 90° باتجاه عقارب الساعة
 	Reflect Horizontal	اعكس أفقيًا
 	Default Actions	الإجراءات الافتراضية
@@ -3805,14 +3805,14 @@ anchor	Points:	النقاط:
 	Make Compound Shape	أنشئ شكلًا مركّبًا
 	Make Numbers Sequence…	أنشئ تسلسل أرقام…
 	Manage Toolbars…	إدارة أشرطة الأدوات…
-	Manage Workspaces…	إدارة مساحات العمل…
+	Manage Workspaces…	إدارة بيئات العمل…
 	Mark Bounds of Each…	حدّد حدود كل واحد…
 	Match Objects…	طابق الكائنات…
 	Mine	خاصتي
 	Nest Shapes…	عشّش الأشكال…
 	New Symbols from Layers	رموز جديدة من الطبقات
 	New Toolbar…	شريط أدوات جديد…
-	New Workspace…	مساحة عمل جديدة…
+	New Workspace…	بيئة عمل جديدة…
 	Offset Objects…	أزح الكائنات…
 	Other Script…	برنامج نصي آخر…
 	Packaging Tools	أدوات التغليف
@@ -3834,7 +3834,7 @@ anchor	Points:	النقاط:
 	Save Graphic Style Library…	احفظ مكتبة أنماط الرسم…
 	Save Symbols…	احفظ الرموز…
 	Save a Timestamped Copy	احفظ نسخة بالتاريخ والوقت
-	Select by Artboards…	حدّد بحسب لوحات العمل…
+	Select by Artboards…	حدّد بحسب مساحات العمل…
 	Select by Color Kind	حدّد بحسب نوع اللون
 	Select by Link Status…	حدّد بحسب حالة الرابط…
 	Selection Tools	أدوات التحديد
@@ -3936,8 +3936,8 @@ anchor	Points:	النقاط:
 	Arrange in Grid	رتّب في شبكة
 	Arrows	أسهم
 	Art Ribbons	أشرطة فنية
-	Artboard Guides with Cmd/Ctrl + Ruler Drag	أدلة لوحة العمل بسحب المسطرة مع Cmd/Ctrl
-	Artboard Tool	أداة لوحة العمل
+	Artboard Guides with Cmd/Ctrl + Ruler Drag	خطوط إرشاد مساحة العمل بسحب المسطرة مع Cmd/Ctrl
+	Artboard Tool	أداة مساحة العمل
 	Artistic Brushes	فُرَش فنية
 	Artwork Colors	ألوان العمل الفني
 	Ask When Modified	اسأل عند التعديل
@@ -3985,7 +3985,7 @@ anchor	Points:	النقاط:
 	Cancel Opening	إلغاء الفتح
 	Cancel Place	إلغاء الإدراج
 	Cancel Save	إلغاء الحفظ
-	Canvas Color	لون اللوحة القماشية
+	Canvas Color	لون لوحة الرسم
 	Caps Lock Cursor State	حالة مؤشر Caps Lock
 	Catalan	الكتالونية
 	Chalk & Charcoal…	طباشير وفحم…
@@ -4044,7 +4044,7 @@ anchor	Points:	النقاط:
 	Convert Color	حوّل اللون
 	Convert Document Color Mode	حوّل نمط ألوان المستند
 	Convert Units	حوّل الوحدات
-	Copy Artboard	انسخ لوحة العمل
+	Copy Artboard	انسخ مساحة العمل
 	Copy Info	معلومات النسخ
 	Copy Script Console	انسخ وحدة البرامج النصية
 	Copy Width Point	انسخ نقطة العرض
@@ -4070,7 +4070,7 @@ anchor	Points:	النقاط:
 	Curvature Circle Tool	أداة دائرة الانحناء
 	Curvature Tool	أداة الانحناء
 	Curves…	منحنيات…
-	Cut Artboard	اقصص لوحة العمل
+	Cut Artboard	اقصص مساحة العمل
 	Cutout…	قطع…
 	Czech	التشيكية
 	DXF Info	معلومات DXF
@@ -4118,7 +4118,7 @@ anchor	Points:	النقاط:
 	Delete Toolbar	احذف شريط الأدوات
 	Delete Transparency Flattener Preset	احذف إعداد تسوية الشفافية المسبق
 	Delete Width Point	احذف نقطة العرض
-	Delete Workspace	احذف مساحة العمل
+	Delete Workspace	احذف بيئة العمل
 	Delete from Custom Dictionary	احذف من القاموس المخصص
 	Detach Object from Path	افصل الكائن عن المسار
 	Devices	الأجهزة
@@ -4150,7 +4150,7 @@ anchor	Points:	النقاط:
 	Dry Media	وسائط جافة
 	Duotone…	ثنائي اللون…
 	Duplicate Action or Action Set	استنسخ الإجراء أو مجموعة الإجراءات
-	Duplicate Artboard	استنسخ لوحة العمل
+	Duplicate Artboard	استنسخ مساحة العمل
 	Duplicate Character Style	استنسخ نمط المحارف
 	Duplicate Paragraph Style	استنسخ نمط الفقرة
 	Duplicate Symbol	استنسخ الرمز
@@ -4181,7 +4181,7 @@ anchor	Points:	النقاط:
 	Enable Missing Glyph Protection	فعّل حماية المحارف المفقودة
 	Enable Rubber Band for	فعّل الشريط المطاطي لـ
 	Enable Touch Gestures	فعّل إيماءات اللمس
-	Enable Touch Workspace	فعّل مساحة العمل اللمسية
+	Enable Touch Workspace	فعّل بيئة العمل اللمسية
 	Enable in-menu font previews	فعّل معاينات الخطوط في القوائم
 	End Undo Group	أنهِ مجموعة التراجع
 	Energy Beams	أشعة طاقة
@@ -4273,7 +4273,7 @@ anchor	Points:	النقاط:
 	Glow	توهج
 	Glowing Edges…	حواف متوهجة…
 	Glyph Categories	فئات المحارف
-	Go to Artboard	انتقل إلى لوحة العمل
+	Go to Artboard	انتقل إلى مساحة العمل
 	Gradient Finishes	تشطيبات التدرج
 	Gradient Presets	إعدادات التدرج المسبقة
 	Gradient Tool	أداة التدرج
@@ -4407,7 +4407,7 @@ anchor	Points:	النقاط:
 	List Toolbars	اعرض أشرطة الأدوات
 	List Tutorials	اعرض الدروس
 	List Variables	اعرض المتغيّرات
-	List Workspaces	اعرض مساحات العمل
+	List Workspaces	اعرض بيئات العمل
 	Live Paint Bucket	دلو التلوين المباشر
 	Live Paint Bucket (Stroke)	دلو التلوين المباشر (حد)
 	Live Paint Info	معلومات التلوين المباشر
@@ -4477,8 +4477,8 @@ anchor	Points:	النقاط:
 	Move Anchor Point	انقل العقدة
 	Move Anchors	انقل المراسي
 	Move Appearance	انقل المظهر
-	Move Artboard	انقل لوحة العمل
-	Move Artboard Up/Down	انقل لوحة العمل لأعلى/لأسفل
+	Move Artboard	انقل مساحة العمل
+	Move Artboard Up/Down	انقل مساحة العمل لأعلى/لأسفل
 	Move Brush	انقل الفرشاة
 	Move Direction Handle	انقل مقبض الاتجاه
 	Move Direction Handles	انقل مقابض الاتجاه
@@ -4490,7 +4490,7 @@ anchor	Points:	النقاط:
 	Move Guide to Layer	انقل الدليل إلى طبقة
 	Move Library Group	انقل مجموعة المكتبة
 	Move Library Item to Group	انقل عنصر المكتبة إلى مجموعة
-	Move Locked and Hidden Artwork with Artboard	انقل العمل الفني المقفل والمخفي مع لوحة العمل
+	Move Locked and Hidden Artwork with Artboard	انقل العمل الفني المقفل والمخفي مع مساحة العمل
 	Move Mesh Point	انقل نقطة الشبكة
 	Move Mesh Points	انقل نقاط الشبكة
 	Move Object on Path	انقل الكائن على المسار
@@ -4512,7 +4512,7 @@ anchor	Points:	النقاط:
 	New Action	إجراء جديد
 	New Art Appearance	مظهر العمل الفني الجديد
 	New Art Has Basic Appearance	العمل الفني الجديد له مظهر أساسي
-	New Artboard Options…	خيارات لوحة عمل جديدة…
+	New Artboard Options…	خيارات مساحة عمل جديدة…
 	New Brush…	فرشاة جديدة…
 	New Character Style…	نمط محارف جديد…
 	New Color Group…	مجموعة ألوان جديدة…
@@ -4687,7 +4687,7 @@ anchor	Points:	النقاط:
 	Remove from Selection	أزل من التحديد
 	Remove from Shaper Group	أزل من مجموعة التشكيل
 	Rename Action	أعد تسمية الإجراء
-	Rename Artboards	أعد تسمية لوحات العمل
+	Rename Artboards	أعد تسمية مساحات العمل
 	Rename Asset	أعد تسمية الأصل
 	Rename Character Style	أعد تسمية نمط المحارف
 	Rename Data Set	أعد تسمية مجموعة البيانات
@@ -4743,7 +4743,7 @@ anchor	Points:	النقاط:
 	Rename Paragraph Style	أعد تسمية نمط الفقرة
 	Rename Toolbar	أعد تسمية شريط الأدوات
 	Rename Variable	أعد تسمية المتغيّر
-	Rename Workspace	أعد تسمية مساحة العمل
+	Rename Workspace	أعد تسمية بيئة العمل
 	Render Threads (-1 = Automatic)	خيوط التصيير (-1 = تلقائي)
 	Reorder	أعد الترتيب
 	Reorder Appearance Item	أعد ترتيب عنصر المظهر
@@ -5327,7 +5327,7 @@ swatch	[Registration]	[تسجيل]
 	New Guide	دليل جديد
 	Place from Library	إدراج من المكتبة
 	Pucker	تجعيد
-	Rearrange Artboards	إعادة ترتيب لوحات العمل
+	Rearrange Artboards	إعادة ترتيب مساحات العمل
 	Release Blend	تحرير المزج
 	Release Envelope	تحرير المغلف
 	Release Image Trace	تحرير تتبّع الصورة
@@ -5342,10 +5342,10 @@ swatch	[Registration]	[تسجيل]
 	Rename Style	إعادة تسمية النمط
 	Rename View	إعادة تسمية العرض
 	Reorder Appearance	إعادة ترتيب المظهر
-	Reorder Artboards	إعادة ترتيب لوحات العمل
+	Reorder Artboards	إعادة ترتيب مساحات العمل
 	Reset Fold Angle	تصفير زاوية الطي
 	Reshape Spine	إعادة تشكيل العمود الفقري
-	Resize Artboard	تغيير حجم لوحة العمل
+	Resize Artboard	تغيير حجم مساحة العمل
 	Resize Slice	تغيير حجم الشريحة
 	Resize Type Area	تغيير حجم منطقة النص
 	Role Swatches	بطاقات الدور
@@ -5419,7 +5419,7 @@ swatch	[Registration]	[تسجيل]
 @msg	A profile supports one Revolve effect. Edit the existing effect's options instead.	يدعم الملف الشخصي تأثير تدوير واحدًا فقط؛ يرجى تعديل خيارات التأثير الموجود حاليًا بدلاً من ذلك
 @msg	A tag is added to a page item's tags, not to the document's	تُضاف الوسم إلى وسوم عنصر الصفحة، وليس إلى وسوم المستند
 @msg	Add Points at Crossings: a path went missing	إضافة نقاط عند التقاطعات: فُقد أحد المسارات
-@msg	Align to Key Object isn't available with the Artboard tool	خيار "المحاذاة إلى كائن رئيسي" غير متاح عند استخدام أداة "لوحة العمل"
+@msg	Align to Key Object isn't available with the Artboard tool	خيار "المحاذاة إلى كائن رئيسي" غير متاح عند استخدام أداة "مساحة العمل"
 @msg	An object takes one 3D effect. Edit the existing effect's options, or remove it first.	لا يمكن تطبيق سوى تأثير ثلاثي الأبعاد واحد على الكائن؛ لذا يجب تعديل خيارات التأثير الموجود حالياً أو إزالته أولاً.
 @msg	Angles require two straight segments	تتطلب الزوايا قطعتين مستقيمتين
 @msg	Application.printerList is not available here	Application.printerList غير متاح هنا
@@ -5450,7 +5450,7 @@ swatch	[Registration]	[تسجيل]
 @msg	CSV would be larger than {MAX_CSV_BYTES} bytes	سيكون ملف CSV أكبر من {MAX_CSV_BYTES} بايت
 @msg	Cannot change guides on PathItem {_1}: guides are locked	لا يمكن تغيير الأدلة في عنصر المسار {_1}: الأدلة مقفلة
 @msg	Cannot duplicate {name} {_1}	لا يمكن استنساخ {name} {_1}
-@msg	Cannot edit PathItem {_1}: it is on a locked artboard	لا يمكن تحرير عنصر المسار {_1}: فهو موجود على لوحة عمل مقفل
+@msg	Cannot edit PathItem {_1}: it is on a locked artboard	لا يمكن تحرير عنصر المسار {_1}: فهو موجود على مساحة عمل مقفلة
 @msg	Cannot edit PathItem {_1}: it, or a layer or group it is in, is hidden or locked	لا يمكن تحرير عنصر المسار {_1}: العنصر نفسه، أو إحدى الطبقات أو المجموعات التي ينتمي إليها، مخفية أو مقفلة
 @msg	Cannot edit page item {_1}	لا يمكن تحرير عنصر الصفحة {_1}
 @msg	Cannot edit {name} {_1}: {why}	لا يمكن تحرير {name} {_1}: {why}
@@ -5471,11 +5471,11 @@ swatch	[Registration]	[تسجيل]
 @msg	Choose two non-parallel straight segments	اختر قطعتين مستقيمتين غير متوازيتين
 @msg	Choose two nonzero angle arms	اختر ضلعين يشكلان زاوية لا تساوي صفراً
 @msg	Click in type with a Type tool to split it	استخدم أداة الكتابة وانقر داخل النص لتقسيمه
-@msg	Click on the canvas to place the artboards (Esc cancels)	انقر على مساحة العمل لتحديد أماكن لوحات العمل - (اضغط Esc للإلغاء)
+@msg	Click on the canvas to place the artboards (Esc cancels)	انقر على لوحة الرسم لتحديد أماكن مساحات العمل (اضغط Esc للإلغاء)
 @msg	Combine Slices: the slices have no bounds	دمج الشرائح: الشرائح المختارة ليس لها حدود
 @msg	Contour: select paths or shapes	إنشاء محيط: حدد مسارات أو أشكالاً
 @msg	Contour: the Offset Path effect is not available	إنشاء محيط: تأثير "إزاحة المسار" غير متاح
-@msg	Convert to Artboards: selection has no area	التحويل إلى لوحات رسم: العنصر المختار لا يشغل أي مساحة
+@msg	Convert to Artboards: selection has no area	التحويل إلى مساحات عمل: العنصر المختار لا يشغل أي مساحة
 @msg	Convert to Shape: no rectangles or ellipses selected	التحويل إلى شكل: لم يتم اختيار مستطيلات أو أشكال بيضاوية
 @msg	Copied the color as {text}	تم نسخ اللون: {text}
 @msg	Copied the link info	تم نسخ معلومات الرابط
@@ -5500,7 +5500,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Couldn't save recovery data: {e}. Copies go to {folder}, the folder set in Preferences; to use another folder, set Preferences → File Handling → Data Recovery → Folder (recoveryFolder)	تعذّر حفظ بيانات الاسترداد: {e}. يتم حفظ النسخ في {folder}، وهو المجلد المحدد في التفضيلات. لاستخدام مجلد آخر، انتقل إلى التفضيلات ← معالجة الملفات ← استعادة البيانات ← المجلد
 @msg	Couldn't save the disabled plug-ins for the next launch	تعذّر حفظ المكونات الإضافية المعطلة لاستخدامها عند التشغيل التالي
 @msg	Create Outlines: select text objects	إنشاء مسارات خارجية: يرجى تحديد كائنات نصية
-@msg	Create from Guides: the document has no artboard	الإنشاء من الأدلة: المستند لا يحتوي على لوحة رسم
+@msg	Create from Guides: the document has no artboard	الإنشاء من الأدلة: المستند لا يحتوي على مساحة عمل
 @msg	Create from Guides: the guides make more than {MAX_PIECES} slices	الإنشاء من الأدلة: تؤدي الأدلة إلى إنشاء أكثر من {MAX_PIECES} شريحة
 @msg	Create from Selection: the selection has no area	الإنشاء من التحديد: التحديد لا يشغل أي مساحة
 @msg	Create needs fills, strokes or both	يتطلب الإنشاء وجود تعبئات أو حدود أو كليهما
@@ -5738,7 +5738,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Save canceled	تم إلغاء الحفظ
 @msg	Save for Web settings: {e}	إعدادات "الحفظ للويب": {e}
 @msg	Save for Web: the image is empty	"الحفظ للويب": الصورة فارغة
-@msg	Save writes one artboard: name one, or export several with document.export	عملية الحفظ تُنشئ لوحة عمل واحداً فقط؛ حدد اسماً واحداً، أو استخدم document.export لتصدير عدة ألواح
+@msg	Save writes one artboard: name one, or export several with document.export	عملية الحفظ تُنشئ مساحة عمل واحدة فقط؛ حدد اسماً واحداً، أو استخدم document.export لتصدير عدة مساحات عمل
 @msg	Save writes {_1}, not {_2}: use document.export for other formats	عملية الحفظ تُنشئ {_1} بدلاً من {_2}؛ استخدم document.export للتنسيقات الأخرى
 @msg	Save writes {_1}, not {_2}: use file.saveAsTemplate to write it	عملية الحفظ تُنشئ {_1} بدلاً من {_2}؛ استخدم file.saveAsTemplate لإنشاء هذا الملف
 @msg	Saved recovery data for {title}	تم حفظ بيانات الاسترداد الخاصة بـ {title}
@@ -5953,12 +5953,12 @@ swatch	[Registration]	[تسجيل]
 @msg	`args{place}` is nested more than 64 levels deep	`args{place}` تتجاوز 64 مستوى من التداخل
 @msg	`artboard` must be a whole number	يجب أن تكون قيمة `artboard` عدداً صحيحاً
 @msg	`artboard` must be an artboard's index	يجب أن تكون قيمة `artboard` فهرساً للوحة فنية
-@msg	`artboard` must be the index of an artboard of the document	يجب أن تكون قيمة `artboard` فهرساً للوحة رسم في المستند
+@msg	`artboard` must be the index of an artboard of the document	يجب أن تكون قيمة `artboard` فهرساً لمساحة عمل في المستند
 @msg	`artboardsAt` must be [x, y]	يجب أن تكون قيمة `artboardsAt` بصيغة [x, y]
-@msg	`artboards` must be a list of artboard indices	يجب أن تكون قيمة `artboards` قائمة بفهارس لوحات العمل
+@msg	`artboards` must be a list of artboard indices	يجب أن تكون قيمة `artboards` قائمة بفهارس مساحات العمل
 @msg	`artboards` must contain whole numbers	يجب أن تحتوي قيمة `artboards` على أعداد صحيحة
-@msg	`artboards` names an artboard the document does not have	`artboards` يشير إلى اسم لوحة رسم غير موجودة في المستند
-@msg	`artboards` names an artboard twice	`artboards` يذكر اسم لوحة رسم مرتين
+@msg	`artboards` names an artboard the document does not have	`artboards` يشير إلى اسم مساحة عمل غير موجودة في المستند
+@msg	`artboards` names an artboard twice	`artboards` يذكر اسم مساحة عمل مرتين
 @msg	`artboards`: all or a range such as 1, 3-5, not {v}	`artboards`: يجب أن يكون "all" أو نطاقاً (مثل 1، 3-5)، وليس {v}
 @msg	`aspect` must be a number (%)	يجب أن تكون قيمة `aspect` رقماً (نسبة مئوية %)
 @msg	`aspect` must be from 0.01 to 100	`aspect` يجب أن تتراوح قيمته بين 0.01 و100
@@ -6025,7 +6025,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`constrainPie` needs one of `pieStart` and `pieEnd`, without `invertPie`	`constrainPie` يتطلب وجود أحد العنصرين `pieStart` أو `pieEnd`، مع استبعاد `invertPie`
 @msg	`contents` goes with `to`	`contents` يرتبط بـ `to`
 @msg	`context` is for a filter, or a live effect with `commands`, at `api` 3 or later with the permission `doc.read`	`context` مخصص لمرشح (فلتر) أو تأثير مباشر مع `commands`، في الإصدار `api` 3 أو أحدث، ويتطلب الصلاحية `doc.read`
-@msg	`context` must list distinct sections: settings, artboards, layers or swatches	`context` يجب أن يتضمن أقساماً متميزة: الإعدادات، أو لوحات العمل، أو الطبقات، أو العينات
+@msg	`context` must list distinct sections: settings, artboards, layers or swatches	`context` يجب أن يتضمن أقساماً متميزة: الإعدادات، أو مساحات العمل، أو الطبقات، أو العينات
 @msg	`control` must be a control's index, name or text	يجب أن تكون قيمة `control` فهرساً أو اسماً أو نصاً خاصاً بعنصر تحكم
 @msg	`corners` must be an array of anchor indices, not {v}	يجب أن تكون قيمة `corners` مصفوفة من فهارس العقد، وليس {v}
 @msg	`corners` must be four [x, y] pairs of numbers	يجب أن تتكون قيمة `corners` من أربعة أزواج من الأرقام [x, y]
@@ -6353,7 +6353,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`side` must be "left", "right", "top" or "bottom"	يجب أن تكون قيمة `side` "left" أو "right" أو "top" أو "bottom"
 @msg	`side` must be "next" or "previous"	يجب أن تكون قيمة `side` "next" أو "previous"
 @msg	`side` must be left, right or null	يجب أن تكون قيمة `side` واحدة من left أو right أو null
-@msg	`side` places the artboard: leave out x, y, width and height	`side` يحدد موضع لوحة العمل: لا تدرج قيم x وy والعرض والارتفاع
+@msg	`side` places the artboard: leave out x, y, width and height	`side` يحدد موضع مساحة العمل: لا تدرج قيم x وy والعرض والارتفاع
 @msg	`singleWordJustification` must be "fullJustify", "alignLeft", "alignCenter" or "alignRight"	يجب أن تكون قيمة `singleWordJustification` أحد القيم التالية: "fullJustify" أو "alignLeft" أو "alignCenter" أو "alignRight"
 @msg	`single` must be `incoming` or `outgoing`	يجب أن تكون قيمة `single` `incoming` أو `outgoing`
 @msg	`size` is a percentage of the base text's size, 1 to 100	`size` يمثل نسبة مئوية من حجم النص الأساسي، تتراوح بين 1 و100
@@ -6558,10 +6558,10 @@ swatch	[Registration]	[تسجيل]
 @msg	`{key}` must be a #rrggbb colour	يجب أن تكون قيمة `{key}` لوناً بتنسيق #rrggbb
 @msg	`{key}` must be a color or {_1}	يجب أن تكون قيمة `{key}` لوناً أو {_1}
 @msg	`{key}` must be a list	يجب أن تكون قيمة `{key}` قائمة
-@msg	`{key}` must be a list of artboard indices	يجب أن تكون قيمة `{key}` قائمة بفهارس لوحات العمل
+@msg	`{key}` must be a list of artboard indices	يجب أن تكون قيمة `{key}` قائمة بفهارس مساحات العمل
 @msg	`{key}` must be a list of words	يجب أن تكون قيمة `{key}` قائمة من الكلمات
 @msg	`{key}` must be a list, not {v}	يجب أن تكون قيمة `{key}` قائمة، ولا يمكن أن يكون {v}
-@msg	`{key}` must be a non-empty list of artboard indices	يجب أن تكون قيمة `{key}` قائمة غير فارغة من فهارس لوحات العمل
+@msg	`{key}` must be a non-empty list of artboard indices	يجب أن تكون قيمة `{key}` قائمة غير فارغة من فهارس مساحات العمل
 @msg	`{key}` must be a non-negative integer	يجب أن تكون قيمة `{key}` عدداً صحيحاً غير سالب
 @msg	`{key}` must be a number	يجب أن تكون قيمة `{key}` رقماً
 @msg	`{key}` must be a number from 0 to 1	يجب أن تكون قيمة `{key}` رقماً يتراوح بين 0 و1
@@ -6730,7 +6730,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a CMYK image can't take a color mask	لا يمكن تطبيق قناع لوني على صورة بنظام ألوان CMYK
 @msg	a CMYK image has no transparency to set	صور CMYK لا تحتوي على شفافية يمكن ضبطها
 @msg	a CMap has too many mappings	يحتوي ملف CMap على عدد كبير جداً من التعيينات
-@msg	a DXF drawing has one origin: pass useArtboards: true for one drawing per artboard	يحتوي ملف الرسم بصيغة DXF على نقطة أصل واحدة؛ استخدم الخيار useArtboards: true للحصول على رسم واحد لكل لوحة رسم
+@msg	a DXF drawing has one origin: pass useArtboards: true for one drawing per artboard	يحتوي ملف الرسم بصيغة DXF على نقطة أصل واحدة؛ استخدم الخيار useArtboards: true للحصول على رسم واحد لكل مساحة عمل
 @msg	a JavaScript plug-in can't list the permission `{name}`: of the host's permissions it may list `progress`	لا يمكن للمكون الإضافي المكتوب بلغة JavaScript إدراج الصلاحية `{name}`؛ الصلاحيات المسموح له بإدراجها هي `progress` فقط
 @msg	a JavaScript plug-in makes no command calls	المكون الإضافي المكتوب بلغة JavaScript لا يقوم باستدعاء أي أوامر
 @msg	a JavaScript plug-in's manifest gives `runtime` "js"	ملف البيان الخاص بالمكون الإضافي المكتوب بلغة JavaScript يحدد `runtime` كـ "js"
@@ -6775,7 +6775,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a document keeps at most {_1} saved selections	يحتفظ المستند بحد أقصى {_1} من التحديدات المحفوظة
 @msg	a document keeps at most {_1} views	يحتفظ المستند بحد أقصى {_1} من طرق العرض
 @msg	a document links at most {MAX_SVG_SCRIPTS} JavaScript files	يربط المستند بحد أقصى {MAX_SVG_SCRIPTS} من ملفات JavaScript
-@msg	a document needs at least one artboard	يجب أن يحتوي المستند على لوحة عمل واحد على الأقل
+@msg	a document needs at least one artboard	يجب أن يحتوي المستند على مساحة عمل واحدة على الأقل
 @msg	a document needs at least one layer	يجب أن يحتوي المستند على طبقة واحدة على الأقل
 @msg	a document with unsaved changes has no recovery copy	لا توجد نسخة استعادة للمستند الذي يحتوي على تغييرات لم تُحفظ
 @msg	a drag or an undo group is open; finish it before running a script	توجد عملية سحب أو مجموعة تراجع مفتوحة؛ أكمل المهمة قبل تشغيل البرنامج النصي
@@ -6814,7 +6814,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a host value names the unknown class {name}	تشير قيمة مضيفة إلى فئة غير معروفة تحمل الاسم {name}
 @msg	a key object sits on that point	يوجد كائن رئيسي عند تلك النقطة
 @msg	a layer can't be merged into its own sublayer	لا يمكن دمج طبقة داخل طبقة فرعية تابعة لها
-@msg	a layer of the .pcraft document doesn't cover its canvas	إحدى طبقات مستند .pcraft لا تغطي مساحة العمل الخاصة بها
+@msg	a layer of the .pcraft document doesn't cover its canvas	إحدى طبقات مستند .pcraft لا تغطي لوحة الرسم الخاصة بها
 @msg	a layer of the PSD file is too large to read	إحدى طبقات ملف PSD كبيرة جداً بحيث يتعذّر قراءتها
 @msg	a layer's form box isn't an array	صندوق الشكل الخاص بطبقة ما ليس مصفوفة
 @msg	a layer's form can't be read	تعذّر قراءة شكل الطبقة
@@ -6847,7 +6847,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a negative `aspect` applies to conic gradients	تم تطبيق قيمة سالبة `aspect` على التدرجات اللونية المخروطية
 @msg	a negative gap must be smaller than the width or height it is between	يجب أن تكون الفجوة السالبة أصغر من العرض أو الارتفاع الذي تقع بينهما
 @msg	a new document cannot have the units {s}	لا يمكن أن يحتوي مستند جديد على الوحدات {s}
-@msg	a new document has no artboard	مستند جديد لا يحتوي على لوحة رسم
+@msg	a new document has no artboard	مستند جديد لا يحتوي على مساحة عمل
 @msg	a new object needs a `path`	كائن جديد يتطلب `path`
 @msg	a nullish jump that drops no values	قفزة فارغة لا تُسقِط أي قيم
 @msg	a number	رقم
@@ -6982,7 +6982,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a view named `{name}` exists	يوجد بالفعل عرض يحمل الاسم `{name}`
 @msg	a word's `id` must be a type object's id	يجب أن تكون قيمة `id` الخاصة بكلمة ما هي مُعرِّف لكائن من نوع "type object"
 @msg	a word's `{k}` must be a whole number	يجب أن تكون قيمة `{k}` الخاصة بكلمة ما عدداً صحيحاً
-@msg	a workspace keeps at most {MAX} toolbars	لا يمكن لمساحة العمل أن تحتوي على أكثر من {MAX} من أشرطة الأدوات
+@msg	a workspace keeps at most {MAX} toolbars	لا يمكن لبيئة العمل أن تحتوي على أكثر من {MAX} من أشرطة الأدوات
 @msg	a wraparound group is inside a compound path	توجد مجموعة "التفاف" داخل مسار مركب
 @msg	a {_1} series can't go in a {_2} graph	لا يمكن وضع سلسلة من النوع {_1} داخل رسم بياني من النوع {_2}
 @msg	a {sw} × {sh} image can't be resized to {width} × {height} pixels	لا يمكن تغيير أبعاد صورة بحجم {sw} × {sh} لتصبح {width} × {height} بكسل
@@ -7032,13 +7032,13 @@ swatch	[Registration]	[تسجيل]
 @msg	an action's or a set's name is at most {MAX_NAME_BYTES} bytes	يجب ألا يتجاوز اسم الإجراء أو المجموعة {MAX_NAME_BYTES} بايت
 @msg	an array buffer of {len} bytes is larger than the heap limit allows	مخزن مؤقت للمصفوفة بحجم {len} بايت يتجاوز الحد المسموح به في الذاكرة
 @msg	an arrow function is not a constructor	دالة السهم ليست دالة إنشاء
-@msg	an artboard is listed twice	لوحة عمل مدرج مرتين
+@msg	an artboard is listed twice	مساحة عمل مدرجة مرتين
 @msg	an async function is not a constructor	دالة غير متزامنة ليست دالة إنشاء
 @msg	an effect must be {{"id", "params"?, "visible"?}}	يجب أن يكون التأثير من النوع {{"id", "params"?, "visible"?}}
 @msg	an effect on a fill returns only `fills`	التأثير المطبق على التعبئة يُرجع فقط `fills`
 @msg	an effect on a stroke returns only `strokes`	التأثير المطبق على الحدود يُرجع فقط `strokes`
 @msg	an element cannot be deleted	لا يمكن حذف العنصر
-@msg	an empty artboard has no width or height to scale to	لوحة عمل فارغ لا يملك عرضاً أو ارتفاعاً يمكن استخدامهما للقياس
+@msg	an empty artboard has no width or height to scale to	مساحة عمل فارغة لا تملك عرضاً أو ارتفاعاً يمكن استخدامهما للقياس
 @msg	an entry is not an object	المدخل ليس كائناً
 @msg	an exporter always gets an export's budget: leave `budget` out	يحصل المُصدِّر دائماً على ميزانية التصدير؛ لذا يجب استبعاد `budget`
 @msg	an exporter declares 1 to {MAX_EXTENSIONS} `extensions`	يُعلن المُصدِّر عن عدد يتراوح بين 1 و {MAX_EXTENSIONS} من `extensions`
@@ -7108,8 +7108,8 @@ swatch	[Registration]	[تسجيل]
 @msg	artboard is a 0-based index	يجب أن يكون artboard فهرساً يبدأ من 0
 @msg	artboard must be a 0-based index	يجب أن يكون artboard فهرساً يبدأ من 0
 @msg	artboard name `{shown}` is used twice	تم تكرار اسم `{shown}` لـ artboard
-@msg	artboard {0} does not exist	لوحة العمل المسمى {0} غير موجود
-@msg	artboard {i} doesn't print	لوحة العمل المسمى {i} غير قابل للطباعة
+@msg	artboard {0} does not exist	مساحة العمل المسماة {0} غير موجودة
+@msg	artboard {i} doesn't print	مساحة العمل المسماة {i} غير قابلة للطباعة
 @msg	artboardLayout must be a DocumentArtboardLayout value	يجب أن تكون قيمة artboardLayout عبارة عن... قيمة DocumentArtboardLayout
 @msg	artboardLayout must be {{layout?, columns?, rows?, spacing?, rightToLeft?}}	يجب أن يكون artboardLayout من النوع {{layout?, columns?, rows?, spacing?, rightToLeft?}}
 @msg	artboardLayout.columns must be a whole number from 1 to {MAX_ARTBOARDS}	يجب أن تكون قيمة artboardLayout.columns عدداً صحيحاً يتراوح بين 1 و {MAX_ARTBOARDS}
@@ -7119,8 +7119,8 @@ swatch	[Registration]	[تسجيل]
 @msg	artboardLayout.rows needs the gridByColumn layout	تتطلب قيمة artboardLayout.rows استخدام التخطيط gridByColumn
 @msg	artboardLayout.spacing must be 0–{MAX_SPACING} pt	يجب أن تتراوح قيمة artboardLayout.spacing بين 0 و {MAX_SPACING} نقطة
 @msg	artboardRange	artboardRange
-@msg	artboardRange `{r}` is not a range of artboard numbers	القيمة `{r}` في artboardRange لا تمثل نطاقاً صالحاً لأرقام لوحات العمل
-@msg	artboardRowsOrCols must be a whole number from 1 to numArtBoards	يجب أن تكون قيمة artboardRowsOrCols عدداً صحيحاً يتراوح بين 1 و numArtBoards (إجمالي عدد لوحات العمل)
+@msg	artboardRange `{r}` is not a range of artboard numbers	القيمة `{r}` في artboardRange لا تمثل نطاقاً صالحاً لأرقام مساحات العمل
+@msg	artboardRowsOrCols must be a whole number from 1 to numArtBoards	يجب أن تكون قيمة artboardRowsOrCols عدداً صحيحاً يتراوح بين 1 و numArtBoards (إجمالي عدد مساحات العمل)
 @msg	artboardSpacing must be from 0 to 100000 points	يجب أن تتراوح قيمة artboardSpacing بين 0 و 100000 نقطة
 @msg	artboards must be a non-empty list	يجب أن تكون artboards قائمة غير فارغة
 @msg	artboards must be a whole number from 1 to {MAX_ARTBOARDS}	يجب أن تكون قيمة artboards عدداً صحيحاً يتراوح بين 1 و {MAX_ARTBOARDS}
@@ -7142,8 +7142,8 @@ swatch	[Registration]	[تسجيل]
 @msg	at most {MAX_UNGROUPED} parameters outside groups: give the others a `group`	بحد أقصى {MAX_UNGROUPED} من المعلمات خارج المجموعات: امنح البقية `group`
 @msg	at most {max} tab stops	بحد أقصى {max} من محطات الجدولة
 @msg	at must be [x, y]	يجب أن تكون ضمن النطاق [x, y]
-@msg	at this scale the drawing is {w} × {h} pt, more than the canvas holds: choose a smaller scale or fit it to the artboard	بهذا المقياس، يبلغ حجم الرسم {w} × {h} نقطة، وهو أكبر مما تتسع له مساحة العمل: اختر مقياساً أصغر أو اضبط الرسم ليناسب لوحة العمل
-@msg	at/rect lie outside the canvas	يقع at/rect خارج مساحة العمل
+@msg	at this scale the drawing is {w} × {h} pt, more than the canvas holds: choose a smaller scale or fit it to the artboard	بهذا المقياس، يبلغ حجم الرسم {w} × {h} نقطة، وهو أكبر مما تتسع له لوحة الرسم: اختر مقياساً أصغر أو اضبط الرسم ليناسب مساحة العمل
+@msg	at/rect lie outside the canvas	يقع at/rect خارج لوحة الرسم
 @msg	attribute `{key}` must be average or userDefined, not {v}	يجب أن تكون السمة `{key}` إما average أو userDefined، ولا يمكن أن تكون {v}
 @msg	attribute must be size|leading|tracking|kerning|baselineShift	يجب أن تكون السمة واحدة من القيم التالية: size|leading|tracking|kerning|baselineShift
 @msg	attrs must be an object	يجب أن تكون السمات كائناً
@@ -7292,14 +7292,14 @@ swatch	[Registration]	[تسجيل]
 @msg	changeLineWidths would make the stroke weight more than 1000 points	ستؤدي قيمة changeLineWidths إلى جعل سُمك الحد أكبر من 1000 نقطة
 @msg	character dimensions cannot be represented with the source text transform	لا يمكن تمثيل أبعاد الأحرف باستخدام تحويل النص المصدري
 @msg	character dimensions cannot be represented with the target text transform	لا يمكن تمثيل أبعاد الأحرف باستخدام تحويل النص المستهدف
-@msg	check an artboard to export	يرجى تحديد لوحة عمل لتصديره
+@msg	check an artboard to export	يرجى تحديد مساحة عمل لتصديره
 @msg	check an asset to export	يرجى تحديد أصل لتصديره
 @msg	choices must be 1-64 non-empty, printable strings	يجب أن تكون الخيارات عبارة عن 1-64 سلسلة نصية غير فارغة وقابلة للطباعة
 @msg	choose a destination folder	اختر مجلد الوجهة
 @msg	choose a folder to export to	اختر مجلدًا للتصدير إليه
 @msg	choose a location for the package	اختر موقعًا للحزمة
 @msg	choose a source folder	اختر المجلد المصدر
-@msg	choose at least one artboard	اختر لوحة عمل واحدًا على الأقل
+@msg	choose at least one artboard	اختر مساحة عمل واحدة على الأقل
 @msg	choose at least one status	اختر حالة واحدة على الأقل
 @msg	choose the font files to add	اختر ملفات الخطوط المراد إضافتها
 @msg	choose the object to detach with its Select/Move widget	اختر العنصر المراد فصله باستخدام أداة التحديد/التحريك الخاصة به
@@ -7790,10 +7790,10 @@ swatch	[Registration]	[تسجيل]
 @msg	its art is not one open path	عناصر الرسم ليست مساراً مفتوحاً واحداً
 @msg	its art is too long or too detailed for a head	عناصر الرسم طويلة جداً أو مفصلة أكثر مما يمكن استيعابه
 @msg	its art paints nothing	عناصر الرسم لا ترسم شيئاً
-@msg	its artboards all lie beyond the canvas (more than {_1} pt from the origin)	تقع جميع لوحات العمل خارج مساحة العمل (على مسافة تزيد عن {_1} نقطة من نقطة الأصل)
+@msg	its artboards all lie beyond the canvas (more than {_1} pt from the origin)	تقع جميع مساحات العمل خارج لوحة الرسم (على مسافة تزيد عن {_1} نقطة من نقطة الأصل)
 @msg	its clipping masks are nested too deeply	أقنعة القص متداخلة بعمق شديد
 @msg	its editing data doesn't say where its art is	بيانات التحرير لا توضح موقع عناصر الرسم
-@msg	its editing data doesn't say where its artboard is	بيانات التحرير لا توضح موقع لوحة الرسم
+@msg	its editing data doesn't say where its artboard is	بيانات التحرير لا توضح موقع مساحة العمل
 @msg	its editing data is for a {w} × {h} pt page, not the file's {pw} × {ph} pt page	بيانات التحرير مخصصة لصفحة بأبعاد {w} × {h} نقطة، وليس لصفحة الملف التي تبلغ أبعادها {pw} × {ph} نقطة
 @msg	its editing data is for a {w} × {h} pt page, the file's {pw} × {ph} pt page at {scale}	بيانات التحرير مخصصة لصفحة بأبعاد {w} × {h} نقطة، بينما صفحة الملف تبلغ أبعادها {pw} × {ph} نقطة عند الموقع {scale}
 @msg	its ends are not apart both across and down	النهايات ليست متباعدة أفقياً وعمودياً
@@ -8078,12 +8078,12 @@ swatch	[Registration]	[تسجيل]
 @msg	no arc fits these points	لا يمكن رسم قوس يمر عبر هذه النقاط
 @msg	no arc fits these points: two are the same or all three lie on one line	لا يمكن رسم قوس يمر عبر هذه النقاط: نقطتان متطابقتان أو النقاط الثلاث تقع على خط مستقيم واحد
 @msg	no arrowheads file here	لا يوجد ملف لرؤوس الأسهم هنا
-@msg	no artboard	لا توجد لوحة رسم
-@msg	no artboard {_1}	لا توجد لوحة رسم تحمل الاسم {_1}
-@msg	no artboard {artboard} (0-based; the document has {_1})	لا توجد لوحة رسم تحمل الاسم {artboard} (الترقيم يبدأ من 0؛ المستند يحتوي على {_1})
-@msg	no artboard {i} (0-based; the document has {_1})	لا توجد لوحة رسم تحمل الاسم {i} (الترقيم يبدأ من 0؛ المستند يحتوي على {_1})
-@msg	no artboard {i} (0-based; the document has {count})	لا توجد لوحة رسم تحمل الاسم {i} (الترقيم يبدأ من 0؛ المستند يحتوي على {count})
-@msg	no artboards named	لا توجد لوحات رسم تحمل أسماءً محددة
+@msg	no artboard	لا توجد مساحة عمل
+@msg	no artboard {_1}	لا توجد مساحة عمل تحمل الاسم {_1}
+@msg	no artboard {artboard} (0-based; the document has {_1})	لا توجد مساحة عمل تحمل الاسم {artboard} (الترقيم يبدأ من 0؛ المستند يحتوي على {_1})
+@msg	no artboard {i} (0-based; the document has {_1})	لا توجد مساحة عمل تحمل الاسم {i} (الترقيم يبدأ من 0؛ المستند يحتوي على {_1})
+@msg	no artboard {i} (0-based; the document has {count})	لا توجد مساحة عمل تحمل الاسم {i} (الترقيم يبدأ من 0؛ المستند يحتوي على {count})
+@msg	no artboards named	لا توجد مساحات عمل تحمل أسماءً محددة
 @msg	no artwork	لا توجد أعمال فنية
 @msg	no asset {id}	لا يوجد أصل يحمل الاسم {id}
 @msg	no asset {id} (see assets.list)	لا يوجد أصل يحمل الاسم {id} (راجع ملف assets.list)
@@ -8137,7 +8137,7 @@ swatch	[Registration]	[تسجيل]
 @msg	no effect	لا يوجد تأثير
 @msg	no effect applied yet	لم يتم تطبيق أي تأثير بعد
 @msg	no effect at index {k}	لا يوجد تأثير عند الفهرس {k}
-@msg	no empty artboards to delete	لا توجد لوحات رسم فارغة لحذفها
+@msg	no empty artboards to delete	لا توجد مساحات عمل فارغة لحذفها
 @msg	no encoder for {_1} yet	لا يوجد مُشفِّر لـ {_1} حتى الآن
 @msg	no end record	لا يوجد سجل نهائي
 @msg	no export preset `{name}` (see document.exportPresets.list)	لا يوجد إعداد مسبق للتصدير يحمل الاسم `{name}` (راجع document.exportPresets.list)
@@ -8278,7 +8278,7 @@ swatch	[Registration]	[تسجيل]
 @msg	no such action set	مجموعة إجراءات غير موجودة
 @msg	no such action step	خطوة إجراء غير موجودة
 @msg	no such anchor	عقدة غير موجودة
-@msg	no such artboard	لوحة عمل غير موجود
+@msg	no such artboard	مساحة عمل غير موجود
 @msg	no such assets (see assets.list)	أصول غير موجودة (راجع assets.list)
 @msg	no such color	لون غير موجود
 @msg	no such document	مستند غير موجود
@@ -8338,7 +8338,7 @@ swatch	[Registration]	[تسجيل]
 @msg	no two circles are within reach: raise the reach	لا توجد دائرتان ضمن نطاق الوصول: يرجى زيادة قيمة نطاق الوصول
 @msg	no user library folder here	لا يوجد مجلد مكتبة مستخدم هنا
 @msg	no user library folder here (save with a path, or without one to get the data)	لا يوجد مجلد مكتبة مستخدم هنا (احفظ الملف مع تحديد مسار، أو بدونه للحصول على البيانات)
-@msg	no user workspace `{from}`	لا توجد مساحة عمل للمستخدم `{from}`
+@msg	no user workspace `{from}`	لا توجد بيئة عمل للمستخدم `{from}`
 @msg	no variable named `{from}`	لا يوجد متغير يحمل الاسم `{from}`
 @msg	no variable named `{name}`	لا يوجد متغير يحمل الاسم `{name}`
 @msg	no variable named `{var}`	لا يوجد متغير يحمل الاسم `{var}`
@@ -8350,7 +8350,7 @@ swatch	[Registration]	[تسجيل]
 @msg	no window to show Recolor Artwork in	لا توجد نافذة لعرض أداة "إعادة تلوين العمل الفني"
 @msg	no window to show the dialog in	لا توجد نافذة لعرض مربع الحوار فيها
 @msg	no window to show the {kind} dialog	لا توجد نافذة لعرض مربع الحوار {kind}
-@msg	no workspace `{key}`	لا توجد مساحة عمل `{key}`
+@msg	no workspace `{key}`	لا توجد بيئة عمل `{key}`
 @msg	no writer configured	لم يتم تكوين أي كاتب
 @msg	node {_1} already has the text variable `{_2}`	العنصر {_1} يحتوي بالفعل على متغير نصي `{_2}`
 @msg	node {_1} has no content a variable can drive	العنصر {_1} لا يحتوي على محتوى يمكن ربطه بمتغير
@@ -8439,13 +8439,13 @@ swatch	[Registration]	[تسجيل]
 @msg	nothing to distort	لا يوجد شيء للتشويه
 @msg	nothing to export	لا يوجد شيء للتصدير
 @msg	nothing to export: the document has no visible art	لا يوجد شيء للتصدير: المستند لا يحتوي على عناصر مرئية
-@msg	nothing to export: the document has no visible art (or turn on Use Artboards)	لا يوجد شيء للتصدير: المستند لا يحتوي على عناصر مرئية (أو فعّل خيار "استخدام لوحات العمل" - Use Artboards)
+@msg	nothing to export: the document has no visible art (or turn on Use Artboards)	لا يوجد شيء للتصدير: المستند لا يحتوي على عناصر مرئية (أو فعّل خيار "استخدام مساحات العمل" - Use Artboards)
 @msg	nothing to mark	لا يوجد شيء لوضع علامات عليه
 @msg	nothing to mark: the selection has no bounds	لا يوجد شيء لوضع علامات عليه: العنصر المحدد ليس له حدود
 @msg	nothing to mark: the selection is too small for corner marks	لا يوجد شيء لوضع علامات عليه: العنصر المحدد صغير جداً لإضافة علامات الزوايا
 @msg	nothing to preview	لا يوجد شيء للمعاينة
 @msg	nothing to print	لا يوجد شيء لـ... مطبعة
-@msg	nothing to print: every artboard picked is blank	لا يوجد شيء للطباعة: كل لوحات العمل المختارة فارغة
+@msg	nothing to print: every artboard picked is blank	لا يوجد شيء للطباعة: كل مساحات العمل المختارة فارغة
 @msg	nothing to print: the document has no art that prints	لا يوجد شيء للطباعة: المستند لا يحتوي على عناصر قابلة للطباعة
 @msg	nothing to redo	لا يوجد شيء لإعادة تنفيذه
 @msg	nothing to repeat	لا يوجد شيء لتكراره
@@ -8472,7 +8472,7 @@ swatch	[Registration]	[تسجيل]
 @msg	object {_1} has no tag {tag}	الكائن {_1} لا يحتوي على الوسم {tag}
 @msg	object {_1} is a layer or a ruler guide, which has no tags	الكائن {_1} عبارة عن طبقة أو دليل مسطرة، وهي عناصر لا تحتوي على وسوم
 @msg	object {_1} is an image changed by Perspective Distort or Free Distort, which this command does not work on	الكائن {_1} عبارة عن صورة تم تعديلها باستخدام "التشويه المنظوري" أو "التشويه الحر"، وهي عمليات لا يدعمها هذا الأمر
-@msg	object {_1} is hidden or locked, or on a locked artboard	الكائن {_1} مخفي أو مقفل، أو موجود ضمن لوحة رسم مقفلة
+@msg	object {_1} is hidden or locked, or on a locked artboard	الكائن {_1} مخفي أو مقفل، أو موجود ضمن مساحة عمل مقفلةة
 @msg	object {_1} is not a closed path or compound path	الكائن {_1} ليس مساراً مغلقاً ولا مساراً مركباً
 @msg	object {_1} is not a placed document	الكائن {_1} ليس مستنداً مُدرجاً
 @msg	object {_1} is not an Intertwine group	الكائن {_1} ليس مجموعة من نوع "التشابك"
@@ -8594,7 +8594,7 @@ swatch	[Registration]	[تسجيل]
 @msg	paths: give at least one file	المسارات: يجب توفير ملف واحد على الأقل
 @msg	pattern missing	النمط مفقود
 @msg	pattern transform out of range	تحويل النمط خارج النطاق المسموح به
-@msg	pdfCompatible: false needs every artboard to keep the editable artwork	عند ضبط pdfCompatible على false، يجب أن تحتفظ كل لوحة رسم بالعناصر القابلة للتحرير
+@msg	pdfCompatible: false needs every artboard to keep the editable artwork	عند ضبط pdfCompatible على false، يجب أن تحتفظ كل مساحة عمل بالعناصر القابلة للتحرير
 @msg	percent must be above 0 and at most 6400, not {p}	يجب أن تكون النسبة المئوية أكبر من 0 وبحد أقصى 6400، وليس {p}
 @msg	permission `{shown}` doesn't apply to a plug-in of kind `{_1}`	لا ينطبق الإذن `{shown}` على مكون إضافي من النوع `{_1}`
 @msg	permission `{shown}` is listed twice	الإذن `{shown}` مدرج مرتين
@@ -8632,7 +8632,7 @@ swatch	[Registration]	[تسجيل]
 @msg	points must be an array or null	يجب أن تكون النقاط مصفوفة أو قيمة فارغة
 @msg	points must be finite	يجب أن تكون قيم النقاط محدودة
 @msg	points must be finite [x,y] pairs	يجب أن تكون النقاط أزواجاً محدودة من [x, y]
-@msg	points must be finite canvas points	يجب أن تكون النقاط إحداثيات محدودة ضمن مساحة الرسم
+@msg	points must be finite canvas points	يجب أن تكون النقاط إحداثيات محدودة ضمن لوحة الرسم
 @msg	points must contain 1–4096 coordinates	يجب أن تحتوي النقاط على عدد يتراوح بين 1 و4096 إحداثياً
 @msg	position must be normal, superscript or subscript	يجب أن تكون القيمة المحددة للموضع إما عادية أو مرتفعة أو منخفضة
 @msg	position must be topLeft, topRight, bottomLeft or bottomRight	يجب أن تكون القيمة المحددة للموضع إحدى القيم التالية: topLeft أو topRight أو bottomLeft أو أسفل اليمين
@@ -8654,7 +8654,7 @@ swatch	[Registration]	[تسجيل]
 @msg	print settings are not an object	إعدادات الطباعة ليست كائناً
 @msg	print settings: {e}	إعدادات الطباعة: {e}
 @msg	print's options must be a PrintOptions object	يجب أن تكون خيارات الطباعة كائناً من نوع PrintOptions
-@msg	printAllArtboards	طباعة جميع لوحات العمل
+@msg	printAllArtboards	طباعة جميع مساحات العمل
 @msg	printing isn't available here	الطباعة غير متاحة هنا
 @msg	procedures nest too deeply	تداخل الإجراءات عميق جداً
 @msg	profile colour space {other} is not RGB, CMYK or Gray	مساحة ألوان الملف التعريفي {other} ليست RGB أو CMYK أو Gray
@@ -8673,7 +8673,7 @@ swatch	[Registration]	[تسجيل]
 @msg	rating must be a whole number from 0 to {MAX_RATING}	يجب أن تكون قيمة التقييم عدداً صحيحاً من 0 إلى {MAX_RATING}
 @msg	read-only field '{field}' changed	تم تغيير الحقل '{field}' المخصص للقراءة فقط
 @msg	recovery copy `{file}`: {e}	نسخة الاسترداد `{file}`: {e}
-@msg	rect and {k} contradict each other: give the area or the artboards	هناك تعارض بين rect و{k}: حدد إما المساحة أو لوحات العمل
+@msg	rect and {k} contradict each other: give the area or the artboards	هناك تعارض بين rect و{k}: حدد إما المساحة أو مساحات العمل
 @msg	rect applies to raster formats, not {_1}	ينطبق rect على صيغ الصور النقطية، وليس على {_1}
 @msg	rect is [x, y, width, height] in points	يُحدد rect بالصيغة [x, y, width, height] بوحدة النقاط
 @msg	rect is [x, y, width, height] in points, with a width and a height above 0	يُحدد rect بالصيغة [x, y, width, height] بوحدة النقاط، بحيث يكون العرض والارتفاع أكبر من 0
@@ -8702,7 +8702,7 @@ swatch	[Registration]	[تسجيل]
 @msg	resolution must be a number or screen|medium|high	يجب أن تكون الدقة رقماً أو إحدى القيم التالية: screen، medium، أو high
 @msg	resolution must be between 1 and 2400 ppi	يجب أن تكون الدقة بين 1 و2400 نقطة في البوصة
 @msg	resolutions must be between 1 and 2400 ppi	يجب أن تكون قيم الدقة بين 1 و2400 نقطة في البوصة
-@msg	result would exceed the canvas (coordinates out of range)	النتيجة ستتجاوز مساحة العمل (الإحداثيات خارج النطاق)
+@msg	result would exceed the canvas (coordinates out of range)	النتيجة ستتجاوز لوحة الرسم (الإحداثيات خارج النطاق)
 @msg	rotation must be a number of degrees	يجب أن تكون قيمة التدوير بالدرجات
 @msg	rotation must be finite	يجب أن تكون قيمة التدوير رقماً محدداً (غير لانهائي)
 @msg	rotation must be from -360 to 360 degrees	يجب أن تتراوح قيمة التدوير بين -360 و360 درجة
@@ -8710,7 +8710,7 @@ swatch	[Registration]	[تسجيل]
 @msg	rows and columns must be 1..500	يجب أن يكون عدد الصفوف والأعمدة بين 1 و500
 @msg	rows of objects whose appearances differ can't be reordered together	لا يمكن إعادة ترتيب صفوف العناصر التي تختلف في مظهرها معاً
 @msg	ruler guides can't be isolated	لا يمكن عزل خطوط الإرشاد (أدلة المسطرة)
-@msg	sampled text would exceed the canvas (coordinates out of range)	النص المأخوذ كعينة سيتجاوز مساحة العمل (الإحداثيات خارج النطاق)
+@msg	sampled text would exceed the canvas (coordinates out of range)	النص المأخوذ كعينة سيتجاوز لوحة الرسم (الإحداثيات خارج النطاق)
 @msg	save the document first: Package collects a saved document	احفظ المستند أولاً: تتطلب عملية التجميع وجود مستند محفوظ
 @msg	save the document first: copy puts the file in its folder	احفظ المستند أولاً: عملية النسخ تضع الملف في مجلده الخاص
 @msg	save the document with Save As before Save and Close	احفظ المستند باستخدام "حفظ باسم" قبل إجراء "حفظ وإغلاق"
@@ -8833,7 +8833,7 @@ swatch	[Registration]	[تسجيل]
 @msg	select the art to repeat	حدد العنصر الفني المراد تكراره
 @msg	select the art to weed	حدد العنصر الفني المراد إزالته
 @msg	select the artwork to warp	حدد العمل الفني المراد تشويهه
-@msg	select the banner, or mark every artboard	حدد اللافتة، أو حدد جميع لوحات العمل
+@msg	select the banner, or mark every artboard	حدد اللافتة، أو حدد جميع مساحات العمل
 @msg	select the content and a path on top	حدد المحتوى ومساراً يقع فوقه
 @msg	select the images to relink, or pass ids	حدد الصور المراد إعادة ربطها، أو أدخل مُعرِّفاتها
 @msg	select the images, or pass ids	حدد الصور، أو أدخل مُعرِّفاتها
@@ -8973,7 +8973,7 @@ swatch	[Registration]	[تسجيل]
 @msg	that plug-in isn't disabled (see plugin.safeMode)	هذه الإضافة البرمجية ليست معطلة (راجع plugin.safeMode)
 @msg	the .pcraft document has no full-size image or preview, and its layers can't be combined: {reason}	مستند .pcraft لا يحتوي على صورة بالحجم الكامل أو معاينة، ولا يمكن دمج طبقاته: {reason}
 @msg	the .pcraft document's canvas of {w} × {h} pixels is empty	لوحة الرسم في مستند .pcraft، والتي تبلغ أبعادها {w} × {h} بكسل، فارغة
-@msg	the .pcraft document's full-size image is {_1} × {_2} pixels, not {w} × {h} as its canvas	الصورة بالحجم الكامل في مستند .pcraft هي {_1} × {_2} بكسل، وليس {w} × {h}، باعتبارها مساحة العمل الخاصة بها
+@msg	the .pcraft document's full-size image is {_1} × {_2} pixels, not {w} × {h} as its canvas	الصورة بالحجم الكامل في مستند .pcraft هي {_1} × {_2} بكسل، وليس {w} × {h}، باعتبارها لوحة الرسم الخاصة بها
 @msg	the .pcraft document's preview isn't a PNG image	معاينة مستند .pcraft ليست صورة بصيغة PNG
 @msg	the .pcraft document's {what} isn't a PNG image	عنصر {what} في مستند .pcraft ليس صورة بصيغة PNG
 @msg	the 3D dialog is gone	مربع حوار الأبعاد الثلاثية غير متاح
@@ -9090,9 +9090,9 @@ swatch	[Registration]	[تسجيل]
 @msg	the art is too light for any dots	العنصر الفني فاتح جداً بحيث لا يمكن وضع أي نقاط عليه
 @msg	the art of a graph design in a graph series is drawn again from the design: edit the design to change it	يتم إعادة رسم العنصر الفني الخاص بتصميم الرسم البياني استناداً إلى التصميم الأصلي: عدّل التصميم لإجراء تغييرات عليه
 @msg	the art on them differs from the page's in {_1}% of it	يختلف العنصر الفني الموجود عليها عن ذلك الموجود في الصفحة بنسبة {_1}%
-@msg	the artboard is locked	لوحة العمل مقفل
-@msg	the artboard to fit must be a positive size up to {_1} pt	يجب أن يكون حجم لوحة العمل المراد مطابقته قيمة موجبة تصل إلى {_1} نقطة
-@msg	the artboards don't fit on the canvas: fewer artboards, less spacing or a smaller size	لا تتسع لوحات العمل داخل مساحة العمل: قلل عدد الألواح، أو قلل المسافات بينها، أو صغّر حجمها
+@msg	the artboard is locked	مساحة العمل مقفلة
+@msg	the artboard to fit must be a positive size up to {_1} pt	يجب أن يكون حجم مساحة العمل المراد مطابقته قيمة موجبة تصل إلى {_1} نقطة
+@msg	the artboards don't fit on the canvas: fewer artboards, less spacing or a smaller size	لا تتسع مساحات العمل داخل لوحة الرسم: قلل عدد المساحات، أو قلل المسافات بينها، أو صغّر حجمها
 @msg	the artwork is too large for EPS: what follows 256 MB of PostScript was left out	العنصر الفني كبير جداً بالنسبة لصيغة EPS: تم استبعاد ما يتجاوز 256 ميجابايت من بيانات PostScript
 @msg	the background worker stopped	توقفت العملية التي تعمل في الخلفية
 @msg	the banner has no width or height	اللافتة ليس لها عرض أو ارتفاع
@@ -9108,7 +9108,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the characters of threaded type can't be changed	لا يمكن تغيير المحارف ذات النمط المتسلسل
 @msg	the characters of type with ruby can't be changed	لا يمكن تغيير المحارف التي تحتوي على نص توضيحي صغير
 @msg	the circle is too small to draw at these coordinates	الدائرة صغيرة جداً بحيث لا يمكن رسمها عند هذه الإحداثيات
-@msg	the circle that matches the path there would reach past the canvas	الدائرة التي تطابق المسار في ذلك الموضع ستتجاوز حدود مساحة الرسم
+@msg	the circle that matches the path there would reach past the canvas	الدائرة التي تطابق المسار في ذلك الموضع ستتجاوز حدود لوحة الرسم
 @msg	the circles are too far apart for this gap	المسافة بين الدوائر كبيرة جداً بالنسبة لهذه الفجوة
 @msg	the circles are too far apart for this gap: raise the gap	المسافة بين الدوائر كبيرة جداً بالنسبة لهذه الفجوة: يرجى زيادة قيمة الفجوة
 @msg	the circles are too far apart for this radius	المسافة بين الدوائر كبيرة جداً بالنسبة لنصف القطر هذا
@@ -9118,7 +9118,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the color book is cut short	دليل الألوان غير مكتمل (مبتور)
 @msg	the color book's names take more than {_1} MB	تتجاوز أسماء الألوان في دليل الألوان حجم {_1} ميجابايت
 @msg	the color mask's settings are out of range	إعدادات قناع الألوان خارج النطاق المسموح به
-@msg	the combined layers don't fit the canvas	الطبقات المدمجة لا تتناسب مع مساحة الرسم
+@msg	the combined layers don't fit the canvas	الطبقات المدمجة لا تتناسب مع لوحة الرسم
 @msg	the command made no object	لم يُنشئ الأمر أي كائن
 @msg	the composite fonts make a file larger than 4 MB, which Import can't read; export fewer of them	تؤدي الخطوط المركبة إلى إنشاء ملف يتجاوز حجمه 4 ميجابايت، وهو حجم لا يمكن لعملية الاستيراد قراءته؛ تصدير عدد أقل منها
 @msg	the compound shape is too complex to expand	الشكل المركب معقد للغاية بحيث لا يمكن توسيعه
@@ -9164,8 +9164,8 @@ swatch	[Registration]	[تسجيل]
 @msg	the document has no Kinsoku set named '{shown}'	لا يحتوي المستند على مجموعة "كينسوكو" تحمل الاسم '{shown}'
 @msg	the document has no SVG filter named {name}	لا يحتوي المستند على مرشح SVG يحمل الاسم {name}
 @msg	the document has no SVG filter named {r}	لا يحتوي المستند على مرشح SVG يحمل الاسم {r}
-@msg	the document has no artboard	لا يحتوي المستند على لوحة رسم
-@msg	the document has no artboards	لا يحتوي المستند على أي لوحات رسم
+@msg	the document has no artboard	لا يحتوي المستند على مساحة عمل
+@msg	the document has no artboards	لا يحتوي المستند على أي مساحات عمل
 @msg	the document has no brushes to save	لا يحتوي المستند على فرش لحفظها
 @msg	the document has no color swatches	لا يحتوي المستند على عينات ألوان
 @msg	the document has no pattern {pattern}	لا يحتوي المستند على نمط يحمل الاسم {pattern}
@@ -9178,7 +9178,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the document has unsaved changes and no file to save them to: save it with saveAs first, or close with SaveOptions.DONOTSAVECHANGES	يحتوي المستند على تغييرات غير محفوظة ولا يوجد ملف لحفظها فيه: احفظ المستند أولاً باستخدام الأمر saveAs، أو أغلقه باستخدام... SaveOptions.DONOTSAVECHANGES
 @msg	the document has unsaved changes: save them first, or close with SaveOptions.SAVECHANGES or SaveOptions.DONOTSAVECHANGES	يحتوي المستند على تغييرات لم تُحفظ: احفظها أولاً، أو أغلق المستند باستخدام الخيار SaveOptions.SAVECHANGES أو SaveOptions.DONOTSAVECHANGES
 @msg	the document has {count} slices, more than the {MAX_SLICES} a PSD file holds	يحتوي المستند على {count} من الأجزاء، وهو عدد يتجاوز الحد الأقصى {MAX_SLICES} الذي يمكن لملف PSD استيعابه
-@msg	the document information the plug-in asks for is too large to hand over: at most {MAX_CONTEXT_ITEMS} artboards, layers and swatches in {MAX_CONTEXT_BYTES} bytes	معلومات المستند المطلوبة بواسطة المكون الإضافي كبيرة جداً بحيث لا يمكن نقلها: الحد الأقصى هو {MAX_CONTEXT_ITEMS} من لوحات العمل والطبقات وعينات الألوان، ضمن حجم إجمالي قدره {MAX_CONTEXT_BYTES} بايت
+@msg	the document information the plug-in asks for is too large to hand over: at most {MAX_CONTEXT_ITEMS} artboards, layers and swatches in {MAX_CONTEXT_BYTES} bytes	معلومات المستند المطلوبة بواسطة المكون الإضافي كبيرة جداً بحيث لا يمكن نقلها: الحد الأقصى هو {MAX_CONTEXT_ITEMS} من مساحات العمل والطبقات وعينات الألوان، ضمن حجم إجمالي قدره {MAX_CONTEXT_BYTES} بايت
 @msg	the document is too large to save compressed ({0}): save it with Use Compression off	المستند كبير جداً بحيث لا يمكن حفظه بصيغة مضغوطة ({0}): احفظه مع إيقاف خيار الضغط
 @msg	the document it was dropped on was closed	المستند الذي تم إسقاط العنصر عليه قد أُغلق
 @msg	the document it was dropped on was reverted	المستند الذي تم إسقاط العنصر عليه قد أُعيد إلى حالته السابقة
@@ -9244,7 +9244,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the graphic is empty	الرسم فارغ
 @msg	the graphic style target is missing	هدف نمط الرسم مفقود
 @msg	the graphic's data is damaged	بيانات الرسم تالفة
-@msg	the graphic's document has no artboard	مستند الرسم لا يحتوي على لوحة رسم
+@msg	the graphic's document has no artboard	مستند الرسم لا يحتوي على مساحة عمل
 @msg	the graphics could not be drawn	تعذّر رسم العناصر الرسومية
 @msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	تتطلب العناصر الرسومية مساحة قوام تزيد عن {MAX_TEXTURE_PIXELS} ​​بكسل: يرجى تقليل قيمة textureSize (الحالية هي {size})
 @msg	the grommet inset is too large for the banner	مسافة إزاحة الحلقة المعدنية كبيرة جداً بالنسبة للافتة
@@ -9266,10 +9266,10 @@ swatch	[Registration]	[تسجيل]
 @msg	the image is distorted and has no matrix	الصورة مُشوَّهة ولا تحتوي على مصفوفة
 @msg	the image is empty	الصورة فارغة
 @msg	the image is fully transparent	الصورة شفافة بالكامل
-@msg	the image is not on an artboard; pass rect	الصورة ليست موجودة على لوحة رسم؛ يرجى تمرير مستطيل
+@msg	the image is not on an artboard; pass rect	الصورة ليست موجودة على مساحة عمل؛ يرجى تمرير مستطيل
 @msg	the image is too large to change	الصورة كبيرة جداً بحيث لا يمكن تعديلها
 @msg	the image is too large to draw	الصورة كبيرة جداً بحيث لا يمكن رسمها
-@msg	the image is {iw} × {ih} pixels and the artboard at that width is {rw} × {rh} pixels: their proportions differ	أبعاد الصورة هي {iw} × {ih} بكسل، بينما أبعاد لوحة الرسم عند هذا العرض هي {rw} × {rh} بكسل: النسب تختلف بينهما
+@msg	the image is {iw} × {ih} pixels and the artboard at that width is {rw} × {rh} pixels: their proportions differ	أبعاد الصورة هي {iw} × {ih} بكسل، بينما أبعاد مساحة العمل عند هذا العرض هي {rw} × {rh} بكسل: النسب تختلف بينهما
 @msg	the image is {width} × {height} pixels, more than Image Trace takes ({max} megapixels)	أبعاد الصورة هي {width} × {height} بكسل، وهو ما يتجاوز الحد المسموح به لعملية تتبع الصورة (الحد هو {max} ميجابكسل)
 @msg	the image would be {w} × {h} pixels; raster exports are limited to {MAX_RASTER_SIDE} pixels per side and {_1} megapixels: lower the scale or resolution	ستكون أبعاد الصورة {w} × {h} بكسل؛ تقتصر عمليات التصدير النقطية على {MAX_RASTER_SIDE} بكسل لكل جانب و{_1} ميجابكسل؛ يرجى تقليل المقياس أو الدقة
 @msg	the image's header does not describe its color space	لا يصف ترويسة الصورة مساحة ألوانها
@@ -9437,7 +9437,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the proxy's {trap} trap {why}	دالة الاعتراض {trap} الخاصة بالوكيل {why}
 @msg	the radix must be between 2 and 36	يجب أن يكون الأساس رقماً بين 2 و36
 @msg	the rectangle must have a width and a height	يجب أن يكون للمستطيل عرض وارتفاع
-@msg	the rectangle needs a size and must lie on the canvas	يحتاج المستطيل إلى تحديد حجم، ويجب أن يقع ضمن مساحة الرسم
+@msg	the rectangle needs a size and must lie on the canvas	يحتاج المستطيل إلى تحديد حجم، ويجب أن يقع ضمن لوحة الرسم
 @msg	the relative object must be a page item or a layer	يجب أن يكون الكائن المرجعي عنصراً في الصفحة أو طبقة
 @msg	the replacement font is not available	الخط البديل غير متاح
 @msg	the request may not read the New Document profiles folder	لا يمكن للطلب قراءة مجلد ملفات تعريف المستندات الجديدة
@@ -9445,7 +9445,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the right side of 'in' is not an object	الجانب الأيمن من المعامل 'in' ليس كائناً
 @msg	the right side of 'instanceof' is not a function	الجانب الأيمن من المعامل 'instanceof' ليس دالة
 @msg	the runtime panicked	حدث خطأ فادح في بيئة التشغيل
-@msg	the save would keep only some of its artboards: save it with saveAs first, or close with SaveOptions.DONOTSAVECHANGES	عملية الحفظ هذه ستحتفظ ببعض لوحات العمل فقط؛ لذا استخدم saveAs أولاً، أو أغلق الملف مع ضبط الخيار SaveOptions.DONOTSAVECHANGES
+@msg	the save would keep only some of its artboards: save it with saveAs first, or close with SaveOptions.DONOTSAVECHANGES	عملية الحفظ هذه ستحتفظ ببعض مساحات العمل فقط؛ لذا استخدم saveAs أولاً، أو أغلق الملف مع ضبط الخيار SaveOptions.DONOTSAVECHANGES
 @msg	the scale is not a usable number	قيمة القياس ليست رقماً صالحاً للاستخدام
 @msg	the screen color sampler is already open	أداة أخذ عينات الألوان من الشاشة مفتوحة بالفعل
 @msg	the script added more objects and data to the documents than one run may add	أضاف البرنامج النصي إلى المستندات كائنات وبيانات أكثر مما يُسمح به في دورة تشغيل واحدة
@@ -9490,7 +9490,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the shapes are too complex: at most 2000 segments in all	الأشكال معقدة للغاية: يجب ألا يتجاوز إجمالي عدد القطع 2000 قطعة
 @msg	the shapes are too degenerate to combine	الأشكال مشوهة لدرجة تمنع دمجها
 @msg	the shapes cross themselves and each other too often to combine	الأشكال تتقاطع مع نفسها ومع بعضها البعض بشكل مفرط دمج
-@msg	the slice would leave the canvas	ستخرج الشريحة عن حدود مساحة العمل
+@msg	the slice would leave the canvas	ستخرج الشريحة عن حدود لوحة الرسم
 @msg	the slices are stored in version {v}, which isn't read	تم تخزين الشرائح في الإصدار {v}، وهو إصدار غير مدعوم للقراءة
 @msg	the slices are too large for PSD (at most 4 GB)	حجم الشرائح أكبر من الحد المسموح به في ملفات PSD (بحد أقصى 4 جيجابايت)
 @msg	the slices' descriptor has a reference of an unknown kind ({_1})	يحتوي واصف الشرائح على مرجع من نوع غير معروف ({_1})
@@ -9537,7 +9537,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the title is too long	العنوان طويل جداً
 @msg	the tool name is too long	اسم الأداة طويل جداً
 @msg	the toolbar `{_1}` has no button for `{id}`	شريط الأدوات `{_1}` لا يحتوي على زر للعنصر `{id}`
-@msg	the toolbar `{toolbar}` is in another workspace	شريط الأدوات `{toolbar}` موجود في مساحة عمل أخرى
+@msg	the toolbar `{toolbar}` is in another workspace	شريط الأدوات `{toolbar}` موجود في بيئة عمل أخرى
 @msg	the top object must be a path	يجب أن يكون العنصر العلوي مساراً
 @msg	the top object must be a path, compound path or text object to use as a clipping mask	يجب أن يكون العنصر العلوي مساراً، أو مساراً مركباً، أو عنصراً نصياً لاستخدامه كقناع القص
 @msg	the trace was cancelled	تم إلغاء عملية التتبع
@@ -9605,8 +9605,8 @@ swatch	[Registration]	[تسجيل]
 @msg	there is already a toolbar named `{name}`	يوجد بالفعل شريط أدوات يحمل الاسم `{name}`
 @msg	there is no Language pack for {locale}	لا توجد حزمة لغة لـ {locale}
 @msg	there is no action set “{_1}”	لا توجد مجموعة إجراءات باسم "{_1}"
-@msg	there is no artboard for the sheet	لا توجد لوحة رسم للورقة
-@msg	there is no artboard {i}	لا توجد لوحة رسم باسم {i}
+@msg	there is no artboard for the sheet	لا توجد مساحة عمل للورقة
+@msg	there is no artboard {i}	لا توجد مساحة عمل باسم {i}
 @msg	there is no banner to mark	لا يوجد لافتة لتحديدها
 @msg	there is no clock here	لا توجد ساعة هنا
 @msg	there is no clock here: give `time` (Unix seconds)	لا توجد ساعة هنا؛ يرجى توفير `time` (بالثواني وفق نظام Unix)
@@ -9626,7 +9626,7 @@ swatch	[Registration]	[تسجيل]
 @msg	this built-in cannot be subclassed	لا يمكن إنشاء فئة فرعية من هذا العنصر المدمج
 @msg	this export dialog is no longer open	نافذة التصدير هذه لم تعد مفتوحة
 @msg	this file was saved without PDF compatibility, and its editing data can't be read ({why})	حُفظ هذا الملف دون توافق مع صيغة PDF، و... لا يمكن قراءة بيانات التحرير ({why})
-@msg	this format holds one artboard: export several as PDF or with document.exportForScreens	يحتوي هذا التنسيق على لوحة عمل واحد فقط؛ لتصدير عدة ألواح، استخدم خيار التصدير بصيغة PDF أو الدالة document.exportForScreens
+@msg	this format holds one artboard: export several as PDF or with document.exportForScreens	يحتوي هذا التنسيق على مساحة عمل واحدة فقط؛ لتصدير عدة مساحات عمل، استخدم خيار التصدير بصيغة PDF أو الدالة document.exportForScreens
 @msg	this function's script run has ended	انتهى تنفيذ البرنامج النصي لهذه الدالة
 @msg	this host takes no effects here	لا يعمل هذا المضيف في هذا السياق
 @msg	this is a DWG drawing, which can't be read: save it from the CAD app as a DXF and open that	هذا ملف رسم بصيغة DWG ولا يمكن قراءته؛ يرجى حفظه من برنامج CAD بصيغة DXF ثم فتحه
@@ -9764,7 +9764,7 @@ swatch	[Registration]	[تسجيل]
 @msg	unknown align `{other}`	محاذاة غير معروفة `{other}`
 @msg	unknown alignToPath `{a}`	محاذاة إلى مسار غير معروفة `{a}`
 @msg	unknown arrowhead {v}	رأس سهم غير معروف {v}
-@msg	unknown artboardLayout key `{k}` (layout, columns, rows, spacing, rightToLeft)	مفتاح تخطيط لوحة العمل غير معروف `{k}` (التخطيط، الأعمدة، الصفوف، التباعد، من اليمين إلى اليسار)
+@msg	unknown artboardLayout key `{k}` (layout, columns, rows, spacing, rightToLeft)	مفتاح تخطيط مساحة العمل غير معروف `{k}` (التخطيط، الأعمدة، الصفوف، التباعد، من اليمين إلى اليسار)
 @msg	unknown attribute `{attribute}`	سمة غير معروفة `{attribute}`
 @msg	unknown attribute `{key}`	سمة غير معروفة `{key}`
 @msg	unknown attribute `{k}`	سمة غير معروفة `{k}`
@@ -9888,7 +9888,7 @@ swatch	[Registration]	[تسجيل]
 @msg	unknown value axis `{v}` (left, right or both)	محور قيم غير معروف `{v}` (يسار، يمين، أو كلاهما)
 @msg	unknown variation `{v}` (tintsShades|warmCool|vividMuted)	تنوع غير معروف `{v}`
 @msg	unknown warp style `{s}`	نمط تشويه غير معروف `{s}`
-@msg	unknown workspace (one of {_1})	مساحة عمل غير معروفة (واحدة من {_1})
+@msg	unknown workspace (one of {_1})	بيئة عمل غير معروفة (واحدة من {_1})
 @msg	unknown {key} `{v}` (none, short or full)	عنصر غير معروف {key} `{v}` (لا شيء، قصير، أو كامل)
 @msg	unknown {key} profile `{n}`	ملف تعريف غير معروف {key} `{n}`
 @msg	unknown {k} key `{key}` (size, position)	مفتاح غير معروف {k} `{key}` (الحجم، الموضع)
@@ -10010,7 +10010,7 @@ swatch	[Registration]	[تسجيل]
 @msg	{_1} paints nothing to rasterize	{_1} لا توجد عناصر للرسم النقطي
 @msg	{_1} stopped: the document or the plug-in changed meanwhile: run it again	{_1} توقفت العملية: طرأ تغيير على المستند أو المكون الإضافي؛ يرجى المحاولة مجددًا
 @msg	{_1} with linked images or an image map writes several files: use document.export	{_1} يؤدي وجود صور مرتبطة أو خريطة صور إلى إنشاء ملفات متعددة؛ استخدم document.export
-@msg	{_1} writes one file per artboard here: use document.export, or name one artboard	{_1} يتم إنشاء ملف واحد لكل لوحة رسم؛ استخدم document.export أو حدد لوحة رسم واحدة
+@msg	{_1} writes one file per artboard here: use document.export, or name one artboard	{_1} يتم إنشاء ملف واحد لكل مساحة عمل؛ استخدم document.export أو حدد مساحة عمل واحدة
 @msg	{_1} × {_2} pixels is too large for GIF (at most 65535 pixels a side): lower the resolution	{_1} × {_2} بكسل: الحجم أكبر من المسموح به لتنسيق GIF (الحد الأقصى 65535 بكسل لكل جانب)؛ يرجى تقليل الدقة
 @msg	{_1} × {_2} pixels is too large for {_3} (at most {max} pixels a side): lower the scale	{_1} × {_2} بكسل: الحجم أكبر من المسموح به لتنسيق {_3} (الحد الأقصى {max} بكسل لكل جانب)؛ يرجى تقليل مقياس الحجم
 @msg	{_1}: belongs to another account	{_1}: يتبع حساباً آخر
@@ -10136,7 +10136,7 @@ swatch	[Registration]	[تسجيل]
 @msg	{label} draws no faces for this object	{label} لا يرسم أي أوجه لهذا الكائن
 @msg	{label} draws the source art for this object instead of its 3D surface	{label} يرسم العمل الفني المصدري لهذا الكائن بدلاً من سطحه ثلاثي الأبعاد
 @msg	{label} failed: {e}	{label} فشلت العملية: {e}
-@msg	{label} files hold real numbers up to {max}, and the page of artboard {n}, {side} pt long, needs larger ones: choose PDF 1.6 or later without a PDF/X standard, or a smaller artboard	{label} تدعم الملفات أرقاماً حقيقية تصل قيمتها إلى {max}، بينما تتطلب لوحة الرسم {n} -التي يبلغ طولها {side} نقطة- قيماً أكبر؛ لذا يرجى اختيار صيغة PDF 1.6 أو أحدث (دون الالتزام بمعيار PDF/X)، أو تصغير مساحة لوحة الرسم
+@msg	{label} files hold real numbers up to {max}, and the page of artboard {n}, {side} pt long, needs larger ones: choose PDF 1.6 or later without a PDF/X standard, or a smaller artboard	{label} تدعم الملفات أرقاماً حقيقية تصل قيمتها إلى {max}، بينما تتطلب مساحة العمل {n} -التي يبلغ طولها {side} نقطة- قيماً أكبر؛ لذا يرجى اختيار صيغة PDF 1.6 أو أحدث (دون الالتزام بمعيار PDF/X)، أو تصغير مساحة العمل
 @msg	{label} must be a number	يجب أن تكون قيمة {label} رقماً
 @msg	{label} must be a number at most {max}	يجب أن تكون قيمة {label} رقماً لا يتجاوز {max}
 @msg	{label} must be a number from -1296 to 1296	يجب أن تكون قيمة {label} رقماً يتراوح بين -1296 و1296
@@ -10238,7 +10238,7 @@ swatch	[Registration]	[تسجيل]
 @msg	{what} is not a function	{what} ليس دالة
 @msg	{what} is not available yet	{what} غير متاح بعد
 @msg	{what} is not iterable	{what} غير قابل للتكرار
-@msg	{what} is outside the canvas	{what} يقع خارج مساحة العمل
+@msg	{what} is outside the canvas	{what} يقع خارج لوحة الرسم
 @msg	{what} is too long	{what} طويل جداً
 @msg	{what} must be a File	يجب أن تكون قيمة {what} ملفاً
 @msg	{what} must be a Matrix	يجب أن تكون قيمة {what} مصفوفة
@@ -10352,8 +10352,8 @@ swatch	[Registration]	[تسجيل]
 @msg	matrix must be a Matrix with a finite {k}	يجب أن تكون matrix من نوع Matrix مع {k} منتهية
 @msg	matte: {e}	matte: {e}
 @msg	must have `kind` alert, confirm, prompt or window	يجب أن تحمل `kind` واحدة من alert أو confirm أو prompt أو window
-@msg	pdfCompatible: false needs the artboards to keep the editable artwork when useArtboards is false	pdfCompatible: false يحتاج إلى أن تحتفظ لوحات العمل بالفن القابل للتحرير عندما تكون useArtboards مساوية false
-@msg	pdfs `single` writes artboards as the pages of one PDF: assets, layers and selection `each` write a PDF each	pdfs `single` يكتب لوحات العمل كصفحات ملف PDF واحد: أما assets وlayers وselection فـ`each` يكتب لكل منها ملف PDF مستقلًا
+@msg	pdfCompatible: false needs the artboards to keep the editable artwork when useArtboards is false	pdfCompatible: false يحتاج إلى أن تحتفظ مساحات العمل بالفن القابل للتحرير عندما تكون useArtboards مساوية false
+@msg	pdfs `single` writes artboards as the pages of one PDF: assets, layers and selection `each` write a PDF each	pdfs `single` يكتب مساحات العمل كصفحات ملف PDF واحد: أما assets وlayers وselection فـ`each` يكتب لكل منها ملف PDF مستقلًا
 @msg	pdfs `{m}`: single or multiple	pdfs `{m}`: single أو multiple
 @msg	permission `{permission}` needs plug-in API level {PROGRESS_API}: give `api` {PROGRESS_API}	الإذن `{permission}` يحتاج إلى مستوى واجهة الملحقات {PROGRESS_API}: أعطِ `api` بالقيمة {PROGRESS_API}
 @msg	{key} must be a string	يجب أن تكون {key} سلسلة نصية
