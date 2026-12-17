@@ -200,7 +200,7 @@
 	Add Anchor Points	إضافة عقد
 	Adjust Color Balance…	ضبط توازن الألوان…
 	Align to Artboard	محاذاة إلى مساحة العمل
-	Align to Key Object	محاذاة إلى الكائن الأساسي
+	Align to Key Object	محاذاة إلى الكائن الرئيسي
 	Align to Selection	محاذاة إلى التحديد
 	All Artwork Above	كل العمل الفني أعلى
 	All Text Objects	كل كائنات النص
@@ -317,7 +317,7 @@
 	Export Selection…	تصدير التحديد…
 	Export for Screens…	تصدير للشاشات…
 	File Info…	معلومات الملف…
-	Fill & Stroke	تعبئة وحدود
+	Fill & Stroke	تعبئة وحد
 	Fill Color	لون التعبئة
 	Fill with Placeholder Text	ملء بنص مؤقت
 	Find Font…	بحث عن خط…
@@ -347,7 +347,7 @@
 	Hide Bounding Box	إخفاء إطار التحديد
 	Hide Corner Widget	إخفاء أداة الزاوية
 	Hide Edges	إخفاء الحواف
-	Hide Gradient Annotator	إخفاء مُعلِّم التدرج
+	Hide Gradient Annotator	إخفاء موضّح التدرج
 	Hide Guides	إخفاء الخطوط الإرشادية
 	Hide Slices	إخفاء الشرائح
 	Hide Template	إخفاء القالب
@@ -443,8 +443,8 @@
 	Recolor Artwork…	إعادة تلوين العمل الفني…
 	Recolor with Preset	إعادة تلوين بقالب جاهز
 	Refresh Monitor Profile	تحديث ملف الشاشة
-	Release	تحرير
-	Release Guides	تحرير الخطوط الإرشادية
+	Release	إلغاء
+	Release Guides	إلغاء الخطوط الإرشادية
 	Release Selection	تحرير التحديد
 	Release with Perspective	تحرير مع المنظور
 	Remove Anchor Points	إزالة العقد
@@ -513,7 +513,7 @@
 	Swatch Libraries	مكتبات عينات الألوان
 	Symbol Instance	نسخة رمز
 	Symbol Libraries	مكتبات الرموز
-	Text Fill & Stroke Color	لون تعبئة النص وحدوده
+	Text Fill & Stroke Color	لون تعبئة النص وحدّه
 	Text Fill Color	لون تعبئة النص
 	Text Stroke Color	لون حدود النص
 	Text Wrap	التفاف النص
@@ -554,10 +554,10 @@
 	lowercase	أحرف صغيرة
 	3D (Classic)	ثلاثي الأبعاد (الكلاسيكي)
 	Apply Last Effect	تطبيق التأثير الأخير
-	Document Raster Effects Settings…	إعدادات تأثيرات النقطية للمستند…
+	Document Raster Effects Settings…	إعدادات التأثيرات النقطية للمستند…
 	Effect Gallery…	معرض التأثيرات…
 	Last Effect…	التأثير الأخير…
-	Raster Effects	تأثيرات النقطية
+	Raster Effects	التأثيرات النقطية
 	Refresh Deferred Effects	تحديث التأثيرات المؤجلة
 	Vector Effects	التأثيرات المتجهة
 	Change Screen Mode (F)	تغيير وضع الشاشة (F)
@@ -584,7 +584,7 @@
 	Merge Live Paint	دمج التلوين المباشر
 	Minus Front	طرح الأمام
 	More Align options	خيارات محاذاة إضافية
-	More Pathfinder options	خيارات Pathfinder إضافية
+	More Pathfinder options	خيارات إضافية لعمليات الأشكال
 	No Selection	لا يوجد تحديد
 	No document open	لا يوجد مستند مفتوح
 	Offset Path	إزاحة المسار
@@ -619,15 +619,15 @@
 	Panel Options…	خيارات اللوحة…
 	Paste Remembers Layers	اللصق يتذكر الطبقات
 	Preview All Layers	معاينة كل الطبقات
-	Release to Layers (Build)	تحرير إلى طبقات (بناء)
-	Release to Layers (Sequence)	تحرير إلى طبقات (تسلسل)
+	Release to Layers (Build)	توزيع على طبقات (بناء)
+	Release to Layers (Sequence)	توزيع على طبقات (تسلسل)
 	Reverse Order	عكس الترتيب
 	Save Selection	حفظ التحديد
 	Select Art of Highlighted Rows	تحديد عمل الصفوف المظللة
 	Show All Layers	إظهار كل الطبقات
 	Template	قالب
 	The document was reverted. Reopen this dialog to continue.	تمت إعادة المستند إلى المحفوظ. أعد فتح هذا الحوار للمتابعة.
-	Unlock All Layers	فتح قفل كل الطبقات
+	Unlock All Layers	إلغاء قفل كل الطبقات
 	Add Content	إضافة محتوى
 	Add to Character Styles	إضافة إلى أنماط الحرف
 	Apply Character Style	تطبيق نمط الحرف
@@ -727,7 +727,7 @@
 	Delete Swatch	حذف العينة
 	Duplicate Swatch	استنساخ العينة
 	Edit or Apply Color Group	تحرير مجموعة الألوان أو تطبيقها
-	Global Process Color	لون معالجة عام
+	Global Process Color	لون رباعي عام
 	New Color Group	مجموعة ألوان جديدة
 	New Swatch	عينة جديدة
 	Achromatopsia	عمى الألوان الكامل
@@ -810,7 +810,7 @@
 	Grid Size:	حجم الشبكة:
 	Highlight Substituted Glyphs	تمييز المحارف المستبدلة
 	Language:	اللغة:
-	Preserve Text Appearance	الحفاظ على مظهر النص
+	Preserve Text Appearance	احتفظ بمظهر النص
 	Preserve Text Editability	الحفاظ على قابلية تحرير النص
 	Preset:	قالب جاهز:
 	RGB:	RGB:
@@ -851,7 +851,7 @@
 	Safe Mode	الوضع الآمن
 	No document	لا يوجد مستند
 	Open a document to see its swatches.	افتح مستندًا لعرض عيناته.
-	Process Color	لون معالجة
+	Process Color	لون رباعي
 	Show Swatch Kinds	إظهار أنواع العينات
 	Spot Color	لون خاص
 	Swatch Options	خيارات العينة
@@ -962,7 +962,7 @@
 	Cut Path	قطع المسار
 	Release Clipping Mask	إلغاء قناع القص
 	Isolate	عزل
-	Release Compound Path	تحرير المسار المركب
+	Release Compound Path	إلغاء المسار المركب
 	Type on a Path Options	خيارات النص على مسار
 	Bar Actions	إجراءات الشريط
 	Shape Properties	خصائص الشكل
@@ -1293,12 +1293,12 @@
 	Double-click	انقر نقرًا مزدوجًا
 	Hold	استمر بالضغط
 	Drag a handle	اسحب المقبض
-	Click an anchor point	انقر على نقطة ارتكاز
+	Click an anchor point	انقر على العقدة
 	 out from a highlighted edge to place its dimension  |  	 للخارج من حافة مبرزة لوضع القياس  |  
 	 two points, then move and click to place an aligned, horizontal or vertical dimension  |  	 نقطتين، ثم حرّك وانقر لوضع قياس محاذٍ أو أفقي أو رأسي  |  
 	 a path, then move and click to place its overall width or height  |  	 مسارًا، ثم حرّك وانقر لوضع عرضه أو ارتفاعه الكلي  |  
 	 cancels  |  Double-click the tool for options	 يلغي  |  انقر نقرًا مزدوجًا على الأداة للخيارات
-	 an anchor or path segment to select it  |  	 نقطة ارتكاز أو مقطع مسار لتحديده  |  
+	 an anchor or path segment to select it  |  	 العقدة أو مقطع مسار لتحديده  |  
 	 to move  |  	 للتحريك  |  
 	 to add	 للإضافة
 	 an object in a group to select it  |  	 كائنًا داخل مجموعة لتحديده  |  
@@ -1390,13 +1390,13 @@
 	Color Mixer (Shift-click the chip)	خالط الألوان (Shift+نقرة على الرقاقة)
 	Corner options	خيارات الأركان
 	Default Fill and Stroke	التعبئة والحد الافتراضيان
-	Fill: click for swatches, Shift-click for the color mixer	التعبئة: انقر لبطاقات الألوان، وShift+نقرة لخالط الألوان
+	Fill: click for swatches, Shift-click for the color mixer	التعبئة: انقر لعينات الألوان، وShift+نقرة لخالط الألوان
 	Radius	نصف القطر
 	Recent Colors	الألوان الأخيرة
 	Relative	نسبي
 	Rounding	الاستدارة
 	Single Corner Radius	نصف قطر ركن واحد
-	Stroke: click for swatches, Shift-click for the color mixer	الحد: انقر لبطاقات الألوان، وShift+نقرة لخالط الألوان
+	Stroke: click for swatches, Shift-click for the color mixer	الحد: انقر لعينات الألوان، وShift+نقرة لخالط الألوان
 	Swap Fill and Stroke	بدّل التعبئة والحد
 	This panel is on the roadmap (see the parity plan).	هذه اللوحة على خريطة الطريق (انظر خطة المطابقة).
 	Top Left	أعلى يسار
@@ -1411,7 +1411,7 @@
 	Align To	المحاذاة إلى
 	Align To:	المحاذاة إلى:
 	Align to Glyph Bounds	المحاذاة إلى حدود المحارف
-	Align to Key Anchor	المحاذاة إلى المرساة الأساسية
+	Align to Key Anchor	المحاذاة إلى العقدة الرئيسية
 	Area Text	نص مساحي
 	Cancel Key Object	إلغاء الكائن الأساسي
 	Distribute Objects:	توزيع الكائنات:
@@ -1497,10 +1497,10 @@
 	Warichu Settings…	إعدادات Warichu…
 	Color Guide	دليل الألوان
 	Edit or Apply Colors	حرّر الألوان أو طبّقها
-	Limit colors to swatch library	اقصر الألوان على مكتبة البطاقات
-	Limit colors to swatch library: {name}	اقصر الألوان على مكتبة البطاقات: {name}
-	Save color group to Swatch panel	احفظ مجموعة الألوان في لوحة البطاقات
-	Save selected colors as swatches	احفظ الألوان المحددة كبطاقات
+	Limit colors to swatch library	اقصر الألوان على مكتبة العينات
+	Limit colors to swatch library: {name}	اقصر الألوان على مكتبة العينات: {name}
+	Save color group to Swatch panel	احفظ مجموعة الألوان في لوحة العينات
+	Save selected colors as swatches	احفظ الألوان المحددة كعينات
 	CMYK	CMYK
 	Color Themes	أنساق الألوان
 	Delete Theme	حذف النسق
@@ -1718,7 +1718,7 @@
 	YakumonoHankaku	YakumonoHankaku
 	YakumonoZenkaku	YakumonoZenkaku
 	Expand Compound Shape	وسّع الشكل المركّب
-	Pathfinders:	أدوات عمليات الأشكال:
+	Pathfinders:	عمليات الأشكال:
 	Select two or more objects, or a group	حدد كائنين أو أكثر، أو مجموعة
 	Shape Modes:	أنماط الأشكال:
 	Trap…	المصيدة…
@@ -1728,12 +1728,12 @@
 	H Spacing:	التباعد الأفقي:
 	Height:	الارتفاع:
 	Move Tile with Art	حرّك البلاطة مع العمل الفني
-	Open a document to edit its patterns.	افتح مستندًا لتحرير أنماطه المتكررة.
+	Open a document to edit its patterns.	افتح مستندًا لتحرير أنماطه.
 	Overlap:	التداخل:
-	Pattern Options	خيارات النمط المتكرر
+	Pattern Options	خيارات النمط
 	Pattern options are available in pattern editing mode.	خيارات النمط متاحة في وضع تحرير الأنماط.
-	Select art and choose Object › Pattern › Make.	حدد عملًا فنيًا واختر كائن › نمط متكرر › إنشاء.
-	Show Swatch Bounds	أظهر حدود البطاقة
+	Select art and choose Object › Pattern › Make.	حدد عملًا فنيًا واختر كائن › نمط › إنشاء.
+	Show Swatch Bounds	أظهر حدود العينة
 	Show Tile Edge	أظهر حافة البلاطة
 	Size Tile to Art	اجعل البلاطة بحجم العمل الفني
 	Tile Type:	نوع البلاطة:
@@ -1864,7 +1864,7 @@
 	Inflate	تضخيم
 	Object type	نوع الكائن
 	Plane	مستوٍ
-	Render Settings	إعدادات العرض
+	Render Settings	إعدادات التصيير
 	Replace the selected 3D objects with the edges of their faces, as stroked paths.	استبدل الكائنات ثلاثية الأبعاد المحددة بحواف أوجهها، كمسارات بحدود.
 	Revolve	تدوير محوري
 	Select objects, then pick an object type to give them a 3D effect.	حدد كائنات، ثم اختر نوع كائن لتطبيق تأثير ثلاثي الأبعاد عليها.
@@ -1909,7 +1909,7 @@
 	Make Opacity Mask	اصنع قناع عتامة
 	Opacity & Mask Define Knockout Shape	العتامة والقناع يحددان شكل التفريغ
 	Opacity mask thumbnails	مصغرات قناع العتامة
-	Release Opacity Mask	أطلق قناع العتامة
+	Release Opacity Mask	إلغاء قناع العتامة
 	Select the art (and, on top of it, the mask object)	حدد العمل الفني (ومعه كائن القناع فوقه)
 	Show Thumbnails	أظهر المصغرات
 	Unlink Opacity Mask	افصل قناع العتامة
@@ -2052,7 +2052,7 @@
 	Manifest name: {name}	اسم البيان: {name}
 	Read files you open in its format and make documents from them	يقرأ الملفات التي تفتحها بصيغته ويصنع منها مستندات
 	Read the objects it is given	يقرأ الكائنات التي تُعطى له
-	Read the objects it is given, and the document's settings, artboards, layers and swatches	يقرأ الكائنات التي تُعطى له، وإعدادات المستند ومساحات العمل والطبقات والبطاقات
+	Read the objects it is given, and the document's settings, artboards, layers and swatches	يقرأ الكائنات التي تُعطى له، وإعدادات المستند ومساحات العمل والطبقات وعينات الألوان
 	Revert to the saved version of “{name}”?	أعد «{name}» إلى نسخته المحفوظة؟
 	Run on its own when the selection, a document or a layer changes	يعمل تلقائيًا عندما يتغيّر التحديد أو المستند أو الطبقة
 	Run these commands on the document: {ids}	شغّل هذه الأوامر على المستند: {ids}
@@ -2099,13 +2099,13 @@
 	Inks	الأحبار
 	Select objects to adjust their colors.	حدد كائنات لضبط ألوانها.
 	Values	القيم
-	Create Swatch Legend	أنشئ مفتاح بطاقات الألوان
+	Create Swatch Legend	أنشئ مفتاح عينات الألوان
 	Gap:	الفجوة:
-	Selected Swatches Only	البطاقات المحددة فقط
-	Find Nearest Swatch	ابحث عن أقرب بطاقة
-	Select objects to find the swatches nearest their colors.	حدد كائنات للعثور على البطاقات الأقرب لألوانها.
+	Selected Swatches Only	العينات المحددة فقط
+	Find Nearest Swatch	ابحث عن أقرب عينة
+	Select objects to find the swatches nearest their colors.	حدد كائنات للعثور على العينات الأقرب لألوانها.
 	Randomize Fill Colors	عشوائية ألوان التعبئة
-	Swatch:	البطاقة:
+	Swatch:	العينة:
 	Check	فحص
 	Fold Angle	زاوية الطي
 	Fold Preview	معاينة الطي
@@ -2217,8 +2217,8 @@
 	Collate	رتّب النسخ
 	Color Bars	أشرطة الألوان
 	Composite colours are converted to it; separations separate with it when it is a CMYK profile.	تُحوَّل الألوان المركّبة إليه؛ وتُفصل الألوان به عندما يكون ملف تعريف CMYK.
-	Convert All Spot Colors to Process	حوّل كل الألوان الخاصة إلى رباعية
-	Convert {name} to process	حوّل {name} إلى رباعي
+	Convert All Spot Colors to Process	حوّل كل الألوان الخاصة إلى ألوان رباعية
+	Convert {name} to process	حوّل {name} إلى لون رباعي
 	Copies per Sheet (as many as fit, in a grid)	نسخ لكل ورقة (بما يتسع، في شبكة)
 	Document Ink Options	خيارات أحبار المستند
 	Download:	الخطوط المُنزّلة:
@@ -2338,7 +2338,7 @@
 	Character Color	لون المحرف
 	Character Rotation	دوران المحرف
 	Character Style Options	خيارات نمط المحارف
-	Fill Tint	تدرّج التعبئة
+	Fill Tint	تظليل التعبئة
 	Font Family:	عائلة الخط:
 	Font Style:	نمط الخط:
 	Horizontal Scale	التحجيم الأفقي
@@ -2347,7 +2347,7 @@
 	Kerning	تقنين الأزواج
 	Leading	تباعد الأسطر
 	OpenType Features	ميزات OpenType
-	Stroke Tint	تدرّج الحد
+	Stroke Tint	تظليل الحد
 	Style Name:	اسم النمط:
 	Tate-chu-yoko Left/Right	Tate-chu-yoko يسار/يمين
 	Tate-chu-yoko Up/Down	Tate-chu-yoko أعلى/أسفل
@@ -2548,8 +2548,8 @@
 	Auto-Centered	تلقائي في الوسط
 	Auto-Overlap	تداخل تلقائي
 	Auto-Sliced	تقطيع تلقائي
-	Black and white stay as they are. Dark colors become shades of the stroke color and light colors become tints of it.	الأبيض والأسود يبقيان كما هما. الألوان الداكنة تصبح ظلالًا من لون الحد، والفاتحة تصبح تدرجات منه.
-	Black becomes the stroke color and white stays white. Other colors become tints of the stroke color by their lightness.	الأسود يصبح لون الحد والأبيض يبقى أبيض. والألوان الأخرى تصبح تدرجات من لون الحد حسب إضاءتها.
+	Black and white stay as they are. Dark colors become shades of the stroke color and light colors become tints of it.	الأبيض والأسود يبقيان كما هما. الألوان الداكنة تصبح ظلالًا من لون الحد، والفاتحة تصبح تظليلات منه.
+	Black becomes the stroke color and white stays white. Other colors become tints of the stroke color by their lightness.	الأسود يصبح لون الحد والأبيض يبقى أبيض. والألوان الأخرى تصبح تظليلات من لون الحد حسب إضاءتها.
 	Bottom to Top	من الأسفل إلى الأعلى
 	Brightness Jitter	تذبذب الإضاءة
 	Brush Scale Options	خيارات تحجيم الفرشاة
@@ -2585,8 +2585,8 @@
 	The key color becomes the stroke color. The other colors shift their hue by the same amount and keep their saturation and brightness.	اللون الأساسي يصبح لون الحد. والألوان الأخرى تُزاح درجاتها بالمقدار نفسه وتُبقي تشبعها وإضاءتها.
 	The samples show this brush on a blue stroke.	العينات تعرض هذه الفرشاة على حد أزرق.
 	Tiles	البلاطات
-	Tints	التدرجات
-	Tints and Shades	تدرجات وظلال
+	Tints	التظليلات
+	Tints and Shades	تظليلات وظلال
 	Tips	نصائح
 	Top to Bottom	من الأعلى إلى الأسفل
 	Width: Maximum	العرض: الأقصى
@@ -2604,7 +2604,7 @@
 	Merge colors into one row	ادمج الألوان في صف واحد
 	New Row	صف جديد
 	No colors to recolor (preserved colors are left out).	لا ألوان لإعادة تلوينها (الألوان المحفوظة مستبعدة).
-	Pick from Swatches	اختر من البطاقات
+	Pick from Swatches	اختر من العينات
 	Preserve:	احفظ:
 	Randomly change color order	غيّر ترتيب الألوان عشوائيًا
 	Randomly change saturation and brightness	غيّر التشبع والإضاءة عشوائيًا
@@ -2615,7 +2615,7 @@
 	Separate colors into rows	افصل الألوان في صفوف
 	Show Color Groups	أظهر مجموعات الألوان
 	Temperature	حرارة اللون
-	Tint	تدرّج
+	Tint	تظليل
 	Undo Changes	تراجع عن التغييرات
 	Add Guides	أضف أدلة
 	Average	توسط
@@ -3064,9 +3064,9 @@
 	Rows	الصفوف
 	Step and Repeat	التكرار المتدرج
 	Vertical Gap	الفجوة الرأسية
-	Color Swatches	بطاقات الألوان
+	Color Swatches	عينات الألوان
 	Consider Open Filled Paths as Closed	اعتبر المسارات المفتوحة الممتلئة مغلقة
-	Cursor Swatch Preview	معاينة البطاقة عند المؤشر
+	Cursor Swatch Preview	معاينة العينة عند المؤشر
 	Freeform	حر الشكل
 	Gap Detection	كشف الفجوات
 	Gap Length	طول الفجوة
@@ -3106,12 +3106,12 @@
 	Transform Objects	عدّل الكائنات
 	Transform Patterns	عدّل الأنماط
 	Color Type:	نوع اللون:
-	Finish the current edit before changing this swatch	أنهِ التعديل الحالي قبل تغيير هذه البطاقة
+	Finish the current edit before changing this swatch	أنهِ التعديل الحالي قبل تغيير هذه العينة
 	Hex Color	لون سداسي
 	Out of Gamut Warning	تحذير الخروج عن النطاق
 	Out of Web Color Warning	تحذير الخروج عن ألوان الويب
-	Return to the original drawing to edit this swatch	ارجع إلى الرسم الأصلي لتحرير هذه البطاقة
-	Swatch Name:	اسم البطاقة:
+	Return to the original drawing to edit this swatch	ارجع إلى الرسم الأصلي لتحرير هذه العينة
+	Swatch Name:	اسم العينة:
 	+ Add Scale	+ أضف تحجيمًا
 	Delete Preset	احذف القالب الجاهز
 	Format Presets	قوالب الصيغ الجاهزة
@@ -3170,7 +3170,7 @@
 	Start at:	ابدأ من:
 	Convert	تحويل
 	Reopen the color adjustment after reverting the drawing	أعد فتح ضبط الألوان بعد إعادة الرسم
-	Shifts the tints of global and spot colors; other colors stay.	يزيح تدرجات الألوان العامة والخاصة؛ والألوان الأخرى تبقى.
+	Shifts the tints of global and spot colors; other colors stay.	يزيح تظليلات الألوان العامة والخاصة؛ والألوان الأخرى تبقى.
 	This adjustment can only apply to the document where it was opened.	هذا الضبط يُطبّق فقط على المستند الذي فُتح فيه.
 	Color Group Options	خيارات مجموعة الألوان
 	Color Guide Options	خيارات دليل الألوان
@@ -3259,7 +3259,7 @@
 	Built-in presets don't change: New makes a copy you can edit.	القوالب الجاهزة المدمجة لا تتغير: «جديد» يصنع نسخة قابلة للتحرير.
 	Transparency Flattener Presets	قوالب تسوية الشفافية الجاهزة
 	Color mode	وضع اللون
-	The document has no colour swatches.	لا بطاقات ألوان في المستند.
+	The document has no colour swatches.	لا عينات ألوان في المستند.
 	Graphic Style Options	خيارات نمط الرسم
 	This graphic style belongs to the document that opened the dialog.	نمط الرسم هذا يخص المستند الذي فتح الحوار.
 	Clip to Art	اقتص إلى العمل الفني
@@ -3310,10 +3310,10 @@
 	Convert Process to Global	حوّل الرباعي إلى عام
 	Create From:	أنشئ من:
 	Create this color group in the document that opened the dialog.	أنشئ مجموعة الألوان هذه في المستند الذي فتح الحوار.
-	Include Swatches for Tints	ضمّن بطاقات للتدرجات
+	Include Swatches for Tints	ضمّن عينات للتظليلات
 	Selected Artwork	العمل الفني المحدد
-	Selected Swatches	البطاقات المحددة
-	Return to the original drawing to create this swatch	ارجع إلى الرسم الأصلي لإنشاء هذه البطاقة
+	Selected Swatches	العينات المحددة
+	Return to the original drawing to create this swatch	ارجع إلى الرسم الأصلي لإنشاء هذه العينة
 	New Character Style	نمط محارف جديد
 	New Paragraph Style	نمط فقرات جديد
 	Pivot:	المحور:
@@ -3405,8 +3405,8 @@
 	Save Graphic Style Library	حفظ مكتبة أنماط الرسم
 	Selected Styles Only	الأنماط المحددة فقط
 	GPL palettes keep solid colours only, as RGB.	لوحات GPL تحفظ الألوان الصلبة فقط، بصيغة RGB.
-	Save Swatch Library	حفظ مكتبة البطاقات
-	Swatch exchange files keep solid colors only.	ملفات تبادل البطاقات تحفظ الألوان الصلبة فقط.
+	Save Swatch Library	حفظ مكتبة العينات
+	Swatch exchange files keep solid colors only.	ملفات تبادل العينات تحفظ الألوان الصلبة فقط.
 	Save Symbol Library	حفظ مكتبة الرموز
 	Selected Symbols Only	الرموز المحددة فقط
 	Saved names can only be edited in the document this dialog was opened for.	الأسماء المحفوظة تُحرَّر فقط في المستند الذي فُتح له هذا الحوار.
@@ -3421,8 +3421,8 @@
 	Select an SVG filter	اختر مرشح SVG
 	Conflict {n} of {count}	التعارض {n} من {count}
 	Pasted	ملصق
-	Swatch Conflict	تعارض بطاقات الألوان
-	This document already has a swatch named “{name}” with another color.	هذا المستند فيه بطاقة باسم «{name}» بلون آخر.
+	Swatch Conflict	تعارض عينات الألوان
+	This document already has a swatch named “{name}” with another color.	هذا المستند فيه عينة باسم «{name}» بلون آخر.
 	Delete Instances	احذف النسخ
 	Delete the selected symbol?	أحذف الرمز المحدد؟
 	Delete the selected symbols?	أحذف الرموز المحددة؟
@@ -3624,7 +3624,7 @@
 	Grid Size	حجم الشبكة
 	Grid Colors	ألوان الشبكة
 	Flattener Preset	قالب التسوية الجاهز
-	Pattern Swatches	بطاقات الأنماط
+	Pattern Swatches	عينات الأنماط
 	Spot Color Objects	كائنات الألوان الخاصة
 	Pattern Objects	كائنات الأنماط
 	Gradient Objects	كائنات التدرجات
@@ -3778,7 +3778,7 @@ anchor	Points:	النقاط:
 	Compound Shapes	أشكال مركّبة
 	Contour Tool	أداة الكنتور
 	Convert Layers to Symbols	حوّل الطبقات إلى رموز
-	Create Swatch Legend…	أنشئ مفتاح بطاقات…
+	Create Swatch Legend…	أنشئ مفتاح عينات…
 	Cutting Tools	أدوات القص
 	Desaturate	أزل التشبّع
 	Divide into Dashes…	قسّم إلى شُرَط…
@@ -3794,7 +3794,7 @@ anchor	Points:	النقاط:
 	Export All Open Documents as SVG	صدّر كل المستندات المفتوحة كـ SVG
 	Exposure…	التعرّض…
 	Filter…	مرشّح…
-	Find Nearest Swatch…	ابحث عن أقرب بطاقة…
+	Find Nearest Swatch…	ابحث عن أقرب عينة…
 	Fix All Issues	أصلح كل المشكلات
 	Group Overlapping Objects	جمّع الكائنات المتراكبة
 	Group by Row…	جمّع بحسب الصف…
@@ -3822,8 +3822,8 @@ anchor	Points:	النقاط:
 	Polygonal Lasso Tool	أداة اللاسو متعدد الأضلاع
 	Randomize Fill Colors…	عشوائية ألوان التعبئة…
 	Randomize Opacity…	عشوائية العتامة…
-	Release Compound Shape	حرّر الشكل المركّب
-	Release Type on a Path…	حرّر النص على المسار…
+	Release Compound Shape	إلغاء الشكل المركّب
+	Release Type on a Path…	إلغاء النص على المسار…
 	Reload Plug-ins	أعد تحميل الإضافات
 	Remove Background…	أزل الخلفية…
 	Remove Color Mask	أزل قناع اللون
@@ -3876,7 +3876,7 @@ anchor	Points:	النقاط:
 	Activate Document	نشّط المستند
 	Activate Panel	نشّط اللوحة
 	Active Perspective Plane	مستوى المنظور النشط
-	Add Anchor (Pen)	أضف مرساة (القلم)
+	Add Anchor (Pen)	أضف عقدة (القلم)
 	Add Anchor Point	أضف عقدة
 	Add Anchor Point Tool	أداة إضافة عقدة
 	Add Anchors…	أضف مراسي…
@@ -3920,7 +3920,7 @@ anchor	Points:	النقاط:
 	Apply Graphic Style	طبّق نمط الرسم
 	Apply Last Color	طبّق آخر لون
 	Apply Last Gradient	طبّق آخر تدرج
-	Apply Nearest Swatch	طبّق أقرب بطاقة
+	Apply Nearest Swatch	طبّق أقرب عينة
 	Apply Paragraph Style	طبّق نمط الفقرة
 	Apply SVG Filter	طبّق مرشّح SVG
 	Arc	قوس
@@ -4136,7 +4136,7 @@ anchor	Points:	النقاط:
 	Dock Control Bar	ثبّت شريط التحكم
 	Dock Toolbar	ثبّت شريط الأدوات
 	Document JSON	JSON المستند
-	Document Raster Effects Settings Dialog	مربع حوار إعدادات تأثيرات الترميز النقطي للمستند
+	Document Raster Effects Settings Dialog	مربع حوار إعدادات التأثيرات النقطية للمستند
 	Dots	نقاط
 	Double Click To Isolate	نقر مزدوج للعزل
 	Double-Click Adds Anchor Points	النقر المزدوج يضيف عقد
@@ -4375,7 +4375,7 @@ anchor	Points:	النقاط:
 	Large Tabs	علامات تبويب كبيرة
 	Lasso Tool	أداة اللاسو
 	Layer Options…	خيارات الطبقة…
-	Leave Out of Global Edit	استبعد من التحرير الشامل
+	Leave Out of Global Edit	استبعد من التحرير العام
 	Legacy vector clipboard	حافظة المتجهات القديمة
 	Legacy vector clipboard (no transparency)	حافظة المتجهات القديمة (بدون شفافية)
 	Levels…	المستويات…
@@ -4462,7 +4462,7 @@ anchor	Points:	النقاط:
 	Merge Graphic Styles	ادمج أنماط الرسم
 	Merge Graphic Styles…	ادمج أنماط الرسم…
 	Merge Shared Edge	ادمج الحد المشترك
-	Merge Swatches	ادمج البطاقات
+	Merge Swatches	ادمج العينات
 	Mesh Tool	أداة الشبكة
 	Metadata Templates	قوالب البيانات الوصفية
 	Mezzotint…	نقش ميزوتينت…
@@ -4487,7 +4487,7 @@ anchor	Points:	النقاط:
 	Move Envelope Mesh Point	انقل نقطة شبكة المغلف
 	Move Graphic Style	انقل نمط الرسم
 	Move Guide	انقل الدليل
-	Move Guide to Layer	انقل الدليل إلى طبقة
+	Move Guide to Layer	انقل الخط الإرشادي إلى طبقة
 	Move Library Group	انقل مجموعة المكتبة
 	Move Library Item to Group	انقل عنصر المكتبة إلى مجموعة
 	Move Locked and Hidden Artwork with Artboard	انقل العمل الفني المقفل والمخفي مع مساحة العمل
@@ -4499,7 +4499,7 @@ anchor	Points:	النقاط:
 	Move Rows	انقل الصفوف
 	Move Slices	انقل الشرائح
 	Move Spine Point	انقل نقطة العمود الفقري
-	Move Swatch	انقل البطاقة
+	Move Swatch	انقل العينة
 	Move Type Path Handle	انقل مقبض مسار النص
 	Move in Perspective	انقل في المنظور
 	Multiply	ضرب
@@ -4525,7 +4525,7 @@ anchor	Points:	النقاط:
 	New Opacity Masks Are Inverted	أقنعة العتامة الجديدة معكوسة
 	New Paragraph Style…	نمط فقرة جديد…
 	New SVG Filter	مرشّح SVG جديد
-	New Swatch…	بطاقة جديدة…
+	New Swatch…	عينة جديدة…
 	New Symbol…	رمز جديد…
 	New Without Dialog	جديد دون مربع حوار
 	Next Document	المستند التالي
@@ -4673,7 +4673,7 @@ anchor	Points:	النقاط:
 	Redefine Symbol	أعد تعريف الرمز
 	Reduce Colors	قلّل الألوان
 	Reflect Tool	أداة الانعكاس
-	Release Shaper Group	حرّر مجموعة التشكيل
+	Release Shaper Group	إلغاء مجموعة التشكيل
 	Reload Arrowheads	أعد تحميل رؤوس الأسهم
 	Reload Bevels	أعد تحميل الحواف المشطوفة
 	Remember Import Matches	تذكّر مطابقات الاستيراد
@@ -4781,7 +4781,7 @@ anchor	Points:	النقاط:
 	Revoke Script File Permissions	اسحب أذونات ملفات البرامج النصية
 	Revolve (Classic)…	تدوير (كلاسيكي)…
 	Rise…	ارتفاع…
-	Role Swatches…	بطاقات الدور…
+	Role Swatches…	عينات الدور…
 	Rotate (Classic)…	تدوير (كلاسيكي)…
 	Rotate Tool	أداة التدوير
 	Rotate View Tool	أداة تدوير العرض
@@ -4867,7 +4867,7 @@ anchor	Points:	النقاط:
 	Serbian: Cyrillic	الصربية: السيريلية
 	Serbian: Latin	الصربية: اللاتينية
 	Serialize Document	تسلسل المستند
-	Set Anchor	اضبط المرساة
+	Set Anchor	اضبط العقدة
 	Saved Selection 1	التحديد المحفوظ 1
 	Saved View 1	العرض المحفوظ 1
 	Saved Selection 2	التحديد المحفوظ 2
@@ -4979,7 +4979,7 @@ anchor	Points:	النقاط:
 	Skill Icons	أيقونات المهارات
 	Slice Selection Tool	أداة تحديد الشرائح
 	Slice Tool	أداة الشرائح
-	Slide Anchor Along Path	حرّك المرساة على المسار
+	Slide Anchor Along Path	حرّك العقدة على المسار
 	Smart Blur…	تمويه ذكي…
 	Smart Guides (View → Smart Guides)	الأدلة الذكية (عرض ← الأدلة الذكية)
 	Smooth Anchors…	نعّم المراسي…
@@ -5030,8 +5030,8 @@ anchor	Points:	النقاط:
 	Subdivisions	التقسيمات
 	Subtract	طرح
 	Sumi-e…	سومي-إي…
-	Swatch Conflicts	تعارضات البطاقات
-	Swatch Library	مكتبة البطاقات
+	Swatch Conflicts	تعارضات العينات
+	Swatch Library	مكتبة العينات
 	Swedish	السويدية
 	Switch Selection Tools	بدّل أدوات التحديد
 	Switch Selection and Drawing Modes	بدّل أوضاع التحديد والرسم
@@ -5166,43 +5166,43 @@ anchor	Points:	النقاط:
 	Two Point Perspective Preset 5	قالب منظور نقطتين الجاهز 5
 	User Brush Library 1	مكتبة فُرَش المستخدم 1
 	User Graphic Style Library 1	مكتبة أنماط رسم المستخدم 1
-	User Swatch Library 1	مكتبة بطاقات المستخدم 1
+	User Swatch Library 1	مكتبة عينات المستخدم 1
 	User Symbol Library 1	مكتبة رموز المستخدم 1
 	User Brush Library 2	مكتبة فُرَش المستخدم 2
 	User Graphic Style Library 2	مكتبة أنماط رسم المستخدم 2
-	User Swatch Library 2	مكتبة بطاقات المستخدم 2
+	User Swatch Library 2	مكتبة عينات المستخدم 2
 	User Symbol Library 2	مكتبة رموز المستخدم 2
 	User Brush Library 3	مكتبة فُرَش المستخدم 3
 	User Graphic Style Library 3	مكتبة أنماط رسم المستخدم 3
-	User Swatch Library 3	مكتبة بطاقات المستخدم 3
+	User Swatch Library 3	مكتبة عينات المستخدم 3
 	User Symbol Library 3	مكتبة رموز المستخدم 3
 	User Brush Library 4	مكتبة فُرَش المستخدم 4
 	User Graphic Style Library 4	مكتبة أنماط رسم المستخدم 4
-	User Swatch Library 4	مكتبة بطاقات المستخدم 4
+	User Swatch Library 4	مكتبة عينات المستخدم 4
 	User Symbol Library 4	مكتبة رموز المستخدم 4
 	User Brush Library 5	مكتبة فُرَش المستخدم 5
 	User Graphic Style Library 5	مكتبة أنماط رسم المستخدم 5
-	User Swatch Library 5	مكتبة بطاقات المستخدم 5
+	User Swatch Library 5	مكتبة عينات المستخدم 5
 	User Symbol Library 5	مكتبة رموز المستخدم 5
 	User Brush Library 6	مكتبة فُرَش المستخدم 6
 	User Graphic Style Library 6	مكتبة أنماط رسم المستخدم 6
-	User Swatch Library 6	مكتبة بطاقات المستخدم 6
+	User Swatch Library 6	مكتبة عينات المستخدم 6
 	User Symbol Library 6	مكتبة رموز المستخدم 6
 	User Brush Library 7	مكتبة فُرَش المستخدم 7
 	User Graphic Style Library 7	مكتبة أنماط رسم المستخدم 7
-	User Swatch Library 7	مكتبة بطاقات المستخدم 7
+	User Swatch Library 7	مكتبة عينات المستخدم 7
 	User Symbol Library 7	مكتبة رموز المستخدم 7
 	User Brush Library 8	مكتبة فُرَش المستخدم 8
 	User Graphic Style Library 8	مكتبة أنماط رسم المستخدم 8
-	User Swatch Library 8	مكتبة بطاقات المستخدم 8
+	User Swatch Library 8	مكتبة عينات المستخدم 8
 	User Symbol Library 8	مكتبة رموز المستخدم 8
 	User Brush Library 9	مكتبة فُرَش المستخدم 9
 	User Graphic Style Library 9	مكتبة أنماط رسم المستخدم 9
-	User Swatch Library 9	مكتبة بطاقات المستخدم 9
+	User Swatch Library 9	مكتبة عينات المستخدم 9
 	User Symbol Library 9	مكتبة رموز المستخدم 9
 	User Brush Library 10	مكتبة فُرَش المستخدم 10
 	User Graphic Style Library 10	مكتبة أنماط رسم المستخدم 10
-	User Swatch Library 10	مكتبة بطاقات المستخدم 10
+	User Swatch Library 10	مكتبة عينات المستخدم 10
 	User Symbol Library 10	مكتبة رموز المستخدم 10
 	PRs	طلبات السحب
 @plural	{n} PR|{n} PRs	{n} طلب سحب|{n} طلب سحب|{n} طلبَي سحب|{n} طلبات سحب|{n} طلب سحب|{n} طلب سحب
@@ -5221,7 +5221,7 @@ file-filter	PDF presets	قوالب PDF الجاهزة
 file-filter	PDF-compatible .ai	.ai متوافق مع PDF
 file-filter	Print presets	قوالب الطباعة الجاهزة
 file-filter	SVG Compressed	SVG مضغوط
-file-filter	Swatch libraries	مكتبات البطاقات
+file-filter	Swatch libraries	مكتبات العينات
 file-filter	Templates	القوالب
 file-filter	Tracing presets	قوالب التتبّع الجاهزة
 file-filter	Kasheeda Template	قالب كشيدة
@@ -5328,15 +5328,15 @@ swatch	[Registration]	[تسجيل]
 	Place from Library	إدراج من المكتبة
 	Pucker	تجعيد
 	Rearrange Artboards	إعادة ترتيب مساحات العمل
-	Release Blend	تحرير الدمج التدريجي
-	Release Envelope	تحرير المغلف
-	Release Image Trace	تحرير التتبع
-	Release Intertwine	تحرير التشابك
-	Release Live Paint	تحرير التلوين المباشر
-	Release Repeat	تحرير التكرار
-	Release Slice	تحرير الشريحة
-	Release Text Wrap	تحرير التفاف النص
-	Release Threaded Text	تحرير النص المسلّك
+	Release Blend	إلغاء الدمج التدريجي
+	Release Envelope	إلغاء المغلف
+	Release Image Trace	إلغاء نتيجة التتبع
+	Release Intertwine	إلغاء التشابك
+	Release Live Paint	إلغاء التلوين المباشر
+	Release Repeat	إلغاء التكرار
+	Release Slice	إلغاء الشريحة
+	Release Text Wrap	إلغاء التفاف النص
+	Release Threaded Text	إلغاء النص المسلّك
 	Remove Effects	إزالة التأثيرات
 	Rename Design	إعادة تسمية التصميم
 	Rename Style	إعادة تسمية النمط
@@ -5348,12 +5348,12 @@ swatch	[Registration]	[تسجيل]
 	Resize Artboard	تغيير حجم مساحة العمل
 	Resize Slice	تغيير حجم الشريحة
 	Resize Type Area	تغيير حجم منطقة النص
-	Role Swatches	بطاقات الدور
+	Role Swatches	عينات الدور
 	Ruby	ياقوتي
 	Scale in Perspective	قياس في المنظور
 	Scallop	تسنين
 	Shape Builder Delete	حذف باني الأشكال
-	Sort Swatches	ترتيب البطاقات
+	Sort Swatches	ترتيب العينات
 	Symbol Screener	حجب الرمز
 	Symbol Scruncher	ضغط الرمز
 	Symbol Shifter	إزاحة الرمز
@@ -5407,7 +5407,7 @@ swatch	[Registration]	[تسجيل]
 @msg	3D effects require finite coordinates within 100 million points	تتطلب التأثيرات ثلاثية الأبعاد إحداثيات محدودة ضمن نطاق 100 مليون نقطة
 @msg	3D effects require one to ten lights	تتطلب التأثيرات ثلاثية الأبعاد ما بين مصدر ضوء واحد وعشرة مصادر ضوئية
 @msg	<{_1}> isn't an element of an SVG filter	العنصر <{_1}> ليس جزءًا من مرشح في صيغة SVG
-@msg	A 3D effect on a group or layer goes on the group itself, not on its fill or stroke	عند تطبيق تأثير ثلاثي الأبعاد على مجموعة أو طبقة، فإنه يُطبق على المجموعة ككل، وليس على حدودها أو مساحتها الداخلية
+@msg	A 3D effect on a group or layer goes on the group itself, not on its fill or stroke	عند تطبيق تأثير ثلاثي الأبعاد على مجموعة أو طبقة، فإنه يُطبق على المجموعة ككل، وليس على تعبئتها أو حدها
 @msg	A dimension's arrowhead is a built-in stroke arrowhead	رأس السهم الخاص بالبُعد هو رأس سهم مُدمج ضمن حدود الخط
 @msg	A graphic draws at most {MAX_PIECES} fills and strokes: simplify the symbol's art	يحتوي الرسم على عدد يتجاوز {MAX_PIECES} من عناصر التعبئة والحدود؛ يرجى تبسيط مكونات الرمز
 @msg	A graphic's art holds too many objects: simplify the symbol's art	يحتوي الرسم على عدد كبير جدًا من الكائنات؛ يرجى تبسيط مكونات الرمز
@@ -5665,7 +5665,7 @@ swatch	[Registration]	[تسجيل]
 @msg	PathPoint.selected = PathPointSelection.NOSELECTION is not available yet on PathItem {_1}: the group or compound path that holds it is selected	الخاصية PathPoint.selected = PathPointSelection.NOSELECTION غير متاحة حالياً للعنصر PathItem {_1}: لأن المجموعة أو المسار المركب الذي يحتويه محدد بالفعل
 @msg	PathPoint.selected = {s} is not available yet: only anchor points can be selected	الخاصية PathPoint.selected = {s} غير متاحة حالياً: يمكن تحديد العقد فقط
 @msg	PathPoints.add takes a path to at most {MAX_POINTS} points	تسمح الدالة PathPoints.add بإضافة مسار يحتوي على {MAX_POINTS} نقطة كحد أقصى
-@msg	Pathfinder effects are not allowed in returned effects; a piece is one path, with nothing to combine	لا يُسمح باستخدام تأثيرات "الباحث عن المسارات" ضمن التأثيرات المُرجعة؛ عنصرٌ ما يمثل مساراً واحداً، ولا يوجد ما يمكن دمجه معه
+@msg	Pathfinder effects are not allowed in returned effects; a piece is one path, with nothing to combine	لا يُسمح باستخدام تأثيرات "عمليات الأشكال" ضمن التأثيرات المُرجعة؛ عنصرٌ ما يمثل مساراً واحداً، ولا يوجد ما يمكن دمجه معه
 @msg	Persistent libraries not found: {files}	لم يتم العثور على مكتبات دائمة: {files}
 @msg	PlacedItem.file is read-only: use relink	الملف PlacedItem.file للقراءة فقط: استخدم خاصية إعادة الربط
 @msg	PlacedItem.file is required	الملف PlacedItem.file مطلوب
@@ -5702,7 +5702,7 @@ swatch	[Registration]	[تسجيل]
 @msg	RegExp.prototype.{name} was called on a value that is not a RegExp object	تم استدعاء RegExp.prototype.{name} على قيمة ليست كائناً من نوع RegExp
 @msg	Rejoin Path Pieces: too many paths to rejoin at once	إعادة دمج أجزاء المسار: عدد المسارات المراد دمجها في آن واحد كبير جداً
 @msg	Release Guides: no guides	تحرير الأدلة: لا توجد أدلة
-@msg	Release: no layer to put the rectangle in	تحرير: لا توجد طبقة لوضع المستطيل فيها
+@msg	Release: no layer to put the rectangle in	إلغاء: لا توجد طبقة لوضع المستطيل فيها
 @msg	Reordering a path inside a compound path is not available yet	إعادة ترتيب مسار داخل مسار مركب غير متاحة حالياً
 @msg	Replace Spine: select a blend and a path	استبدال المحور: يرجى تحديد دمج تدريجي ومسار
 @msg	Return to the original drawing to save the PDF or its summary	عُد إلى الرسم الأصلي لحفظ ملف PDF أو ملخصه
@@ -6384,7 +6384,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`stops` must be an array	يجب أن تكون قيمة `stops` مصفوفة
 @msg	`story` styles the whole story: give no `start` or `end`	`story` يطبق النمط على النص بالكامل: لا تدرج `start` أو `end`
 @msg	`story` takes the whole story: give no `start` or `end`	`story` يشمل النص بالكامل: لا تدرج `start` أو `end`
-@msg	`strokeMode` applies to strokes (stroke: true)	`strokeMode` ينطبق على الحدود/الحدود الخارجية - (عندما تكون stroke: true)
+@msg	`strokeMode` applies to strokes (stroke: true)	ينطبق `strokeMode` على الحد (عندما تكون stroke: true)
 @msg	`style` must be "naskh" or "thuluth"	يجب أن تكون قيمة `style` "naskh" أو "thuluth"
 @msg	`style` must be "pencil" or "brush", not {v}	يجب أن تكون قيمة `style` "pencil" أو "brush" {v}
 @msg	`style` must be a graphic style's name, not {v}	يجب أن تكون قيمة `style` اسماً لنمط رسومي، وليس {v}
@@ -6662,7 +6662,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`{name}` is a built-in preset: save under another name	`{name}` هو قالب جاهز مدمج: يرجى حفظه باسم آخر
 @msg	`{name}` is a built-in profile and stays	`{name}` هو ملف تعريف مدمج ولا يمكن تعديله
 @msg	`{name}` is a file of its own, which can only be found next to the DCS file's path	`{name}` هو ملف مستقل، لا يمكن العثور عليه إلا بجوار مسار ملف DCS
-@msg	`{name}` is a process colour: tints apply to global and spot colours	`{name}` هو لون معالجة: تنطبق التدرجات اللونية على الألوان العامة والألوان الموضعية
+@msg	`{name}` is a process colour: tints apply to global and spot colours	`{name}` هو لون رباعي: تنطبق التظليلات على الألوان العامة والخاصة
 @msg	`{name}` is a static symbol: set its Symbol Type to Dynamic first	`{name}` هو رمز ثابت: يجب تغيير نوع الرمز إلى "ديناميكي" أولاً
 @msg	`{name}` is a tint of `{base}`: edit `{base}` (a tint swatch only takes a new name)	`{name}` هو تدرج لوني مشتق من `{base}`: عدّل `{base}` (عينة التدرج اللوني تقبل فقط تغيير الاسم)
 @msg	`{name}` is a working space: choose another with edit.colorSettings first	`{name}` هو مساحة عمل: يجب اختيار مساحة أخرى عبر إعدادات الألوان أولاً
@@ -6900,7 +6900,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a preset named `{name}` exists	يوجد بالفعل قالب جاهز يحمل الاسم `{name}`
 @msg	a preset named `{n}` exists	يوجد بالفعل قالب جاهز يحمل الاسم `{n}`
 @msg	a print presets file with over {_1} presets	ملف قوالب الطباعة الجاهزة يحتوي على أكثر من {_1} قالباً جاهزاً
-@msg	a process color can't colorize a grayscale image with transparency: use a spot color, black or white	لا يمكن استخدام لون معالجة لتلوين صورة بتدرج رمادي تحتوي على شفافية؛ استخدم لوناً خاصاً أو الأسود أو الأبيض
+@msg	a process color can't colorize a grayscale image with transparency: use a spot color, black or white	لا يمكن استخدام لون رباعي لتلوين صورة رمادية بها شفافية: استخدم لوناً خاصاً أو الأسود أو الأبيض
 @msg	a profile is already called {n}	يوجد بالفعل ملف تعريف يحمل الاسم {n}
 @msg	a property descriptor cannot have both a value or writable and a get or set	لا يمكن أن يحتوي واصف الخاصية على قيمة أو خاصية قابلة للكتابة بالتزامن مع دالة جلب أو تعيين
 @msg	a property descriptor must be an object	يجب أن يكون واصف الخاصية كائناً
@@ -6914,7 +6914,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a recovery copy could not be written, so the script was not run	تعذّرت كتابة نسخة الاسترداد، وبالتالي لم يتم تشغيل البرنامج النصي
 @msg	a result carries at most {MAX_RESULT_EFFECTS} effect records	يمكن أن تتضمن النتيجة ما لا يزيد عن {MAX_RESULT_EFFECTS} من التأثيرات سجلات
 @msg	a row can't go into itself	لا يمكن لصف أن يندرج ضمن نفسه
-@msg	a ruler guide goes only directly in a layer or sublayer	لا يمكن وضع دليل المسطرة إلا مباشرةً داخل طبقة أو طبقة فرعية
+@msg	a ruler guide goes only directly in a layer or sublayer	لا يمكن وضع خط إرشاد المسطرة إلا مباشرةً داخل طبقة أو طبقة فرعية
 @msg	a run makes at most {MAX_PENDING} placed items with PlacedItems.add	يمكن لعملية تنفيذ واحدة إنشاء ما لا يزيد عن {MAX_PENDING} عنصراً باستخدام الدالة PlacedItems.add
 @msg	a run must be {{"text", "style", "inline"?}}	يجب أن تكون عملية التنفيذ من النوع {{"text", "style", "inline"?}}
 @msg	a run traces a tracing again at most {MAX_RETRACES} times	لا يمكن لعملية تنفيذ أن تقوم بتتبع مسار أكثر من {MAX_RETRACES} مرة
@@ -7036,7 +7036,7 @@ swatch	[Registration]	[تسجيل]
 @msg	an async function is not a constructor	دالة غير متزامنة ليست دالة إنشاء
 @msg	an effect must be {{"id", "params"?, "visible"?}}	يجب أن يكون التأثير من النوع {{"id", "params"?, "visible"?}}
 @msg	an effect on a fill returns only `fills`	التأثير المطبق على التعبئة يُرجع فقط `fills`
-@msg	an effect on a stroke returns only `strokes`	التأثير المطبق على الحدود يُرجع فقط `strokes`
+@msg	an effect on a stroke returns only `strokes`	التأثير المطبّق على حد يُرجع فقط `strokes`
 @msg	an element cannot be deleted	لا يمكن حذف العنصر
 @msg	an empty artboard has no width or height to scale to	مساحة عمل فارغة لا تملك عرضاً أو ارتفاعاً يمكن استخدامهما للقياس
 @msg	an entry is not an object	المدخل ليس كائناً
@@ -7772,7 +7772,7 @@ swatch	[Registration]	[تسجيل]
 @msg	it draws no image	لا يرسم أي صورة
 @msg	it ends inside a group or compound path	ينتهي داخل مجموعة أو مسار مركب
 @msg	it ends inside a layer	ينتهي داخل طبقة
-@msg	it ends inside a multi-layer mask	ينتهي داخل بنية متعددة الطبقات قناع
+@msg	it ends inside a multi-layer mask	ينتهي داخل قناع متعدد الطبقات
 @msg	it has art outside its layers	يحتوي على عناصر فنية خارج طبقاته
 @msg	it has more than {MAX_NODES} objects	يحتوي على أكثر من {MAX_NODES} عنصراً
 @msg	it has no layers	لا يحتوي على طبقات
@@ -7907,24 +7907,24 @@ swatch	[Registration]	[تسجيل]
 @msg	missing `find`	مفقود: `find`
 @msg	missing `folder`	مفقود: `folder`
 @msg	missing `gid` (a glyph id, or null for the default glyph)	مفقود `gid` (معرّف الرمز "glyph id"، أو قيمة فارغة "null" للرمز الافتراضي)
-@msg	missing `group`	missing `group`
-@msg	missing `id`	missing `id`
+@msg	missing `group`	مفقود: `group`
+@msg	missing `id`	مفقود: `id`
 @msg	missing `id` (see plugin.list)	missing `id` (راجع plugin.list)
 @msg	missing `id`: give one, or select one type object	missing `id`: قدِّم قيمة واحدة، أو حدِّد كائناً من نوع معيّن
 @msg	missing `importer` (see document.formats)	missing `importer` (راجع document.formats)
 @msg	missing `index` (a point index, or null to clear)	missing `index` (فهرس نقطة "point index"، أو قيمة فارغة "null" للمسح)
 @msg	missing `index` (a stop index, or null to clear)	missing `index` (فهرس نقطة توقف "stop index"، أو قيمة فارغة "null" للمسح)
 @msg	missing `index` (an item index or null)	missing `index` (فهرس عنصر "item index" أو قيمة فارغة "null")
-@msg	missing `item`	missing `item`
-@msg	missing `kind`	missing `kind`
-@msg	missing `library`	missing `library`
+@msg	missing `item`	مفقود: `item`
+@msg	missing `kind`	مفقود: `kind`
+@msg	missing `library`	مفقود: `library`
 @msg	missing `library` (see brush.libraries)	missing `library` (راجع brush.libraries)
 @msg	missing `library` (see graphicStyle.libraries)	missing `library` (راجع graphicStyle.libraries)
 @msg	missing `library` (see swatch.library.list)	missing `library` (راجع swatch.library.list)
 @msg	missing `library` (see symbol.libraries)	missing `library` (راجع symbol.libraries)
 @msg	missing `map` (rows [{{from, to}}] or {{current: new}})	missing `map` (صفوف [{{from, to}}] أو {{current: new}})
-@msg	missing `matrix` [a,b,c,d,e,f]	missing `matrix` [a,b,c,d,e,f]
-@msg	missing `name`	missing `name`
+@msg	missing `matrix` [a,b,c,d,e,f]	مفقود: `matrix` [a,b,c,d,e,f]
+@msg	missing `name`	مفقود: `name`
 @msg	missing `name` (see gradient.presets.list)	missing `name` (راجع gradient.presets.list)
 @msg	missing `neighbor` (an id, or null to break the link)	missing `neighbor` (معرّف "id"، أو قيمة فارغة "null" لقطع الرابط)
 @msg	missing `newName` or `kind`	missing `newName` أو `kind`
@@ -8063,7 +8063,7 @@ swatch	[Registration]	[تسجيل]
 @msg	no PDF preset named `{n}`	لا يوجد قالب جاهز لملفات PDF يحمل الاسم `{n}`
 @msg	no PNG encoder	لا يوجد مُشفِّر لملفات PNG
 @msg	no Package dialog open	لم يتم فتح مربع حوار "الحزمة"
-@msg	no Pathfinder operation applied yet	لم يتم تطبيق عملية "الباحث عن المسارات" بعد
+@msg	no Pathfinder operation applied yet	لم يتم تطبيق عملية "عمليات الأشكال" بعد
 @msg	no SVG filter at index {k}	لا يوجد مرشح (فلتر) SVG عند الفهرس {k}
 @msg	no action is waiting at a stop	لا توجد إجراءات في حالة انتظار عند نقطة توقف
 @msg	no action set is current	لا توجد مجموعة إجراءات نشطة حالياً
@@ -8470,7 +8470,7 @@ swatch	[Registration]	[تسجيل]
 @msg	object {_1} has no path	الكائن {_1} لا يحتوي على مسار
 @msg	object {_1} has no size	الكائن {_1} ليس له حجم
 @msg	object {_1} has no tag {tag}	الكائن {_1} لا يحتوي على الوسم {tag}
-@msg	object {_1} is a layer or a ruler guide, which has no tags	الكائن {_1} عبارة عن طبقة أو دليل مسطرة، وهي عناصر لا تحتوي على وسوم
+@msg	object {_1} is a layer or a ruler guide, which has no tags	الكائن {_1} عبارة عن طبقة أو خط إرشاد مسطرة، وهي عناصر لا تحتوي على وسوم
 @msg	object {_1} is an image changed by Perspective Distort or Free Distort, which this command does not work on	الكائن {_1} عبارة عن صورة تم تعديلها باستخدام "التشويه المنظوري" أو "التشويه الحر"، وهي عمليات لا يدعمها هذا الأمر
 @msg	object {_1} is hidden or locked, or on a locked artboard	الكائن {_1} مخفي أو مقفل، أو موجود ضمن مساحة عمل مقفلةة
 @msg	object {_1} is not a closed path or compound path	الكائن {_1} ليس مساراً مغلقاً ولا مساراً مركباً
@@ -8694,7 +8694,7 @@ swatch	[Registration]	[تسجيل]
 @msg	regular expression too large	التعبير النمطي كبير جداً
 @msg	relativeObject must be a TextRange or a TextFrame	يجب أن يكون relativeObject من نوع TextRange أو TextFrame
 @msg	relativeObject must be text of the same text frame	يجب أن يكون relativeObject نصاً ينتمي إلى نفس إطار النص
-@msg	release a layer or a group	تحرير طبقة أو مجموعة
+@msg	release a layer or a group	إلغاء طبقة أو مجموعة
 @msg	remove: this is not a ScriptUI window or control	remove: هذا العنصر ليس نافذة أو أداة تحكم من نوع ScriptUI
 @msg	replace keeps the replaced object's place and transform: drop template, at and rect	تحتفظ عملية الاستبدال بموقع الكائن الأصلي وتحويلاته؛ لذا يتم تجاهل المعاملات template وat وrect
 @msg	replace: select the one object to replace	replace: يرجى تحديد كائن واحد فقط لاستبداله
@@ -9249,7 +9249,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	تتطلب العناصر الرسومية مساحة قوام تزيد عن {MAX_TEXTURE_PIXELS} ​​بكسل: يرجى تقليل قيمة textureSize (الحالية هي {size})
 @msg	the grommet inset is too large for the banner	مسافة إزاحة الحلقة المعدنية كبيرة جداً بالنسبة للافتة
 @msg	the guide is hidden or locked	الدليل مخفي أو مقفل
-@msg	the guide is on a hidden or locked layer	الدليل موجود على طبقة مخفية أو مقفلة
+@msg	the guide is on a hidden or locked layer	الخط الإرشادي موجود على طبقة مخفية أو مقفلة
 @msg	the header `{cell}` for `{name}` would read back as the variable `{other}`: rename one of them	العنصر `{cell}` (المخصص لـ `{name}`) سيظهر عند القراءة كمتغير يحمل الاسم `{other}`: يرجى إعادة تسمية أحد العنصرين
 @msg	the hem is too deep for the banner	عمق الحافة المطوية كبير جداً بالنسبة للافتة
 @msg	the host class {_1} describes the member {name} twice	الفئة المضيفة {_1} تصف العضو {name} مرتين
@@ -9302,7 +9302,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the layer or group is hidden or locked	الطبقة أو المجموعة مخفية أو مقفلة
 @msg	the layer or group is locked	الطبقة أو المجموعة مقفلة
 @msg	the layer to flatten into is hidden	الطبقة المستهدفة للدمج مخفية
-@msg	the layers hold no art to mask	لا تحتوي الطبقات على أي عناصر رسومية يمكن استخدامها للقناع
+@msg	the layers hold no art to mask	لا تحتوي الطبقات على أي عمل فني يمكن استخدامه للقناع
 @msg	the layout moved	تم تغيير موقع التخطيط
 @msg	the length cannot be redefined	لا يمكن إعادة تعريف الطول
 @msg	the library has a group `{name}` already	تحتوي المكتبة بالفعل على مجموعة تحمل الاسم `{name}`
@@ -10313,7 +10313,7 @@ swatch	[Registration]	[تسجيل]
 @msg	“{name}” is not a word the custom dictionary takes	"{name}" ليست كلمة مقبولة في القاموس المخصص
 @msg	“{name}” lists `{id}` in `commandAllowlist`, which a plug-in may not call	يدرج "{name}" العنصر "`{id}`" ضمن "`commandAllowlist`"، وهو أمر لا يُسمح للملحق باستدعائه
 @msg	“{name}” wasn't granted `{p}`, which its output needs: nothing was changed	لم يحصل "{name}" على الإذن "`{p}`" اللازم لمعالجة مخرجاته؛ ونتيجة لذلك، لم يتم إجراء أي تغييرات
-@msg	“{name}” › {label}: {e}	"{name}" › "{label}": "{e}"
+@msg	“{name}” › {label}: {e}	"{name}" › {label}: {e}
 @msg	“{shown}” opens files but doesn't place them: its manifest doesn't set `place`	يقوم "{shown}" بفتح الملفات دون تحديد موقعها؛ حيث لا يتضمن ملف البيان الخاص به إعدادًا لـ "`place`"
 @msg	“{shown}” opens {_1} files, not `{_2}`	يفتح "{shown}" ملفات من النوع "{_1}"، وليس من النوع "`{_2}`"
 @msg	Trap: more than {_1} pairs of objects lie close enough to trap, or too many objects share a horizontal range; trap fewer objects at a time	فخ الطباعة: أكثر من {_1} زوج من الكائنات متقارب بما يكفي للفخ، أو كائنات كثيرة تتشارك مدى أفقيًا واحدًا؛ افخّ كائنات أقل في المرة
