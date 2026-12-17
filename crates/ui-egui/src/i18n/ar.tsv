@@ -7663,8 +7663,8 @@ swatch	[Registration]	[تسجيل]
 @msg	give the preset a name (1–64 characters)	حدد اسماً للقالب الجاهز (بطول يتراوح بين 1 و64 حرفاً)
 @msg	give the settings to change, e.g. {{"formats": [{{"format": "png", "scale": "2x"}}]}}	حدد الإعدادات المراد تغييرها، على سبيل المثال: {{"formats": [{{"format": "png", "scale": "2x"}}]}}
 @msg	give the style a name	حدد اسماً للنمط
-@msg	give two or more style `names`	توفير نمطين أو أكثر (`names`)
-@msg	give two or more swatches	حدد عينة لونية واحدة أو أكثر
+@msg	give two or more style `names`	حدد اسمين أو أكثر للأنماط (`names`)
+@msg	give two or more swatches	حدد عينتين أو أكثر
 @msg	give x, y, or a handle's length or angle	حدد الإحداثيات x أو y، أو طول المقبض أو زاويته
 @msg	give {{key, value}} or {{values}}	حدد {{key, value}} أو {{values}}
 @msg	global must be true or false	يجب أن تكون القيمة global إما true (صحيح) أو false (خطأ)
@@ -7673,7 +7673,7 @@ swatch	[Registration]	[تسجيل]
 @msg	gradient must be "objects" or "mesh"	يجب أن تكون قيمة التدرج اللوني إما "objects" أو "mesh"
 @msg	grays must be "profile" or "black", not `{g}`	يجب أن تكون قيمة التدرج الرمادي إما "profile" أو "black"، ولا يمكن أن تكون `{g}`
 @msg	grayscale profiles can't be working spaces yet	لا يمكن استخدام ملفات تعريف التدرج الرمادي كمساحات عمل حالياً
-@msg	gridColors must be a preset name or two colours	يجب أن تكون قيمة gridColors اسماً لنمط قالباً جاهزاً أو لونين محددين
+@msg	gridColors must be a preset name or two colours	يجب أن تكون قيمة gridColors اسم قالب جاهز أو لونين محددين
 @msg	gridSize must be small, medium or large	يجب أن تكون قيمة gridSize إما small (صغير) أو medium (متوسط) أو large (كبير)
 @msg	gridlineIntersection must be true or false	يجب أن تكون قيمة gridlineIntersection إما true (صحيح) أو false (خطأ)
 @msg	group must be the id of a Shaper Group	يجب أن تكون قيمة group هي المعرّف الخاص بـ Shaper Group (مجموعة تشكيل)
@@ -7856,14 +7856,14 @@ swatch	[Registration]	[تسجيل]
 @msg	line {line}, column {column}: the graph data file `{path}` for `{var}` gives a graph value longer than {MAX_GRAPH_CSV} bytes	السطر {line}، العمود {column}: ملف بيانات الرسم البياني `{path}` الخاص بـ `{var}` يحتوي على قيمة رسم بياني يتجاوز حجمها {MAX_GRAPH_CSV} بايت
 @msg	line {line}, column {column}: the graph data file `{path}` for `{var}` is a relative path: give `base`, or an absolute path	السطر {line}، العمود {column}: ملف بيانات الرسم البياني `{path}` الخاص بـ `{var}` يمثل مساراً نسبياً؛ وفّر `base` أو مسار مطلق
 @msg	line {line}, column {column}: the graph data file `{path}` for `{var}` is larger than {MAX_GRAPH_DATA_FILE} bytes	السطر {line}، العمود {column}: ملف بيانات الرسم البياني `{path}` الخاص بـ `{var}` أكبر من {MAX_GRAPH_DATA_FILE} بايت
-@msg	line {line}, column {column}: the graph data file `{path}` for `{var}` isn't followed: {r}	line {line}، العمود {column}: ملف بيانات الرسم البياني `{path}` الخاص بـ `{var}` غير متبع: {r}
-@msg	line {line}, column {column}: the graph data file for `{var}` can't be read: {e}	line {line}، العمود {column}: تعذّرت قراءة ملف بيانات الرسم البياني الخاص بـ `{var}`: {e}
-@msg	line {line}, column {column}: the graph data files hold more than {MAX_GRAPH_FILES_TOTAL} bytes in all	line {line}، العمود {column}: يتجاوز إجمالي حجم ملفات بيانات الرسم البياني {MAX_GRAPH_FILES_TOTAL} بايت
-@msg	line {line}: more than {MAX_CSV_COLS} columns	line {line}: أكثر من {MAX_CSV_COLS} عموداً
-@msg	line {line}: unclosed quote	line {line}: علامة اقتباس غير مغلقة
-@msg	line {line}: value for `{var}` is longer than {MAX_GRAPH_CSV} bytes	line {line}: القيمة الخاصة بـ `{var}` تتجاوز {MAX_GRAPH_CSV} بايت
-@msg	line {line}: value for `{var}` must be true or false	line {line}: يجب أن تكون القيمة الخاصة بـ `{var}` إما true (صحيح) أو false (خطأ)
-@msg	line {line}: value for `{var}` must match its variable kind	line {line}: يجب أن تتوافق القيمة الخاصة بـ `{var}` مع نوع المتغير المرتبط بها
+@msg	line {line}, column {column}: the graph data file `{path}` for `{var}` isn't followed: {r}	السطر {line}، العمود {column}: ملف بيانات الرسم البياني `{path}` الخاص بـ `{var}` غير متبع: {r}
+@msg	line {line}, column {column}: the graph data file for `{var}` can't be read: {e}	السطر {line}، العمود {column}: تعذّرت قراءة ملف بيانات الرسم البياني الخاص بـ `{var}`: {e}
+@msg	line {line}, column {column}: the graph data files hold more than {MAX_GRAPH_FILES_TOTAL} bytes in all	السطر {line}، العمود {column}: يتجاوز إجمالي حجم ملفات بيانات الرسم البياني {MAX_GRAPH_FILES_TOTAL} بايت
+@msg	line {line}: more than {MAX_CSV_COLS} columns	السطر {line}: أكثر من {MAX_CSV_COLS} عموداً
+@msg	line {line}: unclosed quote	السطر {line}: علامة اقتباس غير مغلقة
+@msg	line {line}: value for `{var}` is longer than {MAX_GRAPH_CSV} bytes	السطر {line}: القيمة الخاصة بـ `{var}` تتجاوز {MAX_GRAPH_CSV} بايت
+@msg	line {line}: value for `{var}` must be true or false	السطر {line}: يجب أن تكون القيمة الخاصة بـ `{var}` إما true (صحيح) أو false (خطأ)
+@msg	line {line}: value for `{var}` must match its variable kind	السطر {line}: يجب أن تتوافق القيمة الخاصة بـ `{var}` مع نوع المتغير المرتبط بها
 @msg	lineEndings `{other}`: lf or crlf	lineEndings `{other}`: يجب أن تكون lf أو crlf
 @msg	linkPages can't be used with textAs: outlines: linked pages show the file's own type	linkPages لا يمكن استخدامها مع textAs: outlines؛ حيث تعرض الصفحات المرتبطة النوع الأصلي للملف
 @msg	linkPages can't open a file with a password: linked pages are read again without it	linkPages لا يمكنها فتح ملف محمي بكلمة مرور؛ ستتم قراءة الصفحات المرتبطة مجددًا دون كلمة المرور
@@ -7881,7 +7881,7 @@ swatch	[Registration]	[تسجيل]
 @msg	manifest: {e}	الملف manifest: {e}
 @msg	margin: a {m} pt margin leaves no imageable area on the paper	margin: هامش بحجم {m} نقطة لا يترك أي مساحة قابلة للطباعة على الورقة
 @msg	mask art ends outside a mask dictionary	ينتهي عنصر القناع خارج قاموس القناع
-@msg	match applies only with scope {scopes}	match لا تنطبق إلا ضمن النطاق {scopes}
+@msg	match applies only with scope {scopes}	تُطبَّق match فقط ضمن النطاق {scopes}
 @msg	match must be a paint as the document stores it	يجب أن تكون match عنصر رسم كما يخزنه المستند
 @msg	matrix must be finite and invertible, depth finite	يجب أن تكون المصفوفة محدودة وقابلة للعكس، وذات عمق محدود
 @msg	member is for order front, forward, backward or back	يُستخدم العنصر لتحديد الترتيب: front (أمامي)، forward (إلى الأمام)، backward (إلى الخلف)، أو back (خلفي)
