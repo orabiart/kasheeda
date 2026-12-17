@@ -245,8 +245,8 @@
 	Circle	دائرة
 	Clean Up…	تنظيف…
 	Clear	مسح
-	Clear Guides	مسح الخطوط الإرشادية
-	Clear Recent Files	مسح الملفات الأخيرة
+	Clear Guides	امسح الخطوط الإرشادية
+	Clear Recent Files	امسح الملفات الأخيرة
 	Clip to Artboard	قص على مساحة العمل
 	Clipping Mask	قناع القص
 	Clipping Masks	أقنعة القص
@@ -371,7 +371,7 @@
 	Invert Colors	عكس الألوان
 	Join Our Discord	انضم إلى ديسكورد
 	Keyboard Shortcuts…	اختصارات لوحة المفاتيح…
-	Kinsoku Shori Settings…	إعدادات kinsoku shori…
+	Kinsoku Shori Settings…	إعدادات Kinsoku Shori…
 	Learn	تعلّم
 	Legacy Macintosh RGB (Gamma 1.8)	RGB ماكنتوش القديم (جاما 1.8)
 	Link Block Series	سلسلة الكتل المرتبطة
@@ -450,7 +450,7 @@
 	Remove Anchor Points	أزل العقد
 	Remove Threading	أزل التسلسل
 	Repeat	تكرار
-	Replace Spine	استبدال المحور
+	Replace Spine	استبدل المحور
 	Reselect	إعادة التحديد
 	Reset Bounding Box	إعادة ضبط إطار التحديد
 	Reset Rotate View	إعادة ضبط تدوير العرض
@@ -492,7 +492,7 @@
 	Show Transparency Grid	أظهر شبكة الشفافية
 	Show Video Rulers	أظهر مساطر الفيديو
 	Show in Folder	أظهر في المجلد
-	Simplify…	تبسيط…
+	Simplify…	بسّط…
 	Slice	شريحة
 	Slice Options…	خيارات الشريحة…
 	Slices	الشرائح
@@ -576,7 +576,7 @@
 	Arrange: Bring to Front	ترتيب: إحضار إلى الأمام
 	Blend Options	خيارات الدمج التدريجي
 	Exclude	استبعاد
-	Image Tracing	تتبع الصورة
+	Image Tracing	التتبع
 	Intersect	تقاطع
 	Isolate Group	عزل المجموعة
 	Make Clipping Mask	إنشاء قناع القص
@@ -594,7 +594,7 @@
 	Recolor	إعادة تلوين
 	Remove Background	أزل الخلفية
 	Repeat Options	خيارات التكرار
-	Simplify	تبسيط
+	Simplify	بسّط
 	Unite	توحيد
 	Collect in New Layer	تجميع في طبقة جديدة
 	Create New Layer	إنشاء طبقة جديدة
@@ -652,20 +652,20 @@
 	No Group	بدون مجموعة
 	No items in this library match “{query}”.	لا توجد عناصر في هذه المكتبة تطابق «{query}».
 	No library is open	لا توجد مكتبة مفتوحة
-	No results	لا نتائج
+	No results	لا توجد نتائج
 	Paragraph Styles	أنماط الفقرة
 	Patterns	الأنماط
 	Place	وضع
-	Rename Group…	إعادة تسمية المجموعة…
+	Rename Group…	أعد تسمية المجموعة…
 	Rename…	إعادة تسمية…
 	Show List View	عرض القائمة
 	Show Thumbnail View	عرض المصغرات
 	There is no window to show the dialog in	لا توجد نافذة لعرض الحوار فيها
 	This library is empty	هذه المكتبة فارغة
-	Add New Effect	أضف تأثير جديد
+	Add New Effect	أضف تأثيراً جديداً
 	Add New Fill	أضف تعبئة جديدة
 	Add New Stroke	أضف حدود جديدة
-	Clear Appearance	مسح المظهر
+	Clear Appearance	امسح المظهر
 	Click to choose a swatch, Shift-click to mix a colour	اضغط لاختيار عينة، وShift+اضغط للمزج
 	Click to edit	اضغط للتحرير
 	Corners	الزوايا
@@ -693,12 +693,12 @@
 	Hide Thumbnail	أخفِ المصغرة
 	Mixed	مختلط
 	Mixed Appearances	مظاهر مختلطة
-	No options	لا خيارات
+	No options	لا توجد خيارات
 	Opacity:	العتامة:
 	Opacity: {value}	العتامة: {value}
 	Redefine Graphic Style	إعادة تعريف النمط الرسومي
 	Redefine Graphic Style “{name}”	إعادة تعريف النمط الرسومي «{name}»
-	Reduce to Basic Appearance	الاختزال إلى المظهر الأساسي
+	Reduce to Basic Appearance	اختزل إلى المظهر الأساسي
 	Remove Item	أزل العنصر
 	Show Effect	أظهر التأثير
 	Show Fill	أظهر التعبئة
@@ -720,7 +720,7 @@
 	Start arrowhead	رأس السهم الابتدائي
 	Stroke Options	خيارات الحد
 	Stroke options	خيارات الحد
-	Swap start and end arrowheads	تبديل رأسَي السهم
+	Swap start and end arrowheads	بدّل رأسَي السهم
 	The stroke's brush keeps its own size, so a width profile does not change it. Remove the brush to use a profile.	فرشاة الحد تحتفظ بحجمها، فملف العرض لا يغيّره. أزل الفرشاة لاستخدام ملف عرض.
 	Variable Width Profile	ملف عرض متغير السماكة
 	Weight	السُمك
@@ -1564,7 +1564,7 @@
 	Open a document to see its graphic styles.	افتح مستندًا لعرض أنماط رسمه.
 	Select styled art and click New Graphic Style.	حدد عملًا منسقًا وانقر «نمط رسم جديد».
 	{percent}% opacity	عتامة {percent}%
-	Clear History	مسح السجل
+	Clear History	امسح السجل
 	Create New Document from Current State	أنشئ مستندًا جديدًا من الحالة الحالية
 	History Options…	خيارات السجل…
 	New Document from State	مستند جديد من الحالة
@@ -5338,9 +5338,9 @@ swatch	[Registration]	[تسجيل]
 	Release Text Wrap	إلغاء التفاف النص
 	Release Threaded Text	إلغاء النص المسلّك
 	Remove Effects	أزل التأثيرات
-	Rename Design	إعادة تسمية التصميم
-	Rename Style	إعادة تسمية النمط
-	Rename View	إعادة تسمية العرض
+	Rename Design	أعد تسمية التصميم
+	Rename Style	أعد تسمية النمط
+	Rename View	أعد تسمية العرض
 	Reorder Appearance	إعادة ترتيب المظهر
 	Reorder Artboards	إعادة ترتيب مساحات العمل
 	Reset Fold Angle	تصفير زاوية الطي
