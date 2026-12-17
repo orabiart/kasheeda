@@ -953,6 +953,15 @@ fn check(ctx: &Context, moment: &Moment, id: Id, made: &[Call], mut ask: impl Fn
     // changed. An input that changed since (a shared column a later row widened in the measuring run's sweep) is not a
     // change of this component: the input's own records and reports are checked where they are made.
     let mut changed = String::new();
+    if !transcript.leaves.contains_key(&id) {
+        let want = format!("{id:?}");
+        let near = want.len().saturating_sub(48);
+        let cut = (0..=near.min(want.len())).rev().find(|at| want.is_char_boundary(*at)).unwrap_or(0);
+        let prefix = &want[..cut];
+        let siblings: Vec<String> =
+            transcript.leaves.keys().map(|k| format!("{k:?}")).filter(|k| k.len() > near && k.starts_with(prefix)).take(6).collect();
+        changed = format!("the transcript holds no leaf for it; its nearest leaves are {siblings:?}");
+    }
     let same = transcript.leaves.get(&id).is_some_and(|leaf| {
         leaf.calls.iter().enumerate().all(|(at, call)| {
             let made = made.iter().find(|made| call.inputs.is_empty() && made.proposal == call.proposal && made.room == call.room);
