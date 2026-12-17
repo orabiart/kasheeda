@@ -2125,7 +2125,7 @@
 	Length	الطول
 	Mode	الوضع
 	Open a document to edit its anchor points.	افتح مستندًا لتحرير نقاط مراسيه.
-	Points per segment	النقاط لكل قطعة
+	Points per segment	النقاط لكل مقطع
 	Snap Tolerance	تفاوت الالتصاق
 	Snap When Smart Guides Are Off	التصق حتى مع إيقاف الخطوط الإرشادية الذكية
 	Tolerance	التفاوت
@@ -2163,7 +2163,7 @@
 	Curved	منحنٍ
 	Make Corner	اجعله ركنًا
 	Make Smooth	اجعله ناعمًا
-	Next Segment	القطعة التالية
+	Next Segment	المقطع التالي
 	Open a document to draw with the Smart Pen.	افتح مستندًا للرسم بالقلم الذكي.
 	Remove Points, Keep Shape	أزل النقاط واحتفظ بالشكل
 	Retract Handles	اسحب المقابض للداخل
@@ -2398,7 +2398,7 @@
 	Fill Line	املأ الخط
 	Length X-Axis:	الطول على المحور X:
 	Length Y-Axis:	الطول على المحور Y:
-	Line Segment Tool Options	خيارات أداة القطعة المستقيمة
+	Line Segment Tool Options	خيارات أداة مقطع الخط
 	Open a document before drawing a shape	افتح مستندًا قبل رسم شكل
 	Polar Grid	شبكة قطبية
 	Polar Grid Tool Options	خيارات أداة الشبكة القطبية
@@ -4388,8 +4388,8 @@ anchor	Points:	النقاط:
 	Line Cut	قص الخط
 	Line Cut Tool	أداة قص الخط
 	Line Graph Tool	أداة رسم بياني خطي
-	Line Segment	قطعة مستقيمة
-	Line Segment Tool	أداة القطعة المستقيمة
+	Line Segment	مقطع خط
+	Line Segment Tool	أداة مقطع الخط
 	Linux Display Server	خادم عرض Linux
 	Liquify	إسالة
 	List Data Sets	اعرض مجموعات البيانات
@@ -4970,7 +4970,7 @@ anchor	Points:	النقاط:
 	Show Tool Tips	اعرض تلميحات الأدوات
 	Show Toolbar	اعرض شريط الأدوات
 	Show Tutorial	اعرض الدرس
-	Show handles when multiple anchors are selected	اعرض المقابض عند تحديد عدة مراسي
+	Show handles when multiple anchors are selected	اعرض المقابض عند تحديد عدة عقد
 	Show samples on white	اعرض العينات على أبيض
 	Simple	بسيط
 	Simplify Anchors…	بسّط المراسي…
@@ -5551,7 +5551,7 @@ swatch	[Registration]	[تسجيل]
 @msg	File.seek: the position must be a finite number	File.seek: يجب أن يكون الموضع عدداً محدداً
 @msg	File: the host gave no path	File: لم يقم المضيف بتوفير مسار
 @msg	Fill Area: no enclosed area under the pointer	تعبئة المنطقة: لا توجد منطقة مغلقة تحت المؤشر
-@msg	First measured segment no longer exists	الجزء المقاس الأول لم يعد موجوداً
+@msg	First measured segment no longer exists	المقطع المقاس الأول لم يعد موجوداً
 @msg	Flatten Transparency: select objects to flatten	تسوية الشفافية: حدد العناصر المراد تسويتها
 @msg	Flatten Transparency: {e}	تسوية الشفافية: {e}
 @msg	Function.prototype.toString was called on a value that is not a function	تم استدعاء Function.prototype.toString على قيمة ليست دالة
@@ -5604,7 +5604,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Map Art maps symbols onto Extrude & Bevel (Classic) and Revolve (Classic)	ميزة "تعيين العمل الفني" تقوم بتعيين الرموز على الأشكال الناتجة عن "البثق والشطب" أو "التدوير"
 @msg	Measured anchor no longer exists	العقدة المقاسة لم تعد موجودة
 @msg	Measured path no longer exists	المسار المقاس لم يعد موجوداً
-@msg	Measured segment no longer exists	القطعة المقاسة لم تعد موجودة
+@msg	Measured segment no longer exists	المقطع المقاسة لم تعد موجودة
 @msg	Multichannel PSD files can't be read: save it in RGB, CMYK or Grayscale mode	لا يمكن قراءة ملفات PSD متعددة القنوات: احفظ الملف بنمط RGB أو CMYK أو التدرج الرمادي
 @msg	Namespace.prototype.toString needs a Namespace	تتطلب الدالة Namespace.prototype.toString وجود Namespace (نطاق اسم)
 @msg	New Document profiles need the preferences folder, which this run doesn't have	تتطلب ملفات تعريف المستندات الجديدة وجود مجلد التفضيلات، وهو غير متاح في هذه الجلسة
@@ -5783,7 +5783,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Script folder has more than 2,048 entries	مجلد البرامج النصية يحتوي على أكثر من 2048 مدخلاً
 @msg	Script folder mask takes too many steps to match	يتطلب قناع مجلد البرنامج النصي خطوات كثيرة جداً للمطابقة
 @msg	Script has 256 files open	البرنامج النصي لديه 256 ملفاً مفتوحاً
-@msg	Second measured segment no longer exists	الجزء المقاس الثاني لم يعد موجوداً
+@msg	Second measured segment no longer exists	المقطع المقاس الثاني لم يعد موجوداً
 @msg	Select a dimension first	حدد بُعد أولاً
 @msg	Select dimensions to update	حدد الأبعاد المراد تحديثها
 @msg	Select horizontal point or area type whose text fits	حدد نوع النقطة الأفقية أو المنطقة التي يتناسب معها النص
@@ -8912,7 +8912,7 @@ swatch	[Registration]	[تسجيل]
 @msg	span: "selection" places the gradient itself: leave out `start` and `end` (they already place it in document coordinates)	في حالة span: "selection"، يتم وضع التدرج اللوني نفسه؛ لذا يجب استبعاد `start` و `end` (تم وضعها بالفعل ضمن إحداثيات المستند)
 @msg	speed must be accelerated, step or pause	يجب أن تكون السرعة من نوع تسارعي أو خطوي أو مؤقت
 @msg	split must be a number from 0 to 1	يجب أن تكون قيمة التقسيم رقماً يتراوح بين 0 و1
-@msg	spot, mode and group apply to solid colours only	تنطبق خصائص "النقطة" و"النمط" و"المجموعة" على الألوان المصمتة فقط
+@msg	spot, mode and group apply to solid colours only	تنطبق خصائص اللون الموضعي و"النمط" و"المجموعة" على الألوان المصمتة فقط
 @msg	start	البدء
 @msg	status `{s}`: linked, embedded, missing or modified	الحالة `{s}`: مرتبطة، أو مضمنة، أو مفقودة، أو معدلة
 @msg	step	الخطوة
@@ -9202,7 +9202,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the export returned unreadable data	أعادت عملية التصدير بيانات غير قابلة للقراءة
 @msg	the export wrote no file	لم يتم إنشاء أي ملف أثناء عملية التصدير
 @msg	the file has no version Kasheeda reads	إصدار الملف غير مدعوم من قِبل برنامج كشيدة
-@msg	the file has {count} slices, more than the {MAX_SLICES} read	يحتوي الملف على {count} من الأجزاء، وهو عدد أكبر من {MAX_SLICES} الذي تمت قراءته
+@msg	the file has {count} slices, more than the {MAX_SLICES} read	يحتوي الملف على {count} شريحة، وهو عدد أكبر من {MAX_SLICES} الذي تمت قراءته
 @msg	the file holds more than {COMPOSITE_FONTS_MAX} composite fonts	يحتوي الملف على أكثر من {COMPOSITE_FONTS_MAX} من الخطوط المركبة
 @msg	the file holds no `variableSets` element	الملف لا يحتوي على عنصر `variableSets`
 @msg	the file holds no composite fonts	الملف لا يحتوي على أي خطوط مركبة
@@ -9220,15 +9220,15 @@ swatch	[Registration]	[تسجيل]
 @msg	the file is not an XMP metadata template	الملف ليس قالب بيانات وصفية بتنسيق XMP
 @msg	the file is too large	حجم الملف كبير جداً
 @msg	the file is version {n}, made by a newer Kasheeda	الملف من الإصدار {n}، وقد أُنشئ بواسطة إصدار أحدث من برنامج كشيدة
-@msg	the file isn't valid SVG: {e}	الملف ليس ملف SVG صالحاً: {e}
+@msg	the file isn't valid SVG: {e}	الملف ليس SVG صالحًا: {e}
 @msg	the file names no device to simulate	الملف لا يحدد جهازاً لمحاكاته
 @msg	the file names no plate	الملف لا يحدد لوحًا
-@msg	the file names no rendering intent	الملف لا يحدد نمط عرض
+@msg	the file names no rendering intent	الملف لا يحدد نية العرض
 @msg	the file stopped being read (please report this bug)	توقفت عملية قراءة الملف (أبلغ عن هذا الخطأ البرمجي)
 @msg	the file was saved by a newer version of Kasheeda (version {v})	تم حفظ الملف بواسطة إصدار أحدث من برنامج كشيدة (الإصدار {v})
 @msg	the file was updated or encrypted already	الملف محدث بالفعل أو مشفر
 @msg	the file would be larger than {_1} MiB: export fewer with `names`	سيتجاوز حجم الملف {_1} ميبي بايت؛ قلّل عدد العناصر المصدرة باستخدام `names`
-@msg	the file's preview header points outside the file	لم يُرجع المولد أي كائنات
+@msg	the file's preview header points outside the file	تشير ترويسة المعاينة في الملف إلى موضع خارج الملف
 @msg	the file's version {v} is newer than this version of Kasheeda reads ({TRACE_PRESET_VERSION})	إصدار الملف {v} أحدث مما يمكن لهذا الإصدار من برنامج كشيدة قراءته ({TRACE_PRESET_VERSION})
 @msg	the file's {added} new presets would make more than {TRACE_PRESET_MAX_COUNT} saved tracing presets: delete some first	إضافة القوالب الجاهزة الجديدة ({added}) ستؤدي إلى تجاوز الحد الأقصى للقوالب الجاهزة المحفوظة ({TRACE_PRESET_MAX_COUNT})؛ احذف بعضها
 @msg	the files come to more than 1 GB: add fewer at a time	يتجاوز حجم الملفات 1 جيجابايت: أضف عدداً أقل من الملفات في المرة الواحدة
@@ -9250,7 +9250,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the grommet inset is too large for the banner	مسافة إزاحة الحلقة المعدنية كبيرة جداً بالنسبة للافتة
 @msg	the guide is hidden or locked	خط الإرشاد مخفي أو مقفل
 @msg	the guide is on a hidden or locked layer	الخط الإرشادي موجود على طبقة مخفية أو مقفلة
-@msg	the header `{cell}` for `{name}` would read back as the variable `{other}`: rename one of them	العنصر `{cell}` (المخصص لـ `{name}`) سيظهر عند القراءة كمتغير يحمل الاسم `{other}`: أعد تسمية أحد العنصرين
+@msg	the header `{cell}` for `{name}` would read back as the variable `{other}`: rename one of them	الترويسة `{cell}` الخاصة بـ `{name}` ستُقرأ كمتغير يحمل الاسم `{other}`: أعد تسمية أحدهما
 @msg	the hem is too deep for the banner	عمق الحافة المطوية كبير جداً بالنسبة للافتة
 @msg	the host class {_1} describes the member {name} twice	الفئة المضيفة {_1} تصف العضو {name} مرتين
 @msg	the host class {_1} describes {name}, which is not one of its members	الفئة المضيفة {_1} تصف العنصر {name}، وهو ليس جزءاً منها الأعضاء
@@ -9258,7 +9258,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the host class {_1} names a member constructor, which is the name of its constructor	تُسمّي الفئة المضيفة {_1} عضواً باسم "مُنشئ"، وهو في الوقت ذاته اسم المُنشئ الخاص بها
 @msg	the host class {_1} names the member {name} twice	تُسمّي الفئة المضيفة {_1} العضو {name} مرتين
 @msg	the host class {p} is not defined	الفئة المضيفة {p} غير مُعرَّفة
-@msg	the image `{path}` isn't followed: {r}	الصورة `{path}` غير متبوعة بـ: {r}
+@msg	the image `{path}` isn't followed: {r}	لم يتم اتباع الصورة `{path}`: {r}
 @msg	the image can't be read as a texture	لا يمكن قراءة الصورة كنسيج
 @msg	the image has no area to transform	الصورة لا تحتوي على مساحة قابلة للتحويل
 @msg	the image has no embedded pixels	الصورة لا تحتوي على بكسلات مُضمَّنة
@@ -9291,8 +9291,8 @@ swatch	[Registration]	[تسجيل]
 @msg	the iterator is not an object	المُكرِّر ليس كائناً
 @msg	the iterator result is not an object	نتيجة المُكرِّر ليست كائناً
 @msg	the iterator's return gave something that is not an object	أرجع المُكرِّر قيمة ليست كائناً
-@msg	the iterator's return is not a function	قيمة الإرجاع الخاصة بالمكرر ليست دالة
-@msg	the iterator's {name} is not a function	العنصر {name} الخاص بالمكرر ليس دالة
+@msg	the iterator's return is not a function	قيمة الإرجاع الخاصة بالمُكرِّر ليست دالة
+@msg	the iterator's {name} is not a function	العنصر {name} الخاص بالمُكرِّر ليس دالة
 @msg	the job would print more than {MAX_PAGES} pages	ستؤدي المهمة إلى طباعة أكثر من {MAX_PAGES} صفحة
 @msg	the job would print more than {_1} pages	ستؤدي المهمة إلى طباعة أكثر من {_1} صفحة
 @msg	the key store can't read or keep the key	لا يمكن لمخزن المفاتيح قراءة المفتاح أو الاحتفاظ به
@@ -9301,7 +9301,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the layer has no objects to clip by	لا تحتوي الطبقة على كائنات يمكن استخدامها للقص
 @msg	the layer or group is hidden or locked	الطبقة أو المجموعة مخفية أو مقفلة
 @msg	the layer or group is locked	الطبقة أو المجموعة مقفلة
-@msg	the layer to flatten into is hidden	الطبقة المستهدفة للدمج مخفية
+@msg	the layer to flatten into is hidden	الطبقة المستهدفة للتسوية مخفية
 @msg	the layers hold no art to mask	لا تحتوي الطبقات على أي عمل فني يمكن استخدامه للقناع
 @msg	the layout moved	تم تغيير موقع التخطيط
 @msg	the length cannot be redefined	لا يمكن إعادة تعريف الطول
@@ -9320,7 +9320,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the list {_1} has no item {k}	القائمة {_1} لا تحتوي على العنصر {k}
 @msg	the main script engine is new for each run and is never kept, so it cannot be dropped	محرك النصوص البرمجية الرئيسي جديد في كل تشغيل ولا يتم الاحتفاظ به، لذا لا يمكن حذفه
 @msg	the manifest in the `{MANIFEST_SECTION}` custom section must give `abi` as {ABI_VERSION}, the ABI version this host implements	يجب أن يحدد ملف البيان في القسم المخصص `{MANIFEST_SECTION}` القيمة `abi` كـ {ABI_VERSION}، وهو إصدار واجهة التطبيق الثنائية الذي يدعمه هذا المضيف
-@msg	the margin leaves no room on the sheet	الهوامش لا تترك مساحة كافية على الورقة
+@msg	the margin leaves no room on the sheet	الهامش لا يترك مساحة كافية على الورقة
 @msg	the mask would hide every pixel	القناع سيؤدي إلى إخفاء كل بكسل
 @msg	the matrix gives the image no area	المصفوفة لا تمنح الصورة أي مساحة
 @msg	the matrix has a value too large for a number	تحتوي المصفوفة على قيمة أكبر من أن تُعامل كرقم
@@ -9335,7 +9335,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the module imports `env.{name}` with another type than the host's: it is {signature}	تستورد الوحدة البرمجية `env.{name}` بنوع يختلف عن النوع الذي يوفره المضيف؛ النوع الحالي هو {signature}
 @msg	the module imports `env.{name}`, which a plug-in may use only at plug-in API level {PROGRESS_API} (`api` {PROGRESS_API}) and with the permission `{permission}`	تستورد الوحدة البرمجية `env.{name}`، وهو عنصر لا يمكن للمكون الإضافي استخدامه إلا عند مستوى واجهة برمجة تطبيقات المكون الإضافي {PROGRESS_API} (`api` {PROGRESS_API}) وبوجود الصلاحية `{permission}`
 @msg	the module imports `{from}.{name}`, which the host doesn't offer: a plug-in may import only the `env.vc_*` functions that docs/plugins.md lists (plug-in API level 2), and no WASI, files or network	تستورد الوحدة البرمجية `{from}.{name}`، وهو عنصر لا يوفره المضيف؛ لا يُسمح للمكون الإضافي باستيراد سوى الدوال `env.vc_*` التي تسردها docs/plugins.md (مستوى واجهة برمجة تطبيقات المكونات الإضافية 2)، ولا يدعم WASI أو الملفات أو الشبكة
-@msg	the module lists `events`, so it must export `vc_event` with the type (param i32 i32) (result i32)	يسرد الوحدة البرمجية `events`، لذا يجب أن تُصدِّر `vc_event` بالنمط
+@msg	the module lists `events`, so it must export `vc_event` with the type (param i32 i32) (result i32)	تسرد الوحدة البرمجية `events`، لذا يجب أن تُصدِّر `vc_event` بالنمط
 @msg	the module must export `{name}` with the type {signature}	يجب أن تُصدِّر الوحدة البرمجية `{name}` بالنمط {signature}
 @msg	the module must export its linear memory as `memory`	يجب أن تُصدِّر الوحدة البرمجية ذاكرتها الخطية باسم `memory`
 @msg	the module reacts to no events	لا تستجيب الوحدة البرمجية لأي أحداث
@@ -9379,7 +9379,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the package came back damaged	وصلت الحزمة تالفة
 @msg	the page has no area	الصفحة لا تحتوي على مساحة
 @msg	the page's type in an unread object's box isn't in its page art	نوع الصفحة في مربع كائن غير مقروء لا يتطابق مع محتوى الصفحة الفني
-@msg	the paint is not a freeform gradient (apply one with paint.editGradient {{kind: "freeform"}})	التعبئة ليست تدرجاً حر الشكل (يمكن إضافة تدرج باستخدام paint.editGradient {{kind: "freeform"}})
+@msg	the paint is not a freeform gradient (apply one with paint.editGradient {{kind: "freeform"}})	التلوين ليس تدرجًا حرًا (طبّقه باستخدام paint.editGradient {{kind: "freeform"}})
 @msg	the panels are not hidden	اللوحات ليست مخفية
 @msg	the parameters are larger than the {MAX_PARAMS_BYTES} bytes a generated art object keeps	المعلمات تتجاوز حجم البايتات المسموح به ({MAX_PARAMS_BYTES}) للكائن الفني المُنشأ
 @msg	the parameters or body do not form one function	المعلمات أو المتن لا تشكل دالة واحدة
@@ -9388,11 +9388,11 @@ swatch	[Registration]	[تسجيل]
 @msg	the pasted SVG filter {name} draws differently from the document's filter of that name, and no free name fits it	مرشح SVG المنسوخ {name} يظهر بشكل مختلف عن المرشح الموجود في المستند والذي يحمل الاسم نفسه، ولا يوجد اسم متاح يمكن استخدامه له
 @msg	the path can't be extended	لا يمكن تمديد المسار
 @msg	the path can't be inside one of the objects to attach	لا يمكن أن يكون المسار داخل أحد الكائنات المراد إرفاقها
-@msg	the path has a corner there, so it has no single curvature	يوجد زاوية في المسار عند تلك النقطة، لذا فهو يفتقر إلى انحناء موحد
+@msg	the path has a corner there, so it has no single curvature	توجد زاوية في المسار عند تلك النقطة، لذا فهو يفتقر إلى انحناء موحد
 @msg	the path has a cusp there, so it has no single curvature	يوجد رأس حاد في المسار عند تلك النقطة، لذا فهو يفتقر إلى انحناء موحد
 @msg	the path has no anchor points	المسار لا يحتوي على عقد
 @msg	the path has no open subpath	المسار لا يحتوي على مسارات فرعية مفتوحة
-@msg	the path has no segments to measure	المسار لا يحتوي على أجزاء يمكن قياسها
+@msg	the path has no segments to measure	المسار لا يحتوي على مقاطع يمكن قياسها
 @msg	the path has no {key} to overprint	المسار لا يحتوي على {key} يمكن تعيينه أوفربرنت
 @msg	the path is empty	المسار فارغ
 @msg	the path is hidden or locked, or cannot be selected here	المسار مخفي أو مقفل، أو لا يمكن تحديده في هذا السياق
@@ -9410,7 +9410,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the picked object is not found	الكائن المختار غير موجود
 @msg	the picture has no objects	الصورة لا تحتوي على أي كائنات
 @msg	the pixel buffer doesn't match the image size	لا يتطابق مخزن البكسلات مع حجم الصورة
-@msg	the place cursor that asked for these import options is no longer loaded	مؤشر الإدراج الذي طلب خيارات الاستيراد هذه لم يعد محملاً
+@msg	the place cursor that asked for these import options is no longer loaded	مؤشر الوضع الذي طلب خيارات الاستيراد هذه لم يعد محمّلًا
 @msg	the plates can't be kept	لا يمكن الاحتفاظ بالألواح
 @msg	the plug-in store can't be locked	لا يمكن تأمين مخزن الإضافات البرمجية
 @msg	the plug-in's grant can't be removed from the plug-in store	لا يمكن إزالة صلاحية الإضافة البرمجية من مخزن الإضافات
@@ -9429,7 +9429,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the prompt's text is longer than {MAX_PROMPT_BYTES} bytes	نص المطالبة يتجاوز طوله {MAX_PROMPT_BYTES} بايت
 @msg	the property cannot be redefined	لا يمكن إعادة تعريف الخاصية
 @msg	the prototype of the class's superclass is not an object or null	نموذج الفئة الأصل ليس كائناً ولا قيمة فارغة
-@msg	the proxy did not set it	لم يقم الوكيل بتعيين القيمة
+@msg	the proxy did not set it	لم يعيّن الوكيل القيمة
 @msg	the proxy handler's {name} is not a function	عنصر {name} الخاص بمعالج الوكيل هو ليس دالة
 @msg	the proxy has been revoked	تم إلغاء الوكيل
 @msg	the proxy's defineProperty trap returned false	أرجعت دالة الاعتراض defineProperty الخاصة بالوكيل قيمة false
@@ -9456,11 +9456,11 @@ swatch	[Registration]	[تسجيل]
 @msg	the script is too large to run	حجم البرنامج النصي كبير جداً بحيث لا يمكن تشغيله
 @msg	the script made more host calls than one run may make	أجرى البرنامج النصي عدداً من الاستدعاءات للنظام المضيف يتجاوز الحد المسموح به في دورة تشغيل واحدة
 @msg	the script opened more file data than one run may open (32 MiB)	فتح البرنامج النصي بيانات ملفات تتجاوز الحد المسموح به في دورة تشغيل واحدة (32 ميجابايت)
-@msg	the script passed more data to and from commands than one run may pass	الـ قام البرنامج النصي بتبادل كمية من البيانات مع الأوامر تتجاوز الحد المسموح به في عملية تشغيل واحدة
+@msg	the script passed more data to and from commands than one run may pass	قام البرنامج النصي بتبادل كمية من البيانات مع الأوامر تتجاوز الحد المسموح به في عملية تشغيل واحدة
 @msg	the script wrote more file data than one run may write (32 MiB)	كتب البرنامج النصي كمية من بيانات الملفات تتجاوز الحد المسموح به في عملية تشغيل واحدة (32 ميجابايت)
 @msg	the script's run is no longer available	لم تعد عملية تشغيل البرنامج النصي متاحة
 @msg	the search couldn't start: try again in a moment	تعذّر بدء البحث: حاول مجددًا بعد قليل
-@msg	the segment can't be bent that far	لا يمكن ثني القطعة إلى هذا الحد
+@msg	the segment can't be bent that far	لا يمكن ثني المقطع إلى هذا الحد
 @msg	the selected art has no width	العمل الفني المختار ليس له عرض
 @msg	the selected art is nested more than {MAX_DEPTH} levels deep	العمل الفني المختار متداخل بعمق يتجاوز الحد المسموح به ({MAX_DEPTH})
 @msg	the selected art is too large to measure	العمل الفني المختار كبير جدًا بحيث يتعذّر قياسه
@@ -9470,7 +9470,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the selected stroke's profile is already listed as {_1}	ملف تعريف الحد المحدد مدرج بالفعل تحت الاسم {_1}
 @msg	the selection does not fit the sheet	العناصر المحددة لا تتناسب مع مساحة الورقة
 @msg	the selection draws nothing	العناصر المحددة لا تشكل أي رسم
-@msg	the selection has more than {MAX_LISTED} objects	تحتوي التحديدات على أكثر من {MAX_LISTED} كائناً
+@msg	the selection has more than {MAX_LISTED} objects	يحتوي التحديد على أكثر من {MAX_LISTED} كائنًا
 @msg	the selection has no URL (or they differ)	العناصر المحددة لا تحتوي على رابط URL (أو أن الروابط مختلفة)
 @msg	the selection has no area	العناصر المحددة ليس لها مساحة
 @msg	the selection has no area to repeat	العناصر المحددة لا تحتوي على مساحة قابلة للتكرار
@@ -9506,7 +9506,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the source object has no width	الكائن المصدر يفتقر إلى خاصية العرض
 @msg	the source object has no width or no height	الكائن المصدر يفتقر إلى خاصية العرض أو الارتفاع
 @msg	the spacing makes more than {MAX_GROMMETS} grommets	تؤدي المسافات المحددة إلى إنشاء عدد يتجاوز {MAX_GROMMETS} من الحلقات
-@msg	the spine has no segments	المسار الرئيسي لا يحتوي على أي أجزاء
+@msg	the spine has no segments	المحور لا يحتوي على أي مقاطع
 @msg	the spot colour couldn't be added	تعذّرت إضافة اللون الموضعي
 @msg	the startup preset's name is too long	اسم القالب الجاهز عند بدء التشغيل طويل جداً
 @msg	the stroke has no weight	الحد ليس له سُمك
@@ -9519,7 +9519,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the swatch exchange file holds more than {ASE_MAX_ENTRIES} colors and groups	يحتوي ملف تبادل العينات على عدد يتجاوز {ASE_MAX_ENTRIES} الألوان والمجموعات
 @msg	the swatch exchange file is cut short	ملف تبادل العينات غير مكتمل
 @msg	the symbols are nested too deeply to expand their instances	الرموز متداخلة بعمق كبير يمنع توسيع نسخها
-@msg	the tab stops were not set	لم يتم ضبط نقاط التوقف
+@msg	the tab stops were not set	لم يتم ضبط مواضع الجدولة
 @msg	the tag was not added	لم تتم إضافة الوسم
 @msg	the target layer is locked or hidden	الطبقة المستهدفة مقفلة أو مخفية
 @msg	the template name can't be empty	لا يمكن ترك اسم القالب فارغاً
@@ -9533,7 +9533,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the text of type given as `truncated` can't be changed	لا يمكن تغيير النص من النوع `truncated`
 @msg	the text's transform cannot be measured	تعذّر قياس تحويلات النص
 @msg	the texture's opacity could not be drawn	تعذّر رسم عتامة الملمس
-@msg	the thumbnail image is malformed	صورة العينة المصغرة تالفة أو غير سليمة التكوين
+@msg	the thumbnail image is malformed	الصورة المصغرة تالفة
 @msg	the title is too long	العنوان طويل جداً
 @msg	the tool name is too long	اسم الأداة طويل جداً
 @msg	the toolbar `{_1}` has no button for `{id}`	شريط الأدوات `{_1}` لا يحتوي على زر للعنصر `{id}`
@@ -9543,12 +9543,12 @@ swatch	[Registration]	[تسجيل]
 @msg	the trace was cancelled	تم إلغاء عملية التتبع
 @msg	the tracing has no recorded options	لا توجد خيارات مسجلة لعملية التتبع
 @msg	the tracing's options are damaged	خيارات التتبع تالفة
-@msg	the trailer has no size	الجزء الختامي ليس له حجم
+@msg	the trailer has no size	المُذيّل ليس له حجم
 @msg	the transformation has a value too large for a number	تحتوي عملية التحويل على قيمة أكبر من أن يمثلها رقم
 @msg	the transformation is singular and would flatten the object	التحويل أحادي وسيؤدي إلى تسطيح الكائن
 @msg	the transformation would take the object past the canvas	سيؤدي التحويل إلى نقل الكائن خارج حدود لوحة الرسم
 @msg	the two frames are already in one story: the link would make a loop or reorder it	الإطاران موجودان بالفعل ضمن تسلسل واحد؛ لذا فإن إنشاء الرابط سيؤدي إلى تكوين حلقة أو تغيير ترتيب التسلسل
-@msg	the two paths have the same outline	المساران لهما نفس المخطط الخارجي
+@msg	the two paths have the same outline	المساران لهما نفس الشكل الهندسي
 @msg	the type holds more than {MAX_TEXT_TOTAL} bytes of text	يحتوي النوع على كمية من النصوص تتجاوز {MAX_TEXT_TOTAL} بايت
 @msg	the type object is flattened to nothing	أدى تسطيح كائن النوع إلى تلاشيه تماماً
 @msg	the typed array does not fit in the buffer	المصفوفة المكتوبة لا تتسع داخل المخزن المؤقت
