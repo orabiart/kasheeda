@@ -2171,3 +2171,57 @@ fn canceled_property_corner_kind_keeps_the_selected_anchors_and_undo() {
     panel.app().run("edit.undo", json!({})).unwrap();
     assert!(panel.app().session.active().unwrap().doc == original);
 }
+
+/// TEMPORARY (17 December 2026): how many egui passes a selection change takes in the window, by configuration, to
+/// find what asks for the second one. Panics with the table so the chunk's `tail -400` keeps it. Remove once the
+/// cause is fixed.
+#[test]
+fn zz_selection_pass_diagnostic() {
+    fn counts(setup: fn(&mut VectorcraftApp)) -> Vec<usize> {
+        let mut app = new_app();
+        let (a, b) = (rect(&mut app, 20.0, 20.0, 40.0, 40.0), rect(&mut app, 120.0, 20.0, 60.0, 30.0));
+        app.run("select.set", json!({"ids": [a]})).unwrap();
+        app.run("window.panel", json!({"panel": "properties"})).unwrap();
+        setup(&mut app);
+        let ctx = crate::testing::ui_context();
+        let mut time = 0.0;
+        let mut passes = |app: &mut VectorcraftApp| {
+            time += 1.0 / 60.0;
+            let raw = egui::RawInput {
+                time: Some(time),
+                screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1600.0, 1000.0))),
+                focused: true,
+                ..Default::default()
+            };
+            let before = ctx.cumulative_pass_nr();
+            let _ = crate::testing::app_frame(app, &ctx, raw);
+            ctx.cumulative_pass_nr() - before
+        };
+        for _ in 0..4 {
+            passes(&mut app);
+        }
+        let mut out = vec![passes(&mut app)];
+        for ids in [json!([a, b]), json!([b]), json!([a, b])] {
+            app.run("select.set", json!({ "ids": ids })).unwrap();
+            out.push(passes(&mut app));
+        }
+        out
+    }
+    let setups: [(&str, fn(&mut VectorcraftApp)); 4] = [
+        ("docked, all panels", |_| {}),
+        ("docked, Layers closed", |app| {
+            app.run("window.panel", json!({"panel": "layers"})).unwrap();
+        }),
+        ("Properties floating", |app| {
+            app.run("window.panel.float", json!({"panel": "properties", "x": 200.0, "y": 200.0})).unwrap();
+        }),
+        ("docked, Properties closed", |app| {
+            app.run("window.panel", json!({"panel": "properties"})).unwrap();
+        }),
+    ];
+    let table: Vec<String> = setups.iter().map(|(label, setup)| {
+        let c = counts(*setup);
+        format!("{label}: settled {} then {c:?}", c[0])
+    }).collect();
+    panic!("pass diagnostic (settled, select two, select one, select two):\n{}", table.join("\n"));
+}
