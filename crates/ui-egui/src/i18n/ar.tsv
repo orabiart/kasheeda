@@ -1618,8 +1618,8 @@
 	Select an image to trace	حدد صورة لتتبعها
 	Source Image	الصورة الأصلية
 	Split View	عرض مقسوم
-	Trace	تتبّع
-	Trace the image with the Default preset	تتبّع الصورة بالقالب الجاهز الافتراضي
+	Trace	تتبع
+	Trace the image with the Default preset	تتبع الصورة بالقالب الجاهز الافتراضي
 	Tracing Presets	قوالب التتبع الجاهزة
 	Tracing Result	نتيجة التتبع
 	Tracing Result with Outlines	نتيجة التتبع مع المسارات
@@ -3764,7 +3764,7 @@ anchor	Points:	النقاط:
 	Arrange Tools	أدوات الترتيب
 	Arrange in Grid…	رتّب في شبكة…
 	Banner Hems and Grommets…	حواشي اللافتات وحلقاتها…
-	Batch Trace Folder	تتبّع مجلد دفعة واحدة
+	Batch Trace Folder	تتبع مجلد دفعة واحدة
 	Break Text into Glyphs	قسّم النص إلى محارف
 	Break Text into Lines	قسّم النص إلى أسطر
 	Break Text into Paragraphs	قسّم النص إلى فقرات
@@ -4042,7 +4042,7 @@ anchor	Points:	النقاط:
 	Convert Anchor Point	حوّل العقدة
 	Convert Anchor Points	حوّل العقد
 	Convert Color	حوّل اللون
-	Convert Document Color Mode	حوّل نمط ألوان المستند
+	Convert Document Color Mode	حوّل وضع ألوان المستند
 	Convert Units	حوّل الوحدات
 	Copy Artboard	انسخ مساحة العمل
 	Copy Info	معلومات النسخ
@@ -5223,7 +5223,7 @@ file-filter	Print presets	قوالب الطباعة الجاهزة
 file-filter	SVG Compressed	SVG مضغوط
 file-filter	Swatch libraries	مكتبات العينات
 file-filter	Templates	القوالب
-file-filter	Tracing presets	قوالب التتبّع الجاهزة
+file-filter	Tracing presets	قوالب التتبع الجاهزة
 file-filter	Kasheeda Template	قالب كشيدة
 swatch	Amber	كهرماني
 swatch	Aqua	مائي
@@ -6917,7 +6917,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a ruler guide goes only directly in a layer or sublayer	لا يمكن وضع خط إرشاد المسطرة إلا مباشرةً داخل طبقة أو طبقة فرعية
 @msg	a run makes at most {MAX_PENDING} placed items with PlacedItems.add	يمكن لعملية تنفيذ واحدة إنشاء ما لا يزيد عن {MAX_PENDING} عنصراً باستخدام الدالة PlacedItems.add
 @msg	a run must be {{"text", "style", "inline"?}}	يجب أن تكون عملية التنفيذ من النوع {{"text", "style", "inline"?}}
-@msg	a run traces a tracing again at most {MAX_RETRACES} times	لا يمكن لعملية تنفيذ أن تتبّع مسارًا أكثر من {MAX_RETRACES} مرة
+@msg	a run traces a tracing again at most {MAX_RETRACES} times	لا يمكن لعملية تنفيذ أن تتبع مسارًا أكثر من {MAX_RETRACES} مرة
 @msg	a script can hold at most {MAX_HANDLES} {what} objects in one run	يمكن لبرنامج نصي أن يحتوي على ما لا يزيد عن {MAX_HANDLES} من كائنات {what} في عملية تنفيذ واحدة
 @msg	a script can make at most {MAX_OPTION_OBJECTS} print option objects in a run	يمكن لبرنامج نصي إنشاء ما لا يزيد عن {MAX_OPTION_OBJECTS} من كائنات خيارات الطباعة في عملية تنفيذ واحدة
 @msg	a script can make at most {MAX_PRESETS} DocumentPresets	يمكن لبرنامج نصي إنشاء ما لا يزيد عن {MAX_PRESETS} من قوالب المستند الجاهزة
@@ -7994,7 +7994,7 @@ swatch	[Registration]	[تسجيل]
 @msg	missing value	قيمة مفقودة
 @msg	missing x, y	إحداثيات x و y مفقودة
 @msg	mode is set, add or toggle, not `{other}`	النمط مضبوط على «إضافة» أو «تبديل»، وليس `{other}`
-@msg	mode must be "cmyk" or "rgb"	يجب أن يكون النمط "cmyk" أو "rgb"
+@msg	mode must be "cmyk" or "rgb"	يجب أن يكون وضع اللون "cmyk" أو "rgb"
 @msg	mode must be area|onPath, got {o}	يجب أن يكون النمط area أو onPath، بينما تم الحصول على {o}
 @msg	mode must be replace or append	يجب أن يكون النمط «استبدال» أو «إلحاق»
 @msg	mode must be replace, keep or append	يجب أن يكون النمط «استبدال» أو «احتفاظ» أو «إلحاق»
@@ -8717,12 +8717,12 @@ swatch	[Registration]	[تسجيل]
 @msg	saveAs options must be IllustratorSaveOptions, EPSSaveOptions or PDFSaveOptions	يجب أن تكون خيارات «حفظ باسم» من نوع IllustratorSaveOptions أو EPSSaveOptions أو PDFSaveOptions
 @msg	saved proof setups need the preferences folder, which this run doesn't have	تتطلب إعدادات التدقيق المحفوظة وجود مجلد التفضيلات، وهو غير متاح في هذه الجلسة
 @msg	savedPreset: {e}	قالب جاهز محفوظ: {e}
-@msg	scale `{s}`: a factor such as 2x, a width (100w), a height (100h) or a resolution (72ppi)	قياس `{s}`: حدد معامل قياس (مثل 2x)، أو عرضاً، أو ارتفاعاً، أو دقة
-@msg	scale must be a number above 0, at most 64	يجب أن تكون قيمة القياس رقماً أكبر من 0، وبحد أقصى 64
-@msg	scale must be a number from {_1} to {_2}, not {_3}	يجب أن تكون قيمة القياس رقماً يتراوح بين {_1} و{_2}، وليس {_3}
-@msg	scale must be a number from {_1} to {_2}, not {s}	يجب أن تكون قيمة القياس رقماً يتراوح بين {_1} و{_2}، وليس {s}
-@msg	scale must be non-zero	يجب ألا تكون قيمة القياس صفراً
-@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	القياس: أدخل نسبة مئوية واحدة، أو حدد عرضاً وارتفاعاً متساويين، مع تفعيل خيار الربط (scale.linked = true)؛ (ضبط الخيار على false يسمح بتغيير الأبعاد بشكل مستقل)
+@msg	scale `{s}`: a factor such as 2x, a width (100w), a height (100h) or a resolution (72ppi)	تحجيم `{s}`: حدد معاملاً (مثل 2x)، أو عرضاً، أو ارتفاعاً، أو دقة
+@msg	scale must be a number above 0, at most 64	يجب أن تكون قيمة التحجيم رقماً أكبر من 0، وبحد أقصى 64
+@msg	scale must be a number from {_1} to {_2}, not {_3}	يجب أن تكون قيمة التحجيم رقماً يتراوح بين {_1} و{_2}، وليس {_3}
+@msg	scale must be a number from {_1} to {_2}, not {s}	يجب أن تكون قيمة التحجيم رقماً يتراوح بين {_1} و{_2}، وليس {s}
+@msg	scale must be non-zero	يجب ألا تكون قيمة التحجيم صفراً
+@msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	التحجيم: أدخل نسبة مئوية واحدة، أو حدد عرضاً وارتفاعاً متساويين، مع تفعيل خيار الربط (scale.linked = true)؛ (ضبط الخيار على false يسمح بتغيير الأبعاد بشكل مستقل)
 @msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	يجب أن يتساوى العرض ({_1}%) والارتفاع ({_2}%) عند تفعيل خاصية الربط
 @msg	scaleX and scaleY must not be 0	لا يمكن أن تكون قيمتا scaleX وscaleY صفراً
 @msg	scheme tint needs a `swatch`: a global or spot color swatch	يتطلب تظليل النسق عينة `swatch`: أي عينة لون عامة أو خاصة
@@ -9003,7 +9003,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the PDF password is wrong	كلمة مرور ملف PDF غير صحيحة
 @msg	the PDF security settings were saved without their passwords: give openPassword or permissionsPassword again, or security without passwordRequired to export unprotected	تم حفظ إعدادات أمان ملف PDF دون كلمات المرور الخاصة بها: أعد إدخال كلمة مرور الفتح أو كلمة مرور الأذونات، أو تحديد خيار الأمان بدون كلمة مرور للتصدير دون حماية
 @msg	the PICT file is damaged	ملف PICT تالف
-@msg	the PSD file has an unknown colour mode ({m})	يحتوي ملف PSD على نمط ألوان غير معروف ({m})
+@msg	the PSD file has an unknown colour mode ({m})	يحتوي ملف PSD على وضع ألوان غير معروف ({m})
 @msg	the PSD file is cut short	ملف PSD غير مكتمل (مبتور)
 @msg	the PSD file's header is damaged	ترويسة ملف PSD تالف
 @msg	the PSD file's image data can't be read: {e}	تعذّرت قراءة بيانات الصورة في ملف PSD: {e}
@@ -9186,7 +9186,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the document the symbol came from is no longer open	المستند الذي جاء منه الرمز لم يعد مفتوحاً
 @msg	the document was switched or reverted	تم تبديل المستند أو إعادته إلى حالته السابقة
 @msg	the document where this style was opened has closed	المستند الذي فُتح فيه هذا النمط قد أُغلق
-@msg	the document's color mode is {_1}, not RGB	نمط الألوان في المستند هو {_1}، وليس RGB
+@msg	the document's color mode is {_1}, not RGB	وضع الألوان في المستند هو {_1}، وليس RGB
 @msg	the document's swatches hold {_1} colors; the document reduction takes at most 255	تحتوي عينات الألوان في المستند على {_1} من الألوان؛ يجب ألا يتجاوز تقليص المستند 255
 @msg	the drawing has no layout `{_1}` (it has {_2})	الرسم لا يحتوي على تخطيط `{_1}` (يحتوي على {_2})
 @msg	the drawing is too large to open	الرسم كبير جداً بحيث يتعذّر فتحه
@@ -9446,7 +9446,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the right side of 'instanceof' is not a function	الجانب الأيمن من المعامل 'instanceof' ليس دالة
 @msg	the runtime panicked	حدث خطأ فادح في بيئة التشغيل
 @msg	the save would keep only some of its artboards: save it with saveAs first, or close with SaveOptions.DONOTSAVECHANGES	عملية الحفظ هذه ستحتفظ ببعض مساحات العمل فقط؛ لذا استخدم saveAs أولاً، أو أغلق الملف مع ضبط الخيار SaveOptions.DONOTSAVECHANGES
-@msg	the scale is not a usable number	قيمة القياس ليست رقماً صالحاً للاستخدام
+@msg	the scale is not a usable number	قيمة التحجيم ليست رقماً صالحاً للاستخدام
 @msg	the screen color sampler is already open	أداة أخذ عينات الألوان من الشاشة مفتوحة بالفعل
 @msg	the script added more objects and data to the documents than one run may add	أضاف البرنامج النصي إلى المستندات كائنات وبيانات أكثر مما يُسمح به في دورة تشغيل واحدة
 @msg	the script file permissions could not be read: {e}	تعذّرت قراءة أذونات ملف البرنامج النصي: {e}
@@ -9823,9 +9823,9 @@ swatch	[Registration]	[تسجيل]
 @msg	unknown language `{l}` (one of {_1})	لغة غير معروفة `{l}` (إحدى قيم {_1})
 @msg	unknown light setting: use color, intensity, rotation, height, softness or behind	إعداد إضاءة غير معروف: استخدم اللون، أو الشدة، أو الدوران، أو الارتفاع، أو النعومة، أو الموضع الخلفي
 @msg	unknown method `{m}` ({_1})	طريقة غير معروفة `{m}` ({_1})
-@msg	unknown mode `{other}` (gray, rgb, hsb, lab, cmyk or web)	نمط غير معروف `{other}` (رمادي، RGB، HSB، Lab، CMYK، أو ويب)
-@msg	unknown mode `{other}` (mono|cmyk)	نمط غير معروف `{other}` (أحادي اللون، CMYK)
-@msg	unknown mode `{other}` (rgb|cmyk|gray|global)	نمط غير معروف `{other}` (RGB، CMYK، رمادي، عام)
+@msg	unknown mode `{other}` (gray, rgb, hsb, lab, cmyk or web)	وضع لون غير معروف `{other}` (رمادي، RGB، HSB، Lab، CMYK، أو ويب)
+@msg	unknown mode `{other}` (mono|cmyk)	وضع لون غير معروف `{other}` (أحادي اللون، CMYK)
+@msg	unknown mode `{other}` (rgb|cmyk|gray|global)	وضع لون غير معروف `{other}` (RGB، CMYK، رمادي، عام)
 @msg	unknown mode `{other}` (set, add, subtract)	نمط غير معروف `{other}` (تعيين، إضافة، طرح)
 @msg	unknown mode `{o}`	نمط غير معروف `{o}`
 @msg	unknown mode {m}	نمط غير معروف {m}
@@ -10048,7 +10048,7 @@ swatch	[Registration]	[تسجيل]
 @msg	{code}: {0}	{code}: {0}
 @msg	{command} didn't create an object	{command} لم يُنشئ كائنًا
 @msg	{count} presets are more than one file holds ({TRACE_PRESET_MAX_COUNT}): export fewer with `names`	{count} قالبًا جاهزًا أكثر من سعة الملف الواحد ({TRACE_PRESET_MAX_COUNT}): صدّر عددًا أقل باستخدام `names`
-@msg	{depth}-bit PSD files in this colour mode can't be read	{depth}-bit: لا يمكن قراءة ملفات PSD بهذا النمط اللوني
+@msg	{depth}-bit PSD files in this colour mode can't be read	{depth}-bit: لا يمكن قراءة ملفات PSD بهذا الوضع اللوني
 @msg	{dest}: {e}	{dest}: {e}
 @msg	{dir}: {e}	{dir}: {e}
 @msg	{doc} has no folder	{doc} لا يحتوي على مجلد
