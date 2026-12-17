@@ -7985,7 +7985,7 @@ swatch	[Registration]	[تسجيل]
 @msg	missing point `{key}` ([x, y])	نقطة مفقودة `{key}`
 @msg	missing points	نقاط مفقودة
 @msg	missing points [[x,y]…]	نقاط مفقودة [[x,y]…]
-@msg	missing segment	قطعة مفقودة
+@msg	missing segment	مقطع مفقود
 @msg	missing stops	نقاط توقف مفقودة
 @msg	missing string `text`	سلسلة نصية مفقودة `text`
 @msg	missing subpaths	مسارات فرعية مفقودة
@@ -8259,7 +8259,7 @@ swatch	[Registration]	[تسجيل]
 @msg	no saved tracing presets to export	لا توجد قوالب جاهزة للتتبع محفوظة لتصديرها
 @msg	no saved views	لا توجد طرق عرض محفوظة
 @msg	no script dialog waits	لا توجد عمليات انتظار في مربع حوار البرنامج النصي
-@msg	no segment {segment} on line {line}	لا يوجد جزء يحمل الاسم {segment} على الخط {line}
+@msg	no segment {segment} on line {line}	لا يوجد مقطع يحمل الاسم {segment} في الخط {line}
 @msg	no selected object fits on the sheet	لا يوجد كائن محدد يتناسب مع حجم الورقة
 @msg	no selected or given object has a visible 3D effect	لا يوجد كائن محدد (أو مُشار إليه) يحتوي على تأثير ثلاثي الأبعاد مرئي
 @msg	no selected slice in the image: select slices, or save all of them	لا توجد شريحة محددة في الصورة: حدد الشرائح، أو احفظها جميعاً
@@ -8295,9 +8295,9 @@ swatch	[Registration]	[تسجيل]
 @msg	no such recent font	خط حديث غير موجود
 @msg	no such rows	صفوف غير موجودة
 @msg	no such saved selection	تحديد محفوظ غير موجود
-@msg	no such segment	قطعة غير موجودة
+@msg	no such segment	مقطع غير موجود
 @msg	no such spine point	نقطة على المحور غير موجودة
-@msg	no such spine segment	قطعة من المحور غير موجودة
+@msg	no such spine segment	مقطع من المحور غير موجود
 @msg	no such subpath	مسار فرعي غير موجود
 @msg	no such toolbar	شريط أدوات غير موجود
 @msg	no such user library	مكتبة مستخدم غير موجودة
@@ -8740,7 +8740,7 @@ swatch	[Registration]	[تسجيل]
 @msg	script source limit reached (32 MiB)	تم الوصول إلى الحد الأقصى لحجم مصدر البرنامج النصي (32 ميجابايت)
 @msg	searching a folder isn't available on the web	البحث داخل مجلد غير متاح في إصدار الويب
 @msg	seconds must be a whole number from 1 to 60	يجب أن تكون قيمة الثواني عدداً صحيحاً يتراوح بين 1 و60
-@msg	segment does not exist	الجزء غير موجود
+@msg	segment does not exist	المقطع غير موجود
 @msg	select (or target) objects whose appearance isn't basic	حدد (أو استهدف) الكائنات التي لا تملك مظهراً أساسياً
 @msg	select a Live Paint group	حدد مجموعة «التلوين المباشر»
 @msg	select a Shaper group	حدد مجموعة «أداة التشكيل»
@@ -8765,7 +8765,7 @@ swatch	[Registration]	[تسجيل]
 @msg	select a symbol instance	حدد نسخة من رمز
 @msg	select a text object	حدد كائناً نصياً
 @msg	select an Image Trace object	حدد كائناً ناتجاً عن التتبع
-@msg	select an Intertwine group	حدد مجموعة متداخلة
+@msg	select an Intertwine group	حدد مجموعة تشابك
 @msg	select an Objects on Path group	حدد مجموعة من الكائنات الموزعة على مسار
 @msg	select an SVG filter	حدد مرشح SVG
 @msg	select an envelope	حدد غلافاً
@@ -8780,7 +8780,7 @@ swatch	[Registration]	[تسجيل]
 @msg	select an object with a 3D effect, or give its id in ids	حدد كائناً مطبقاً عليه تأثير ثلاثي الأبعاد، أو حدد المعرّف الخاص به ضمن قائمة المعرّفات
 @msg	select an object with a freeform gradient	حدد كائناً يحتوي على تدرج لوني حر
 @msg	select an object with an opacity mask	حدد كائناً يحتوي على قناع عتامة
-@msg	select anchor points or segments first	حدد عقد أو قطاعات أولاً
+@msg	select anchor points or segments first	حدد عقداً أو مقاطع أولاً
 @msg	select another anchor point to align to the key anchor	حدد عقدة أخرى لمحاذاتها مع العقدة الرئيسية
 @msg	select area type	حدد نصاً داخل مساحة
 @msg	select area type (text in a frame)	حدد نصاً داخل مساحة (نصاً في إطار)
@@ -8816,11 +8816,11 @@ swatch	[Registration]	[تسجيل]
 @msg	select paths or compound paths	حدد مسارات أو مسارات مركبة
 @msg	select paths to join	حدد مسارات لربطها معاً
 @msg	select paths with dashed strokes to expand	حدد مسارات ذات حدود متقطعة لتحويلها
-@msg	select paths, or segments, to divide	حدد مسارات أو أجزاءً منها لتقسيمها
+@msg	select paths, or segments, to divide	حدد مسارات أو مقاطع لتقسيمها
 @msg	select plain rectangles, ellipses or regular polygons to convert	حدد مستطيلات أو أشكالاً بيضاوية أو مضلعات منتظمة بسيطة لتحويلها
 @msg	select point type or type on a path	حدد نصاً من نوع «نقطي» أو نصاً موضوعاً على مسار
 @msg	select rows or objects to collect	حدد صفوفاً أو كائنات لتجميعها
-@msg	select segments, or paths, to add points to	حدد أجزاءً من مسارات أو مسارات كاملة لإضافة نقاط إليها
+@msg	select segments, or paths, to add points to	حدد مقاطع أو مسارات كاملة لإضافة نقاط إليها
 @msg	select some type first	حدد نصاً أولاً
 @msg	select something to export	حدد عنصراً لتصديره
 @msg	select something to export (or turn off selectedOnly)	حدد عنصراً لتصديره (أو ألغِ تفعيل خيار «المحدد فقط» - selectedOnly)
