@@ -952,6 +952,7 @@ fn check(ctx: &Context, moment: &Moment, id: Id, made: &[Call], mut ask: impl Fn
     // A component the transcript does not hold was added; one that answers differently under the inputs it read then
     // changed. An input that changed since (a shared column a later row widened in the measuring run's sweep) is not a
     // change of this component: the input's own records and reports are checked where they are made.
+    let mut changed = String::new();
     let same = transcript.leaves.get(&id).is_some_and(|leaf| {
         leaf.calls.iter().enumerate().all(|(at, call)| {
             let made = made.iter().find(|made| call.inputs.is_empty() && made.proposal == call.proposal && made.room == call.room);
@@ -964,10 +965,15 @@ fn check(ctx: &Context, moment: &Moment, id: Id, made: &[Call], mut ask: impl Fn
                     now
                 }
             };
-            (now - call.took).abs().max_elem() <= tolerance
+            let fits = (now - call.took).abs().max_elem() <= tolerance;
+            if !fits && changed.is_empty() {
+                changed = format!("call {at}: kept {:?} in room {:?}, this pass took {now:?}", call.took, call.room);
+            }
+            fits
         })
     });
     if !same {
+        log::debug!(target: sizing::RERUN_LOG, "the size of {id:?} changed: {changed}");
         mismatch(ctx, moment, id);
     }
 }
