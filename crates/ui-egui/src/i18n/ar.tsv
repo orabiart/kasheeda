@@ -2115,7 +2115,7 @@
 	Open a document to preview its folded shape.	افتح مستندًا لمعاينة شكله مطويًا.
 	Add Points	أضف نقاطًا
 	Anchor Inspector	مفتش العقد
-	Anchors selected: {count}	مراسٍ محددة: {count}
+	Anchors selected: {count}	عقد محددة: {count}
 	Ask For Circle Radius	اسأل عن نصف قطر الدائرة
 	Auto-Update Default	حدّث الافتراضي تلقائيًا
 	Circle Center	مركز الدائرة
@@ -2142,10 +2142,10 @@
 	Radius:	نصف القطر:
 	Set Corners	اضبط الأركان
 	to	إلى
-	Convert to Parametric Shape	حوّل إلى شكل وسيطي
+	Convert to Parametric Shape	حوّل إلى شكل بارامتري
 	Count	العدد
-	Open a document to draw parametric shapes.	افتح مستندًا لرسم أشكال وسيطية.
-	Select a parametric shape to edit it. With none selected, these set the next shape.	حدد شكلًا وسيطيًا لتحريره. وعندما لا يكون هناك تحديد، تضبط هذه الخيارات الشكل التالي.
+	Open a document to draw parametric shapes.	افتح مستندًا لرسم أشكال بارامترية.
+	Select a parametric shape to edit it. With none selected, these set the next shape.	حدد شكلًا بارامتريًا لتحريره. وعندما لا يكون هناك تحديد، تضبط هذه الخيارات الشكل التالي.
 	Coincidence	التطابق
 	Diameter	القطر
 	Keep Shared Points Together	أبقِ النقاط المشتركة معًا
@@ -2178,7 +2178,7 @@
 	Select by Link Status	حدد حسب حالة الرابط
 	Zoom to Selection	قرّب على التحديد
 	Edit Points Only	حرّر النقاط فقط
-	Keep Ends of Selected Segments	أبقِ طرفي القطع المحددة
+	Keep Ends of Selected Segments	أبقِ طرفي المقاطع المحددة
 	Start:	البداية:
 	Hide Shape Widgets	أخفِ عناصر التحكم بالأشكال
 	Show Shape Widgets	أظهر عناصر التحكم بالأشكال
@@ -2256,7 +2256,7 @@
 	Printer's Marks Type:	نوع علامات الطابعة:
 	Printers are ready. Selected printer: {printer}.	الطابعات جاهزة. الطابعة المحددة: {printer}.
 	Registration Marks	علامات التسجيل
-	Rendering intent:	غرض العرض:
+	Rendering intent:	نية العرض:
 	Return to the original drawing to print it	ارجع إلى الرسم الأصلي لطباعته
 	Right:	يمين:
 	Scale:	التحجيم:
@@ -2273,7 +2273,7 @@
 	Trim Mark Weight:	سماكة علامات القص:
 	Trim Marks	علامات القص
 	Unprintable margin:	الهامش غير القابل للطباعة:
-	Use document bleed settings	استخدم إعدادات خروج المستند عن القص
+	Use document bleed settings	استخدم إعدادات هامش القص في المستند
 	Warnings	التحذيرات
 	Writes the print-ready PDF to the printer's TCP/IP RAW port, for PCL-only drivers that change the custom page size.	يكتب ملف PDF الجاهز للطباعة إلى منفذ TCP/IP RAW للطابعة، لمشغّلات PCL وحدها التي تغيّر مقاس الصفحة المخصص.
 	lpi	lpi
@@ -2319,7 +2319,7 @@
 	Rotation X	الدوران X
 	Rotation Y	الدوران Y
 	Rotation Z	الدوران Z
-	Segments	القطع
+	Segments	المقاطع
 	Shading	التظليل
 	Shadow Bounds	حدود الظل
 	Shadows	الظلال
@@ -6671,7 +6671,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`{name}` is the name of a built-in preset: rename it in the file	`{name}` هو اسم لقالب جاهز مدمج: يجب إعادة تسميته داخل الملف
 @msg	`{name}` isn't a colour swatch	`{name}` ليس عينة لونية
 @msg	`{name}` isn't a global or spot color	`{name}` ليس لوناً عاماً أو لوناً موضعياً
-@msg	`{name}` takes a paint of its own kind (colour, gradient or pattern)	`{name}` يتطلب نوعاً مطابقاً من التعبئة (لون، أو تدرج لوني، أو نمط
+@msg	`{name}` takes a paint of its own kind (colour, gradient or pattern)	`{name}` يتطلب نوعًا مطابقًا من التعبئة (لون، أو تدرج لوني، أو نمط)
 @msg	`{name}`: Minimum must not exceed Desired, nor Desired Maximum	`{name}`: يجب ألا تتجاوز القيمة الدنيا القيمة المطلوبة أو الحد الأقصى المطلوب
 @msg	`{name}`: U+{code} is a control character or past U+FFFF	`{name}`: الرمز U+{code} هو رمز تحكم أو يقع خارج نطاق U+FFFF
 @msg	`{name}`: U+{code} is listed twice	`{name}`: الرمز U+{code} مذكور مرتين
@@ -8829,7 +8829,7 @@ swatch	[Registration]	[تسجيل]
 @msg	select the art for the design	حدد العمل الفني للتصميم
 @msg	select the art for the pattern tile	حدد العمل الفني لاستخدامه في بلاطة النمط
 @msg	select the art to add first	حدد العمل الفني المراد إضافته أولاً
-@msg	select the art to collect (or give its ids)	حدد العناصر الفنية المراد تجميعها (أو أدخل مُعرِّفاتها
+@msg	select the art to collect (or give its ids)	حدد العناصر الفنية المراد تجميعها (أو أدخل مُعرِّفاتها)
 @msg	select the art to repeat	حدد العمل الفني المراد تكراره
 @msg	select the art to weed	حدد العمل الفني المراد إزالته
 @msg	select the artwork to warp	حدد العمل الفني المراد تشويهه
@@ -9402,7 +9402,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the path is too short to remove a point from	المسار قصير جداً بحيث لا يمكن حذف نقطة منه
 @msg	the path is too short to shorten that much	المسار قصير جداً بحيث لا يمكن تقصيره بهذا القدر
 @msg	the path was not made	لم يتم إنشاء المسار
-@msg	the paths are too many or too tangled to find where they cross (at most 10000 segments)	المسارات كثيرة جداً أو متشابكة للغاية بحيث يتعذّر تحديد نقاط تقاطعها (عند (بحد أقصى 10000 قطعة/قطاع)
+@msg	the paths are too many or too tangled to find where they cross (at most 10000 segments)	المسارات كثيرة جدًا أو متشابكة للغاية بحيث يتعذّر تحديد نقاط تقاطعها (بحد أقصى 10000 مقطع)
 @msg	the paths have nothing to merge there	لا توجد عناصر في المسارات يمكن دمجها
 @msg	the paths have too many anchors to edit at once	تحتوي المسارات على عدد كبير جداً من العقد بحيث يتعذّر تعديلها دفعة واحدة
 @msg	the pen table holds more than 255 pens	يحتوي جدول الأقلام على أكثر من 255 قلماً
@@ -9755,7 +9755,7 @@ swatch	[Registration]	[تسجيل]
 @msg	unknown CMYK profile `{name}`	ملف تعريف CMYK غير معروف: `{name}`
 @msg	unknown File Info field `{k}`	حقل معلومات ملف غير معروف: `{k}`
 @msg	unknown OpenType feature `{t}`	ميزة OpenType غير معروفة: `{t}`
-@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt, hkna, ital; prefix - to turn off; swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom and aalt take an alternate's number as `tag=N` with N from 0 to {_1}, as `salt=2`)	ميزة OpenType غير معروفة: `{t}` (الخيارات المتاحة: liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt, hkna, ital؛ أضف بادئة "-" لإلغاء تفعيل الميزة؛ الخيارات swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, و aalt تقبل رقماً بديلاً بصيغة `tag=N`، حيث N قيمة تتراوح من 0 إلى {_1}) `salt=2`)
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt, hkna, ital; prefix - to turn off; swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom and aalt take an alternate's number as `tag=N` with N from 0 to {_1}, as `salt=2`)	ميزة OpenType غير معروفة: `{t}` (الخيارات المتاحة: liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt, hkna, ital؛ أضف بادئة "-" لإلغاء تفعيل الميزة؛ الخيارات swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, و aalt تقبل رقماً بديلاً بصيغة `tag=N`، حيث N قيمة تتراوح من 0 إلى {_1}، كما في `salt=2`)
 @msg	unknown OpenType feature `{t}` in featureChanges (the tags `features` takes)	ميزة OpenType غير معروفة `{t}` في featureChanges (الوسوم التي تقبلها `features`)
 @msg	unknown PDF preset `{name}` (presets: {_1})	قالب جاهز لملف PDF غير معروف `{name}` (القوالب الجاهزة: {_1})
 @msg	unknown RGB profile `{name}`	ملف تعريف RGB غير معروف `{name}`
