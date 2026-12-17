@@ -156,7 +156,7 @@
 	Performance	الأداء
 	Pixels	بكسل
 	Polygon	مضلع
-	Presets	إعدادات مسبقة
+	Presets	قوالب جاهزة
 	Rectangle	مستطيل
 	Rectangle Tool	أداة المستطيل
 	Rename	إعادة تسمية
@@ -222,12 +222,12 @@
 	Automatic	تلقائي
 	Average & Join…	متوسط ووصل…
 	Average…	متوسط…
-	Blend	مزج
-	Blend Front to Back	مزج من الأمام إلى الخلف
-	Blend Horizontally	مزج أفقي
-	Blend Options…	خيارات المزج…
-	Blend Vertically	مزج رأسي
-	Blending Mode	وضع المزج
+	Blend	دمج تدريجي
+	Blend Front to Back	دمج تدريجي من الأمام إلى الخلف
+	Blend Horizontally	دمج تدريجي أفقي
+	Blend Options…	خيارات الدمج التدريجي التدريجي…
+	Blend Vertically	دمج تدريجي رأسي
+	Blending Mode	نمط الدمج
 	Bow	انحناء
 	Bring Forward	تقديم خطوة
 	Bristle Brush Strokes	ضربات فرشاة الشعيرات
@@ -295,7 +295,7 @@
 	Document Setup…	إعداد المستند…
 	Duplicate Slice	استنساخ الشريحة
 	Dynamic Text	نص ديناميكي
-	Dynamic Text Presets	إعدادات النص الديناميكي المسبقة
+	Dynamic Text Presets	قوالب النص الديناميكي الجاهزة
 	Edit Clipping Path	تحرير مسار القص
 	Edit Colors	تحرير الألوان
 	Edit Contents	تحرير المحتويات
@@ -360,7 +360,7 @@
 	Horizontal Distribute Left	توزيع أفقي من اليسار
 	Horizontal Distribute Right	توزيع أفقي من اليمين
 	Horizontal Distribute Space	توزيع المسافات أفقيًا
-	Image Trace	تتبع الصورة
+	Image Trace	صورة إلى مسار
 	Insert Break Character	إدراج حرف فاصل
 	Insert Inline Symbol	إدراج رمز سطري
 	Insert Special Character	إدراج حرف خاص
@@ -413,7 +413,7 @@
 	Outline Stroke	تحويل الحد إلى مسار
 	Overprint Black…	أوفربرنت أسود…
 	Overprint Preview	معاينة الأوفربرنت
-	PDF Presets…	إعدادات PDF المسبقة…
+	PDF Presets…	قوالب PDF الجاهزة…
 	Package…	حزمة…
 	Paste in Back	لصق في الخلف
 	Paste in Front	لصق في الأمام
@@ -429,7 +429,7 @@
 	Plug-ins	الإضافات
 	Point Text Objects	كائنات النص النقطي
 	Presentation Mode	وضع العرض التقديمي
-	Print Presets…	إعدادات الطباعة المسبقة…
+	Print Presets…	قوالب الطباعة الجاهزة…
 	Proof Colors	ألوان تجريبية
 	Proof Setup	إعداد التجربة
 	Quick Pen Toolbar	شريط القلم السريع
@@ -441,7 +441,7 @@
 	Recent Font	خط أخير
 	Recent Fonts	الخطوط الأخيرة
 	Recolor Artwork…	إعادة تلوين العمل الفني…
-	Recolor with Preset	إعادة تلوين بإعداد مسبق
+	Recolor with Preset	إعادة تلوين بقالب جاهز
 	Refresh Monitor Profile	تحديث ملف الشاشة
 	Release	تحرير
 	Release Guides	تحرير الخطوط الإرشادية
@@ -467,7 +467,7 @@
 	Safe Mode…	الوضع الآمن…
 	Same	نفس
 	Saturate…	تشبع…
-	Save Grid as Preset…	حفظ الشبكة كإعداد مسبق…
+	Save Grid as Preset…	حفظ الشبكة كقالب جاهز…
 	Save Selection…	حفظ التحديد…
 	Save a Copy…	حفظ نسخة…
 	Save as PDF…	حفظ بصيغة PDF…
@@ -526,7 +526,7 @@
 	Tile Edge Color…	لون حافة التبليط…
 	Title Case	حالة العنوان
 	Toolbars	أشرطة الأدوات
-	Tracing Presets…	إعدادات التتبع المسبقة…
+	Tracing Presets…	قوالب التتبع الجاهزة…
 	Transform Again	تكرار تعديل الشكل
 	Transform Each…	تعديل كل على حدة…
 	Transparency Flattener Presets…	إعدادات تسوية الشفافية…
@@ -574,7 +574,7 @@
 	Select All Pins	تحديد كل الدبابيس
 	Show Mesh	إظهار الشبكة
 	Arrange: Bring to Front	ترتيب: إحضار إلى الأمام
-	Blend Options	خيارات المزج
+	Blend Options	خيارات الدمج التدريجي التدريجي
 	Exclude	استبعاد
 	Image Tracing	تتبع الصورة
 	Intersect	تقاطع
@@ -812,7 +812,7 @@
 	Language:	اللغة:
 	Preserve Text Appearance	الحفاظ على مظهر النص
 	Preserve Text Editability	الحفاظ على قابلية تحرير النص
-	Preset:	إعداد مسبق:
+	Preset:	قالب جاهز:
 	RGB:	RGB:
 	Reopen Document Setup after reverting the drawing.	أعد فتح إعداد المستند بعد الرجوع إلى المحفوظ.
 	Show Images in Outline Mode	إظهار الصور في وضع المخطط
@@ -843,7 +843,7 @@
 	Status Bar	شريط الحالة
 	Stop	إيقاف
 	Undos	تراجعات
-	Zoom Presets	إعدادات التكبير المسبقة
+	Zoom Presets	قوالب التكبير الجاهزة
 	2 Color Job…	مهمة بلونين…
 	PPI	PPI
 	{n} ppi	{n} ppi
@@ -883,14 +883,14 @@
 	Grayscale	تدرج رمادي
 	Lab Color	لون Lab
 	New Document	مستند جديد
-	Preset Details	تفاصيل الإعداد المسبق
-	Preset Categories	فئات الإعدادات المسبقة
-	Preset Name	اسم الإعداد المسبق
-	Save Preset	حفظ الإعداد المسبق
-	Save Document Preset	حفظ إعداد المستند المسبق
-	Saved Presets	الإعدادات المسبقة المحفوظة
-	Blank Document Presets	إعدادات المستندات الفارغة المسبقة
-	Blank Document Presets ({n})	إعدادات المستندات الفارغة المسبقة ({n})
+	Preset Details	تفاصيل القالب الجاهز
+	Preset Categories	فئات القوالب الجاهزة
+	Preset Name	اسم القالب الجاهز
+	Save Preset	حفظ القالب الجاهز
+	Save Document Preset	حفظ قالب المستند الجاهز
+	Saved Presets	القوالب الجاهزة المحفوظة
+	Blank Document Presets	قوالب المستندات الفارغة الجاهزة
+	Blank Document Presets ({n})	قوالب المستندات الفارغة الجاهزة ({n})
 	Recent	الأخيرة
 	Your Recent Items ({n})	عناصرك الأخيرة ({n})
 	Default Size	الحجم الافتراضي
@@ -907,8 +907,8 @@
 	Page cards	بطاقات الصفحات
 	Glyph cards	بطاقات المحارف
 	Strong names	أسماء واضحة
-	At most 256 document presets can be saved	يمكن حفظ 256 إعداد مستند مسبق كحد أقصى
-	No saved presets yet.	لا توجد إعدادات مسبقة محفوظة بعد.
+	At most 256 document presets can be saved	يمكن حفظ 256 قالب مستند جاهز كحد أقصى
+	No saved presets yet.	لا توجد قوالب جاهزة محفوظة بعد.
 	resolution in pixels per inch	الدقة بالبكسل لكل بوصة
 	Landscape, 10 x 8	عرضي، 10 × 8
 	Landscape, 3 x 2	عرضي، 3 × 2
@@ -1061,7 +1061,7 @@
 	Quick skill guide	دليل سريع للمهارات
 	Embedded Image	صورة مضمّنة
 	Replace…	استبدال…
-	Preset	إعداد مسبق
+	Preset	قالب جاهز
 	Objects on Path Options	خيارات الكائنات على المسار
 	Pivot	محور الدوران
 	Detach	فصل
@@ -1153,7 +1153,7 @@
 	Include Document Thumbnails	تضمين مصغرات المستند
 	Preview:	المعاينة:
 	Overprints:	الأوفربرنت:
-	Flattener preset:	إعداد تسوية مسبق:
+	Flattener preset:	قالب تسوية جاهز:
 	Embed Fonts (for other applications)	تضمين الخطوط (لتطبيقات أخرى)
 	Include CMYK PostScript in RGB Files	تضمين CMYK PostScript في ملفات RGB
 	Compatible Gradient and Gradient Mesh Printing	توافق طباعة التدرجات وشبكات التدرج
@@ -1247,7 +1247,7 @@
 	Spread:	الانتشار:
 	Spread	الانتشار
 	Repeats	تكرارات
-	Presets:	إعدادات مسبقة:
+	Presets:	قوالب جاهزة:
 	Points: clicks add free points	نقاط: الضغطات تضيف نقاطًا حرة
 	Lines: clicks add points joined by a line	أسطر: الضغطات تضيف نقاطًا يصلها خط
 	Color:	اللون:
@@ -1266,10 +1266,10 @@
 	Delete Stop	حذف العلامة
 	Add to Swatches	إضافة إلى العينات
 	Reset to White, Black	إعادة الضبط إلى الأبيض والأسود
-	Show Presets	إظهار الإعدادات المسبقة
-	Hide Presets	إخفاء الإعدادات المسبقة
-	Save Gradient Preset…	حفظ إعداد تدرج مسبق…
-	Delete Gradient Preset	حذف إعداد التدرج المسبق
+	Show Presets	إظهار القوالب الجاهزة
+	Hide Presets	إخفاء القوالب الجاهزة
+	Save Gradient Preset…	حفظ قالب تدرج جاهز…
+	Delete Gradient Preset	حذف قالب التدرج الجاهز
 	No gradient to save	لا يوجد تدرج لحفظه
 # The shell's own leftovers and the hint bar, from the Arabic window shot of 2026-12-06.
 	Discord	ديسكورد
@@ -1431,7 +1431,7 @@
 	Add Selected Artwork (Alt: as one asset)	أضف العمل الفني المحدد (Alt: كأصل واحد)
 	Add Selected Artwork as Multiple Assets	أضف العمل الفني المحدد كأصول متعددة
 	Add Selected Artwork as One Asset	أضف العمل الفني المحدد كأصل واحد
-	Apply a saved preset first	طبّق إعدادًا مسبقًا محفوظًا أولًا
+	Apply a saved preset first	طبّق قالبًا جاهزًا محفوظًا أولًا
 	Assets	الأصول
 	Double-click to rename	انقر نقرًا مزدوجًا لإعادة التسمية
 	Drag art here, or select it and click +. Hold Alt for one asset of several objects.	اسحب العمل الفني إلى هنا، أو حدده وانقر +. اضغط Alt لصنع أصل واحد من عدة كائنات.
@@ -1551,7 +1551,7 @@
 	Overprints	الأوفربرنت
 	Preview the document as it is now	عاين المستند كما هو الآن
 	Refresh	تحديث
-	Save Transparency Flattener Preset…	حفظ إعداد تسوية الشفافية المسبق…
+	Save Transparency Flattener Preset…	حفظ قالب تسوية الشفافية الجاهز…
 	Break Link to Graphic Style	افصل الربط بنمط الرسم
 	Delete Graphic Style (Alt-click: without asking)	حذف نمط الرسم (Alt+نقرة: دون سؤال)
 	Delete the graphic style “{name}”?	أحذف نمط الرسم «{name}»؟
@@ -1619,8 +1619,8 @@
 	Source Image	الصورة الأصلية
 	Split View	عرض مقسوم
 	Trace	تتبّع
-	Trace the image with the Default preset	تتبّع الصورة بالإعداد المسبق الافتراضي
-	Tracing Presets	إعدادات التتبع المسبقة
+	Trace the image with the Default preset	تتبّع الصورة بالقالب الجاهز الافتراضي
+	Tracing Presets	قوالب التتبع الجاهزة
 	Tracing Result	نتيجة التتبع
 	Tracing Result with Outlines	نتيجة التتبع مع الحدود
 	Abutting	متلاصق
@@ -2793,7 +2793,7 @@
 	Font Style	نمط الخط
 	Precision	الدقة
 	Preview (1 inch on the page)	معاينة (بوصة واحدة على الصفحة)
-	Scale Presets	إعدادات التحجيم المسبقة
+	Scale Presets	قوالب التحجيم الجاهزة
 	Set as Default	اجعله الافتراضي
 	Units & Scale	الوحدات والتحجيم
 	Anti-aliasing:	نعومة الحواف:
@@ -3113,12 +3113,12 @@
 	Return to the original drawing to edit this swatch	ارجع إلى الرسم الأصلي لتحرير هذه البطاقة
 	Swatch Name:	اسم البطاقة:
 	+ Add Scale	+ أضف تحجيمًا
-	Delete Preset	احذف الإعداد المسبق
-	Format Presets	إعدادات الصيغ المسبقة
+	Delete Preset	احذف القالب الجاهز
+	Format Presets	قوالب الصيغ الجاهزة
 	Format Settings	إعدادات الصيغة
 	Formats:	الصيغ:
-	PDF Preset:	إعداد PDF المسبق:
-	Save Preset…	حفظ الإعداد المسبق…
+	PDF Preset:	قالب PDF الجاهز:
+	Save Preset…	حفظ القالب الجاهز…
 	Gridline every:	خط شبكة كل:
 	Horizon Height:	ارتفاع الأفق:
 	One Point	نقطة واحدة
@@ -3145,10 +3145,10 @@
 	Transpose	قلب المصفوفة
 	Attributes Panel Options	خيارات لوحة الخصائص
 	Number of Recent URLs:	عدد العناوين الأخيرة:
-	Deselect any selected blends before applying the options for new blends.	ألغِ تحديد أي دمج محدد قبل تطبيق خيارات الدمج الجديدة.
-	Finish the current edit before applying Blend Options.	أنهِ التعديل الحالي قبل تطبيق خيارات الدمج.
-	Return to the original drawing to apply Blend Options.	ارجع إلى الرسم الأصلي لتطبيق خيارات الدمج.
-	Select the original blends before applying these options.	حدد عمليات الدمج الأصلية قبل تطبيق هذه الخيارات.
+	Deselect any selected blends before applying the options for new blends.	ألغِ تحديد أي دمج تدريجي محدد قبل تطبيق خيارات الدمج التدريجي الجديدة.
+	Finish the current edit before applying Blend Options.	أنهِ التعديل الحالي قبل تطبيق خيارات الدمج التدريجي.
+	Return to the original drawing to apply Blend Options.	ارجع إلى الرسم الأصلي لتطبيق خيارات الدمج التدريجي.
+	Select the original blends before applying these options.	حدد عمليات الدمج التدريجي الأصلية قبل تطبيق هذه الخيارات.
 	Steps	الخطوات
 	Delete the selected brushes?	أحذف الفرش المحددة؟
 	Remove Strokes	أزل الحدود
@@ -3222,8 +3222,8 @@
 	The Effect Gallery is closed	معرض التأثيرات مغلق
 	EPS Options	خيارات EPS
 	EPS has no alpha transparency, and Overprints sets whether overprints are kept.	EPS ليس فيه شفافية ألفا، و«الطباعة الفوقية» تحدد ما إذا كانت تُحفظ.
-	Transparency is flattened with the preset. Type is written as outlines; gradients as bands of colour.	تُسوَّى الشفافية بالإعداد المسبق. ويُكتب النص مسارات، والتدرجات كشرائح لونية.
-	Transparency is flattened with the preset. Type is written as outlines; gradients stay smooth.	تُسوَّى الشفافية بالإعداد المسبق. ويُكتب النص مسارات، وتبقى التدرجات ناعمة.
+	Transparency is flattened with the preset. Type is written as outlines; gradients as bands of colour.	تُسوَّى الشفافية بالقالب الجاهز. ويُكتب النص مسارات، والتدرجات كشرائح لونية.
+	Transparency is flattened with the preset. Type is written as outlines; gradients stay smooth.	تُسوَّى الشفافية بالقالب الجاهز. ويُكتب النص مسارات، وتبقى التدرجات ناعمة.
 	Expand Appearance first (Object › Expand Appearance)	وسّع المظهر أولًا (كائن › توسيع المظهر)
 	Expand Gradient To	وسّع التدرج إلى
 	Gradient Mesh	شبكة التدرج
@@ -3256,8 +3256,8 @@
 	Check Hidden Layers	افحص الطبقات المخفية
 	Check Locked Layers	افحص الطبقات المقفلة
 	Search Backwards	ابحث للخلف
-	Built-in presets don't change: New makes a copy you can edit.	الإعدادات المسبقة المدمجة لا تتغير: «جديد» يصنع نسخة قابلة للتحرير.
-	Transparency Flattener Presets	إعدادات تسوية الشفافية المسبقة
+	Built-in presets don't change: New makes a copy you can edit.	القوالب الجاهزة المدمجة لا تتغير: «جديد» يصنع نسخة قابلة للتحرير.
+	Transparency Flattener Presets	قوالب تسوية الشفافية الجاهزة
 	Color mode	وضع اللون
 	The document has no colour swatches.	لا بطاقات ألوان في المستند.
 	Graphic Style Options	خيارات نمط الرسم
@@ -3325,9 +3325,9 @@
 	Divide and Outline Will Remove Unpainted Artwork	«التقسيم والتحديد» سيزيل العمل الفني غير الملوّن
 	Precision:	الدقة:
 	Remove Redundant Points	أزل النقاط الزائدة
-	Built-in presets are read-only: New… starts an editable copy.	الإعدادات المسبقة المدمجة للقراءة فقط: «جديد…» يبدأ نسخة قابلة للتحرير.
+	Built-in presets are read-only: New… starts an editable copy.	القوالب الجاهزة المدمجة للقراءة فقط: «جديد…» يبدأ نسخة قابلة للتحرير.
 	Differences from {preset}:	الفروق عن {preset}:
-	PDF Presets	إعدادات PDF المسبقة
+	PDF Presets	قوالب PDF الجاهزة
 	1 {unit} on the artboard stands for {real} {unit} in the scene.	{unit} واحد على مساحة العمل يمثل {real} {unit} في المشهد.
 	Define Grid can only change the document where it was opened.	«تعريف الشبكة» يغيّر فقط المستند الذي فُتح فيه.
 	Anchor Point of Perspective Artwork	نقطة إرساء العمل الفني المنظوري
@@ -3359,11 +3359,11 @@
 	It may take minutes, so it runs in the background, where you can cancel it.	قد يستغرق دقائق، لذا يعمل في الخلفية حيث يمكنك إلغاؤه.
 	The drawing was closed while its export options were open	أُغلق الرسم بينما كانت خيارات تصديره مفتوحة
 	The drawing was reverted while its export options were open	أُعيد الرسم إلى نسخته السابقة بينما كانت خيارات تصديره مفتوحة
-	A new preset starting from the selected one	إعداد مسبق جديد يبدأ من المحدد
-	A saved copy of the selected preset	نسخة محفوظة من الإعداد المسبق المحدد
-	Save the selected preset to a file	احفظ الإعداد المسبق المحدد في ملف
+	A new preset starting from the selected one	قالب جاهز جديد يبدأ من المحدد
+	A saved copy of the selected preset	نسخة محفوظة من القالب الجاهز المحدد
+	Save the selected preset to a file	احفظ القالب الجاهز المحدد في ملف
 	Finish the active edit first.	أنهِ التعديل النشط أولًا.
-	Print Presets	إعدادات الطباعة المسبقة
+	Print Presets	قوالب الطباعة الجاهزة
 	[Default] is protected: New… starts an editable copy.	[الافتراضي] محمي: «جديد…» يبدأ نسخة قابلة للتحرير.
 	Paste Profile Mismatch	تعارض ملف التعريف عند اللصق
 	The drawing dragged from was reverted.	أُعيد الرسم الذي سُحب منه إلى نسخته السابقة.
@@ -3384,7 +3384,7 @@
 	Include Hidden Layers	ضمّن الطبقات المخفية
 	Maximum Editability	أقصى قابلية للتحرير
 	Write Layers	اكتب الطبقات
-	Open the original drawing to continue with Recolor with Preset.	افتح الرسم الأصلي للمتابعة مع «إعادة التلوين بإعداد مسبق».
+	Open the original drawing to continue with Recolor with Preset.	افتح الرسم الأصلي للمتابعة مع «إعادة التلوين بقالب جاهز».
 	All Instances	كل النسخ
 	Each Link Separately	كل رابط على حدة
 	Missing Links from This Folder	الروابط المفقودة من هذا المجلد
@@ -3442,7 +3442,7 @@
 	Snap Where the Arc Continues a Path	التصق حيث يتابع القوس مسارًا
 	Third Point Sets Direction	النقطة الثالثة تحدد الاتجاه
 	Tile Edge Color	لون حافة البلاطة
-	Replace the saved presets that have these names?	أستبدل الإعدادات المسبقة المحفوظة بهذه الأسماء؟
+	Replace the saved presets that have these names?	أستبدل القوالب الجاهزة المحفوظة بهذه الأسماء؟
 	Drag a face, an edge or the ring to rotate. Shift turns about one screen axis.	اسحب وجهًا أو حرفًا أو الحلقة للتدوير. وShift يدير حول محور شاشة واحد.
 	Track cube	مكعب التتبع
 	Copy (make a transformed copy)	نسخ (اصنع نسخة محوّلة)
@@ -3623,7 +3623,7 @@
 	Yellow	أصفر
 	Grid Size	حجم الشبكة
 	Grid Colors	ألوان الشبكة
-	Flattener Preset	إعداد التسوية المسبق
+	Flattener Preset	قالب التسوية الجاهز
 	Pattern Swatches	بطاقات الأنماط
 	Spot Color Objects	كائنات الألوان الخاصة
 	Pattern Objects	كائنات الأنماط
@@ -3743,7 +3743,7 @@ anchor	Points:	النقاط:
 	User Library	مكتبة المستخدم
 @plural	{n} step|{n} steps	{n} خطوة|{n} خطوة|{n} خطوتين|{n} خطوات|{n} خطوة|{n} خطوة
 @plural	{n} action|{n} actions	{n} إجراء|{n} إجراء|{n} إجراءين|{n} إجراءات|{n} إجراء|{n} إجراء
-@plural	{n} preset|{n} presets	{n} إعداد|{n} إعداد|{n} إعدادين|{n} إعدادات|{n} إعدادًا|{n} إعداد
+@plural	{n} preset|{n} presets	{n} قالب|{n} قالب|{n} قالبين|{n} قوالب|{n} قالبًا|{n} قالب
 @plural	{n} glyph|{n} glyphs	{n} حرف|{n} حرف|{n} حرفين|{n} حروف|{n} حرفًا|{n} حرف
 @msg	Check the fold lines first.	افحص خطوط الطي أولًا.
 @msg	Two panels pass through each other.	لوحان يمرّان عبر بعضهما.
@@ -3843,7 +3843,7 @@ anchor	Points:	النقاط:
 	Set Size of Each…	اضبط حجم كل واحد…
 	Shape Mode Buttons Make Compound Shapes	أزرار وضع الشكل تصنع أشكالًا مركّبة
 	Shared Edge Merge Tool	أداة دمج الحدود المشتركة
-	Simulate prints overprints as Overprint Preview shows them; separations always keep them. A preset flattens transparency before printing (PostScript files always flatten it).	المحاكاة تطبع التراكبات كما تعرضها معاينة التراكب؛ أما الفصل اللوني فيحتفظ بها دائمًا. الإعداد المسبق يسطّح الشفافية قبل الطباعة (ملفات PostScript تسطّحها دائمًا).
+	Simulate prints overprints as Overprint Preview shows them; separations always keep them. A preset flattens transparency before printing (PostScript files always flatten it).	المحاكاة تطبع التراكبات كما تعرضها معاينة التراكب؛ أما الفصل اللوني فيحتفظ بها دائمًا. القالب الجاهز يسطّح الشفافية قبل الطباعة (ملفات PostScript تسطّحها دائمًا).
 	Smart Pen Panel	لوحة القلم الذكي
 	Smart Pen Tool	أداة القلم الذكي
 	Sort Objects…	رتّب الكائنات…
@@ -3860,11 +3860,11 @@ anchor	Points:	النقاط:
 	Trim covered geometry on Expand Appearance. Live preview keeps the full surface. Transparent paints and surfaces exceeding visibility limits retain all faces.	اقصص الهندسة المغطّاة عند توسيع المظهر. تحتفظ المعاينة الحية بالسطح كاملًا. تحتفظ الألوان الشفافة والأسطح التي تتجاوز حدود الظهور بكل الأوجه.
 	Type Tools	أدوات النص
 	Unit Converter Panel	لوحة محوّل الوحدات
-	User Preset	إعداد مسبق للمستخدم
+	User Preset	قالب جاهز للمستخدم
 	Weed Box and Lines…	قلّم الصندوق والخطوط…
 	30° Angles	زوايا 30°
 	3D Export Format	صيغة تصدير ثلاثي الأبعاد
-	3D Lighting Preset	إعداد إضاءة ثلاثي الأبعاد مسبق
+	3D Lighting Preset	قالب إضاءة ثلاثي الأبعاد جاهز
 	45° Angles	زوايا 45°
 	60° Angles	زوايا 60°
 	90° & 45° & 30° Angles	زوايا 90° و45° و30°
@@ -3916,7 +3916,7 @@ anchor	Points:	النقاط:
 	Appearance of Black	مظهر الأسود
 	Apply Brush	طبّق الفرشاة
 	Apply Effect	طبّق التأثير
-	Apply Gradient Preset	طبّق إعداد التدرج المسبق
+	Apply Gradient Preset	طبّق قالب التدرج الجاهز
 	Apply Graphic Style	طبّق نمط الرسم
 	Apply Last Color	طبّق آخر لون
 	Apply Last Gradient	طبّق آخر تدرج
@@ -3960,10 +3960,10 @@ anchor	Points:	النقاط:
 	Bengali	البنغالية
 	Bevels	حواف مشطوفة
 	Bind Variable	اربط متغيّرًا
-	Blend Easing	تدرّج المزج
-	Blend Info	معلومات المزج
-	Blend Tool	أداة المزج
-	Blends and Transparency	المزج والشفافية
+	Blend Easing	تدرّج الدمج التدريجي
+	Blend Info	معلومات الدمج التدريجي
+	Blend Tool	أداة الدمج التدريجي
+	Blends and Transparency	الدمج التدريجي والشفافية
 	Bloat Tool	أداة الانتفاخ
 	Blob Brush	فرشاة الكتلة
 	Blob Brush Tool	أداة فرشاة الكتلة
@@ -3981,7 +3981,7 @@ anchor	Points:	النقاط:
 	Calligraphic Nibs	رؤوس أقلام الخط
 	Cancel Export	إلغاء التصدير
 	Cancel Font Search	إلغاء البحث عن الخطوط
-	Cancel Image Trace	إلغاء تتبّع الصورة
+	Cancel Image Trace	إلغاء التتبع
 	Cancel Opening	إلغاء الفتح
 	Cancel Place	إلغاء الإدراج
 	Cancel Save	إلغاء الحفظ
@@ -4097,26 +4097,26 @@ anchor	Points:	النقاط:
 	Delete Anchor Point Tool	أداة حذف العقدة
 	Delete Anchor Points	احذف العقد
 	Delete Character Style	احذف نمط المحارف
-	Delete Export Preset	احذف إعداد التصدير المسبق
+	Delete Export Preset	احذف قالب التصدير الجاهز
 	Delete Freeform Point	احذف النقطة الحرة
 	Delete Graphic Style	احذف نمط الرسم
-	Delete Image Trace Preset	احذف إعداد تتبّع الصورة المسبق
+	Delete Image Trace Preset	احذف قالب التتبع الجاهز
 	Delete Library	احذف المكتبة
 	Delete Library Group	احذف مجموعة المكتبة
 	Delete Library Item	احذف عنصر المكتبة
 	Delete Mesh Point	احذف نقطة الشبكة
-	Delete PDF Preset	احذف إعداد PDF المسبق
+	Delete PDF Preset	احذف قالب PDF الجاهز
 	Delete Paragraph Style	احذف نمط الفقرة
 	Delete Pattern	احذف النمط
-	Delete Perspective Grid Preset	احذف إعداد شبكة المنظور المسبق
-	Delete Print Preset	احذف إعداد الطباعة المسبق
+	Delete Perspective Grid Preset	احذف قالب شبكة المنظور الجاهز
+	Delete Print Preset	احذف قالب الطباعة الجاهز
 	Delete Removes Anchor Points and Keeps Paths Joined	الحذف يزيل العقد ويُبقي المسارات موصولة
 	Delete SVG Filter	احذف مرشّح SVG
-	Delete Save for Web Preset	احذف إعداد الحفظ للويب المسبق
+	Delete Save for Web Preset	احذف قالب الحفظ للويب الجاهز
 	Delete Slices	احذف الشرائح
 	Delete Spine Point	احذف نقطة العمود الفقري
 	Delete Toolbar	احذف شريط الأدوات
-	Delete Transparency Flattener Preset	احذف إعداد تسوية الشفافية المسبق
+	Delete Transparency Flattener Preset	احذف قالب تسوية الشفافية الجاهز
 	Delete Width Point	احذف نقطة العرض
 	Delete Workspace	احذف بيئة العمل
 	Delete from Custom Dictionary	احذف من القاموس المخصص
@@ -4206,17 +4206,17 @@ anchor	Points:	النقاط:
 	Export DXF	صدّر DXF
 	Export Document	صدّر المستند
 	Export EPS	صدّر EPS
-	Export Export Presets	صدّر إعدادات التصدير المسبقة
-	Export Image Trace Presets	صدّر إعدادات تتبّع الصورة المسبقة
+	Export Export Presets	صدّر قوالب التصدير الجاهزة
+	Export Image Trace Presets	صدّر قوالب التتبع الجاهزة
 	Export Keyboard Shortcuts as Text…	صدّر اختصارات لوحة المفاتيح كنص…
 	Export Library	صدّر المكتبة
 	Export PDF	صدّر PDF
-	Export PDF Presets	صدّر إعدادات PDF المسبقة
-	Export Perspective Grid Presets	صدّر إعدادات شبكة المنظور المسبقة
+	Export PDF Presets	صدّر قوالب PDF الجاهزة
+	Export Perspective Grid Presets	صدّر قوالب شبكة المنظور الجاهزة
 	Export Preferences	صدّر التفضيلات
-	Export Presets	صدّر الإعدادات المسبقة
-	Export Print Presets	صدّر إعدادات الطباعة المسبقة
-	Export Transparency Flattener Presets	صدّر إعدادات تسوية الشفافية المسبقة
+	Export Presets	صدّر القوالب الجاهزة
+	Export Print Presets	صدّر قوالب الطباعة الجاهزة
+	Export Transparency Flattener Presets	صدّر قوالب تسوية الشفافية الجاهزة
 	Export for Screens Settings	إعدادات التصدير للشاشات
 	Extend Path	مدّد المسار
 	Extend Path Tool	أداة تمديد المسار
@@ -4275,7 +4275,7 @@ anchor	Points:	النقاط:
 	Glyph Categories	فئات المحارف
 	Go to Artboard	انتقل إلى مساحة العمل
 	Gradient Finishes	تشطيبات التدرج
-	Gradient Presets	إعدادات التدرج المسبقة
+	Gradient Presets	قوالب التدرج الجاهزة
 	Gradient Tool	أداة التدرج
 	Gradient Vector	متجه التدرج
 	Grain	حبيبات
@@ -4322,22 +4322,22 @@ anchor	Points:	النقاط:
 	Identify Objects By	عرّف الكائنات بحسب
 	Image Brush	فرشاة صورة
 	Image Info	معلومات الصورة
-	Image Trace Presets	إعدادات تتبّع الصورة المسبقة
-	Image Trace Preview	معاينة تتبّع الصورة
-	Image Trace View	عرض تتبّع الصورة
+	Image Trace Presets	قوالب التتبع الجاهزة
+	Image Trace Preview	معاينة التتبع
+	Image Trace View	عرض التتبع
 	Import Composite Fonts	استورد الخطوط المركّبة
-	Import Export Presets	استورد إعدادات التصدير المسبقة
-	Import Image Trace Presets	استورد إعدادات تتبّع الصورة المسبقة
+	Import Export Presets	استورد قوالب التصدير الجاهزة
+	Import Image Trace Presets	استورد قوالب التتبع الجاهزة
 	Import Keyboard Shortcuts…	استورد اختصارات لوحة المفاتيح…
 	Import Library	استورد المكتبة
 	Import Matches	مطابقات الاستيراد
 	Import Metadata Template…	استورد قالب البيانات الوصفية…
-	Import PDF Presets	استورد إعدادات PDF المسبقة
-	Import Perspective Grid Presets	استورد إعدادات شبكة المنظور المسبقة
+	Import PDF Presets	استورد قوالب PDF الجاهزة
+	Import Perspective Grid Presets	استورد قوالب شبكة المنظور الجاهزة
 	Import Preferences	استورد التفضيلات
-	Import Print Presets	استورد إعدادات الطباعة المسبقة
+	Import Print Presets	استورد قوالب الطباعة الجاهزة
 	Import Shortcut Set…	استورد مجموعة اختصارات…
-	Import Transparency Flattener Presets	استورد إعدادات تسوية الشفافية المسبقة
+	Import Transparency Flattener Presets	استورد قوالب تسوية الشفافية الجاهزة
 	Include Action Steps	أدرج خطوات الإجراء
 	Include SVG Code	أدرج شيفرة SVG
 	Increase Arc Size	كبّر حجم القوس
@@ -4516,7 +4516,7 @@ anchor	Points:	النقاط:
 	New Brush…	فرشاة جديدة…
 	New Character Style…	نمط محارف جديد…
 	New Color Group…	مجموعة ألوان جديدة…
-	New Document Presets	إعدادات المستند الجديد المسبقة
+	New Document Presets	قوالب المستند الجديد الجاهزة
 	New Document Profiles	ملفات المستند الجديد التعريفية
 	New Graphic Style	نمط رسم جديد
 	New Layer Options…	خيارات طبقة جديدة…
@@ -4552,11 +4552,11 @@ anchor	Points:	النقاط:
 	On Copy	عند النسخ
 	On Paste	عند اللصق
 	On Screen	على الشاشة
-	One Point Perspective Preset 1	إعداد منظور نقطة واحدة المسبق 1
-	One Point Perspective Preset 2	إعداد منظور نقطة واحدة المسبق 2
-	One Point Perspective Preset 3	إعداد منظور نقطة واحدة المسبق 3
-	One Point Perspective Preset 4	إعداد منظور نقطة واحدة المسبق 4
-	One Point Perspective Preset 5	إعداد منظور نقطة واحدة المسبق 5
+	One Point Perspective Preset 1	قالب منظور نقطة واحدة الجاهز 1
+	One Point Perspective Preset 2	قالب منظور نقطة واحدة الجاهز 2
+	One Point Perspective Preset 3	قالب منظور نقطة واحدة الجاهز 3
+	One Point Perspective Preset 4	قالب منظور نقطة واحدة الجاهز 4
+	One Point Perspective Preset 5	قالب منظور نقطة واحدة الجاهز 5
 	Opacity Mask Info	معلومات قناع العتامة
 	Opacity Mask Options	خيارات قناع العتامة
 	Open Document	افتح مستندًا
@@ -4573,11 +4573,11 @@ anchor	Points:	النقاط:
 	Overlay	تراكب
 	Override Character Color	تجاوز لون المحرف
 	PDF Info	معلومات PDF
-	PDF Preset	إعداد PDF المسبق
+	PDF Preset	قالب PDF الجاهز
 	PDF Settings	إعدادات PDF
 	PDF Text	نص PDF
 	PSD Info	معلومات PSD
-	Page Isolated Blending	مزج معزول للصفحة
+	Page Isolated Blending	دمج معزول للصفحة
 	Page Knockout Group	مجموعة إخراج الصفحة
 	Paint	رسم
 	Paint Daubs…	لطخات طلاء…
@@ -4598,8 +4598,8 @@ anchor	Points:	النقاط:
 	Pathfinder Options…	خيارات عمليات الأشكال…
 	Pattern Borders	حدود الأنماط
 	Pattern Editing	تحرير الأنماط
-	Perspective Grid Preset	إعداد شبكة المنظور المسبق
-	Perspective Grid Presets	إعدادات شبكة المنظور المسبقة
+	Perspective Grid Preset	قالب شبكة المنظور الجاهز
+	Perspective Grid Presets	قوالب شبكة المنظور الجاهزة
 	Perspective Grid Tool	أداة شبكة المنظور
 	Perspective Plane Options…	خيارات مستوى المنظور…
 	Perspective Selection Tool	أداة تحديد المنظور
@@ -4634,7 +4634,7 @@ anchor	Points:	النقاط:
 	Primary	أساسي
 	Print Ink Fixes	إصلاحات حبر الطباعة
 	Print Ink Fixes…	إصلاحات حبر الطباعة…
-	Print Preset	إعداد الطباعة المسبق
+	Print Preset	قالب الطباعة الجاهز
 	Print Preview	معاينة الطباعة
 	Print Setup	إعداد الطباعة
 	Print Tiling	تجزئة الطباعة
@@ -4805,22 +4805,22 @@ anchor	Points:	النقاط:
 	Save Color Table	احفظ جدول الألوان
 	Save Document	احفظ المستند
 	Save Document Info…	احفظ معلومات المستند…
-	Save Export Preset	احفظ إعداد التصدير المسبق
-	Save Gradient Preset	احفظ إعداد التدرج المسبق
-	Save Image Trace Preset	احفظ إعداد تتبّع الصورة المسبق
+	Save Export Preset	احفظ قالب التصدير الجاهز
+	Save Gradient Preset	احفظ قالب التدرج الجاهز
+	Save Image Trace Preset	احفظ قالب التتبع الجاهز
 	Save PDF Dialog	احفظ مربع حوار PDF
-	Save PDF Preset	احفظ إعداد PDF المسبق
-	Save Perspective Grid Preset	احفظ إعداد شبكة المنظور المسبق
-	Save Print Preset	احفظ إعداد الطباعة المسبق
+	Save PDF Preset	احفظ قالب PDF الجاهز
+	Save Perspective Grid Preset	احفظ قالب شبكة المنظور الجاهز
+	Save Print Preset	احفظ قالب الطباعة الجاهز
 	Save Proof Setup…	احفظ إعداد المعاينة…
 	Save Recovery Data	احفظ بيانات الاستعادة
-	Save Save for Web Preset	احفظ إعداد الحفظ للويب المسبق
+	Save Save for Web Preset	احفظ قالب الحفظ للويب الجاهز
 	Save Summary…	احفظ الملخّص…
 	Save Symbol Library…	احفظ مكتبة الرموز…
 	Save Theme	احفظ السمة
-	Save Transparency Flattener Preset	احفظ إعداد تسوية الشفافية المسبق
+	Save Transparency Flattener Preset	احفظ قالب تسوية الشفافية الجاهز
 	Save for Web	احفظ للويب
-	Save for Web Presets	إعدادات الحفظ للويب المسبقة
+	Save for Web Presets	قوالب الحفظ للويب الجاهزة
 	Save for Web Preview	معاينة الحفظ للويب
 	Save for Web Settings	إعدادات الحفظ للويب
 	Saved Proof Setups	إعدادات المعاينة المحفوظة
@@ -5082,11 +5082,11 @@ anchor	Points:	النقاط:
 	Toolbar: Show Controls	شريط الأدوات: اعرض عناصر التحكم
 	Toolbar: Single/Double Column	شريط الأدوات: عمود واحد/عمودان
 	Torn Edges…	حواف ممزّقة…
-	Three Point Perspective Preset 1	إعداد منظور ثلاث نقاط المسبق 1
-	Three Point Perspective Preset 2	إعداد منظور ثلاث نقاط المسبق 2
-	Three Point Perspective Preset 3	إعداد منظور ثلاث نقاط المسبق 3
-	Three Point Perspective Preset 4	إعداد منظور ثلاث نقاط المسبق 4
-	Three Point Perspective Preset 5	إعداد منظور ثلاث نقاط المسبق 5
+	Three Point Perspective Preset 1	قالب منظور ثلاث نقاط الجاهز 1
+	Three Point Perspective Preset 2	قالب منظور ثلاث نقاط الجاهز 2
+	Three Point Perspective Preset 3	قالب منظور ثلاث نقاط الجاهز 3
+	Three Point Perspective Preset 4	قالب منظور ثلاث نقاط الجاهز 4
+	Three Point Perspective Preset 5	قالب منظور ثلاث نقاط الجاهز 5
 	Touch Type	الكتابة باللمس
 	Touch Type Tool	أداة الكتابة باللمس
 	Trackpad Gesture to Rotate View	إيماءة لوحة اللمس لتدوير العرض
@@ -5159,11 +5159,11 @@ anchor	Points:	النقاط:
 	[2P-Normal View]	[عرض نقطتين - عادي]
 	[3P-Low View]	[عرض ثلاث نقاط - منخفض]
 	[3P-Normal View]	[عرض ثلاث نقاط - عادي]
-	Two Point Perspective Preset 1	إعداد منظور نقطتين المسبق 1
-	Two Point Perspective Preset 2	إعداد منظور نقطتين المسبق 2
-	Two Point Perspective Preset 3	إعداد منظور نقطتين المسبق 3
-	Two Point Perspective Preset 4	إعداد منظور نقطتين المسبق 4
-	Two Point Perspective Preset 5	إعداد منظور نقطتين المسبق 5
+	Two Point Perspective Preset 1	قالب منظور نقطتين الجاهز 1
+	Two Point Perspective Preset 2	قالب منظور نقطتين الجاهز 2
+	Two Point Perspective Preset 3	قالب منظور نقطتين الجاهز 3
+	Two Point Perspective Preset 4	قالب منظور نقطتين الجاهز 4
+	Two Point Perspective Preset 5	قالب منظور نقطتين الجاهز 5
 	User Brush Library 1	مكتبة فُرَش المستخدم 1
 	User Graphic Style Library 1	مكتبة أنماط رسم المستخدم 1
 	User Swatch Library 1	مكتبة بطاقات المستخدم 1
@@ -5206,7 +5206,7 @@ anchor	Points:	النقاط:
 	User Symbol Library 10	مكتبة رموز المستخدم 10
 	PRs	طلبات السحب
 @plural	{n} PR|{n} PRs	{n} طلب سحب|{n} طلب سحب|{n} طلبَي سحب|{n} طلبات سحب|{n} طلب سحب|{n} طلب سحب
-	Preset {number}	الإعداد {number}
+	Preset {number}	القالب {number}
 	@{login}: {prs}, {commits}, +{added} / −{deleted} lines (Δ {delta}), +{binary_added} / −{binary_deleted} binary assets, {first} – {last}	@{login}: {prs}، {commits}، +{added} / −{deleted} سطرًا (Δ {delta})، +{binary_added} / −{binary_deleted} أصول ثنائية، {first} – {last}
 diagnostics	render	التصيير
 diagnostics	ui	الواجهة
@@ -5215,15 +5215,15 @@ file-filter	Action sets	مجموعات الإجراءات
 file-filter	All placeable files	كل الملفات القابلة للإدراج
 file-filter	All readable files	كل الملفات القابلة للقراءة
 file-filter	Composite fonts	الخطوط المركّبة
-file-filter	Export presets	إعدادات التصدير المسبقة
-file-filter	Flattener presets	إعدادات التسوية المسبقة
-file-filter	PDF presets	إعدادات PDF المسبقة
+file-filter	Export presets	قوالب التصدير الجاهزة
+file-filter	Flattener presets	قوالب التسوية الجاهزة
+file-filter	PDF presets	قوالب PDF الجاهزة
 file-filter	PDF-compatible .ai	.ai متوافق مع PDF
-file-filter	Print presets	إعدادات الطباعة المسبقة
+file-filter	Print presets	قوالب الطباعة الجاهزة
 file-filter	SVG Compressed	SVG مضغوط
 file-filter	Swatch libraries	مكتبات البطاقات
 file-filter	Templates	القوالب
-file-filter	Tracing presets	إعدادات التتبّع المسبقة
+file-filter	Tracing presets	قوالب التتبّع الجاهزة
 file-filter	Kasheeda Template	قالب كشيدة
 swatch	Amber	كهرماني
 swatch	Aqua	مائي
@@ -5298,19 +5298,19 @@ swatch	[Registration]	[تسجيل]
 	Duplicate Rows	استنساخ الصفوف
 	Edit Perspective Grid	تحرير شبكة المنظور
 	Edit SVG Filter	تحرير مرشّح SVG
-	Expand Blend	توسيع المزج
+	Expand Blend	توسيع الدمج التدريجي
 	Expand Envelope	توسيع المغلف
-	Expand Image Trace	توسيع تتبّع الصورة
+	Expand Image Trace	توسيع التتبع
 	Expand Live Paint	توسيع التلوين المباشر
 	Expand Objects on Path	توسيع الكائنات على المسار
 	Fix Issues	إصلاح المشكلات
 	Group by Column	تجميع بحسب العمود
-	Image Trace (Make and Expand)	تتبّع الصورة (إنشاء وتوسيع)
+	Image Trace (Make and Expand)	صورة إلى مسار (إنشاء وتوسيع)
 	Live Shape	شكل حي
 	Load All Styles	تحميل كل الأنماط
 	Load Character Styles	تحميل أنماط المحارف
 	Load Paragraph Styles	تحميل أنماط الفقرات
-	Make Blend	إنشاء مزج
+	Make Blend	إنشاء دمج تدريجي
 	Make Dynamic	إنشاء ديناميكي
 	Make Envelope	إنشاء مغلف
 	Make Intertwine	إنشاء تشابك
@@ -5328,9 +5328,9 @@ swatch	[Registration]	[تسجيل]
 	Place from Library	إدراج من المكتبة
 	Pucker	تجعيد
 	Rearrange Artboards	إعادة ترتيب مساحات العمل
-	Release Blend	تحرير المزج
+	Release Blend	تحرير الدمج التدريجي
 	Release Envelope	تحرير المغلف
-	Release Image Trace	تحرير تتبّع الصورة
+	Release Image Trace	تحرير التتبع
 	Release Intertwine	تحرير التشابك
 	Release Live Paint	تحرير التلوين المباشر
 	Release Repeat	تحرير التكرار
@@ -5414,7 +5414,7 @@ swatch	[Registration]	[تسجيل]
 @msg	A graphic's art may be nested at most {MAX_LEVELS} levels deep: simplify the symbol's art	يجب ألا يتجاوز عمق تداخل العناصر في الرسم {MAX_LEVELS} مستوى؛ يرجى تبسيط مكونات الرمز
 @msg	A graphic's art may nest symbols at most {MAX_NESTING} levels deep: simplify the symbol's art	يجب ألا يتجاوز عمق تداخل الرموز داخل الرسم {MAX_NESTING} مستوى؛ يرجى تبسيط مكونات الرمز
 @msg	A plane has one face: map its graphics onto the front	للمستوى وجه واحد فقط؛ لذا يجب تعيين رسوماته على الوجه الأمامي
-@msg	A preset with this name already exists.	يوجد بالفعل إعداد مسبق يحمل هذا الاسم
+@msg	A preset with this name already exists.	يوجد بالفعل قالب جاهز يحمل هذا الاسم
 @msg	A print job from an earlier script still waits for approval	توجد مهمة طباعة من برنامج نصي سابق لا تزال بانتظار الموافقة
 @msg	A profile supports one Revolve effect. Edit the existing effect's options instead.	يدعم الملف الشخصي تأثير تدوير واحدًا فقط؛ يرجى تعديل خيارات التأثير الموجود حاليًا بدلاً من ذلك
 @msg	A tag is added to a page item's tags, not to the document's	تُضاف الوسم إلى وسوم عنصر الصفحة، وليس إلى وسوم المستند
@@ -5434,7 +5434,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Batch cannot play an action with a stop	لا يمكن للمعالجة الدفعية تنفيذ إجراء يتضمن أمر "إيقاف"
 @msg	Batch: {count} processed	المعالجة الدفعية: تمت معالجة {count}
 @msg	Batch: {count} processed, {failed} failed	المعالجة الدفعية: تمت معالجة {count}، بينما فشلت معالجة {failed}
-@msg	Blend Options is no longer open	نافذة خيارات الدمج لم تعد مفتوحة
+@msg	Blend Options is no longer open	نافذة خيارات الدمج التدريجي لم تعد مفتوحة
 @msg	Blend colors: select at least three objects with filled colours	دمج الألوان: يرجى تحديد ثلاثة كائنات على الأقل ذات ألوان مملوءة
 @msg	Boolean.prototype.{name} was called on a value that is not a Boolean	تم استدعاء Boolean.prototype.{name} على قيمة ليست من نوع Boolean
 @msg	CDR {version} drawings can't be opened: Kasheeda reads versions 1 to 27	لا يمكن فتح ملفات CDR {version}: يدعم برنامج كشيدة الإصدارات من 1 إلى 27
@@ -5565,12 +5565,12 @@ swatch	[Registration]	[تسجيل]
 @msg	HTML Text applies to object slices of type only	ينطبق نص HTML على شرائح الكائنات من هذا النوع فقط
 @msg	History Options… is not available	خيار "السجل..." غير متاح
 @msg	Identify Objects By is XML ID: the name must be a valid XML ID (start with a letter, underscore or colon; no spaces)	تحديد الكائنات بواسطة "معرّف XML": يجب أن يكون الاسم معرّف XML صالحاً (يبدأ بحرف أو شرطة سفلية أو نقطتين رأسيتين؛ ولا يحتوي على مسافات)
-@msg	Image Trace failed: internal error: its thread stopped (please report this bug)	فشلت عملية "تتبع الصورة": خطأ داخلي، توقف المسار الخاص بها (يرجى الإبلاغ عن هذا الخطأ)
-@msg	Image Trace failed: {e}	فشلت عملية "تتبع الصورة": {e}
-@msg	Image Trace finished, but its document was closed	اكتملت عملية "تتبع الصورة"، ولكن تم إغلاق المستند الخاص بها
-@msg	Image Trace finished, but its document was reverted: trace it again	اكتملت عملية "تتبع الصورة"، ولكن تمت استعادة المستند إلى حالته السابقة: يرجى إعادة إجراء التتبع
-@msg	Image Trace finished, but the image or its settings changed meanwhile: trace it again	اكتملت عملية "تتبع الصورة"، ولكن تغيرت الصورة أو إعداداتها في هذه الأثناء: يرجى إعادة إجراء التتبع
-@msg	Image Trace: the traced image is missing	عملية "تتبع الصورة": الصورة المراد تتبعها مفقودة
+@msg	Image Trace failed: internal error: its thread stopped (please report this bug)	فشلت عملية "التتبع": خطأ داخلي، توقف المسار الخاص بها (يرجى الإبلاغ عن هذا الخطأ)
+@msg	Image Trace failed: {e}	فشلت عملية "التتبع": {e}
+@msg	Image Trace finished, but its document was closed	اكتملت عملية "التتبع"، ولكن تم إغلاق المستند الخاص بها
+@msg	Image Trace finished, but its document was reverted: trace it again	اكتملت عملية "التتبع"، ولكن تمت استعادة المستند إلى حالته السابقة: يرجى إعادة إجراء التتبع
+@msg	Image Trace finished, but the image or its settings changed meanwhile: trace it again	اكتملت عملية "التتبع"، ولكن تغيرت الصورة أو إعداداتها في هذه الأثناء: يرجى إعادة إجراء التتبع
+@msg	Image Trace: the traced image is missing	عملية "التتبع": الصورة المراد تتبعها مفقودة
 @msg	Import SVG Filter reads SVG files, not SVGZ	تستطيع أداة استيراد مرشحات SVG قراءة ملفات SVG فقط، ولا تدعم ملفات SVGZ
 @msg	Import reads a data source file ending in .csv, .tsv, .txt or .xml	تتطلب عملية الاستيراد ملف مصدر بيانات ينتهي بالامتدادات: .csv أو .tsv أو .txt أو .xml
 @msg	Imported library {name}	تم استيراد المكتبة {name}
@@ -5637,7 +5637,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Offset Path: {e}	مسار الإزاحة: {e}
 @msg	One path lies inside the other, so they have no common tangents	يقع أحد المسارين داخل الآخر، لذا لا يوجد بينهما مماسات مشتركة
 @msg	One path lies inside the other, so they have no internal tangents	يقع أحد المسارين داخل الآخر، لذا لا يوجد بينهما مماسات داخلية
-@msg	Only Image Trace can make a tracing	لا يمكن إنشاء تتبع إلا باستخدام ميزة "تتبع الصورة"
+@msg	Only Image Trace can make a tracing	لا يمكن إنشاء تتبع إلا باستخدام ميزة "التتبع"
 @msg	Only linear dimensions are horizontal or vertical	الأبعاد الخطية فقط هي التي تكون أفقية أو رأسية
 @msg	Only the fill, stroke, opacity and blend of a path, compound path or type selected in a symbol instance can change	لا يمكن تغيير سوى خصائص التعبئة أو الحد أو العتامة أو المزج للمسارات أو المسارات المركبة أو النصوص المحددة داخل نسخة من رمز
 @msg	Only the person at the keyboard can allow a script's file access	لا يمكن السماح للنص البرمجي بالوصول إلى الملفات إلا من خلال الشخص الموجود أمام لوحة المفاتيح
@@ -5704,7 +5704,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Release Guides: no guides	تحرير الأدلة: لا توجد أدلة
 @msg	Release: no layer to put the rectangle in	تحرير: لا توجد طبقة لوضع المستطيل فيها
 @msg	Reordering a path inside a compound path is not available yet	إعادة ترتيب مسار داخل مسار مركب غير متاحة حالياً
-@msg	Replace Spine: select a blend and a path	استبدال المحور: يرجى تحديد مزيج ومسار
+@msg	Replace Spine: select a blend and a path	استبدال المحور: يرجى تحديد دمج تدريجي ومسار
 @msg	Return to the original drawing to save the PDF or its summary	عُد إلى الرسم الأصلي لحفظ ملف PDF أو ملخصه
 @msg	Retype failed: internal error: its thread stopped (please report this bug)	فشلت عملية إعادة التعرف على النص: خطأ داخلي، توقف المسار البرمجي (يرجى الإبلاغ عن هذا الخطأ)
 @msg	Retype finished, but the document or its selection changed meanwhile: run it again	اكتملت عملية إعادة التعرف على النص، لكن المستند أو التحديد تغير أثناء ذلك: يرجى المحاولة مجدداً
@@ -5870,14 +5870,14 @@ swatch	[Registration]	[تسجيل]
 @msg	Too many type objects to change at once	عدد كبير جدًا من كائنات النوع المراد تغييرها دفعة واحدة
 @msg	TracingObject.expandTracing(true) is not implemented	الدالة TracingObject.expandTracing غير مُنفَّذة
 @msg	TracingOptions requires fills or strokes	تتطلب TracingOptions وجود تعبئات أو حدود
-@msg	TracingOptions.loadFromPreset: no built-in or saved preset has that name	TracingOptions.loadFromPreset: لا يوجد إعداد مسبق -سواء كان مدمجًا أو محفوظًا- يحمل هذا الاسم
+@msg	TracingOptions.loadFromPreset: no built-in or saved preset has that name	TracingOptions.loadFromPreset: لا يوجد قالب جاهز -سواء كان مدمجًا أو محفوظًا- يحمل هذا الاسم
 @msg	TracingOptions.palette must be a string	يجب أن تكون TracingOptions.palette عبارة عن سلسلة نصية
 @msg	TracingOptions.tracingMode has no value for this tracing's mode	لا توجد قيمة لـ TracingOptions.tracingMode تتوافق مع نمط التتبع الحالي
 @msg	TracingOptions.tracingMode must be a TracingModeType value	يجب أن تكون قيمة TracingOptions.tracingMode من نوع TracingModeType
-@msg	TracingOptions.{method} needs a preset name, as a string	يتطلب TracingOptions.{method} اسم إعداد مسبق بصيغة نصية
-@msg	TracingOptions.{method}: a preset name cannot hold / \\ : or control characters	TracingOptions.{method}: لا يمكن أن يحتوي اسم الإعداد المسبق على الرموز / \\ : أو رموز التحكم
-@msg	TracingOptions.{method}: a preset name has at most {MAX_PRESET_NAME} bytes	TracingOptions.{method}: يجب ألا يتجاوز طول اسم الإعداد المسبق {MAX_PRESET_NAME} بايت
-@msg	TracingOptions.{method}: the preset name is empty	TracingOptions.{method}: اسم الإعداد المسبق فارغ
+@msg	TracingOptions.{method} needs a preset name, as a string	يتطلب TracingOptions.{method} اسم قالب جاهز بصيغة نصية
+@msg	TracingOptions.{method}: a preset name cannot hold / \\ : or control characters	TracingOptions.{method}: لا يمكن أن يحتوي اسم القالب الجاهز على الرموز / \\ : أو رموز التحكم
+@msg	TracingOptions.{method}: a preset name has at most {MAX_PRESET_NAME} bytes	TracingOptions.{method}: يجب ألا يتجاوز طول اسم القالب الجاهز {MAX_PRESET_NAME} بايت
+@msg	TracingOptions.{method}: the preset name is empty	TracingOptions.{method}: اسم القالب الجاهز فارغ
 @msg	TracingOptions.{name} has an invalid value	يحتوي {name} على قيمة غير صالحة
 @msg	TracingOptions.{name} has no value for the Split view	لا توجد قيمة لـ {name} في وضع العرض المقسم
 @msg	TracingOptions.{name} is out of range: {range}	القيمة {name} خارج النطاق المسموح: {range}
@@ -5906,7 +5906,7 @@ swatch	[Registration]	[تسجيل]
 @msg	[x, y] (two numbers)	[x, y] (رقمان)
 @msg	[{j}] `{_1}`: {why}	[{j}] `{_1}`: {why}
 @msg	\\ at end of pattern	\\ في نهاية النمط
-@msg	`Custom` stands for changed settings: save the preset under another name	`Custom` تشير إلى إعدادات مُعدَّلة: احفظ الإعداد المسبق باسم آخر
+@msg	`Custom` stands for changed settings: save the preset under another name	`Custom` تشير إلى إعدادات مُعدَّلة: احفظ القالب الجاهز باسم آخر
 @msg	`Face` and `Edge` name the faces and edges of a Live Paint group: give the path another name	`Face` و`Edge` تسميان أوجه وحواف مجموعة "الرسم المباشر": أعطِ المسار اسماً آخر
 @msg	`__category` takes text	`__category` تقبل نصاً
 @msg	`__doc` must be a document id	يجب أن تكون قيمة `__doc` مُعرِّف مستند
@@ -6075,7 +6075,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`events` needs the permission `events`, and `events` needs a list of `events`	`events` يتطلب الإذن `events`، كما يتطلب `events` قائمة بـ `events`
 @msg	`every` must be "all", "odd" or "even", not {v}	يجب أن تكون قيمة `every` "all"، أو "odd"، أو "even"، ولا يمكن أن تكون {v}
 @msg	`expand` must be true or false	يجب أن تكون قيمة `expand` قيمة منطقية (true أو false)
-@msg	`exportPreset` is the name of a preset of document.exportPresets.list	`exportPreset` هو اسم لإعداد مسبق ضمن document.exportPresets.list
+@msg	`exportPreset` is the name of a preset of document.exportPresets.list	`exportPreset` هو اسم لقالب جاهز ضمن document.exportPresets.list
 @msg	`family` is required	`family` مطلوب
 @msg	`family` must be a string	يجب أن تكون قيمة `family` سلسلة نصية
 @msg	`fidelity` must be from 0.01 to 100 pt	`fidelity` يجب أن تتراوح قيمته بين 0.01 و100 نقطة
@@ -6125,7 +6125,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`grant` must be a list of permission names	يجب أن تكون قيمة `grant` قائمة بأسماء الأذونات
 @msg	`grant` names an unknown permission `{shown}`	`grant` يشير إلى إذن غير معروف `{shown}`
 @msg	`groupColors` must be an array	يجب أن تكون قيمة `groupColors` مصفوفة
-@msg	`group` does not apply to a preset	`group` لا ينطبق على الإعدادات المسبقة
+@msg	`group` does not apply to a preset	`group` لا ينطبق على القوالب الجاهزة
 @msg	`group` must be a color group name, not {v}	يجب أن تكون قيمة `group` اسم مجموعة ألوان، وليس {v}
 @msg	`group` must be a colour group name	يجب أن تكون قيمة `group` اسم مجموعة ألوان
 @msg	`group` must be one of {_1}	يجب أن تكون قيمة `group` أحد القيم التالية: {_1}
@@ -6247,13 +6247,13 @@ swatch	[Registration]	[تسجيل]
 @msg	`name` must be a string	يجب أن تكون قيمة `name` سلسلة نصية
 @msg	`name` must be the name of a script engine	يجب أن تكون قيمة `name` اسم محرك نصوص برمجية
 @msg	`name` must not be empty	`name` يجب ألا يكون فارغاً
-@msg	`names` is a list of preset names	`names` عبارة عن قائمة بأسماء الإعدادات المسبقة
-@msg	`names` lists preset names	`names` تسرد أسماء الإعدادات المسبقة
+@msg	`names` is a list of preset names	`names` عبارة عن قائمة بأسماء القوالب الجاهزة
+@msg	`names` lists preset names	`names` تسرد أسماء القوالب الجاهزة
 @msg	`names` must be a list of names	يجب أن تكون قيمة `names` قائمة بأسماء
 @msg	`names` must be a list of swatch names	يجب أن تكون قيمة `names` قائمة بأسماء عينات الألوان
-@msg	`names` must be an array of preset names	يجب أن تكون قيمة `names` مصفوفة من أسماء الإعدادات المسبقة
+@msg	`names` must be an array of preset names	يجب أن تكون قيمة `names` مصفوفة من أسماء القوالب الجاهزة
 @msg	`names` must be an array of style names	يجب أن تكون قيمة `names` مصفوفة من أسماء الأنماط
-@msg	`names` must hold preset names	`names` يجب أن تحتوي على أسماء إعدادات مسبقة
+@msg	`names` must hold preset names	`names` يجب أن تحتوي على أسماء قوالب جاهزة
 @msg	`neighbor` must be area type or type on a path	يجب أن تكون قيمة `neighbor` من نوع "نص داخل مساحة" أو "نص على مسار"
 @msg	`newName` is empty	`newName` فارغ
 @msg	`new` is a design name, or true	يجب أن تكون قيمة `new` اسم تصميم، أو القيمة true
@@ -6656,10 +6656,10 @@ swatch	[Registration]	[تسجيل]
 @msg	`{name}` in the Word document is not UTF-8 or UTF-16 text	`{name}` في مستند Word ليس نصاً بتنسيق UTF-8 أو UTF-16
 @msg	`{name}` in the Word document is not well-formed XML: {e}	`{name}` في مستند Word ليس ملف XML مصاغاً بشكل صحيح: {e}
 @msg	`{name}` in the Word document nests elements more than {MAX_NESTING} deep	`{name}` في مستند Word يحتوي على عناصر متداخلة تتجاوز الحد المسموح به {MAX_NESTING} عميق
-@msg	`{name}` is a built-in preset and can't change: save it under another name	`{name}` هو إعداد مسبق مدمج ولا يمكن تغييره: يرجى حفظه باسم آخر
-@msg	`{name}` is a built-in preset and is read-only: save it under another name	`{name}` هو إعداد مسبق مدمج ومحمي ضد الكتابة (للقراءة فقط): يرجى حفظه باسم آخر
-@msg	`{name}` is a built-in preset and stays	`{name}` هو إعداد مسبق مدمج ولا يمكن تعديله
-@msg	`{name}` is a built-in preset: save under another name	`{name}` هو إعداد مسبق مدمج: يرجى حفظه باسم آخر
+@msg	`{name}` is a built-in preset and can't change: save it under another name	`{name}` هو قالب جاهز مدمج ولا يمكن تغييره: يرجى حفظه باسم آخر
+@msg	`{name}` is a built-in preset and is read-only: save it under another name	`{name}` هو قالب جاهز مدمج ومحمي ضد الكتابة (للقراءة فقط): يرجى حفظه باسم آخر
+@msg	`{name}` is a built-in preset and stays	`{name}` هو قالب جاهز مدمج ولا يمكن تعديله
+@msg	`{name}` is a built-in preset: save under another name	`{name}` هو قالب جاهز مدمج: يرجى حفظه باسم آخر
 @msg	`{name}` is a built-in profile and stays	`{name}` هو ملف تعريف مدمج ولا يمكن تعديله
 @msg	`{name}` is a file of its own, which can only be found next to the DCS file's path	`{name}` هو ملف مستقل، لا يمكن العثور عليه إلا بجوار مسار ملف DCS
 @msg	`{name}` is a process colour: tints apply to global and spot colours	`{name}` هو لون معالجة: تنطبق التدرجات اللونية على الألوان العامة والألوان الموضعية
@@ -6668,7 +6668,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`{name}` is a working space: choose another with edit.colorSettings first	`{name}` هو مساحة عمل: يجب اختيار مساحة أخرى عبر إعدادات الألوان أولاً
 @msg	`{name}` is built in and stays	`{name}` هو عنصر مدمج ولا يمكن تعديله
 @msg	`{name}` is no recovery entry name	`{name}` ليس اسماً صالحاً لإدخال الاستعادة
-@msg	`{name}` is the name of a built-in preset: rename it in the file	`{name}` هو اسم لإعداد مسبق مدمج: يجب إعادة تسميته داخل الملف
+@msg	`{name}` is the name of a built-in preset: rename it in the file	`{name}` هو اسم لقالب جاهز مدمج: يجب إعادة تسميته داخل الملف
 @msg	`{name}` isn't a colour swatch	`{name}` ليس عينة لونية
 @msg	`{name}` isn't a global or spot color	`{name}` ليس لوناً عاماً أو لوناً موضعياً
 @msg	`{name}` takes a paint of its own kind (colour, gradient or pattern)	`{name}` يتطلب نوعاً مطابقاً من التعبئة (لون، أو تدرج لوني، أو نمط
@@ -6694,7 +6694,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`{n}` can't be deleted	`{n}` لا يمكن حذفه
 @msg	`{n}` can't be merged	`{n}` لا يمكن دمجه
 @msg	`{n}` can't be moved	`{n}` لا يمكن نقله
-@msg	`{n}` is a built-in preset: only saved presets are exported	`{n}` هو إعداد مسبق مدمج: يتم تصدير الإعدادات المسبقة المحفوظة فقط
+@msg	`{n}` is a built-in preset: only saved presets are exported	`{n}` هو قالب جاهز مدمج: يتم تصدير القوالب الجاهزة المحفوظة فقط
 @msg	`{n}` is not a colour swatch	`{n}` ليس عينة لونية
 @msg	`{n}` isn't a solid colour	`{n}` ليس لوناً مصمتاً
 @msg	`{n}`: colour groups hold solid colours only	`{n}`: مجموعات الألوان تحتوي على ألوان مصمتة فقط
@@ -6735,7 +6735,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a JavaScript plug-in makes no command calls	المكون الإضافي المكتوب بلغة JavaScript لا يقوم باستدعاء أي أوامر
 @msg	a JavaScript plug-in's manifest gives `runtime` "js"	ملف البيان الخاص بالمكون الإضافي المكتوب بلغة JavaScript يحدد `runtime` كـ "js"
 @msg	a Live Paint group's sources group stays in the group: move the paths in it instead	تبقى مجموعة المصادر الخاصة بمجموعة "الرسم المباشر" داخل المجموعة نفسها؛ بدلاً من ذلك، انقل المسارات الموجودة بداخلها
-@msg	a PDF presets file with over {_1} presets	ملف إعدادات PDF مسبقة يحتوي على أكثر من {_1} إعداداً مسبقاً
+@msg	a PDF presets file with over {_1} presets	ملف قوالب PDF الجاهزة يحتوي على أكثر من {_1} قالباً جاهزاً
 @msg	a ScriptUI dialog opens with show()	يتم فتح مربع حوار ScriptUI باستخدام الدالة show()
 @msg	a WebAssembly module's manifest leaves `runtime` out: "js" is for a JavaScript plug-in	ملف البيان الخاص بوحدة WebAssembly يغفل العنصر `runtime`: "js" مخصصة لإضافة برمجية بلغة JavaScript
 @msg	a \\u escape needs four hexadecimal digits	a يتطلب رمز الهروب \\u أربعة أرقام ست عشرية
@@ -6753,7 +6753,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a color default must be a color object or a hex string such as "#3a7bd5"	a يجب أن يكون اللون الافتراضي كائناً لونياً أو سلسلة نصية بنظام ست عشري مثل "#3a7bd5"
 @msg	a color object or a hex string such as "#3a7bd5"	a كائن لوني أو سلسلة نصية بنظام ست عشري مثل "#3a7bd5"
 @msg	a colour index is 0 to {_1}, not {n}	a يجب أن يتراوح مؤشر اللون بين 0 و {_1}، وليس {n}
-@msg	a colour is an index, #rrggbb or a preset name, not {v}	a يجب أن يكون اللون إما مؤشراً، أو قيمة بصيغة #rrggbb، أو اسماً مُعدّاً مسبقاً؛ ولا يمكن أن يكون {v}
+@msg	a colour is an index, #rrggbb or a preset name, not {v}	a يجب أن يكون اللون إما مؤشراً، أو قيمة بصيغة #rrggbb، أو اسماً قالباً جاهزاً؛ ولا يمكن أن يكون {v}
 @msg	a comma in an XPath expression must separate function arguments	a يجب أن تُستخدم الفاصلة في تعبير XPath للفصل بين وسائط الدالة
 @msg	a composite font keeps at most {CUSTOM_SETS_MAX} character sets	a يمكن للخط المركب أن يضم بحد أقصى {CUSTOM_SETS_MAX} من مجموعات الأحرف
 @msg	a container of the listed objects is gone	a لم يعد الحاوية التي تضم الكائنات المذكورة موجودة
@@ -6800,7 +6800,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a generator's objects are new: leave `id` out	كائنات المولد جديدة: استبعد `id`
 @msg	a gradient needs 1-{MAX_ITEMS} stops	يتطلب التدرج اللوني ما بين 1 و{MAX_ITEMS} من نقاط التوقف
 @msg	a gradient needs at least two stops	يتطلب التدرج اللوني نقطتي توقف على الأقل
-@msg	a gradient preset is already called {n}	يوجد بالفعل إعداد مسبق للتدرج اللوني يحمل الاسم {n}
+@msg	a gradient preset is already called {n}	يوجد بالفعل قالب جاهز للتدرج اللوني يحمل الاسم {n}
 @msg	a graph has at most {_1} series, so it transposes with at most that many categories	يحتوي الرسم البياني على {_1} من السلاسل كحد أقصى، لذا عند تبديل المحاور فإنه يتعامل مع هذا العدد كحد أقصى من الفئات
 @msg	a graphic style named `{to}` already exists	يوجد بالفعل نمط رسومي يحمل الاسم `{to}`
 @msg	a group crosses a multi-layer mask	تتقاطع مجموعة مع قناع متعدد الطبقات
@@ -6897,9 +6897,9 @@ swatch	[Registration]	[تسجيل]
 @msg	a preference's key must be a string	يجب أن يكون مفتاح التفضيل سلسلة نصية
 @msg	a preference's key must have a length of 1 to {MAX_KEY_UNITS} (UTF-16 code units, as `length` counts)	يجب أن يتراوح طول مفتاح التفضيل بين 1 و {MAX_KEY_UNITS} (بوحدات ترميز UTF-16، وفقاً لطريقة الحساب `length`)
 @msg	a preference's text has at most {MAX_STRING_BYTES} bytes	يجب ألا يتجاوز نص التفضيل {MAX_STRING_BYTES} بايت
-@msg	a preset named `{name}` exists	يوجد بالفعل إعداد مسبق يحمل الاسم `{name}`
-@msg	a preset named `{n}` exists	يوجد بالفعل إعداد مسبق يحمل الاسم `{n}`
-@msg	a print presets file with over {_1} presets	ملف إعدادات الطباعة المسبقة يحتوي على أكثر من {_1} إعداداً مسبقاً
+@msg	a preset named `{name}` exists	يوجد بالفعل قالب جاهز يحمل الاسم `{name}`
+@msg	a preset named `{n}` exists	يوجد بالفعل قالب جاهز يحمل الاسم `{n}`
+@msg	a print presets file with over {_1} presets	ملف قوالب الطباعة الجاهزة يحتوي على أكثر من {_1} قالباً جاهزاً
 @msg	a process color can't colorize a grayscale image with transparency: use a spot color, black or white	لا يمكن استخدام لون معالجة لتلوين صورة بتدرج رمادي تحتوي على شفافية؛ استخدم لوناً خاصاً أو الأسود أو الأبيض
 @msg	a profile is already called {n}	يوجد بالفعل ملف تعريف يحمل الاسم {n}
 @msg	a property descriptor cannot have both a value or writable and a get or set	لا يمكن أن يحتوي واصف الخاصية على قيمة أو خاصية قابلة للكتابة بالتزامن مع دالة جلب أو تعيين
@@ -6920,7 +6920,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a run traces a tracing again at most {MAX_RETRACES} times	لا يمكن لعملية تنفيذ أن تقوم بتتبع مسار أكثر من {MAX_RETRACES} مرة
 @msg	a script can hold at most {MAX_HANDLES} {what} objects in one run	يمكن لبرنامج نصي أن يحتوي على ما لا يزيد عن {MAX_HANDLES} من كائنات {what} في عملية تنفيذ واحدة
 @msg	a script can make at most {MAX_OPTION_OBJECTS} print option objects in a run	يمكن لبرنامج نصي إنشاء ما لا يزيد عن {MAX_OPTION_OBJECTS} من كائنات خيارات الطباعة في عملية تنفيذ واحدة
-@msg	a script can make at most {MAX_PRESETS} DocumentPresets	يمكن لبرنامج نصي إنشاء ما لا يزيد عن {MAX_PRESETS} من إعدادات المستند المسبقة
+@msg	a script can make at most {MAX_PRESETS} DocumentPresets	يمكن لبرنامج نصي إنشاء ما لا يزيد عن {MAX_PRESETS} من قوالب المستند الجاهزة
 @msg	a script can name at most {MAX_HELD} styles in one run	يمكن لبرنامج نصي تسمية ما لا يزيد عن {MAX_HELD} من الأنماط في عملية تنفيذ واحدة
 @msg	a script can print at most {MAX_JOBS} jobs to a printer in a run	يمكن لبرنامج نصي إرسال ما لا يزيد عن {MAX_JOBS} من مهام الطباعة إلى طابعة في عملية تنفيذ واحدة
 @msg	a script's printer jobs can hold at most 32 MiB in a run	لا يمكن لمهام الطباعة الخاصة ببرنامج نصي أن تتجاوز حجماً إجمالياً قدره 32 ميجابايت في عملية تنفيذ واحدة
@@ -6995,7 +6995,7 @@ swatch	[Registration]	[تسجيل]
 @msg	add a format to export	أضف تنسيقاً للتصدير
 @msg	add: give a list's items as an array	إضافة: يجب تقديم عناصر القائمة في هيئة مصفوفة
 @msg	add: give a list's items as the third argument or in properties.items, not both	إضافة: يجب تقديم عناصر القائمة كمعامل ثالث أو ضمن الخاصية properties.items، وليس بطريقة أخرى
-@msg	addDocument needs a startup preset's name	addDocument يتطلب اسم إعداد مسبق للبدء
+@msg	addDocument needs a startup preset's name	addDocument يتطلب اسم قالب جاهز للبدء
 @msg	addEventListener: give the handler as a function	addEventListener: يجب تقديم المعالج كدالة
 @msg	aiVersion 7 writes legacy .ai files, not .ait templates	الإصدار aiVersion 7 يُنشئ ملفات .ai قديمة، وليس قوالب .ait
 @msg	aiVersion {v}: "pdf" (PDF-compatible, the default) or "7" (legacy .ai, version 7)	aiVersion {v}: إما "pdf" أو "7" (ملف .ai قديم، الإصدار 7)
@@ -7493,7 +7493,7 @@ swatch	[Registration]	[تسجيل]
 @msg	expected {{"dataBase64": "…"}}	يُتوقع وجود {{"dataBase64": "…"}}
 @msg	expected {{"objects": [...]}}	يُتوقع وجود {{"objects": [...]}}
 @msg	export `{name}`: {e}	تصدير `{name}`: {e}
-@msg	export presets file is larger than {MAX_PRESET_FILE_BYTES} bytes	حجم ملف إعدادات التصدير المسبقة أكبر من {MAX_PRESET_FILE_BYTES} بايت
+@msg	export presets file is larger than {MAX_PRESET_FILE_BYTES} bytes	حجم ملف قوالب التصدير الجاهزة أكبر من {MAX_PRESET_FILE_BYTES} بايت
 @msg	exportText must be editable or appearance	يجب أن يكون exportText قابلاً للتحرير أو متعلقاً بالمظهر
 @msg	exportType must be movieClip or graphic, not `{s}`	يجب أن يكون exportType من النوع movieClip أو graphic، وليس `{s}`
 @msg	extend end must be "start" or "end"	يجب أن تكون قيمة extend end إما "start" أو "end"
@@ -7528,7 +7528,7 @@ swatch	[Registration]	[تسجيل]
 @msg	flattener must be an object of flattener options, not {v}	يجب أن يكون كائن التسوية عبارة عن كائن يحتوي على خيارات التسوية، وليس {v}
 @msg	flattener.{k} is not a flattener option	الخيار flattener.{k} ليس خياراً صالحاً للتسوية
 @msg	flattener: {e}	أداة التسوية: {e}
-@msg	flattenerPreset `{name}`: high, medium, low or a saved one (see flattener.presets.list)	إعداد التسوية المسبق `{name}`: يجب أن يكون high (عالي)، أو medium (متوسط)، أو low (منخفض)، أو إعداداً محفوظاً مسبقاً (راجع flattener.presets.list)
+@msg	flattenerPreset `{name}`: high, medium, low or a saved one (see flattener.presets.list)	قالب التسوية الجاهز `{name}`: يجب أن يكون high (عالي)، أو medium (متوسط)، أو low (منخفض)، أو قالباً جاهزاً محفوظاً (راجع flattener.presets.list)
 @msg	flattens the object to a line or a point	يقوم بتسوية الكائن ليتحول إلى خط أو نقطة
 @msg	flipProfile must be along|across, got {o}	يجب أن تكون قيمة flipProfile إما along (على طول) أو across (عبر)، ولكن تم تلقي {o}
 @msg	folders `{f}`: none, rows, format, item or itemFormat	المجلدات `{f}`: لا شيء، أو صفوف، أو تنسيق، أو عنصر، أو تنسيق عنصر
@@ -7612,7 +7612,7 @@ swatch	[Registration]	[تسجيل]
 @msg	give a mode or r/g/b, c/m/y/k, gray or tint adjustments	حدد وضعاً، أو قيم الألوان (r/g/b أو c/m/y/k)، أو درجة اللون الرمادي، أو تعديلات التلوين
 @msg	give a name or an index	حدد اسماً أو فهرساً
 @msg	give a name, as a string	حدد اسماً (كسلسلة نصية)
-@msg	give a name, or paint the active proxy with a saved preset	حدد اسماً، أو طبّق إعداداً مسبقاً محفوظاً على العنصر النشط
+@msg	give a name, or paint the active proxy with a saved preset	حدد اسماً، أو طبّق قالباً جاهزاً محفوظاً على العنصر النشط
 @msg	give a name, or select a stroke with a saved profile	حدد اسماً، أو اختر نمطاً للحدود باستخدام ملف تعريف محفوظ
 @msg	give a pattern name or select an object painted with a pattern	حدد اسم نمط أو اختر عنصراً مطبّقاً عليه نمط معين
 @msg	give anchor or side, not both	حدد عقدة أو جانباً، وليس كلاهما
@@ -7632,7 +7632,7 @@ swatch	[Registration]	[تسجيل]
 @msg	give exactly one of `through` and `toward`	اختر واحداً فقط من: `through`، أو `toward`
 @msg	give fill, stroke, opacity and/or blend	حدد التعبئة، أو الحد، أو العتامة، و/أو نمط المزج
 @msg	give fonts: [{{name, parts}}…]	حدد الخطوط: [{{name, parts}}…]
-@msg	give formats or a preset, not both	حدد التنسيقات أو إعداداً مسبقاً - لا يمكن تحديد كليهما معاً
+@msg	give formats or a preset, not both	حدد التنسيقات أو قالباً جاهزاً - لا يمكن تحديد كليهما معاً
 @msg	give horizontal or vertical	حدد الاتجاه: أفقي أو عمودي
 @msg	give index or indexes, not both	حدد فهرساً أو فهارس - لا يمكن تحديد كليهما معاً
 @msg	give name or value	حدد الاسم أو القيمة
@@ -7658,9 +7658,9 @@ swatch	[Registration]	[تسجيل]
 @msg	give the asset a name	حدد اسماً للأصل
 @msg	give the image ids to replace	حدد معرفات الصور المراد استبدالها
 @msg	give the path `id`	حدد المسار `id`
-@msg	give the preset a `name`	حدد `name` للإعداد المسبق
-@msg	give the preset a name	حدد اسماً للإعداد المسبق
-@msg	give the preset a name (1–64 characters)	حدد اسماً للإعداد المسبق (بطول يتراوح بين 1 و64 حرفاً)
+@msg	give the preset a `name`	حدد `name` للقالب الجاهز
+@msg	give the preset a name	حدد اسماً للقالب الجاهز
+@msg	give the preset a name (1–64 characters)	حدد اسماً للقالب الجاهز (بطول يتراوح بين 1 و64 حرفاً)
 @msg	give the settings to change, e.g. {{"formats": [{{"format": "png", "scale": "2x"}}]}}	حدد الإعدادات المراد تغييرها، على سبيل المثال: {{"formats": [{{"format": "png", "scale": "2x"}}]}}
 @msg	give the style a name	حدد اسماً للنمط
 @msg	give two or more style `names`	توفير نمطين أو أكثر (`names`)
@@ -7673,7 +7673,7 @@ swatch	[Registration]	[تسجيل]
 @msg	gradient must be "objects" or "mesh"	يجب أن تكون قيمة التدرج اللوني إما "objects" أو "mesh"
 @msg	grays must be "profile" or "black", not `{g}`	يجب أن تكون قيمة التدرج الرمادي إما "profile" أو "black"، ولا يمكن أن تكون `{g}`
 @msg	grayscale profiles can't be working spaces yet	لا يمكن استخدام ملفات تعريف التدرج الرمادي كمساحات عمل حالياً
-@msg	gridColors must be a preset name or two colours	يجب أن تكون قيمة gridColors اسماً لنمط مُعد مسبقاً أو لونين محددين
+@msg	gridColors must be a preset name or two colours	يجب أن تكون قيمة gridColors اسماً لنمط قالباً جاهزاً أو لونين محددين
 @msg	gridSize must be small, medium or large	يجب أن تكون قيمة gridSize إما small (صغير) أو medium (متوسط) أو large (كبير)
 @msg	gridlineIntersection must be true or false	يجب أن تكون قيمة gridlineIntersection إما true (صحيح) أو false (خطأ)
 @msg	group must be the id of a Shaper Group	يجب أن تكون قيمة group هي المعرّف الخاص بـ Shaper Group (مجموعة تشكيل)
@@ -7824,7 +7824,7 @@ swatch	[Registration]	[تسجيل]
 @msg	kerning must be a number, "auto", or "optical"	يجب أن تكون قيمة تقنين الأزواج عدداً، أو "auto"، أو "optical"
 @msg	keywords must be a list of words or a comma-separated string	يجب أن تكون الكلمات المفتاحية قائمة من الكلمات أو سلسلة نصية مفصولة بفواصل
 @msg	keywords must be at most {MAX_KEYWORD} characters, without control characters	يجب ألا تتجاوز الكلمات المفتاحية {MAX_KEYWORD} من حيث عدد الأحرف، مع استبعاد أحرف التحكم
-@msg	kind must be 1, 2 or 3, or give a preset `name` (see perspective.presets.list)	يجب أن تكون القيمة 1 أو 2 أو 3، أو إحدى القيم المسبقة `name` (راجع perspective.presets.list)
+@msg	kind must be 1, 2 or 3, or give a preset `name` (see perspective.presets.list)	يجب أن تكون القيمة 1 أو 2 أو 3، أو حدد اسم قالب جاهز `name` (راجع perspective.presets.list)
 @msg	kind must be a VariableKind value	يجب أن تكون القيمة من نوع VariableKind
 @msg	kind must be graphic, fillColor, strokeColor, fillGradient, strokeGradient, fillPattern, strokePattern, charStyle or paraStyle	يجب أن تكون القيمة واحدة من: graphic، أو fillColor، أو strokeColor، أو fillGradient، أو strokeGradient، أو fillPattern، أو strokePattern، أو charStyle، أو paraStyle
 @msg	knockout groups with too many overlapping translucent elements are written as PDF knockout groups: their translucent elements knock out what they cover fully	مجموعات التفريغ التي تحتوي على عدد كبير جداً من العناصر شبه الشفافة المتداخلة تُكتب بصيغة مجموعات تفريغ PDF: حيث تقوم عناصرها شبه الشفافة بتفريغ (إخفاء) كل ما تغطيه بالكامل
@@ -8015,7 +8015,7 @@ swatch	[Registration]	[تسجيل]
 @msg	more than {MAX_CSV_ROWS} data rows	أكثر من {MAX_CSV_ROWS} صفاً من البيانات
 @msg	more than {MAX_CSV_ROWS} data sets: Import Data Sets reads at most {MAX_CSV_ROWS}	أكثر من {MAX_CSV_ROWS} مجموعة بيانات: يمكن لـ "استيراد مجموعات البيانات" قراءة ما يصل إلى {MAX_CSV_ROWS}
 @msg	more than {MAX_FILES} images	أكثر من {MAX_FILES} صورة
-@msg	more than {MAX_IMPORT} presets	أكثر من {MAX_IMPORT} إعداداً مسبقاً
+@msg	more than {MAX_IMPORT} presets	أكثر من {MAX_IMPORT} قالباً جاهزاً
 @msg	more than {MAX_INPUT_TEXT_TOTAL} bytes of text over the output	أكثر من {MAX_INPUT_TEXT_TOTAL} بايت من النصوص في المخرجات
 @msg	move needs a relative object	تتطلب عملية النقل كائناً مرجعياً
 @msg	moved must be [[x,y]…]	يجب أن تكون القيمة المنقولة على هيئة [[x,y]…]
@@ -8060,7 +8060,7 @@ swatch	[Registration]	[تسجيل]
 @msg	no Live Paint edge near that point	لا توجد حافة "تلوين مباشر" بالقرب من تلك النقطة
 @msg	no Live Paint face at that point	لا يوجد وجه "تلوين مباشر" عند تلك النقطة
 @msg	no New Document profile called `{shown}` ({_1})	لا يوجد ملف تعريف لمستند جديد يحمل الاسم `{shown}` ({_1})
-@msg	no PDF preset named `{n}`	لا يوجد إعداد مسبق لملفات PDF يحمل الاسم `{n}`
+@msg	no PDF preset named `{n}`	لا يوجد قالب جاهز لملفات PDF يحمل الاسم `{n}`
 @msg	no PNG encoder	لا يوجد مُشفِّر لملفات PNG
 @msg	no Package dialog open	لم يتم فتح مربع حوار "الحزمة"
 @msg	no Pathfinder operation applied yet	لم يتم تطبيق عملية "الباحث عن المسارات" بعد
@@ -8090,7 +8090,7 @@ swatch	[Registration]	[تسجيل]
 @msg	no assets to export	لا توجد أصول لتصديرها
 @msg	no assets yet: collect art for export first (assets.add)	لا توجد أصول بعد: يرجى تجميع الأعمال الفنية لتصديرها أولاً
 @msg	no bevels file here	لا يوجد ملف للحواف المشطوفة هنا
-@msg	no blend options	لا توجد خيارات دمج
+@msg	no blend options	لا توجد خيارات دمج تدريجي
 @msg	no bound object reports a value (locked objects and embedded images report none)	لا يوجد كائن مرتبط يُرجع قيمة (الكائنات المقفلة والصور المضمنة لا تُرجع أي قيمة)
 @msg	no bounds	لا توجد حدود
 @msg	no brush `{n}`	لا توجد فرشاة `{n}`
@@ -8140,8 +8140,8 @@ swatch	[Registration]	[تسجيل]
 @msg	no empty artboards to delete	لا توجد مساحات عمل فارغة لحذفها
 @msg	no encoder for {_1} yet	لا يوجد مُشفِّر لـ {_1} حتى الآن
 @msg	no end record	لا يوجد سجل نهائي
-@msg	no export preset `{name}` (see document.exportPresets.list)	لا يوجد إعداد مسبق للتصدير يحمل الاسم `{name}` (راجع document.exportPresets.list)
-@msg	no export preset `{n}` (see document.exportPresets.list)	لا يوجد إعداد مسبق للتصدير يحمل الاسم `{n}` (راجع document.exportPresets.list)
+@msg	no export preset `{name}` (see document.exportPresets.list)	لا يوجد قالب جاهز للتصدير يحمل الاسم `{name}` (راجع document.exportPresets.list)
+@msg	no export preset `{n}` (see document.exportPresets.list)	لا يوجد قالب جاهز للتصدير يحمل الاسم `{n}` (راجع document.exportPresets.list)
 @msg	no field {field}	لا يوجد حقل يحمل الاسم {field}
 @msg	no fields	لا توجد حقول
 @msg	no file manager here	لا يوجد مدير ملفات هنا
@@ -8158,7 +8158,7 @@ swatch	[Registration]	[تسجيل]
 @msg	no formats to export	لا توجد تنسيقات للتصدير
 @msg	no free data set file name in destination folder	لا يوجد اسم ملف متاح لمجموعة البيانات في المجلد الوجهة
 @msg	no free recovery area	لا تتوفر إمكانية الاسترداد منطقة
-@msg	no gradient preset `{name}` (see gradient.presets.list)	لا يوجد إعداد مسبق للتدرج اللوني `{name}` (راجع gradient.presets.list)
+@msg	no gradient preset `{name}` (see gradient.presets.list)	لا يوجد قالب جاهز للتدرج اللوني `{name}` (راجع gradient.presets.list)
 @msg	no gradient swatch `{name}`	لا توجد عينة تدرج لوني `{name}`
 @msg	no graphic style `{name}`	لا يوجد نمط رسومي `{name}`
 @msg	no graphic style `{n}`	لا يوجد نمط رسومي `{n}`
@@ -8206,25 +8206,25 @@ swatch	[Registration]	[تسجيل]
 @msg	no pattern `{pat}`	لا يوجد نمط `{pat}`
 @msg	no pattern named `{choice}`	لا يوجد نمط يحمل الاسم `{choice}`
 @msg	no pattern swatch `{name}`	لا توجد عينة نمط `{name}`
-@msg	no perspective grid preset named `{b}` (see perspective.presets.list)	لا يوجد إعداد مسبق لشبكة المنظور يحمل الاسم `{b}` (راجع perspective.presets.list)
-@msg	no perspective grid preset named `{name}`	لا يوجد إعداد مسبق لشبكة المنظور يحمل الاسم `{name}`
-@msg	no perspective grid preset named `{n}`	لا يوجد إعداد مسبق لشبكة المنظور يحمل الاسم `{n}`
+@msg	no perspective grid preset named `{b}` (see perspective.presets.list)	لا يوجد قالب جاهز لشبكة المنظور يحمل الاسم `{b}` (راجع perspective.presets.list)
+@msg	no perspective grid preset named `{name}`	لا يوجد قالب جاهز لشبكة المنظور يحمل الاسم `{name}`
+@msg	no perspective grid preset named `{n}`	لا يوجد قالب جاهز لشبكة المنظور يحمل الاسم `{n}`
 @msg	no plug-in effect is deferred	لا يوجد تأثير إضافة برمجية مؤجل التنفيذ
 @msg	no plug-in filter to repeat: run one from Object › Plug-ins first	لا يوجد مرشح إضافة برمجية لتكراره: شغّل أحدها أولاً من القائمة: كائن > إضافات برمجية
 @msg	no plug-in {0} is installed	لا توجد إضافة برمجية {0} تم التثبيت
 @msg	no plug-in {id} is installed	لم يتم تثبيت المكون الإضافي {id}
 @msg	no point selected (give `index`)	لم يتم تحديد أي نقطة (يرجى تقديم `index`)
 @msg	no point {i} (the gradient has {_1})	لا توجد نقطة {i} (يحتوي التدرج على {_1})
-@msg	no preset called `{name}` (see file.newPresets)	لا يوجد إعداد مسبق يحمل الاسم `{name}` (راجع file.newPresets)
-@msg	no preset named `{name}`	لا يوجد إعداد مسبق يحمل الاسم `{name}`
-@msg	no preset named `{n}`	لا يوجد إعداد مسبق يحمل الاسم `{n}`
-@msg	no preset named {from}	لا يوجد إعداد مسبق يحمل الاسم {from}
+@msg	no preset called `{name}` (see file.newPresets)	لا يوجد قالب جاهز يحمل الاسم `{name}` (راجع file.newPresets)
+@msg	no preset named `{name}`	لا يوجد قالب جاهز يحمل الاسم `{name}`
+@msg	no preset named `{n}`	لا يوجد قالب جاهز يحمل الاسم `{n}`
+@msg	no preset named {from}	لا يوجد قالب جاهز يحمل الاسم {from}
 @msg	no previous transform	لا يوجد تحويل سابق
-@msg	no print preset named `{base}`	لا يوجد إعداد مسبق للطباعة يحمل الاسم `{base}`
-@msg	no print preset named `{b}` (see print.presets.list)	لا يوجد إعداد مسبق للطباعة يحمل الاسم `{b}` (راجع print.presets.list)
-@msg	no print preset named `{key}`	لا يوجد إعداد مسبق للطباعة يحمل الاسم `{key}`
-@msg	no print preset named `{name}` (presets: {_1})	لا يوجد إعداد مسبق للطباعة يحمل الاسم `{name}` (الإعدادات المسبقة المتاحة: {_1})
-@msg	no print preset named `{n}`	لا يوجد إعداد مسبق للطباعة يحمل الاسم `{n}`
+@msg	no print preset named `{base}`	لا يوجد قالب جاهز للطباعة يحمل الاسم `{base}`
+@msg	no print preset named `{b}` (see print.presets.list)	لا يوجد قالب جاهز للطباعة يحمل الاسم `{b}` (راجع print.presets.list)
+@msg	no print preset named `{key}`	لا يوجد قالب جاهز للطباعة يحمل الاسم `{key}`
+@msg	no print preset named `{name}` (presets: {_1})	لا يوجد قالب جاهز للطباعة يحمل الاسم `{name}` (القوالب الجاهزة المتاحة: {_1})
+@msg	no print preset named `{n}`	لا يوجد قالب جاهز للطباعة يحمل الاسم `{n}`
 @msg	no print service	لا توجد خدمة طباعة
 @msg	no profile named `{name}`	لا يوجد ملف تعريف يحمل الاسم `{name}`
 @msg	no random numbers ({e})	لا توجد أرقام عشوائية ({e})
@@ -8234,21 +8234,21 @@ swatch	[Registration]	[تسجيل]
 @msg	no row in the range is visible, unlocked and inside the isolated group	لا يوجد صف ضمن النطاق يكون مرئياً وغير مقفل ويقع داخل المجموعة المعزولة
 @msg	no row is highlighted	لا يوجد صف محدد (مظلل)
 @msg	no rows	لا توجد صفوف
-@msg	no saved PDF preset named `{name}`	لا يوجد إعداد مسبق لملفات PDF محفوظ يحمل الاسم `{name}`
-@msg	no saved PDF preset named `{name}` (built-in presets are read-only: start a new one from them)	لا يوجد إعداد مسبق لملفات PDF محفوظ يحمل الاسم `{name}` (الإعدادات المسبقة المدمجة للقراءة فقط: أنشئ إعداداً جديداً بناءً عليها)
-@msg	no saved export preset `{name}`	لا يوجد إعداد مسبق للتصدير محفوظ يحمل الاسم `{name}`
-@msg	no saved export presets to export (name built-in ones in `names`)	لا توجد إعدادات مسبقة للتصدير يمكن تصديرها (قم بـتسمية الإعدادات المدمجة في `names`)
-@msg	no saved gradient preset called {name}	لا يوجد إعداد مسبق للتدرج اللوني محفوظ يحمل الاسم {name}
-@msg	no saved gradient presets	لا توجد إعدادات مسبقة للتدرج اللوني محفوظة
-@msg	no saved preset called `{name}`	لا يوجد إعداد مسبق محفوظ يحمل الاسم `{name}`
-@msg	no saved preset named `{name}`	لا يوجد إعداد مسبق محفوظ يحمل الاسم `{name}`
-@msg	no saved preset named `{name}` to rename	لا يوجد إعداد مسبق محفوظ يحمل الاسم `{name}` لإعادة تسميته
-@msg	no saved preset named `{n}`	لا يوجد إعداد مسبق محفوظ يحمل الاسم `{n}`
-@msg	no saved presets	لا توجد إعدادات مسبقة محفوظة
-@msg	no saved presets to export (name [Default] in `names` to export it)	لا توجد إعدادات مسبقة محفوظة لتصديرها (قم بـتسمية [Default] في `names` لتصديره)
-@msg	no saved presets to export (name built-in ones in `names`)	لا توجد إعدادات مسبقة محفوظة لتصديرها (قم بـتسمية الإعدادات المدمجة في `names`)
-@msg	no saved print preset named `{name}`	لا يوجد إعداد مسبق للطباعة محفوظ باسم `{name}`
-@msg	no saved print preset named `{name}` ({DEFAULT_PRESET} is protected: start a new one from it)	لا يوجد إعداد مسبق للطباعة محفوظ باسم `{name}` (العنصر {DEFAULT_PRESET} محمي: أنشئ إعداداً جديداً استناداً إليه)
+@msg	no saved PDF preset named `{name}`	لا يوجد قالب جاهز لملفات PDF محفوظ يحمل الاسم `{name}`
+@msg	no saved PDF preset named `{name}` (built-in presets are read-only: start a new one from them)	لا يوجد قالب جاهز لملفات PDF محفوظ يحمل الاسم `{name}` (القوالب الجاهزة المدمجة للقراءة فقط: أنشئ قالباً جديداً بناءً عليها)
+@msg	no saved export preset `{name}`	لا يوجد قالب جاهز للتصدير محفوظ يحمل الاسم `{name}`
+@msg	no saved export presets to export (name built-in ones in `names`)	لا توجد قوالب جاهزة للتصدير يمكن تصديرها (قم بـتسمية الإعدادات المدمجة في `names`)
+@msg	no saved gradient preset called {name}	لا يوجد قالب جاهز للتدرج اللوني محفوظ يحمل الاسم {name}
+@msg	no saved gradient presets	لا توجد قوالب جاهزة للتدرج اللوني محفوظة
+@msg	no saved preset called `{name}`	لا يوجد قالب جاهز محفوظ يحمل الاسم `{name}`
+@msg	no saved preset named `{name}`	لا يوجد قالب جاهز محفوظ يحمل الاسم `{name}`
+@msg	no saved preset named `{name}` to rename	لا يوجد قالب جاهز محفوظ يحمل الاسم `{name}` لإعادة تسميته
+@msg	no saved preset named `{n}`	لا يوجد قالب جاهز محفوظ يحمل الاسم `{n}`
+@msg	no saved presets	لا توجد قوالب جاهزة محفوظة
+@msg	no saved presets to export (name [Default] in `names` to export it)	لا توجد قوالب جاهزة محفوظة لتصديرها (قم بـتسمية [Default] في `names` لتصديره)
+@msg	no saved presets to export (name built-in ones in `names`)	لا توجد قوالب جاهزة محفوظة لتصديرها (قم بـتسمية الإعدادات المدمجة في `names`)
+@msg	no saved print preset named `{name}`	لا يوجد قالب جاهز للطباعة محفوظ باسم `{name}`
+@msg	no saved print preset named `{name}` ({DEFAULT_PRESET} is protected: start a new one from it)	لا يوجد قالب جاهز للطباعة محفوظ باسم `{name}` (العنصر {DEFAULT_PRESET} محمي: أنشئ قالباً جديداً استناداً إليه)
 @msg	no saved profile called {name}	لا يوجد ملف تعريف محفوظ باسم {name}
 @msg	no saved profiles	لا توجد ملفات تعريف محفوظة
 @msg	no saved selection `{name}`	لا يوجد تحديد محفوظ باسم `{name}`
@@ -8256,7 +8256,7 @@ swatch	[Registration]	[تسجيل]
 @msg	no saved selections	لا توجد تحديدات محفوظة
 @msg	no saved theme called {name} (see colorTheme.list)	لا يوجد نسق محفوظ باسم {name} (راجع colorTheme.list)
 @msg	no saved themes	لا توجد أنساق محفوظة
-@msg	no saved tracing presets to export	لا توجد إعدادات مسبقة للتتبع محفوظة لتصديرها
+@msg	no saved tracing presets to export	لا توجد قوالب جاهزة للتتبع محفوظة لتصديرها
 @msg	no saved views	لا توجد طرق عرض محفوظة
 @msg	no script dialog waits	لا توجد عمليات انتظار في مربع حوار البرنامج النصي
 @msg	no segment {segment} on line {line}	لا يوجد جزء يحمل الاسم {segment} على الخط {line}
@@ -8270,7 +8270,7 @@ swatch	[Registration]	[تسجيل]
 @msg	no slice selected	لم يتم تحديد أي شريحة
 @msg	no slice {n} in the image (see slice.list)	لا توجد شريحة تحمل الاسم {n} في الصورة (راجع slice.list)
 @msg	no source art	لا يوجد عنصر فني مصدري
-@msg	no startup preset called {name}	لا يوجد إعداد مسبق للبدء يحمل الاسم {name}
+@msg	no startup preset called {name}	لا يوجد قالب جاهز للبدء يحمل الاسم {name}
 @msg	no stop {i} (the gradient has {n})	لا توجد نقطة توقف تحمل الاسم {i} (التدرج اللوني يحتوي على {n})
 @msg	no style `{name}`	لا يوجد نمط يحمل الاسم `{name}`
 @msg	no such Kinsoku set	مجموعة "كينسوكو" غير موجودة
@@ -8290,7 +8290,7 @@ swatch	[Registration]	[تسجيل]
 @msg	no such object {0}	كائن غير موجود: {0}
 @msg	no such objects	كائنات غير موجودة
 @msg	no such path anchor, or the path would reach past the canvas	عقدة للمسار غير موجودة، أو أن المسار سيمتد خارج حدود لوحة الرسم
-@msg	no such perspective grid preset	إعداد مسبق لشبكة المنظور غير موجود
+@msg	no such perspective grid preset	قالب جاهز لشبكة المنظور غير موجود
 @msg	no such recent file	ملف حديث غير موجود
 @msg	no such recent font	خط حديث غير موجود
 @msg	no such rows	صفوف غير موجودة
@@ -8334,7 +8334,7 @@ swatch	[Registration]	[تسجيل]
 @msg	no toolbar named `{_1}`	لا يوجد شريط أدوات يحمل الاسم `{_1}`
 @msg	no toolbar named `{bar}`	لا يوجد شريط أدوات يحمل الاسم `{bar}`
 @msg	no toolbar named `{name}`	لا يوجد شريط أدوات يحمل الاسم `{name}`
-@msg	no tracing preset `{preset}` (see imageTrace.presets)	لا يوجد إعداد مسبق للتتبع يحمل الاسم `{preset}` (راجع imageTrace.presets)
+@msg	no tracing preset `{preset}` (see imageTrace.presets)	لا يوجد قالب جاهز للتتبع يحمل الاسم `{preset}` (راجع imageTrace.presets)
 @msg	no two circles are within reach: raise the reach	لا توجد دائرتان ضمن نطاق الوصول: يرجى زيادة قيمة نطاق الوصول
 @msg	no user library folder here	لا يوجد مجلد مكتبة مستخدم هنا
 @msg	no user library folder here (save with a path, or without one to get the data)	لا يوجد مجلد مكتبة مستخدم هنا (احفظ الملف مع تحديد مسار، أو بدونه للحصول على البيانات)
@@ -8362,8 +8362,8 @@ swatch	[Registration]	[تسجيل]
 @msg	not JSON: {e}	ليس بتنسيق JSON: {e}
 @msg	not a DCS file	ليس ملف DCS
 @msg	not a DXF drawing	ليس ملف رسم DXF
-@msg	not a PDF presets file (format `{_1}`)	ليس ملف إعدادات مسبقة لـ PDF (التنسيق `{_1}`)
-@msg	not a PDF presets file: {e}	ليس ملف إعدادات مسبقة بتنسيق PDF: {e}
+@msg	not a PDF presets file (format `{_1}`)	ليس ملف قوالب جاهزة لـ PDF (التنسيق `{_1}`)
+@msg	not a PDF presets file: {e}	ليس ملف قوالب جاهزة بتنسيق PDF: {e}
 @msg	not a PICT file	ليس ملفاً بتنسيق PICT
 @msg	not a PSD file	ليس ملفاً بتنسيق PSD
 @msg	not a RegExp object	ليس كائن تعبير نمطي
@@ -8375,14 +8375,14 @@ swatch	[Registration]	[تسجيل]
 @msg	not a Word document: its compound file has no WordDocument stream	ليس مستند Word: ملفه المركب لا يحتوي على دفق "WordDocument"
 @msg	not a Word document: its main part is not a WordprocessingML document	ليس مستند Word: جزؤه الرئيسي ليس مستنداً بتنسيق WordprocessingML
 @msg	not a Word document: its package has no main document part	ليس مستند Word: حزمته لا تحتوي على جزء مستند رئيسي
-@msg	not a blend	ليس مزيجاً
+@msg	not a blend	ليس دمجاً تدريجياً
 @msg	not a closed path	ليس مساراً مغلقاً
 @msg	not a color table: an .act file is 768 or 772 bytes long and uses 1 to 256 colors	ليس جدول ألوان: ملف .act يجب أن يكون بحجم 768 أو 772 بايت ويحتوي على ما بين 1 إلى 256 لوناً
 @msg	not a composite fonts file: no compositeFonts list	ليس ملف خطوط مركبة: لا يحتوي على قائمة compositeFonts
 @msg	not a composite fonts file: {e}	ليس ملف خطوط مركبة: {e}
 @msg	not a file	ليس ملفاً
-@msg	not a flattener presets file (format `{_1}`)	ليس ملف إعدادات مسبقة لعملية التسطيح (بتنسيق `{_1}`)
-@msg	not a flattener presets file: {e}	ليس ملف إعدادات مسبقة لعملية التسطيح: {e}
+@msg	not a flattener presets file (format `{_1}`)	ليس ملف قوالب جاهزة لعملية التسطيح (بتنسيق `{_1}`)
+@msg	not a flattener presets file: {e}	ليس ملف قوالب جاهزة لعملية التسطيح: {e}
 @msg	not a font file	ليس ملف خط
 @msg	not a graphic style library (format `{_1}`)	ليس مكتبة أنماط رسومية (بتنسيق `{_1}`)
 @msg	not a graphic style library: {e}	ليس مكتبة أنماط رسومية: {e}
@@ -8390,8 +8390,8 @@ swatch	[Registration]	[تسجيل]
 @msg	not a library file: {e}	ليس ملف مكتبة: {e}
 @msg	not a mesh envelope point	ليس نقطة في غلاف شبكي
 @msg	not a number	ليس رقماً
-@msg	not a perspective grid presets file (format `{_1}`)	ليس ملف إعدادات مسبقة لشبكة المنظور (بالتنسيق `{_1}`)
-@msg	not a perspective grid presets file: {e}	ليس ملف إعدادات مسبقة لشبكة المنظور: {e}
+@msg	not a perspective grid presets file (format `{_1}`)	ليس ملف قوالب جاهزة لشبكة المنظور (بالتنسيق `{_1}`)
+@msg	not a perspective grid presets file: {e}	ليس ملف قوالب جاهزة لشبكة المنظور: {e}
 @msg	not a plain file	ليس ملفاً عادياً
 @msg	not a preferences file (format `{format}`)	ليس ملف تفضيلات (بالتنسيق `{format}`)
 @msg	not a preferences file: no JSON object	ليس ملف تفضيلات: يفتقر إلى كائن JSON
@@ -8399,8 +8399,8 @@ swatch	[Registration]	[تسجيل]
 @msg	not a preferences file: no `prefs`	ليس ملف تفضيلات: يفتقر إلى `prefs`
 @msg	not a preferences file: no `version`	ليس ملف تفضيلات: يفتقر إلى `version`
 @msg	not a preferences file: {e}	ليس ملف تفضيلات: {e}
-@msg	not a print presets file (format `{_1}`)	ليس ملف إعدادات مسبقة للطباعة (بالتنسيق `{_1}`)
-@msg	not a print presets file: {e}	ليس ملف إعدادات مسبقة للطباعة: {e}
+@msg	not a print presets file (format `{_1}`)	ليس ملف قوالب جاهزة للطباعة (بالتنسيق `{_1}`)
+@msg	not a print presets file: {e}	ليس ملف قوالب جاهزة للطباعة: {e}
 @msg	not a proof setup file: {e}	ليس ملف إعدادات معاينة الطباعة: {e}
 @msg	not a regular expression	ليس تعبيراً نمطياً
 @msg	not a save dialog	ليس مربع حوار حفظ
@@ -8410,7 +8410,7 @@ swatch	[Registration]	[تسجيل]
 @msg	not a swatch library (.vcswatches or .gpl)	ليست مكتبة عينات ألوان (.vcswatches أو .gpl)
 @msg	not a swatch library (format `{_1}`)	ليست مكتبة عينات ألوان (بالتنسيق `{_1}`)
 @msg	not a swatch library: {e}	ليست مكتبة عينات ألوان: {e}
-@msg	not a tracing presets file: {why}	ليس ملف إعدادات مسبقة للتتبع: {why}
+@msg	not a tracing presets file: {why}	ليس ملف قوالب جاهزة للتتبع: {why}
 @msg	not a valid SVGZ file: {e}	ليس ملف SVGZ صالحاً: {e}
 @msg	not a valid plug-in module: {0}	ليس وحدة إضافية صالحة: {0}
 @msg	not an EMF or WMF file	ليس ملفاً من نوع EMF أو WMF
@@ -8419,8 +8419,8 @@ swatch	[Registration]	[تسجيل]
 @msg	not an action set file	ليس ملف مجموعة إجراءات
 @msg	not an action set file ({e})	ليس ملف مجموعة إجراءات ({e})
 @msg	not an action set: the text doesn't start with /version and a number	ليس مجموعة إجراءات: النص لا يبدأ بـ /version متبوعاً برقم
-@msg	not an export presets file (format `{_1}`)	ليس ملف إعدادات تصدير مسبقة (بالصيغة `{_1}`)
-@msg	not an export presets file: {e}	ليس ملف إعدادات تصدير مسبقة: {e}
+@msg	not an export presets file (format `{_1}`)	ليس ملف قوالب التصدير الجاهزة (بالصيغة `{_1}`)
+@msg	not an export presets file: {e}	ليس ملف قوالب التصدير الجاهزة: {e}
 @msg	not an image Kasheeda reads (see document.formats)	ليست صورة يمكن لبرنامج كشيدة قراءتها (راجع document.formats)
 @msg	not area type (text in a frame) outside perspective	لا يمكن التعامل مع "نص داخل إطار" خارج منظور معين
 @msg	not editing an opacity mask	لا يمكن تحرير قناع التعتيم
@@ -8480,7 +8480,7 @@ swatch	[Registration]	[تسجيل]
 @msg	object {_1} is not an image or a linked file	الكائن {_1} ليس صورة ولا ملفاً مرتبطاً
 @msg	object {_1} is not an image or a placed document	الكائن {_1} ليس صورة ولا مستنداً مُدرجاً
 @msg	object {_1} is not in this Intertwine group	الكائن {_1} ليس ضمن مجموعة "التشابك" هذه
-@msg	object {_1} is the source image of an Image Trace object: trace that object	الكائن {_1} هو الصورة المصدر لكائن "تتبع الصورة"؛ يرجى إجراء تتبع لهذا الكائن
+@msg	object {_1} is the source image of an Image Trace object: trace that object	الكائن {_1} هو الصورة المصدر لكائن "التتبع"؛ يرجى إجراء تتبع لهذا الكائن
 @msg	object {_1} needs a 3D effect	الكائن {_1} يحتاج إلى تأثير ثلاثي الأبعاد
 @msg	object {_1} needs a 3D effect at index {index}	الكائن {_1} يحتاج إلى تأثير ثلاثي الأبعاد عند الفهرس {index}
 @msg	object {_1}: Inflate's back takes graphics with Both sides and Cap on	الكائن {_1}: يتطلب الجزء الخلفي من تأثير "الانتفاخ" إضافة رسومات، مع تفعيل خياري "كلا الجانبين" و"إضافة غطاء"
@@ -8490,7 +8490,7 @@ swatch	[Registration]	[تسجيل]
 @msg	object {_1}: with a depth of 0 the object has one face: map its graphics onto the front	الكائن {_1}: عند ضبط العمق على 0، يصبح للكائن وجه واحد فقط؛ يرجى تعيين الرسومات على الوجه الأمامي
 @msg	object {_1}: {_2}	الكائن {_1}: {_2}
 @msg	object {_1}: {e}	الكائن {_1}: {e}
-@msg	object {_1}: {name} at index {index} has no lighting presets; set its lights with effect.setParams	الكائن {_1}: العنصر {name} عند الفهرس {index} لا يحتوي على إعدادات مسبقة للإضاءة. ضبط إضاءته باستخدام effect.setParams
+@msg	object {_1}: {name} at index {index} has no lighting presets; set its lights with effect.setParams	الكائن {_1}: العنصر {name} عند الفهرس {index} لا يحتوي على قوالب جاهزة للإضاءة. ضبط إضاءته باستخدام effect.setParams
 @msg	object {id} has anchors 0–{_1} for `corners`, not {past}	الكائن {id} يحتوي على عقد من 0 إلى {_1} مخصصة لـ `corners`، وليس لـ {past}
 @msg	object {id} has {n} anchors, so no anchor {past}	الكائن {id} يحتوي على عقد {n}، لذا لا توجد عقدة {past}
 @msg	object {id} is not a path	الكائن {id} ليس مساراً
@@ -8644,10 +8644,10 @@ swatch	[Registration]	[تسجيل]
 @msg	preserve `{v}` is not transforms|bounds|fileDimensions|fit|fill	القيمة `{v}` لـ preserve ليست ضمن الخيارات المسموحة: transforms أو bounds أو fileDimensions أو fit أو fill
 @msg	preserveShape must be clippingMask|transparency	يجب أن تكون قيمة preserveShape إما clippingMask أو transparency
 @msg	preserveText writes type layers: it needs layers: true	يتطلب preserveText التعامل مع طبقات النصوص؛ لذا يجب ضبط layers على true
-@msg	preset `{id}`: mobile or density	الإعداد المسبق `{id}`: يجب أن يكون mobile أو density
-@msg	preset must be standard, diffuse, topLeft or right	يجب أن يكون الإعداد المسبق واحداً من القيم التالية: standard أو diffuse أو topLeft أو right
-@msg	preset must be the name of a print preset	يجب أن يكون الإعداد المسبق اسماً لإعداد مسبق خاص بالطباعة
-@msg	preset {_1} has no name	الإعداد المسبق {_1} ليس له اسم
+@msg	preset `{id}`: mobile or density	القالب الجاهز `{id}`: يجب أن يكون mobile أو density
+@msg	preset must be standard, diffuse, topLeft or right	يجب أن يكون القالب الجاهز واحداً من القيم التالية: standard أو diffuse أو topLeft أو right
+@msg	preset must be the name of a print preset	يجب أن يكون القالب اسم قالب طباعة جاهز
+@msg	preset {_1} has no name	القالب الجاهز {_1} ليس له اسم
 @msg	presetSettings must be a DocumentPreset	يجب أن تكون presetSettings من نوع DocumentPreset
 @msg	previewMode must be a DocumentPreviewMode value	يجب أن تكون قيمة previewMode من نوع DocumentPreviewMode
 @msg	previewMode must be default, pixel or overprint	يجب أن تكون قيمة previewMode إما default أو pixel أو overprint
@@ -8716,7 +8716,7 @@ swatch	[Registration]	[تسجيل]
 @msg	save the document with Save As before Save and Close	احفظ المستند باستخدام "حفظ باسم" قبل إجراء "حفظ وإغلاق"
 @msg	saveAs options must be IllustratorSaveOptions, EPSSaveOptions or PDFSaveOptions	يجب أن تكون خيارات "حفظ باسم" من نوع IllustratorSaveOptions أو EPSSaveOptions أو PDFSaveOptions
 @msg	saved proof setups need the preferences folder, which this run doesn't have	تتطلب إعدادات التدقيق المحفوظة وجود مجلد التفضيلات، وهو غير متاح في هذه الجلسة
-@msg	savedPreset: {e}	إعداد مسبق محفوظ: {e}
+@msg	savedPreset: {e}	قالب جاهز محفوظ: {e}
 @msg	scale `{s}`: a factor such as 2x, a width (100w), a height (100h) or a resolution (72ppi)	قياس `{s}`: حدد معامل قياس (مثل 2x)، أو عرضاً، أو ارتفاعاً، أو دقة
 @msg	scale must be a number above 0, at most 64	يجب أن تكون قيمة القياس رقماً أكبر من 0، وبحد أقصى 64
 @msg	scale must be a number from {_1} to {_2}, not {_3}	يجب أن تكون قيمة القياس رقماً يتراوح بين {_1} و{_2}، وليس {_3}
@@ -8744,9 +8744,9 @@ swatch	[Registration]	[تسجيل]
 @msg	select (or target) objects whose appearance isn't basic	حدد (أو استهدف) الكائنات التي لا تملك مظهراً أساسياً
 @msg	select a Live Paint group	حدد مجموعة "التلوين المباشر"
 @msg	select a Shaper group	حدد مجموعة "أداة التشكيل"
-@msg	select a blend	حدد كائناً مدمجاً
-@msg	select a blend or give `id`	حدد كائناً مدمجاً أو قدِّم قيمة محددة `id`
-@msg	select a blend to set easing or color shift	حدد مزيجاً لضبط التدرج في الحركة أو تغيير اللون
+@msg	select a blend	حدد دمجاً تدريجياً
+@msg	select a blend or give `id`	حدد دمجاً تدريجياً أو قدِّم قيمة محددة `id`
+@msg	select a blend to set easing or color shift	حدد دمجاً تدريجياً لضبط التدرج في الحركة أو تغيير اللون
 @msg	select a clip group	حدد مجموعة قص
 @msg	select a color group in the Swatches panel, or pass group	حدد مجموعة ألوان من لوحة "عينات الألوان"، أو مرر المجموعة
 @msg	select a compound shape	حدد شكلاً مركباً
@@ -8764,13 +8764,13 @@ swatch	[Registration]	[تسجيل]
 @msg	select a stroke with a variable width	حدد خطاً ذا عرض متغير
 @msg	select a symbol instance	حدد نسخة من رمز
 @msg	select a text object	حدد كائناً نصياً
-@msg	select an Image Trace object	حدد كائناً ناتجاً عن تتبع الصور
+@msg	select an Image Trace object	حدد كائناً ناتجاً عن التتبع
 @msg	select an Intertwine group	حدد مجموعة متداخلة
 @msg	select an Objects on Path group	حدد مجموعة من الكائنات الموزعة على مسار
 @msg	select an SVG filter	حدد مرشح SVG
 @msg	select an envelope	حدد غلافاً
 @msg	select an image	حدد صورة
-@msg	select an image (or an Image Trace group)	حدد صورة (أو مجموعة ناتجة عن تتبع الصور)
+@msg	select an image (or an Image Trace group)	حدد صورة (أو مجموعة ناتجة عن التتبع)
 @msg	select an image with a color mask	حدد صورة تحتوي على قناع لوني
 @msg	select an image, or pass id	حدد صورة، أو مرر المعرف الخاص بها
 @msg	select an object (or pass `id`)	حدد كائناً (أو مرر `id`)
@@ -8981,7 +8981,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the Affinity document has no page with a size	مستند Affinity لا يحتوي على أي صفحة ذات أبعاد محددة
 @msg	the CMYK image couldn't be written	تعذّرت كتابة صورة بنظام ألوان CMYK
 @msg	the Color Picker is not open	أداة اختيار الألوان ليست مفتوحة
-@msg	the DocumentPreset settings would hold more than {_1} bytes	إعدادات "مسبق ضبط المستند" تتجاوز الحجم المسموح به ({_1} بايت)
+@msg	the DocumentPreset settings would hold more than {_1} bytes	إعدادات قالب المستند تتجاوز الحجم المسموح به ({_1} بايت)
 @msg	the Flare Tool Options dialog is gone	مربع حوار خيارات أداة التوهج غير متاح
 @msg	the Flatten Transparency dialog is closed	مربع حوار "دمج الشفافية" مغلق
 @msg	the HEIC or HEIF file can't be read	تعذّرت قراءة ملف بصيغة HEIC أو HEIF
@@ -9021,7 +9021,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the RGB policy can't be {_1}	لا يمكن أن تكون سياسة RGB هي {_1}
 @msg	the RTF file has too many paragraphs or formatting changes to place as type (at most {MAX_PARAGRAPHS} paragraphs and {MAX_RUNS} runs)	يحتوي ملف RTF على عدد كبير جداً من الفقرات أو تغييرات التنسيق التي تمنع إدراجه كنص (الحد الأقصى هو {MAX_PARAGRAPHS} فقرة و{MAX_RUNS} وحدة تنسيق/سلسلة تنسيق)
 @msg	the RTF file is too large to place as type (at most {_1} MB)	ملف RTF كبير جداً بحيث يتعذّر إدراجه كنص (الحد الأقصى هو {_1} ميجابايت)
-@msg	the Recolor with Preset target is missing	الـ هدف "إعادة التلوين باستخدام إعداد مسبق" مفقود
+@msg	the Recolor with Preset target is missing	الـ هدف "إعادة التلوين باستخدام قالب جاهز" مفقود
 @msg	the SVG Filter dialog is gone	مربع حوار "مرشح SVG" غير موجود
 @msg	the SVG expands to more than {0} nested SVG images	يتوسع ملف SVG ليشمل أكثر من {0} من صور SVG المتداخلة
 @msg	the SVG expands to more than {0} objects	يتوسع ملف SVG ليشمل أكثر من {0} من الكائنات
@@ -9096,7 +9096,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the artwork is too large for EPS: what follows 256 MB of PostScript was left out	العنصر الفني كبير جداً بالنسبة لصيغة EPS: تم استبعاد ما يتجاوز 256 ميجابايت من بيانات PostScript
 @msg	the background worker stopped	توقفت العملية التي تعمل في الخلفية
 @msg	the banner has no width or height	اللافتة ليس لها عرض أو ارتفاع
-@msg	the blend has no spine	عملية الدمج ليس لها مسار توجيهي
+@msg	the blend has no spine	الدمج التدريجي ليس له مسار توجيهي
 @msg	the bridged circles are too complex to unite	الدوائر الموصولة معقدة للغاية بحيث لا يمكن دمجها معاً
 @msg	the buffer's length must be a multiple of {size}	يجب أن يكون طول المخزن المؤقت مضاعفاً للرقم {size}
 @msg	the built version is empty	النسخة المُنشأة فارغة
@@ -9209,8 +9209,8 @@ swatch	[Registration]	[تسجيل]
 @msg	the file holds no preferences	الملف لا يحتوي على أي تفضيلات
 @msg	the file holds only a placeholder page, not its art (it was saved without PDF compatibility): save it again with PDF compatibility on, or as PDF or SVG	يحتوي الملف على صفحة نائبة فقط دون محتواها الفني (تم حفظ الملف دون تفعيل التوافق مع PDF)؛ يرجى حفظه مجدداً مع تفعيل خيار التوافق مع PDF، أو حفظه بصيغة PDF أو SVG
 @msg	the file holds two composite fonts named `{_1}`	يحتوي الملف على خطين مركبين يحملان الاسم `{_1}`
-@msg	the file holds two presets named `{name}`	يحتوي الملف على إعدادين مسبقين يحملان الاسم `{name}`
-@msg	the file holds {_1} presets, more than {TRACE_PRESET_MAX_COUNT}	يحتوي الملف على إعدادات مسبقة من نوع {_1}، وهي أكثر من تلك المسموح بها ({TRACE_PRESET_MAX_COUNT})
+@msg	the file holds two presets named `{name}`	يحتوي الملف على قالبين جاهزين يحملان الاسم `{name}`
+@msg	the file holds {_1} presets, more than {TRACE_PRESET_MAX_COUNT}	يحتوي الملف على قوالب جاهزة من نوع {_1}، وهي أكثر من تلك المسموح بها ({TRACE_PRESET_MAX_COUNT})
 @msg	the file is larger than 1 MB	حجم الملف أكبر من 1 ميجابايت
 @msg	the file is larger than 4 MB	حجم الملف أكبر من 4 ميجابايت
 @msg	the file is larger than the {MAX_INPUT_BYTES} bytes an importer reads	حجم الملف أكبر من عدد البايتات ({MAX_INPUT_BYTES}) التي يمكن لأداة الاستيراد قراءتها
@@ -9230,7 +9230,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the file would be larger than {_1} MiB: export fewer with `names`	سيتجاوز حجم الملف {_1} ميبي بايت؛ يرجى تقليل عدد العناصر المصدرة باستخدام `names`
 @msg	the file's preview header points outside the file	لم يُرجع المولد أي كائنات
 @msg	the file's version {v} is newer than this version of Kasheeda reads ({TRACE_PRESET_VERSION})	إصدار الملف {v} أحدث مما يمكن لهذا الإصدار من برنامج كشيدة قراءته ({TRACE_PRESET_VERSION})
-@msg	the file's {added} new presets would make more than {TRACE_PRESET_MAX_COUNT} saved tracing presets: delete some first	إضافة الإعدادات المسبقة الجديدة ({added}) ستؤدي إلى تجاوز الحد الأقصى للإعدادات المسبقة المحفوظة ({TRACE_PRESET_MAX_COUNT})؛ يرجى حذف بعضها
+@msg	the file's {added} new presets would make more than {TRACE_PRESET_MAX_COUNT} saved tracing presets: delete some first	إضافة القوالب الجاهزة الجديدة ({added}) ستؤدي إلى تجاوز الحد الأقصى للقوالب الجاهزة المحفوظة ({TRACE_PRESET_MAX_COUNT})؛ يرجى حذف بعضها
 @msg	the files come to more than 1 GB: add fewer at a time	يتجاوز حجم الملفات 1 جيجابايت: أضف عدداً أقل من الملفات في المرة الواحدة
 @msg	the first argument of DataView must be an ArrayBuffer	يجب أن يكون المعامل الأول لـ DataView من نوع ArrayBuffer
 @msg	the first character of a line has no character before it to kern: it moves only up and down (dy)	الحرف الأول في السطر لا يسبقه أي حرف لإجراء عملية التباعد؛ لذا فهو يتحرك عمودياً فقط
@@ -9270,7 +9270,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the image is too large to change	الصورة كبيرة جداً بحيث لا يمكن تعديلها
 @msg	the image is too large to draw	الصورة كبيرة جداً بحيث لا يمكن رسمها
 @msg	the image is {iw} × {ih} pixels and the artboard at that width is {rw} × {rh} pixels: their proportions differ	أبعاد الصورة هي {iw} × {ih} بكسل، بينما أبعاد مساحة العمل عند هذا العرض هي {rw} × {rh} بكسل: النسب تختلف بينهما
-@msg	the image is {width} × {height} pixels, more than Image Trace takes ({max} megapixels)	أبعاد الصورة هي {width} × {height} بكسل، وهو ما يتجاوز الحد المسموح به لعملية تتبع الصورة (الحد هو {max} ميجابكسل)
+@msg	the image is {width} × {height} pixels, more than Image Trace takes ({max} megapixels)	أبعاد الصورة هي {width} × {height} بكسل، وهو ما يتجاوز الحد المسموح به لعملية التتبع (الحد هو {max} ميجابكسل)
 @msg	the image would be {w} × {h} pixels; raster exports are limited to {MAX_RASTER_SIDE} pixels per side and {_1} megapixels: lower the scale or resolution	ستكون أبعاد الصورة {w} × {h} بكسل؛ تقتصر عمليات التصدير النقطية على {MAX_RASTER_SIDE} بكسل لكل جانب و{_1} ميجابكسل؛ يرجى تقليل المقياس أو الدقة
 @msg	the image's header does not describe its color space	لا يصف ترويسة الصورة مساحة ألوانها
 @msg	the image's header does not describe its pixels	لا يصف ترويسة الصورة بيانات البكسلات الخاصة بها
@@ -9419,7 +9419,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the pointer is beyond the plane's horizon	يقع المؤشر خارج أفق المستوى
 @msg	the position table does not match the instructions	لا يتطابق جدول المواقع مع التعليمات
 @msg	the preferences are not readable	لا يمكن قراءة التفضيلات
-@msg	the preset editor gave no name	لم يتم تحديد اسم في محرر الإعدادات المسبقة
+@msg	the preset editor gave no name	لم يتم تحديد اسم في محرر القوالب الجاهزة
 @msg	the preview image is empty	صورة المعاينة فارغة
 @msg	the preview: {e}	المعاينة: {e}
 @msg	the print job has no data	مهمة الطباعة لا تحتوي على بيانات
@@ -9508,7 +9508,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the spacing makes more than {MAX_GROMMETS} grommets	تؤدي المسافات المحددة إلى إنشاء عدد يتجاوز {MAX_GROMMETS} من الحلقات
 @msg	the spine has no segments	المسار الرئيسي لا يحتوي على أي أجزاء
 @msg	the spot colour couldn't be added	تعذّرت إضافة اللون الموضعي
-@msg	the startup preset's name is too long	اسم الإعداد المسبق عند بدء التشغيل طويل جداً
+@msg	the startup preset's name is too long	اسم القالب الجاهز عند بدء التشغيل طويل جداً
 @msg	the stroke has no weight	الحد ليس له سُمك
 @msg	the styles of a text range cannot be added or removed	لا يمكن إضافة أو إزالة أنماط من نطاق نصي معين
 @msg	the subpath has no ends to extend (it is closed or a single point)	المسار الفرعي لا يملك نهايات قابلة للتمديد (إما أنه مغلق أو يتكون من نقطة واحدة)
@@ -9633,7 +9633,7 @@ swatch	[Registration]	[تسجيل]
 @msg	this is a PostScript file (an .ai saved in an older format or without PDF compatibility, or an EPS file), not a PDF: File › Open and File › Place read it as EPS	هذا ملف PostScript (ملف .ai محفوظ بتنسيق قديم أو بدون توافقية PDF، أو ملف EPS) وليس ملف PDF؛ يمكن فتحه أو إدراجه عبر القائمة "ملف" كملف EPS
 @msg	this is a compiled script, which cannot be run; use its source text	هذا برنامج نصي مُجمَّع ولا يمكن تشغيله؛ يرجى استخدام النص المصدري الخاص به
 @msg	this is not a CharacterStyles	هذا ليس كائن "أنماط أحرف"
-@msg	this is not a DocumentPreset	هذا ليس كائن "إعدادات مسبقة للمستند"
+@msg	this is not a DocumentPreset	هذا ليس كائن "قوالب جاهزة للمستند"
 @msg	this is not a Layer	هذا ليس "طبقة"
 @msg	this is not a PathItem	هذا ليس "عنصر مسار"
 @msg	this is not a PathPoint	هذا ليس "نقطة مسار"
@@ -9660,7 +9660,7 @@ swatch	[Registration]	[تسجيل]
 @msg	this library cannot add items to a drawing	لا يمكن لهذه المكتبة إضافة عناصر إلى الرسم
 @msg	this question has no such choice	هذا السؤال لا يتضمن خياراً كهذا
 @msg	this system has no screen color sampler	هذا النظام لا يحتوي على أداة لاختيار الألوان من الشاشة
-@msg	this trace would make more than {max} anchor points, more than the document can show smoothly: raise Noise, lower Paths or Colors, or pick a lower-fidelity preset	ستؤدي عملية التتبع هذه إلى إنشاء أكثر من {max} عقدة، وهو عدد يفوق ما يمكن للمستند عرضه بسلاسة؛ يُرجى زيادة قيمة "الضجيج"، أو تقليل عدد "المسارات" أو "الألوان"، أو اختيار إعداد مسبق ذي دقة أقل
+@msg	this trace would make more than {max} anchor points, more than the document can show smoothly: raise Noise, lower Paths or Colors, or pick a lower-fidelity preset	ستؤدي عملية التتبع هذه إلى إنشاء أكثر من {max} عقدة، وهو عدد يفوق ما يمكن للمستند عرضه بسلاسة؛ يُرجى زيادة قيمة "الضجيج"، أو تقليل عدد "المسارات" أو "الألوان"، أو اختيار قالب جاهز ذي دقة أقل
 @msg	this warp's points can't be edited: use Reset with Mesh first	لا يمكن تعديل نقاط هذا التشويه؛ استخدم خيار "إعادة التعيين مع الشبكة" أولاً
 @msg	threaded type can't be numbered: its frames share one story	لا يمكن ترقيم النصوص المتسلسلة؛ لأن إطاراتها تشترك في سلسلة نصية واحدة
 @msg	three shapes set the radius themselves: leave `radius` out	هناك ثلاثة أشكال تحدد نصف القطر تلقائياً؛ لذا استبعد `radius`
@@ -9757,7 +9757,7 @@ swatch	[Registration]	[تسجيل]
 @msg	unknown OpenType feature `{t}`	ميزة OpenType غير معروفة: `{t}`
 @msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt, hkna, ital; prefix - to turn off; swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom and aalt take an alternate's number as `tag=N` with N from 0 to {_1}, as `salt=2`)	ميزة OpenType غير معروفة: `{t}` (الخيارات المتاحة: liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt, hkna, ital؛ أضف بادئة "-" لإلغاء تفعيل الميزة؛ الخيارات swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, و aalt تقبل رقماً بديلاً بصيغة `tag=N`، حيث N قيمة تتراوح من 0 إلى {_1}) `salt=2`)
 @msg	unknown OpenType feature `{t}` in featureChanges (the tags `features` takes)	ميزة OpenType غير معروفة `{t}` في featureChanges (الوسوم التي تقبلها `features`)
-@msg	unknown PDF preset `{name}` (presets: {_1})	إعداد مسبق لملف PDF غير معروف `{name}` (الإعدادات المسبقة: {_1})
+@msg	unknown PDF preset `{name}` (presets: {_1})	قالب جاهز لملف PDF غير معروف `{name}` (القوالب الجاهزة: {_1})
 @msg	unknown RGB profile `{name}`	ملف تعريف RGB غير معروف `{name}`
 @msg	unknown Warp style	نمط تشويه غير معروف
 @msg	unknown `by` "{name}": expected one of {_1}	غير معروف `by` "{name}": كان يُتوقع أحد القيم التالية: {_1}
@@ -9796,7 +9796,7 @@ swatch	[Registration]	[تسجيل]
 @msg	unknown end {e}	نهاية غير معروفة {e}
 @msg	unknown field `{field}`	حقل غير معروف `{field}`
 @msg	unknown field `{key}`	حقل غير معروف `{key}`
-@msg	unknown flattenerPreset `{name}` (High Resolution, Medium Resolution, Low Resolution or a saved one: see flattener.presets.list)	إعداد مسبق لعملية التسطيح غير معروف `{name}` (دقة عالية، أو متوسطة، أو منخفضة، أو إعداد محفوظ: راجع flattener.presets.list)
+@msg	unknown flattenerPreset `{name}` (High Resolution, Medium Resolution, Low Resolution or a saved one: see flattener.presets.list)	قالب جاهز لعملية التسطيح غير معروف `{name}` (دقة عالية، أو متوسطة، أو منخفضة، أو إعداد محفوظ: راجع flattener.presets.list)
 @msg	unknown format	تنسيق غير معروف
 @msg	unknown format `{f}` (Save writes {_1})	تنسيق غير معروف `{f}` (عمليات الحفظ تستخدم {_1})
 @msg	unknown format `{f}` (vcswatches, gpl, ase or css)	تنسيق غير معروف `{f}` (vcswatches، أو gpl، أو ase، أو css)
@@ -9858,11 +9858,11 @@ swatch	[Registration]	[تسجيل]
 @msg	unknown plate `{n}`	لوح غير معروف `{n}`
 @msg	unknown preference `{key}`	تفضيل غير معروف `{key}`
 @msg	unknown preference `{k}`	تفضيل غير معروف `{k}`
-@msg	unknown preset (one of {_1})	إعداد مسبق غير معروف (أحد القيم التالية: {_1})
-@msg	unknown preset `{name}` (high, medium, low or a saved one: see flattener.presets.list)	إعداد مسبق غير معروف `{name}` (high، أو medium، أو low، أو إعداد محفوظ؛ راجع flattener.presets.list)
-@msg	unknown preset `{name}` (see flattener.presets.list)	إعداد مسبق غير معروف `{name}` (راجع flattener.presets.list)
-@msg	unknown preset `{name}` (see webExport.presets.list)	إعداد مسبق غير معروف `{name}` (راجع webExport.presets.list)
-@msg	unknown preset `{name}`: not a built-in or saved preset (see imageTrace.presets)	إعداد مسبق غير معروف `{name}`: ليس إعداداً مسبقاً مدمجاً أو محفوظاً (راجع imageTrace.presets)
+@msg	unknown preset (one of {_1})	قالب جاهز غير معروف (أحد القيم التالية: {_1})
+@msg	unknown preset `{name}` (high, medium, low or a saved one: see flattener.presets.list)	قالب جاهز غير معروف `{name}` (high، أو medium، أو low، أو إعداد محفوظ؛ راجع flattener.presets.list)
+@msg	unknown preset `{name}` (see flattener.presets.list)	قالب جاهز غير معروف `{name}` (راجع flattener.presets.list)
+@msg	unknown preset `{name}` (see webExport.presets.list)	قالب جاهز غير معروف `{name}` (راجع webExport.presets.list)
+@msg	unknown preset `{name}`: not a built-in or saved preset (see imageTrace.presets)	قالب جاهز غير معروف `{name}`: ليس قالباً مدمجاً أو محفوظاً (راجع imageTrace.presets)
 @msg	unknown profile {id} (see stroke.widthProfile.list)	ملف تعريف غير معروف {id} (راجع stroke.widthProfile.list)
 @msg	unknown proof target `{target}`	هدف معاينة غير معروف `{target}`
 @msg	unknown proof target `{t}`	هدف معاينة غير معروف `{t}`
@@ -10047,7 +10047,7 @@ swatch	[Registration]	[تسجيل]
 @msg	{class}.{name} is not available yet	{class}.{name} غير متاح حالياً
 @msg	{code}: {0}	{code}: {0}
 @msg	{command} didn't create an object	{command} لم يأنشئ كائن
-@msg	{count} presets are more than one file holds ({TRACE_PRESET_MAX_COUNT}): export fewer with `names`	{count} عدد الإعدادات المسبقة يتجاوز سعة الملف الواحد ({TRACE_PRESET_MAX_COUNT}): يرجى تصدير عدد أقل باستخدام `names`
+@msg	{count} presets are more than one file holds ({TRACE_PRESET_MAX_COUNT}): export fewer with `names`	{count} عدد القوالب الجاهزة يتجاوز سعة الملف الواحد ({TRACE_PRESET_MAX_COUNT}): يرجى تصدير عدد أقل باستخدام `names`
 @msg	{depth}-bit PSD files in this colour mode can't be read	{depth}-bit: لا يمكن قراءة ملفات PSD بهذا النمط اللوني
 @msg	{dest}: {e}	{dest}: {e}
 @msg	{dir}: {e}	{dir}: {e}
@@ -10075,7 +10075,7 @@ swatch	[Registration]	[تسجيل]
 @msg	{id} is not available now	{id} غير متاح حالياً
 @msg	{id} opens another app: only the person at the keyboard can run it	{id} يفتح تطبيقاً آخر: لا يمكن تشغيله إلا بواسطة الشخص الموجود أمام لوحة المفاتيح
 @msg	{key} cannot be set on a Repeat	{key} لا يمكن تعيينه على عنصر "تكرار"
-@msg	{key} cannot be set on a blend	{key} لا يمكن تعيينه على دمج
+@msg	{key} cannot be set on a blend	{key} لا يمكن تعيينه على دمج تدريجي
 @msg	{key} cannot be set on a gradient mesh	{key} لا يمكن تعيينه على شبكة تدرج لوني
 @msg	{key} cannot be set on a guide	{key} لا يمكن تعيينه على خط إرشادي
 @msg	{key} cannot be set on a placed document	{key} لا يمكن تعيينه على مستند مُدرج
