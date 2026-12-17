@@ -100,7 +100,7 @@
 	About	عن البرنامج
 	Actual Size	الحجم الفعلي
 	Advanced	متقدم
-	Anchor Point	نقطة ربط
+	Anchor Point	عقدة
 	Bold	عريض
 	Bottom	أسفل
 	Bring to Front	إحضار إلى الأمام
@@ -113,7 +113,7 @@
 	Display	الشاشة
 	Document	المستند
 	Done	تم
-	Duplicate	تكرار
+	Duplicate	استنساخ
 	Ellipse	قطع ناقص
 	Ellipse Tool	أداة القطع الناقص
 	Eraser	ممحاة
@@ -126,14 +126,14 @@
 	General	عام
 	Gradient	تدرج
 	Grid	شبكة
-	Guides	الدلائل
+	Guides	خطوط إرشادية
 	Hand Tool	أداة اليد
 	Hide	إخفاء
 	History	السجل
 	Horizontal	أفقي
 	Inches	بوصة
 	Info	معلومات
-	Insert Kashidas	إدراج كشائد
+	Insert Kashidas	إدراج كشيدة
 	Italic	مائل
 	Join	وصل
 	Left	يسار
@@ -147,7 +147,7 @@
 	Off	إيقاف
 	On	تشغيل
 	Options	خيارات
-	Outline	محيط
+	Outline	المخطط
 	Path	مسار
 	Paths	مسارات
 	Pattern	نمط
@@ -172,7 +172,7 @@
 	Symbols	رموز
 	Taper	تنحيف الطرف
 	Top	أعلى
-	Transform	تحويل
+	Transform	تعديل الشكل
 	Underline	تسطير
 	Units	الوحدات
 	Unlock	فتح القفل
@@ -197,7 +197,7 @@
 	4-Up Layout	تخطيط ٤ صفحات
 	6-Up Layout	تخطيط ٦ صفحات
 	About Kasheeda	عن كشيدة
-	Add Anchor Points	إضافة نقاط ربط
+	Add Anchor Points	إضافة عقد
 	Adjust Color Balance…	ضبط توازن الألوان…
 	Align to Artboard	محاذاة إلى لوحة العمل
 	Align to Key Object	محاذاة إلى الكائن الأساسي
@@ -230,9 +230,9 @@
 	Blending Mode	وضع المزج
 	Bow	انحناء
 	Bring Forward	تقديم خطوة
-	Bristle Brush Strokes	حدود فرشاة الشعيرات
+	Bristle Brush Strokes	ضربات فرشاة الشعيرات
 	Brush Libraries	مكتبات الفرش
-	Brush Strokes	حدود الفرشاة
+	Brush Strokes	ضربات الفرشاة
 	Bullets and Numbering	نقاط التعداد والترقيم
 	CMYK Color	لون CMYK
 	Cascade	تراكب
@@ -245,10 +245,10 @@
 	Circle	دائرة
 	Clean Up…	تنظيف…
 	Clear	مسح
-	Clear Guides	مسح الدلائل
+	Clear Guides	مسح الخطوط الإرشادية
 	Clear Recent Files	مسح الملفات الأخيرة
 	Clip to Artboard	قص على لوحة العمل
-	Clipping Mask	قناع قص
+	Clipping Mask	قناع القص
 	Clipping Masks	أقنعة القص
 	Close All	إغلاق الكل
 	Collect for Export	تجميع للتصدير
@@ -279,7 +279,7 @@
 	Create Object Mosaic…	إنشاء فسيفساء الكائن…
 	Create Outlines	إنشاء حدود
 	Create Trim Marks	إنشاء علامات القص
-	Create from Guides	إنشاء من الدلائل
+	Create from Guides	إنشاء من الخطوط الإرشادية
 	Create from Selection	إنشاء من التحديد
 	Crop Image	قص الصورة
 	Customize…	تخصيص…
@@ -293,7 +293,7 @@
 	Divide Slices…	تقسيم الشرائح…
 	Document Color Mode	وضع ألوان المستند
 	Document Setup…	إعداد المستند…
-	Duplicate Slice	تكرار الشريحة
+	Duplicate Slice	استنساخ الشريحة
 	Dynamic Text	نص ديناميكي
 	Dynamic Text Presets	إعدادات النص الديناميكي المسبقة
 	Edit Clipping Path	تحرير مسار القص
@@ -346,9 +346,9 @@
 	Hide Artboards	إخفاء لوحات العمل
 	Hide Bounding Box	إخفاء إطار التحديد
 	Hide Corner Widget	إخفاء أداة الزاوية
-	Hide Edges	إخفاء الحدود
+	Hide Edges	إخفاء الحواف
 	Hide Gradient Annotator	إخفاء مُعلِّم التدرج
-	Hide Guides	إخفاء الدلائل
+	Hide Guides	إخفاء الخطوط الإرشادية
 	Hide Slices	إخفاء الشرائح
 	Hide Template	إخفاء القالب
 	Hide Text Threads	إخفاء سلاسل النص
@@ -375,9 +375,9 @@
 	Learn	تعلّم
 	Legacy Macintosh RGB (Gamma 1.8)	RGB ماكنتوش القديم (جاما 1.8)
 	Link Block Series	سلسلة الكتل المرتبطة
-	Live Paint	تلوين حي
+	Live Paint	تلوين مباشر
 	Lock Grid	قفل الشبكة
-	Lock Guides	قفل الدلائل
+	Lock Guides	قفل الخطوط الإرشادية
 	Lock Slices	قفل الشرائح
 	Lock Station Point	قفل نقطة المنظور
 	Make	إنشاء
@@ -411,8 +411,8 @@
 	Other Layers	طبقات أخرى
 	Other…	أخرى…
 	Outline Stroke	تحويل الحد إلى مسار
-	Overprint Black…	طبع أسود فوقي…
-	Overprint Preview	معاينة الطبع الفوقي
+	Overprint Black…	أوفربرنت أسود…
+	Overprint Preview	معاينة الأوفربرنت
 	PDF Presets…	إعدادات PDF المسبقة…
 	Package…	حزمة…
 	Paste in Back	لصق في الخلف
@@ -444,10 +444,10 @@
 	Recolor with Preset	إعادة تلوين بإعداد مسبق
 	Refresh Monitor Profile	تحديث ملف الشاشة
 	Release	تحرير
-	Release Guides	تحرير الدلائل
+	Release Guides	تحرير الخطوط الإرشادية
 	Release Selection	تحرير التحديد
 	Release with Perspective	تحرير مع المنظور
-	Remove Anchor Points	إزالة نقاط الربط
+	Remove Anchor Points	إزالة العقد
 	Remove Threading	إزالة التسلسل
 	Repeat	تكرار
 	Replace Spine	استبدال العمود الفقري
@@ -486,7 +486,7 @@
 	Shape	شكل
 	Show Grid	إظهار الشبكة
 	Show Hidden Characters	إظهار الأحرف المخفية
-	Show Live Paint Gaps	إظهار فجوات التلوين الحي
+	Show Live Paint Gaps	إظهار فجوات التلوين المباشر
 	Show Print Tiling	إظهار تجزئة الطباعة
 	Show Rulers	إظهار المساطر
 	Show Transparency Grid	إظهار شبكة الشفافية
@@ -496,9 +496,9 @@
 	Slice	شريحة
 	Slice Options…	خيارات الشريحة…
 	Slices	الشرائح
-	Smart Guides	الدلائل الذكية
+	Smart Guides	خطوط إرشادية ذكية
 	Smart Punctuation…	ترقيم ذكي…
-	Snap to Glyph	الالتصاق بالحرف
+	Snap to Glyph	الالتصاق بالمحرف
 	Snap to Grid	الالتصاق بالشبكة
 	Snap to Pixel	الالتصاق بالبكسل
 	Snap to Point	الالتصاق بالنقطة
@@ -527,8 +527,8 @@
 	Title Case	حالة العنوان
 	Toolbars	أشرطة الأدوات
 	Tracing Presets…	إعدادات التتبع المسبقة…
-	Transform Again	تكرار التحويل
-	Transform Each…	تحويل كل على حدة…
+	Transform Again	تكرار تعديل الشكل
+	Transform Each…	تعديل كل على حدة…
 	Transparency Flattener Presets…	إعدادات تسوية الشفافية…
 	Trim View	عرض القص
 	Two Point Perspective	منظور بنقطتين
@@ -579,9 +579,9 @@
 	Image Tracing	تتبع الصورة
 	Intersect	تقاطع
 	Isolate Group	عزل المجموعة
-	Make Clipping Mask	إنشاء قناع قص
+	Make Clipping Mask	إنشاء قناع القص
 	Mask	قناع
-	Merge Live Paint	دمج التلوين الحي
+	Merge Live Paint	دمج التلوين المباشر
 	Minus Front	طرح الأمام
 	More Align options	خيارات محاذاة إضافية
 	More Pathfinder options	خيارات Pathfinder إضافية
@@ -602,7 +602,7 @@
 	Delete Selection	حذف التحديد
 	Delete the selected items and their artwork?	حذف العناصر المحددة والعمل الفني الخاص بها؟
 	Delete this layer and its artwork?	حذف هذه الطبقة والعمل الفني الخاص بها؟
-	Duplicate Selection	تكرار التحديد
+	Duplicate Selection	استنساخ التحديد
 	Enter Isolation Mode	دخول وضع العزل
 	Exit Isolation Mode	الخروج من وضع العزل
 	Flatten Artwork	تسوية العمل الفني
@@ -610,7 +610,7 @@
 	Locate Layer	تحديد موقع الطبقة
 	Locate Object	تحديد موقع الكائن
 	Lock Others	قفل الآخرين
-	Make/Release Clipping Mask	إنشاء/تحرير قناع القص
+	Make/Release Clipping Mask	إنشاء/إلغاء قناع القص
 	Merge Selected	دمج المحدد
 	New Layer…	طبقة جديدة…
 	New Sublayer…	طبقة فرعية جديدة…
@@ -679,13 +679,13 @@
 	Double-click to edit	انقر نقرًا مزدوجًا للتحرير
 	Double-click to edit the characters' paint	نقر مزدوج لتحرير طلاء الأحرف
 	Double-click to target the contents	نقر مزدوج لاستهداف المحتويات
-	Duplicate Effect	تكرار التأثير
-	Duplicate Effects	تكرار التأثيرات
-	Duplicate Fill	تكرار التعبئة
-	Duplicate Item	تكرار العنصر
-	Duplicate Items	تكرار العناصر
-	Duplicate Selected Item	تكرار العنصر المحدد
-	Duplicate Stroke	تكرار الحد
+	Duplicate Effect	استنساخ التأثير
+	Duplicate Effects	استنساخ التأثيرات
+	Duplicate Fill	استنساخ التعبئة
+	Duplicate Item	استنساخ العنصر
+	Duplicate Items	استنساخ العناصر
+	Duplicate Selected Item	استنساخ العنصر المحدد
+	Duplicate Stroke	استنساخ الحد
 	Fill:	التعبئة:
 	Hide Effect	إخفاء التأثير
 	Hide Fill	إخفاء التعبئة
@@ -725,7 +725,7 @@
 	Variable Width Profile	ملف عرض متغير السماكة
 	Weight	السُمك
 	Delete Swatch	حذف العينة
-	Duplicate Swatch	تكرار العينة
+	Duplicate Swatch	استنساخ العينة
 	Edit or Apply Color Group	تحرير مجموعة الألوان أو تطبيقها
 	Global Process Color	لون معالجة عام
 	New Color Group	مجموعة ألوان جديدة
@@ -788,7 +788,7 @@
 	Manage Profiles	إدارة ملفات التعريف
 	More Settings	مزيد من الإعدادات
 	NEW DOCUMENT PROFILES	ملفات تعريف المستند الجديد
-	Overprint	طبع فوقي
+	Overprint	أوفربرنت
 	Pixel	بكسل
 	Preview Mode	وضع المعاينة
 	Spacing	التباعد
@@ -798,7 +798,7 @@
 	Bleed:	هامش القص:
 	CMYK:	CMYK:
 	Color Mode:	وضع الألوان:
-	Discard White Overprint in Output	تجاهل الطبع الأبيض الفوقي في المخرجات
+	Discard White Overprint in Output	تجاهل الأوفربرنت الأبيض في المخرجات
 	Document Setup	إعداد المستند
 	Document Setup can only change the document where it was opened.	إعداد المستند يغيّر المستند الذي فُتح فيه فقط.
 	Double Quotes:	علامات تنصيص مزدوجة:
@@ -808,17 +808,17 @@
 	Grid Colors:	ألوان الشبكة:
 	Grid Colors: {number}	ألوان الشبكة: {number}
 	Grid Size:	حجم الشبكة:
-	Highlight Substituted Glyphs	تمييز الحروف المستبدلة
+	Highlight Substituted Glyphs	تمييز المحارف المستبدلة
 	Language:	اللغة:
 	Preserve Text Appearance	الحفاظ على مظهر النص
 	Preserve Text Editability	الحفاظ على قابلية تحرير النص
 	Preset:	إعداد مسبق:
 	RGB:	RGB:
 	Reopen Document Setup after reverting the drawing.	أعد فتح إعداد المستند بعد الرجوع إلى المحفوظ.
-	Show Images in Outline Mode	إظهار الصور في وضع الحدود
+	Show Images in Outline Mode	إظهار الصور في وضع المخطط
 	Simulate Colored Paper	محاكاة الورق الملون
 	Single Quotes:	علامات تنصيص مفردة:
-	Small Caps:	أحرف استهلالية صغيرة:
+	Small Caps:	حروف كبيرة مصغّرة:
 	Subscript Position:	موضع النص السفلي:
 	Subscript Size:	حجم النص السفلي:
 	Superscript Position:	موضع النص العلوي:
@@ -905,7 +905,7 @@
 	Web	ويب
 	Photo	صورة
 	Page cards	بطاقات الصفحات
-	Glyph cards	بطاقات الحروف
+	Glyph cards	بطاقات المحارف
 	Strong names	أسماء واضحة
 	At most 256 document presets can be saved	يمكن حفظ 256 إعداد مستند مسبق كحد أقصى
 	No saved presets yet.	لا توجد إعدادات مسبقة محفوظة بعد.
@@ -922,11 +922,11 @@
 	{size} · {mode}, {depth}	{size} · {mode}، {depth}
 	{title} · {size} · {mode} · {background}	{title} · {size} · {mode} · {background}
 	Convert:	تحويل:
-	Convert Selected Anchor Points to Corner	تحويل نقاط الربط المحددة إلى زوايا
-	Convert Selected Anchor Points to Smooth	تحويل نقاط الربط المحددة إلى ناعمة
-	Anchors:	نقاط الربط:
+	Convert Selected Anchor Points to Corner	تحويل العقد المحددة إلى زوايا
+	Convert Selected Anchor Points to Smooth	تحويل العقد المحددة إلى ناعمة
+	Anchors:	العقد:
 	Connect Selected End Points	وصل نقاط النهاية المحددة
-	Cut Path at Selected Anchor Points	قطع المسار عند نقاط الربط المحددة
+	Cut Path at Selected Anchor Points	قطع المسار عند العقد المحددة
 	Corner Radius:	نصف قطر الزاوية:
 	Alignment Guides	دلائل المحاذاة
 	Snap to Tangent	الالتصاق بالمماس
@@ -938,7 +938,7 @@
 	Recolor Artwork	إعادة تلوين العمل الفني
 	Select Similar Objects	تحديد الكائنات المشابهة
 	Select Similar Options	خيارات تحديد المشابه
-	Anchor Points	نقاط الربط
+	Anchor Points	العقد
 	Tool Options	خيارات الأداة
 	Object Options	خيارات الكائن
 	Image Options	خيارات الصورة
@@ -960,7 +960,7 @@
 	Tool Options…	خيارات الأداة…
 	Connect	وصل
 	Cut Path	قطع المسار
-	Release Clipping Mask	تحرير قناع القص
+	Release Clipping Mask	إلغاء قناع القص
 	Isolate	عزل
 	Release Compound Path	تحرير المسار المركب
 	Type on a Path Options	خيارات النص على مسار
@@ -974,7 +974,7 @@
 	Select a text object to edit its character attributes.	حدد كائن نص لتحرير خصائص حروفه.
 	Baseline	خط الأساس
 	x-height	ارتفاع x
-	Glyph Bounds	حدود الحرف
+	Glyph Bounds	حدود المحرف
 	Proximity Guides	دلائل القرب
 	Angular Guides	دلائل الزوايا
 	Character:	الحرف:
@@ -987,20 +987,20 @@
 	Em Box Bottom/Left	حد مربع Em السفلي/الأيسر
 	ICF Top/Right	ICF أعلى/يمين
 	ICF Bottom/Left	ICF أسفل/يسار
-	Hide Snap to Glyph Options	إخفاء خيارات الالتصاق بالحرف
-	Show Snap to Glyph Options	إظهار خيارات الالتصاق بالحرف
+	Hide Snap to Glyph Options	إخفاء خيارات الالتصاق بالمحرف
+	Show Snap to Glyph Options	إظهار خيارات الالتصاق بالمحرف
 	Hide Font Height Options	إخفاء خيارات ارتفاع الخط
 	Show Font Height Options	إظهار خيارات ارتفاع الخط
 	All Caps	كل الحروف كبيرة
 	Strikethrough	يتوسطه خط
-	Small Caps	أحرف استهلالية صغيرة
+	Small Caps	حروف كبيرة مصغّرة
 	Superscript	نص علوي
 	Subscript	نص سفلي
 	Character Alignment	محاذاة الحروف
 	Proportional Metrics	قياسات نسبية
 	Digits	الأرقام
 	Character Direction	اتجاه الحروف
-	Kashidas	الكشائد
+	Kashidas	الكشيدة
 	No Break	بلا فاصل
 	Fractional Widths	عروض كسرية
 	System Layout	تخطيط النظام
@@ -1015,7 +1015,7 @@
 	Bullets	تعداد نقطي
 	Numbered List	قائمة مرقمة
 	More Options	خيارات إضافية
-	Hyphenate	وصل الكلمات
+	Hyphenate	فصل الكلمات
 	Short	قصير
 	Medium	متوسط
 	Long	طويل
@@ -1032,8 +1032,8 @@
 	Standard Single-line Composer	مُنشئ السطر الواحد القياسي
 	Standard Every-line Composer	مُنشئ كل سطر القياسي
 	Roman Hanging Punctuation	علامات الترقيم الرومانية المعلقة
-	Justification…	الضبط…
-	Hyphenation…	وصل الكلمات…
+	Justification…	ضبط الأسطر…
+	Hyphenation…	فصل الكلمات…
 	Top-to-Top Leading	تباعد علوي-علوي
 	Bottom-to-Bottom Leading	تباعد سفلي-سفلي
 	Korean Line Break Anywhere	فاصل أسطر كوري في أي موضع
@@ -1116,7 +1116,7 @@
 	Fully Enclosed	مغلق تمامًا
 	Touching	ملامس
 	Character Alternates	بدائل الحروف
-	Show all alternates in the Glyphs panel	إظهار كل البدائل في لوحة رموز الخط
+	Show all alternates in the Glyphs panel	إظهار كل البدائل في لوحة المحارف
 	Artwork	العمل الفني
 	Canvas	اللوحة
 	A linked color swatch can only be applied in its own document.	عينة اللون المرتبطة تُطبَّق في مستندها فقط.
@@ -1152,7 +1152,7 @@
 	Text:	النص:
 	Include Document Thumbnails	تضمين مصغرات المستند
 	Preview:	المعاينة:
-	Overprints:	الطبع الفوقي:
+	Overprints:	الأوفربرنت:
 	Flattener preset:	إعداد تسوية مسبق:
 	Embed Fonts (for other applications)	تضمين الخطوط (لتطبيقات أخرى)
 	Include CMYK PostScript in RGB Files	تضمين CMYK PostScript في ملفات RGB
@@ -1410,7 +1410,7 @@
 	Align Objects:	محاذاة الكائنات:
 	Align To	المحاذاة إلى
 	Align To:	المحاذاة إلى:
-	Align to Glyph Bounds	المحاذاة إلى حدود الحروف
+	Align to Glyph Bounds	المحاذاة إلى حدود المحارف
 	Align to Key Anchor	المحاذاة إلى المرساة الأساسية
 	Area Text	نص مساحي
 	Cancel Key Object	إلغاء الكائن الأساسي
@@ -1422,7 +1422,7 @@
 	Artboard Options…	خيارات لوحة العمل…
 	Delete Artboards	حذف لوحات العمل
 	Delete Empty Artboards	حذف لوحات العمل الفارغة
-	Duplicate Artboards	تكرار لوحات العمل
+	Duplicate Artboards	استنساخ لوحات العمل
 	Move Artwork with Artboard	نقل العمل الفني مع لوحة العمل
 	Open a document to see its artboards.	افتح مستندًا لعرض لوحات عمله.
 	Rearrange All Artboards	إعادة ترتيب كل لوحات العمل
@@ -1452,8 +1452,8 @@
 	Image Map:	خريطة الصورة:
 	Note:	الملاحظة:
 	Open the URL in the web browser	افتح العنوان في متصفح الويب
-	Overprint Fill	تعبئة فوقية
-	Overprint Stroke	حد فوقي
+	Overprint Fill	أوفربرنت التعبئة
+	Overprint Stroke	أوفربرنت الحد
 	Reverse Path Direction Off	عكس اتجاه المسار: إيقاف
 	Reverse Path Direction On	عكس اتجاه المسار: تشغيل
 	Show Center	أظهر المركز
@@ -1480,13 +1480,13 @@
 	Brush Options…	خيارات الفرشاة…
 	Delete Brush	حذف الفرشاة
 	Delete Brushes	حذف الفرش
-	Duplicate Brush	تكرار الفرشاة
-	Duplicate Brushes	تكرار الفرش
-	Expand Brush Strokes	توسيع حدود الفرشاة
+	Duplicate Brush	استنساخ الفرشاة
+	Duplicate Brushes	استنساخ الفرش
+	Expand Brush Strokes	توسيع ضربات الفرشاة
 	New Brush	فرشاة جديدة
 	No brushes	لا فرش
 	Open Brush Library	فتح مكتبة الفرش
-	Remove Brush Stroke	إزالة حد الفرشاة
+	Remove Brush Stroke	إزالة ضربة الفرشاة
 	Save Brushes…	حفظ الفرش…
 	Select art and use New Brush to make one.	حدد عملًا فنيًا واستخدم «فرشاة جديدة» لصنع واحدة.
 	Show {kind} Brushes	عرض فرش {kind}
@@ -1548,14 +1548,14 @@
 	Flattener options	خيارات التسوية
 	Highlight	إبراز
 	Open a document to preview its flattening.	افتح مستندًا لمعاينة تسويته.
-	Overprints	الطباعة الفوقية
+	Overprints	الأوفربرنت
 	Preview the document as it is now	عاين المستند كما هو الآن
 	Refresh	تحديث
 	Save Transparency Flattener Preset…	حفظ إعداد تسوية الشفافية المسبق…
 	Break Link to Graphic Style	افصل الربط بنمط الرسم
 	Delete Graphic Style (Alt-click: without asking)	حذف نمط الرسم (Alt+نقرة: دون سؤال)
 	Delete the graphic style “{name}”?	أحذف نمط الرسم «{name}»؟
-	Duplicate Graphic Style	تكرار نمط الرسم
+	Duplicate Graphic Style	استنساخ نمط الرسم
 	Graphic Style Options…	خيارات نمط الرسم…
 	Graphic Styles	أنماط الرسم
 	New Graphic Style (Alt-click to name it)	نمط رسم جديد (Alt+نقرة لتسميته)
@@ -1581,10 +1581,10 @@
 	Double-click to replace	انقر نقرًا مزدوجًا للاستبدال
 	Figures	الأرقام
 	Fractions	الكسور
-	Glyphs	رموز الخط وحروفه الخاصة
-	Insert Glyph	إدراج حرف
+	Glyphs	المحارف
+	Insert Glyph	إدراج محرف
 	Inserted {base} (U+{code}) instead of a presentation form: the font joins it to its neighbors by position.	أُدرج {base} (U+{code}) بدلًا من الشكل العرضي: الخط يصله بجيرانه حسب موضعه.
-	Ligatures	الوصلات
+	Ligatures	الوصلات الخطية
 	No OpenType feature draws this glyph here, so it replaces the character's glyph and may not join its neighbors.	لا ميزة OpenType ترسم هذا الحرف هنا، لذا يستبدل حرف المحرف وقد لا يتصل بجيرانه.
 	No alternates for the selected character.	لا بدائل للمحرف المحدد.
 	No fonts are available.	لا خطوط متاحة.
@@ -1641,7 +1641,7 @@
 	Strokes	الحدود
 	Threshold	العتبة
 	Tracing Settings	إعدادات التتبع
-	Size: {size}  Tracking: {tracking}	الحجم: {size}  التقارب: {tracking}
+	Size: {size}  Tracking: {tracking}	الحجم: {size}  تباعد الأحرف: {tracking}
 	Select art of {row}	حدد عمل {row}
 	Target appearance: not targeted, additional appearance or transparency	استهداف المظهر: غير مستهدف، مظهر إضافي أو شفافية
 	Target appearance: not targeted, basic appearance	استهداف المظهر: غير مستهدف، مظهر أساسي
@@ -1692,17 +1692,17 @@
 	Open a document to navigate it.	افتح مستندًا للتنقل فيه.
 	View Artboard Contents Only	اعرض محتويات لوحة العمل فقط
 	Contextual Alternates	البدائل السياقية
-	Discretionary Ligatures	الوصلات الاختيارية
+	Discretionary Ligatures	الوصلات الخطية الاختيارية
 	Figure:	الأرقام:
 	H or V Style	نمط أفقي أو رأسي
-	Ligatures are off while the text is tracked.	الوصلات معطّلة ما دام النص متقاربًا.
+	Ligatures are off while the text is tracked.	الوصلات الخطية معطّلة ما دام تباعد الأحرف مفعّلًا.
 	Ordinals	الأعداد الترتيبية
 	Position:	الموضع:
 	Reset OpenType Features	صفّر ميزات OpenType
 	Roman Italics	مائل روماني
 	Select text to set its OpenType features.	حدد نصًا لضبط ميزات OpenType له.
 	Set {n}	المجموعة {n}
-	Standard Ligatures	الوصلات القياسية
+	Standard Ligatures	الوصلات الخطية القياسية
 	Stylistic Sets	المجموعات الأسلوبية
 	Titling Alternates	بدائل العناوين
 	Turn Off	أوقف
@@ -1804,7 +1804,7 @@
 	Loading color profiles requires a desktop file picker.	تحميل ملفات تعريف الألوان يحتاج منتقي ملفات سطح المكتب.
 	Missing Profiles:	ملفات التعريف المفقودة:
 	No document open.	لا مستند مفتوح.
-	Overprint Preview (separations)	معاينة الطباعة الفوقية (الفصل)
+	Overprint Preview (separations)	معاينة الأوفربرنت (الفصل)
 	Plates	الألواح
 	Preserve Embedded Profiles	احتفظ بملفات التعريف المضمّنة
 	Preserve Numbers	احتفظ بالأرقام
@@ -1874,13 +1874,13 @@
 	Align to Pixel Grid	حاذِ إلى شبكة البكسل
 	Flip Horizontal	اقلب أفقيًا
 	Flip Vertical	اقلب رأسيًا
-	Measure Type by Glyph Bounds	قِس النص بحدود الحروف
+	Measure Type by Glyph Bounds	قِس النص بحدود المحارف
 	Shape Properties:	خصائص الشكل:
 	Show on Shape Creation	أظهر عند إنشاء الشكل
-	Transform Both	حوّل الاثنين
-	Transform Object Only	حوّل الكائن فقط
-	Transform Pattern Only	حوّل النمط فقط
-	Transform options	خيارات التحويل
+	Transform Both	عدّل الاثنين
+	Transform Object Only	عدّل الكائن فقط
+	Transform Pattern Only	عدّل النمط فقط
+	Transform options	خيارات تعديل الشكل
 	Use Registration Point for Symbol	استخدم نقطة التسجيل للرمز
 	Constrain Pie Angle	قيّد زاوية القطاع
 	Ellipse Properties:	خصائص القطع الناقص:
@@ -1993,7 +1993,7 @@
 	Part of ArtCraft. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + Kasheeda.	رخصة MIT أو Apache-2.0. الخطوط: Source Sans 3 وInter وJetBrains Mono ‏(OFL). الأيقونات: Lucide ‏(ISC) + كشيدة.
 	Add Command	أضف أمرًا
 	Add Tool…	أضف أداة…
-	Duplicate Toolbar	كرّر شريط الأدوات
+	Duplicate Toolbar	استنسخ شريط الأدوات
 	Label:	التسمية:
 	Manage Toolbars	إدارة أشرطة الأدوات
 	Move Down	حرّك لأسفل
@@ -2034,7 +2034,7 @@
 	Style	النمط
 	Constrain	قيّد
 	Free Distort	تشويه حر
-	Free Transform	تحويل حر
+	Free Transform	تعديل حر
 	Perspective Distort	تشويه منظوري
 	The selection changed. Run Export Selection again.	تغيّر التحديد. شغّل «تصدير التحديد» مرة أخرى.
 	Can't open “{name}”.	تعذّر فتح «{name}».
@@ -2127,7 +2127,7 @@
 	Open a document to edit its anchor points.	افتح مستندًا لتحرير نقاط مراسيه.
 	Points per segment	النقاط لكل قطعة
 	Snap Tolerance	تفاوت الالتصاق
-	Snap When Smart Guides Are Off	التصق حتى مع إيقاف الدلائل الذكية
+	Snap When Smart Guides Are Off	التصق حتى مع إيقاف الخطوط الإرشادية الذكية
 	Tolerance	التفاوت
 	{tool} Options	خيارات {tool}
 	Apply to Selected Anchors	طبّق على المراسي المحددة
@@ -2242,8 +2242,8 @@
 	Nothing to print	لا شيء للطباعة
 	Offset:	الإزاحة:
 	Open a document to preview its pages	افتح مستندًا لمعاينة صفحاته
-	Overprint Black	طباعة سوداء فوقية
-	Overprint and Transparency Flattener Options	خيارات الطباعة الفوقية وتسوية الشفافية
+	Overprint Black	أوفربرنت أسود
+	Overprint and Transparency Flattener Options	خيارات الأوفربرنت وتسوية الشفافية
 	Page Information	معلومات الصفحة
 	Pages	الصفحات
 	Placement	الوضع
@@ -2344,14 +2344,14 @@
 	Horizontal Scale	التحجيم الأفقي
 	Insert Aki Left	إدراج Aki يسارًا
 	Insert Aki Right	إدراج Aki يمينًا
-	Kerning	تقارب الأزواج
-	Leading	المسافة بين الأسطر
+	Kerning	تقنين الأزواج
+	Leading	تباعد الأسطر
 	OpenType Features	ميزات OpenType
 	Stroke Tint	تدرّج الحد
 	Style Name:	اسم النمط:
 	Tate-chu-yoko Left/Right	Tate-chu-yoko يسار/يمين
 	Tate-chu-yoko Up/Down	Tate-chu-yoko أعلى/أسفل
-	Tracking	التقارب
+	Tracking	تباعد الأحرف
 	Tsume	Tsume
 	Vertical Scale	التحجيم الرأسي
 	Add	أضف
@@ -2360,19 +2360,19 @@
 	Align left	محاذاة لليسار
 	Align right	محاذاة لليمين
 	Alignment:	المحاذاة:
-	Auto Leading:	المسافة التلقائية بين الأسطر:
+	Auto Leading:	تباعد الأسطر التلقائي:
 	Basic Paragraph Formats	تنسيقات الفقرات الأساسية
 	Before Last:	قبل الأخير:
 	Composition	التركيب
 	Desired	المطلوب
 	East Asian Composition Settings	إعدادات التركيب لشرق آسيا
 	Full Justify	ضبط كامل
-	Glyph Scaling:	تحجيم الحروف:
-	Hyphen Limit:	حدّ الشُرَط:
-	Hyphenate Capitalized Words	شَرْط الكلمات المكتوبة بحرف كبير
-	Hyphenation	الشَرْط
-	Hyphenation Zone:	نطاق الشَرْط:
-	Justification	الضبط
+	Glyph Scaling:	تحجيم المحارف:
+	Hyphen Limit:	حدّ الفصل:
+	Hyphenate Capitalized Words	فصل الكلمات المكتوبة بحرف كبير
+	Hyphenation	فصل الكلمات
+	Hyphenation Zone:	نطاق الفصل:
+	Justification	ضبط الأسطر
 	Korean Composition Settings	إعدادات التركيب الكورية
 	Letter Spacing:	تباعد الحروف:
 	Maximum	الأقصى
@@ -2435,7 +2435,7 @@
 	Artboards:	لوحات العمل:
 	Code	الشيفرة
 	Decimal:	المنازل العشرية:
-	Embed Fonts (Glyphs Used)	ضمّن الخطوط (الحروف المستخدمة)
+	Embed Fonts (Glyphs Used)	ضمّن الخطوط (المحارف المستخدمة)
 	Encoding:	الترميز:
 	Fewer <tspan> Elements	عناصر <tspan> أقل
 	Font:	الخط:
@@ -2836,7 +2836,7 @@
 	Line Art and Text Resolution:	دقة الرسوم الخطية والنص:
 	PDF 1.3 files clip rasterized areas to their regions, and Overprint sets whether overprints are kept.	ملفات PDF 1.3 تقتص المناطق المنقطة إلى حدودها، و«الطباعة الفوقية» تحدد ما إذا كانت تُحفظ.
 	Preserve Alpha Transparency	احتفظ بشفافية ألفا
-	Preserve Overprints and Spot Colors	احتفظ بالطباعة الفوقية والألوان الخاصة
+	Preserve Overprints and Spot Colors	احتفظ بالأوفربرنت والألوان الخاصة
 	Raster/Vector Balance:	توازن النقطي والمتجهي:
 	Return to the original drawing to flatten its transparency	ارجع إلى الرسم الأصلي لتسوية شفافيته
 	Vectors	المتجهات
@@ -2908,8 +2908,8 @@
 	Smart Punctuation	الترقيم الذكي
 	Smart Quotes	علامات الاقتباس الذكية
 	Smart Spaces	المسافات الذكية
-	ff, fi, ffi Ligatures	وصلات ff وfi وffi
-	ff, fl, ffl Ligatures	وصلات ff وfl وffl
+	ff, fi, ffi Ligatures	الوصلات الخطية ff وfi وffi
+	ff, fl, ffl Ligatures	الوصلات الخطية ff وfl وffl
 	An artboard selected when the dialog opened was removed.	أُزيلت لوحة عمل كانت محددة عند فتح الحوار.
 	Arrange by Column	رتّب حسب العمود
 	Arrange by Row	رتّب حسب الصف
@@ -3083,7 +3083,7 @@
 	Kinsoku Shori Settings	إعدادات Kinsoku Shori
 	Behind Object	خلف الكائن
 	Below Object	تحت الكائن
-	Black Overprint	طباعة سوداء فوقية
+	Black Overprint	أوفربرنت أسود
 	Cove	تجويف
 	No Shading	بلا تظليل
 	Ogee	قوس متعرج
@@ -3102,9 +3102,9 @@
 	Reflect X	انعكاس X
 	Reflect Y	انعكاس Y
 	Scale mode	وضع التحجيم
-	Transform Each	تحويل كل كائن
-	Transform Objects	حوّل الكائنات
-	Transform Patterns	حوّل الأنماط
+	Transform Each	عدّل كل كائن
+	Transform Objects	عدّل الكائنات
+	Transform Patterns	عدّل الأنماط
 	Color Type:	نوع اللون:
 	Finish the current edit before changing this swatch	أنهِ التعديل الحالي قبل تغيير هذه البطاقة
 	Hex Color	لون سداسي
@@ -3280,7 +3280,7 @@
 	Linked files	الملفات المرتبطة
 	No JavaScript files linked	لا ملفات JavaScript مرتبطة
 	To link a script here, enter its URL.	لربط نص برمجي هنا، أدخل عنوانه.
-	Glyph Scaling	تحجيم الحروف
+	Glyph Scaling	تحجيم المحارف
 	Letter Spacing	تباعد الحروف
 	Word Spacing	تباعد الكلمات
 	Dim Images to:	عتّم الصور إلى:
@@ -3481,7 +3481,7 @@
 	Crop Marks	علامات الاقتصاص
 	Discretionary Hyphen	شرطة اختيارية
 	Distort	تشويه
-	Distort & Transform	تشويه وتحويل
+	Distort & Transform	تشويه وتعديل الشكل
 	Dock Panel	أرسِ اللوحة
 	Document Info	معلومات المستند
 	Double Left Quotation Marks	علامتا اقتباس مزدوجتان يساريتان
@@ -3499,7 +3499,7 @@
 	Hair Space	مسافة شعرية
 	Hide Grid	أخفِ الشبكة
 	Hide Hidden Characters	أخفِ المحارف المخفية
-	Hide Live Paint Gaps	أخفِ فجوات الطلاء الحي
+	Hide Live Paint Gaps	أخفِ فجوات التلوين المباشر
 	Hide Print Tiling	أخفِ تجزيء الطباعة
 	Hide Rulers	أخفِ المساطر
 	Hide Transparency Grid	أخفِ شبكة الشفافية
@@ -3545,7 +3545,7 @@
 	Show Artboards	أظهر لوحات العمل
 	Show Bounding Box	أظهر الإطار المحيط
 	Show Corner Widget	أظهر عنصر تحكم الأركان
-	Show Edges	أظهر الحواف
+	Show Edges	إظهار الحواف
 	Show Gradient Annotator	أظهر موضّح التدرج
 	Show Guides	أظهر الأدلة
 	Show Slices	أظهر الشرائح
@@ -3685,7 +3685,7 @@ imageTrace	Flat Logo	شعار مسطح
 breakText	Lines	أسطر
 breakText	Paragraphs	فقرات
 breakText	Words	كلمات
-breakText	Glyphs	حروف
+breakText	Glyphs	محارف
 gradient-kind	Linear	خطي
 gradient-kind	Radial	شعاعي
 axis	X	X
@@ -3877,8 +3877,8 @@ anchor	Points:	النقاط:
 	Activate Panel	نشّط اللوحة
 	Active Perspective Plane	مستوى المنظور النشط
 	Add Anchor (Pen)	أضف مرساة (القلم)
-	Add Anchor Point	أضف نقطة ارتساء
-	Add Anchor Point Tool	أداة إضافة نقطة ارتساء
+	Add Anchor Point	أضف عقدة
+	Add Anchor Point Tool	أداة إضافة عقدة
 	Add Anchors…	أضف مراسي…
 	Add Bounding Circle	أضف دائرة محيطة
 	Add Bounding Rectangle	أضف مستطيلًا محيطًا
@@ -3904,8 +3904,8 @@ anchor	Points:	النقاط:
 	Additional Plug-ins Folder	مجلد إضافات إضافية
 	Amber	كهرماني
 	Anchor Eraser Brush	فرشاة محو المراسي
-	Anchor Point Tool	أداة نقطة الارتساء
-	Anchor Points, Handle, and Bounding Box Display	عرض نقاط الارتساء والمقابض والإطار المحيط
+	Anchor Point Tool	أداة العقدة
+	Anchor Points, Handle, and Bounding Box Display	عرض العقد والمقابض والإطار المحيط
 	Anchor/Path Labels	تسميات المراسي والمسارات
 	Angled Strokes…	ضربات مائلة…
 	Angles	الزوايا
@@ -4039,8 +4039,8 @@ anchor	Points:	النقاط:
 	Contrast	التباين
 	Control Bar Options	خيارات شريط التحكم
 	Conté Crayon…	قلم كونتي…
-	Convert Anchor Point	حوّل نقطة الارتساء
-	Convert Anchor Points	حوّل نقاط الارتساء
+	Convert Anchor Point	حوّل العقدة
+	Convert Anchor Points	حوّل العقد
 	Convert Color	حوّل اللون
 	Convert Document Color Mode	حوّل نمط ألوان المستند
 	Convert Units	حوّل الوحدات
@@ -4093,9 +4093,9 @@ anchor	Points:	النقاط:
 	Define Perspective Grid…	عرّف شبكة المنظور…
 	Delete Action Sets	احذف مجموعات الإجراءات
 	Delete Action Step	احذف خطوة إجراء
-	Delete Anchor Point	احذف نقطة ارتساء
-	Delete Anchor Point Tool	أداة حذف نقطة الارتساء
-	Delete Anchor Points	احذف نقاط الارتساء
+	Delete Anchor Point	احذف عقدة
+	Delete Anchor Point Tool	أداة حذف العقدة
+	Delete Anchor Points	احذف العقد
 	Delete Character Style	احذف نمط المحارف
 	Delete Export Preset	احذف إعداد التصدير المسبق
 	Delete Freeform Point	احذف النقطة الحرة
@@ -4110,7 +4110,7 @@ anchor	Points:	النقاط:
 	Delete Pattern	احذف النمط
 	Delete Perspective Grid Preset	احذف إعداد شبكة المنظور المسبق
 	Delete Print Preset	احذف إعداد الطباعة المسبق
-	Delete Removes Anchor Points and Keeps Paths Joined	الحذف يزيل نقاط الارتساء ويُبقي المسارات موصولة
+	Delete Removes Anchor Points and Keeps Paths Joined	الحذف يزيل العقد ويُبقي المسارات موصولة
 	Delete SVG Filter	احذف مرشّح SVG
 	Delete Save for Web Preset	احذف إعداد الحفظ للويب المسبق
 	Delete Slices	احذف الشرائح
@@ -4139,7 +4139,7 @@ anchor	Points:	النقاط:
 	Document Raster Effects Settings Dialog	مربع حوار إعدادات تأثيرات الترميز النقطي للمستند
 	Dots	نقاط
 	Double Click To Isolate	نقر مزدوج للعزل
-	Double-Click Adds Anchor Points	النقر المزدوج يضيف نقاط ارتساء
+	Double-Click Adds Anchor Points	النقر المزدوج يضيف عقد
 	Drag Direction	اتجاه السحب
 	Draw in Perspective	ارسم في المنظور
 	Drawing Mode	وضع الرسم
@@ -4149,11 +4149,11 @@ anchor	Points:	النقاط:
 	Dry Brush…	فرشاة جافة…
 	Dry Media	وسائط جافة
 	Duotone…	ثنائي اللون…
-	Duplicate Action or Action Set	كرّر الإجراء أو مجموعة الإجراءات
-	Duplicate Artboard	كرّر لوحة العمل
-	Duplicate Character Style	كرّر نمط المحارف
-	Duplicate Paragraph Style	كرّر نمط الفقرة
-	Duplicate Symbol	كرّر الرمز
+	Duplicate Action or Action Set	استنسخ الإجراء أو مجموعة الإجراءات
+	Duplicate Artboard	استنسخ لوحة العمل
+	Duplicate Character Style	استنسخ نمط المحارف
+	Duplicate Paragraph Style	استنسخ نمط الفقرة
+	Duplicate Symbol	استنسخ الرمز
 	Dutch	الهولندية
 	EPS Options Dialog	مربع حوار خيارات EPS
 	East Asian Type	النص شرق آسيوي
@@ -4178,7 +4178,7 @@ anchor	Points:	النقاط:
 	Enable Background Export	فعّل التصدير في الخلفية
 	Enable Background Save	فعّل الحفظ في الخلفية
 	Enable Contextual Task Bar	فعّل شريط المهام السياقي
-	Enable Missing Glyph Protection	فعّل حماية الحروف المفقودة
+	Enable Missing Glyph Protection	فعّل حماية المحارف المفقودة
 	Enable Rubber Band for	فعّل الشريط المطاطي لـ
 	Enable Touch Gestures	فعّل إيماءات اللمس
 	Enable Touch Workspace	فعّل مساحة العمل اللمسية
@@ -4254,7 +4254,7 @@ anchor	Points:	النقاط:
 	Format Color	لون التنسيق
 	Format Options	خيارات التنسيق
 	Free Distort…	تشويه حر…
-	Free Transform Tool	أداة التحويل الحر
+	Free Transform Tool	أداة التعديل الحر
 	French	الفرنسية
 	Fresco…	فريسك…
 	GPU Performance	أداء GPU
@@ -4272,7 +4272,7 @@ anchor	Points:	النقاط:
 	Glass…	زجاج…
 	Glow	توهج
 	Glowing Edges…	حواف متوهجة…
-	Glyph Categories	فئات الحروف
+	Glyph Categories	فئات المحارف
 	Go to Artboard	انتقل إلى لوحة العمل
 	Gradient Finishes	تشطيبات التدرج
 	Gradient Presets	إعدادات التدرج المسبقة
@@ -4302,11 +4302,11 @@ anchor	Points:	النقاط:
 	Heavy Blur	تمويه كثيف
 	Hide Corner Widget for angles greater than	أخفِ أداة الزاوية للزوايا الأكبر من
 	High Performance (discrete)	أداء عالٍ (منفصل)
-	Highlight Alternate Glyphs	أبرز الحروف البديلة
+	Highlight Alternate Glyphs	أبرز المحارف البديلة
 	Highlight Area	أبرز المنطقة
 	Highlight Font Name	أبرز اسم الخط
 	Highlight Font Size	أبرز حجم الخط
-	Highlight Kerning	أبرز التقنين
+	Highlight Kerning	أبرز تقنين الأزواج
 	Highlight Rows	أبرز الصفوف
 	Highlight Substituted Fonts	أبرز الخطوط المستبدلة
 	Highlight Tracking	أبرز التتبع
@@ -4408,10 +4408,10 @@ anchor	Points:	النقاط:
 	List Tutorials	اعرض الدروس
 	List Variables	اعرض المتغيّرات
 	List Workspaces	اعرض مساحات العمل
-	Live Paint Bucket	دلو التلوين الحي
-	Live Paint Bucket (Stroke)	دلو التلوين الحي (حد)
-	Live Paint Info	معلومات التلوين الحي
-	Live Paint Selection Tool	أداة تحديد التلوين الحي
+	Live Paint Bucket	دلو التلوين المباشر
+	Live Paint Bucket (Stroke)	دلو التلوين المباشر (حد)
+	Live Paint Info	معلومات التلوين المباشر
+	Live Paint Selection Tool	أداة تحديد التلوين المباشر
 	Live Shape Properties	خصائص الشكل الحي
 	Load Actions…	حمّل الإجراءات…
 	Load All Styles…	حمّل كل الأنماط…
@@ -4474,7 +4474,7 @@ anchor	Points:	النقاط:
 	Modify	عدّل
 	Mosaic Tiles…	بلاط فسيفساء…
 	Move Action Step	انقل خطوة الإجراء
-	Move Anchor Point	انقل نقطة الارتساء
+	Move Anchor Point	انقل العقدة
 	Move Anchors	انقل المراسي
 	Move Appearance	انقل المظهر
 	Move Artboard	انقل لوحة العمل
@@ -4626,7 +4626,7 @@ anchor	Points:	النقاط:
 	Portuguese	البرتغالية
 	Poster Edges…	حواف ملصق…
 	Power Saving (integrated)	توفير الطاقة (مدمج)
-	Preserve Appearance and Overprints	احتفظ بالمظهر والتراكبات
+	Preserve Appearance and Overprints	احتفظ بالمظهر والأوفربرنت
 	Preserve Paths	احتفظ بالمسارات
 	Pressure Sensitive	حسّاس للضغط
 	Preview in Browser	عاين في المتصفح
@@ -4747,7 +4747,7 @@ anchor	Points:	النقاط:
 	Render Threads (-1 = Automatic)	خيوط التصيير (-1 = تلقائي)
 	Reorder	أعد الترتيب
 	Reorder Appearance Item	أعد ترتيب عنصر المظهر
-	Repeat Pathfinder	كرّر عمليات الأشكال
+	Repeat Pathfinder	كرّر آخر عملية أشكال
 	Replace Brush Art	استبدل رسم الفرشاة
 	Replace Font	استبدل الخط
 	Replace Image	استبدل الصورة
@@ -4765,7 +4765,7 @@ anchor	Points:	النقاط:
 	Reset Ruler Origin	صفّر أصل المسطرة
 	Reset Symbol Instance	صفّر نسخة الرمز
 	Reset Toolbar Position	صفّر موضع شريط الأدوات
-	Reset Tracking and Kerning	صفّر التتبع والتقنين
+	Reset Tracking and Kerning	صفّر تباعد الأحرف وتقنين الأزواج
 	Reshape	أعد التشكيل
 	Reshape Segment	أعد تشكيل المقطع
 	Reshape Spine Segment	أعد تشكيل مقطع العمود الفقري
@@ -4826,7 +4826,7 @@ anchor	Points:	النقاط:
 	Saved Proof Setups	إعدادات المعاينة المحفوظة
 	Saved Views	العروض المحفوظة
 	Scale Cursor Proportional to UI	قياس المؤشر بما يتناسب مع الواجهة
-	Scale Tool	أداة القياس
+	Scale Tool	تغيير الحجم
 	Scallop Tool	أداة التسنين
 	Scatter Graph Tool	أداة رسم بياني مبعثر
 	Scatter Shapes	أشكال مبعثرة
@@ -4986,7 +4986,7 @@ anchor	Points:	النقاط:
 	Smooth Bridge	جسر ناعم
 	Smooth Tool	أداة التنعيم
 	Smudge Stick…	عود التلطيخ…
-	Snap to Glyph Options	خيارات الالتصاق بالحرف
+	Snap to Glyph Options	خيارات الالتصاق بالمحرف
 	Snap to Last Location	التصق بآخر موضع
 	Snapping Tolerance	تفاوت الالتصاق
 	Soft Blur	تمويه ناعم
@@ -5090,9 +5090,9 @@ anchor	Points:	النقاط:
 	Touch Type	الكتابة باللمس
 	Touch Type Tool	أداة الكتابة باللمس
 	Trackpad Gesture to Rotate View	إيماءة لوحة اللمس لتدوير العرض
-	Transform Panel	لوحة التحويل
+	Transform Panel	لوحة تعديل الشكل
 	Transform Pattern Tiles	حوّل بلاطات النمط
-	Transform Tools	أدوات التحويل
+	Transform Tools	أدوات تعديل الشكل
 	Transform in Perspective	حوّل في المنظور
 	Transform…	تحويل…
 	Transparency Info	معلومات الشفافية
@@ -5146,7 +5146,7 @@ anchor	Points:	النقاط:
 	Width Point Edit…	تحرير نقطة العرض…
 	Width Profile	ملف العرض التعريفي
 	Width Profiles	ملفات العرض التعريفية
-	Width Tool	تغيير سُمك الحد عند نقاط
+	Width Tool	أداة السُّمك
 	Wrinkle Tool	أداة التجاعيد
 	XML ID	معرّف XML
 	Zig Zag…	تمويج متعرّج…
@@ -5295,13 +5295,13 @@ swatch	[Registration]	[تسجيل]
 	Delete Variables	حذف المتغيّرات
 	Delete View	حذف العرض
 	Done Editing Pattern	انتهاء تحرير النمط
-	Duplicate Rows	تكرار الصفوف
+	Duplicate Rows	استنساخ الصفوف
 	Edit Perspective Grid	تحرير شبكة المنظور
 	Edit SVG Filter	تحرير مرشّح SVG
 	Expand Blend	توسيع المزج
 	Expand Envelope	توسيع المغلف
 	Expand Image Trace	توسيع تتبّع الصورة
-	Expand Live Paint	توسيع التلوين الحي
+	Expand Live Paint	توسيع التلوين المباشر
 	Expand Objects on Path	توسيع الكائنات على المسار
 	Fix Issues	إصلاح المشكلات
 	Group by Column	تجميع بحسب العمود
@@ -5314,7 +5314,7 @@ swatch	[Registration]	[تسجيل]
 	Make Dynamic	إنشاء ديناميكي
 	Make Envelope	إنشاء مغلف
 	Make Intertwine	إنشاء تشابك
-	Make Live Paint	إنشاء تلوين حي
+	Make Live Paint	إنشاء تلوين مباشر
 	Make Pattern	إنشاء نمط
 	Make Slice	إنشاء شريحة
 	Make Text Wrap	إنشاء التفاف نص
@@ -5332,7 +5332,7 @@ swatch	[Registration]	[تسجيل]
 	Release Envelope	تحرير المغلف
 	Release Image Trace	تحرير تتبّع الصورة
 	Release Intertwine	تحرير التشابك
-	Release Live Paint	تحرير التلوين الحي
+	Release Live Paint	تحرير التلوين المباشر
 	Release Repeat	تحرير التكرار
 	Release Slice	تحرير الشريحة
 	Release Text Wrap	تحرير التفاف النص
@@ -5368,7 +5368,7 @@ swatch	[Registration]	[تسجيل]
 	Kasheeda Generic CMYK (SWOP-like)	كشيدة CMYK عام (شبيه SWOP)
 	Kasheeda Coated CMYK (FOGRA51)	كشيدة CMYK مطلي (FOGRA51)
 	Kasheeda Uncoated CMYK (FOGRA52)	كشيدة CMYK غير مطلي (FOGRA52)
-	Duplicate and Offset 10 pt	كرّر وأزح 10 نقاط
+	Duplicate and Offset 10 pt	استنسخ وأزح 10 نقاط
 	End Angle:	زاوية النهاية:
 	Entry Taper:	استدقاق البداية:
 	Exit Taper:	استدقاق النهاية:
@@ -5449,7 +5449,7 @@ swatch	[Registration]	[تسجيل]
 @msg	CSV is not UTF-8	ملف CSV ليس UTF-8
 @msg	CSV would be larger than {MAX_CSV_BYTES} bytes	سيكون ملف CSV أكبر من {MAX_CSV_BYTES} بايت
 @msg	Cannot change guides on PathItem {_1}: guides are locked	لا يمكن تغيير الأدلة في عنصر المسار {_1}: الأدلة مقفلة
-@msg	Cannot duplicate {name} {_1}	لا يمكن تكرار {name} {_1}
+@msg	Cannot duplicate {name} {_1}	لا يمكن استنساخ {name} {_1}
 @msg	Cannot edit PathItem {_1}: it is on a locked artboard	لا يمكن تحرير عنصر المسار {_1}: فهو موجود على لوحة عمل مقفل
 @msg	Cannot edit PathItem {_1}: it, or a layer or group it is in, is hidden or locked	لا يمكن تحرير عنصر المسار {_1}: العنصر نفسه، أو إحدى الطبقات أو المجموعات التي ينتمي إليها، مخفية أو مقفلة
 @msg	Cannot edit page item {_1}	لا يمكن تحرير عنصر الصفحة {_1}
@@ -5602,7 +5602,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Live Paint: {e} to paint	التلوين المباشر: استخدم {e} للتلوين
 @msg	Make Guides: select paths	إنشاء أدلة: حدد المسارات
 @msg	Map Art maps symbols onto Extrude & Bevel (Classic) and Revolve (Classic)	ميزة "تعيين العمل الفني" تقوم بتعيين الرموز على الأشكال الناتجة عن "البثق والشطب" أو "التدوير"
-@msg	Measured anchor no longer exists	نقطة الربط المقاسة لم تعد موجودة
+@msg	Measured anchor no longer exists	العقدة المقاسة لم تعد موجودة
 @msg	Measured path no longer exists	المسار المقاس لم يعد موجوداً
 @msg	Measured segment no longer exists	القطعة المقاسة لم تعد موجودة
 @msg	Multichannel PSD files can't be read: save it in RGB, CMYK or Grayscale mode	لا يمكن قراءة ملفات PSD متعددة القنوات: احفظ الملف بنمط RGB أو CMYK أو التدرج الرمادي
@@ -5663,7 +5663,7 @@ swatch	[Registration]	[تسجيل]
 @msg	PSD colour profile: {e}	ملف تعريف الألوان لملف PSD: {e}
 @msg	PSD encoding failed: the pixel buffer doesn't match the image size	فشل ترميز ملف PSD: المخزن المؤقت للبكسل لا يتطابق مع حجم الصورة
 @msg	PathPoint.selected = PathPointSelection.NOSELECTION is not available yet on PathItem {_1}: the group or compound path that holds it is selected	الخاصية PathPoint.selected = PathPointSelection.NOSELECTION غير متاحة حالياً للعنصر PathItem {_1}: لأن المجموعة أو المسار المركب الذي يحتويه محدد بالفعل
-@msg	PathPoint.selected = {s} is not available yet: only anchor points can be selected	الخاصية PathPoint.selected = {s} غير متاحة حالياً: يمكن تحديد نقاط الربط فقط
+@msg	PathPoint.selected = {s} is not available yet: only anchor points can be selected	الخاصية PathPoint.selected = {s} غير متاحة حالياً: يمكن تحديد العقد فقط
 @msg	PathPoints.add takes a path to at most {MAX_POINTS} points	تسمح الدالة PathPoints.add بإضافة مسار يحتوي على {MAX_POINTS} نقطة كحد أقصى
 @msg	Pathfinder effects are not allowed in returned effects; a piece is one path, with nothing to combine	لا يُسمح باستخدام تأثيرات "الباحث عن المسارات" ضمن التأثيرات المُرجعة؛ عنصرٌ ما يمثل مساراً واحداً، ولا يوجد ما يمكن دمجه معه
 @msg	Persistent libraries not found: {files}	لم يتم العثور على مكتبات دائمة: {files}
@@ -5724,11 +5724,11 @@ swatch	[Registration]	[تسجيل]
 @msg	Revolve surface is too complex; simplify the profile	سطح التدوير معقد للغاية؛ تبسيط المخطط
 @msg	Revolve visibility cannot split the projected boundary	لا يمكن لعملية "إظهار الدوران" تقسيم الحدود المسقطة
 @msg	Revolve visibility creates too many fragments	تؤدي عملية "إظهار الدوران" إلى إنشاء عدد كبير جداً من الأجزاء
-@msg	Revolve visibility creates too many vector anchors	تؤدي عملية "إظهار الدوران" إلى إنشاء عدد كبير جداً من نقاط الربط المتجهية
+@msg	Revolve visibility creates too many vector anchors	تؤدي عملية "إظهار الدوران" إلى إنشاء عدد كبير جداً من العقد المتجهية
 @msg	Revolve visibility exceeds its geometry work limit	تتجاوز عملية "إظهار الدوران" حد العمل الهندسي المسموح به
 @msg	Revolve visibility exceeds its spatial index limit	تتجاوز عملية "إظهار الدوران" حد الفهرس المكاني المسموح به
 @msg	Revolve visibility has too many boundary crossings	تحتوي عملية "إظهار الدوران" على عدد كبير جداً من تقاطعات الحدود
-@msg	Revolve visibility has too many input anchors	تحتوي عملية "إظهار الدوران" على عدد كبير جداً من نقاط الربط المدخلة
+@msg	Revolve visibility has too many input anchors	تحتوي عملية "إظهار الدوران" على عدد كبير جداً من العقد المدخلة
 @msg	Revolve visibility requires convex cap sectors	تتطلب عملية "إظهار الدوران" قطاعات غطاء محدبة
 @msg	Revolve visibility requires finite projected faces	تتطلب عملية "إظهار الدوران" أوجهاً مسقطة محدودة
 @msg	SVG is not UTF-8, UTF-16 or ISO 8859-1	ملف SVG ليس بتنسيق UTF-8 أو UTF-16 أو ISO 8859-1
@@ -5744,7 +5744,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Saved recovery data for {title}	تم حفظ بيانات الاسترداد الخاصة بـ {title}
 @msg	Saved to User Defined: {_1}	تم الحفظ في الموقع المحدد من قبل المستخدم: {_1}
 @msg	Saved {_1}	تم حفظ {_1}
-@msg	Saved {name}	تم حفظ {name}
+@msg	Saved {name}	حُفظ {name}
 @msg	Saved {n} files beside {path}	تم حفظ ملفات {n} بجانب {path}
 @msg	Saved {path}	تم حفظ {path}
 @msg	Scale Text Attributes: selected type has no scale to bake	تغيير مقياس سمات النص: العناصر النصية المحددة لا تحتوي على مقياس يمكن دمجه
@@ -5798,7 +5798,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Shaper needs 1–64 source paths	تتطلب أداة التشكيل ما بين 1 إلى 64 مساراً مصدرياً
 @msg	Show All Hidden Attributes: nothing is hidden	إظهار كافة السمات المخفية: لا يوجد شيء مخفي
 @msg	ShowExternalJSXWarning can be turned off only after the person at the computer agrees, in a run that can show a dialog	لا يمكن إيقاف تشغيل خيار "إظهار تحذير ملفات JSX الخارجية" إلا بعد موافقة المستخدم على جهاز الكمبيوتر، وذلك من خلال عملية تسمح بعرض مربع حوار
-@msg	Simplify Anchors: the paths have too many anchors to simplify at once	تبسيط نقاط الربط: تحتوي المسارات على عدد كبير جداً من نقاط الربط بحيث يتعذّر تبسيطها دفعة واحدة
+@msg	Simplify Anchors: the paths have too many anchors to simplify at once	تبسيط العقد: تحتوي المسارات على عدد كبير جداً من العقد بحيث يتعذّر تبسيطها دفعة واحدة
 @msg	Some islands could not be joined to the area around the art	تعذّر ربط بعض الأجزاء المنعزلة بالمساحة المحيطة بالعمل الفني
 @msg	Split Into Grid: select paths large enough for the grid	التقسيم إلى شبكة: حدد مسارات ذات حجم كافٍ لتناسب الشبكة
 @msg	Stale document	مستند قديم (غير محدث)
@@ -5926,11 +5926,11 @@ swatch	[Registration]	[تسجيل]
 @msg	`align` must be a string	يجب أن تكون قيمة `align` سلسلة نصية
 @msg	`all` must be true	يجب أن تكون قيمة `all` "صحيحة"
 @msg	`amount` must be from 0 to 1	يجب أن تكون قيمة `amount` قيمة بين 0 و1
-@msg	`anchor` must be a [subpath, anchor] pair	يجب أن تكون قيمة `anchor` زوجاً من [المسار الفرعي، نقطة الربط]
+@msg	`anchor` must be a [subpath, anchor] pair	يجب أن تكون قيمة `anchor` زوجاً من [المسار الفرعي، العقدة]
 @msg	`anchor` needs `id`, the path the point is on	`anchor` يتطلب `id`، وهو المسار الذي تقع عليه النقطة
-@msg	`anchors` must be an array of [subpath, anchor] pairs	يجب أن تكون قيمة `anchors` مصفوفة من أزواج [المسار الفرعي، نقطة الربط]
-@msg	`anchors` must list anchor indices (0, 1, 2…), not {k}	`anchors` يجب أن يتضمن فهارس نقاط الربط (0، 1، 2...)، وليس {k}
-@msg	`anchors` must list anchor indices (0, 1, 2…), not {v}	`anchors` يجب أن يتضمن فهارس نقاط الربط (0، 1، 2...)، وليس {v}
+@msg	`anchors` must be an array of [subpath, anchor] pairs	يجب أن تكون قيمة `anchors` مصفوفة من أزواج [المسار الفرعي، العقدة]
+@msg	`anchors` must list anchor indices (0, 1, 2…), not {k}	`anchors` يجب أن يتضمن فهارس العقد (0، 1، 2...)، وليس {k}
+@msg	`anchors` must list anchor indices (0, 1, 2…), not {v}	`anchors` يجب أن يتضمن فهارس العقد (0، 1، 2...)، وليس {v}
 @msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	`angle` لا يمكن أن يكون {angle}: الزوايا ±90 و ±270 درجة لا تتضمن أي قص
 @msg	`angle` must be a number	يجب أن تكون قيمة `angle` رقماً
 @msg	`angle` must be from -180 to 180 degrees	يجب أن تكون قيمة `angle` ضمن النطاق من -180 إلى 180 درجة
@@ -6027,10 +6027,10 @@ swatch	[Registration]	[تسجيل]
 @msg	`context` is for a filter, or a live effect with `commands`, at `api` 3 or later with the permission `doc.read`	`context` مخصص لمرشح (فلتر) أو تأثير مباشر مع `commands`، في الإصدار `api` 3 أو أحدث، ويتطلب الصلاحية `doc.read`
 @msg	`context` must list distinct sections: settings, artboards, layers or swatches	`context` يجب أن يتضمن أقساماً متميزة: الإعدادات، أو لوحات العمل، أو الطبقات، أو العينات
 @msg	`control` must be a control's index, name or text	يجب أن تكون قيمة `control` فهرساً أو اسماً أو نصاً خاصاً بعنصر تحكم
-@msg	`corners` must be an array of anchor indices, not {v}	يجب أن تكون قيمة `corners` مصفوفة من فهارس نقاط الربط، وليس {v}
+@msg	`corners` must be an array of anchor indices, not {v}	يجب أن تكون قيمة `corners` مصفوفة من فهارس العقد، وليس {v}
 @msg	`corners` must be four [x, y] pairs of numbers	يجب أن تتكون قيمة `corners` من أربعة أزواج من الأرقام [x, y]
 @msg	`corners` must be sharp, round or square, not `{other}`	يجب أن تكون قيمة `corners` من النوع الحاد أو المستدير أو المربع، وليس `{other}`
-@msg	`corners` must list anchor indices (0, 1, 2…), not {v}	`corners` يجب أن يتضمن فهارس نقاط الربط (0، 1، 2...)، وليس {v}
+@msg	`corners` must list anchor indices (0, 1, 2…), not {v}	`corners` يجب أن يتضمن فهارس العقد (0، 1، 2...)، وليس {v}
 @msg	`count` must be a whole number from 0 to {MAX_COUNT}	يجب أن تكون قيمة `count` عدداً صحيحاً يتراوح بين 0 و {MAX_COUNT}
 @msg	`count` must be a whole number from 1 to 100	يجب أن تكون قيمة `count` عدداً صحيحاً يتراوح بين 1 و 100
 @msg	`count` must be a whole number from 1 to 30	يجب أن تكون قيمة `count` عدداً صحيحاً يبدأ من 1 إلى 30
@@ -6091,8 +6091,8 @@ swatch	[Registration]	[تسجيل]
 @msg	`first` and `last` must be numbers of lines the console holds, first before last	`first` و `last` يجب أن يمثلا عدد الأسطر في وحدة التحكم، حيث يسبق الأولُ الثانيَ
 @msg	`focal` and `radius` cannot be used together	`focal` و `radius` لا يمكن استخدامهما معاً
 @msg	`focal` applies to radial gradients	`focal` ينطبق على التدرجات الشعاعية
-@msg	`focal` must be an array of [subpath, anchor] pairs	يجب أن تكون قيمة `focal` مصفوفة من أزواج [المسار الفرعي، نقطة الربط]
-@msg	`focal` names [{si}, {ai}], which is not an anchor of the path	`focal` يشير إلى [{si}, {ai}]، وهي ليست نقطة ربط في المسار
+@msg	`focal` must be an array of [subpath, anchor] pairs	يجب أن تكون قيمة `focal` مصفوفة من أزواج [المسار الفرعي، العقدة]
+@msg	`focal` names [{si}, {ai}], which is not an anchor of the path	`focal` يشير إلى [{si}, {ai}]، وهي ليست عقدة في المسار
 @msg	`folder` must be an absolute folder path	يجب أن تكون قيمة `folder` مسار مجلد مطلقاً
 @msg	`follow` must be "average", "a" or "b"	يجب أن تكون قيمة `follow` "average" أو "a" أو "b"
 @msg	`fontAxes` must be an object of axis tags and values, such as {{"wght": 650}}	يجب أن تكون قيمة `fontAxes` كائناً يحتوي على وسوم المحاور وقيمها، مثل {{"wght": 650}}
@@ -6377,7 +6377,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`startWith` is `current` or `auto`	`startWith` هو إما `current` أو `auto`
 @msg	`start` is a number up to 1 (below 0: before an open path's start)	`start` هو رقم يصل إلى 1 (أقل من 0 يعني: قبل بداية مسار مفتوح)
 @msg	`start` must be a finite number	يجب أن تكون قيمة `start` رقماً محدداً
-@msg	`starts` must be an array of anchor indices (or nulls)	يجب أن تكون قيمة `starts` مصفوفة من فهارس نقاط الربط (أو قيم فارغة nulls)
+@msg	`starts` must be an array of anchor indices (or nulls)	يجب أن تكون قيمة `starts` مصفوفة من فهارس العقد (أو قيم فارغة nulls)
 @msg	`status` must be linked, embedded, missing or modified, or a list of them	يجب أن تكون قيمة `status` مرتبطاً، أو مضمناً، أو مفقوداً، أو معدلاً، أو قائمة تتضمن هذه الحالات
 @msg	`step` must be a step number from 0 to {last}	يجب أن تكون قيمة `step` رقم خطوة يتراوح من 0 إلى {last}
 @msg	`stop` must be a stop index	يجب أن تكون قيمة `stop` فهرس نقطة توقف
@@ -6644,7 +6644,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`{m}` isn't a bitmap: use clipboard.importSvg, importPdf or importText	`{m}` ليس صورة نقطية: استخدم clipboard.importSvg أو importPdf أو importText
 @msg	`{name}` already carries the {_1} role	`{name}` يحمل بالفعل الدور {_1}
 @msg	`{name}` can't be deleted	`{name}` لا يمكن حذفه
-@msg	`{name}` can't be duplicated	`{name}` لا يمكن تكراره
+@msg	`{name}` can't be duplicated	`{name}` لا يمكن استنساخه
 @msg	`{name}` can't be edited	`{name}` لا يمكن تعديله
 @msg	`{name}` can't be renamed	`{name}` لا يمكن إعادة تسميته
 @msg	`{name}` can't name a character set	`{name}` لا يمكن استخدامه لتسمية مجموعة محارف
@@ -6940,7 +6940,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a slider is only for `number` and `int` parameters	أداة التمرير مخصصة فقط للمعاملات `number` و `int`
 @msg	a slider needs `min` below `max`, and an `int` slider a range within ±{EXACT_INT}	تتطلب أداة التمرير `min` أن تكون أقل من `max`، بينما تتطلب أداة التمرير `int` نطاقاً يقع ضمن ±{EXACT_INT}
 @msg	a spine keeps at least two points	يجب أن يتضمن المسار الأساسي نقطتين على الأقل
-@msg	a start must be an anchor index ≥ 0 or null	يجب أن تكون نقطة البداية فهرساً لنقطة ربط أكبر من أو يساوي 0، أو قيمة فارغة
+@msg	a start must be an anchor index ≥ 0 or null	يجب أن تكون نقطة البداية فهرساً لعقدة أكبر من أو يساوي 0، أو قيمة فارغة
 @msg	a stream in it would decode to more than 256 MB, or its decode parameters can't be applied	سيؤدي فك تشفير التدفق إلى حجم يتجاوز 256 ميجابايت، أو أن معاملات فك التشفير الخاصة به غير قابلة للتطبيق
 @msg	a stream runs past the end	يمتد التدفق إلى ما بعد نهايته
 @msg	a stream's length is wrong	طول التدفق غير صحيح
@@ -7067,7 +7067,7 @@ swatch	[Registration]	[تسجيل]
 @msg	an invisible text form can't be read	لا يمكن قراءة شكل نصي غير مرئي
 @msg	an object	كائن
 @msg	an object can't be read	لا يمكن قراءة الكائن
-@msg	an object cannot go below a clipping mask	لا يمكن وضع كائن أسفل قناع قص
+@msg	an object cannot go below a clipping mask	لا يمكن وضع كائن أسفل قناع القص
 @msg	an object cannot go beside a top-level layer	لا يمكن وضع كائن بجانب طبقة من المستوى الأعلى
 @msg	an object cannot go into itself	لا يمكن لكائن أن يوضع داخل نفسه
 @msg	an object flattened to a line or a point can't be placed again	لا يمكن إعادة وضع كائن تم تسطيحه ليصبح خطاً أو نقطة
@@ -7078,14 +7078,14 @@ swatch	[Registration]	[تسجيل]
 @msg	an object must be a JSON object	يجب أن يكون الكائن من نوع JSON object
 @msg	an object selected in a symbol instance has no fill or stroke opacity of its own	كائن مُختار ضمن نسخة من رمز لا يملك خصائص تعبئة أو حدود خاصة به
 @msg	an object's header is missing	رأس الكائن مفقود
-@msg	an overprinting form can't be read	لا يمكن قراءة شكل ذي خاصية الطباعة الفوقية
+@msg	an overprinting form can't be read	لا يمكن قراءة شكل ذي خاصية الأوفربرنت
 @msg	an unread object has no readable bounds	كائن لم يُقرأ لا يملك حدوداً قابلة للقراءة
 @msg	an unread object holds a frame of threaded type	كائن لم يُقرأ يحتوي على إطار من نوع النصوص المترابطة
 @msg	an unread object is missing from its layer	كائن لم يُقرأ مفقود من طبقته
-@msg	anchor [{_1}, {_2}] of object {id} is not a selected anchor point	نقطة الربط [{_1}, {_2}] الخاصة بالكائن {id} ليست نقطة ربط مُختارة
-@msg	anchor `smooth` must be true or false	يجب أن تكون نقطة الربط `smooth` ذات قيمة "صحيح" أو "خطأ"
-@msg	anchor `{key}` must be [x, y]	يجب أن تكون نقطة الربط `{key}` بصيغة [x, y]
-@msg	anchor `{key}` must be a number	يجب أن تكون نقطة الربط `{key}` عبارة عن..
+@msg	anchor [{_1}, {_2}] of object {id} is not a selected anchor point	العقدة [{_1}, {_2}] الخاصة بالكائن {id} ليست عقدة مُختارة
+@msg	anchor `smooth` must be true or false	يجب أن تكون العقدة `smooth` ذات قيمة "صحيح" أو "خطأ"
+@msg	anchor `{key}` must be [x, y]	يجب أن تكون العقدة `{key}` بصيغة [x, y]
+@msg	anchor `{key}` must be a number	يجب أن تكون العقدة `{key}` عبارة عن..
 @msg	anchor is required	anchor مطلوب
 @msg	anchorPoint must be true or false	يجب أن تكون قيمة anchorPoint إما true أو false
 @msg	angles must be a list as long as pins (degrees or null)	يجب أن تكون angles قائمة بنفس طول pins (بالدرجات أو null)
@@ -7308,7 +7308,7 @@ swatch	[Registration]	[تسجيل]
 @msg	clipboard is empty	الحافظة فارغة
 @msg	clippingMask must be true or false	يجب أن تكون قيمة clippingMask إما true أو false
 @msg	closed must be a boolean	يجب أن تكون قيمة closed من النوع المنطقي
-@msg	closing needs three anchors	يتطلب الإغلاق ثلاث نقاط ربط
+@msg	closing needs three anchors	يتطلب الإغلاق ثلاث عقد
 @msg	collapsed must be true or false	يجب أن تكون قيمة collapsed إما true أو false
 @msg	color book version {version} isn't supported (only 1)	إصدار دليل الألوان {version} غير مدعوم (يُدعم الإصدار 1 فقط)
 @msg	color books in color space {other} aren't supported (only RGB, CMYK and Lab)	أدلة الألوان في مساحة اللون {other} غير مدعومة (يُدعم فقط RGB وCMYK وLab)
@@ -7408,10 +7408,10 @@ swatch	[Registration]	[تسجيل]
 @msg	detect must be true or false	يجب أن تكون قيمة detect إما true (صحيح) أو false (خطأ)
 @msg	did not finish loading within {secs} s	لم يكتمل التحميل خلال {secs} ثانية
 @msg	different horizontalScale and verticalScale are not available yet	استخدام قيم مختلفة لـ horizontalScale وverticalScale غير متاح حالياً
-@msg	direct-select anchor points of a path	حدد نقاط الربط في المسار مباشرةً
-@msg	direct-select anchor points to cut at (not the end points of open paths)	حدد نقاط الربط التي سيتم القص عندها (لا يمكن اختيار نقاط النهاية للمسارات المفتوحة)
-@msg	direct-select the anchor points to remove	حدد نقاط الربط المراد إزالتها
-@msg	direct-select two or three anchor points, or give `points`	حدد نقطتي ربط أو ثلاث نقاط ربط مباشرة، أو قدِّم `points`
+@msg	direct-select anchor points of a path	حدد العقد في المسار مباشرةً
+@msg	direct-select anchor points to cut at (not the end points of open paths)	حدد العقد التي سيتم القص عندها (لا يمكن اختيار نقاط النهاية للمسارات المفتوحة)
+@msg	direct-select the anchor points to remove	حدد العقد المراد إزالتها
+@msg	direct-select two or three anchor points, or give `points`	حدد عقدتين أو ثلاث عقد مباشرة، أو قدِّم `points`
 @msg	distance must be > 0	يجب أن تكون المسافة أكبر من 0
 @msg	divide into 1 to {MAX_PIECES} slices	قسِّم إلى ما بين 1 و {MAX_PIECES} من الأجزاء (شرائح)
 @msg	doScript needs the action's name and its set's name	تتطلب الدالة doScript اسم الإجراء واسم المجموعة التي ينتمي إليها
@@ -7420,7 +7420,7 @@ swatch	[Registration]	[تسجيل]
 @msg	doScript's dialogs must be true or false	يجب أن تكون قيمة مربعات الحوار في الدالة doScript إما true (صحيح) أو false (خطأ)
 @msg	document.setup reported no settings	لم تُرجع الدالة document.setup أي إعدادات
 @msg	duplicate field `{key}`	حقل مكرر `{key}`
-@msg	duplicate needs a relative object for an insertionLocation	تتطلب عملية التكرار كائناً مرجعياً لتحديد موقع الإدراج
+@msg	duplicate needs a relative object for an insertionLocation	تتطلب عملية الاستنساخ كائناً مرجعياً لتحديد موقع الإدراج
 @msg	dx and dy give the arrow's direction	تُحدد القيمتان dx و dy اتجاه السهم
 @msg	dx and dy must be finite	يجب أن تكون القيمتان dx و dy أرقاماً محدودة
 @msg	dx and dy must be numbers	يجب أن تكون القيمتان dx و dy أرقاماً
@@ -7456,7 +7456,7 @@ swatch	[Registration]	[تسجيل]
 @msg	each set must be {{name, cannotStart?, cannotEnd?, hanging?, inseparable?}}	يجب أن تكون كل مجموعة عبارة عن {{name, cannotStart?, cannotEnd?, hanging?, inseparable?}}
 @msg	each set needs a name	يجب أن يكون لكل مجموعة اسم
 @msg	each stop needs a position	يجب أن يكون لكل نقطة توقف موقع محدد
-@msg	each subpath needs an anchors array	يتطلب كل مسار فرعي مصفوفة من نقاط الربط
+@msg	each subpath needs an anchors array	يتطلب كل مسار فرعي مصفوفة من العقد
 @msg	each weight must be a number of 0 or more (got {v})	يجب أن تكون كل قيمة وزن عدداً يساوي 0 أو أكثر (تم الحصول على {v})
 @msg	easingType must be easeIn, easeOut, easeInOut or easeOutIn	يجب أن تكون قيمة easingType إحدى القيم التالية: easeIn أو easeOut أو easeInOut أو easeOutIn
 @msg	editingData must be true or false	يجب أن تكون قيمة editingData إما true أو false
@@ -7521,7 +7521,7 @@ swatch	[Registration]	[تسجيل]
 @msg	finally table {t} out of range	جدول النهاية {t} خارج النطاق
 @msg	finish `{id}` first (see learn.finish)	أنهِ `{id}` أولاً (راجع learn.finish)
 @msg	finish editing the pattern first	أنهِ تحرير النمط أولاً
-@msg	finish the active edit before applying Transform Each	أنهِ عملية التحرير الحالية قبل تطبيق "التحويل لكل عنصر"
+@msg	finish the active edit before applying Transform Each	أنهِ عملية التحرير الحالية قبل تطبيق "تعديل كل كائن"
 @msg	fit must be none|autoHeight|shrinkText|block, got {id}	يجب أن تكون قيمة الملاءمة واحدة من: none|autoHeight|shrinkText|block، ولكن تم تلقي {id}
 @msg	fitToPage	fitToPage (ملاءمة للصفحة)
 @msg	flags cannot be given with a RegExp object	لا يمكن تحديد أعلام مع كائن تعبير نمطي
@@ -7559,7 +7559,7 @@ swatch	[Registration]	[تسجيل]
 @msg	getIsFileOpen needs a path, as a string	تتطلب الدالة getIsFileOpen مسارًا، على أن يكون بصيغة نصية
 @msg	give `all`, or `script` and `path` or one of them	يجب توفير `all`، أو توفير كل من `script` و`path` (أو أحدهما)
 @msg	give `anchor` or `guide`, not both	يجب توفير `anchor` أو `guide`، وليس كليهما معًا
-@msg	give `anchor`, the index of the anchor to slide	يجب توفير `anchor`، وهو فهرس نقطة الربط المراد تحريكها
+@msg	give `anchor`, the index of the anchor to slide	يجب توفير `anchor`، وهو فهرس العقدة المراد تحريكها
 @msg	give `angle` or `reset: true`, not both	يجب توفير `angle` أو `reset: true`، وليس كليهما معًا
 @msg	give `at` only with `toward`	لا يمكن توفير `at` إلا ​​مع `toward`
 @msg	give `at` or `clear`, not both	يجب توفير `at` أو `clear`، وليس كليهما معًا
@@ -7615,14 +7615,14 @@ swatch	[Registration]	[تسجيل]
 @msg	give a name, or paint the active proxy with a saved preset	حدد اسماً، أو طبّق إعداداً مسبقاً محفوظاً على العنصر النشط
 @msg	give a name, or select a stroke with a saved profile	حدد اسماً، أو اختر نمطاً للحدود باستخدام ملف تعريف محفوظ
 @msg	give a pattern name or select an object painted with a pattern	حدد اسم نمط أو اختر عنصراً مطبّقاً عليه نمط معين
-@msg	give anchor or side, not both	حدد نقطة ربط أو جانباً، وليس كلاهما
+@msg	give anchor or side, not both	حدد عقدة أو جانباً، وليس كلاهما
 @msg	give at least one of `name`, `kind`, `text`, `within`, `intersects`, `minWidth`, `maxWidth`, `minHeight`, `maxHeight`, `minThickness`, `maxThickness`, `minArea`, `maxArea`, `minAnchors`, `maxAnchors`	حدد واحداً على الأقل من العناصر التالية: `name`، `kind`، `text`، `within`، `intersects`، `minWidth`، `maxWidth`، `minHeight`، `maxHeight`، `minThickness`، `maxThickness`، `minArea`، `maxArea`، `minAnchors`، `maxAnchors`
 @msg	give at least one of clip, invert, disabled, linked	حدد واحداً على الأقل من الخيارات التالية: القص، العكس، التعطيل، أو الربط
 @msg	give base: "none", "hard", "soft" or a set's name	حدد الأساس: "none"، "hard"، "soft"، أو اسم مجموعة
 @msg	give both `start` and `end` [x, y] (or neither)	حدد كلاً من `start` و`end` [x, y] (أو لا تحدد أياً منهما)
 @msg	give color, none, swatch or gradient	حدد لوناً، أو اختر "none"، أو عينة لونية أو تدرج لوني
 @msg	give color, none, swatch, gradient or opacity	حدد اللون، أو "بلا"، أو عينة لونية، أو تدرجاً لونياً، أو درجة العتامة
-@msg	give corners of the path: anchors where its sides meet at an angle	حدد زوايا المسار: نقاط الربط حيث تلتقي جوانب المسار لتشكل زاوية
+@msg	give corners of the path: anchors where its sides meet at an angle	حدد زوايا المسار: العقد حيث تلتقي جوانب المسار لتشكل زاوية
 @msg	give dataBase64	أدخل البيانات بتنسيق Base64
 @msg	give either at (a click) or area (a path drawn around the overlaps)	حدد إما نقطة (عبر النقر) أو منطقة (مسار مرسوم حول العناصر المتداخلة)
 @msg	give exactly one of `at`, `rect` and `points`	اختر واحداً فقط من: `at`، أو `rect`، أو `points`
@@ -7686,9 +7686,9 @@ swatch	[Registration]	[تسجيل]
 @msg	handler range {_1}..{_2} out of range	نطاق المعالج {_1}..{_2} خارج الحدود نطاق
 @msg	handles[{i}] must be an object	يجب أن يكون handles[{i}] كائناً
 @msg	handles[{i}]: `which` must be "in" or "out"	handles[{i}]: يجب أن تكون قيمة `which` إما "in" أو "out"
-@msg	handles[{i}]: missing anchor	handles[{i}]: نقطة الربط مفقودة
+@msg	handles[{i}]: missing anchor	handles[{i}]: العقدة مفقودة
 @msg	handles[{i}]: missing id	handles[{i}]: المُعرِّف مفقود
-@msg	handles[{i}]: object {id} has no anchor {ai} in subpath {si}	handles[{i}]: الكائن {id} لا يحتوي على نقطة الربط {ai} في المسار الفرعي {si}
+@msg	handles[{i}]: object {id} has no anchor {ai} in subpath {si}	handles[{i}]: الكائن {id} لا يحتوي على العقدة {ai} في المسار الفرعي {si}
 @msg	handles[{i}]: object {id} is not a path	handles[{i}]: الكائن {id} ليس مساراً
 @msg	has a step {i} that is not a valid click, change or close	يحتوي على خطوة {i} ليست من نوع click (نقر) أو change (تغيير) أو close (إغلاق) صالح
 @msg	heightWidth must be from 1 to 1000 %	يجب أن تتراوح قيمة heightWidth بين 1 و1000%
@@ -7735,8 +7735,8 @@ swatch	[Registration]	[تسجيل]
 @msg	invalid ICC profile: {0}	ملف تعريف ICC غير صالح: {0}
 @msg	invalid PDF setting: {0}	إعداد PDF غير صالح: {0}
 @msg	invalid `color`	عنصر `color` غير صالح
-@msg	invalid anchor index {v}: expected a non-negative integer	فهرس نقطة ربط غير صالح {v}: يُتوقع عدد صحيح غير سالب
-@msg	invalid anchor reference {v}: expected [subpath, anchor]	مرجع نقطة ربط غير صالح {v}: الصيغة المتوقعة هي [subpath, anchor]
+@msg	invalid anchor index {v}: expected a non-negative integer	فهرس عقدة غير صالح {v}: يُتوقع عدد صحيح غير سالب
+@msg	invalid anchor reference {v}: expected [subpath, anchor]	مرجع عقدة غير صالح {v}: الصيغة المتوقعة هي [subpath, anchor]
 @msg	invalid angle	زاوية غير صالحة
 @msg	invalid array length	طول مصفوفة غير صالح
 @msg	invalid brush: {e}	فرشاة غير صالحة: {e}
@@ -7805,7 +7805,7 @@ swatch	[Registration]	[تسجيل]
 @msg	its objects are nested too deeply	الكائنات متداخلة بعمق مفرط
 @msg	its page has text, and its layers have no text objects to put it in	تحتوي الصفحة على نصوص، بينما لا تتضمن الطبقات كائنات نصية لاحتوائها
 @msg	its path has no length	المسار ليس له طول
-@msg	its path has too many anchors for a bevel	المسار يحتوي على عدد كبير جداً من نقاط الربط لإجراء عملية شطف
+@msg	its path has too many anchors for a bevel	المسار يحتوي على عدد كبير جداً من العقد لإجراء عملية شطف
 @msg	its path is too detailed for a bevel	المسار مفصل أكثر من اللازم لإجراء عملية شطف
 @msg	its plates are too large: more than {MAX_SAMPLES} pixels together	الألواح كبيرة جداً: يتجاوز مجموعها {MAX_SAMPLES} بكسل
 @msg	its plates are too large: {_1} plates of {w} × {h} pixels	الألواح كبيرة جداً: عددها {_1} لوحاً {w} × {h} بكسل
@@ -7818,10 +7818,10 @@ swatch	[Registration]	[تسجيل]
 @msg	join needs open paths	عملية الدمج تتطلب مسارات مفتوحة
 @msg	join two different paths	دمج مسارين مختلفين
 @msg	jump to {pc}, past the end	الانتقال إلى {pc} يتجاوز نقطة النهاية
-@msg	justification must be a Justification value	يجب أن تكون قيمة الضبط إحدى قيم الضبط المعتمدة
+@msg	justification must be a Justification value	يجب أن تكون قيمة الضبط إحدى قيم ضبط الأسطر المعتمدة
 @msg	justify must be auto|left|center|right|justifyAll	يجب أن تكون قيمة الضبط واحدة من: auto|left|center|right|justifyAll
 @msg	kbps must be a positive number, not {kbps}	يجب أن تكون قيمة kbps عدداً موجباً، وليست {kbps}
-@msg	kerning must be a number, "auto", or "optical"	يجب أن تكون قيمة التباعد بين الحروف عدداً، أو "auto"، أو "optical"
+@msg	kerning must be a number, "auto", or "optical"	يجب أن تكون قيمة تقنين الأزواج عدداً، أو "auto"، أو "optical"
 @msg	keywords must be a list of words or a comma-separated string	يجب أن تكون الكلمات المفتاحية قائمة من الكلمات أو سلسلة نصية مفصولة بفواصل
 @msg	keywords must be at most {MAX_KEYWORD} characters, without control characters	يجب ألا تتجاوز الكلمات المفتاحية {MAX_KEYWORD} من حيث عدد الأحرف، مع استبعاد أحرف التحكم
 @msg	kind must be 1, 2 or 3, or give a preset `name` (see perspective.presets.list)	يجب أن تكون القيمة 1 أو 2 أو 3، أو إحدى القيم المسبقة `name` (راجع perspective.presets.list)
@@ -7955,9 +7955,9 @@ swatch	[Registration]	[تسجيل]
 @msg	missing `{key}`	مفقود `{key}`
 @msg	missing `{k}`	مفقود `{k}`
 @msg	missing `{path}`	مفقود `{path}`
-@msg	missing anchor	نقطة ربط مفقودة
-@msg	missing anchors	نقاط ربط مفقودة
-@msg	missing anchors [[subpath, anchor]…]	نقاط ربط مفقودة [[subpath, anchor]…]
+@msg	missing anchor	عقدة مفقودة
+@msg	missing anchors	عقد مفقودة
+@msg	missing anchors [[subpath, anchor]…]	عقد مفقودة [[subpath, anchor]…]
 @msg	missing array `{key}`	مصفوفة مفقودة `{key}`
 @msg	missing case	حالة مفقودة
 @msg	missing color	لون مفقود
@@ -8037,7 +8037,7 @@ swatch	[Registration]	[تسجيل]
 @msg	names must be an array of symbol names	يجب أن تكون الأسماء عبارة عن مصفوفة من أسماء الرموز
 @msg	names must be strings	يجب أن تكون الأسماء عبارة عن نصوص
 @msg	need `anchor` or `segment` + `t`	يتطلب `anchor` أو (`segment` + `t`)
-@msg	need at least one anchor	يتطلب نقطة ربط واحدة على الأقل
+@msg	need at least one anchor	يتطلب عقدة واحدة على الأقل
 @msg	need at least one point	يتطلب نقطة واحدة على الأقل
 @msg	need at least two points	يتطلب نقطتين على الأقل
 @msg	needs a closing quote after the name	يتطلب علامة اقتباس ختامية بعد الاسم
@@ -8071,8 +8071,8 @@ swatch	[Registration]	[تسجيل]
 @msg	no active data set	لا توجد مجموعة بيانات نشطة
 @msg	no active document	لا يوجد مستند نشط
 @msg	no active perspective plane	لا يوجد مستوى منظور نشط
-@msg	no anchor points are selected	لم يتم تحديد أي نقاط ربط
-@msg	no anchor points selected	لم يتم تحديد أي نقاط ربط
+@msg	no anchor points are selected	لم يتم تحديد أي عقد
+@msg	no anchor points selected	لم يتم تحديد أي عقد
 @msg	no app to open files here	لا يوجد تطبيق لفتح الملفات هنا
 @msg	no appearance item {index}	لا يوجد عنصر مظهر يحمل الاسم {index}
 @msg	no arc fits these points	لا يمكن رسم قوس يمر عبر هذه النقاط
@@ -8277,19 +8277,19 @@ swatch	[Registration]	[تسجيل]
 @msg	no such action	إجراء غير موجود
 @msg	no such action set	مجموعة إجراءات غير موجودة
 @msg	no such action step	خطوة إجراء غير موجودة
-@msg	no such anchor	نقطة ربط غير موجودة
+@msg	no such anchor	عقدة غير موجودة
 @msg	no such artboard	لوحة عمل غير موجود
 @msg	no such assets (see assets.list)	أصول غير موجودة (راجع assets.list)
 @msg	no such color	لون غير موجود
 @msg	no such document	مستند غير موجود
-@msg	no such frame anchor, or the frame would reach past the canvas	نقطة ربط للإطار غير موجودة، أو أن الإطار سيمتد خارج حدود لوحة الرسم
+@msg	no such frame anchor, or the frame would reach past the canvas	عقدة للإطار غير موجودة، أو أن الإطار سيمتد خارج حدود لوحة الرسم
 @msg	no such function key	مفتاح وظيفة غير موجود
 @msg	no such layer or object	طبقة أو كائن غير موجود
 @msg	no such object id {_1}	معرّف كائن غير موجود: {_1}
 @msg	no such object id {value}	معرّف كائن غير موجود: {value}
 @msg	no such object {0}	كائن غير موجود: {0}
 @msg	no such objects	كائنات غير موجودة
-@msg	no such path anchor, or the path would reach past the canvas	نقطة ربط للمسار غير موجودة، أو أن المسار سيمتد خارج حدود لوحة الرسم
+@msg	no such path anchor, or the path would reach past the canvas	عقدة للمسار غير موجودة، أو أن المسار سيمتد خارج حدود لوحة الرسم
 @msg	no such perspective grid preset	إعداد مسبق لشبكة المنظور غير موجود
 @msg	no such recent file	ملف حديث غير موجود
 @msg	no such recent font	خط حديث غير موجود
@@ -8491,8 +8491,8 @@ swatch	[Registration]	[تسجيل]
 @msg	object {_1}: {_2}	الكائن {_1}: {_2}
 @msg	object {_1}: {e}	الكائن {_1}: {e}
 @msg	object {_1}: {name} at index {index} has no lighting presets; set its lights with effect.setParams	الكائن {_1}: العنصر {name} عند الفهرس {index} لا يحتوي على إعدادات مسبقة للإضاءة. ضبط إضاءته باستخدام effect.setParams
-@msg	object {id} has anchors 0–{_1} for `corners`, not {past}	الكائن {id} يحتوي على نقاط ربط من 0 إلى {_1} مخصصة لـ `corners`، وليس لـ {past}
-@msg	object {id} has {n} anchors, so no anchor {past}	الكائن {id} يحتوي على نقاط ربط {n}، لذا لا توجد نقطة ربط {past}
+@msg	object {id} has anchors 0–{_1} for `corners`, not {past}	الكائن {id} يحتوي على عقد من 0 إلى {_1} مخصصة لـ `corners`، وليس لـ {past}
+@msg	object {id} has {n} anchors, so no anchor {past}	الكائن {id} يحتوي على عقد {n}، لذا لا توجد عقدة {past}
 @msg	object {id} is not a path	الكائن {id} ليس مساراً
 @msg	object {id} is not a selected top-level object	الكائن {id} ليس كائناً محدداً على المستوى الأعلى
 @msg	object {k} must be in exactly one layer	يجب أن يقع الكائن {k} ضمن طبقة واحدة فقط
@@ -8780,8 +8780,8 @@ swatch	[Registration]	[تسجيل]
 @msg	select an object with a 3D effect, or give its id in ids	حدد كائناً مطبقاً عليه تأثير ثلاثي الأبعاد، أو حدد المعرّف الخاص به ضمن قائمة المعرّفات
 @msg	select an object with a freeform gradient	حدد كائناً يحتوي على تدرج لوني حر
 @msg	select an object with an opacity mask	حدد كائناً يحتوي على قناع عتامة
-@msg	select anchor points or segments first	حدد نقاط ربط أو قطاعات أولاً
-@msg	select another anchor point to align to the key anchor	حدد نقطة ربط أخرى لمحاذاتها مع نقطة الربط الرئيسية
+@msg	select anchor points or segments first	حدد عقد أو قطاعات أولاً
+@msg	select another anchor point to align to the key anchor	حدد عقدة أخرى لمحاذاتها مع العقدة الرئيسية
 @msg	select area type	حدد نصاً داخل مساحة
 @msg	select area type (text in a frame)	حدد نصاً داخل مساحة (نصاً في إطار)
 @msg	select area type and closed paths (at least one area type object)	حدد نصاً داخل مساحة ومسارات مغلقة (يجب توفر كائن واحد على الأقل من نوع "نص داخل مساحة")
@@ -8812,7 +8812,7 @@ swatch	[Registration]	[تسجيل]
 @msg	select only one path	حدد مساراً واحداً فقط
 @msg	select open paths to close	حدد مسارات مفتوحة لإغلاقها
 @msg	select paths	حدد مسارات
-@msg	select paths or anchor points	حدد مسارات أو نقاط ربط
+@msg	select paths or anchor points	حدد مسارات أو عقد
 @msg	select paths or compound paths	حدد مسارات أو مسارات مركبة
 @msg	select paths to join	حدد مسارات لربطها معاً
 @msg	select paths with dashed strokes to expand	حدد مسارات ذات حدود متقطعة لتحويلها
@@ -8964,7 +8964,7 @@ swatch	[Registration]	[تسجيل]
 @msg	texture too large	الملمس كبير جداً
 @msg	textureImage: give {{path}} or {{name, dataBase64}} of an image file, or a texture as effect.list gives it	textureImage: حدد {{path}} أو {{name, dataBase64}} لملف صورة، أو قدّم ملمساً كما هو موضح في effect.list
 @msg	textureImage: {e}	textureImage: {e}
-@msg	that anchor can't slide: an end of an open path has nowhere to go	نقطة الربط هذه لا يمكنها الانزلاق: طرف المسار المفتوح لا يجد مكاناً للتحرك إليه
+@msg	that anchor can't slide: an end of an open path has nowhere to go	هذه العقدة لا يمكنها الانزلاق: طرف المسار المفتوح لا يجد مكاناً للتحرك إليه
 @msg	that document is no longer open	المستند لم يعد مفتوحاً
 @msg	that makes more than {MAX_PIECES} slices	هذا يؤدي إلى إنشاء أكثر من {MAX_PIECES} من الأجزاء
 @msg	that makes too many bridges (at most 8000): lower the reach	هذا يؤدي إلى إنشاء عدد كبير جداً من الجسور (بحد أقصى 8000): قلل من نطاق التأثير
@@ -9039,8 +9039,8 @@ swatch	[Registration]	[تسجيل]
 @msg	the Save PDF dialog is not open	مربع حوار "حفظ بصيغة PDF" غير مفتوح
 @msg	the Swatch Options dialog is gone	مربع حوار "خيارات العينات" غير موجود
 @msg	the Transform Each dialog is closed	مربع حوار "تحويل كل عنصر على حدة" مغلق
-@msg	the Transform dialog is closed	مربع حوار "التحويل" مغلق
-@msg	the Transform dialog was replaced	تم استبدال مربع حوار "التحويل"
+@msg	the Transform dialog is closed	مربع حوار "تعديل الشكل" مغلق
+@msg	the Transform dialog was replaced	تم استبدال مربع حوار "تعديل الشكل"
 @msg	the Word document has more than {MAX_PAGES} pages of properties, too many to place	يحتوي مستند Word على أكثر من {MAX_PAGES} صفحة من الخصائص، وهو عدد أكبر من أن يتم إدراجه
 @msg	the Word document has more than {MAX_RUNS} runs of character or paragraph properties, too many to place	يحتوي مستند Word على أكثر من {MAX_RUNS} سلسلة من خصائص الأحرف أو الفقرات، وهو عدد أكبر من أن يتم إدراجه
 @msg	the Word document has more than {_1} MB of formatting properties, too many to place	يحتوي مستند Word على أكثر من {_1} ميجابايت من خصائص التنسيق، وهو حجم أكبر من أن يتم إدراجه إدراج
@@ -9390,10 +9390,10 @@ swatch	[Registration]	[تسجيل]
 @msg	the path can't be inside one of the objects to attach	لا يمكن أن يكون المسار داخل أحد الكائنات المراد إرفاقها
 @msg	the path has a corner there, so it has no single curvature	يوجد زاوية في المسار عند تلك النقطة، لذا فهو يفتقر إلى انحناء موحد
 @msg	the path has a cusp there, so it has no single curvature	يوجد رأس حاد في المسار عند تلك النقطة، لذا فهو يفتقر إلى انحناء موحد
-@msg	the path has no anchor points	المسار لا يحتوي على نقاط ربط
+@msg	the path has no anchor points	المسار لا يحتوي على عقد
 @msg	the path has no open subpath	المسار لا يحتوي على مسارات فرعية مفتوحة
 @msg	the path has no segments to measure	المسار لا يحتوي على أجزاء يمكن قياسها
-@msg	the path has no {key} to overprint	المسار لا يحتوي على {key} يمكن طباعته فوق العناصر الأخرى
+@msg	the path has no {key} to overprint	المسار لا يحتوي على {key} يمكن تعيينه أوفربرنت
 @msg	the path is empty	المسار فارغ
 @msg	the path is hidden or locked, or cannot be selected here	المسار مخفي أو مقفل، أو لا يمكن تحديده في هذا السياق
 @msg	the path is locked or hidden	المسار مقفل أو مخفي
@@ -9404,7 +9404,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the path was not made	لم يتم إنشاء المسار
 @msg	the paths are too many or too tangled to find where they cross (at most 10000 segments)	المسارات كثيرة جداً أو متشابكة للغاية بحيث يتعذّر تحديد نقاط تقاطعها (عند (بحد أقصى 10000 قطعة/قطاع)
 @msg	the paths have nothing to merge there	لا توجد عناصر في المسارات يمكن دمجها
-@msg	the paths have too many anchors to edit at once	تحتوي المسارات على عدد كبير جداً من نقاط الربط بحيث يتعذّر تعديلها دفعة واحدة
+@msg	the paths have too many anchors to edit at once	تحتوي المسارات على عدد كبير جداً من العقد بحيث يتعذّر تعديلها دفعة واحدة
 @msg	the pen table holds more than 255 pens	يحتوي جدول الأقلام على أكثر من 255 قلماً
 @msg	the perspective grid is hidden	شبكة المنظور مخفية
 @msg	the picked object is not found	الكائن المختار غير موجود
@@ -9539,7 +9539,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the toolbar `{_1}` has no button for `{id}`	شريط الأدوات `{_1}` لا يحتوي على زر للعنصر `{id}`
 @msg	the toolbar `{toolbar}` is in another workspace	شريط الأدوات `{toolbar}` موجود في مساحة عمل أخرى
 @msg	the top object must be a path	يجب أن يكون العنصر العلوي مساراً
-@msg	the top object must be a path, compound path or text object to use as a clipping mask	يجب أن يكون العنصر العلوي مساراً، أو مساراً مركباً، أو عنصراً نصياً لاستخدامه كقناع قص
+@msg	the top object must be a path, compound path or text object to use as a clipping mask	يجب أن يكون العنصر العلوي مساراً، أو مساراً مركباً، أو عنصراً نصياً لاستخدامه كقناع القص
 @msg	the trace was cancelled	تم إلغاء عملية التتبع
 @msg	the tracing has no recorded options	لا توجد خيارات مسجلة لعملية التتبع
 @msg	the tracing's options are damaged	خيارات التتبع تالفة
@@ -9660,7 +9660,7 @@ swatch	[Registration]	[تسجيل]
 @msg	this library cannot add items to a drawing	لا يمكن لهذه المكتبة إضافة عناصر إلى الرسم
 @msg	this question has no such choice	هذا السؤال لا يتضمن خياراً كهذا
 @msg	this system has no screen color sampler	هذا النظام لا يحتوي على أداة لاختيار الألوان من الشاشة
-@msg	this trace would make more than {max} anchor points, more than the document can show smoothly: raise Noise, lower Paths or Colors, or pick a lower-fidelity preset	ستؤدي عملية التتبع هذه إلى إنشاء أكثر من {max} نقطة ربط، وهو عدد يفوق ما يمكن للمستند عرضه بسلاسة؛ يُرجى زيادة قيمة "الضجيج"، أو تقليل عدد "المسارات" أو "الألوان"، أو اختيار إعداد مسبق ذي دقة أقل
+@msg	this trace would make more than {max} anchor points, more than the document can show smoothly: raise Noise, lower Paths or Colors, or pick a lower-fidelity preset	ستؤدي عملية التتبع هذه إلى إنشاء أكثر من {max} عقدة، وهو عدد يفوق ما يمكن للمستند عرضه بسلاسة؛ يُرجى زيادة قيمة "الضجيج"، أو تقليل عدد "المسارات" أو "الألوان"، أو اختيار إعداد مسبق ذي دقة أقل
 @msg	this warp's points can't be edited: use Reset with Mesh first	لا يمكن تعديل نقاط هذا التشويه؛ استخدم خيار "إعادة التعيين مع الشبكة" أولاً
 @msg	threaded type can't be numbered: its frames share one story	لا يمكن ترقيم النصوص المتسلسلة؛ لأن إطاراتها تشترك في سلسلة نصية واحدة
 @msg	three shapes set the radius themselves: leave `radius` out	هناك ثلاثة أشكال تحدد نصف القطر تلقائياً؛ لذا استبعد `radius`
@@ -9696,7 +9696,7 @@ swatch	[Registration]	[تسجيل]
 @msg	too large for a zip archive: package to a folder	حجم كبير جداً بالنسبة لأرشيف مضغوط: يرجى وضعه في مجلد بدلاً من ذلك
 @msg	too many Shaper edits	عدد كبير جداً تعديلات أداة التشكيل
 @msg	too many `points` (at most 100000)	عدد كبير جداً من `points` (الحد الأقصى 100000)
-@msg	too many anchor points (limit {MAX_ANCHORS})	عدد كبير جداً من نقاط الربط (الحد الأقصى {MAX_ANCHORS})
+@msg	too many anchor points (limit {MAX_ANCHORS})	عدد كبير جداً من العقد (الحد الأقصى {MAX_ANCHORS})
 @msg	too many arguments	عدد كبير جداً من الوسائط
 @msg	too many characters: at most {MAX_CHARS}	عدد كبير جداً من الأحرف: الحد الأقصى {MAX_CHARS}
 @msg	too many classes	عدد كبير جداً من الفئات
@@ -9718,7 +9718,7 @@ swatch	[Registration]	[تسجيل]
 @msg	toolbar (a toolbar's name) must be a string	يجب أن يكون اسم شريط الأدوات نصاً
 @msg	toolbar name can't be empty	لا يمكن أن يكون اسم شريط الأدوات فارغاً
 @msg	top scope out of range	النطاق العلوي خارج الحدود المسموح بها
-@msg	tracking must be from -1000 to 10000	يجب أن تتراوح قيمة التباعد بين الحروف بين -1000 و10000
+@msg	tracking must be from -1000 to 10000	يجب أن تتراوح قيمة تباعد الأحرف بين -1000 و10000
 @msg	transparencyDither must be {IDS}, not {v}	يجب أن تكون قيمة transparencyDither هي {IDS}، وليس {v}
 @msg	transparencyDitherAmount must be a whole number from 0 to 100, not {v}	يجب أن تكون قيمة transparencyDitherAmount عدداً صحيحاً يتراوح بين 0 و100، وليس {v}
 @msg	transparentImages {v}: "flatten" (the default) or "omit"	صور شفافة {v}: "دمج" -وهو الخيار الافتراضي- أو "استبعاد"
@@ -9834,8 +9834,8 @@ swatch	[Registration]	[تسجيل]
 @msg	unknown op {o}	عملية غير معروفة {o}
 @msg	unknown option `{path}.{k}`	خيار غير معروف `{path}.{k}`
 @msg	unknown order `{o}`: toggle, front, forward, backward or back	أمر غير معروف `{o}`: تبديل، أمامي، إلى الأمام، إلى الخلف أو رجوع
-@msg	unknown overprints `{o}` (preserve, simulate or discard)	طباعة فوقية غير معروفة `{o}` (حفظ، محاكاة، أو تجاهل)
-@msg	unknown overprints `{v}` (preserve, simulate or discard)	طباعة فوقية غير معروفة `{v}` (حفظ، محاكاة، أو تجاهل)
+@msg	unknown overprints `{o}` (preserve, simulate or discard)	أوفربرنت غير معروف `{o}` (حفظ، محاكاة، أو تجاهل)
+@msg	unknown overprints `{v}` (preserve, simulate or discard)	أوفربرنت غير معروف `{v}` (حفظ، محاكاة، أو تجاهل)
 @msg	unknown panel	لوحة غير معروفة
 @msg	unknown panel `{panel}`	لوحة غير معروفة `{panel}`
 @msg	unknown panel `{raw}`	لوحة غير معروفة `{raw}`
@@ -9955,7 +9955,7 @@ swatch	[Registration]	[تسجيل]
 @msg	zOrder needs a ZOrderMethod value	يتطلب zOrder قيمة من نوع ZOrderMethod
 @msg	zipped 1-bit PSD image data with prediction can't be read	لا يمكن قراءة بيانات صور PSD أحادية البت المضغوطة التي تستخدم التنبؤ
 @msg	zone is tab, center, left, right, top, bottom, above or below, not `{other}`	يجب أن تكون المنطقة واحدة من القيم التالية: tab، أو center، أو left، أو right، أو top، أو bottom، أو above، أو below؛ ولا يمكن أن تكون `{other}`
-@msg	zone needs an anchor: dock beside a panel with anchor, or in a new dock column with side (Start or End)	تتطلب المنطقة نقطة ربط: إما عن طريق الإرساء بجانب لوحة تحتوي على نقطة ربط، أو في عمود إرساء جديد مع تحديد الجانب (البداية Start أو النهاية End)
+@msg	zone needs an anchor: dock beside a panel with anchor, or in a new dock column with side (Start or End)	تتطلب المنطقة عقدة: إما عن طريق الإرساء بجانب لوحة تحتوي على عقدة، أو في عمود إرساء جديد مع تحديد الجانب (البداية Start أو النهاية End)
 @msg	zoom must be from {min} to {max}	يجب أن تكون قيمة التكبير ضمن النطاق من {min} إلى {max}
 @msg	zoom must be positive	يجب أن تكون قيمة التكبير موجبة
 @msg	{BEVEL_NAME} must be a string	يجب أن تكون {BEVEL_NAME} سلسلة نصية
@@ -10122,7 +10122,7 @@ swatch	[Registration]	[تسجيل]
 @msg	{k} must be text	يجب أن تكون قيمة {k} نصاً
 @msg	{k} must be true or false	يجب أن تكون قيمة {k} قيمة منطقية (true أو false)
 @msg	{k} must be {{size?, position?}}	يجب أن تكون قيمة {k} {{size?, position?}}
-@msg	{k}: a custom arrowhead's path needs an area to fill and at most {most} anchors and {most} subpaths, each anchor within {far} head units of its tip	{k}: يتطلب مسار رأس السهم المخصص مساحة للتعبئة، وبحد أقصى {most} من نقاط الربط و {most} من المسارات الفرعية، بحيث تقع كل نقطة ربط ضمن مسافة {far} من رأس السهم
+@msg	{k}: a custom arrowhead's path needs an area to fill and at most {most} anchors and {most} subpaths, each anchor within {far} head units of its tip	{k}: يتطلب مسار رأس السهم المخصص مساحة للتعبئة، وبحد أقصى {most} من العقد و {most} من المسارات الفرعية، بحيث تقع كل عقدة ضمن مسافة {far} من رأس السهم
 @msg	{k}: bad custom arrowhead path: {e}	{k}: مسار رأس سهم مخصص غير صالح: {e}
 @msg	{k}: bad custom arrowhead: {e}	{k}: رأس سهم مخصص غير صالح: {e}
 @msg	{k}: baseline must be {_1} to {_2}%	{k}: يجب أن يتراوح خط الأساس بين {_1} و {_2}%
