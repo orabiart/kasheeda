@@ -7964,7 +7964,7 @@ swatch	[Registration]	[تسجيل]
 @msg	missing commands	أوامر مفقودة
 @msg	missing destination folder	مجلد الوجهة مفقود
 @msg	missing field `{key}`	حقل مفقود `{key}`
-@msg	missing from	مفقود (من/from)
+@msg	missing from	قيمة «من» مفقودة
 @msg	missing group	مجموعة مفقودة
 @msg	missing handles	مقابض مفقودة
 @msg	missing id	معرّف مفقود
@@ -8262,7 +8262,7 @@ swatch	[Registration]	[تسجيل]
 @msg	no segment {segment} on line {line}	لا يوجد جزء يحمل الاسم {segment} على الخط {line}
 @msg	no selected object fits on the sheet	لا يوجد كائن محدد يتناسب مع حجم الورقة
 @msg	no selected or given object has a visible 3D effect	لا يوجد كائن محدد (أو مُشار إليه) يحتوي على تأثير ثلاثي الأبعاد مرئي
-@msg	no selected slice in the image: select slices, or save all of them	لا يوجد جزء مقطع محدد في الصورة: حدد الأجزاء المطلوبة، أو احفظها جميعاً
+@msg	no selected slice in the image: select slices, or save all of them	لا توجد شريحة محددة في الصورة: حدد الشرائح، أو احفظها جميعاً
 @msg	no selection bounds	لا توجد حدود للتحديد
 @msg	no series {i}	لا توجد سلسلة تحمل الاسم {i}
 @msg	no sheet to fill	لا توجد ورقة لملئها
@@ -8301,7 +8301,7 @@ swatch	[Registration]	[تسجيل]
 @msg	no such subpath	مسار فرعي غير موجود
 @msg	no such toolbar	شريط أدوات غير موجود
 @msg	no such user library	مكتبة مستخدم غير موجودة
-@msg	no such view	غير موجود عرض
+@msg	no such view	عرض غير موجود
 @msg	no such width point	لا توجد نقطة عرض بهذا الاسم
 @msg	no swatch `{keep}`	لا توجد عينة لونية بالاسم `{keep}`
 @msg	no swatch `{name}`	لا توجد عينة لونية بالاسم `{name}`
@@ -8329,8 +8329,8 @@ swatch	[Registration]	[تسجيل]
 @msg	no target object has an opacity mask: select one or give `id`	لا يوجد كائن مستهدف يحتوي على قناع عتامة: حدد كائنًا أو توفير `id`
 @msg	no text	لا يوجد نص
 @msg	no text objects selected	لم يتم تحديد أي عناصر نصية
-@msg	no thread was left to load it	لم يتبقَّ أي مسار نصي (سلسلة نصية) لتحميل النص فيه
-@msg	no threaded text selected	لم يتم تحديد أي نص مرتبط (ضمن سلسلة نصية)
+@msg	no thread was left to load it	لم يتبقَّ أي تسلسل نصي لتحميل النص فيه
+@msg	no threaded text selected	لم يتم تحديد أي نص متسلسل
 @msg	no toolbar named `{_1}`	لا يوجد شريط أدوات يحمل الاسم `{_1}`
 @msg	no toolbar named `{bar}`	لا يوجد شريط أدوات يحمل الاسم `{bar}`
 @msg	no toolbar named `{name}`	لا يوجد شريط أدوات يحمل الاسم `{name}`
