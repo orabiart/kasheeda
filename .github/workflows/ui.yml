@@ -90,6 +90,21 @@ jobs:
       # one long run three times (exit 143), and each time the run left no verdict at all. The parts
       # answer first, so a kill costs the whole run's verdict and not every test's; the last step is
       # still the whole suite, and it is the one that decides the build.
+      # KASHEEDA: the four tests that failed on Linux, by name: the chunks' `tail -400` cut their
+      # messages, and a name at a time prints the whole failure in a minute.
+      - name: The tests that failed on Linux, one at a time
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          for t in \
+            panels::properties::tests::a_selection_change_draws_the_window_in_one_pass \
+            panels::tests_brush_libraries::save_brushes_writes_a_user_library_that_reopens_and_adds_to_another_document \
+            panels::tests_symbol_libraries::save_symbols_writes_a_user_library_that_reopens_and_adds_to_another_document \
+            app::tests::arabic_interface_mirrors_and_reads_in_arabic ; do
+            echo "== $t"
+            cargo test -p vectorcraft-ui-egui --lib "$t" -- --exact --nocapture 2>&1 | tail -40
+          done
       - name: "Window screenshot test: the panels"
         continue-on-error: true
         shell: bash
