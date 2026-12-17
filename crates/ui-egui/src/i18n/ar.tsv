@@ -381,7 +381,7 @@
 	Lock Slices	قفل الشرائح
 	Lock Station Point	قفل نقطة المنظور
 	Make	إنشاء
-	Make Guides	تحويل إلى دلائل
+	Make Guides	تحويل إلى خطوط إرشادية
 	Make Pixel Perfect	ضبط البكسل بدقة
 	Make and Expand	إنشاء وتوسيع
 	Make with Mesh…	إنشاء بشبكة…
@@ -422,7 +422,7 @@
 	Paste without Formatting	لصق بدون تنسيق
 	Perspective	منظور
 	Perspective Grid	شبكة المنظور
-	Perspective Grid Presets…	إعدادات شبكة المنظور…
+	Perspective Grid Presets…	قوالب شبكة المنظور الجاهزة…
 	Pixel Preview	معاينة البكسل
 	Pixel Snapping Options…	خيارات الالتصاق بالبكسل…
 	Place…	وضع…
@@ -450,7 +450,7 @@
 	Remove Anchor Points	إزالة العقد
 	Remove Threading	إزالة التسلسل
 	Repeat	تكرار
-	Replace Spine	استبدال العمود الفقري
+	Replace Spine	استبدال المحور
 	Reselect	إعادة التحديد
 	Reset Bounding Box	إعادة ضبط إطار التحديد
 	Reset Rotate View	إعادة ضبط تدوير العرض
@@ -459,7 +459,7 @@
 	Retype	إعادة الكتابة
 	Reverse Front to Back	عكس الترتيب من الأمام للخلف
 	Reverse Path Direction	عكس اتجاه المسار
-	Reverse Spine	عكس العمود الفقري
+	Reverse Spine	عكس المحور
 	Revert	الرجوع إلى المحفوظ
 	Rotate Bounding Box…	تدوير إطار التحديد…
 	Rotate View	تدوير العرض
@@ -478,7 +478,7 @@
 	Saved View	عرض محفوظ
 	Scale Text Attributes	تحجيم خصائص النص
 	Screen Mode	وضع الشاشة
-	Scripts	السكريبتات
+	Scripts	النصوص البرمجية
 	Search Commands…	بحث في الأوامر…
 	Send Backward	إرسال خطوة للخلف
 	Send to Current Layer	إرسال إلى الطبقة الحالية
