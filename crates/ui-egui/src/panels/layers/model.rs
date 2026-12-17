@@ -509,8 +509,10 @@ impl LayerTree for LayerRows {
         matches!(id, RowId::Node(id) if self.open.contains(*id))
     }
 
-    fn effects_open(&self, _: &RowId) -> bool {
-        false
+    /// KASHEEDA: an object's effect rows follow its own expander, as its children do. The panel asks
+    /// this before it lists them, so `false` kept the adjustment rows out of the panel entirely.
+    fn effects_open(&self, id: &RowId) -> bool {
+        self.is_open(id)
     }
 
     /// The display order changes only with what [`LayerRows::order_of`] hashes: a selection change keeps it.

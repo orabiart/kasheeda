@@ -1634,3 +1634,17 @@ fn a_layer_row_still_deletes_its_layer() {
     feed(&mut app, vec![LayersEvent::Delete(vec![LayerRowKey::Layer(RowId::Node(empty))])]);
     assert!(app.session.active().unwrap().doc.node(empty).is_none());
 }
+
+/// An object's adjustment rows are listed once its row is open: the panel asks `effects_open`
+/// before it asks for the rows, and a row that is closed shows none.
+#[test]
+fn an_open_row_shows_its_adjustment_rows() {
+    let (mut app, rect) = with_adjustments(&["adjust.levels"]);
+    let closed = LayerRows::new(&app, app.session.active().unwrap()).effects_open(&RowId::Node(rect));
+    assert!(!closed, "a closed row lists no effect rows");
+    app.session.active_mut().unwrap().layers_open.set(rect, true);
+    let tree = LayerRows::new(&app, app.session.active().unwrap());
+    assert!(tree.effects_open(&RowId::Node(rect)), "an open row lists its effect rows");
+    let rows = tree.sub_rows(&RowId::Node(rect), SubRowGroup::Effects).expect("an effects header and one row");
+    assert_eq!(rows.items.len(), 1, "one adjustment, one row");
+}
