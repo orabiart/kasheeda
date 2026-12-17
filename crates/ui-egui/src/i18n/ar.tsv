@@ -277,7 +277,7 @@
 	Create	إنشاء
 	Create Gradient Mesh…	إنشاء شبكة تدرج…
 	Create Object Mosaic…	إنشاء فسيفساء الكائن…
-	Create Outlines	إنشاء حدود
+	Create Outlines	تحويل النص إلى مسارات
 	Create Trim Marks	إنشاء علامات القص
 	Create from Guides	إنشاء من الخطوط الإرشادية
 	Create from Selection	إنشاء من التحديد
@@ -615,7 +615,7 @@
 	New Layer…	طبقة جديدة…
 	New Sublayer…	طبقة فرعية جديدة…
 	Options for Selection…	خيارات التحديد…
-	Outline Others	تحويل الآخرين إلى حدود
+	Outline Others	تحويل الآخرين إلى مسارات
 	Panel Options…	خيارات اللوحة…
 	Paste Remembers Layers	اللصق يتذكر الطبقات
 	Preview All Layers	معاينة كل الطبقات
@@ -928,7 +928,7 @@
 	Connect Selected End Points	وصل نقاط النهاية المحددة
 	Cut Path at Selected Anchor Points	قطع المسار عند العقد المحددة
 	Corner Radius:	نصف قطر الزاوية:
-	Alignment Guides	دلائل المحاذاة
+	Alignment Guides	خطوط إرشاد المحاذاة
 	Snap to Tangent	الالتصاق بالمماس
 	Snap to Perpendicular	الالتصاق بالعمودي
 	Exit Symbol Editing Mode	الخروج من وضع تحرير الرمز
@@ -975,8 +975,8 @@
 	Baseline	خط الأساس
 	x-height	ارتفاع x
 	Glyph Bounds	حدود المحرف
-	Proximity Guides	دلائل القرب
-	Angular Guides	دلائل الزوايا
+	Proximity Guides	خطوط إرشاد القرب
+	Angular Guides	خطوط إرشاد الزوايا
 	Character:	الحرف:
 	Character options	خيارات الحرف
 	Left to Right	من اليسار لليمين
@@ -991,11 +991,11 @@
 	Show Snap to Glyph Options	إظهار خيارات الالتصاق بالمحرف
 	Hide Font Height Options	إخفاء خيارات ارتفاع الخط
 	Show Font Height Options	إظهار خيارات ارتفاع الخط
-	All Caps	كل الحروف كبيرة
-	Strikethrough	يتوسطه خط
+	All Caps	حروف كبيرة
+	Strikethrough	شطب
 	Small Caps	حروف كبيرة مصغّرة
-	Superscript	نص علوي
-	Subscript	نص سفلي
+	Superscript	مرتفع
+	Subscript	منخفض
 	Character Alignment	محاذاة الحروف
 	Proportional Metrics	قياسات نسبية
 	Digits	الأرقام
@@ -1028,16 +1028,16 @@
 	Push Out First	دفع للخارج من البداية
 	Push Out Only	دفع للخارج فقط
 	Middle Eastern & South Asian Single-line Composer	مُنشئ السطر الواحد للشرق الأوسط وجنوب آسيا
-	Middle Eastern & South Asian Every-line Composer	مُنشئ كل سطر للشرق الأوسط وجنوب آسيا
+	Middle Eastern & South Asian Every-line Composer	مُنشئ الأسطر للشرق الأوسط وجنوب آسيا
 	Standard Single-line Composer	مُنشئ السطر الواحد القياسي
-	Standard Every-line Composer	مُنشئ كل سطر القياسي
+	Standard Every-line Composer	مُنشئ الأسطر القياسي
 	Roman Hanging Punctuation	علامات الترقيم الرومانية المعلقة
 	Justification…	ضبط الأسطر…
 	Hyphenation…	فصل الكلمات…
 	Top-to-Top Leading	تباعد علوي-علوي
 	Bottom-to-Bottom Leading	تباعد سفلي-سفلي
 	Korean Line Break Anywhere	فاصل أسطر كوري في أي موضع
-	Line-end Punctuation Half Width	عرض نصف لعلامات الترقيم في نهاية السطر
+	Line-end Punctuation Half Width	نصف عرض لعلامات الترقيم في نهاية السطر
 	Select a text object to edit its paragraph attributes.	حدد كائن نص لتحرير خصائص فقرته.
 	Appearance panel	لوحة المظهر
 	Remove Effect	إزالة التأثير
@@ -1167,7 +1167,7 @@
 	Hidden Layer	طبقة مخفية
 	Make Visible	جعلها مرئية
 	Editable	قابل للتحرير
-	Outlines	حدود
+	Outlines	المسارات
 	Kasheeda {release} and later (version {n})	كشيدة {release} وما بعده (الإصدار {n})
 	Opaque	معتم
 	Type is written as glyph outlines, which need no fonts.	يُكتب النص كحدود حروف، لا تحتاج إلى خطوط.
@@ -1592,7 +1592,7 @@
 	Select a character with the Type tool to see its alternates.	حدد محرفًا بأداة النص لعرض بدائله.
 	Select one character with the Type tool first.	حدد محرفًا واحدًا بأداة النص أولًا.
 	Stylistic Alternates	البدائل الأسلوبية
-	Swash	زخرفي
+	Swash	زخارف
 	The selected character's font is not available.	خط المحرف المحدد غير متاح.
 	Use the Selected Text's Font	استخدم خط النص المحدد
 	at the end of a word	في آخر الكلمة
@@ -1611,7 +1611,7 @@
 	High Color	ألوان كثيرة
 	Limited	محدود
 	Low Color	ألوان قليلة
-	Outlines with Source Image	الحدود مع الصورة الأصلية
+	Outlines with Source Image	المسارات مع الصورة الأصلية
 	Paths: {paths}    Anchors: {anchors}    Colors: {colors}	المسارات: {paths}    المراسي: {anchors}    الألوان: {colors}
 	Press and hold to view the source image	اضغط باستمرار لعرض الصورة الأصلية
 	Reset to Default	أعد إلى الافتراضي
@@ -1622,7 +1622,7 @@
 	Trace the image with the Default preset	تتبّع الصورة بالقالب الجاهز الافتراضي
 	Tracing Presets	قوالب التتبع الجاهزة
 	Tracing Result	نتيجة التتبع
-	Tracing Result with Outlines	نتيجة التتبع مع الحدود
+	Tracing Result with Outlines	نتيجة التتبع مع المسارات
 	Abutting	متلاصق
 	Auto Grouping	تجميع تلقائي
 	Colors:	الألوان:
@@ -5499,7 +5499,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Couldn't save recovery data: {e}. Copies go to {folder}, the default recovery folder; to use another folder, set Preferences → File Handling → Data Recovery → Folder (recoveryFolder)	تعذّر حفظ بيانات الاسترداد: {e}. يتم حفظ النسخ في {folder}، وهو مجلد الاسترداد الافتراضي؛ لاستخدام مجلد آخر، انتقل إلى التفضيلات ← معالجة الملفات ← استرداد البيانات ← المجلد
 @msg	Couldn't save recovery data: {e}. Copies go to {folder}, the folder set in Preferences; to use another folder, set Preferences → File Handling → Data Recovery → Folder (recoveryFolder)	تعذّر حفظ بيانات الاسترداد: {e}. يتم حفظ النسخ في {folder}، وهو المجلد المحدد في التفضيلات. لاستخدام مجلد آخر، انتقل إلى التفضيلات ← معالجة الملفات ← استعادة البيانات ← المجلد
 @msg	Couldn't save the disabled plug-ins for the next launch	تعذّر حفظ المكونات الإضافية المعطلة لاستخدامها عند التشغيل التالي
-@msg	Create Outlines: select text objects	إنشاء مسارات خارجية: يرجى تحديد كائنات نصية
+@msg	Create Outlines: select text objects	تحويل النص إلى مسارات: يرجى تحديد كائنات نصية
 @msg	Create from Guides: the document has no artboard	الإنشاء من الأدلة: المستند لا يحتوي على مساحة عمل
 @msg	Create from Guides: the guides make more than {MAX_PIECES} slices	الإنشاء من الأدلة: تؤدي الأدلة إلى إنشاء أكثر من {MAX_PIECES} شريحة
 @msg	Create from Selection: the selection has no area	الإنشاء من التحديد: التحديد لا يشغل أي مساحة
@@ -5563,7 +5563,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Graphics map onto the Plane, Extrude, Revolve and Inflate object types	يمكن تطبيق الرسومات على الكائنات من أنواع: المستوى، والبثق، والتدوير، والنفخ
 @msg	HEIC and HEIF images can't be opened in this build	لا يمكن فتح صور بصيغة HEIC أو HEIF هنا build
 @msg	HTML Text applies to object slices of type only	ينطبق نص HTML على شرائح الكائنات من هذا النوع فقط
-@msg	History Options… is not available	خيار "السجل..." غير متاح
+@msg	History Options… is not available	خيار "السجل…" غير متاح
 @msg	Identify Objects By is XML ID: the name must be a valid XML ID (start with a letter, underscore or colon; no spaces)	تحديد الكائنات بواسطة "معرّف XML": يجب أن يكون الاسم معرّف XML صالحاً (يبدأ بحرف أو شرطة سفلية أو نقطتين رأسيتين؛ ولا يحتوي على مسافات)
 @msg	Image Trace failed: internal error: its thread stopped (please report this bug)	فشلت عملية "التتبع": خطأ داخلي، توقف المسار الخاص بها (يرجى الإبلاغ عن هذا الخطأ)
 @msg	Image Trace failed: {e}	فشلت عملية "التتبع": {e}
@@ -5615,14 +5615,14 @@ swatch	[Registration]	[تسجيل]
 @msg	No fonts are missing in this document	لا توجد خطوط مفقودة في هذا المستند
 @msg	No linked files to look for	لا توجد ملفات مرتبطة للبحث عنها
 @msg	No matches found	لم يتم العثور على نتائج مطابقة
-@msg	No saved selections (Select → Save Selection…)	لا توجد تحديدات محفوظة (حدد: اختيار ← حفظ التحديد...
-@msg	No saved views (View → New View…)	لا توجد طرق عرض محفوظة (حدد: عرض ← عرض جديد...
+@msg	No saved selections (Select → Save Selection…)	لا توجد تحديدات محفوظة (تحديد ← حفظ التحديد…)
+@msg	No saved views (View → New View…)	لا توجد طرق عرض محفوظة (عرض ← عرض جديد…)
 @msg	No tool is named "{name}"	لا توجد أداة تحمل الاسم "{name}"
 @msg	Non-finite dimension	بُعد غير محدود
 @msg	None of these issues are left: check again	لم تعد أي من هذه المشكلات موجودة: يرجى التحقق مجدداً
 @msg	Not found	غير موجود
 @msg	Nothing to split at the cursor	لا يوجد شيء يمكن تقسيمه عند موقع المؤشر
-@msg	Number.prototype.{name} was called on a value that is not a number	تم استدعاء Number.prototype.{name} على قيمة... ليس رقماً
+@msg	Number.prototype.{name} was called on a value that is not a number	تم استدعاء Number.prototype.{name} على قيمة ليست رقماً
 @msg	OK was not filed	OK لم يُدرج
 @msg	OKLCH needs sRGB as the working RGB space	OKLCH يتطلب استخدام sRGB كنطاق لوني للعمل
 @msg	Object.create's prototype must be an object or null	يجب أن يكون النموذج الأولي في Object.create كائناً أو قيمة فارغة
@@ -5820,7 +5820,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Symbol.prototype.{name} was called on a value that is not a Symbol	تم استدعاء Symbol.prototype.{name} على قيمة ليست من نوع "رمز"
 @msg	TIFF colour profile: {e}	ملف تعريف ألوان TIFF: {e}
 @msg	TIFF encoding failed: the pixel buffer doesn't match the image size	فشل ترميز TIFF: لا يتطابق مخزن البكسلات المؤقت مع حجم الصورة
-@msg	Tab has hidden the toolbars: press Tab to show them	أدت علامة الجدولة إلى إخفاء... أشرطة الأدوات: اضغط على مفتاح Tab لإظهارها
+@msg	Tab has hidden the toolbars: press Tab to show them	أدت علامة الجدولة إلى إخفاء أشرطة الأدوات: اضغط على مفتاح Tab لإظهارها
 @msg	Targa depth {_1}: 16, 24 or 32 bits per pixel	عمق ألوان Targa في {_1}: 16 أو 24 أو 32 بت لكل بكسل
 @msg	Targa encoding failed: the pixel buffer doesn't match the image size	فشل ترميز ملف Targa: المخزن المؤقت للبكسلات لا يتطابق مع حجم الصورة
 @msg	Targa files are RGB: colorModel rgb	ملفات Targa تستخدم نظام الألوان RGB
@@ -5929,8 +5929,8 @@ swatch	[Registration]	[تسجيل]
 @msg	`anchor` must be a [subpath, anchor] pair	يجب أن تكون قيمة `anchor` زوجاً من [المسار الفرعي، العقدة]
 @msg	`anchor` needs `id`, the path the point is on	`anchor` يتطلب `id`، وهو المسار الذي تقع عليه النقطة
 @msg	`anchors` must be an array of [subpath, anchor] pairs	يجب أن تكون قيمة `anchors` مصفوفة من أزواج [المسار الفرعي، العقدة]
-@msg	`anchors` must list anchor indices (0, 1, 2…), not {k}	`anchors` يجب أن يتضمن فهارس العقد (0، 1، 2...)، وليس {k}
-@msg	`anchors` must list anchor indices (0, 1, 2…), not {v}	`anchors` يجب أن يتضمن فهارس العقد (0، 1، 2...)، وليس {v}
+@msg	`anchors` must list anchor indices (0, 1, 2…), not {k}	`anchors` يجب أن يتضمن فهارس العقد (0، 1، 2…)، وليس {k}
+@msg	`anchors` must list anchor indices (0, 1, 2…), not {v}	`anchors` يجب أن يتضمن فهارس العقد (0، 1، 2…)، وليس {v}
 @msg	`angle` cannot be {angle}: ±90 and ±270 degrees have no shear	`angle` لا يمكن أن يكون {angle}: الزوايا ±90 و ±270 درجة لا تتضمن أي قص
 @msg	`angle` must be a number	يجب أن تكون قيمة `angle` رقماً
 @msg	`angle` must be from -180 to 180 degrees	يجب أن تكون قيمة `angle` ضمن النطاق من -180 إلى 180 درجة
@@ -6030,7 +6030,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`corners` must be an array of anchor indices, not {v}	يجب أن تكون قيمة `corners` مصفوفة من فهارس العقد، وليس {v}
 @msg	`corners` must be four [x, y] pairs of numbers	يجب أن تتكون قيمة `corners` من أربعة أزواج من الأرقام [x, y]
 @msg	`corners` must be sharp, round or square, not `{other}`	يجب أن تكون قيمة `corners` من النوع الحاد أو المستدير أو المربع، وليس `{other}`
-@msg	`corners` must list anchor indices (0, 1, 2…), not {v}	`corners` يجب أن يتضمن فهارس العقد (0، 1، 2...)، وليس {v}
+@msg	`corners` must list anchor indices (0, 1, 2…), not {v}	`corners` يجب أن يتضمن فهارس العقد (0، 1، 2…)، وليس {v}
 @msg	`count` must be a whole number from 0 to {MAX_COUNT}	يجب أن تكون قيمة `count` عدداً صحيحاً يتراوح بين 0 و {MAX_COUNT}
 @msg	`count` must be a whole number from 1 to 100	يجب أن تكون قيمة `count` عدداً صحيحاً يتراوح بين 1 و 100
 @msg	`count` must be a whole number from 1 to 30	يجب أن تكون قيمة `count` عدداً صحيحاً يبدأ من 1 إلى 30
@@ -6120,7 +6120,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`glyphAlternate` belongs to one character, not to a character style (text.setGlyphAlternate sets it)	`glyphAlternate` يخص حرفاً واحداً، وليس نمط حرف - (يتم تعيينه بواسطة text.setGlyphAlternate)
 @msg	`glyphAlternate` takes only null, which takes a glyph choice away (text.setGlyphAlternate makes one)	`glyphAlternate` يقبل القيمة null فقط، مما يؤدي إلى إزالة خيار رمز - (بينما تقوم text.setGlyphAlternate بإنشاء خيار)
 @msg	`glyphForm` must be one of {_1}	يجب أن تكون قيمة `glyphForm` واحداً من {_1}
-@msg	`gradient` must be an object	`gradient` يجب أن يكون... object
+@msg	`gradient` must be an object	يجب أن تكون قيمة `gradient` كائناً
 @msg	`grant` and `allowHeavy` take effect only in a session started with --allow-plugin-grants: approve the plug-in in the desktop app	`grant` و `allowHeavy` لا يسريان إلا في جلسة بدأت باستخدام الخيار --allow-plugin-grants: يرجى الموافقة على الملحق البرمجي في تطبيق سطح المكتب
 @msg	`grant` must be a list of permission names	يجب أن تكون قيمة `grant` قائمة بأسماء الأذونات
 @msg	`grant` names an unknown permission `{shown}`	`grant` يشير إلى إذن غير معروف `{shown}`
@@ -6205,7 +6205,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`library` is a library id or name (see {list})	`library` هو معرف أو اسم لمكتبة (راجع {list})
 @msg	`library` must be a library id or name	يجب أن تكون قيمة `library` معرفاً أو اسماً لمكتبة
 @msg	`limit` must be a whole number from 1 to {MAX_SIMILAR}	يجب أن تكون قيمة `limit` عدداً صحيحاً يتراوح بين 1 و {MAX_SIMILAR}
-@msg	`lineWidth` must be a number, not {w}	`lineWidth` يجب أن يكون... يجب أن يكون رقماً، وليس {w}
+@msg	`lineWidth` must be a number, not {w}	يجب أن تكون قيمة `lineWidth` رقماً، وليس {w}
 @msg	`lineWidth` must be from {min} to {max} pt, not {w}	يجب أن تكون قيمة `lineWidth` ضمن النطاق من {min} إلى {max}، وليس {w}
 @msg	`line` must be true or false	يجب أن تكون قيمة `line` قيمته "صحيح" أو "خطأ"
 @msg	`linear` must be true or false	يجب أن تكون قيمة `linear` قيمته "صحيح" أو "خطأ"
@@ -6298,7 +6298,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`port` must be "in" or "out"	يجب أن تكون قيمة `port` "in" أو "out"
 @msg	`position` is above or below	`position` يشير إلى "أعلى" أو "أسفل"
 @msg	`prefs.import` runs on its own, not as a batch step	`prefs.import` يعمل بشكل مستقل، وليس كخطوة ضمن معالجة دفعية
-@msg	`preserve` must be an object	`preserve` يجب أن يكون... كائن
+@msg	`preserve` must be an object	يجب أن تكون قيمة `preserve` كائناً
 @msg	`preset` must be a string	يجب أن تكون قيمة `preset` نصاً
 @msg	`preset` must be true or false	يجب أن تكون قيمة `preset` قيمة منطقية (true أو false)
 @msg	`radius` must be 0 or more	يجب أن تكون قيمة `radius` 0 أو أكثر
@@ -6759,7 +6759,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a container of the listed objects is gone	a لم يعد الحاوية التي تضم الكائنات المذكورة موجودة
 @msg	a content stream can't be read	a تعذّرت قراءة تدفق المحتوى
 @msg	a content stream isn't a stream	a تدفق المحتوى ليس تدفقاً فعلياً
-@msg	a control is not a value	a العنصر ليس من نوع... القيمة
+@msg	a control is not a value	العنصر ليس قيمة
 @msg	a curved bridge is always connected: leave `connect` out or set it true	الجسر المنحني يكون متصلاً دائماً: استبعد `connect` أو اضبط القيمة على "صحيح"
 @msg	a derived class constructor must return an object or undefined	يجب أن يُرجع مُنشئ الفئة المشتقة كائناً أو قيمة غير محددة
 @msg	a design holds at most {_1} objects	يمكن للتصميم أن يحتوي على ما لا يزيد عن {_1} من الكائنات
@@ -6968,7 +6968,7 @@ swatch	[Registration]	[تسجيل]
 @msg	a symbol can't hold an instance of itself	لا يمكن للرمز أن يحتوي على نسخة من نفسه
 @msg	a symbol named `{n}` already exists	يوجد بالفعل رمز يحمل الاسم `{n}`
 @msg	a tag's {key} is longer than 65,536 bytes	تتجاوز قيمة {key} الخاصة بالوسم حجم 65,536 بايت
-@msg	a template whose strings do not match	قالب لا تتوافق سلاسل النصوص الخاصة به مع..
+@msg	a template whose strings do not match	قالب لا تتطابق سلاسله النصية
 @msg	a text in the slices has more than the {MAX_TEXT} characters read	يحتوي النص الموجود في الأجزاء على عدد من الرموز يتجاوز الحد المسموح به ({MAX_TEXT})
 @msg	a theme has 1 to {THEME_SIZE} colours	يضم النسق ما بين 1 إلى {THEME_SIZE} من الألوان
 @msg	a theme is already called {name} (replace: "{name}" overwrites it)	يوجد بالفعل نسق يحمل الاسم {name} (استبدال: سيقوم "{name}" بالكتابة فوقه)
@@ -7085,7 +7085,7 @@ swatch	[Registration]	[تسجيل]
 @msg	anchor [{_1}, {_2}] of object {id} is not a selected anchor point	العقدة [{_1}, {_2}] الخاصة بالكائن {id} ليست عقدة مُختارة
 @msg	anchor `smooth` must be true or false	يجب أن تكون العقدة `smooth` ذات قيمة "صحيح" أو "خطأ"
 @msg	anchor `{key}` must be [x, y]	يجب أن تكون العقدة `{key}` بصيغة [x, y]
-@msg	anchor `{key}` must be a number	يجب أن تكون العقدة `{key}` عبارة عن..
+@msg	anchor `{key}` must be a number	يجب أن تكون العقدة `{key}` رقماً
 @msg	anchor is required	anchor مطلوب
 @msg	anchorPoint must be true or false	يجب أن تكون قيمة anchorPoint إما true أو false
 @msg	angles must be a list as long as pins (degrees or null)	يجب أن تكون angles قائمة بنفس طول pins (بالدرجات أو null)
@@ -7110,7 +7110,7 @@ swatch	[Registration]	[تسجيل]
 @msg	artboard name `{shown}` is used twice	تم تكرار اسم `{shown}` لـ artboard
 @msg	artboard {0} does not exist	مساحة العمل المسماة {0} غير موجودة
 @msg	artboard {i} doesn't print	مساحة العمل المسماة {i} غير قابلة للطباعة
-@msg	artboardLayout must be a DocumentArtboardLayout value	يجب أن تكون قيمة artboardLayout عبارة عن... قيمة DocumentArtboardLayout
+@msg	artboardLayout must be a DocumentArtboardLayout value	يجب أن تكون قيمة artboardLayout إحدى قيم DocumentArtboardLayout
 @msg	artboardLayout must be {{layout?, columns?, rows?, spacing?, rightToLeft?}}	يجب أن يكون artboardLayout من النوع {{layout?, columns?, rows?, spacing?, rightToLeft?}}
 @msg	artboardLayout.columns must be a whole number from 1 to {MAX_ARTBOARDS}	يجب أن تكون قيمة artboardLayout.columns عدداً صحيحاً يتراوح بين 1 و {MAX_ARTBOARDS}
 @msg	artboardLayout.layout must be gridByRow, gridByColumn, row or column	يجب أن تكون قيمة artboardLayout.layout إحدى القيم التالية: gridByRow أو gridByColumn أو row أو column
@@ -7209,7 +7209,7 @@ swatch	[Registration]	[تسجيل]
 @msg	bevel: give a shape id, or {{custom: name}} for a bevel of the bevels file (threeD.bevels.list)	الحافة المائلة: حدد معرف الشكل، أو استخدم {{custom: name}} لاختيار حافة مائلة من ملف الحواف المائلة
 @msg	bind something to a variable first	يجب ربط عنصر ما بمتغير أولاً
 @msg	bleed must be 0–{MAX_BLEED} pt: a number, [top, bottom, left, right] or {{top, bottom, left, right}}	يجب أن تتراوح قيمة الهامش الإضافي بين 0 و{MAX_BLEED} نقطة؛ يمكن أن تكون رقماً، أو قائمة [أعلى، أسفل، يسار، يمين]، أو قيمة محددة عبر {{top, bottom, left, right}}
-@msg	blend must be a mode name	يجب أن يكون نمط المزج اسماً صالحاً لأحد الأنماط
+@msg	blend must be a mode name	يجب أن يكون نمط الدمج اسماً صالحاً لأحد الأنماط
 @msg	blendingMode needs a BlendModes value	يتطلب "blendingMode" قيمة من قيم "BlendModes"
 @msg	both sides of an XPath | must select nodes	كلا جانبي مسار XPath | يجب تحديد العُقد
 @msg	brightness must be dark|mediumDark|mediumLight|light	يجب أن تكون قيمة السطوع واحدة من: dark، أو mediumDark، أو mediumLight، أو light
@@ -7376,7 +7376,7 @@ swatch	[Registration]	[تسجيل]
 @msg	dash needs a length that is not 0	يجب أن تتضمن الشرطات طولاً لا يساوي 0
 @msg	dash takes at most {MAX_DASHES} lengths	يمكن أن تحتوي الشرطات على {MAX_DASHES} من الأطوال كحد أقصى
 @msg	dashOffset needs a dash pattern	يتطلب المُعامل dashOffset وجود نمط للشرطات
-@msg	data key `{k}`: letters, digits, -, _ and . (not name or vc-…)	مفتاح البيانات `{k}`: يجب أن يتكون من أحرف، أرقام، الرموز،، و (ليس اسماً أو vc-...)
+@msg	data key `{k}`: letters, digits, -, _ and . (not name or vc-…)	مفتاح البيانات `{k}`: أحرف وأرقام و- و_ و. فقط (وليس name أو vc-…)
 @msg	data must be an object of key: value, not {v}	يجب أن تكون البيانات كائناً يتكون من أزواج "مفتاح: قيمة"، وليس {v}
 @msg	data set `{name}` holds a control character, which a variable library can't hold	تحتوي مجموعة البيانات `{name}` على رمز تحكم، وهو ما لا يمكن لمكتبة المتغيرات التعامل معه
 @msg	data set `{name}` holds a graph value for `{var}` with {_1}	تحتوي مجموعة البيانات `{name}` على قيمة رسم بياني لـ `{var}` باستخدام {_1}
@@ -7434,7 +7434,7 @@ swatch	[Registration]	[تسجيل]
 @msg	each font must be {{name, parts}}	يجب أن يكون كل خط على الصيغة {{name, parts}}
 @msg	each font needs a name	يجب أن يكون لكل خط اسم
 @msg	each format is an object {{format, scale?, suffix?}}	يجب أن يكون كل تنسيق كائناً على الصيغة {{format, scale?, suffix?}}
-@msg	each item needs an id	يحتاج كل عنصر إلى... id
+@msg	each item needs an id	يحتاج كل عنصر إلى معرّف id
 @msg	each light must be an object	يجب أن يكون كل ضوء عبارة عن كائن
 @msg	each match needs `kind`	يتطلب كل تطابق وجود `kind`
 @msg	each match needs a `name`	يتطلب كل تطابق وجود `name`
@@ -7630,7 +7630,7 @@ swatch	[Registration]	[تسجيل]
 @msg	give exactly one of `path` and `source`	اختر واحداً فقط من: `path`، أو `source`
 @msg	give exactly one of `path`, `data` and `dataBase64`	اختر واحداً فقط من: `path`، أو `data`، أو `dataBase64`
 @msg	give exactly one of `through` and `toward`	اختر واحداً فقط من: `through`، أو `toward`
-@msg	give fill, stroke, opacity and/or blend	حدد التعبئة، أو الحد، أو العتامة، و/أو نمط المزج
+@msg	give fill, stroke, opacity and/or blend	حدد التعبئة، أو الحد، أو العتامة، و/أو نمط الدمج
 @msg	give fonts: [{{name, parts}}…]	حدد الخطوط: [{{name, parts}}…]
 @msg	give formats or a preset, not both	حدد التنسيقات أو قالباً جاهزاً - لا يمكن تحديد كليهما معاً
 @msg	give horizontal or vertical	حدد الاتجاه: أفقي أو عمودي
@@ -7645,7 +7645,7 @@ swatch	[Registration]	[تسجيل]
 @msg	give one of path, data or dataBase64	اختر واحداً من: المسار، أو البيانات، أو dataBase64
 @msg	give only one of `index`, `indices` and `t`	حدد واحداً فقط من: `index`، أو `indices`، أو `t`
 @msg	give only one of onto, above, below, icon and a column place	حدد خياراً واحداً فقط من: onto (على)، أو above (فوق)، أو below (تحت)، أو icon (أيقونة)، أو موضع عمودي
-@msg	give opacity or blend	حدد درجة التعتيم أو نمط المزج
+@msg	give opacity or blend	حدد درجة العتامة أو نمط الدمج
 @msg	give origin: [x, y], or reset: true	حدد نقطة الأصل: [x, y]، أو اضبط الخيار reset على true
 @msg	give overprintFill, overprintStroke, showCenter, imageMap, url or note	حدد أحد الخيارات التالية: overprintFill، أو overprintStroke، أو showCenter، أو imageMap، أو url، أو note
 @msg	give path (a file) or folder	حدد المسار (ملف) أو المجلد
@@ -7683,7 +7683,7 @@ swatch	[Registration]	[تسجيل]
 @msg	handle must be in or out	يجب أن تكون قيمة handle إما in (داخل) أو out (خارج)
 @msg	handler at {_1} expects {_2} values but its range starts with {d}	يتوقع المعالج عند {_1} قيماً من النوع {_2}، لكن نطاقه يبدأ بـ {d}
 @msg	handler depth too large	عمق المعالج كبير جداً
-@msg	handler range {_1}..{_2} out of range	نطاق المعالج {_1}..{_2} خارج الحدود نطاق
+@msg	handler range {_1}..{_2} out of range	نطاق المعالج {_1}..{_2} خارج النطاق
 @msg	handles[{i}] must be an object	يجب أن يكون handles[{i}] كائناً
 @msg	handles[{i}]: `which` must be "in" or "out"	handles[{i}]: يجب أن تكون قيمة `which` إما "in" أو "out"
 @msg	handles[{i}]: missing anchor	handles[{i}]: العقدة مفقودة
@@ -8324,7 +8324,7 @@ swatch	[Registration]	[تسجيل]
 @msg	no symbol named `{n}`	لا يوجد رمز يحمل الاسم `{n}`
 @msg	no symbol set selected	لم يتم تحديد أي مجموعة رموز
 @msg	no tab stop to delete	لا توجد نقطة توقف جدولة للحذف
-@msg	no tab stop to repeat	لا توجد نقطة توقف جدولة لـ... تكرار
+@msg	no tab stop to repeat	لا توجد علامة جدولة لتكرارها
 @msg	no target has that fill or stroke to take the opacity	لا يوجد عنصر مستهدف يمتلك تعبئة أو حدًا يمكن تطبيق العتامة عليه
 @msg	no target object has an opacity mask: select one or give `id`	لا يوجد عنصر مستهدف يحتوي على قناع عتامة: يرجى تحديد عنصر أو توفير `id`
 @msg	no text	لا يوجد نص
@@ -8423,7 +8423,7 @@ swatch	[Registration]	[تسجيل]
 @msg	not an export presets file: {e}	ليس ملف قوالب التصدير الجاهزة: {e}
 @msg	not an image Kasheeda reads (see document.formats)	ليست صورة يمكن لبرنامج كشيدة قراءتها (راجع document.formats)
 @msg	not area type (text in a frame) outside perspective	لا يمكن التعامل مع "نص داخل إطار" خارج منظور معين
-@msg	not editing an opacity mask	لا يمكن تحرير قناع التعتيم
+@msg	not editing an opacity mask	لا يمكن تحرير قناع العتامة
 @msg	not in pattern editing mode	لست في وضع تحرير النمط
 @msg	not the SVG options	ليست خيارات SVG
 @msg	not type on a path outside perspective	لا يمكن التعامل مع "نص على مسار" خارج منظور معين
@@ -8444,7 +8444,7 @@ swatch	[Registration]	[تسجيل]
 @msg	nothing to mark: the selection has no bounds	لا يوجد شيء لوضع علامات عليه: العنصر المحدد ليس له حدود
 @msg	nothing to mark: the selection is too small for corner marks	لا يوجد شيء لوضع علامات عليه: العنصر المحدد صغير جداً لإضافة علامات الزوايا
 @msg	nothing to preview	لا يوجد شيء للمعاينة
-@msg	nothing to print	لا يوجد شيء لـ... مطبعة
+@msg	nothing to print	لا يوجد شيء للطباعة
 @msg	nothing to print: every artboard picked is blank	لا يوجد شيء للطباعة: كل مساحات العمل المختارة فارغة
 @msg	nothing to print: the document has no art that prints	لا يوجد شيء للطباعة: المستند لا يحتوي على عناصر قابلة للطباعة
 @msg	nothing to redo	لا يوجد شيء لإعادة تنفيذه
@@ -8826,7 +8826,7 @@ swatch	[Registration]	[تسجيل]
 @msg	select something to export (or turn off selectedOnly)	حدد عنصراً لتصديره (أو قم بـإلغاء تفعيل خيار "المحدد فقط" - selectedOnly)
 @msg	select text to redefine the style from	حدد نصاً لإعادة تعريف النمط بناءً عليه
 @msg	select the art and, on top of it, the mask object	حدد العمل الفني، وضع فوقه كائن القناع
-@msg	select the art for the design	حدد العمل الفني الخاص بـ... تصميم
+@msg	select the art for the design	حدد العمل الفني للتصميم
 @msg	select the art for the pattern tile	حدد العنصر الفني لاستخدامه في بلاطة النمط
 @msg	select the art to add first	حدد العنصر الفني المراد إضافته أولاً
 @msg	select the art to collect (or give its ids)	حدد العناصر الفنية المراد تجميعها (أو أدخل مُعرِّفاتها
@@ -8858,7 +8858,7 @@ swatch	[Registration]	[تسجيل]
 @msg	select type on a path or area type	حدد نصاً على مسار أو نصاً داخل مساحة
 @msg	selectTool needs a tool name, as a string	تتطلب الأداة selectTool اسم أداة، بصيغة نصية
 @msg	selected must be a PathPointSelection value	يجب أن تكون القيمة المختارة من نوع PathPointSelection
-@msg	selected objects must be in a layer or group without live structural roles	يجب أن تكون الكائنات المختارة موجودة ضمن... طبقة أو مجموعة لا تؤدي أدواراً هيكلية فعالة
+@msg	selected objects must be in a layer or group without live structural roles	يجب أن تكون الكائنات المختارة ضمن طبقة أو مجموعة لا تؤدي أدواراً هيكلية فعالة
 @msg	selection `{m}`: one or each	selection `{m}`: عنصر واحد أو كل عنصر
 @msg	selection has no bounds	selection ليس له حدود
 @msg	selection: give an item of this list, its index or null	selection: يجب تقديم عنصر من هذه القائمة، أو فهرسه، أو قيمة فارغة
@@ -8919,7 +8919,7 @@ swatch	[Registration]	[تسجيل]
 @msg	step {step} of “{action}” runs the unknown command `{command}`	الخطوة {step} من "{action}" تُشغّل الأمر غير المعروف `{command}`
 @msg	steps must be 1..1000	يجب أن تتراوح قيمة الخطوات بين 1 و1000
 @msg	steps must be 1..{MAX_STEPS}	يجب أن تتراوح قيمة الخطوات بين 1 و{MAX_STEPS}
-@msg	stop editing the opacity mask first	يجب إنهاء تحرير قناع التعتيم أولاً
+@msg	stop editing the opacity mask first	يجب إنهاء تحرير قناع العتامة أولاً
 @msg	stop {i} needs `offset`	يتطلب التوقف {i} وجود `offset`
 @msg	stop {i} needs a valid `color`	يتطلب التوقف {i} وجود قيمة صالحة لـ `color`
 @msg	stop {i}: `plates` must be four numbers from 0 to 1 (C, M, Y, K)	التوقف {i}: يجب أن تكون `plates` عبارة عن أربعة أرقام تتراوح بين 0 و1 (تمثل قيم C، M، Y، K)
@@ -9101,7 +9101,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the buffer's length must be a multiple of {size}	يجب أن يكون طول المخزن المؤقت مضاعفاً للرقم {size}
 @msg	the built version is empty	النسخة المُنشأة فارغة
 @msg	the built version was already selected	النسخة المُنشأة محددة بالفعل
-@msg	the byte offset is past the end of the buffer	إزاحة البايت تتجاوز نهاية... مخزن مؤقت
+@msg	the byte offset is past the end of the buffer	إزاحة البايت تتجاوز نهاية المخزن المؤقت
 @msg	the byte offset of a {_1} must be a multiple of {size}	يجب أن يكون إزاحة البايت من النوع {_1} مضاعفاً للقيمة {size}
 @msg	the character at byte {start} is not drawn: it falls before its path's start	لم يتم رسم المحرف الموجود عند البايت {start}: لأنه يقع قبل نقطة بداية مساره
 @msg	the character's size can't be measured	تعذّر قياس حجم المحرف
@@ -9175,7 +9175,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the document has no symbols	لا يحتوي المستند على أي رموز
 @msg	the document has no symbols to save	لا يحتوي المستند على رموز لحفظها
 @msg	the document has no tag ids left	لم تتبقَ أي معرفات وسوم في المستند
-@msg	the document has unsaved changes and no file to save them to: save it with saveAs first, or close with SaveOptions.DONOTSAVECHANGES	يحتوي المستند على تغييرات غير محفوظة ولا يوجد ملف لحفظها فيه: احفظ المستند أولاً باستخدام الأمر saveAs، أو أغلقه باستخدام... SaveOptions.DONOTSAVECHANGES
+@msg	the document has unsaved changes and no file to save them to: save it with saveAs first, or close with SaveOptions.DONOTSAVECHANGES	يحتوي المستند على تغييرات غير محفوظة ولا يوجد ملف لحفظها فيه: احفظ المستند أولاً باستخدام الأمر saveAs، أو أغلقه باستخدام SaveOptions.DONOTSAVECHANGES
 @msg	the document has unsaved changes: save them first, or close with SaveOptions.SAVECHANGES or SaveOptions.DONOTSAVECHANGES	يحتوي المستند على تغييرات لم تُحفظ: احفظها أولاً، أو أغلق المستند باستخدام الخيار SaveOptions.SAVECHANGES أو SaveOptions.DONOTSAVECHANGES
 @msg	the document has {count} slices, more than the {MAX_SLICES} a PSD file holds	يحتوي المستند على {count} من الأجزاء، وهو عدد يتجاوز الحد الأقصى {MAX_SLICES} الذي يمكن لملف PSD استيعابه
 @msg	the document information the plug-in asks for is too large to hand over: at most {MAX_CONTEXT_ITEMS} artboards, layers and swatches in {MAX_CONTEXT_BYTES} bytes	معلومات المستند المطلوبة بواسطة المكون الإضافي كبيرة جداً بحيث لا يمكن نقلها: الحد الأقصى هو {MAX_CONTEXT_ITEMS} من مساحات العمل والطبقات وعينات الألوان، ضمن حجم إجمالي قدره {MAX_CONTEXT_BYTES} بايت
@@ -9334,7 +9334,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the module has more than one `{MANIFEST_SECTION}` custom section	تحتوي الوحدة البرمجية على أكثر من قسم مخصص واحد من النوع `{MANIFEST_SECTION}`
 @msg	the module imports `env.{name}` with another type than the host's: it is {signature}	تستورد الوحدة البرمجية `env.{name}` بنوع يختلف عن النوع الذي يوفره المضيف؛ النوع الحالي هو {signature}
 @msg	the module imports `env.{name}`, which a plug-in may use only at plug-in API level {PROGRESS_API} (`api` {PROGRESS_API}) and with the permission `{permission}`	تستورد الوحدة البرمجية `env.{name}`، وهو عنصر لا يمكن للمكون الإضافي استخدامه إلا عند مستوى واجهة برمجة تطبيقات المكون الإضافي {PROGRESS_API} (`api` {PROGRESS_API}) وبوجود الصلاحية `{permission}`
-@msg	the module imports `{from}.{name}`, which the host doesn't offer: a plug-in may import only the `env.vc_*` functions that docs/plugins.md lists (plug-in API level 2), and no WASI, files or network	تستورد الوحدة البرمجية `{from}.{name}`، وهو عنصر لا يوفره المضيف؛ لا يُسمح للمكون الإضافي باستيراد سوى الدوال `env.vc_*` التي... docs/plugins.md (مستوى واجهة برمجة تطبيقات المكونات الإضافية 2)، ولا يدعم WASI أو الملفات أو الشبكة
+@msg	the module imports `{from}.{name}`, which the host doesn't offer: a plug-in may import only the `env.vc_*` functions that docs/plugins.md lists (plug-in API level 2), and no WASI, files or network	تستورد الوحدة البرمجية `{from}.{name}`، وهو عنصر لا يوفره المضيف؛ لا يُسمح للمكون الإضافي باستيراد سوى الدوال `env.vc_*` التي تسردها docs/plugins.md (مستوى واجهة برمجة تطبيقات المكونات الإضافية 2)، ولا يدعم WASI أو الملفات أو الشبكة
 @msg	the module lists `events`, so it must export `vc_event` with the type (param i32 i32) (result i32)	يسرد الوحدة البرمجية `events`، لذا يجب أن تُصدِّر `vc_event` بالنمط
 @msg	the module must export `{name}` with the type {signature}	يجب أن تُصدِّر الوحدة البرمجية `{name}` بالنمط {signature}
 @msg	the module must export its linear memory as `memory`	يجب أن تُصدِّر الوحدة البرمجية ذاكرتها الخطية باسم `memory`
@@ -9544,7 +9544,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the tracing has no recorded options	لا توجد خيارات مسجلة لعملية التتبع
 @msg	the tracing's options are damaged	خيارات التتبع تالفة
 @msg	the trailer has no size	الجزء الختامي ليس له حجم
-@msg	the transformation has a value too large for a number	تحتوي عملية التحويل على قيمة كبيرة جداً بالنسبة لـ..
+@msg	the transformation has a value too large for a number	تحتوي عملية التحويل على قيمة أكبر من أن يمثلها رقم
 @msg	the transformation is singular and would flatten the object	التحويل أحادي وسيؤدي إلى تسطيح الكائن
 @msg	the transformation would take the object past the canvas	سيؤدي التحويل إلى نقل الكائن خارج حدود لوحة الرسم
 @msg	the two frames are already in one story: the link would make a loop or reorder it	الإطاران موجودان بالفعل ضمن تسلسل واحد؛ لذا فإن إنشاء الرابط سيؤدي إلى تكوين حلقة أو تغيير ترتيب التسلسل
@@ -9625,7 +9625,7 @@ swatch	[Registration]	[تسجيل]
 @msg	this build doesn't read display profiles	هذا الإصدار لا يدعم قراءة ملفات تعريف العرض
 @msg	this built-in cannot be subclassed	لا يمكن إنشاء فئة فرعية من هذا العنصر المدمج
 @msg	this export dialog is no longer open	نافذة التصدير هذه لم تعد مفتوحة
-@msg	this file was saved without PDF compatibility, and its editing data can't be read ({why})	حُفظ هذا الملف دون توافق مع صيغة PDF، و... لا يمكن قراءة بيانات التحرير ({why})
+@msg	this file was saved without PDF compatibility, and its editing data can't be read ({why})	حُفظ هذا الملف دون توافق مع صيغة PDF، ولا يمكن قراءة بيانات التحرير ({why})
 @msg	this format holds one artboard: export several as PDF or with document.exportForScreens	يحتوي هذا التنسيق على مساحة عمل واحدة فقط؛ لتصدير عدة مساحات عمل، استخدم خيار التصدير بصيغة PDF أو الدالة document.exportForScreens
 @msg	this function's script run has ended	انتهى تنفيذ البرنامج النصي لهذه الدالة
 @msg	this host takes no effects here	لا يعمل هذا المضيف في هذا السياق
@@ -9667,7 +9667,7 @@ swatch	[Registration]	[تسجيل]
 @msg	through applies to scope "connected"	ينطبق الخيار "through" على النطاق "connected"
 @msg	through must be an array of at most 4096 edge ids	يجب أن يكون "through" عبارة عن مصفوفة تحتوي على 4096 معرفاً للحواف (edge ​​ids) كحد أقصى
 @msg	through: {id} is not an edge of {g}, or is given twice	في "through": العنصر {id} ليس حافة من حواف {g}، أو أنه مذكور مرتين
-@msg	thumbnail: no page {v} (the {what} has {count})	الصورة المصغرة: لا توجد صفحة تحمل الرقم {v} (يحتوي {what} على...) {count})
+@msg	thumbnail: no page {v} (the {what} has {count})	الصورة المصغرة: لا توجد صفحة تحمل الرقم {v} (يحتوي {what} على {count})
 @msg	tileRange of {what}: {e}	نطاق التبليط لـ {what}: {e}
 @msg	tiling	التبليط
 @msg	time budget	ميزانية الوقت
@@ -9941,7 +9941,7 @@ swatch	[Registration]	[تسجيل]
 @msg	width out of range	العرض خارج النطاق المسموح به
 @msg	width/height must be > 0	يجب أن تكون قيمة العرض/الارتفاع أكبر من 0
 @msg	with New Art Has Basic Appearance off, new art takes the selected object's appearance: deselect it or turn the option on	عند إيقاف خيار "العناصر الفنية الجديدة تأخذ المظهر الأساسي"، ستكتسب العناصر الجديدة مظهر الكائن المحدد؛ لذا قم بـإلغاء التحديد أو تفعيل هذا الخيار
-@msg	with no hem and no grommets there is nothing to mark	في حال عدم وجود حواف مطوية أو حلقات تثبيت، فلا يوجد ما يمكن..
+@msg	with no hem and no grommets there is nothing to mark	في حال عدم وجود حواف مطوية أو حلقات تثبيت، فلا يوجد ما يمكن تعليمه
 @msg	wordGap and lineGap need area type in the selection	يتطلب كل من wordGap وlineGap تحديد نوع المساحة ضمن الاختيار
 @msg	words of {_1} overlap at byte {a}	تتداخل الكلمات في {_1} عند البايت {a}
 @msg	x and y must be finite	يجب أن تكون قيم x وy محدودة
@@ -10271,7 +10271,7 @@ swatch	[Registration]	[تسجيل]
 @msg	{what} would print more than {MAX_COPIES_PER_SHEET} copies on a sheet: scale it up	{what} سيؤدي إلى طباعة أكثر من {MAX_COPIES_PER_SHEET} نسخة على الورقة الواحدة: يرجى زيادة المقياس
 @msg	{what} would print on more than {MAX_TILES} tiles: scale it down	{what} سيؤدي إلى الطباعة على أكثر من {MAX_TILES} من الأجزاء: يرجى تقليل المقياس
 @msg	{what} {i} out of range	{what} {i} خارج النطاق المسموح به
-@msg	{what}.next was called on a value that is not an {what}	{what}.next تم استدعاؤها على قيمة ليست... {what}
+@msg	{what}.next was called on a value that is not an {what}	{what}.next تم استدعاؤها على قيمة ليست {what}
 @msg	{what}: an invalid UnitValue cannot be converted or calculated with	{what}: قيمة وحدة غير صالحة؛ لا يمكن تحويلها أو استخدامها في العمليات الحسابية
 @msg	{what}: the XMP data is too large	{what}: بيانات XMP كبيرة جداً
 @msg	{what}: the XMP packet is not well-formed XMP	{what}: حزمة XMP غير مصاغة بشكل صحيح
