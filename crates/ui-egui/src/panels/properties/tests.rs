@@ -2172,9 +2172,34 @@ fn canceled_property_corner_kind_keeps_the_selected_anchors_and_undo() {
     assert!(panel.app().session.active().unwrap().doc == original);
 }
 
-/// TEMPORARY (17 December 2026): how many egui passes a selection change takes in the window, by configuration, to
-/// find what asks for the second one. The window test puts it in its failure message. Remove once the cause is fixed.
+/// TEMPORARY (17 December 2026): what asks for the second pass a selection change takes with the Layers panel open.
+/// Craft's layout memory logs each rerun request under `craft_ui::rerun`, so the diagnostic installs a logger for that
+/// target, changes the selection once, and reports the table of configurations plus the lines the frame logged.
+/// Remove with the fix.
+struct RerunLog;
+
+static RERUN_LINES: std::sync::Mutex<Vec<(String, String, String)>> = std::sync::Mutex::new(Vec::new());
+static RERUN_LOGGER: RerunLog = RerunLog;
+
+impl log::Log for RerunLog {
+    fn enabled(&self, _: &log::Metadata<'_>) -> bool {
+        true
+    }
+    fn log(&self, record: &log::Record<'_>) {
+        if !record.target().starts_with("craft_ui") {
+            return;
+        }
+        let thread = format!("{:?}", std::thread::current().id());
+        if let Ok(mut lines) = RERUN_LINES.lock() {
+            lines.push((thread, record.target().to_string(), record.args().to_string()));
+        }
+    }
+    fn flush(&self) {}
+}
+
 fn pass_diagnostic() -> String {
+    let _ = log::set_logger(&RERUN_LOGGER);
+    log::set_max_level(log::LevelFilter::Debug);
     fn counts(setup: fn(&mut VectorcraftApp)) -> Vec<u64> {
         let mut app = new_app();
         let (a, b) = (rect(&mut app, 20.0, 20.0, 40.0, 40.0), rect(&mut app, 120.0, 20.0, 60.0, 30.0));
@@ -2198,6 +2223,10 @@ fn pass_diagnostic() -> String {
         for _ in 0..4 {
             passes(&mut app);
         }
+        let thread = format!("{:?}", std::thread::current().id());
+        if let Ok(mut lines) = RERUN_LINES.lock() {
+            lines.retain(|(t, _, _)| *t != thread);
+        }
         let mut out = vec![passes(&mut app)];
         for ids in [json!([a, b]), json!([b]), json!([a, b])] {
             app.run("select.set", json!({ "ids": ids })).unwrap();
@@ -2217,9 +2246,28 @@ fn pass_diagnostic() -> String {
             app.run("window.panel", json!({"panel": "properties"})).unwrap();
         }),
     ];
-    let table: Vec<String> = setups.iter().map(|(label, setup)| {
-        let c = counts(*setup);
-        format!("{label}: settled {} then {c:?}", c[0])
-    }).collect();
-    format!("\npass diagnostic (settled, select two, select one, select two):\n{}", table.join("\n"))
+    let table: Vec<String> = setups
+        .iter()
+        .map(|(label, setup)| {
+            let c = counts(*setup);
+            format!("{label}: settled {} then {c:?}", c[0])
+        })
+        .collect();
+    let thread = format!("{:?}", std::thread::current().id());
+    let logged: Vec<String> = RERUN_LINES
+        .lock()
+        .map(|lines| {
+            lines
+                .iter()
+                .filter(|(t, _, _)| *t == thread)
+                .map(|(_, target, message)| format!("{target}: {message}"))
+                .collect()
+        })
+        .unwrap_or_default();
+    format!(
+        "\npass diagnostic (settled, select two, select one, select two):\n{}\nrerun log of the last configuration, Properties closed ({} lines):\n{}",
+        table.join("\n"),
+        logged.len(),
+        logged.iter().rev().take(12).cloned().collect::<Vec<_>>().join("\n")
+    )
 }
