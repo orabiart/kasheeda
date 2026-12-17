@@ -49,7 +49,7 @@
 	Text	نص
 	Font	الخط
 	Align	محاذاة
-	Group	تجميع
+	Group	جمّع
 	Ungroup	فك التجميع
 	Export	تصدير
 	Export…	تصدير…
@@ -1593,7 +1593,7 @@
 	Select one character with the Type tool first.	حدد محرفًا واحدًا بأداة النص أولًا.
 	Stylistic Alternates	البدائل الأسلوبية
 	Swash	زخارف
-	The selected character's font is not available.	خط المحرف المحدد غير متاح.
+	The selected character's font is not available.	خط الحرف المحدد غير متاح.
 	Use the Selected Text's Font	استخدم خط النص المحدد
 	at the end of a word	في آخر الكلمة
 	at the start of a word	في أول الكلمة
@@ -2017,7 +2017,7 @@
 	The drawing was reverted while its file dialog was open	أُعيد الرسم إلى نسخته السابقة بينما كان حوار ملفه مفتوحًا
 	  — missing	  — مفقود
 	  — substituted by {style}	  — مستبدل بـ{style}
-	  — {n} characters from another font	  — {n} محرفًا من خط آخر
+	  — {n} characters from another font	  — {n} حرفًا من خط آخر
 	Change	تغيير
 	Change All	غيّر الكل
 	Find Font	ابحث عن خط
@@ -2895,7 +2895,7 @@
 	Scale Lineweights	حجّم أوزان الخطوط
 	True colour needs version 2004 or later: the nearest of 256 colours is written.	اللون الحقيقي يحتاج الإصدار 2004 أو أحدث: يُكتب أقرب لون من 256 لونًا.
 	Type becomes outlines, and strokes a CAD line can't draw become filled shapes.	النص يصبح مسارات، والحدود التي لا يستطيع خط CAD رسمها تصبح أشكالًا ممتلئة.
-	Type stays text, and every stroke is a line with its lineweight and dashes.	النص يبقى نصًا، وكل حد خط بسماكته وشرطاته.
+	Type stays text, and every stroke is a line with its lineweight and dashes.	النص يبقى نصًا، وكل حد يُرسم خطًا بسماكته وشرطاته.
 	Unit	الوحدة
 	Ellipses	علامات الحذف
 	En, Em Dashes	الشرطات القصيرة والطويلة
@@ -3330,7 +3330,7 @@
 	PDF Presets	قوالب PDF الجاهزة
 	1 {unit} on the artboard stands for {real} {unit} in the scene.	{unit} واحد على مساحة العمل يمثل {real} {unit} في المشهد.
 	Define Grid can only change the document where it was opened.	«تعريف الشبكة» يغيّر فقط المستند الذي فُتح فيه.
-	Anchor Point of Perspective Artwork	نقطة إرساء العمل الفني المنظوري
+	Anchor Point of Perspective Artwork	عقدة العمل الفني المنظوري
 	Automatic Plane Positioning	وضع المستوى تلقائيًا
 	Intersection of Gridlines	تقاطع خطوط الشبكة
 	Perspective Grid Options	خيارات الشبكة المنظورية
@@ -3968,7 +3968,7 @@ anchor	Points:	النقاط:
 	Blob Brush	فرشاة الكتلة
 	Blob Brush Tool	أداة فرشاة الكتلة
 	Break Text	افصل النص
-	Break Thread	افصل الخيط
+	Break Thread	افصل التسلسل
 	Brightness/Contrast…	السطوع/التباين…
 	Bristle Brushes	فُرَش شعيرات
 	Brush Art	رسم الفرشاة
@@ -5408,7 +5408,7 @@ swatch	[Registration]	[تسجيل]
 @msg	3D effects require one to ten lights	تتطلب التأثيرات ثلاثية الأبعاد ما بين مصدر ضوء واحد وعشرة مصادر ضوئية
 @msg	<{_1}> isn't an element of an SVG filter	العنصر <{_1}> ليس جزءًا من مرشح في صيغة SVG
 @msg	A 3D effect on a group or layer goes on the group itself, not on its fill or stroke	عند تطبيق تأثير ثلاثي الأبعاد على مجموعة أو طبقة، فإنه يُطبق على المجموعة ككل، وليس على تعبئتها أو حدها
-@msg	A dimension's arrowhead is a built-in stroke arrowhead	رأس السهم الخاص بالبُعد هو رأس سهم مُدمج ضمن حدود الخط
+@msg	A dimension's arrowhead is a built-in stroke arrowhead	رأس السهم الخاص بالبُعد هو رأس سهم مُدمج في الحد
 @msg	A graphic draws at most {MAX_PIECES} fills and strokes: simplify the symbol's art	يحتوي الرسم على عدد يتجاوز {MAX_PIECES} من عناصر التعبئة والحدود؛ بسّط مكونات الرمز
 @msg	A graphic's art holds too many objects: simplify the symbol's art	يحتوي الرسم على عدد كبير جدًا من الكائنات؛ بسّط مكونات الرمز
 @msg	A graphic's art may be nested at most {MAX_LEVELS} levels deep: simplify the symbol's art	يجب ألا يتجاوز عمق تداخل العناصر في الرسم {MAX_LEVELS} مستوى؛ بسّط مكونات الرمز
@@ -5639,7 +5639,7 @@ swatch	[Registration]	[تسجيل]
 @msg	One path lies inside the other, so they have no internal tangents	يقع أحد المسارين داخل الآخر، لذا لا يوجد بينهما مماسات داخلية
 @msg	Only Image Trace can make a tracing	لا يمكن إنشاء تتبع إلا باستخدام ميزة "التتبع"
 @msg	Only linear dimensions are horizontal or vertical	الأبعاد الخطية فقط هي التي تكون أفقية أو رأسية
-@msg	Only the fill, stroke, opacity and blend of a path, compound path or type selected in a symbol instance can change	لا يمكن تغيير سوى خصائص التعبئة أو الحد أو العتامة أو المزج للمسارات أو المسارات المركبة أو النصوص المحددة داخل نسخة من رمز
+@msg	Only the fill, stroke, opacity and blend of a path, compound path or type selected in a symbol instance can change	لا يمكن تغيير سوى خصائص التعبئة أو الحد أو العتامة أو الدمج للمسارات أو المسارات المركبة أو النصوص المحددة داخل نسخة من رمز
 @msg	Only the person at the keyboard can allow a script's file access	لا يمكن السماح للنص البرمجي بالوصول إلى الملفات إلا من خلال الشخص الموجود أمام لوحة المفاتيح
 @msg	Only the person at the keyboard can approve installing a plug-in	لا يمكن الموافقة على تثبيت إضافة إلا من خلال الشخص الموجود أمام لوحة المفاتيح
 @msg	Only the person at the keyboard can print a script's print jobs	لا يمكن تنفيذ مهام الطباعة الخاصة بنص برمجي إلا من خلال الشخص الموجود أمام لوحة المفاتيح
@@ -6105,7 +6105,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`from.byte` is past the end of {id}'s text	`from.byte` يتجاوز نهاية نص {id}
 @msg	`from.byte` must be a whole number	يجب أن تكون قيمة `from.byte` عدداً صحيحاً
 @msg	`from.id` must be a type object's id	يجب أن تكون قيمة `from.id` مُعرِّفاً لكائن من نوع "type object"
-@msg	`from.id` {id} is not a type object	`from.id` العنصر {id} ليس كائناً من نوع "type object"
+@msg	`from.id` {id} is not a type object	`from.id` الكائن {id} ليس كائنًا من نوع "type object"
 @msg	`from.id` {id} is not one of the type objects checked	`from.id` العنصر {id} ليس واحداً من كائنات "type object" التي تم فحصها
 @msg	`from` and `to` must differ	`from` و `to` يجب أن يكونا مختلفين
 @msg	`from` has an empty frame	`from` يحتوي على إطار فارغ
@@ -6332,7 +6332,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`saved` must be true or false	يجب أن تكون قيمة `saved` قيمة منطقية (true أو false)
 @msg	`scale` must be a number from 0.001 to 1000	يجب أن تكون قيمة `scale` رقماً يتراوح بين 0.001 و 1000
 @msg	`scale` must be a number in (0, 100]	يجب أن تكون قيمة `scale` رقماً ضمن النطاق (0, 100]
-@msg	`scheme` must be color, tint or gray	يجب أن تكون قيمة `scheme` لوناً أو تدرجاً لونياً أو رمادي
+@msg	`scheme` must be color, tint or gray	يجب أن تكون قيمة `scheme` لونًا أو تظليلًا أو رماديًّا
 @msg	`scope.{key}` must be a non-empty array	يجب أن تكون قيمة `scope.{key}` مصفوفة غير فارغة
 @msg	`scope` must be "document", {{artboards: [index, …]}} or {{layers: [id, …]}}	يجب أن تكون قيمة `scope` "document" أو {{artboards: [index, …]}} أو {{layers: [id, …]}}
 @msg	`scope` must be "selection" or "document", not {other}	يجب أن تكون قيمة `scope` "selection" أو "document"، وليس {other}
@@ -6413,7 +6413,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`textureImage` must be a texture as effect.list gives it	يجب أن تكون قيمة `textureImage` ملمساً كما هو محدد في effect.list
 @msg	`threshold` must be a number from 0 to 1	يجب أن تكون قيمة `threshold` رقماً يتراوح بين 0 و1
 @msg	`tint` applies to global and spot colours	`tint` ينطبق على الألوان العامة والألوان الموضعية
-@msg	`tint` goes with a global or spot `swatch`	`tint` يرتبط بلون عام أو موضعي `swatch`
+@msg	`tint` goes with a global or spot `swatch`	`tint` يرتبط بعينة `swatch` عامة أو موضعية
 @msg	`tint` must be a number (%)	يجب أن تكون قيمة `tint` رقماً (نسبة مئوية %)
 @msg	`tint` needs a global or spot colour	`tint` يتطلب لوناً عاماً أو موضعياً
 @msg	`to` is already threaded	`to` مرتبط بالفعل ضمن سلسلة
@@ -6664,7 +6664,7 @@ swatch	[Registration]	[تسجيل]
 @msg	`{name}` is a file of its own, which can only be found next to the DCS file's path	`{name}` هو ملف مستقل، لا يمكن العثور عليه إلا بجوار مسار ملف DCS
 @msg	`{name}` is a process colour: tints apply to global and spot colours	`{name}` هو لون رباعي: تنطبق التظليلات على الألوان العامة والخاصة
 @msg	`{name}` is a static symbol: set its Symbol Type to Dynamic first	`{name}` هو رمز ثابت: يجب تغيير نوع الرمز إلى "ديناميكي" أولاً
-@msg	`{name}` is a tint of `{base}`: edit `{base}` (a tint swatch only takes a new name)	`{name}` هو تدرج لوني مشتق من `{base}`: عدّل `{base}` (عينة التدرج اللوني تقبل فقط تغيير الاسم)
+@msg	`{name}` is a tint of `{base}`: edit `{base}` (a tint swatch only takes a new name)	`{name}` هو تظليل مشتق من `{base}`: عدّل `{base}` (عينة التظليل تقبل فقط تغيير الاسم)
 @msg	`{name}` is a working space: choose another with edit.colorSettings first	`{name}` هو مساحة عمل: يجب اختيار مساحة أخرى عبر إعدادات الألوان أولاً
 @msg	`{name}` is built in and stays	`{name}` هو عنصر مدمج ولا يمكن تعديله
 @msg	`{name}` is no recovery entry name	`{name}` ليس اسماً صالحاً لإدخال الاستعادة
@@ -7302,7 +7302,7 @@ swatch	[Registration]	[تسجيل]
 @msg	choose at least one artboard	اختر مساحة عمل واحدة على الأقل
 @msg	choose at least one status	اختر حالة واحدة على الأقل
 @msg	choose the font files to add	اختر ملفات الخطوط المراد إضافتها
-@msg	choose the object to detach with its Select/Move widget	اختر العنصر المراد فصله باستخدام أداة التحديد/التحريك الخاصة به
+@msg	choose the object to detach with its Select/Move widget	اختر الكائن المراد فصله باستخدام أداة التحديد/التحريك الخاصة به
 @msg	clearingOverrides must be true or false	يجب أن تكون قيمة clearingOverrides إما true أو false
 @msg	clip must be true or false	يجب أن تكون قيمة clip إما true أو false
 @msg	clipboard is empty	الحافظة فارغة
@@ -7609,12 +7609,12 @@ swatch	[Registration]	[تسجيل]
 @msg	give a Variable or null	حدد متغيراً أو قيمة فارغة
 @msg	give a character's Unicode code point, as U+3001	حدد رمز Unicode الخاص بحرف معين، على سبيل المثال: U+3001
 @msg	give a fraction `t` from 0 to 1	حدد قيمة كسرية (`t`) تتراوح بين 0 و1
-@msg	give a mode or r/g/b, c/m/y/k, gray or tint adjustments	حدد وضعاً، أو قيم الألوان (r/g/b أو c/m/y/k)، أو درجة اللون الرمادي، أو تعديلات التلوين
+@msg	give a mode or r/g/b, c/m/y/k, gray or tint adjustments	حدد وضعًا، أو قيم الألوان (r/g/b أو c/m/y/k)، أو الرمادي، أو تعديلات التظليل
 @msg	give a name or an index	حدد اسماً أو فهرساً
 @msg	give a name, as a string	حدد اسماً (كسلسلة نصية)
 @msg	give a name, or paint the active proxy with a saved preset	حدد اسماً، أو طبّق قالباً جاهزاً محفوظاً على العنصر النشط
 @msg	give a name, or select a stroke with a saved profile	حدد اسماً، أو اختر نمطاً للحدود باستخدام ملف تعريف محفوظ
-@msg	give a pattern name or select an object painted with a pattern	حدد اسم نمط أو اختر عنصراً مطبّقاً عليه نمط معين
+@msg	give a pattern name or select an object painted with a pattern	حدد اسم نمط أو اختر كائنًا مطبّقاً عليه نمط معين
 @msg	give anchor or side, not both	حدد عقدة أو جانباً، وليس كلاهما
 @msg	give at least one of `name`, `kind`, `text`, `within`, `intersects`, `minWidth`, `maxWidth`, `minHeight`, `maxHeight`, `minThickness`, `maxThickness`, `minArea`, `maxArea`, `minAnchors`, `maxAnchors`	حدد واحداً على الأقل من العناصر التالية: `name`، `kind`، `text`، `within`، `intersects`، `minWidth`، `maxWidth`، `minHeight`، `maxHeight`، `minThickness`، `maxThickness`، `minArea`، `maxArea`، `minAnchors`، `maxAnchors`
 @msg	give at least one of clip, invert, disabled, linked	حدد واحداً على الأقل من الخيارات التالية: القص، العكس، التعطيل، أو الربط
@@ -8237,7 +8237,7 @@ swatch	[Registration]	[تسجيل]
 @msg	no saved PDF preset named `{name}`	لا يوجد قالب جاهز لملفات PDF محفوظ يحمل الاسم `{name}`
 @msg	no saved PDF preset named `{name}` (built-in presets are read-only: start a new one from them)	لا يوجد قالب جاهز لملفات PDF محفوظ يحمل الاسم `{name}` (القوالب الجاهزة المدمجة للقراءة فقط: أنشئ قالباً جديداً بناءً عليها)
 @msg	no saved export preset `{name}`	لا يوجد قالب جاهز للتصدير محفوظ يحمل الاسم `{name}`
-@msg	no saved export presets to export (name built-in ones in `names`)	لا توجد قوالب جاهزة للتصدير يمكن تصديرها (سمِّ الإعدادات المدمجة في `names`)
+@msg	no saved export presets to export (name built-in ones in `names`)	لا توجد قوالب جاهزة للتصدير يمكن تصديرها (سمِّ القوالب المدمجة في `names`)
 @msg	no saved gradient preset called {name}	لا يوجد قالب جاهز للتدرج اللوني محفوظ يحمل الاسم {name}
 @msg	no saved gradient presets	لا توجد قوالب جاهزة للتدرج اللوني محفوظة
 @msg	no saved preset called `{name}`	لا يوجد قالب جاهز محفوظ يحمل الاسم `{name}`
@@ -8246,7 +8246,7 @@ swatch	[Registration]	[تسجيل]
 @msg	no saved preset named `{n}`	لا يوجد قالب جاهز محفوظ يحمل الاسم `{n}`
 @msg	no saved presets	لا توجد قوالب جاهزة محفوظة
 @msg	no saved presets to export (name [Default] in `names` to export it)	لا توجد قوالب جاهزة محفوظة لتصديرها (سمِّ [Default] في `names` لتصديره)
-@msg	no saved presets to export (name built-in ones in `names`)	لا توجد قوالب جاهزة محفوظة لتصديرها (سمِّ الإعدادات المدمجة في `names`)
+@msg	no saved presets to export (name built-in ones in `names`)	لا توجد قوالب جاهزة محفوظة لتصديرها (سمِّ القوالب المدمجة في `names`)
 @msg	no saved print preset named `{name}`	لا يوجد قالب جاهز للطباعة محفوظ باسم `{name}`
 @msg	no saved print preset named `{name}` ({DEFAULT_PRESET} is protected: start a new one from it)	لا يوجد قالب جاهز للطباعة محفوظ باسم `{name}` (العنصر {DEFAULT_PRESET} محمي: أنشئ قالباً جديداً استناداً إليه)
 @msg	no saved profile called {name}	لا يوجد ملف تعريف محفوظ باسم {name}
@@ -8326,7 +8326,7 @@ swatch	[Registration]	[تسجيل]
 @msg	no tab stop to delete	لا توجد نقطة توقف جدولة للحذف
 @msg	no tab stop to repeat	لا توجد علامة جدولة لتكرارها
 @msg	no target has that fill or stroke to take the opacity	لا يوجد عنصر مستهدف يمتلك تعبئة أو حدًا يمكن تطبيق العتامة عليه
-@msg	no target object has an opacity mask: select one or give `id`	لا يوجد عنصر مستهدف يحتوي على قناع عتامة: حدد عنصر أو توفير `id`
+@msg	no target object has an opacity mask: select one or give `id`	لا يوجد كائن مستهدف يحتوي على قناع عتامة: حدد كائنًا أو توفير `id`
 @msg	no text	لا يوجد نص
 @msg	no text objects selected	لم يتم تحديد أي عناصر نصية
 @msg	no thread was left to load it	لم يتبقَّ أي مسار نصي (سلسلة نصية) لتحميل النص فيه
@@ -8490,7 +8490,7 @@ swatch	[Registration]	[تسجيل]
 @msg	object {_1}: with a depth of 0 the object has one face: map its graphics onto the front	الكائن {_1}: عند ضبط العمق على 0، يصبح للكائن وجه واحد فقط؛ عيّن الرسومات على الوجه الأمامي
 @msg	object {_1}: {_2}	الكائن {_1}: {_2}
 @msg	object {_1}: {e}	الكائن {_1}: {e}
-@msg	object {_1}: {name} at index {index} has no lighting presets; set its lights with effect.setParams	الكائن {_1}: العنصر {name} عند الفهرس {index} لا يحتوي على قوالب جاهزة للإضاءة. ضبط إضاءته باستخدام effect.setParams
+@msg	object {_1}: {name} at index {index} has no lighting presets; set its lights with effect.setParams	الكائن {_1}: الكائن {name} عند الفهرس {index} لا يحتوي على قوالب جاهزة للإضاءة. ضبط إضاءته باستخدام effect.setParams
 @msg	object {id} has anchors 0–{_1} for `corners`, not {past}	الكائن {id} يحتوي على عقد من 0 إلى {_1} مخصصة لـ `corners`، وليس لـ {past}
 @msg	object {id} has {n} anchors, so no anchor {past}	الكائن {id} يحتوي على عقد {n}، لذا لا توجد عقدة {past}
 @msg	object {id} is not a path	الكائن {id} ليس مساراً
@@ -8508,13 +8508,13 @@ swatch	[Registration]	[تسجيل]
 @msg	on must be true or false	يجب أن تكون القيمة إما صحيحة أو خاطئة
 @msg	one circle is inside the other	إحدى الدائرتين تقع داخل الأخرى
 @msg	one of {_1}	واحد من {_1}
-@msg	only a filter declares `inputs`	عنصر الفلتر فقط هو من يعرّف `inputs`
-@msg	only a filter declares `writes`	عنصر الفلتر فقط هو من يعرّف `writes`
-@msg	only a filter or a live effect declares `commands`	عنصر الفلتر أو التأثير المباشر فقط هو من يعرّف `commands`
-@msg	only a filter with the usual budget declares `commandAllowlist`	عنصر الفلتر ذو الميزانية المعتادة فقط هو من يعرّف `commandAllowlist`
+@msg	only a filter declares `inputs`	المرشح فقط هو من يعرّف `inputs`
+@msg	only a filter declares `writes`	المرشح فقط هو من يعرّف `writes`
+@msg	only a filter or a live effect declares `commands`	المرشح أو التأثير المباشر فقط هو من يعرّف `commands`
+@msg	only a filter with the usual budget declares `commandAllowlist`	المرشح ذو الميزانية المعتادة فقط هو من يعرّف `commandAllowlist`
 @msg	only an exporter or an importer declares `extensions`	عنصر التصدير أو الاستيراد فقط هو من يعرّف `extensions`
 @msg	only an importer declares `outputKinds`	لا يمكن التصريح بـ `outputKinds` إلا ​​من قِبل مستورد
-@msg	only an object of the Global Edit other than the one it started from can be left out	لا يمكن استبعاد أي عنصر من عملية "التحرير الشامل" إلا إذا كان مختلفاً عن العنصر الذي بدأت منه العملية
+@msg	only an object of the Global Edit other than the one it started from can be left out	لا يمكن استبعاد أي كائن من عملية "التحرير الشامل" إلا إذا كان مختلفاً عن العنصر الذي بدأت منه العملية
 @msg	only groups, layers, type and images have a Contents (Characters) row	المجموعات والطبقات والنصوص والصور فقط هي التي تحتوي على صف "المحتويات"
 @msg	only http, https and mailto URLs open in the browser, not “{url}”	روابط http و https و mailto فقط هي التي تُفتح في المتصفح، أما "{url}" فلا
 @msg	only interior mesh lines can be deleted	يمكن فقط حذف خطوط الشبكة الداخلية
@@ -8725,7 +8725,7 @@ swatch	[Registration]	[تسجيل]
 @msg	scale: give one percentage, or the same width and height, while scale.linked is on (linked: false scales them apart)	القياس: أدخل نسبة مئوية واحدة، أو حدد عرضاً وارتفاعاً متساويين، مع تفعيل خيار الربط (scale.linked = true)؛ (ضبط الخيار على false يسمح بتغيير الأبعاد بشكل مستقل)
 @msg	scale: width ({_1}%) and height ({_2}%) must be equal while scale.linked is on	يجب أن يتساوى العرض ({_1}%) والارتفاع ({_2}%) عند تفعيل خاصية الربط
 @msg	scaleX and scaleY must not be 0	لا يمكن أن تكون قيمتا scaleX وscaleY صفراً
-@msg	scheme tint needs a `swatch`: a global or spot color swatch	يتطلب تلوين النسق عنصراً من نوع `swatch`: أي نموذج لون عام أو لون خاص
+@msg	scheme tint needs a `swatch`: a global or spot color swatch	يتطلب تظليل النسق عينة `swatch`: أي عينة لون عامة أو خاصة
 @msg	scope applies to a click: leave out points	ينطبق النطاق على نقرة واحدة: لا يمكن تحديد نقاط فردية
 @msg	scope each and paths go together: paths lists entries of ids and path, in place of ids, path and folder	يجب استخدام النطاق "each" مع المسارات؛ حيث تُدرج المسارات معرفات ومسارات ملفات بدلاً من استخدام المعرفات والمسارات والمجلدات بشكل منفصل
 @msg	scope missingInFolder takes path: the folder of that file is searched for the other missing links	يتطلب النطاق "missingInFolder" تحديد مسار؛ حيث يتم البحث عن الروابط المفقودة الأخرى داخل المجلد المذكور
@@ -8761,7 +8761,7 @@ swatch	[Registration]	[تسجيل]
 @msg	select a path that is neither locked nor hidden: text, images and symbol instances can't have a fold line role	حدد مساراً غير مقفل وغير مخفٍ؛ مع ملاحظة أن النصوص والصور ونسخ الرموز لا يمكن تعيين دور "خط طي" لها
 @msg	select a path, a compound path or an embedded image	حدد مساراً، أو مساراً مركباً، أو صورة مضمنة
 @msg	select a repeat	حدد عنصراً مكرراً
-@msg	select a stroke with a variable width	حدد خطاً ذا عرض متغير
+@msg	select a stroke with a variable width	حدد حدًا بعرض متغير
 @msg	select a symbol instance	حدد نسخة من رمز
 @msg	select a text object	حدد كائناً نصياً
 @msg	select an Image Trace object	حدد كائناً ناتجاً عن التتبع
@@ -9217,7 +9217,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the file is larger than {_1} MB	حجم الملف أكبر من {_1} ميجابايت
 @msg	the file is larger than {_1} MiB	حجم الملف أكبر من {_1} ميبي بايت
 @msg	the file is no longer in the plug-in store	لم يعد الملف موجوداً في متجر الإضافات
-@msg	the file is not an XMP metadata template	الملف ليس نموذجاً لبيانات وصفية بتنسيق XMP
+@msg	the file is not an XMP metadata template	الملف ليس قالب بيانات وصفية بتنسيق XMP
 @msg	the file is too large	حجم الملف كبير جداً
 @msg	the file is version {n}, made by a newer Kasheeda	الملف من الإصدار {n}، وقد أُنشئ بواسطة إصدار أحدث من برنامج كشيدة
 @msg	the file isn't valid SVG: {e}	الملف ليس ملف SVG صالحاً: {e}
@@ -9239,7 +9239,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the function's prototype is not an object	نموذج الدالة ليس كائناً
 @msg	the generator is already running	المولد قيد التشغيل بالفعل
 @msg	the generator returned no objects	لم يُرجع المولد أي كائنات
-@msg	the generator's art is larger than the {MAX_ART_BYTES} bytes a generated art object keeps	عنصر المولد أكبر من الحد المسموح به ({MAX_ART_BYTES} بايت) الذي يمكن لكائن المولد الاحتفاظ به
+@msg	the generator's art is larger than the {MAX_ART_BYTES} bytes a generated art object keeps	العمل الفني للمولد أكبر من الحد المسموح به ({MAX_ART_BYTES} بايت) الذي يمكن لكائن المولد الاحتفاظ به
 @msg	the graphic can't be read: {e}	تعذّرت قراءة الرسم: {e}
 @msg	the graphic is empty	الرسم فارغ
 @msg	the graphic style target is missing	هدف نمط الرسم مفقود
@@ -9538,8 +9538,8 @@ swatch	[Registration]	[تسجيل]
 @msg	the tool name is too long	اسم الأداة طويل جداً
 @msg	the toolbar `{_1}` has no button for `{id}`	شريط الأدوات `{_1}` لا يحتوي على زر للعنصر `{id}`
 @msg	the toolbar `{toolbar}` is in another workspace	شريط الأدوات `{toolbar}` موجود في بيئة عمل أخرى
-@msg	the top object must be a path	يجب أن يكون العنصر العلوي مساراً
-@msg	the top object must be a path, compound path or text object to use as a clipping mask	يجب أن يكون العنصر العلوي مساراً، أو مساراً مركباً، أو عنصراً نصياً لاستخدامه كقناع القص
+@msg	the top object must be a path	يجب أن يكون الكائن العلوي مساراً
+@msg	the top object must be a path, compound path or text object to use as a clipping mask	يجب أن يكون الكائن العلوي مساراً، أو مساراً مركباً، أو عنصراً نصياً لاستخدامه كقناع القص
 @msg	the trace was cancelled	تم إلغاء عملية التتبع
 @msg	the tracing has no recorded options	لا توجد خيارات مسجلة لعملية التتبع
 @msg	the tracing's options are damaged	خيارات التتبع تالفة
@@ -9671,7 +9671,7 @@ swatch	[Registration]	[تسجيل]
 @msg	tileRange of {what}: {e}	نطاق التبليط لـ {what}: {e}
 @msg	tiling	التبليط
 @msg	time budget	ميزانية الوقت
-@msg	tintReduction must be from 0 to 100 %	يجب أن تتراوح قيمة تقليل الصبغة بين 0 و100%
+@msg	tintReduction must be from 0 to 100 %	يجب أن تتراوح قيمة تقليل التظليل بين 0 و100%
 @msg	title can't be empty	لا يمكن ترك العنوان فارغاً
 @msg	title must be a string	يجب أن يكون العنوان نصاً
 @msg	to (the new name) is required	يجب تحديد القيمة "إلى" - أي الاسم الجديد
@@ -9859,7 +9859,7 @@ swatch	[Registration]	[تسجيل]
 @msg	unknown preference `{key}`	تفضيل غير معروف `{key}`
 @msg	unknown preference `{k}`	تفضيل غير معروف `{k}`
 @msg	unknown preset (one of {_1})	قالب جاهز غير معروف (أحد القيم التالية: {_1})
-@msg	unknown preset `{name}` (high, medium, low or a saved one: see flattener.presets.list)	قالب جاهز غير معروف `{name}` (high، أو medium، أو low، أو إعداد محفوظ؛ راجع flattener.presets.list)
+@msg	unknown preset `{name}` (high, medium, low or a saved one: see flattener.presets.list)	قالب جاهز غير معروف `{name}` (high، أو medium، أو low، أو قالب محفوظ؛ راجع flattener.presets.list)
 @msg	unknown preset `{name}` (see flattener.presets.list)	قالب جاهز غير معروف `{name}` (راجع flattener.presets.list)
 @msg	unknown preset `{name}` (see webExport.presets.list)	قالب جاهز غير معروف `{name}` (راجع webExport.presets.list)
 @msg	unknown preset `{name}`: not a built-in or saved preset (see imageTrace.presets)	قالب جاهز غير معروف `{name}`: ليس قالباً مدمجاً أو محفوظاً (راجع imageTrace.presets)
@@ -9955,7 +9955,7 @@ swatch	[Registration]	[تسجيل]
 @msg	zOrder needs a ZOrderMethod value	يتطلب zOrder قيمة من نوع ZOrderMethod
 @msg	zipped 1-bit PSD image data with prediction can't be read	لا يمكن قراءة بيانات صور PSD أحادية البت المضغوطة التي تستخدم التنبؤ
 @msg	zone is tab, center, left, right, top, bottom, above or below, not `{other}`	يجب أن تكون المنطقة واحدة من القيم التالية: tab، أو center، أو left، أو right، أو top، أو bottom، أو above، أو below؛ ولا يمكن أن تكون `{other}`
-@msg	zone needs an anchor: dock beside a panel with anchor, or in a new dock column with side (Start or End)	تتطلب المنطقة عقدة: إما عن طريق الإرساء بجانب لوحة تحتوي على عقدة، أو في عمود إرساء جديد مع تحديد الجانب (البداية Start أو النهاية End)
+@msg	zone needs an anchor: dock beside a panel with anchor, or in a new dock column with side (Start or End)	تتطلب المنطقة مرساة: إما بالإرساء بجانب لوحة لها مرساة، أو في عمود إرساء جديد مع تحديد الجانب (البداية Start أو النهاية End)
 @msg	zoom must be from {min} to {max}	يجب أن تكون قيمة التكبير ضمن النطاق من {min} إلى {max}
 @msg	zoom must be positive	يجب أن تكون قيمة التكبير موجبة
 @msg	{BEVEL_NAME} must be a string	يجب أن تكون {BEVEL_NAME} سلسلة نصية
@@ -9970,7 +9970,7 @@ swatch	[Registration]	[تسجيل]
 @msg	{LABEL} produced an empty result	{LABEL} أنتجت نتيجة فارغة
 @msg	{METRICS} is not available now	{METRICS} غير متاحة حالياً
 @msg	{ON_LOCKED_ARTBOARD}: {list}	{ON_LOCKED_ARTBOARD}: {list}
-@msg	{TRACE_PRESET_MAX_COUNT} tracing presets are saved, the most there can be: delete one first	{TRACE_PRESET_MAX_COUNT} تم الوصول إلى الحد الأقصى لعدد إعدادات التتبع المحفوظة: احذف أحدها أولاً
+@msg	{TRACE_PRESET_MAX_COUNT} tracing presets are saved, the most there can be: delete one first	تم الوصول إلى الحد الأقصى لعدد قوالب التتبع المحفوظة ({TRACE_PRESET_MAX_COUNT}): احذف أحدها أولًا
 @msg	{_1} MB of document, at most {_2} MB	{_1} ميجابايت من المستند، بحد أقصى {_2} ميجابايت
 @msg	{_1} MB of images, at most {_2} MB	{_1} ميجابايت من الصور، بحد أقصى {_2} ميجابايت
 @msg	{_1} and {_2} must be the same here	{_1} و {_2} يجب أن يكونا متطابقين هنا
