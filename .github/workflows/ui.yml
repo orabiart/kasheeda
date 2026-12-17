@@ -78,6 +78,14 @@ jobs:
           git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/shots
           echo "published $(ls | tr '\n' ' ')"
 
+      # KASHEEDA: the Layers panel's own tests on their own, before the long suite: the runner has
+      # been taken away mid-suite twice, and this is where the adjustment rows' drag and Delete are
+      # decided. Minutes, not tens of minutes.
+      - name: The Layers panel's tests
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo test -p vectorcraft-ui-egui --lib panels::layers -- --nocapture 2>&1 | tail -60
       - name: Window screenshot test
         shell: bash
         run: |
