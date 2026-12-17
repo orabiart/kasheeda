@@ -225,7 +225,7 @@
 	Blend	دمج تدريجي
 	Blend Front to Back	دمج تدريجي من الأمام إلى الخلف
 	Blend Horizontally	دمج تدريجي أفقي
-	Blend Options…	خيارات الدمج التدريجي التدريجي…
+	Blend Options…	خيارات الدمج التدريجي…
 	Blend Vertically	دمج تدريجي رأسي
 	Blending Mode	نمط الدمج
 	Bow	انحناء
@@ -515,7 +515,7 @@
 	Symbol Libraries	مكتبات الرموز
 	Text Fill & Stroke Color	لون تعبئة النص وحدّه
 	Text Fill Color	لون تعبئة النص
-	Text Stroke Color	لون حدود النص
+	Text Stroke Color	لون حد النص
 	Text Wrap	التفاف النص
 	Text Wrap Options…	خيارات التفاف النص…
 	Threaded Text	نص متسلسل
@@ -529,7 +529,7 @@
 	Tracing Presets…	قوالب التتبع الجاهزة…
 	Transform Again	تكرار تعديل الشكل
 	Transform Each…	تعديل كل على حدة…
-	Transparency Flattener Presets…	إعدادات تسوية الشفافية…
+	Transparency Flattener Presets…	قوالب تسوية الشفافية الجاهزة…
 	Trim View	عرض القص
 	Two Point Perspective	منظور بنقطتين
 	Type Orientation	اتجاه النص
@@ -574,7 +574,7 @@
 	Select All Pins	تحديد كل الدبابيس
 	Show Mesh	إظهار الشبكة
 	Arrange: Bring to Front	ترتيب: إحضار إلى الأمام
-	Blend Options	خيارات الدمج التدريجي التدريجي
+	Blend Options	خيارات الدمج التدريجي
 	Exclude	استبعاد
 	Image Tracing	تتبع الصورة
 	Intersect	تقاطع
