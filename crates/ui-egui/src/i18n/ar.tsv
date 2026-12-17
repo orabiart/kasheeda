@@ -1413,7 +1413,7 @@
 	Align to Glyph Bounds	المحاذاة إلى حدود المحارف
 	Align to Key Anchor	المحاذاة إلى العقدة الرئيسية
 	Area Text	نص مساحي
-	Cancel Key Object	إلغاء الكائن الأساسي
+	Cancel Key Object	إلغاء الكائن الرئيسي
 	Distribute Objects:	توزيع الكائنات:
 	Distribute Spacing	توزيع المسافات
 	Distribute Spacing:	توزيع المسافات:
@@ -1422,7 +1422,7 @@
 	Artboard Options…	خيارات مساحة العمل…
 	Delete Artboards	احذف مساحات العمل
 	Delete Empty Artboards	احذف مساحات العمل الفارغة
-	Duplicate Artboards	استنساخ مساحات العمل
+	Duplicate Artboards	استنسخ مساحات العمل
 	Move Artwork with Artboard	انقل العمل الفني مع مساحة العمل
 	Open a document to see its artboards.	افتح مستندًا لعرض مساحات عمله.
 	Rearrange All Artboards	إعادة ترتيب كل مساحات العمل
@@ -1438,8 +1438,8 @@
 	Export Asset…	تصدير الأصل…
 	Export Settings	إعدادات التصدير
 	Export the selected assets (else all of them)	صدّر الأصول المحددة (وإلا فكلها)
-	Export {count} Assets…	تصدير {count} أصول…
-	Export {count} Selected	تصدير {count} محدد
+	Export {count} Assets…	صدّر {count} أصول…
+	Export {count} Selected	صدّر {count} محدد
 	No assets	لا أصول
 	Remove Asset	أزل الأصل
 	Remove Selected Assets	أزل الأصول المحددة
@@ -1464,7 +1464,7 @@
 	Align to Page	المحاذاة إلى الصفحة
 	Align to Path	المحاذاة إلى المسار
 	Always	دائمًا
-	Create Spine:	إنشاء العمود الفقري:
+	Create Spine:	إنشاء المحور:
 	Direction:	الاتجاه:
 	Distance:	المسافة:
 	Ease In	تسارع في البداية
@@ -1473,23 +1473,23 @@
 	Ease Out In	تباطؤ في البداية وتسارع في النهاية
 	Never	أبدًا
 	Orientation:	التوجيه:
-	Ramp:	المنحدر:
+	Ramp:	شريط التدرج:
 	Shift:	الإزاحة:
 	Spacing:	التباعد:
 	Steps:	الخطوات:
 	Brush Options…	خيارات الفرشاة…
 	Delete Brush	احذف الفرشاة
 	Delete Brushes	احذف الفرش
-	Duplicate Brush	استنساخ الفرشاة
-	Duplicate Brushes	استنساخ الفرش
-	Expand Brush Strokes	توسيع ضربات الفرشاة
+	Duplicate Brush	استنسخ الفرشاة
+	Duplicate Brushes	استنسخ الفرش
+	Expand Brush Strokes	توسيع حدود الفرشاة
 	New Brush	فرشاة جديدة
 	No brushes	لا فرش
 	Open Brush Library	فتح مكتبة الفرش
-	Remove Brush Stroke	أزل ضربة الفرشاة
+	Remove Brush Stroke	أزل حد الفرشاة
 	Save Brushes…	احفظ الفرش…
 	Select art and use New Brush to make one.	حدد عملًا فنيًا واستخدم «فرشاة جديدة» لصنع واحدة.
-	Show {kind} Brushes	عرض فرش {kind}
+	Show {kind} Brushes	أظهر فرش {kind}
 	Standard Vertical Roman Alignment	محاذاة رومانية رأسية قياسية
 	Tate-chu-yoko	Tate-chu-yoko
 	Tate-chu-yoko Settings…	إعدادات Tate-chu-yoko…
@@ -1505,15 +1505,15 @@
 	Color Themes	أنساق الألوان
 	Delete Theme	احذف النسق
 	Delete theme	احذف النسق
-	Edit Theme	تحرير النسق
-	Edit theme	تحرير النسق
+	Edit Theme	حرّر النسق
+	Edit theme	حرّر النسق
 	HSB	HSB
 	Harmony wheel	عجلة التناغم
 	Lab	Lab
 	Make a theme on Create and save it.	اصنع نسقًا في «إنشاء» ثم احفظه.
 	My Themes	أنساقي
 	New theme from the current color	نسق جديد من اللون الحالي
-	No matches.	لا نتائج.
+	No matches.	لا توجد نتائج.
 	No saved themes	لا أنساق محفوظة
 	RGB	RGB
 	Rule:	القاعدة:
@@ -1525,10 +1525,10 @@
 	Absolute Position	موضع مطلق
 	CSS Properties	خصائص CSS
 	CSS code	شيفرة CSS
-	Copy All Styles	نسخ كل الأنماط
-	Copy Selected Style	نسخ النمط المحدد
-	Export All…	تصدير الكل…
-	Export Selected CSS…	تصدير CSS المحدد…
+	Copy All Styles	انسخ كل الأنماط
+	Copy Selected Style	انسخ النمط المحدد
+	Export All…	صدّر الكل…
+	Export Selected CSS…	صدّر CSS المحدد…
 	Generate CSS	أنشئ CSS
 	Generate CSS: the whole document's CSS while nothing is selected	أنشئ CSS: شيفرة المستند كله عندما لا يكون هناك تحديد
 	No CSS	لا CSS
@@ -1555,7 +1555,7 @@
 	Break Link to Graphic Style	افصل الربط بنمط الرسم
 	Delete Graphic Style (Alt-click: without asking)	احذف نمط الرسم (Alt+نقرة: دون سؤال)
 	Delete the graphic style “{name}”?	أحذف نمط الرسم «{name}»؟
-	Duplicate Graphic Style	استنساخ نمط الرسم
+	Duplicate Graphic Style	استنسخ نمط الرسم
 	Graphic Style Options…	خيارات نمط الرسم…
 	Graphic Styles	أنماط الرسم
 	New Graphic Style (Alt-click to name it)	نمط رسم جديد (Alt+نقرة لتسميته)
