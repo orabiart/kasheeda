@@ -9738,7 +9738,7 @@ swatch	[Registration]	[تسجيل]
 @msg	type dimension cannot be represented with this text transform	لا يمكن تمثيل بُعد النص باستخدام تحويل النص هذا
 @msg	type dimension must be finite	يجب أن يكون بُعد النص قيمة محدودة
 @msg	type must be static or dynamic, not {v}	يجب أن يكون النص إما ثابتاً أو ديناميكياً، ولا يمكن أن يكون {v}
-@msg	type needs at least one run	يتطلب عنصر النص جزءاً نصياً واحداً على الأقل
+@msg	type needs at least one run	يتطلب النص جزءًا نصيًا واحدًا على الأقل
 @msg	type objects can't be isolated	لا يمكن عزل كائنات النص
 @msg	type on a path in a thread cannot use Dynamic Text: {frames}	لا يمكن استخدام "النص الديناميكي" عند وضع النص على مسار ضمن سلسلة نصية: {frames}
 @msg	type on a path with no length or no height cannot be centered: {flat}	لا يمكن توسيط النص الموضوع على مسار إذا كان المسار بلا طول أو بلا ارتفاع: {flat}
@@ -9776,10 +9776,10 @@ swatch	[Registration]	[تسجيل]
 @msg	unknown category `{category}`; one of {_1}	فئة غير معروفة `{category}`؛ أحد العناصر {_1}
 @msg	unknown category `{c}`	فئة غير معروفة `{c}`
 @msg	unknown category `{c}` ({_1})	فئة غير معروفة `{c}` ({_1})
-@msg	unknown character `{c}`	رمز غير معروف `{c}`
-@msg	unknown character attribute {key}	سمة رمز غير معروفة {key}
-@msg	unknown character option {other}	خيار رمز غير معروف {other}
-@msg	unknown character style number field	حقل رقم نمط الرمز غير معروف
+@msg	unknown character `{c}`	محرف غير معروف `{c}`
+@msg	unknown character attribute {key}	سمة محرف غير معروفة {key}
+@msg	unknown character option {other}	خيار محرف غير معروف {other}
+@msg	unknown character style number field	حقل رقم نمط المحرف غير معروف
 @msg	unknown colour profile: {0}	ملف تعريف ألوان غير معروف: {0}
 @msg	unknown command `{0}`	أمر غير معروف `{0}`
 @msg	unknown command `{0}`; did you mean `{1}`?	أمر غير معروف `{0}`؛ هل تقصد `{1}`؟
@@ -9800,7 +9800,7 @@ swatch	[Registration]	[تسجيل]
 @msg	unknown format	تنسيق غير معروف
 @msg	unknown format `{f}` (Save writes {_1})	تنسيق غير معروف `{f}` (عمليات الحفظ تستخدم {_1})
 @msg	unknown format `{f}` (vcswatches, gpl, ase or css)	تنسيق غير معروف `{f}` (vcswatches، أو gpl، أو ase، أو css)
-@msg	unknown freeform mode `{m}` (points, lines)	نمط حر غير معروف `{m}` (نقاط، أو خطوط)
+@msg	unknown freeform mode `{m}` (points, lines)	وضع حر غير معروف `{m}` (نقاط، أو خطوط…)
 @msg	unknown from {f}	مصدر غير معروف {f}
 @msg	unknown glyph form `{wanted}`	شكل محرف غير معروف `{wanted}`
 @msg	unknown gradient kind `{k}` (linear, radial, conic, diamond, freeform)	نوع تدرج لوني غير معروف `{k}` (خطي، أو شعاعي، أو مخروطي، أو معيني، أو حر)
@@ -9810,8 +9810,8 @@ swatch	[Registration]	[تسجيل]
 @msg	unknown gridType `{t}`	نوع شبكة غير معروف `{t}`
 @msg	unknown highlight `{h}`	تمييز غير معروف `{h}`
 @msg	unknown highlight `{v}`	تمييز غير معروف `{v}`
-@msg	unknown intent `{intent}`	غرض غير معروف `{intent}`
-@msg	unknown intent `{i}`	غرض غير معروف `{i}`
+@msg	unknown intent `{intent}`	نية عرض غير معروفة `{intent}`
+@msg	unknown intent `{i}`	نية عرض غير معروفة `{i}`
 @msg	unknown issue kind {id}	نوع مشكلة غير معروف {id}
 @msg	unknown issue kind {v}	نوع مشكلة غير معروف {v}
 @msg	unknown key '{k}'	مفتاح غير معروف '{k}'
@@ -9869,8 +9869,8 @@ swatch	[Registration]	[تسجيل]
 @msg	unknown quotes key `{k}` (double, single)	مفتاح علامات اقتباس غير معروف `{k}` (double، أو single)
 @msg	unknown reduction `{reduction}` (selective, perceptual, adaptive, web, gray, blackWhite, uniform or document)	نمط تقليل غير معروف `{reduction}` (selective، أو perceptual، أو adaptive، أو web، أو gray، أو blackWhite، أو uniform، أو document)
 @msg	unknown resolution `{v}`	دقة غير معروفة `{v}`
-@msg	unknown role `{id}`: cut, crease, partialCut or perforation	دور غير معروف `{id}`: cut، أو crease، أو partialCut، أو perforation
-@msg	unknown role `{id}`: cut, crease, partialCut, perforation or none	دور غير معروف `{id}`: cut، أو crease، قص جزئي، أو تثقيب، أو لا شيء
+@msg	unknown role `{id}`: cut, crease, partialCut or perforation	دور غير معروف `{id}`: قطع، أو ثني، أو قطع جزئي، أو تثقيب
+@msg	unknown role `{id}`: cut, crease, partialCut, perforation or none	دور غير معروف `{id}`: قطع، أو ثني، أو قطع جزئي، أو تثقيب، أو لا شيء
 @msg	unknown rule `{rule}` ({_1})	قاعدة غير معروفة `{rule}` ({_1})
 @msg	unknown rule `{r}` (see color.harmony)	قاعدة غير معروفة `{r}` (راجع color.harmony)
 @msg	unknown setting `{k}`	إعداد غير معروف `{k}`
@@ -9940,7 +9940,7 @@ swatch	[Registration]	[تسجيل]
 @msg	width factors must be finite	يجب أن تكون معاملات العرض قيماً محدودة
 @msg	width out of range	العرض خارج النطاق المسموح به
 @msg	width/height must be > 0	يجب أن تكون قيمة العرض/الارتفاع أكبر من 0
-@msg	with New Art Has Basic Appearance off, new art takes the selected object's appearance: deselect it or turn the option on	عند إيقاف خيار "العناصر الفنية الجديدة تأخذ المظهر الأساسي"، ستكتسب العناصر الجديدة مظهر الكائن المحدد؛ لذا ألغِ التحديد أو فعّل هذا الخيار
+@msg	with New Art Has Basic Appearance off, new art takes the selected object's appearance: deselect it or turn the option on	عند إيقاف خيار "العناصر الفنية الجديدة تأخذ المظهر الأساسي"، تأخذ العناصر الجديدة مظهر الكائن المحدد؛ لذا ألغِ التحديد أو فعّل هذا الخيار
 @msg	with no hem and no grommets there is nothing to mark	في حال عدم وجود حواف مطوية أو حلقات تثبيت، فلا يوجد ما يمكن تعليمه
 @msg	wordGap and lineGap need area type in the selection	يتطلب كل من wordGap وlineGap تحديد نوع المساحة ضمن الاختيار
 @msg	words of {_1} overlap at byte {a}	تتداخل الكلمات في {_1} عند البايت {a}
@@ -9978,7 +9978,7 @@ swatch	[Registration]	[تسجيل]
 @msg	{_1} can't be read, or changed since it was read: relink or update it first	{_1} لا يمكن قراءتها، أو أنها تغيرت منذ قراءتها: أعد ربطها أو تحديثها أولاً
 @msg	{_1} can't go into {into}	{_1} لا يمكن وضعها داخل {into}
 @msg	{_1} cannot be removed	{_1} لا يمكن إزالتها
-@msg	{_1} cannot be renamed	{_1} لا يمكن تمت إعادة التسمية
+@msg	{_1} cannot be renamed	{_1} لا يمكن إعادة تسميته
 @msg	{_1} cannot hold objects	{_1} لا يمكنه احتواء كائنات
 @msg	{_1} clashes with a built-in profile name	{_1} يتعارض مع اسم ملف تعريف مدمج
 @msg	{_1} different from {_2} is not available yet	{_1} يختلف عن {_2} وغير متاح حالياً
@@ -10007,7 +10007,7 @@ swatch	[Registration]	[تسجيل]
 @msg	{_1} must be called with new	{_1} يجب استدعاؤه باستخدام الكلمة المفتاحية new
 @msg	{_1} objects (limit {MAX_OBJECTS})	{_1} كائنات (الحد الأقصى {MAX_OBJECTS})
 @msg	{_1} options: {e}	{_1} خيارات: {e}
-@msg	{_1} paints nothing to rasterize	{_1} لا توجد عناصر للرسم النقطي
+@msg	{_1} paints nothing to rasterize	{_1}: لا يوجد ما يُرسم لتحويله إلى نقطي
 @msg	{_1} stopped: the document or the plug-in changed meanwhile: run it again	{_1} توقفت العملية: طرأ تغيير على المستند أو المكون الإضافي؛ حاول مجددًا
 @msg	{_1} with linked images or an image map writes several files: use document.export	{_1} يؤدي وجود صور مرتبطة أو خريطة صور إلى إنشاء ملفات متعددة؛ استخدم document.export
 @msg	{_1} writes one file per artboard here: use document.export, or name one artboard	{_1} يتم إنشاء ملف واحد لكل مساحة عمل؛ استخدم document.export أو حدد مساحة عمل واحدة
@@ -10023,10 +10023,10 @@ swatch	[Registration]	[تسجيل]
 @msg	{_1}: the {_2} data does not give a press model	{_1}: بيانات {_2} لا تتضمن نموذجاً للطباعة
 @msg	{_1}: {_2} and {_3} are in the way	{_1}: وجود {_2} و{_3} يعيق العملية
 @msg	{_1}: {list}	{_1}: {list}
-@msg	{at} gives two options the same label	{at} يقدم خيارين متطابقين label
+@msg	{at} gives two options the same label	{at} يعطي خيارين بالتسمية نفسها
 @msg	{at} has the unknown key `{_1}`	{at} يحتوي على المفتاح غير المعروف `{_1}`
 @msg	{at} is a command.batch inside a command.batch	{at} command.batch داخل command.batch آخر
-@msg	{at} is not a language code such as `de` or `pt-BR`, or repeats one given before it	{at} ليس رمزاً لغة (مثل `de` أو `pt-BR`)، أو أنه تكرار لرمز ذُكر سابقاً
+@msg	{at} is not a language code such as `de` or `pt-BR`, or repeats one given before it	{at} ليس رمز لغة (مثل `de` أو `pt-BR`)
 @msg	{at} must be 1-{max} printable characters, without direction or line-separator characters	يجب أن تتكون قيمة {at} من 1 إلى {max} من المحارف القابلة للطباعة، دون تضمين محارف التحكم في الاتجاه أو فواصل الأسطر
 @msg	{at} must be an object	يجب أن تكون قيمة {at} كائناً
 @msg	{at} names or translates something the manifest doesn't declare	{at} يشير إلى عنصر أو يترجم عنصراً لم يتم التصريح عنه في ملف البيان
@@ -10046,8 +10046,8 @@ swatch	[Registration]	[تسجيل]
 @msg	{class}.{key} must be from {min} to {max}	{class}.{key} يجب أن يكون ضمن النطاق من {min} إلى {max}
 @msg	{class}.{name} is not available yet	{class}.{name} غير متاح حالياً
 @msg	{code}: {0}	{code}: {0}
-@msg	{command} didn't create an object	{command} لم يأنشئ كائن
-@msg	{count} presets are more than one file holds ({TRACE_PRESET_MAX_COUNT}): export fewer with `names`	{count} عدد القوالب الجاهزة يتجاوز سعة الملف الواحد ({TRACE_PRESET_MAX_COUNT}): صدّر عدد أقل باستخدام `names`
+@msg	{command} didn't create an object	{command} لم يُنشئ كائنًا
+@msg	{count} presets are more than one file holds ({TRACE_PRESET_MAX_COUNT}): export fewer with `names`	{count} قالبًا جاهزًا أكثر من سعة الملف الواحد ({TRACE_PRESET_MAX_COUNT}): صدّر عددًا أقل باستخدام `names`
 @msg	{depth}-bit PSD files in this colour mode can't be read	{depth}-bit: لا يمكن قراءة ملفات PSD بهذا النمط اللوني
 @msg	{dest}: {e}	{dest}: {e}
 @msg	{dir}: {e}	{dir}: {e}
