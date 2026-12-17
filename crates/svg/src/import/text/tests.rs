@@ -7,7 +7,7 @@ fn prepared(body: &str) -> (usize, u64, Vec<String>) {
     let xml = roxmltree::Document::parse(&svg).unwrap();
     let mut warnings = vec![];
     let before = TEXT_PATH_READS.get();
-    let (_, slots) = prepare(&svg, &xml, None, 96.0, &mut warnings);
+    let (_, slots) = prepare(&svg, &xml, None, 96.0, &mut warnings, &mut vec![]);
     (slots.texts.len(), TEXT_PATH_READS.get() - before, warnings)
 }
 
@@ -35,7 +35,7 @@ fn id_walks(body: &str) -> u64 {
     let svg = format!(r#"<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400">{body}</svg>"#);
     let xml = roxmltree::Document::parse(&svg).unwrap();
     let before = ID_WALKS.get();
-    prepare(&svg, &xml, None, 96.0, &mut vec![]);
+    prepare(&svg, &xml, None, 96.0, &mut vec![], &mut vec![]);
     ID_WALKS.get() - before
 }
 

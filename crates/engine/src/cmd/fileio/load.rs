@@ -30,6 +30,9 @@ pub struct Loaded {
     pub editing_data: bool,
     /// Whether the native source declared a PDF; other formats carry no native save preference.
     pub native_pdf_compatible: Option<bool>,
+    /// What the import left out of the file it read, or drew differently: writing over that file
+    /// would lose it for good, so Save asks first (`acknowledgeLoss`).
+    pub left_out: Vec<String>,
 }
 
 impl Loaded {
@@ -439,6 +442,8 @@ pub fn load_with(name: &str, bytes: &[u8], opts: &LoadOptions) -> Result<Loaded>
     let mut preview_only = false;
     let mut editing_data = false;
     let mut native_pdf_compatible = None;
+    // What the import of the file left out, where the importer says so itself (SVG and its images).
+    let mut left_out: Vec<String> = Vec::new();
     let (mut doc, mut warnings, restored) = match format.id {
         // EPS, .ps and PostScript .ai: the document our EPS files carry, else the PostScript read.
         _ if matches!(format.id, "eps" | "ps") || vectorcraft_pdf::is_postscript(bytes) => {
@@ -475,7 +480,11 @@ pub fn load_with(name: &str, bytes: &[u8], opts: &LoadOptions) -> Result<Loaded>
             let editing = vectorcraft_svg::editing(&text).map(|e| (e.intact, move || vectorcraft_format::base64_decode(&e.data)));
             // Relative links are found in the SVG's folder (when `name` is a path).
             let folder = std::path::Path::new(name).parent().map(|f| f.to_string_lossy()).filter(|f| !f.is_empty()).map(|f| absolute_path(&f));
-            restore_or_import(editing, || open_svg(&text, folder.as_deref()))?
+            restore_or_import(editing, || {
+                let (doc, warnings, losses) = open_svg(&text, folder.as_deref())?;
+                left_out = losses;
+                Ok((doc, warnings))
+            })?
         }
         "pdf" | "ai" | "ait" => {
             // The file is read and checked once, for the document it carries, its pages, the
@@ -679,32 +688,33 @@ pub fn load_with(name: &str, bytes: &[u8], opts: &LoadOptions) -> Result<Loaded>
     warnings.extend(doc.images.values().filter_map(|b| size_note(&b.bytes)));
     // Generated art that can't be drawn again keeps its art; opening runs no plug-in.
     warnings.extend(crate::cmd::plugin_generated::open_notes(&doc));
-    Ok(Loaded { doc, format, warnings, restored, converted, preview_only, editing_data, native_pdf_compatible })
+    Ok(Loaded { doc, format, warnings, restored, converted, preview_only, editing_data, native_pdf_compatible, left_out })
 }
 
 /// Import SVG text, reading the files its images link to (relative links from `folder`, the SVG's
 /// own): rasters stay linked, SVG files become art, missing ones placeholders (see
 /// [`vectorcraft_svg::ImportOptions`]).
 pub(crate) fn import_svg(text: &str, folder: Option<&str>) -> Result<(Document, Vec<String>)> {
-    import_svg_finding(text, folder, &std::collections::HashSet::new()).map(|(doc, warnings, _)| (doc, warnings))
+    import_svg_finding(text, folder, &std::collections::HashSet::new()).map(|(doc, warnings, _, _)| (doc, warnings))
 }
 
 /// [`import_svg`] for a document opened from an SVG: with the variable data the file carries (SVG
 /// Options › Include Variable Data), read as [`crate::cmd::variablecmds::svg_library`] says. Variable
 /// data that can't be read is left out with a warning; the art opens either way.
-fn open_svg(text: &str, folder: Option<&str>) -> Result<(Document, Vec<String>)> {
+fn open_svg(text: &str, folder: Option<&str>) -> Result<(Document, Vec<String>, Vec<String>)> {
     let lib = match crate::cmd::variablecmds::svg_library(text) {
-        None => return import_svg(text, folder),
+        None => return import_svg_finding(text, folder, &std::collections::HashSet::new()).map(|(doc, warnings, left_out, _)| (doc, warnings, left_out)),
         Some(Err(e)) => {
-            let (doc, mut warnings) = import_svg(text, folder)?;
+            let (doc, mut warnings, left_out) =
+                import_svg_finding(text, folder, &std::collections::HashSet::new()).map(|(doc, warnings, left_out, _)| (doc, warnings, left_out))?;
             warnings.push(format!("the file's variable data wasn't read: {e}"));
-            return Ok((doc, warnings));
+            return Ok((doc, warnings, left_out));
         }
         Some(Ok(lib)) => lib,
     };
-    let (mut doc, mut warnings, found) = import_svg_finding(text, folder, &lib.elements())?;
+    let (mut doc, mut warnings, left_out, found) = import_svg_finding(text, folder, &lib.elements())?;
     warnings.extend(crate::cmd::variablecmds::give_svg_library(&mut doc, lib, &found));
-    Ok((doc, warnings))
+    Ok((doc, warnings, left_out))
 }
 
 /// [`import_svg`], also returning the object made of each element whose id `ids` lists.
@@ -712,7 +722,7 @@ fn import_svg_finding(
     text: &str,
     folder: Option<&str>,
     ids: &std::collections::HashSet<String>,
-) -> Result<(Document, Vec<String>, vectorcraft_svg::Found)> {
+) -> Result<(Document, Vec<String>, Vec<String>, vectorcraft_svg::Found)> {
     // The importer reads on a thread of its own (for its stack): what may be read is what may be
     // read here.
     let scope = crate::file_access::ScopeHandle::capture();
@@ -728,7 +738,9 @@ fn import_svg_finding(
             Some((bytes, link))
         })
     };
-    vectorcraft_svg::import_finding(text, &vectorcraft_svg::ImportOptions { folder, read: Some(&read) }, ids).map_err(err)
+    vectorcraft_svg::import_finding_report(text, &vectorcraft_svg::ImportOptions { folder, read: Some(&read) }, ids)
+        .map(|(doc, report, found)| (doc, report.warnings, report.left_out, found))
+        .map_err(err)
 }
 
 /// Open a file's bytes as the new active document (what `document.open` does) →
@@ -968,7 +980,17 @@ fn linked_pages(name: &str, bytes: &[u8], path: Option<&str>, opts: &LoadOptions
     let (mut doc, warnings) = super::pdfimport::linked_pages(name, bytes, path, opts)?;
     doc.title = file_name(name);
     let format = detect(name, bytes).ok_or_else(|| err(format!("can't open `{}`: not a PDF", file_name(name))))?;
-    Ok(Loaded { doc, format, warnings, restored: false, converted: false, preview_only: false, editing_data: false, native_pdf_compatible: None })
+    Ok(Loaded {
+        doc,
+        format,
+        warnings,
+        restored: false,
+        converted: false,
+        preview_only: false,
+        editing_data: false,
+        native_pdf_compatible: None,
+        left_out: Vec::new(),
+    })
 }
 
 /// The second half of [`open_bytes_with`]: open a file [`read_for_open`] read as the new active
@@ -1011,23 +1033,29 @@ fn open_loaded(
     as_template: bool,
     policy_changed: bool,
 ) -> Result<Value> {
-    let Loaded { mut doc, format, warnings, restored, converted, native_pdf_compatible, .. } =
+    let Loaded { mut doc, format, warnings, restored, converted, native_pdf_compatible, left_out, .. } =
         loaded.with_grid_prefs(&s.prefs).with_unit_prefs(&s.prefs);
-    // EPS now has an ordinary Save path. Its preview, partial-program and damaged-editing
-    // fallbacks must ask before overwriting the richer source they could not fully read. Every
-    // warning of a `.cdr` drawing or a `.cmx` file names content the import left out or changed.
-    let losses: Vec<String> = warnings
-        .iter()
-        .filter(|w| {
-            is_loss(w)
-                || matches!(format.id, "cdr" | "cdt" | "cmx")
-                || (format.id == "eps"
-                    && (matches!(w.as_str(), EDITING_DAMAGED | EDITING_STALE)
-                        || w.starts_with("this file's PostScript couldn't be read")
-                        || w.starts_with("the file was read up to an error")))
-        })
-        .cloned()
-        .collect();
+    // What reading the file left out. An importer that knows says so itself (`Loaded::left_out`:
+    // SVG and the images it links to). The formats not migrated yet name their losses among their
+    // warnings: EPS (its preview, partial-program and damaged-editing fallbacks must ask before
+    // overwriting the richer source they could not fully read) and a `.cdr` drawing or `.cmx`
+    // file, whose every warning names content the import left out or changed.
+    let losses: Vec<String> = if left_out.is_empty() {
+        warnings
+            .iter()
+            .filter(|w| {
+                is_loss(w)
+                    || matches!(format.id, "cdr" | "cdt" | "cmx")
+                    || (format.id == "eps"
+                        && (matches!(w.as_str(), EDITING_DAMAGED | EDITING_STALE)
+                            || w.starts_with("this file's PostScript couldn't be read")
+                            || w.starts_with("the file was read up to an error")))
+            })
+            .cloned()
+            .collect()
+    } else {
+        left_out
+    };
     let source_path = path.clone().filter(|_| !losses.is_empty());
     // A template (saved by Save as Template, or an .ait, .vctemplate or .cdt file) opens as a new
     // untitled document.

@@ -259,6 +259,7 @@ pub(super) fn prepare<'s>(
     original_xml: Option<&roxmltree::Document>,
     dpi: f64,
     warnings: &mut Vec<String>,
+    left_out: &mut Vec<String>,
 ) -> (Cow<'s, str>, TextSlots) {
     let mut prefix = String::from("vectorcraft-text-");
     while xml.descendants().any(|n| n.attribute("id").is_some_and(|id| id.starts_with(&prefix))) {
@@ -295,6 +296,11 @@ pub(super) fn prepare<'s>(
             continue;
         }
         let built = if flowed { cx.build_flow(style_t, &label, warnings) } else { cx.build(style_xml, style_t, &label, warnings) };
+        // A flowed text with no region to set type in is left out (its warning says why): the
+        // document the file gave is not the whole of it, so Save must not write over it unasked.
+        if flowed && built.is_none() {
+            left_out.push(format!("{label}: flowed text (flowRoot) was left out"));
+        }
         let Some((text, paints)) = built else { continue };
         let mut out = String::new();
         let index = slots.texts.len();

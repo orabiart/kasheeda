@@ -269,7 +269,19 @@ pub(super) fn load(name: &str, bytes: &[u8], plugin: &Plugin, p: &Value) -> Resu
         set_artboards(&mut doc, artboards);
     }
     doc.title = file_name(name);
-    Ok(Loaded { doc, format, warnings, restored: false, converted: false, preview_only: false, editing_data: false, native_pdf_compatible: None })
+    // A plug-in reports what it left out among its warnings, which it does not mark: nothing to
+    // refuse an overwrite for here.
+    Ok(Loaded {
+        doc,
+        format,
+        warnings,
+        restored: false,
+        converted: false,
+        preview_only: false,
+        editing_data: false,
+        native_pdf_compatible: None,
+        left_out: Vec::new(),
+    })
 }
 
 /// Puts `objects`, what an importer at plug-in API level 4 returned, into `doc`, a new document of

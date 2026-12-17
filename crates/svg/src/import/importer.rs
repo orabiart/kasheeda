@@ -42,6 +42,16 @@ impl Importer {
         }
     }
 
+    /// A warning about content the import left out of the file it read, or drew differently: it is
+    /// shown as a warning, and it tells the engine that writing over that file would lose what was
+    /// left out, so Save asks first (the `left_out` of `crate::Report`).
+    pub(super) fn left_out(&mut self, s: String) {
+        if !self.left_out.contains(&s) {
+            self.left_out.push(s.clone());
+        }
+        self.warn(s);
+    }
+
     /// The child of `g` when it's all `g` holds and only wraps art: an id-less group that leaves
     /// it as it is (but for a transform) and isn't a text.
     pub(super) fn wrapper<'g>(&self, g: &'g usvg::Group) -> Option<&'g usvg::Group> {
@@ -334,7 +344,7 @@ impl Importer {
                     }
                     _ => label.clone(),
                 };
-                self.warn(format!("filter {} on {on} isn't supported; drawn without it", filter_names(filters)));
+                self.left_out(format!("filter {} on {on} isn't supported; drawn without it", filter_names(filters)));
                 vec![]
             }),
         };
@@ -498,7 +508,7 @@ impl Importer {
         let mut next = cp.clip_path();
         while let Some(c) = next {
             if clips.len() > MAX_CLIP_NEST {
-                self.warn(format!("clip paths nested more than {MAX_CLIP_NEST} deep on {label}: the deeper ones are ignored"));
+                self.left_out(format!("clip paths nested more than {MAX_CLIP_NEST} deep on {label}: the deeper ones are ignored"));
                 break;
             }
             clips.push(self.clip_node(c, ts)?);

@@ -729,6 +729,39 @@ fn partially_read_eps_requires_confirmation_before_save_back() {
     std::fs::remove_dir_all(d).unwrap();
 }
 
+/// An SVG whose import left something out asks before Save writes over the file it was read from:
+/// the file holds what the document no longer does. The same file as SVGZ asks too.
+#[test]
+fn an_svg_import_that_left_something_out_requires_confirmation_before_save_back() {
+    // Flowed text with no region to set it in, and an inline script: the import leaves both out.
+    let svg = r#"<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="0 0 200 100">
+  <rect x="10" y="10" width="80" height="40" fill="#0a0"/>
+  <flowRoot xml:space="preserve"><flowPara>Flowed</flowPara></flowRoot>
+  <script type="text/javascript">alert("kept as text, never run")</script>
+</svg>"#;
+    for (name, bytes) in [("lossy.svg", svg.as_bytes().to_vec()), ("lossy.svgz", vectorcraft_svg::compress(svg))] {
+        let d = dir(name);
+        let file = path(&d, name);
+        std::fs::write(&file, &bytes).unwrap();
+        let mut s = Session::new();
+        let opened = s.execute("document.open", &json!({ "path": file })).unwrap();
+        assert!(opened["warnings"].as_array().unwrap().iter().any(|w| w.as_str().unwrap().contains("flowRoot")), "{name}: {opened}");
+        rect(&mut s);
+        // The refusal names what was left out, not a count: the person sees what the file keeps.
+        let err = s.execute("document.save", &json!({})).unwrap_err().to_string();
+        assert!(err.contains("acknowledgeLoss"), "{name}: {err}");
+        assert!(err.contains("flowed text") || err.contains("inline scripts"), "{name}: {err}");
+        assert_eq!(std::fs::read(&file).unwrap(), bytes, "{name}: the file is untouched");
+        // Another name keeps the original, with all it has.
+        let copy = path(&d, "copy.svg");
+        s.execute("file.saveAs", &json!({ "path": copy })).unwrap();
+        assert_eq!(std::fs::read(&file).unwrap(), bytes, "{name}: Save As leaves the source alone");
+        // Save As made the document the copy's: the source is no longer the file it would replace.
+        assert!(s.execute("document.save", &json!({})).is_ok(), "{name}");
+        std::fs::remove_dir_all(d).unwrap();
+    }
+}
+
 #[test]
 fn eps_with_damaged_editing_data_requires_confirmation_before_save_back() {
     let d = dir("eps-damaged-editing");

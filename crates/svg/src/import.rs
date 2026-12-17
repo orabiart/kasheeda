@@ -126,7 +126,7 @@ pub(crate) fn svg_filters(svg: &str, room: usize, taken: impl Fn(&str) -> bool) 
 
 /// The document SVG text `svg` holds, read with `opts`, and the warnings about what it couldn't keep.
 pub(crate) fn import(svg: &str, opts: &ImportOptions, max_nodes: usize) -> Result<(Document, Vec<String>), SvgError> {
-    import_finding(svg, opts, max_nodes, &HashSet::new()).map(|(doc, warnings, _)| (doc, warnings))
+    import_finding(svg, opts, max_nodes, &HashSet::new()).map(|(doc, warnings, _, _)| (doc, warnings))
 }
 
 /// [`import`], also finding the object made of each element whose id `wanted` lists (the first
@@ -136,7 +136,7 @@ pub(crate) fn import_finding(
     opts: &ImportOptions,
     max_nodes: usize,
     wanted: &HashSet<String>,
-) -> Result<(Document, Vec<String>, crate::Found), SvgError> {
+) -> Result<(Document, Vec<String>, Vec<String>, crate::Found), SvgError> {
     // Before anything reads the tree: the XML reader, usvg, and what is made of its tree, all by
     // recursion.
     let too_deep = || SvgError::TooDeep(depth::MAX_ELEMENT_DEPTH);
@@ -165,8 +165,9 @@ pub(crate) fn import_finding(
     let units = RootUnits::of(xml.root_element());
     let root_name = root_layer_name(xml.root_element());
     let mut warnings = found.warnings;
+    let mut left_out = found.left_out;
     let text_xml = found.text_source.as_deref().map(parse).transpose()?;
-    let (src, slots) = text::prepare(svg, &xml, text_xml.as_ref(), units.dpi, &mut warnings);
+    let (src, slots) = text::prepare(svg, &xml, text_xml.as_ref(), units.dpi, &mut warnings, &mut left_out);
     // Before usvg copies what `<use>`s show and the style values of each copy: the text usvg reads.
     let spent = match &src {
         Cow::Borrowed(_) if !rewritten => spent,
@@ -197,6 +198,7 @@ pub(crate) fn import_finding(
     let mut im = Importer {
         doc,
         warnings,
+        left_out,
         mask_flags: mask_flags(&xml),
         links: found.links,
         slots,
@@ -231,10 +233,10 @@ pub(crate) fn import_finding(
     };
     im.doc.svg_scripts = found.scripts;
     if im.files.nested_text() {
-        im.warn("text inside an SVG image isn't imported".into());
+        im.left_out("text inside an SVG image isn't imported".into());
     }
     for note in im.files.left_out() {
-        im.warn(note);
+        im.left_out(note);
     }
 
     // usvg wraps everything in an id-less group carrying the viewBox transform when needed.
@@ -340,12 +342,15 @@ pub(crate) fn import_finding(
         }
     }
     im.doc.limit_depth_noting(&mut im.warnings);
-    Ok((im.doc, im.warnings, im.found))
+    Ok((im.doc, im.warnings, im.left_out, im.found))
 }
 
 struct Importer {
     doc: Document,
     warnings: Vec<String>,
+    /// The warnings that name content the import left out of the file it read: the notes the
+    /// engine refuses to write over that file without the person's word (`Loaded::left_out`).
+    left_out: Vec<String>,
     /// Opacity-mask options our export wrote, by mask id (see [`mask_flags`]).
     mask_flags: HashMap<String, (bool, bool)>,
     /// The URL of each `<a href>`'s group, by its id ([`prepass`]).
