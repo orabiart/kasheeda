@@ -1585,7 +1585,7 @@
 	Insert Glyph	إدراج محرف
 	Inserted {base} (U+{code}) instead of a presentation form: the font joins it to its neighbors by position.	أُدرج {base} (U+{code}) بدلًا من الشكل العرضي: الخط يصله بجيرانه حسب موضعه.
 	Ligatures	الوصلات الخطية
-	No OpenType feature draws this glyph here, so it replaces the character's glyph and may not join its neighbors.	لا ميزة OpenType ترسم هذا الحرف هنا، لذا يستبدل حرف المحرف وقد لا يتصل بجيرانه.
+	No OpenType feature draws this glyph here, so it replaces the character's glyph and may not join its neighbors.	لا ميزة OpenType ترسم هذا المحرف هنا، لذا يستبدل محرف الحرف وقد لا يتصل بجيرانه.
 	No alternates for the selected character.	لا بدائل للمحرف المحدد.
 	No fonts are available.	لا خطوط متاحة.
 	Ornaments	الزخارف
@@ -1597,11 +1597,11 @@
 	Use the Selected Text's Font	استخدم خط النص المحدد
 	at the end of a word	في آخر الكلمة
 	at the start of a word	في أول الكلمة
-	glyph {id}	حرف {id}
+	glyph {id}	محرف {id}
 	in the middle of a word	في وسط الكلمة
 	standing alone	منفردًا
 	{glyph} belongs to {base} (U+{base_code}) {place}; your selection is {sel} (U+{code}).	{glyph} يخص {base} (U+{base_code}) {place}؛ وتحديدك هو {sel} (U+{code}).
-	{glyph} is a glyph of {font}, not of the font the selected text is set in ({text_font}).	{glyph} حرف من {font}، لا من خط النص المحدد ({text_font}).
+	{glyph} is a glyph of {font}, not of the font the selected text is set in ({text_font}).	{glyph} محرف من {font}، لا من خط النص المحدد ({text_font}).
 	{glyph} is not an alternate of {sel} (U+{code}) as it stands in its word.	{glyph} ليس بديلًا لـ{sel} (U+{code}) كما هو في كلمته.
 	Black and White	أبيض وأسود
 	Divider	الفاصل
@@ -3744,7 +3744,7 @@ anchor	Points:	النقاط:
 @plural	{n} step|{n} steps	{n} خطوة|{n} خطوة|{n} خطوتين|{n} خطوات|{n} خطوة|{n} خطوة
 @plural	{n} action|{n} actions	{n} إجراء|{n} إجراء|{n} إجراءين|{n} إجراءات|{n} إجراء|{n} إجراء
 @plural	{n} preset|{n} presets	{n} قالب|{n} قالب|{n} قالبين|{n} قوالب|{n} قالبًا|{n} قالب
-@plural	{n} glyph|{n} glyphs	{n} حرف|{n} حرف|{n} حرفين|{n} حروف|{n} حرفًا|{n} حرف
+@plural	{n} glyph|{n} glyphs	{n} محرف|{n} محرف|{n} محرفين|{n} محارف|{n} محرفًا|{n} محرف
 @msg	Check the fold lines first.	افحص خطوط الطي أولًا.
 @msg	Two panels pass through each other.	لوحان يمرّان عبر بعضهما.
 @msg	Panels: {panels}, hinges: {hinges}	الألواح: {panels}، المفاصل: {hinges}
@@ -7145,7 +7145,7 @@ swatch	[Registration]	[تسجيل]
 @msg	at this scale the drawing is {w} × {h} pt, more than the canvas holds: choose a smaller scale or fit it to the artboard	بهذا المقياس، يبلغ حجم الرسم {w} × {h} نقطة، وهو أكبر مما تتسع له لوحة الرسم: اختر مقياساً أصغر أو اضبط الرسم ليناسب مساحة العمل
 @msg	at/rect lie outside the canvas	يقع at/rect خارج لوحة الرسم
 @msg	attribute `{key}` must be average or userDefined, not {v}	يجب أن تكون السمة `{key}` إما average أو userDefined، ولا يمكن أن تكون {v}
-@msg	attribute must be size|leading|tracking|kerning|baselineShift	يجب أن تكون السمة واحدة من القيم التالية: size|leading|tracking|kerning|baselineShift
+@msg	attribute must be size|leading|tracking|kerning|baselineShift	يجب أن تكون السمة واحدة من: size أو leading أو tracking أو kerning أو baselineShift
 @msg	attrs must be an object	يجب أن تكون السمات كائناً
 @msg	autoLeading cannot be turned off: the auto leading here is {bad} points, outside 0.1 to 5000	لا يمكن إيقاف خاصية المسافة التلقائية بين الأسطر؛ القيمة الحالية هي {bad} نقطة، وهي خارج النطاق المسموح (من 0.1 إلى 5000)
 @msg	automaticAlignTo must be true or false	يجب أن تكون قيمة automaticAlignTo إما true أو false
@@ -7522,7 +7522,7 @@ swatch	[Registration]	[تسجيل]
 @msg	finish `{id}` first (see learn.finish)	أنهِ `{id}` أولاً (راجع learn.finish)
 @msg	finish editing the pattern first	أنهِ تحرير النمط أولاً
 @msg	finish the active edit before applying Transform Each	أنهِ عملية التحرير الحالية قبل تطبيق "تعديل كل كائن"
-@msg	fit must be none|autoHeight|shrinkText|block, got {id}	يجب أن تكون قيمة الملاءمة واحدة من: none|autoHeight|shrinkText|block، ولكن تم تلقي {id}
+@msg	fit must be none|autoHeight|shrinkText|block, got {id}	يجب أن تكون قيمة الملاءمة واحدة من: none أو autoHeight أو shrinkText أو block، ولكن تم تلقي {id}
 @msg	fitToPage	fitToPage (ملاءمة للصفحة)
 @msg	flags cannot be given with a RegExp object	لا يمكن تحديد أعلام مع كائن تعبير نمطي
 @msg	flattener must be an object of flattener options, not {v}	يجب أن يكون كائن التسوية عبارة عن كائن يحتوي على خيارات التسوية، وليس {v}
@@ -7668,8 +7668,8 @@ swatch	[Registration]	[تسجيل]
 @msg	give x, y, or a handle's length or angle	حدد الإحداثيات x أو y، أو طول المقبض أو زاويته
 @msg	give {{key, value}} or {{values}}	حدد {{key, value}} أو {{values}}
 @msg	global must be true or false	يجب أن تكون القيمة global إما true (صحيح) أو false (خطأ)
-@msg	glyph {_1} is not drawn for {ch} with the character's style (such as All Caps, Small Caps or a numeral system)	لا يتم رسم الرمز {_1} لـ {ch} وفقاً لنمط المحرف (مثل الأحرف الكبيرة بالكامل All Caps، أو الأحرف الكبيرة الصغيرة Small Caps، أو نظام ترقيم معين)
-@msg	glyph {g} is not an alternate of {ch} in {_1} {_2}	الرمز {g} ليس بديلاً لـ {ch} في {_1} {_2}
+@msg	glyph {_1} is not drawn for {ch} with the character's style (such as All Caps, Small Caps or a numeral system)	لا يتم رسم المحرف {_1} لـ {ch} وفقاً لنمط المحرف (مثل «حروف كبيرة» أو «حروف كبيرة مصغّرة» أو نظام ترقيم معين)
+@msg	glyph {g} is not an alternate of {ch} in {_1} {_2}	المحرف {g} ليس بديلاً لـ {ch} في {_1} {_2}
 @msg	gradient must be "objects" or "mesh"	يجب أن تكون قيمة التدرج اللوني إما "objects" أو "mesh"
 @msg	grays must be "profile" or "black", not `{g}`	يجب أن تكون قيمة التدرج الرمادي إما "profile" أو "black"، ولا يمكن أن تكون `{g}`
 @msg	grayscale profiles can't be working spaces yet	لا يمكن استخدام ملفات تعريف التدرج الرمادي كمساحات عمل حالياً
@@ -7819,7 +7819,7 @@ swatch	[Registration]	[تسجيل]
 @msg	join two different paths	دمج مسارين مختلفين
 @msg	jump to {pc}, past the end	الانتقال إلى {pc} يتجاوز نقطة النهاية
 @msg	justification must be a Justification value	يجب أن تكون قيمة الضبط إحدى قيم ضبط الأسطر المعتمدة
-@msg	justify must be auto|left|center|right|justifyAll	يجب أن تكون قيمة الضبط واحدة من: auto|left|center|right|justifyAll
+@msg	justify must be auto|left|center|right|justifyAll	يجب أن تكون قيمة الضبط واحدة من: auto أو left أو center أو right أو justifyAll
 @msg	kbps must be a positive number, not {kbps}	يجب أن تكون قيمة kbps عدداً موجباً، وليست {kbps}
 @msg	kerning must be a number, "auto", or "optical"	يجب أن تكون قيمة تقنين الأزواج عدداً، أو "auto"، أو "optical"
 @msg	keywords must be a list of words or a comma-separated string	يجب أن تكون الكلمات المفتاحية قائمة من الكلمات أو سلسلة نصية مفصولة بفواصل
@@ -7906,7 +7906,7 @@ swatch	[Registration]	[تسجيل]
 @msg	missing `field`	مفقود: `field`
 @msg	missing `find`	مفقود: `find`
 @msg	missing `folder`	مفقود: `folder`
-@msg	missing `gid` (a glyph id, or null for the default glyph)	مفقود `gid` (معرّف الرمز "glyph id"، أو قيمة فارغة "null" للرمز الافتراضي)
+@msg	missing `gid` (a glyph id, or null for the default glyph)	مفقود: `gid` (معرّف المحرف، أو null للمحرف الافتراضي)
 @msg	missing `group`	مفقود: `group`
 @msg	missing `id`	مفقود: `id`
 @msg	missing `id` (see plugin.list)	missing `id` (راجع plugin.list)
@@ -8607,8 +8607,8 @@ swatch	[Registration]	[تسجيل]
 @msg	place is above, below or inside, not `{other}`	يجب أن تكون قيمة place إما above (فوق) أو below (تحت) أو inside (داخل)، وليس `{other}`
 @msg	placed art lies outside the canvas	العنصر المُدرج يقع خارج لوحة الرسم
 @msg	plane must be left, right or ground	يجب أن تكون قيمة plane إما left (يسار) أو right (يمين) أو ground (أرضية)
-@msg	plane must be left|right|ground	يجب أن تكون قيمة plane واحدة من: left|right|ground
-@msg	plane must be left|right|ground|none	يجب أن تكون قيمة plane واحدة من: left|right|ground|none
+@msg	plane must be left|right|ground	يجب أن تكون قيمة plane واحدة من: left أو right أو ground
+@msg	plane must be left|right|ground|none	يجب أن تكون قيمة plane واحدة من: left أو right أو ground أو none
 @msg	plug-in ABI: {0}	واجهة ثنائية للتطبيق للمكون الإضافي: {0}
 @msg	plug-in effects are not allowed in returned effects	لا يُسمح باستخدام التأثيرات الإضافية ضمن التأثيرات المُرجعة
 @msg	plug-in exceeded its {0}	تجاوزت التأثيرات الإضافية الحد المسموح به: {0}
@@ -9345,7 +9345,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the note is empty	الملاحظة فارغة
 @msg	the note is longer than 1,024 bytes	الملاحظة تتجاوز 1024 بايت
 @msg	the note is too long	الملاحظة طويلة جداً
-@msg	the object already has an opacity mask	الكائن يحتوي بالفعل على قناع تعتيم
+@msg	the object already has an opacity mask	الكائن يحتوي بالفعل على قناع عتامة
 @msg	the object cannot be {what}: it did not stop being extensible	لا يمكن أن يكون الكائن {what}: لم يتوقف عن كونه قابلاً للتوسع
 @msg	the object has no 3D effect (Extrude & Bevel, Revolve, Inflate or Rotate)	الكائن لا يحتوي على تأثير ثلاثي الأبعاد (مثل: البثق والشطب، أو التدوير، أو النفخ، أو الدوران)
 @msg	the object has no bounds	الكائن ليس له حدود
@@ -9353,7 +9353,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the object has no fill, stroke or effect	الكائن لا يحتوي على تعبئة أو حد أو تأثير
 @msg	the object has no geometry	الكائن لا يحتوي على هندسة
 @msg	the object has no graphic style (pass `name`)	الكائن لا يحتوي على نمط رسومي (مرِّر `name`)
-@msg	the object has no opacity mask	الكائن لا يحتوي على قناع تعتيم
+@msg	the object has no opacity mask	الكائن لا يحتوي على قناع عتامة
 @msg	the object has no stroke	الكائن لا يحتوي على حد
 @msg	the object has no {what} to scale	الكائن لا يحتوي على {what} لتغيير حجمه
 @msg	the object is beyond the plane's horizon	الكائن يقع خارج أفق المستوى
@@ -9768,7 +9768,7 @@ swatch	[Registration]	[تسجيل]
 @msg	unknown attribute `{attribute}`	سمة غير معروفة `{attribute}`
 @msg	unknown attribute `{key}`	سمة غير معروفة `{key}`
 @msg	unknown attribute `{k}`	سمة غير معروفة `{k}`
-@msg	unknown axis `{other}` (vertical|horizontal|free)	محور غير معروف `{other}` (عمودي|أفقي|حر)
+@msg	unknown axis `{other}` (vertical|horizontal|free)	محور غير معروف `{other}` (عمودي، أفقي، حر)
 @msg	unknown blend mode `{b}`	نمط دمج غير معروف `{b}`
 @msg	unknown blend mode {b}	نمط دمج غير معروف {b}
 @msg	unknown blending mode; `blend` is one of {_1}	نمط دمج؛ القيمة `blend` هي إحدى القيم التالية: {_1}
@@ -9824,8 +9824,8 @@ swatch	[Registration]	[تسجيل]
 @msg	unknown light setting: use color, intensity, rotation, height, softness or behind	إعداد إضاءة غير معروف: استخدم اللون، أو الشدة، أو الدوران، أو الارتفاع، أو النعومة، أو الموضع الخلفي
 @msg	unknown method `{m}` ({_1})	طريقة غير معروفة `{m}` ({_1})
 @msg	unknown mode `{other}` (gray, rgb, hsb, lab, cmyk or web)	نمط غير معروف `{other}` (رمادي، RGB، HSB، Lab، CMYK، أو ويب)
-@msg	unknown mode `{other}` (mono|cmyk)	نمط غير معروف `{other}` (أحادي اللون | CMYK)
-@msg	unknown mode `{other}` (rgb|cmyk|gray|global)	نمط غير معروف `{other}` (RGB | CMYK | رمادي | عام)
+@msg	unknown mode `{other}` (mono|cmyk)	نمط غير معروف `{other}` (أحادي اللون، CMYK)
+@msg	unknown mode `{other}` (rgb|cmyk|gray|global)	نمط غير معروف `{other}` (RGB، CMYK، رمادي، عام)
 @msg	unknown mode `{other}` (set, add, subtract)	نمط غير معروف `{other}` (تعيين، إضافة، طرح)
 @msg	unknown mode `{o}`	نمط غير معروف `{o}`
 @msg	unknown mode {m}	نمط غير معروف {m}
@@ -9874,9 +9874,9 @@ swatch	[Registration]	[تسجيل]
 @msg	unknown rule `{rule}` ({_1})	قاعدة غير معروفة `{rule}` ({_1})
 @msg	unknown rule `{r}` (see color.harmony)	قاعدة غير معروفة `{r}` (راجع color.harmony)
 @msg	unknown setting `{k}`	إعداد غير معروف `{k}`
-@msg	unknown shape `{v}` (circle|ellipse|square|diamond|line|euclidean|elliptical)	شكل غير معروف `{v}` (دائرة|قطع ناقص|مربع|معين|خط|إقليدي|إهليلجي)
-@msg	unknown side `{other}` (left|right|top|bottom)	جانب غير معروف `{other}` (يسار|يمين|أعلى|أسفل)
-@msg	unknown spacing `{o}` (smooth|steps|distance)	تباعد غير معروف `{o}` (سلس|خطوات|مسافة)
+@msg	unknown shape `{v}` (circle|ellipse|square|diamond|line|euclidean|elliptical)	شكل غير معروف `{v}` (دائرة، قطع ناقص، مربع، معين، خط، إقليدي، إهليلجي)
+@msg	unknown side `{other}` (left|right|top|bottom)	جانب غير معروف `{other}` (يسار، يمين، أعلى، أسفل)
+@msg	unknown spacing `{o}` (smooth|steps|distance)	تباعد غير معروف `{o}` (سلس، خطوات، مسافة)
 @msg	unknown tileType `{t}` ({_1})	نوع بلاطة غير معروف `{t}` ({_1})
 @msg	unknown tool `{tool}`	أداة غير معروفة `{tool}`
 @msg	unknown tool `{t}`	أداة غير معروفة `{t}`
