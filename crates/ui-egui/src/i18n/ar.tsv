@@ -3901,13 +3901,13 @@ anchor	Points:	النقاط:
 	Add to Selection	أضف إلى التحديد
 	Add to Symbols	أضف إلى الرموز
 	Additional Fonts Folder	مجلد خطوط إضافية
-	Additional Plug-ins Folder	مجلد إضافات إضافية
+	Additional Plug-ins Folder	مجلد المكونات الإضافية الإضافي
 	Amber	كهرماني
 	Anchor Eraser Brush	فرشاة محو العقد
 	Anchor Point Tool	أداة العقدة
 	Anchor Points, Handle, and Bounding Box Display	عرض العقد والمقابض والإطار المحيط
 	Anchor/Path Labels	تسميات العقد والمسارات
-	Angled Strokes…	ضربات مائلة…
+	Angled Strokes…	حدود مائلة…
 	Angles	الزوايا
 	Animated Zoom	تكبير متحرك
 	Anti-aliased Artwork	عمل فني ناعم الحواف
@@ -3929,9 +3929,9 @@ anchor	Points:	النقاط:
 	Arc Upper…	قوس علوي…
 	Arch…	قنطرة…
 	Arc…	قوس…
-	Area / Path Type	نص مساحة / مسار
+	Area / Path Type	نص مساحي / نص على مسار
 	Area Graph Tool	أداة رسم بياني مساحي
-	Area Type Tool	أداة نص المساحة
+	Area Type Tool	أداة النص المساحي
 	Arrange Intertwine Area	رتّب منطقة التشابك
 	Arrange in Grid	رتّب في شبكة
 	Arrows	أسهم
@@ -3943,7 +3943,7 @@ anchor	Points:	النقاط:
 	Ask When Modified	اسأل عند التعديل
 	Assamese	الآسامية
 	Asset Export Settings	إعدادات تصدير الأصول
-	Auto Size New Area Type	تحجيم تلقائي لنص المساحة الجديد
+	Auto Size New Area Type	تحجيم تلقائي للنص المساحي الجديد
 	Auto-Collapse Iconic Panels	طيّ اللوحات الأيقونية تلقائيًا
 	Auto-Simplify	تبسيط تلقائي
 	Auto-Smooth	تنعيم تلقائي
@@ -4004,7 +4004,7 @@ anchor	Points:	النقاط:
 	Clear Events	امسح الأحداث
 	Clear Plug-in Cache	امسح ذاكرة المكونات الإضافية المؤقتة
 	Clear Recent Commands	امسح الأوامر الأخيرة
-	Clear Script Console	امسح وحدة البرامج النصية
+	Clear Script Console	امسح وحدة تحكم النصوص البرمجية
 	Clipboard Formats	صيغ الحافظة
 	Clipboard Handling	معالجة الحافظة
 	Clipboard as PDF	الحافظة كـ PDF
@@ -4046,9 +4046,9 @@ anchor	Points:	النقاط:
 	Convert Units	حوّل الوحدات
 	Copy Artboard	انسخ مساحة العمل
 	Copy Info	معلومات النسخ
-	Copy Script Console	انسخ وحدة البرامج النصية
+	Copy Script Console	انسخ وحدة تحكم النصوص البرمجية
 	Copy Width Point	انسخ نقطة العرض
-	Copy to User Defined	انسخ إلى «معرّفة من المستخدم»
+	Copy to User Defined	انسخ إلى «محدّد من المستخدم»
 	Coral	مرجاني
 	Corners…	زوايا…
 	Craquelure…	تشقّق…
@@ -4056,7 +4056,7 @@ anchor	Points:	النقاط:
 	Create Graph	أنشئ رسمًا بيانيًا
 	Create Path	أنشئ مسارًا
 	Create Slice	أنشئ شريحة
-	Create Spine	أنشئ عمودًا فقريًا
+	Create Spine	أنشئ محورًا
 	Create Text	أنشئ نصًا
 	Croatian	الكرواتية
 	Crop	اقتصاص
@@ -4078,7 +4078,7 @@ anchor	Points:	النقاط:
 	Danish	الدنماركية
 	Dark Gray	رمادي داكن
 	Dark Rough	داكن خشن
-	Dark Strokes…	ضربات داكنة…
+	Dark Strokes…	حدود داكنة…
 	Darken	تغميق
 	Dashes to Geometry…	الشُّرَط إلى هندسة…
 	Data Recovery	استعادة البيانات
@@ -4114,7 +4114,7 @@ anchor	Points:	النقاط:
 	Delete SVG Filter	احذف مرشّح SVG
 	Delete Save for Web Preset	احذف قالب الحفظ للويب الجاهز
 	Delete Slices	احذف الشرائح
-	Delete Spine Point	احذف نقطة العمود الفقري
+	Delete Spine Point	احذف نقطة المحور
 	Delete Toolbar	احذف شريط الأدوات
 	Delete Transparency Flattener Preset	احذف قالب تسوية الشفافية الجاهز
 	Delete Width Point	احذف نقطة العرض
@@ -4167,7 +4167,7 @@ anchor	Points:	النقاط:
 	Edit Generated Art…	حرّر الرسم المولّد…
 	Edit Opacity Mask	حرّر قناع العتامة
 	Edit Paragraph Style	حرّر نمط الفقرة
-	Edit Parametric Shape	حرّر الشكل الوسيطي
+	Edit Parametric Shape	حرّر الشكل البارامتري
 	Edit Profile	حرّر ملف التعريف
 	Effect Gallery Dialog	مربع حوار معرض التأثيرات
 	Effect Options	خيارات التأثير
