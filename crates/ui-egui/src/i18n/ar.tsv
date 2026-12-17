@@ -1440,7 +1440,7 @@
 	Export the selected assets (else all of them)	صدّر الأصول المحددة (وإلا فكلها)
 	Export {count} Assets…	صدّر {count} أصول…
 	Export {count} Selected	صدّر {count} محدد
-	No assets	لا أصول
+	No assets	لا توجد أصول
 	Remove Asset	أزل الأصل
 	Remove Selected Assets	أزل الأصول المحددة
 	Remove {count} Assets	أزل {count} أصول
@@ -1484,7 +1484,7 @@
 	Duplicate Brushes	استنسخ الفرش
 	Expand Brush Strokes	توسيع حدود الفرشاة
 	New Brush	فرشاة جديدة
-	No brushes	لا فرش
+	No brushes	لا توجد فرش
 	Open Brush Library	فتح مكتبة الفرش
 	Remove Brush Stroke	أزل حد الفرشاة
 	Save Brushes…	احفظ الفرش…
@@ -1587,7 +1587,7 @@
 	Ligatures	الوصلات الخطية
 	No OpenType feature draws this glyph here, so it replaces the character's glyph and may not join its neighbors.	لا ميزة OpenType ترسم هذا المحرف هنا، لذا يستبدل محرف الحرف وقد لا يتصل بجيرانه.
 	No alternates for the selected character.	لا بدائل للمحرف المحدد.
-	No fonts are available.	لا خطوط متاحة.
+	No fonts are available.	لا توجد خطوط متاحة.
 	Ornaments	الزخارف
 	Select a character with the Type tool to see its alternates.	حدد محرفًا بأداة النص لعرض بدائله.
 	Select one character with the Type tool first.	حدد محرفًا واحدًا بأداة النص أولًا.
@@ -1679,8 +1679,8 @@
 	Missing	مفقود
 	Modified	عُدّل
 	Modified since it was read: {path}	عُدّل بعد قراءته: {path}
-	No images	لا صور
-	No matching images	لا صور مطابقة
+	No images	لا توجد صور
+	No matching images	لا توجد صور مطابقة
 	Nothing matches the Show filter.	لا شيء يطابق مرشح العرض.
 	Page	الصفحة
 	Select an image to see its Link Info.	حدد صورة لعرض معلومات رابطها.
@@ -1799,7 +1799,7 @@
 	Convert to Working Space	حوّل إلى فضاء العمل
 	Don't Color Manage This Document	لا تُدِر ألوان هذا المستند
 	Gamut Check	فحص النطاق اللوني
-	Intent:	الغرض:
+	Intent:	نية العرض:
 	Load Profile…	تحميل ملف تعريف…
 	Loading color profiles requires a desktop file picker.	تحميل ملفات تعريف الألوان يحتاج منتقي ملفات سطح المكتب.
 	Missing Profiles:	ملفات التعريف المفقودة:
@@ -1828,8 +1828,8 @@
 	Delete Symbol	احذف الرمز
 	Edit Symbol	تحرير الرمز
 	New Symbol	رمز جديد
-	No symbols in this document	لا رموز في هذا المستند
-	No unused symbols	لا رموز غير مستخدمة
+	No symbols in this document	لا توجد رموز في هذا المستند
+	No unused symbols	لا توجد رموز غير مستخدمة
 	Open Symbol Library	فتح مكتبة الرموز
 	Place Symbol Instance	ضع نسخة من الرمز
 	Replace:	استبدل:
@@ -1863,7 +1863,7 @@
 	Extrude	بثق
 	Inflate	تضخيم
 	Object type	نوع الكائن
-	Plane	مستوٍ
+	Plane	مستوى
 	Render Settings	إعدادات التصيير
 	Replace the selected 3D objects with the edges of their faces, as stroked paths.	استبدل الكائنات ثلاثية الأبعاد المحددة بحواف أوجهها، كمسارات بحدود.
 	Revolve	تدوير محوري
@@ -1902,7 +1902,7 @@
 	Hide Thumbnails	أخفِ المصغرات
 	Invert Mask	اعكس القناع
 	Isolate Blending	اعزل الدمج
-	Knockout Group	مجموعة تفريغ
+	Knockout Group	مجموعة إقصاء
 	Link Opacity Mask	اربط قناع العتامة
 	Link the mask	اربط القناع
 	Make Mask	اصنع قناعًا
@@ -1950,7 +1950,7 @@
 	Return to the original drawing to place the file	ارجع إلى الرسم الأصلي لوضع الملف
 	Unembed…	أزل التضمين…
 	Reading the file…	جارٍ قراءة الملف…
-	The plug-in is computing…	الملحق يحسب…
+	The plug-in is computing…	المكون الإضافي يحسب…
 	Reading the installed fonts…	جارٍ قراءة الخطوط المثبتة…
 	Preparing the image…	جارٍ تجهيز الصورة…
 	Tracing the colors…	جارٍ تتبع الألوان…
@@ -1990,7 +1990,7 @@
 	Use 	استخدم 
 	Graphics: {adapter}	الرسوميات: {adapter}
 	Open-source vector illustration in pure Rust.	رسم متجهي مفتوح المصدر بلغة Rust الخالصة.
-	Part of ArtCraft. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + Kasheeda.	رخصة MIT أو Apache-2.0. الخطوط: Source Sans 3 وInter وJetBrains Mono ‏(OFL). الأيقونات: Lucide ‏(ISC) + كشيدة.
+	Part of ArtCraft. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + Kasheeda.	رسم متجهي مفتوح المصدر بلغة Rust. جزء من ArtCraft. رخصة MIT أو Apache-2.0. الخطوط: Source Sans 3 وInter وJetBrains Mono.
 	Add Command	أضف أمرًا
 	Add Tool…	أضف أداة…
 	Duplicate Toolbar	استنسخ شريط الأدوات
@@ -1999,7 +1999,7 @@
 	Move Down	حرّك لأسفل
 	Move Up	حرّك لأعلى
 	New Toolbar	شريط أدوات جديد
-	No matching commands	لا أوامر مطابقة
+	No matching commands	لا توجد أوامر مطابقة
 	Remove Command	أزل الأمر
 	Remove Tool	أزل الأداة
 	Remove from Toolbar	أزل من شريط الأدوات
@@ -2081,7 +2081,7 @@
 	Columns:	الأعمدة:
 	Reference Point	نقطة المرجع
 	Seed:	البذرة:
-	The selection has no key object.	لا كائن أساسي في التحديد.
+	The selection has no key object.	لا كائن رئيسي في التحديد.
 	Tick Width or Height.	حدّد العرض أو الارتفاع.
 	Weight:	الوزن:
 	Changed since the last check.	تغيّر منذ آخر فحص.
@@ -2091,7 +2091,7 @@
 	Fix Selected	أصلح المحدد
 	Issues	المشكلات
 	Issues fixed: {count}	مشكلات أُصلحت: {count}
-	No issues found.	لا مشكلات.
+	No issues found.	لا توجد مشكلات.
 	Open a document to check it for issues.	افتح مستندًا لفحصه من المشكلات.
 	Add as Effect	أضف كتأثير
 	Adjustment	ضبط
@@ -2173,7 +2173,7 @@
 	Search artboards	ابحث في مساحات العمل
 	Select by Artboards	حدد حسب مساحات العمل
 	Select:	التحديد:
-	No images match.	لا صور مطابقة.
+	No images match.	لا توجد صور مطابقة.
 	Search images	ابحث في الصور
 	Select by Link Status	حدد حسب حالة الرابط
 	Zoom to Selection	قرّب على التحديد
@@ -2315,7 +2315,7 @@
 	Reset all	صفّر الكل
 	Reset all 3D settings to their defaults.	أعد كل إعدادات ثلاثي الأبعاد إلى افتراضياتها.
 	Reset all Revolve settings to their defaults.	أعد كل إعدادات التدوير المحوري إلى افتراضياتها.
-	Revolve angle	زاوية التدوير
+	Revolve angle	زاوية التدوير المحوري
 	Rotation X	الدوران X
 	Rotation Y	الدوران Y
 	Rotation Z	الدوران Z
@@ -5560,7 +5560,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Global Edit is off	ميزة «التحرير الشامل» معطلة
 @msg	Global Edit works on paths, compound paths, symbol instances and groups of them	تعمل ميزة «التحرير الشامل» على المسارات، والمسارات المركبة، ونسخ الرموز، ومجموعات منها
 @msg	Graphic Style Options needs one selected style	تتطلب خيارات النمط الرسومي تحديد نمط واحد
-@msg	Graphics map onto the Plane, Extrude, Revolve and Inflate object types	يمكن تطبيق الرسومات على الكائنات من أنواع: المستوى، والبثق، والتدوير، والنفخ
+@msg	Graphics map onto the Plane, Extrude, Revolve and Inflate object types	يمكن تطبيق الرسومات على الكائنات من أنواع: المستوى، والبثق، والتدوير المحوري، والنفخ
 @msg	HEIC and HEIF images can't be opened in this build	لا يمكن فتح صور بصيغة HEIC أو HEIF هنا build
 @msg	HTML Text applies to object slices of type only	ينطبق نص HTML على شرائح الكائنات من هذا النوع فقط
 @msg	History Options… is not available	خيار «السجل…» غير متاح
@@ -5601,7 +5601,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Live Paint: these paths are too degenerate to paint	التلوين المباشر: هذه المسارات معقدة أو تالفة لدرجة تمنع تلوينها
 @msg	Live Paint: {e} to paint	التلوين المباشر: استخدم {e} للتلوين
 @msg	Make Guides: select paths	إنشاء خطوط إرشاد: حدد المسارات
-@msg	Map Art maps symbols onto Extrude & Bevel (Classic) and Revolve (Classic)	تعيّن ميزة «تعيين العمل الفني» الرموز على الأشكال الناتجة عن «البثق والشطب» أو «التدوير»
+@msg	Map Art maps symbols onto Extrude & Bevel (Classic) and Revolve (Classic)	تعيّن ميزة «تعيين العمل الفني» الرموز على الأشكال الناتجة عن «البثق والشطب» أو «التدوير المحوري»
 @msg	Measured anchor no longer exists	العقدة المقاسة لم تعد موجودة
 @msg	Measured path no longer exists	المسار المقاس لم يعد موجوداً
 @msg	Measured segment no longer exists	المقطع المقاس لم يعد موجودًا
@@ -5710,18 +5710,18 @@ swatch	[Registration]	[تسجيل]
 @msg	Retype finished, but the document or its selection changed meanwhile: run it again	اكتملت عملية إعادة التعرف على النص، لكن المستند أو التحديد تغير أثناء ذلك: حاول مجدداً
 @msg	Retype: no selected shape matches a glyph of an available font ({_1} checked)	إعادة التعرف على النص: لا يوجد شكل محدد يطابق أي رمز في الخطوط المتاحة (تم فحص {_1})
 @msg	Retype: select outlined text (paths or compound paths)	إعادة التعرف على النص: حدد نص محول إلى مسارات (مسارات أو مسارات مركبة)
-@msg	Revolve cap must be a boolean	يجب أن تكون قيمة غطاء التدوير منطقية
-@msg	Revolve edge must be left or right	يجب أن تكون حافة التدوير إما «يسار» أو «يمين»
-@msg	Revolve maps graphics onto its side: map them onto the front	تقوم عملية التدوير بتعيين الرسومات على الجانب؛ عيّنها على الواجهة الأمامية
-@msg	Revolve paint is too complex for this surface; reduce Segments or simplify the gradient	تلوين التدوير معقد للغاية بالنسبة لهذا السطح؛ قلل عدد القطاعات أو بسّط التدرج اللوني
-@msg	Revolve profile contains invalid coordinates	يحتوي ملف تعريف التدوير على إحداثيات غير صالحة
-@msg	Revolve profile is too complex	ملف تعريف التدوير معقد للغاية
-@msg	Revolve projection is not finite	إسقاط التدوير ليس قيمة محدودة
-@msg	Revolve requires a group holding a shape with at least two anchors	تتطلب عملية التدوير مجموعة تحتوي على شكل يضم نقطتي ربط على الأقل
-@msg	Revolve requires a shape with at least two anchors	تتطلب عملية التدوير شكلاً يضم نقطتي ربط على الأقل
-@msg	Revolve requires finite profile coordinates within 100 million points	تتطلب عملية التدوير إحداثيات محدودة لملف التعريف ضمن نطاق 100 مليون نقطة
-@msg	Revolve surface is too complex; reduce Segments or simplify the profile	سطح التدوير معقد للغاية؛ قلل عدد القطاعات أو بسّط ملف التعريف
-@msg	Revolve surface is too complex; simplify the profile	سطح التدوير معقد للغاية؛ تبسيط المخطط
+@msg	Revolve cap must be a boolean	يجب أن تكون قيمة غطاء التدوير المحوري منطقية
+@msg	Revolve edge must be left or right	يجب أن تكون حافة التدوير المحوري إما «يسار» أو «يمين»
+@msg	Revolve maps graphics onto its side: map them onto the front	تقوم عملية التدوير المحوري بتعيين الرسومات على الجانب؛ عيّنها على الواجهة الأمامية
+@msg	Revolve paint is too complex for this surface; reduce Segments or simplify the gradient	تلوين التدوير المحوري معقد للغاية بالنسبة لهذا السطح؛ قلل عدد القطاعات أو بسّط التدرج اللوني
+@msg	Revolve profile contains invalid coordinates	يحتوي ملف تعريف التدوير المحوري على إحداثيات غير صالحة
+@msg	Revolve profile is too complex	ملف تعريف التدوير المحوري معقد للغاية
+@msg	Revolve projection is not finite	إسقاط التدوير المحوري ليس قيمة محدودة
+@msg	Revolve requires a group holding a shape with at least two anchors	تتطلب عملية التدوير المحوري مجموعة تحتوي على شكل يضم نقطتي ربط على الأقل
+@msg	Revolve requires a shape with at least two anchors	تتطلب عملية التدوير المحوري شكلاً يضم نقطتي ربط على الأقل
+@msg	Revolve requires finite profile coordinates within 100 million points	تتطلب عملية التدوير المحوري إحداثيات محدودة لملف التعريف ضمن نطاق 100 مليون نقطة
+@msg	Revolve surface is too complex; reduce Segments or simplify the profile	سطح التدوير المحوري معقد للغاية؛ قلل عدد القطاعات أو بسّط ملف التعريف
+@msg	Revolve surface is too complex; simplify the profile	سطح التدوير المحوري معقد للغاية؛ تبسيط المخطط
 @msg	Revolve visibility cannot split the projected boundary	لا يمكن لعملية «إظهار الدوران» تقسيم الحدود المسقطة
 @msg	Revolve visibility creates too many fragments	تؤدي عملية «إظهار الدوران» إلى إنشاء عدد كبير جداً من الأجزاء
 @msg	Revolve visibility creates too many vector anchors	تؤدي عملية «إظهار الدوران» إلى إنشاء عدد كبير جداً من العقد المتجهية
@@ -5864,7 +5864,7 @@ swatch	[Registration]	[تسجيل]
 @msg	There is no window to show the dialog in.	لا توجد نافذة لعرض مربع الحوار فيها.
 @msg	This name can't be used.	لا يمكن استخدام هذا الاسم
 @msg	This shortcut file is in a form Kasheeda can't read.	ملف الاختصار هذا بتنسيق لا يمكن لبرنامج كشيدة قراءته.
-@msg	Too many Revolve faces for visibility evaluation	عدد كبير جدًا من أوجه التدوير لتقييم الرؤية
+@msg	Too many Revolve faces for visibility evaluation	عدد كبير جدًا من أوجه التدوير المحوري لتقييم الرؤية
 @msg	Too many breaks to remove at once	عدد كبير جدًا من الفواصل المراد إزالتها دفعة واحدة
 @msg	Too many pieces to make at once	عدد كبير جدًا من الأجزاء المراد إنشاؤها دفعة واحدة
 @msg	Too many type objects to change at once	عدد كبير جدًا من كائنات النص المراد تغييرها دفعة واحدة
@@ -9347,7 +9347,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the note is too long	الملاحظة طويلة جداً
 @msg	the object already has an opacity mask	الكائن يحتوي بالفعل على قناع عتامة
 @msg	the object cannot be {what}: it did not stop being extensible	لا يمكن أن يكون الكائن {what}: لم يتوقف عن كونه قابلاً للتوسع
-@msg	the object has no 3D effect (Extrude & Bevel, Revolve, Inflate or Rotate)	الكائن لا يحتوي على تأثير ثلاثي الأبعاد (مثل: البثق والشطب، أو التدوير، أو النفخ، أو الدوران)
+@msg	the object has no 3D effect (Extrude & Bevel, Revolve, Inflate or Rotate)	الكائن لا يحتوي على تأثير ثلاثي الأبعاد (مثل: البثق والشطب، أو التدوير المحوري، أو النفخ، أو الدوران)
 @msg	the object has no bounds	الكائن ليس له حدود
 @msg	the object has no content a variable can drive	الكائن لا يحتوي على محتوى يمكن التحكم فيه بواسطة متغير
 @msg	the object has no fill, stroke or effect	الكائن لا يحتوي على تعبئة أو حد أو تأثير
@@ -9955,7 +9955,7 @@ swatch	[Registration]	[تسجيل]
 @msg	zOrder needs a ZOrderMethod value	يتطلب zOrder قيمة من نوع ZOrderMethod
 @msg	zipped 1-bit PSD image data with prediction can't be read	لا يمكن قراءة بيانات صور PSD أحادية البت المضغوطة التي تستخدم التنبؤ
 @msg	zone is tab, center, left, right, top, bottom, above or below, not `{other}`	يجب أن تكون المنطقة واحدة من القيم التالية: tab، أو center، أو left، أو right، أو top، أو bottom، أو above، أو below؛ ولا يمكن أن تكون `{other}`
-@msg	zone needs an anchor: dock beside a panel with anchor, or in a new dock column with side (Start or End)	تتطلب المنطقة مرساة: إما بالإرساء بجانب لوحة لها مرساة، أو في عمود إرساء جديد مع تحديد الجانب (البداية Start أو النهاية End)
+@msg	zone needs an anchor: dock beside a panel with anchor, or in a new dock column with side (Start or End)	تتطلب المنطقة مرساة: إما بالإرساء بجانب لوحة مثبّتة بمرساة، أو في عمود إرساء جديد مع تحديد الجانب (البداية Start أو النهاية End)
 @msg	zoom must be from {min} to {max}	يجب أن تكون قيمة التكبير ضمن النطاق من {min} إلى {max}
 @msg	zoom must be positive	يجب أن تكون قيمة التكبير موجبة
 @msg	{BEVEL_NAME} must be a string	يجب أن تكون {BEVEL_NAME} سلسلة نصية
