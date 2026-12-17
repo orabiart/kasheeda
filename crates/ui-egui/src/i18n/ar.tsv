@@ -19,7 +19,7 @@
 	Open…	فتح…
 	Save	حفظ
 	Save…	حفظ…
-	Save As…	حفظ باسم…
+	Save As…	احفظ باسم…
 	New	جديد
 	New…	جديد…
 	Close	إغلاق
@@ -467,13 +467,13 @@
 	Safe Mode…	الوضع الآمن…
 	Same	نفس
 	Saturate…	تشبع…
-	Save Grid as Preset…	حفظ الشبكة كقالب جاهز…
-	Save Selection…	حفظ التحديد…
-	Save a Copy…	حفظ نسخة…
-	Save as PDF…	حفظ بصيغة PDF…
-	Save as Template…	حفظ كقالب…
-	Save for Office Documents…	حفظ لمستندات أوفيس…
-	Save for Web (Legacy)…	حفظ للويب (القديم)…
+	Save Grid as Preset…	احفظ الشبكة كقالب جاهز…
+	Save Selection…	احفظ التحديد…
+	Save a Copy…	احفظ نسخة…
+	Save as PDF…	احفظ بصيغة PDF…
+	Save as Template…	احفظ كقالب…
+	Save for Office Documents…	احفظ لمستندات أوفيس…
+	Save for Web (Legacy)…	احفظ للويب (القديم)…
 	Saved Selection	تحديد محفوظ
 	Saved View	عرض محفوظ
 	Scale Text Attributes	تحجيم خصائص النص
@@ -622,7 +622,7 @@
 	Release to Layers (Build)	توزيع على طبقات (بناء)
 	Release to Layers (Sequence)	توزيع على طبقات (تسلسل)
 	Reverse Order	عكس الترتيب
-	Save Selection	حفظ التحديد
+	Save Selection	احفظ التحديد
 	Select Art of Highlighted Rows	تحديد عمل الصفوف المظللة
 	Show All Layers	أظهر كل الطبقات
 	Template	قالب
@@ -696,8 +696,8 @@
 	No options	لا توجد خيارات
 	Opacity:	العتامة:
 	Opacity: {value}	العتامة: {value}
-	Redefine Graphic Style	إعادة تعريف النمط الرسومي
-	Redefine Graphic Style “{name}”	إعادة تعريف النمط الرسومي «{name}»
+	Redefine Graphic Style	أعد تعريف النمط الرسومي
+	Redefine Graphic Style “{name}”	أعد تعريف النمط الرسومي «{name}»
 	Reduce to Basic Appearance	اختزل إلى المظهر الأساسي
 	Remove Item	أزل العنصر
 	Show Effect	أظهر التأثير
@@ -886,8 +886,8 @@
 	Preset Details	تفاصيل القالب الجاهز
 	Preset Categories	فئات القوالب الجاهزة
 	Preset Name	اسم القالب الجاهز
-	Save Preset	حفظ القالب الجاهز
-	Save Document Preset	حفظ قالب المستند الجاهز
+	Save Preset	احفظ القالب الجاهز
+	Save Document Preset	احفظ قالب المستند الجاهز
 	Saved Presets	القوالب الجاهزة المحفوظة
 	Blank Document Presets	قوالب المستندات الفارغة الجاهزة
 	Blank Document Presets ({n})	قوالب المستندات الفارغة الجاهزة ({n})
@@ -899,15 +899,15 @@
 	Working	قيد العمل
 	Working: {name}	قيد العمل: {name}
 	Clipboard	الحافظة
-	Art & Illustration	فن ورسوم توضيحية
-	Film & Video	فيلم وفيديو
+	Art & Illustration	فنون ورسوم توضيحية
+	Film & Video	أفلام وفيديو
 	Mobile	جوال
 	Web	ويب
-	Photo	صورة
+	Photo	صور
 	Page cards	بطاقات الصفحات
 	Glyph cards	بطاقات المحارف
 	Strong names	أسماء واضحة
-	At most 256 document presets can be saved	يمكن حفظ 256 قالب مستند جاهز كحد أقصى
+	At most 256 document presets can be saved	يمكن حفظ 256 قالب مستند جاهزًا كحد أقصى
 	No saved presets yet.	لا توجد قوالب جاهزة محفوظة بعد.
 	resolution in pixels per inch	الدقة بالبكسل لكل بوصة
 	Landscape, 10 x 8	عرضي، 10 × 8
@@ -925,8 +925,8 @@
 	Convert Selected Anchor Points to Corner	تحويل العقد المحددة إلى زوايا
 	Convert Selected Anchor Points to Smooth	تحويل العقد المحددة إلى ناعمة
 	Anchors:	العقد:
-	Connect Selected End Points	وصل نقاط النهاية المحددة
-	Cut Path at Selected Anchor Points	قطع المسار عند العقد المحددة
+	Connect Selected End Points	صِل نقاط النهاية المحددة
+	Cut Path at Selected Anchor Points	اقطع المسار عند العقد المحددة
 	Corner Radius:	نصف قطر الزاوية:
 	Alignment Guides	خطوط إرشاد المحاذاة
 	Snap to Tangent	الالتصاق بالمماس
@@ -958,8 +958,8 @@
 	Place Image	وضع صورة
 	Fidelity:	الدقة:
 	Tool Options…	خيارات الأداة…
-	Connect	وصل
-	Cut Path	قطع المسار
+	Connect	صِل
+	Cut Path	اقطع المسار
 	Release Clipping Mask	إلغاء قناع القص
 	Isolate	عزل
 	Release Compound Path	إلغاء المسار المركب
@@ -1031,7 +1031,7 @@
 	Middle Eastern & South Asian Every-line Composer	مُنشئ الأسطر للشرق الأوسط وجنوب آسيا
 	Standard Single-line Composer	مُنشئ السطر الواحد القياسي
 	Standard Every-line Composer	مُنشئ الأسطر القياسي
-	Roman Hanging Punctuation	علامات الترقيم الرومانية المعلقة
+	Roman Hanging Punctuation	علامات الترقيم اللاتينية المعلّقة
 	Justification…	ضبط الأسطر…
 	Hyphenation…	فصل الكلمات…
 	Top-to-Top Leading	تباعد علوي-علوي
@@ -1060,7 +1060,7 @@
 	Community	المجتمع
 	Quick skill guide	دليل سريع للمهارات
 	Embedded Image	صورة مضمّنة
-	Replace…	استبدال…
+	Replace…	استبدل…
 	Preset	قالب جاهز
 	Objects on Path Options	خيارات الكائنات على المسار
 	Pivot	محور الدوران
@@ -1093,17 +1093,17 @@
 	Isolation path	مسار العزل
 	Rulers & Grids	المساطر والشبكات
 	Snap Options	خيارات الالتصاق
-	Keyboard Increment	زيادة لوحة المفاتيح
+	Keyboard Increment	مقدار زيادة لوحة المفاتيح
 	Align Top	محاذاة للأعلى
 	Align Center	محاذاة للوسط
 	Align Bottom	محاذاة للأسفل
 	Justify Vertically	ضبط رأسي
 	<Opacity Mask>	‏<قناع العتامة>
-	Vertical Guide	دليل رأسي
-	Horizontal Guide	دليل أفقي
+	Vertical Guide	خط إرشاد رأسي
+	Horizontal Guide	خط إرشاد أفقي
 	Default Swatches	عينات الألوان الافتراضية
 	Other Library…	مكتبة أخرى…
-	Save Swatch Library…	حفظ مكتبة العينات…
+	Save Swatch Library…	احفظ مكتبة العينات…
 	Delete “{name}”?	حذف «{name}»؟
 	Art using a deleted global swatch keeps its colour.	العمل الفني الذي يستخدم عينة عامة محذوفة يحتفظ بلونه.
 	Open Swatch Library	فتح مكتبة العينات
@@ -1111,8 +1111,8 @@
 	Graph Data…	بيانات الرسم البياني…
 	Select a text object	حدد كائن نص
 	More Paragraph options	خيارات فقرة إضافية
-	Word Gap	فراغ الكلمات
-	Line Gap	فراغ الأسطر
+	Word Gap	تباعد الكلمات
+	Line Gap	تباعد الأسطر
 	Fully Enclosed	مغلق تمامًا
 	Touching	ملامس
 	Character Alternates	بدائل الحروف
@@ -1133,16 +1133,16 @@
 	Transparent (Default)	شفاف (افتراضي)
 	Saved	محفوظ
 	Branding	هوية بصرية
-	Social	سوشيال ميديا
-	Save a Copy	حفظ نسخة
-	Save as Template	حفظ كقالب
-	Save As	حفظ باسم
+	Social	وسائل التواصل
+	Save a Copy	احفظ نسخة
+	Save as Template	احفظ كقالب
+	Save As	احفظ باسم
 	Legacy .ai Options	خيارات ملف .ai القديم
 	{format} Options	خيارات {format}
-	Save each artboard to a separate file	حفظ كل مساحة عمل في ملف منفصل
+	Save each artboard to a separate file	احفظ كل مساحة عمل في ملف منفصل
 	Use Artboards	استخدم مساحات العمل
 	Include Linked Files	تضمين الملفات المرتبطة
-	Embed ICC Profiles	تضمين ملفات ICC
+	Embed ICC Profiles	تضمين ملفات تعريف ICC
 	Create PDF-Compatible File	إنشاء ملف متوافق مع PDF
 	Use Compression	استخدم الضغط
 	Include Editing Data for Other Apps	تضمين بيانات التحرير لتطبيقات أخرى
@@ -1163,17 +1163,17 @@
 	PDF-compatible	متوافق مع PDF
 	Legacy (version 7)	قديم (الإصدار 7)
 	Flatten	تسوية
-	Omit	إسقاط
+	Omit	استبعاد
 	Hidden Layer	طبقة مخفية
-	Make Visible	جعلها مرئية
+	Make Visible	اجعلها مرئية
 	Editable	قابل للتحرير
 	Outlines	المسارات
 	Kasheeda {release} and later (version {n})	كشيدة {release} وما بعده (الإصدار {n})
 	Opaque	معتم
-	Type is written as glyph outlines, which need no fonts.	يُكتب النص كحدود حروف، لا تحتاج إلى خطوط.
+	Type is written as glyph outlines, which need no fonts.	يُكتب النص كمسارات حروف، لا تحتاج إلى خطوط.
 	A legacy .ai file holds one artboard: each artboard you check is saved as a separate file.	ملف .ai القديم يحمل مساحة عمل واحدة: كل مساحة تحددها تُحفظ في ملف منفصل.
 	{count} of {total} artboards	{count} من {total} مساحة عمل
-	Check an artboard to save.	حدد مساحة عمل لحفظها.
+	Check an artboard to save.	أشّر مساحة عمل لحفظها.
 	(No artwork selected)	(لا يوجد عمل فني محدد)
 	{title} (selection)	{title} (تحديد)
 	Calligraphic Brush	فرشاة خطية
@@ -1258,7 +1258,7 @@
 	Gradient Fill: click to apply	تعبئة التدرج: اضغط للتطبيق
 	Gradient swatches	عينات التدرجات
 	No gradient swatches	لا توجد عينات تدرجات
-	Save to Swatches	حفظ في العينات
+	Save to Swatches	احفظ في العينات
 	Edit the stop	تحرير العلامة
 	Eyedropper: click the art to sample the stop's colour	القطارة: اضغط العمل الفني لأخذ لون العلامة
 	Location:	الموضع:
@@ -1268,7 +1268,7 @@
 	Reset to White, Black	إعادة الضبط إلى الأبيض والأسود
 	Show Presets	أظهر القوالب الجاهزة
 	Hide Presets	أخفِ القوالب الجاهزة
-	Save Gradient Preset…	حفظ قالب تدرج جاهز…
+	Save Gradient Preset…	احفظ قالب تدرج جاهز…
 	Delete Gradient Preset	احذف قالب التدرج الجاهز
 	No gradient to save	لا يوجد تدرج لحفظه
 # The shell's own leftovers and the hint bar, from the Arabic window shot of 2026-12-06.
@@ -1487,7 +1487,7 @@
 	No brushes	لا فرش
 	Open Brush Library	فتح مكتبة الفرش
 	Remove Brush Stroke	أزل ضربة الفرشاة
-	Save Brushes…	حفظ الفرش…
+	Save Brushes…	احفظ الفرش…
 	Select art and use New Brush to make one.	حدد عملًا فنيًا واستخدم «فرشاة جديدة» لصنع واحدة.
 	Show {kind} Brushes	عرض فرش {kind}
 	Standard Vertical Roman Alignment	محاذاة رومانية رأسية قياسية
@@ -1517,7 +1517,7 @@
 	No saved themes	لا أنساق محفوظة
 	RGB	RGB
 	Rule:	القاعدة:
-	Save changes to {name}	حفظ التغييرات في {name}
+	Save changes to {name}	احفظ التغييرات في {name}
 	Save theme to My Themes	احفظ النسق في «أنساقي»
 	Set the current fill or stroke to the selected color	اجعل التعبئة أو الحد الحالي باللون المحدد
 	Set the selected color to the current color	اجعل اللون المحدد هو اللون الحالي
@@ -1551,7 +1551,7 @@
 	Overprints	الأوفربرنت
 	Preview the document as it is now	عاين المستند كما هو الآن
 	Refresh	تحديث
-	Save Transparency Flattener Preset…	حفظ قالب تسوية الشفافية الجاهز…
+	Save Transparency Flattener Preset…	احفظ قالب تسوية الشفافية الجاهز…
 	Break Link to Graphic Style	افصل الربط بنمط الرسم
 	Delete Graphic Style (Alt-click: without asking)	احذف نمط الرسم (Alt+نقرة: دون سؤال)
 	Delete the graphic style “{name}”?	أحذف نمط الرسم «{name}»؟
@@ -1936,7 +1936,7 @@
 	Objects	الكائنات
 	Previous Data Set	مجموعة البيانات السابقة
 	Rename Data Set…	أعد تسمية مجموعة البيانات…
-	Save Variable Library…	حفظ مكتبة المتغيرات…
+	Save Variable Library…	احفظ مكتبة المتغيرات…
 	Select All Bound Objects	حدد كل الكائنات المرتبطة
 	Select Bound Object	حدد الكائن المرتبط
 	Unbind Variable	افصل المتغير
@@ -2476,7 +2476,7 @@
 	Modified:	عُدّل:
 	Rating:	التقييم:
 	Reopen File Info after reverting the drawing	أعد فتح «معلومات الملف» بعد إعادة الرسم
-	Save Metadata Template…	حفظ قالب البيانات الوصفية…
+	Save Metadata Template…	احفظ قالب البيانات الوصفية…
 	Templates	القوالب
 	Templates Folder	مجلد القوالب
 	The metadata template is larger than 8 MB.	قالب البيانات الوصفية أكبر من 8 ميغابايت.
@@ -3118,7 +3118,7 @@
 	Format Settings	إعدادات الصيغة
 	Formats:	الصيغ:
 	PDF Preset:	قالب PDF الجاهز:
-	Save Preset…	حفظ القالب الجاهز…
+	Save Preset…	احفظ القالب الجاهز…
 	Gridline every:	خط شبكة كل:
 	Horizon Height:	ارتفاع الأفق:
 	One Point	نقطة واحدة
@@ -3319,7 +3319,7 @@
 	Pivot:	المحور:
 	Rotate:	التدوير:
 	Artboard:	مساحة العمل:
-	Save for Office Documents	حفظ لمستندات Office
+	Save for Office Documents	احفظ لمستندات أوفيس
 	Transparent Background	خلفية شفافة
 	Preview is paused. Return to the document this dialog was opened for.	المعاينة متوقفة مؤقتًا. ارجع إلى المستند الذي فُتح له هذا الحوار.
 	Divide and Outline Will Remove Unpainted Artwork	«التقسيم والتحديد» سيزيل العمل الفني غير الملوّن
@@ -3396,18 +3396,18 @@
 	Drag a light to move it. The arrow keys move the focused light; Shift steps 15°.	اسحب ضوءًا لتحريكه. ومفاتيح الأسهم تحرّك الضوء المركّز عليه؛ وShift يحرّكه 15°.
 	Move Light to Back	حرّك الضوء إلى الخلف
 	Move Light to Front	حرّك الضوء إلى الأمام
-	Save Brush Library	حفظ مكتبة الفرش
+	Save Brush Library	احفظ مكتبة الفرش
 	Selected Brushes Only	الفرش المحددة فقط
 	A File…	ملف…
 	Return to the original drawing to save its library	ارجع إلى الرسم الأصلي لحفظ مكتبته
 	Save To:	احفظ في:
 	User Defined Libraries	مكتبات معرّفة من المستخدم
-	Save Graphic Style Library	حفظ مكتبة أنماط الرسم
+	Save Graphic Style Library	احفظ مكتبة أنماط الرسم
 	Selected Styles Only	الأنماط المحددة فقط
 	GPL palettes keep solid colours only, as RGB.	لوحات GPL تحفظ الألوان الصلبة فقط، بصيغة RGB.
-	Save Swatch Library	حفظ مكتبة العينات
+	Save Swatch Library	احفظ مكتبة العينات
 	Swatch exchange files keep solid colors only.	ملفات تبادل العينات تحفظ الألوان الصلبة فقط.
-	Save Symbol Library	حفظ مكتبة الرموز
+	Save Symbol Library	احفظ مكتبة الرموز
 	Selected Symbols Only	الرموز المحددة فقط
 	Saved names can only be edited in the document this dialog was opened for.	الأسماء المحفوظة تُحرَّر فقط في المستند الذي فُتح له هذا الحوار.
 	The document was reverted. Reopen the dialog to edit saved names.	أُعيد المستند. أعد فتح الحوار لتحرير الأسماء المحفوظة.
@@ -5376,7 +5376,7 @@ swatch	[Registration]	[تسجيل]
 	W: {:.1}%\nH: {:.1}%	ع: {:.1}%\nأ: {:.1}%
 	{:.1}°	{:.1}°
 	{a:.1}°	{a:.1}°
-	Redefine {name}	إعادة تعريف {name}
+	Redefine {name}	أعد تعريف {name}
 	X11 (XWayland) When a Pen Is Attached	X11 (XWayland) عند توصيل قلم
 @msg	"{0}" is not a colour: write it as #rrggbb	"{0}" ليس لوناً: يجب كتابته بصيغة #rrggbb
 @msg	$.appEncoding: give an encoding's name, as a string	$.appEncoding: يجب تحديد اسم الترميز كسلسلة نصية
@@ -9489,7 +9489,7 @@ swatch	[Registration]	[تسجيل]
 @msg	the shape's numbers are out of range	قيم الشكل تقع خارج النطاق المسموح به
 @msg	the shapes are too complex: at most 2000 segments in all	الأشكال معقدة للغاية: يجب ألا يتجاوز إجمالي عدد القطع 2000 قطعة
 @msg	the shapes are too degenerate to combine	الأشكال مشوهة لدرجة تمنع دمجها
-@msg	the shapes cross themselves and each other too often to combine	الأشكال تتقاطع مع نفسها ومع بعضها البعض بشكل مفرط دمج
+@msg	the shapes cross themselves and each other too often to combine	تتقاطع الأشكال مع نفسها ومع بعضها أكثر من اللازم للدمج
 @msg	the slice would leave the canvas	ستخرج الشريحة عن حدود لوحة الرسم
 @msg	the slices are stored in version {v}, which isn't read	تم تخزين الشرائح في الإصدار {v}، وهو إصدار غير مدعوم للقراءة
 @msg	the slices are too large for PSD (at most 4 GB)	حجم الشرائح أكبر من الحد المسموح به في ملفات PSD (بحد أقصى 4 جيجابايت)
