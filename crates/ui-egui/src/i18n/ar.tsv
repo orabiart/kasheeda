@@ -230,7 +230,7 @@
 	Blending Mode	نمط الدمج
 	Bow	انحناء
 	Bring Forward	تقديم خطوة
-	Bristle Brush Strokes	ضربات فرشاة الشعيرات
+	Bristle Brush Strokes	حدود فرشاة الشعيرات
 	Brush Libraries	مكتبات الفرش
 	Brush Strokes	ضربات الفرشاة
 	Bullets and Numbering	نقاط التعداد والترقيم
@@ -1049,10 +1049,10 @@
 	Sharp	حاد
 	Round	دائري
 	Square	مربع
-	Contour	كنتور
+	Contour	محيط
 	Distance	المسافة
 	Bake	تثبيت
-	Turn the Contour into plain paths	تحويل الكنتور إلى مسارات عادية
+	Turn the Contour into plain paths	تحويل المحيط إلى مسارات عادية
 	Welcome to Kasheeda	مرحبًا بك في كشيدة
 	Vector illustration — fast, open, scriptable.	رسم متجهي — سريع ومفتوح وقابل للبرمجة.
 	New file	ملف جديد
@@ -3776,7 +3776,7 @@ anchor	Points:	النقاط:
 	Common Tangents…	المماسات المشتركة…
 	Compact Tools	أدوات مضغوطة
 	Compound Shapes	أشكال مركّبة
-	Contour Tool	أداة الكنتور
+	Contour Tool	أداة المحيط
 	Convert Layers to Symbols	حوّل الطبقات إلى رموز
 	Create Swatch Legend…	أنشئ مفتاح عينات…
 	Cutting Tools	أدوات القص
@@ -5417,11 +5417,11 @@ swatch	[Registration]	[تسجيل]
 @msg	A preset with this name already exists.	يوجد بالفعل قالب جاهز يحمل هذا الاسم
 @msg	A print job from an earlier script still waits for approval	توجد مهمة طباعة من برنامج نصي سابق لا تزال بانتظار الموافقة
 @msg	A profile supports one Revolve effect. Edit the existing effect's options instead.	يدعم الملف الشخصي تأثير تدوير واحدًا فقط؛ عدّل خيارات التأثير الموجود حاليًا بدلاً من ذلك
-@msg	A tag is added to a page item's tags, not to the document's	تُضاف الوسم إلى وسوم عنصر الصفحة، وليس إلى وسوم المستند
+@msg	A tag is added to a page item's tags, not to the document's	يُضاف الوسم إلى وسوم عنصر الصفحة
 @msg	Add Points at Crossings: a path went missing	إضافة نقاط عند التقاطعات: فُقد أحد المسارات
 @msg	Align to Key Object isn't available with the Artboard tool	خيار "المحاذاة إلى كائن رئيسي" غير متاح عند استخدام أداة "مساحة العمل"
 @msg	An object takes one 3D effect. Edit the existing effect's options, or remove it first.	لا يمكن تطبيق سوى تأثير ثلاثي الأبعاد واحد على الكائن؛ لذا يجب تعديل خيارات التأثير الموجود حالياً أو إزالته أولاً.
-@msg	Angles require two straight segments	تتطلب الزوايا قطعتين مستقيمتين
+@msg	Angles require two straight segments	تتطلب الزوايا مقطعَي خط مستقيمين
 @msg	Application.printerList is not available here	Application.printerList غير متاح هنا
 @msg	Application.printerList needs an open document	يتطلب Application.printerList وجود مستند مفتوح
 @msg	ArrayBuffer must be called with new	يجب استدعاء ArrayBuffer باستخدام الكلمة المفتاحية new
@@ -5468,7 +5468,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Choose a precision from 0 to 6	حدد درجة الدقة (من 0 إلى 6)
 @msg	Choose original artwork, not a dimension's generated paths	اختر عملاً فنياً أصلياً، وليس مسارات تم إنشاؤها بواسطة أداة الأبعاد
 @msg	Choose two different points	اختر نقطتين مختلفتين
-@msg	Choose two non-parallel straight segments	اختر قطعتين مستقيمتين غير متوازيتين
+@msg	Choose two non-parallel straight segments	اختر مقطعَي خط مستقيمين غير متوازيين
 @msg	Choose two nonzero angle arms	اختر ضلعين يشكلان زاوية لا تساوي صفراً
 @msg	Click in type with a Type tool to split it	استخدم أداة الكتابة وانقر داخل النص لتقسيمه
 @msg	Click on the canvas to place the artboards (Esc cancels)	انقر على لوحة الرسم لتحديد أماكن مساحات العمل (اضغط Esc للإلغاء)
@@ -5539,7 +5539,7 @@ swatch	[Registration]	[تسجيل]
 @msg	Error.prototype.toString was called on a value that is not an object	تم استدعاء Error.prototype.toString على قيمة ليست كائناً
 @msg	Expand Appearance: a plug-in effect in the selection can't be expanded in Safe Mode	توسيع المظهر: لا يمكن توسيع تأثير إضافي ضمن العناصر المحددة في "الوضع الآمن"
 @msg	Expand Appearance: the selection has a basic appearance	توسيع المظهر: العناصر المحددة ذات مظهر أساسي
-@msg	Expand: no brush strokes selected	توسيع: لم يتم تحديد أي ضربات فرشاة
+@msg	Expand: no brush strokes selected	توسيع: لم يتم تحديد أي حدود فرشاة
 @msg	Expand: no gradient fills	توسيع: لا توجد تعبئات متدرجة
 @msg	Expand: nothing to expand	توسيع: لا يوجد شيء لتوسيعه
 @msg	Export cancelled	تم إلغاء التصدير
@@ -5549,7 +5549,7 @@ swatch	[Registration]	[تسجيل]
 @msg	File.seek: takes a position and a mode	File.seek: تتطلب تحديد موضع ونمط
 @msg	File.seek: the mode must be 0, 1 or 2	File.seek: يجب أن يكون النمط 0 أو 1 أو 2
 @msg	File.seek: the position must be a finite number	File.seek: يجب أن يكون الموضع عدداً محدداً
-@msg	File: the host gave no path	File: لم يقم المضيف بتوفير مسار
+@msg	File: the host gave no path	File: لم يوفّر المضيف مسارًا
 @msg	Fill Area: no enclosed area under the pointer	تعبئة المنطقة: لا توجد منطقة مغلقة تحت المؤشر
 @msg	First measured segment no longer exists	المقطع المقاس الأول لم يعد موجوداً
 @msg	Flatten Transparency: select objects to flatten	تسوية الشفافية: حدد العناصر المراد تسويتها
@@ -10109,7 +10109,7 @@ swatch	[Registration]	[تسجيل]
 @msg	{key}: at most {KINSOKU_CATEGORY_MAX} characters	{key}: بحد أقصى {KINSOKU_CATEGORY_MAX} من الرموز
 @msg	{key}: give color, none, swatch or gradient	{key}: يجب تحديد لون، أو قيمة "none"، أو عينة لونية، أو تدرج لوني
 @msg	{key}: unknown setting `{k}` (a paint takes {_1})	{key}: إعداد غير معروف `{k}` (عنصر التلوين "paint" يتطلب {_1})
-@msg	{kind} files have no transparency, and the file would have {what}: flatten it first (object.flattenTransparency)	{kind} الملفات لا تدعم الشفافية، والملف يحتوي على {what}: ادمج الشفافية أولاً (باستخدام object.flattenTransparency)
+@msg	{kind} files have no transparency, and the file would have {what}: flatten it first (object.flattenTransparency)	ملفات {kind} لا تدعم الشفافية، والملف يحتوي على {what}: ادمج الشفافية أولاً (باستخدام object.flattenTransparency)
 @msg	{k} `{v}` is not one of the choices	{k} `{v}` ليس أحد الخيارات المتاحة
 @msg	{k} has control characters	{k} يحتوي على رموز تحكم
 @msg	{k} has control characters or line breaks	{k} يحتوي على رموز تحكم أو فواصل أسطر
@@ -10204,7 +10204,7 @@ swatch	[Registration]	[تسجيل]
 @msg	{noun} {_1} cannot be distorted this way: its corners would be too close together for a perspective map	{noun} {_1} لا يمكن تشويهه بهذه الطريقة: ستصبح زواياه متقاربة جداً بحيث لا تصلح لإنشاء منظور
 @msg	{noun} {_1} cannot be distorted this way: its corners would cross the warp's horizon	{noun} {_1} لا يمكن تشويهه بهذه الطريقة: ستتجاوز زواياه أفق عملية التشويه
 @msg	{noun} {_1} cannot be distorted this way: its corners would not make a convex shape	{noun} {_1} لا يمكن تشويهه بهذه الطريقة: لن تشكل زواياه شكلاً محدباً
-@msg	{paragraphs} paragraphs (limit {MAX_INPUT_RUNS})	{paragraphs} فقرات (الحد {MAX_INPUT_RUNS})
+@msg	{paragraphs} paragraphs (limit {MAX_INPUT_RUNS})	{paragraphs} فقرات (الحد الأقصى {MAX_INPUT_RUNS})
 @msg	{path} can't be found: relink it first	{path} غير موجود: يجب إعادة ربطه أولاً
 @msg	{path} is not a folder	{path} ليس مجلداً
 @msg	{path}: copy takes a DCS file only when its plates are inside it; relink to it where its plate files are	{path}: لا يمكن نسخ ملف DCS إلا إذا كانت لوحاته موجودة بداخله؛ أعد الربط به في الموقع الذي توجد فيه ملفات اللوحة الخاصة به
@@ -10220,21 +10220,21 @@ swatch	[Registration]	[تسجيل]
 @msg	{shown} is not an XPath 1.0 function	{shown} ليست دالة من دوال XPath 1.0
 @msg	{source} is not a gradient	{source} ليست تدرجاً لونياً
 @msg	{status} ({e})	{status} ({e})
-@msg	{std} files are CMYK, and the file would have colours in {_1}	{std} الملفات تستخدم نظام الألوان CMYK، بينما سيحتوي الملف على ألوان بنظام {_1}
-@msg	{std} files embed their fonts, and the file would have one that isn't	{std} الملفات تتضمن خطوطاً مدمجة، بينما يحتوي الملف على خط غير مدمج
+@msg	{std} files are CMYK, and the file would have colours in {_1}	ملفات {std} تستخدم نظام الألوان CMYK، بينما سيحتوي الملف على ألوان بنظام {_1}
+@msg	{std} files embed their fonts, and the file would have one that isn't	ملفات {std} تتضمن خطوطاً مدمجة، بينما يحتوي الملف على خط غير مدمج
 @msg	{target} is the file this document was read from, and reading it left things out ({what}): writing over it would lose them for good. Write another file instead, or pass acknowledgeLoss: true to replace it anyway	{target} هو الملف الذي قُرئ منه هذا المستند، وقد أدت عملية القراءة إلى فقدان بعض العناصر ({what})؛ لذا فإن الكتابة فوق هذا الملف ستؤدي إلى فقدان تلك العناصر نهائياً. اكتب ملفاً آخر بدلاً من ذلك، أو مرر المعامل acknowledgeLoss: true لاستبداله على أي حال
 @msg	{title}: not saved, so not closed	{title}: لم يتم حفظه، وبالتالي لم يتم إغلاقه
 @msg	{tool} isn't in a toolbar group of several tools	{tool} ليس ضمن مجموعة أدوات تحتوي على أدوات متعددة
 @msg	{ty} brushes need selected art (or params.{k})	{ty} تتطلب الفرش وجود عنصر فني محدد (أو params.{k})
-@msg	{var_key} must be 0 or more	يجب أن تكون قيمة {var_key} قيمته 0 أو أكثر
+@msg	{var_key} must be 0 or more	يجب أن تكون قيمة {var_key} 0 أو أكثر
 @msg	{var_key} must be at most {most}	{var_key} يجب ألا تتجاوز قيمته {most}
 @msg	{v} is not an asset id	{v} ليس معرف أصل
 @msg	{v} names no layer or sublayer	{v} لا يشير إلى أي طبقة أو طبقة فرعية
 @msg	{what} can't be exported in 3D: {e}	{what} لا يمكن تصديره بصيغة ثلاثية الأبعاد: {e}
-@msg	{what} can't be intertwined	{what} لا يمكن دمجه
+@msg	{what} can't be intertwined	{what} لا يمكن تشابكه
 @msg	{what} doesn't fit the paper with its bleed and marks	{what} لا يتناسب مع مساحة الورقة عند احتساب هوامش القص والعلامات
 @msg	{what} is at most {max}	{what} قيمته القصوى هي {max}
-@msg	{what} is larger than {_1} MiB	{what} أكبر من {_1} ميجابايت
+@msg	{what} is larger than {_1} MiB	{what} أكبر من {_1} ميبي بايت
 @msg	{what} is not a function	{what} ليس دالة
 @msg	{what} is not available yet	{what} غير متاح بعد
 @msg	{what} is not iterable	{what} غير قابل للتكرار
