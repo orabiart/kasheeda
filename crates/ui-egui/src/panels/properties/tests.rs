@@ -184,7 +184,7 @@ fn a_selection_change_draws_the_window_in_one_pass() {
     for round in 0..2 {
         for (what, ids) in [("select two", json!([a, b])), ("select one", json!([b])), ("select the other", json!([a]))] {
             app.run("select.set", json!({ "ids": ids })).unwrap();
-            assert_eq!(passes(&mut app), 1, "{what}, round {round}");
+            assert_eq!(passes(&mut app), 1, "{what}, round {round}{}", pass_diagnostic());
             assert_eq!(passes(&mut app), 1, "the frame after {what}, round {round}");
         }
     }
@@ -2173,10 +2173,8 @@ fn canceled_property_corner_kind_keeps_the_selected_anchors_and_undo() {
 }
 
 /// TEMPORARY (17 December 2026): how many egui passes a selection change takes in the window, by configuration, to
-/// find what asks for the second one. Panics with the table so the chunk's `tail -400` keeps it. Remove once the
-/// cause is fixed.
-#[test]
-fn zz_selection_pass_diagnostic() {
+/// find what asks for the second one. The window test puts it in its failure message. Remove once the cause is fixed.
+fn pass_diagnostic() -> String {
     fn counts(setup: fn(&mut VectorcraftApp)) -> Vec<u64> {
         let mut app = new_app();
         let (a, b) = (rect(&mut app, 20.0, 20.0, 40.0, 40.0), rect(&mut app, 120.0, 20.0, 60.0, 30.0));
@@ -2223,5 +2221,5 @@ fn zz_selection_pass_diagnostic() {
         let c = counts(*setup);
         format!("{label}: settled {} then {c:?}", c[0])
     }).collect();
-    panic!("pass diagnostic (settled, select two, select one, select two):\n{}", table.join("\n"));
+    format!("\npass diagnostic (settled, select two, select one, select two):\n{}", table.join("\n"))
 }
