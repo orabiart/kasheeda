@@ -231,9 +231,19 @@ fn save_brushes_writes_a_user_library_that_reopens_and_adds_to_another_document(
     // Reopened in a library panel, its brush goes into another document.
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
     app.run("window.userBrushLibrary1", json!({})).unwrap();
-    assert_eq!(last_open(&app.ui).map(|p| p.id.as_str()), Some("user/Pens.vectorcraft"));
-    let (name, lib) = BrushLibraries::get(&app, "user/Pens.vectorcraft").unwrap();
+    assert_eq!(last_open(&app.ui).map(|p| p.id.as_str()), Some("user/Pens.ka"));
+    let (name, lib) = BrushLibraries::get(&app, "user/Pens.ka").unwrap();
     assert_eq!((name.as_str(), lib.len()), ("Pens", 1), "only the selected brush");
+    // The file it wrote is a .ka document holding the brush, as the engine's `brush.saveLibrary` does.
+    let file = std::fs::read_dir(&dir)
+        .unwrap()
+        .filter_map(|e| e.ok())
+        .map(|e| e.path())
+        .find(|p| p.extension().is_some_and(|x| x == "ka"))
+        .expect("a saved .ka brush library");
+    let saved = vectorcraft_format::load(&std::fs::read(&file).unwrap()).unwrap();
+    let names: Vec<String> = vectorcraft_brush::library(&saved).into_iter().map(|b| b.name).collect();
+    assert_eq!(names, ["Quill"], "the saved library holds the selected brush");
     let undo = undo_len(&app);
     click(&mut app, &ctx, "Quill", Modifiers::NONE, 1.0);
     assert!(has(&app, "Quill"));
