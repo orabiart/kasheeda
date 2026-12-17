@@ -442,10 +442,10 @@
 	Recent Fonts	الخطوط الأخيرة
 	Recolor Artwork…	إعادة تلوين العمل الفني…
 	Recolor with Preset	إعادة تلوين بقالب جاهز
-	Refresh Monitor Profile	تحديث ملف الشاشة
+	Refresh Monitor Profile	تحديث ملف تعريف الشاشة
 	Release	إلغاء
 	Release Guides	إلغاء الخطوط الإرشادية
-	Release Selection	تحرير التحديد
+	Release Selection	إخراج التحديد من التسلسل
 	Release with Perspective	تحرير مع المنظور
 	Remove Anchor Points	إزالة العقد
 	Remove Threading	إزالة التسلسل
@@ -830,7 +830,7 @@
 	Artboard Name	اسم مساحة العمل
 	Current Tool	الأداة الحالية
 	Date and Time	التاريخ والوقت
-	Document Color Profile	ملف ألوان المستند
+	Document Color Profile	ملف تعريف ألوان المستند
 	First Artboard	أول مساحة عمل
 	Fit All	ملاءمة الكل
 	Fit on Screen	ملاءمة الشاشة
@@ -871,7 +871,7 @@
 	Landscape	عرضي
 	Square Pixels	بكسلات مربعة
 	Pixel Aspect Ratio	نسبة أبعاد البكسل
-	Color Profile	ملف الألوان
+	Color Profile	ملف تعريف اللون
 	Depth	العمق
 	Background Contents	محتوى الخلفية
 	Background Color	لون الخلفية
@@ -3897,7 +3897,7 @@ anchor	Points:	النقاط:
 	Add to Custom Dictionary	أضف إلى القاموس المخصص
 	Add to Graphic Styles	أضف إلى أنماط الرسم
 	Add to Library	أضف إلى المكتبة
-	Add to Profiles	أضف إلى الملفات التعريفية
+	Add to Profiles	أضف إلى ملفات التعريف
 	Add to Selection	أضف إلى التحديد
 	Add to Symbols	أضف إلى الرموز
 	Additional Fonts Folder	مجلد خطوط إضافية
@@ -4168,7 +4168,7 @@ anchor	Points:	النقاط:
 	Edit Opacity Mask	حرّر قناع العتامة
 	Edit Paragraph Style	حرّر نمط الفقرة
 	Edit Parametric Shape	حرّر الشكل الوسيطي
-	Edit Profile	حرّر الملف التعريفي
+	Edit Profile	حرّر ملف التعريف
 	Effect Gallery Dialog	مربع حوار معرض التأثيرات
 	Effect Options	خيارات التأثير
 	Effects	التأثيرات
@@ -4416,7 +4416,7 @@ anchor	Points:	النقاط:
 	Load Actions…	حمّل الإجراءات…
 	Load All Styles…	حمّل كل الأنماط…
 	Load Character Styles…	حمّل أنماط المحارف…
-	Load Color Profile…	حمّل الملف التعريفي اللوني…
+	Load Color Profile…	حمّل ملف تعريف اللون…
 	Load Color Table	حمّل جدول الألوان
 	Load EPS into Clipboard	حمّل EPS إلى الحافظة
 	Load Image into Clipboard	حمّل صورة إلى الحافظة
@@ -4517,7 +4517,7 @@ anchor	Points:	النقاط:
 	New Character Style…	نمط محارف جديد…
 	New Color Group…	مجموعة ألوان جديدة…
 	New Document Presets	قوالب المستند الجديد الجاهزة
-	New Document Profiles	ملفات المستند الجديد التعريفية
+	New Document Profiles	ملفات تعريف المستند الجديد
 	New Graphic Style	نمط رسم جديد
 	New Layer Options…	خيارات طبقة جديدة…
 	New Library Group	مجموعة مكتبة جديدة
@@ -4678,7 +4678,7 @@ anchor	Points:	النقاط:
 	Reload Bevels	أعد تحميل الحواف المشطوفة
 	Remember Import Matches	تذكّر مطابقات الاستيراد
 	Remove Breaks	أزل الفواصل
-	Remove Color Profile…	أزل الملف التعريفي اللوني…
+	Remove Color Profile…	أزل ملف تعريف اللون…
 	Remove Corners	أزل الزوايا
 	Remove Guide	أزل الدليل
 	Remove JavaScript File	أزل ملف JavaScript
@@ -4760,7 +4760,7 @@ anchor	Points:	النقاط:
 	Reset Horizontal Scale	صفّر القياس الأفقي
 	Reset Keyboard Shortcuts	صفّر اختصارات لوحة المفاتيح
 	Reset Learn Progress	صفّر تقدّم التعلّم
-	Reset Profile	صفّر الملف التعريفي
+	Reset Profile	صفّر ملف التعريف
 	Reset Retype Panel	صفّر لوحة إعادة الكتابة
 	Reset Ruler Origin	صفّر أصل المسطرة
 	Reset Symbol Instance	صفّر نسخة الرمز
@@ -5121,9 +5121,9 @@ anchor	Points:	النقاط:
 	Use Japanese Crop Marks	استخدم علامات القص اليابانية
 	Use Library Item	استخدم عنصر المكتبة
 	Use Low Resolution Proxy for Linked EPS	استخدم بديلًا منخفض الدقة لملفات EPS المرتبطة
-	Use Monitor Profile for Canvas	استخدم ملف تعريف الشاشة للوحة القماشية
+	Use Monitor Profile for Canvas	استخدم ملف تعريف الشاشة للوحة الرسم
 	Use Precise Cursors	استخدم مؤشرات دقيقة
-	Use Profile Defaults	استخدم إعدادات الملف التعريفي الافتراضية
+	Use Profile Defaults	استخدم إعدادات ملف التعريف الافتراضية
 	Use System Defaults for Edit Original	استخدم إعدادات النظام الافتراضية لتحرير الأصل
 	Use fonts embedded in imported PDFs	استخدم الخطوط المضمّنة في ملفات PDF المستوردة
 	User Interface	واجهة المستخدم
@@ -5144,8 +5144,8 @@ anchor	Points:	النقاط:
 	Wide Sharp	عريض حاد
 	Width Point	نقطة العرض
 	Width Point Edit…	تحرير نقطة العرض…
-	Width Profile	ملف العرض التعريفي
-	Width Profiles	ملفات العرض التعريفية
+	Width Profile	ملف العرض
+	Width Profiles	ملفات العرض
 	Width Tool	أداة السُّمك
 	Wrinkle Tool	أداة التجاعيد
 	XML ID	معرّف XML
