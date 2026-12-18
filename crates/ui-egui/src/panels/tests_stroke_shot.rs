@@ -17,10 +17,13 @@ fn stroke_panel_arabic_word_window_shot() {
     run(&mut app, "paint.setStroke", json!({"color": "#222222"}));
     let mut p = Panel::new(app, stroke::show);
     p.room(egui::vec2(320.0, 700.0));
+    // A new room settles over two frames; one leaves the picture blank.
+    p.frame();
     p.frame();
     p.shot("stroke-panel");
     // The panel's ≡ menu row Hide Options, then the compact panel it leaves.
     p.app().run("ui.stroke.options", json!({})).unwrap();
+    p.frame();
     p.frame();
     p.shot("stroke-panel-hidden");
 }
