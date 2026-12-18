@@ -200,24 +200,26 @@ pub const EDITING_DAMAGED: &str = "this file's editing data can't be read: it op
 /// used → (document, warnings, restored).
 fn restore_or_import(
     editing: Option<(bool, impl FnOnce() -> Option<Vec<u8>>)>,
-    import: impl FnOnce() -> Result<(Document, Vec<String>)>,
-) -> Result<(Document, Vec<String>, bool)> {
+    import: impl FnOnce() -> Result<(Document, Vec<String>, Vec<String>)>,
+) -> Result<(Document, Vec<String>, Vec<String>, bool)> {
     let mut fallback = None;
     if let Some((intact, bytes)) = editing {
         let native = if intact { bytes() } else { None };
         match native.and_then(|b| decode_native_file(&b).ok()) {
             Some((mut doc, _, mut warnings)) => {
                 warnings.extend(vectorcraft_text::FontDb::global().bind_document_file_fonts(&mut doc));
-                return Ok((doc, warnings, true));
+                return Ok((doc, warnings, Vec::new(), true));
             }
             None => fallback = Some(if intact { EDITING_DAMAGED } else { EDITING_STALE }),
         }
     }
-    let (doc, mut warnings) = import()?;
+    let (doc, mut warnings, mut losses) = import()?;
     if let Some(why) = fallback {
+        // The file's editing data can't be read: saving it again would lose it.
         warnings.insert(0, why.to_string());
+        losses.insert(0, why.to_string());
     }
-    Ok((doc, warnings, false))
+    Ok((doc, warnings, losses, false))
 }
 
 /// Decode a native file and install its colour profiles, preserving profile and depth warnings.
@@ -247,14 +249,23 @@ fn through_editing_data(
     doc: Document,
     warnings: Vec<String>,
     unit: f64,
-) -> (Document, Vec<String>, bool) {
-    let Some(layers) = layers else { return (doc, warnings, false) };
+) -> (Document, Vec<String>, Vec<String>, bool) {
+    let Some(layers) = layers else { return (doc, warnings, Vec::new(), false) };
     let outlined = opts.text_as == vectorcraft_pdf::TextAs::Outlines;
-    let (doc, mut warnings, read) =
-        vectorcraft_eps::layered_ai_from(layers, doc, warnings, outlined, opts.trust_editing_data, unit, opts.legacy_names);
+    let read = vectorcraft_eps::layered_ai_from_imported(
+        layers,
+        doc,
+        vectorcraft_eps::Notes::from(warnings),
+        outlined,
+        opts.trust_editing_data,
+        unit,
+        opts.legacy_names,
+    );
+    let (read, layers_read) = read;
+    let (doc, mut warnings, left_out) = (read.document, read.warnings, read.left_out);
     // The layers weren't read (or couldn't be): the notes of reading the PDF part still hold.
-    if !read {
-        return (doc, warnings, false);
+    if !layers_read {
+        return (doc, warnings, left_out, false);
     }
     // The layers' text objects hold type and the stroked paths around it, which can include stroked
     // glyphs the PDF part kept as outlines: without any such glyph in the document, the warnings on
@@ -265,13 +276,13 @@ fn through_editing_data(
     // The layers hold the art that the PDF part leaves out or, in a PDF, that the import clipped
     // to the page.
     warnings.retain(|w| w != vectorcraft_pdf::OFF_ARTBOARD_NOTE && w != vectorcraft_pdf::PAST_PAGE_NOTE);
-    (doc, warnings, true)
+    (doc, warnings, left_out, true)
 }
 
 /// A `.ai` saved without PDF compatibility (its PDF part is a placeholder page), `opened`, from the
 /// editor's own copy of its art alone: `None` when the file has none (or the pages picked don't
 /// name every page, or layers or the editing data are off), an error when it can't be read.
-fn from_editing_data_alone(opened: &vectorcraft_pdf::Opened, opts: &LoadOptions) -> Option<Result<(Document, Vec<String>)>> {
+fn from_editing_data_alone(opened: &vectorcraft_pdf::Opened, opts: &LoadOptions) -> Option<Result<(Document, Vec<String>, Vec<String>)>> {
     if !every_page(opened.page_count(), opts) || !opts.layers || !opts.editing_data {
         return None;
     }
@@ -286,11 +297,12 @@ fn editing_copy_alone(
     decoded: &std::result::Result<Vec<u8>, String>,
     opts: &LoadOptions,
     widths: vectorcraft_pdf::PageWidths,
-) -> Result<(Document, Vec<String>)> {
+) -> Result<(Document, Vec<String>, Vec<String>)> {
     decoded
         .as_ref()
         .map_err(Clone::clone)
-        .and_then(|data| vectorcraft_eps::ai_alone_decoded(data, opts.legacy_names, widths))
+        .and_then(|data| vectorcraft_eps::ai_alone_decoded_imported(data, opts.legacy_names, widths))
+        .map(|read| (read.document, read.warnings, read.left_out))
         .map_err(|why| err(format!("this file was saved without PDF compatibility, and its editing data can't be read ({why})")))
 }
 
@@ -326,7 +338,7 @@ fn editing_copy(opened: &vectorcraft_pdf::Opened, opts: &LoadOptions) -> Option<
 /// is read, its first note saying why. Else `e`: as it is when pages are picked, layers or the
 /// editing data are off, or the file has no editing data, and followed by why when the file has
 /// editing data that can't be read. Its type is outlines when `opts` asks.
-fn without_pdf_part(bytes: &[u8], opts: &LoadOptions, e: EngineError) -> Result<(Document, Vec<String>)> {
+fn without_pdf_part(bytes: &[u8], opts: &LoadOptions, e: EngineError) -> Result<(Document, Vec<String>, Vec<String>)> {
     if opts.pages.is_some() || !opts.layers || !opts.editing_data {
         return Err(e);
     }
@@ -334,13 +346,19 @@ fn without_pdf_part(bytes: &[u8], opts: &LoadOptions, e: EngineError) -> Result<
         vectorcraft_eps::decode_ai_private(private)
     })
     .and_then(|private| {
-        private.map(|p| p.data.and_then(|data| vectorcraft_eps::ai_alone_on_page_decoded(&data, p.trim, p.user_unit, opts.legacy_names))).transpose()
+        private
+            .map(|p| p.data.and_then(|data| vectorcraft_eps::ai_alone_on_page_decoded_imported(&data, p.trim, p.user_unit, opts.legacy_names)))
+            .transpose()
     });
     match read {
-        Ok(Some((doc, warnings))) => {
-            let notes =
-                std::iter::once(format!("the PDF part couldn't be read ({e}): the file opened from its editing data")).chain(warnings).collect();
-            Ok(outlined_if_asked(doc, notes, opts))
+        Ok(Some(read)) => {
+            // The PDF part is lost: saving over the file would lose it for good.
+            let note = format!("the PDF part couldn't be read ({e}): the file opened from its editing data");
+            let mut left_out = read.left_out;
+            left_out.insert(0, note.clone());
+            let notes: Vec<String> = std::iter::once(note).chain(read.warnings).collect();
+            let (doc, notes) = outlined_if_asked(read.document, notes, opts);
+            Ok((doc, notes, left_out))
         }
         Ok(None) => Err(e),
         Err(why) => Err(err(format!("{e}; its editing data couldn't be read either ({why})"))),
@@ -462,11 +480,15 @@ pub fn load_with(name: &str, bytes: &[u8], opts: &LoadOptions) -> Result<Loaded>
             }
             // A `.ai` keeps the artboard its header gives; an EPS comes in on its page.
             let import = if matches!(format.id, "ai" | "ait") { vectorcraft_eps::import_ai } else { vectorcraft_eps::import_names };
-            restore_or_import(editing, || {
-                let r = import(bytes, opts.editing_data, opts.trust_editing_data, opts.legacy_names)
-                    .map_err(|e| err(format!("can't open `{}`: {e}", file_name(name))))?;
-                Ok((r.document, r.warnings))
-            })?
+            {
+                let (doc, warnings, losses, restored) = restore_or_import(editing, || {
+                    let r = import(bytes, opts.editing_data, opts.trust_editing_data, opts.legacy_names)
+                        .map_err(|e| err(format!("can't open `{}`: {e}", file_name(name))))?;
+                    Ok((r.document, r.warnings, r.left_out))
+                })?;
+                left_out = losses;
+                (doc, warnings, restored)
+            }
         }
         "vectorcraft" | "template" => {
             let (mut d, info, mut warnings) = decode_native_file(bytes)?;
@@ -480,11 +502,11 @@ pub fn load_with(name: &str, bytes: &[u8], opts: &LoadOptions) -> Result<Loaded>
             let editing = vectorcraft_svg::editing(&text).map(|e| (e.intact, move || vectorcraft_format::base64_decode(&e.data)));
             // Relative links are found in the SVG's folder (when `name` is a path).
             let folder = std::path::Path::new(name).parent().map(|f| f.to_string_lossy()).filter(|f| !f.is_empty()).map(|f| absolute_path(&f));
-            restore_or_import(editing, || {
-                let (doc, warnings, losses) = open_svg(&text, folder.as_deref())?;
+            {
+                let (doc, warnings, losses, restored) = restore_or_import(editing, || open_svg(&text, folder.as_deref()))?;
                 left_out = losses;
-                Ok((doc, warnings))
-            })?
+                (doc, warnings, restored)
+            }
         }
         "pdf" | "ai" | "ait" => {
             // The file is read and checked once, for the document it carries, its pages, the
@@ -499,7 +521,7 @@ pub fn load_with(name: &str, bytes: &[u8], opts: &LoadOptions) -> Result<Loaded>
                 Ok(o) => super::pdfimport::import(bytes, o, opts, format.id != "pdf"),
                 Err(e) => Err(err(e)),
             };
-            let mut read = restore_or_import(editing, || {
+            let (read_doc, read_warnings, read_losses, restored) = restore_or_import(editing, || {
                 // The widths the PDF part gives the characters of its fonts, which tell installed
                 // copies of a font apart: read once, when the editing copy is.
                 let page_widths = std::cell::OnceCell::new();
@@ -508,20 +530,24 @@ pub fn load_with(name: &str, bytes: &[u8], opts: &LoadOptions) -> Result<Loaded>
                 // alone, the PDF part not imported. Else what was read of the layers is kept for
                 // reading them with the PDF part.
                 let mut layers = None;
+                // What the import of the file left out: saving it again would lose it.
+                let mut losses: Vec<String> = Vec::new();
                 if let Some((o, private)) = opened.as_ref().ok().filter(|_| reads_layers_alone(opts)).and_then(|o| Some((o, editing_copy(o, opts)?)))
                 {
                     let pages = o.trim_pages();
-                    match vectorcraft_eps::ai_layers_alone_decoded(private, &pages.sizes, pages.user_unit, opts.legacy_names, widths()) {
-                        Ok((mut doc, warnings)) => {
+                    match vectorcraft_eps::ai_layers_alone_decoded_imported(private, &pages.sizes, pages.user_unit, opts.legacy_names, widths()) {
+                        Ok(read) => {
+                            let mut doc = read.document;
                             doc.setup.bleed = pages.bleed;
                             editing_data = true;
-                            return Ok((doc, warnings));
+                            return Ok((doc, read.warnings, read.left_out));
                         }
                         Err(read) => layers = Some(read),
                     }
                 }
                 match imported() {
                     Ok(r) => {
+                        losses.extend(r.left_out);
                         // The editor's copy, read once the import is done with the pages, unless
                         // its layers were read before it.
                         let private = layers.is_none().then(|| opened.as_ref().ok().and_then(|o| editing_copy(o, opts))).flatten();
@@ -543,31 +569,39 @@ pub fn load_with(name: &str, bytes: &[u8], opts: &LoadOptions) -> Result<Loaded>
                             .then(copy_alone)
                             .flatten()
                             .and_then(|read| read.ok())
-                            .map(|(doc, warnings)| outlined_if_asked(doc, warnings, opts));
+                            .map(|(doc, warnings, left)| {
+                                losses.extend(left);
+                                outlined_if_asked(doc, warnings, opts)
+                            });
                         let (doc, warnings, read) = match alone {
                             Some((doc, warnings)) => (doc, warnings, true),
                             None => {
                                 let layers = layers.or_else(|| private.map(|p| vectorcraft_eps::AiLayers::decoded(p).with_page_widths(widths())));
-                                through_editing_data(layers, opts, r.document, r.warnings, r.user_unit)
+                                let (doc, warnings, left, read) = through_editing_data(layers, opts, r.document, r.warnings, r.user_unit);
+                                losses.extend(left);
+                                (doc, warnings, read)
                             }
                         };
                         editing_data = read;
-                        Ok((doc, warnings))
+                        Ok((doc, warnings, losses))
                     }
                     // Saved without its PDF part: the editing copy is all the file has (`pages` that
                     // name every page read it as the whole file).
-                    Err(e) if is_placeholder(&e) => opened
-                        .as_ref()
-                        .ok()
-                        .and_then(|o| from_editing_data_alone(o, opts))
-                        .unwrap_or(Err(e))
-                        .map(|(doc, warnings)| outlined_if_asked(doc, warnings, opts))
-                        .inspect(|_| editing_data = true),
+                    Err(e) if is_placeholder(&e) => {
+                        let read = opened.as_ref().ok().and_then(|o| from_editing_data_alone(o, opts)).unwrap_or(Err(e));
+                        let (doc, warnings, left) = read?;
+                        losses.extend(left);
+                        editing_data = true;
+                        let (doc, warnings) = outlined_if_asked(doc, warnings, opts);
+                        Ok((doc, warnings, losses))
+                    }
                     // A PDF part that can't be read (a stream the import refuses): the editing copy
                     // alone where it reads, else the error.
                     Err(e) => without_pdf_part(bytes, opts, e).inspect(|_| editing_data = true),
                 }
             })?;
+            left_out = read_losses;
+            let mut read = (read_doc, read_warnings, restored);
             // The File Info of a file read from its pages or its editing copy.
             if !read.2 {
                 file_info = opened.as_ref().ok().map(|o| o.file_info());
@@ -1035,24 +1069,13 @@ fn open_loaded(
 ) -> Result<Value> {
     let Loaded { mut doc, format, warnings, restored, converted, native_pdf_compatible, left_out, .. } =
         loaded.with_grid_prefs(&s.prefs).with_unit_prefs(&s.prefs);
-    // What reading the file left out. An importer that knows says so itself (`Loaded::left_out`:
-    // SVG and the images it links to). The formats not migrated yet name their losses among their
-    // warnings: EPS (its preview, partial-program and damaged-editing fallbacks must ask before
-    // overwriting the richer source they could not fully read) and a `.cdr` drawing or `.cmx`
-    // file, whose every warning names content the import left out or changed.
-    let losses: Vec<String> = if left_out.is_empty() {
-        warnings
-            .iter()
-            .filter(|w| {
-                is_loss(w)
-                    || matches!(format.id, "cdr" | "cdt" | "cmx")
-                    || (format.id == "eps"
-                        && (matches!(w.as_str(), EDITING_DAMAGED | EDITING_STALE)
-                            || w.starts_with("this file's PostScript couldn't be read")
-                            || w.starts_with("the file was read up to an error")))
-            })
-            .cloned()
-            .collect()
+    // What reading the file left out: each importer that knows says so itself (`Loaded::left_out`:
+    // SVG and the images it links to, the EPS and PDF readers, and the fallbacks that leave the
+    // editing data or the PDF part out). The formats not migrated yet name their losses among their
+    // warnings: a `.cdr` drawing or `.cmx` file, whose every warning names content the import left
+    // out or changed.
+    let losses: Vec<String> = if left_out.is_empty() && matches!(format.id, "cdr" | "cdt" | "cmx") {
+        warnings.clone()
     } else {
         left_out
     };
@@ -1538,11 +1561,6 @@ pub(crate) fn file_clipped(d: &mut Document, image: Node, clip: Option<vectorcra
         *rule = vectorcraft_geom::FillRule::EvenOdd;
     }
     Node::new(d.alloc_id(), NodeKind::Group { children: vec![std::sync::Arc::new(clip), std::sync::Arc::new(image)], clip: true })
-}
-
-/// Does this import note say that the file has something the document doesn't?
-fn is_loss(note: &str) -> bool {
-    note == vectorcraft_pdf::OFF_ARTBOARD_NOTE || vectorcraft_eps::is_loss(note)
 }
 
 /// Writing the file `target` for document `st`: not over the file `st` was read from when reading

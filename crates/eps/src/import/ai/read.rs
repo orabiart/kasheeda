@@ -134,6 +134,7 @@ use vectorcraft_doc::{
 };
 use vectorcraft_geom::{AnchorKind, FillRule, PathData};
 
+use super::super::Notes;
 use super::super::ate::CANVAS_CENTRE;
 use super::super::graphics::HAIRLINE;
 use super::lex::{Lexer, Tok};
@@ -256,7 +257,7 @@ pub struct Structure {
     pub bindings: Vec<BindingRef>,
     /// How many objects the library binds that aren't in `bindings` ([`VariableRead::bindings_skipped`]).
     pub bindings_skipped: usize,
-    pub warnings: Vec<String>,
+    pub warnings: Notes,
 }
 
 /// The most XML ids of objects ([`Structure::xml_ids`]) kept.
@@ -892,7 +893,7 @@ impl<'a> Reader<'a> {
             cmyk_colors: 0,
             rgb_colors: 0,
             color_model: None,
-            warnings: Vec::new(),
+            warnings: Notes::new(),
             drawn_looks: 0,
             brush_art_looks: HashMap::new(),
             pattern_looks: HashMap::new(),

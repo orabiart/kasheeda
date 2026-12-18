@@ -104,10 +104,13 @@ pub(crate) use ai::{
 };
 pub(crate) use ate::{MAX_BYTES as MAX_TEXT_DOCUMENT, MAX_FRAMES, MAX_SEGMENTS, MAX_STORY, MAX_VALUES as MAX_TEXT_VALUES, record_version};
 pub use native::{
-    AiLayers, ai_alone, ai_alone_decoded, ai_alone_on_page, ai_alone_on_page_decoded, ai_alone_with, ai_layers_alone, ai_layers_alone_decoded,
-    ai_opened_artboard, ai_opened_artboard_decoded, decode_ai_private, is_loss, layered_ai, layered_ai_from,
+    AiLayers, ai_alone, ai_alone_decoded, ai_alone_decoded_imported, ai_alone_on_page, ai_alone_on_page_decoded, ai_alone_on_page_decoded_imported,
+    ai_alone_with, ai_layers_alone, ai_layers_alone_decoded, ai_layers_alone_decoded_imported, ai_opened_artboard, ai_opened_artboard_decoded,
+    decode_ai_private, layered_ai, layered_ai_from, layered_ai_from_imported,
 };
 pub(crate) use native::{MAX_TEXT, MAX_WRAP_WORK, scale_document, scale_symbols};
+#[cfg(test)]
+pub use native::is_loss;
 pub use text::family_style;
 pub(crate) use text::{document_font, postscript_face};
 
@@ -131,8 +134,117 @@ const MAX_MISSING_FONTS: usize = 64;
 pub struct Imported {
     pub document: Document,
     pub warnings: Vec<String>,
+    /// The notes that say the file has something the document doesn't: writing the document over
+    /// the file would lose it for good.
+    pub left_out: Vec<String>,
     /// The document shows the file's preview: its PostScript couldn't be read.
     pub preview: bool,
+}
+
+impl Imported {
+    /// Note that the file has something the document doesn't: the note shows, and says that
+    /// writing the document over the file would lose it.
+    pub fn loss(&mut self, note: String) {
+        if !self.left_out.contains(&note) {
+            self.left_out.push(note.clone());
+        }
+        if !self.warnings.contains(&note) {
+            self.warnings.push(note);
+        }
+    }
+}
+
+/// The notes an import made, in the order it found them, and which of them say that the file has
+/// something the document doesn't ([`Imported::left_out`]). It is a list of notes as it is: a
+/// function that only shows a note takes `&mut Vec<String>`, and one that says the document lost
+/// something takes `&mut Notes` and marks it with [`Notes::loss`].
+#[derive(Debug, Default, Clone, PartialEq)]
+pub struct Notes {
+    /// Every note, as the panel shows it.
+    pub shown: Vec<String>,
+    /// The notes that say the file has something the document doesn't.
+    pub left_out: Vec<String>,
+}
+
+impl Notes {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// Note that the file has something the document doesn't.
+    pub fn loss(&mut self, note: String) {
+        if !self.left_out.contains(&note) {
+            self.left_out.push(note.clone());
+        }
+        if !self.shown.contains(&note) {
+            self.shown.push(note);
+        }
+    }
+
+    /// Take `other`'s notes, and its losses, that aren't here already.
+    pub fn merge(&mut self, other: Notes) {
+        for note in other.shown {
+            if !self.shown.contains(&note) {
+                self.shown.push(note);
+            }
+        }
+        for note in other.left_out {
+            if !self.left_out.contains(&note) {
+                self.left_out.push(note);
+            }
+        }
+    }
+}
+
+impl std::ops::Deref for Notes {
+    type Target = Vec<String>;
+    fn deref(&self) -> &Vec<String> {
+        &self.shown
+    }
+}
+
+impl std::ops::DerefMut for Notes {
+    fn deref_mut(&mut self) -> &mut Vec<String> {
+        &mut self.shown
+    }
+}
+
+impl From<Vec<String>> for Notes {
+    fn from(shown: Vec<String>) -> Self {
+        Self { shown, left_out: Vec::new() }
+    }
+}
+
+impl From<Notes> for Vec<String> {
+    fn from(notes: Notes) -> Self {
+        notes.shown
+    }
+}
+
+impl IntoIterator for Notes {
+    type Item = String;
+    type IntoIter = std::vec::IntoIter<String>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.shown.into_iter()
+    }
+}
+
+impl PartialEq<Vec<String>> for Notes {
+    fn eq(&self, other: &Vec<String>) -> bool {
+        &self.shown == other
+    }
+}
+
+impl PartialEq<Vec<&str>> for Notes {
+    fn eq(&self, other: &Vec<&str>) -> bool {
+        self.shown.iter().map(String::as_str).eq(other.iter().copied())
+    }
+}
+
+impl<const N: usize> PartialEq<[&str; N]> for Notes {
+    fn eq(&self, other: &[&str; N]) -> bool {
+        self.shown.iter().map(String::as_str).eq(other.iter().copied())
+    }
 }
 
 /// `img` as a PNG with fast compression, which keeps opening a file with large images quick.
@@ -381,9 +493,9 @@ fn read_names(bytes: &[u8], editing_data: bool, trust: bool, names: NameEncoding
     // printed).
     if editing_data
         && dsc.own_legacy
-        && let Some(Ok((document, warnings))) = native::program_alone(ps, dsc.illustrator, ai_file, names)
+        && let Some(Ok((document, notes))) = native::program_alone(ps, dsc.illustrator, ai_file, names)
     {
-        return Ok(Imported { document, warnings, preview: false });
+        return Ok(Imported { document, warnings: notes.shown, left_out: notes.left_out, preview: false });
     }
     let [llx, lly, urx, ury] = dsc.bbox.unwrap_or(LETTER);
     let frame = Rect::new(0.0, 0.0, urx - llx, ury - lly);
@@ -415,16 +527,18 @@ fn read_names(bytes: &[u8], editing_data: bool, trust: bool, names: NameEncoding
     // prolog defining its operators without including it): its layers, which the program has, or
     // its art on one layer when it has none (Illustrator 3).
     let why = match editing_data.then(|| native::program_alone(ps, dsc.illustrator, ai_file, names)).flatten() {
-        Some(Ok((document, warnings))) => return Ok(Imported { document, warnings, preview: false }),
+        Some(Ok((document, notes))) => return Ok(Imported { document, warnings: notes.shown, left_out: notes.left_out, preview: false }),
         Some(Err(e)) => format!("{why}; its layers couldn't be read either ({e})"),
         None => why,
     };
     if let Some(p) = preview::preview(bytes, ps, frame) {
-        let warnings = vec![format!("this file's PostScript couldn't be read ({why}): {}", p.what)];
-        return Ok(Imported { document: p.document, warnings, preview: true });
+        let note = format!("this file's PostScript couldn't be read ({why}): {}", p.what);
+        return Ok(Imported { document: p.document, warnings: vec![note.clone()], left_out: vec![note], preview: true });
     }
     if drew {
-        out.warnings.insert(0, format!("the file was read up to an error ({why}): what follows it was left out"));
+        let note = format!("the file was read up to an error ({why}): what follows it was left out");
+        out.warnings.insert(0, note.clone());
+        out.left_out.insert(0, note);
         return Ok(finish(out));
     }
     match result {
@@ -480,5 +594,5 @@ fn finish_with(out: Out, layers: Vec<Arc<Node>>) -> Imported {
     doc.layers = layers;
     let mut warnings = out.warnings;
     doc.limit_depth_noting(&mut warnings);
-    Imported { document: doc, warnings, preview: false }
+    Imported { document: doc, warnings, left_out: out.left_out, preview: false }
 }

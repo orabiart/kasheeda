@@ -8,7 +8,7 @@ use super::slots::{
     TYPE_LEFT_OUT, collect_slots, extent, few, fill_slots, letters, text_objects, words,
 };
 use super::{
-    Affine, Arc, BTreeSet, Document, Node, NodeId, NodeKind, PathData, Rect, Scaling, Story, Structure, Texts, Unit, VariableKind, Vec2, ai,
+    Affine, Arc, BTreeSet, Document, Node, NodeId, NodeKind, Notes, PathData, Rect, Scaling, Story, Structure, Texts, Unit, VariableKind, Vec2, ai,
 };
 use vectorcraft_doc::{PlacedDocument, Symbol};
 
@@ -69,7 +69,7 @@ pub(super) fn build(
     trust: bool,
     unit: f64,
     names: ai::NameEncoding,
-) -> Result<(Document, Vec<String>), String> {
+) -> Result<(Document, Notes), String> {
     // An EPS (its page is its art) draws a Large Canvas page at full size; a `.ai` keeps its art
     // space, as its PDF part may (#2031).
     let large_canvas = page.of_art();
@@ -87,7 +87,7 @@ pub(super) fn build(
 /// those units and not in points, as [`build_from`] decides with a page; else as many times as
 /// large as its declared large canvas scale when it has the page's size at that scale. `names`: the
 /// encoding of names that aren't UTF-8.
-pub(super) fn build_on_page(data: &[u8], page: (f64, f64), unit: f64, names: ai::NameEncoding) -> Result<(Document, Vec<String>), String> {
+pub(super) fn build_on_page(data: &[u8], page: (f64, f64), unit: f64, names: ai::NameEncoding) -> Result<(Document, Notes), String> {
     let structure = ai::read_in(data, false, names)?;
     let board = structure.artboard.map(|a| structure.to_doc.transform_rect_bbox(a));
     let art = structure.bbox.map(|[a, b, c, d]| structure.to_doc.transform_rect_bbox(Rect::new(a, b, c, d)));
@@ -107,7 +107,7 @@ pub(super) fn build_on_page(data: &[u8], page: (f64, f64), unit: f64, names: ai:
 }
 
 /// A document read from the editing copy and its notes, or why it can't be read.
-pub(super) type Built = Result<(Document, Vec<String>), String>;
+pub(super) type Built = Result<(Document, Notes), String>;
 
 /// [`build`] of a `.ai` without importing its PDF part, whose pages (each its trim box in points,
 /// width and height) are `pages` and are in units of `unit` points: the document read from
@@ -287,7 +287,7 @@ fn compared_page_rect(
     pdf: Rect,
     trusted_page: Option<Page>,
     unit: f64,
-    warnings: &mut Vec<String>,
+    warnings: &mut Notes,
 ) -> Rect {
     if matches!(trusted_page, Some(Page::Artboard)) && capped_pdf_page(doc, visible, board, pdf, unit) {
         warnings.push("the editing data's artboard is larger than the PDF page: the full artboard comes from its editing data".into());
@@ -306,7 +306,7 @@ pub(super) fn build_from(
     outlined: bool,
     trust: bool,
     unit: f64,
-) -> Result<(Document, Vec<String>), String> {
+) -> Result<(Document, Notes), String> {
     build_weighing(structure, data, visible, page, outlined, trust, unit, &mut None, &mut ReadText::default())
 }
 
@@ -326,7 +326,7 @@ pub(super) fn build_weighing(
     unit: f64,
     free: &mut Option<Vec<usize>>,
     text: &mut ReadText,
-) -> Result<(Document, Vec<String>), String> {
+) -> Result<(Document, Notes), String> {
     let Structure {
         mut doc,
         to_doc,
@@ -554,7 +554,7 @@ pub(super) fn build_weighing(
         if !unread_type.iter().all(all_copied) || shown.iter().any(all_copied) {
             return Err("the page's type in an unread object's box isn't in its page art".into());
         }
-        notes.push(format!("{}: they came in as the page's art", kinds.join(", ")));
+        notes.loss(format!("{}: they came in as the page's art", kinds.join(", ")));
     }
     // The frames still threaded: a blank story's frame an unread object left alone isn't.
     let threaded_frames = add_threads(&mut doc, threads, &threaded_frames, !unread.is_empty());
@@ -577,7 +577,7 @@ pub(super) fn build_weighing(
         .chain(typed.into_iter().map(|(_, id, nodes)| (id, nodes, ai::ENVELOPE_TYPE_DRAWN)))
         .collect();
     if empty > 0 {
-        notes.push(format!("{empty} {}", if frame.is_some() { TEXT_LEFT_OUT } else { TYPE_LEFT_OUT }));
+        notes.loss(format!("{empty} {}", if frame.is_some() { TEXT_LEFT_OUT } else { TYPE_LEFT_OUT }));
     }
     if short > 0 {
         notes.push(format!("{short} {PAGE_TYPE_WITHOUT_OUTLINES}"));
@@ -586,7 +586,7 @@ pub(super) fn build_weighing(
         notes.push(format!("{as_outlines} {PAGE_TYPE_AS_OUTLINES}"));
     }
     if !hidden_unread.is_empty() {
-        notes.push(format!("{ART_LEFT_OUT} ({}), left out of them", few(hidden_unread)));
+        notes.loss(format!("{ART_LEFT_OUT} ({}), left out of them", few(hidden_unread)));
     }
     match frame {
         Some(frame) => {
@@ -645,7 +645,8 @@ pub(super) fn build_weighing(
                             };
                             doc = kept;
                             let typed = typed.then(|| ai::ENVELOPE_TYPE_DRAWN.to_string()).filter(|n| !notes.contains(n));
-                            notes.extend(typed.into_iter().chain(unseen_note(unseen)).chain(kept_notes));
+                            notes.extend(typed.into_iter().chain(unseen_note(unseen)));
+                            notes.merge(kept_notes);
                         }
                     },
                 },
@@ -829,7 +830,7 @@ fn settle_warped_type(
     threaded: &BTreeSet<NodeId>,
     bound: [&BTreeSet<NodeId>; 2],
     restyled: &mut Vec<Rect>,
-    notes: &mut Vec<String>,
+    notes: &mut Notes,
 ) -> Result<Vec<(usize, NodeId, Vec<Node>)>, String> {
     let [bound_text, bound_visible] = bound;
     let made = |slot| match filled.get(&slot).map(|f| f.text.as_slice()).filter(|_| !bound_text.contains(&slot)) {
@@ -857,7 +858,7 @@ fn settle_warped_type(
     }
     let replaced = warped.settle(doc, made, threaded, restyled);
     if replaced > 0 {
-        notes.push(format!("{}: {replaced}", ai::WARPED_TYPE_DRAWN));
+        notes.loss(format!("{}: {replaced}", ai::WARPED_TYPE_DRAWN));
         resolve_text_wrap(doc)?;
     }
     Ok(typed.put_back)
@@ -1315,7 +1316,7 @@ fn keep_differing(
     threaded_frames: &BTreeSet<NodeId>,
     shown: &[Vec<Arc<Node>>],
     reflow: bool,
-) -> Option<(Document, Vec<String>)> {
+) -> Option<(Document, Notes)> {
     /// The top-level objects that show and print (the outermost objects under a layer or
     /// sublayer), with the name of that layer or sublayer as the Layers panel shows it and their
     /// bounds.
@@ -1402,7 +1403,9 @@ fn keep_differing(
         }
     }
     let layers: Vec<String> = layers.into_iter().map(|(layer, count)| format!("{layer} ({count})")).collect();
-    Some((kept, note.into_iter().chain([format!("{DREW_DIFFERENTLY}: {}", layers.join(", "))]).collect()))
+    let mut notes = Notes::from(note);
+    notes.loss(format!("{DREW_DIFFERENTLY}: {}", layers.join(", ")));
+    Some((kept, notes))
 }
 
 /// The places (among the envelopes of type, as read) of the live envelopes of type in `places`
@@ -1442,7 +1445,7 @@ fn keep_differing_typed(
     shown: &[Vec<Arc<Node>>],
     reflow: bool,
     free: &mut Option<Vec<usize>>,
-) -> Option<(Document, usize, Vec<String>, bool)> {
+) -> Option<(Document, usize, Notes, bool)> {
     let held = held_back(frame, view, layers.doc, layers.drawn, reflow);
     *free = Some(free_places(layers.places, &held));
     let held_other = layers.other.map(|(other, _)| held_back(frame, view, other, layers.drawn, reflow));
@@ -1465,7 +1468,7 @@ fn keep_differing_typed(
         let placements = closer_first(frame, view, (base, layers.unseen, typed), other, reflow);
         placements.into_iter().find_map(|(base, unseen, (typed, some))| {
             if some && let Ok(notes) = compare(frame, view, &base, reflow) {
-                return Some((base, unseen, notes, typed));
+                return Some((base, unseen, Notes::from(notes), typed));
             }
             keep_differing(&base, frame, view, threaded_frames, shown, reflow).map(|(kept, notes)| (kept, unseen, notes, typed))
         })
@@ -1513,7 +1516,7 @@ fn slot_content(
     to_doc: Affine,
     own: Option<&[Vec<Arc<Node>>]>,
     pages: [&[Vec<Arc<Node>>]; 2],
-    notes: &mut Vec<String>,
+    notes: &mut Notes,
 ) -> Result<(Vec<Content>, bool), String> {
     let made = make_slots(infos, stories, template, to_doc, notes);
     if let Some(own) = own.filter(|_| readable_all(infos, &made)) {

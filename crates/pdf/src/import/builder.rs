@@ -85,6 +85,7 @@ impl<'p> Builder<'p> {
             separation_paints: HashMap::new(),
             opaque: HashSet::new(),
             warnings: vec![],
+            left_out: vec![],
             fonts: HashMap::new(),
             font_names: HashMap::new(),
             families: None,
@@ -149,6 +150,15 @@ impl<'p> Builder<'p> {
         if !self.warnings.iter().any(|x| x == w) {
             self.warnings.push(w.to_string());
         }
+    }
+
+    /// Warn that the file has something the document doesn't: the note shows, and says that writing
+    /// the document over the file would lose it.
+    pub(super) fn loss(&mut self, w: &str) {
+        if !self.left_out.iter().any(|x| x == w) {
+            self.left_out.push(w.to_string());
+        }
+        self.warn(w);
     }
 
     pub(super) fn begin_page(&mut self, scan: Scan) {

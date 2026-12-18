@@ -25,6 +25,7 @@ pub(super) const DREW_DIFFERENTLY: &str = "objects that drew differently from th
 /// Does this import note say that the file has something the document doesn't (hidden text, art or
 /// layers that could not be read, or the page's type that no text object takes or may not take)?
 /// Writing the document over the file would lose it for good.
+#[cfg(test)]
 pub fn is_loss(note: &str) -> bool {
     note.ends_with(TEXT_LEFT_OUT)
         || note.ends_with(TYPE_LEFT_OUT)

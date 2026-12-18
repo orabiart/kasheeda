@@ -213,6 +213,9 @@ settings::choice! {
 pub struct ImportReport {
     pub document: Document,
     pub warnings: Vec<String>,
+    /// The notes that say the file has something the document doesn't: writing the document over
+    /// the file would lose it for good.
+    pub left_out: Vec<String>,
     /// The native document the PDF carries (written with Preserve Editing), if any.
     pub native: Option<Editing>,
     /// Every page shows only text, over an editor's private data: that data, where it reads,

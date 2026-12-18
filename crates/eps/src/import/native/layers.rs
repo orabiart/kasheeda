@@ -2,7 +2,7 @@ use super::build::{
     PAGE_MOVE, Page, ReadText, alone_scale, build, build_from, build_on_page, build_weighing, build_without_page, reid_page_art, scale_symbol_art,
 };
 use super::slots::LAYERS_UNREAD;
-use super::{Affine, Arc, Cow, Document, Imported, Node, NodeKind, PathData, Rect, Vec2, ai};
+use super::{Affine, Arc, Cow, Document, Imported, Node, NodeKind, Notes, PathData, Rect, Vec2, ai};
 
 /// The EPS `visible` (read as its page) read through its editing copy instead (its private data, or
 /// its program in the legacy format, see [`editing_copy`]): its layers (the
@@ -62,7 +62,7 @@ pub(in super::super) fn layered(ps: &[u8], visible: Imported, trust: bool, illus
                 add_notes(&mut v.warnings, read.notes());
             }
             if tree.is_empty() {
-                v.warnings.push(format!("{LAYERS_UNREAD} ({why}): it comes in as its page, in one layer"));
+                v.loss(format!("{LAYERS_UNREAD} ({why}): it comes in as its page, in one layer"));
                 return v;
             }
             let doc = &mut v.document;
@@ -79,7 +79,7 @@ pub(in super::super) fn layered(ps: &[u8], visible: Imported, trust: bool, illus
                     }
                 }
             }
-            v.warnings.push(format!("{LAYERS_UNREAD} ({why}): it comes in as its page, on a layer above its layers, which come in empty"));
+            v.loss(format!("{LAYERS_UNREAD} ({why}): it comes in as its page, on a layer above its layers, which come in empty"));
             v
         }
     }
@@ -87,13 +87,19 @@ pub(in super::super) fn layered(ps: &[u8], visible: Imported, trust: bool, illus
 
 /// `document`, read from the editing copy with the notes `warnings`, followed by the notes of
 /// reading `visible` that it doesn't already have.
-fn with_page_notes(document: Document, mut warnings: Vec<String>, visible: &Imported) -> Imported {
+fn with_page_notes(document: Document, mut notes: Notes, visible: &Imported) -> Imported {
     for w in &visible.warnings {
-        if !warnings.contains(w) {
-            warnings.push(w.clone());
+        if !notes.contains(w) {
+            notes.push(w.clone());
         }
     }
-    Imported { document, warnings, preview: false }
+    let mut left_out = std::mem::take(&mut notes.left_out);
+    for w in &visible.left_out {
+        if !left_out.contains(w) {
+            left_out.push(w.clone());
+        }
+    }
+    Imported { document, warnings: notes.shown, left_out, preview: false }
 }
 
 /// The layers in `nodes` with only their sublayers in them: names, order and options without the art.
@@ -130,7 +136,7 @@ fn layer_tree(nodes: &[Arc<Node>]) -> Vec<Arc<Node>> {
 /// by which its art came in scaled. Editing data whose artboard matches the page only in those
 /// units comes in `unit` times as large, and so does the artboard layout `place_pages` takes from
 /// it. Names that aren't UTF-8 are read as Windows-1252 ([`layered_ai_from`]).
-pub fn layered_ai(private: &[u8], visible: Document, warnings: Vec<String>, outlined: bool, trust: bool, unit: f64) -> (Document, Vec<String>, bool) {
+pub fn layered_ai(private: &[u8], visible: Document, warnings: impl Into<Notes>, outlined: bool, trust: bool, unit: f64) -> (Document, Notes, bool) {
     layered_ai_from(AiLayers::decode(private), visible, warnings, outlined, trust, unit, ai::NameEncoding::default())
 }
 
@@ -139,14 +145,15 @@ pub fn layered_ai(private: &[u8], visible: Document, warnings: Vec<String>, outl
 pub fn layered_ai_from(
     layers: AiLayers,
     visible: Document,
-    warnings: Vec<String>,
+    warnings: impl Into<Notes>,
     outlined: bool,
     trust: bool,
     unit: f64,
     names: ai::NameEncoding,
-) -> (Document, Vec<String>, bool) {
-    let unread = |mut all: Vec<String>, why: &str| {
-        all.push(format!("{LAYERS_UNREAD} from its editing data ({why}): they come from its PDF part"));
+) -> (Document, Notes, bool) {
+    let warnings: Notes = warnings.into();
+    let unread = |mut all: Notes, why: &str| {
+        all.loss(format!("{LAYERS_UNREAD} from its editing data ({why}): they come from its PDF part"));
         all
     };
     let AiLayers { data, structure, alone, mut text, page_widths } = layers;
@@ -172,7 +179,7 @@ pub fn layered_ai_from(
     }
     // The PDF part, its pages placed and named as the editing data's artboards are, when the
     // layers can't be used (`why`).
-    let from_pdf_part = |mut visible: Document, mut warnings: Vec<String>, why: &str, layers_read: bool| {
+    let from_pdf_part = |mut visible: Document, mut warnings: Notes, why: &str, layers_read: bool| {
         let mut read = ai::Names::new(names);
         let mut board_names = ai::Names::new(names);
         let (boards, active) = ai::artboards(&data, &mut board_names);
@@ -235,11 +242,26 @@ pub fn layered_ai_from(
         Ok((mut done, notes)) => {
             done.setup.bleed = visible.setup.bleed;
             let mut all = warnings;
-            all.extend(notes.into_iter().filter(|n| !all.contains(n)).collect::<Vec<_>>());
+            all.merge(notes);
             (done, all, true)
         }
         Err(why) => from_pdf_part(visible, warnings, &why, layers_read),
     }
+}
+
+/// [`layered_ai_from`] as the file it read: its document, its notes, and which of them say that
+/// the file has something the document doesn't ([`Imported::left_out`]).
+pub fn layered_ai_from_imported(
+    layers: AiLayers,
+    visible: Document,
+    warnings: Notes,
+    outlined: bool,
+    trust: bool,
+    unit: f64,
+    names: ai::NameEncoding,
+) -> (Imported, bool) {
+    let (document, notes, read) = layered_ai_from(layers, visible, warnings, outlined, trust, unit, names);
+    (Imported { document, warnings: notes.shown, left_out: notes.left_out, preview: false }, read)
 }
 
 /// Is there an envelope of type (one whose contents hold type) in `nodes` or what they hold?
@@ -340,7 +362,7 @@ pub fn ai_layers_alone(
     unit: f64,
     names: ai::NameEncoding,
     page_widths: vectorcraft_pdf::PageWidths,
-) -> Result<(Document, Vec<String>), AiLayers> {
+) -> Result<(Document, Notes), AiLayers> {
     ai_layers_alone_decoded(ai::decode_private(private), pages, unit, names, page_widths)
 }
 
@@ -352,7 +374,7 @@ pub fn ai_layers_alone_decoded(
     unit: f64,
     names: ai::NameEncoding,
     page_widths: vectorcraft_pdf::PageWidths,
-) -> Result<(Document, Vec<String>), AiLayers> {
+) -> Result<(Document, Notes), AiLayers> {
     let data = match decoded {
         Ok(data) => data,
         Err(why) => return Err(AiLayers { data: Err(why), structure: None, alone: None, text: Box::default(), page_widths }),
@@ -379,6 +401,24 @@ pub fn ai_layers_alone_decoded(
         Ok(_) => Err(AiLayers { data: Ok(data), structure: None, alone: None, text, page_widths }),
         Err(structure) => Err(AiLayers { data: Ok(data), structure: Some(Ok(structure)), alone: None, text, page_widths }),
     }
+}
+
+/// [`ai_layers_alone_decoded`] as the file it read: its document, its notes, and which of them say
+/// that the file has something the document doesn't ([`Imported::left_out`]), or what was read of
+/// the editing copy for [`layered_ai_from_imported`].
+pub fn ai_layers_alone_decoded_imported(
+    decoded: Result<Vec<u8>, String>,
+    pages: &[(f64, f64)],
+    unit: f64,
+    names: ai::NameEncoding,
+    page_widths: vectorcraft_pdf::PageWidths,
+) -> Result<Imported, AiLayers> {
+    ai_layers_alone_decoded(decoded, pages, unit, names, page_widths).map(imported)
+}
+
+/// `(document, notes)` as the file it read.
+fn imported((document, notes): (Document, Notes)) -> Imported {
+    Imported { document, warnings: notes.shown, left_out: notes.left_out, preview: false }
 }
 
 /// A `.ai`'s editing copy decoded, and its layers read when they were, for [`layered_ai_from`]:
@@ -721,22 +761,28 @@ fn place_art(layer: &mut Node, pages: &[Rect], moves: &[Vec2]) {
 /// alone (`private`, the joined `AIPrivateData` streams) → the document and the import's notes.
 /// Editing data written on a large canvas comes in at its declared scale: no page holds the size.
 /// Names that aren't UTF-8 are read as Windows-1252 ([`ai_alone_with`]).
-pub fn ai_alone(private: &[u8]) -> Result<(Document, Vec<String>), String> {
+pub fn ai_alone(private: &[u8]) -> Result<(Document, Notes), String> {
     ai_alone_with(private, ai::NameEncoding::default(), Default::default())
 }
 
 /// [`ai_alone`], with the names that aren't UTF-8 read in `names`, and `page_widths`, the widths the
 /// file's PDF part gives the characters of its fonts when it has one that holds the art
 /// ([`AiLayers::with_page_widths`]).
-pub fn ai_alone_with(private: &[u8], names: ai::NameEncoding, page_widths: vectorcraft_pdf::PageWidths) -> Result<(Document, Vec<String>), String> {
+pub fn ai_alone_with(private: &[u8], names: ai::NameEncoding, page_widths: vectorcraft_pdf::PageWidths) -> Result<(Document, Notes), String> {
     ai_alone_decoded(&ai::decode_private(private)?, names, page_widths)
 }
 
 /// [`ai_alone_with`] of an editing copy already decoded (`data`, as [`decode_ai_private`] gives it).
-pub fn ai_alone_decoded(data: &[u8], names: ai::NameEncoding, page_widths: vectorcraft_pdf::PageWidths) -> Result<(Document, Vec<String>), String> {
+pub fn ai_alone_decoded(data: &[u8], names: ai::NameEncoding, page_widths: vectorcraft_pdf::PageWidths) -> Result<(Document, Notes), String> {
     let mut structure = ai::read_in(data, true, names)?;
     structure.page_widths = page_widths;
     build_from(structure, data, None, Page::Artboard, false, false, 1.0)
+}
+
+/// [`ai_alone_decoded`] as the file it read: its document, its notes, and which of them say that
+/// the file has something the document doesn't ([`Imported::left_out`]).
+pub fn ai_alone_decoded_imported(data: &[u8], names: ai::NameEncoding, page_widths: vectorcraft_pdf::PageWidths) -> Result<Imported, String> {
+    ai_alone_decoded(data, names, page_widths).map(imported)
 }
 
 /// [`ai_alone`] for a `.ai` whose PDF part can't be read, its first page `page` (width and height)
@@ -744,14 +790,20 @@ pub fn ai_alone_decoded(data: &[u8], names: ai::NameEncoding, page_widths: vecto
 /// whose art's box, has the page's size in those units, and not in points, comes in `unit` times as
 /// large, as [`layered_ai`] reads it. A page turned a quarter (`/Rotate 90`) is measured either
 /// way round. `names`: the encoding of names that aren't UTF-8.
-pub fn ai_alone_on_page(private: &[u8], page: (f64, f64), unit: f64, names: ai::NameEncoding) -> Result<(Document, Vec<String>), String> {
+pub fn ai_alone_on_page(private: &[u8], page: (f64, f64), unit: f64, names: ai::NameEncoding) -> Result<(Document, Notes), String> {
     ai_alone_on_page_decoded(&ai::decode_private(private)?, page, unit, names)
 }
 
 /// [`ai_alone_on_page`] of an editing copy already decoded (`data`, as [`decode_ai_private`] gives
 /// it).
-pub fn ai_alone_on_page_decoded(data: &[u8], page: (f64, f64), unit: f64, names: ai::NameEncoding) -> Result<(Document, Vec<String>), String> {
+pub fn ai_alone_on_page_decoded(data: &[u8], page: (f64, f64), unit: f64, names: ai::NameEncoding) -> Result<(Document, Notes), String> {
     build_on_page(data, page, unit, names)
+}
+
+/// [`ai_alone_on_page_decoded`] as the file it read: its document, its notes, and which of them say
+/// that the file has something the document doesn't ([`Imported::left_out`]).
+pub fn ai_alone_on_page_decoded_imported(data: &[u8], page: (f64, f64), unit: f64, names: ai::NameEncoding) -> Result<Imported, String> {
+    ai_alone_on_page_decoded(data, page, unit, names).map(imported)
 }
 
 /// Does the editing data (or a program in the legacy format) have layers?
@@ -781,7 +833,7 @@ pub(in super::super) fn program_alone(
     illustrator: bool,
     ai_file: bool,
     names: ai::NameEncoding,
-) -> Option<Result<(Document, Vec<String>), String>> {
+) -> Option<Result<(Document, Notes), String>> {
     if ai::has_eps_data(ps) {
         return None;
     }

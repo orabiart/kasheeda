@@ -121,6 +121,8 @@ pub(crate) struct Out {
     pub doc: Document,
     pub drawn: Drawn,
     pub warnings: Vec<String>,
+    /// The notes that say the file has something the document doesn't ([`crate::Imported::left_out`]).
+    pub left_out: Vec<String>,
     /// PostScript's default space → document space.
     pub page: Affine,
     /// The page (the bounding box) in document space.
@@ -190,6 +192,7 @@ impl Out {
             doc,
             drawn: vec![],
             warnings: vec![],
+            left_out: vec![],
             page,
             frame,
             next_clip: 0,
@@ -212,6 +215,15 @@ impl Out {
         if !self.warnings.iter().any(|x| x == w) {
             self.warnings.push(w.to_string());
         }
+    }
+
+    /// Warn that the file has something the document doesn't: the note shows, and says that
+    /// writing the document over the file would lose it.
+    pub fn loss(&mut self, w: &str) {
+        if !self.left_out.iter().any(|x| x == w) {
+            self.left_out.push(w.to_string());
+        }
+        self.warn(w);
     }
 
     /// Open a group: what is drawn until it ends ([`Self::end_group`]) goes in it.
@@ -257,11 +269,11 @@ impl Out {
         let size = node.path_data().map_or(1, |p| p.subpaths.iter().map(|s| s.anchors.len()).sum()) + chain.len();
         self.elements = self.elements.saturating_add(size);
         if self.drawn.len() >= MAX_NODES || self.elements > MAX_DRAWN {
-            self.warn(TOO_MUCH);
+            self.loss(TOO_MUCH);
             return None;
         }
         if !node.visual_bounds().is_none_or(sane) {
-            self.warn(FAR_AWAY);
+            self.loss(FAR_AWAY);
             return None;
         }
         node.id = self.doc.alloc_id();
