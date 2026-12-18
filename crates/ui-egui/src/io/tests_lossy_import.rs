@@ -19,11 +19,11 @@ fn file(name: &str, bytes: &[u8]) -> std::path::PathBuf {
 #[test]
 fn an_svg_import_that_left_something_out_requires_confirmation_before_save_back() {
     // Flowed text with no region to set it in, and an inline script: the import leaves both out.
-    let svg = r#"<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="0 0 200 100">
+    let svg = r##"<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="0 0 200 100">
   <rect x="10" y="10" width="80" height="40" fill="#0a0"/>
   <flowRoot xml:space="preserve"><flowPara>Flowed</flowPara></flowRoot>
   <script type="text/javascript">alert("kept as text, never run")</script>
-</svg>"#;
+</svg>"##;
     let files = [("lossy.svg", svg.as_bytes().to_vec()), ("lossy.svgz", vectorcraft_svg::compress(svg))];
     for (name, bytes) in files {
         let path = file(name, &bytes);
