@@ -552,10 +552,9 @@ fn stroke_panel_window_arabic_word_window_shot() {
             crate::testing::arabic_frame(&app, fixture);
         }
     };
-    // An open path, so the Caps row is live: on a closed shape the caps are disabled, as Illustrator
-    // disables them, and a disabled row draws no icons at all (see the rectangle picture).
-    app.borrow_mut().run("shape.line", serde_json::json!({"x1": 140, "y1": 220, "x2": 460, "y2": 380})).unwrap();
     app.borrow_mut().run("window.panel", serde_json::json!({"panel": "stroke"})).unwrap();
+    // A closed shape first: its caps cannot change, and the row must still be drawn, dimmed.
+    app.borrow_mut().run("shape.rectangle", serde_json::json!({"x": 140, "y": 180, "width": 320, "height": 220})).unwrap();
     frames(&mut fixture, 4);
     let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
     let mut shot = |fixture: &mut Fixture, name: &str| {
@@ -567,8 +566,12 @@ fn stroke_panel_window_arabic_word_window_shot() {
         img.save(format!("{dir}/{name}.png")).expect("save");
         println!("saved {name} {}x{}", img.width(), img.height());
     };
-    shot(&mut fixture, "stroke-panel-window");
+    shot(&mut fixture, "stroke-panel-closed");
+    // Then an open path, where the caps are live.
+    app.borrow_mut().run("shape.line", serde_json::json!({"x1": 140, "y1": 520, "x2": 460, "y2": 640})).unwrap();
+    frames(&mut fixture, 4);
+    shot(&mut fixture, "stroke-panel-open");
     app.borrow_mut().run("ui.stroke.options", serde_json::json!({})).unwrap();
     frames(&mut fixture, 4);
-    shot(&mut fixture, "stroke-panel-window-hidden");
+    shot(&mut fixture, "stroke-panel-hidden");
 }
