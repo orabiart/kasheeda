@@ -1391,6 +1391,8 @@ mod tests_script_console;
 #[cfg(test)]
 mod tests_stroke;
 #[cfg(test)]
+mod tests_stroke_shot;
+#[cfg(test)]
 mod tests_strokedepth;
 #[cfg(test)]
 mod tests_strokeux;
