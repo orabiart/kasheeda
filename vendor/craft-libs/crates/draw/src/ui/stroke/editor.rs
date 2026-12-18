@@ -534,15 +534,19 @@ fn choice<T: Value + 'static>(
     enabled: bool,
     icons: bool,
 ) -> EditEvents<T> {
+    // An icon row stays drawn when it cannot change, its choices dimmed: Illustrator greys the Cap
+    // row on a closed path rather than hiding it, and a row of nothing reads as a missing control.
+    // A select keeps the field's own disabled state, which dims its label and its closed face.
+    let dimmed_row = icons && !enabled;
     let entries: Vec<Entry<T>> = items
         .iter()
         .map(|(item, icon, name)| {
-            let entry = Entry::new(item.clone(), (*name).clone());
+            let entry = Entry::new(item.clone(), (*name).clone()).enabled(enabled);
             if icons { entry.icon(IconSpec::svg(IconId::new(icon))) } else { entry }
         })
         .collect();
     let mut event = EditEvents::new();
-    Field::new(label.clone()).id_salt(salt).enabled(enabled).show(ui, |ui, _| {
+    Field::new(label.clone()).id_salt(salt).enabled(enabled || dimmed_row).show(ui, |ui, _| {
         let bind = Bind::given(current.clone());
         event = if icons {
             Segmented::new(label.clone(), bind, &entries).show(ui).events
