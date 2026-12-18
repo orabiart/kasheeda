@@ -340,6 +340,10 @@ fn arabic_ui_density_comfortable_and_compact() {
     app.borrow_mut().run("window.panel", json!({"panel": "arabicWord"})).unwrap();
     frames(&mut fixture, 4);
     app.borrow_mut().run("shape.arabicWord", json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "naskh", "size": 240, "x": 150, "y": 430})).unwrap();
+    // The word is placed, so the panel that made it closes: the Properties panel it covered is the
+    // surface the two densities differ on most, and it reads whole in both pictures.
+    let closed = app.borrow_mut().run("window.panel.close", json!({"panel": "arabicWord"}));
+    println!("arabic word panel closed: {closed:?}");
     app.borrow_mut().run("select.all", json!({})).unwrap();
     frames(&mut fixture, 4);
     // One renderer for both pictures: a second one starts without the textures the first was
