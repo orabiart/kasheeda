@@ -38,14 +38,14 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          cargo test -p vectorcraft-ui-egui --no-run -j 2 2>&1 | tail -30
+          cargo test -p vectorcraft-ui-egui --lib --no-run -j 2 2>&1 | tail -30
           free -m; df -h /
       - name: Window screenshot test
         shell: bash
         run: |
           set -o pipefail
           mkdir -p shots
-          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui arabic -- --nocapture 2>&1 | tail -400 | tee shot.log
+          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib arabic -- --nocapture 2>&1 | tail -400 | tee shot.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
