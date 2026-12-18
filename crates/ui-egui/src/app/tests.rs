@@ -342,6 +342,10 @@ fn arabic_interface_mirrors_and_reads_in_arabic() {
         let img = renderer.render(fixture.ctx(), &paint).expect("render");
         img.save(format!("{dir}/arabic_ui_rtl.png")).expect("save");
         println!("saved Arabic interface {}x{}", img.width(), img.height());
+    } else {
+        // Without a renderer nothing takes the frame's glyph textures, and egui refuses to drop them
+        // unapplied: an Arabic window paints many runs, each with textures of its own.
+        paint.textures_delta.clear();
     }
 }
 
