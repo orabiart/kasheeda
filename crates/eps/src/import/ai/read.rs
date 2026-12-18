@@ -893,7 +893,7 @@ impl<'a> Reader<'a> {
             cmyk_colors: 0,
             rgb_colors: 0,
             color_model: None,
-            warnings: Notes::new(),
+            warnings: Vec::new(),
             drawn_looks: 0,
             brush_art_looks: HashMap::new(),
             pattern_looks: HashMap::new(),
