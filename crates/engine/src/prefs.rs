@@ -238,6 +238,9 @@ pub struct Prefs {
     /// User Interface › Color Scheme: "modern" (with the accent above) or "classic" (neutral
     /// greys and a blue accent).
     pub ui_color_scheme: String,
+    /// User Interface › Interface Density: "comfortable" (roomier rows, larger targets, clearer
+    /// type) or "compact" (the reference app's dense metrics).
+    pub ui_density: String,
     pub canvas_color: String,
     pub auto_collapse_icon_panels: bool,
     /// User Interface › Show Tool Group Labels: the toolbar's group names (Select, Shapes, Draw…);
@@ -663,6 +666,7 @@ impl Default for Prefs {
             ui_brightness: s("light"),
             ui_accent: s("coral"),
             ui_color_scheme: s("modern"),
+            ui_density: s("compact"),
             canvas_color: s("matchUi"),
             auto_collapse_icon_panels: false,
             tool_group_labels: false,
