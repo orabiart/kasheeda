@@ -302,6 +302,10 @@ pub struct Prefs {
     pub pdf_import_embedded_fonts: bool,
     pub anti_aliased_bitmaps: bool,
     pub update_links: String,
+    /// The folders, besides a document's own, whose files a linked image may be read from: the
+    /// person allowed them when a document asked (never the document's own folder, which needs no
+    /// permission). The settings file keeps them.
+    pub linked_folders: Vec<String>,
     /// PDF Text: what the text of a PDF, `.ai` or `.ait` file opened or placed from the app
     /// becomes when the open or place does not say (`text`: editable type in the file's fonts;
     /// `outlines`: the glyph outlines the file draws). The Import PDF dialog starts from it and
@@ -539,6 +543,17 @@ impl Prefs {
         out
     }
 
+    /// `p` with the folders the person allowed for linked images (`linkedFolders`), so a document
+    /// that links an image outside its own folder reads it only where they said it may.
+    pub fn with_linked_folders(&self, p: &serde_json::Value) -> serde_json::Value {
+        if self.linked_folders.is_empty() || p.get("linkedFolders").is_some_and(|v| !v.is_null()) {
+            return p.clone();
+        }
+        let mut out = if p.is_object() { p.clone() } else { serde_json::json!({}) };
+        out["linkedFolders"] = serde_json::json!(self.linked_folders);
+        out
+    }
+
     /// The Hold Shortcut Delay in seconds, inside its range. A restored settings file is not
     /// checked against the range, so a value outside it is brought inside, and one that is not a
     /// number gives the default.
@@ -693,6 +708,7 @@ impl Default for Prefs {
             pdf_import_embedded_fonts: true,
             anti_aliased_bitmaps: false,
             update_links: s("askWhenModified"),
+            linked_folders: Vec::new(),
             pdf_text_as: s("text"),
             copy_as_svg: true,
             copy_as_pdf: false,

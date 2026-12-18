@@ -66,6 +66,10 @@ pub struct LoadOptions {
     /// unless this is set: its PostScript has to be interpreted, which takes a long time and may
     /// not succeed (`postScriptAI`).
     pub postscript_ai: bool,
+    /// The folders, besides the document's own, whose files a linked image may be read from: the
+    /// person allowed them (Preferences › File Handling, kept in the settings file). A link to a
+    /// file in another folder is not read: it stays missing, and a warning names the folder.
+    pub linked_folders: Vec<String>,
 }
 
 impl Default for LoadOptions {
@@ -89,6 +93,7 @@ impl Default for LoadOptions {
             native: true,
             link_pages: false,
             postscript_ai: false,
+            linked_folders: Vec::new(),
         }
     }
 }
@@ -151,6 +156,11 @@ impl LoadOptions {
             None => false,
             Some(v) => v.as_bool().ok_or_else(|| bad(cmd, "linkPages must be true or false"))?,
         };
+        let linked_folders = match p.get("linkedFolders").filter(|v| !v.is_null()) {
+            None => Vec::new(),
+            Some(Value::Array(a)) => a.iter().filter_map(|v| v.as_str().map(str::to_string)).collect(),
+            Some(_) => return Err(bad(cmd, "linkedFolders must be a list of folder paths")),
+        };
         let dxf = super::dxfimport::options(cmd, p.get("dxf"))?;
         let embedded_fonts = match p.get("embeddedFonts").filter(|v| !v.is_null()) {
             None => true,
@@ -176,6 +186,7 @@ impl LoadOptions {
             native: editing_data,
             link_pages,
             postscript_ai,
+            linked_folders,
         })
     }
 

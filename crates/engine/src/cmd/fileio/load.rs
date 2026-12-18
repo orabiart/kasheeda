@@ -503,7 +503,8 @@ pub fn load_with(name: &str, bytes: &[u8], opts: &LoadOptions) -> Result<Loaded>
             // Relative links are found in the SVG's folder (when `name` is a path).
             let folder = std::path::Path::new(name).parent().map(|f| f.to_string_lossy()).filter(|f| !f.is_empty()).map(|f| absolute_path(&f));
             {
-                let (doc, warnings, losses, restored) = restore_or_import(editing, || open_svg(&text, folder.as_deref()))?;
+                let (doc, warnings, losses, restored) =
+                    restore_or_import(editing, || open_svg(&text, folder.as_deref(), &opts.linked_folders))?;
                 left_out = losses;
                 (doc, warnings, restored)
             }
@@ -729,24 +730,27 @@ pub fn load_with(name: &str, bytes: &[u8], opts: &LoadOptions) -> Result<Loaded>
 /// own): rasters stay linked, SVG files become art, missing ones placeholders (see
 /// [`vectorcraft_svg::ImportOptions`]).
 pub(crate) fn import_svg(text: &str, folder: Option<&str>) -> Result<(Document, Vec<String>)> {
-    import_svg_finding(text, folder, &std::collections::HashSet::new()).map(|(doc, warnings, _, _)| (doc, warnings))
+    import_svg_finding(text, folder, &std::collections::HashSet::new(), &[]).map(|(doc, warnings, _, _)| (doc, warnings))
 }
 
 /// [`import_svg`] for a document opened from an SVG: with the variable data the file carries (SVG
 /// Options › Include Variable Data), read as [`crate::cmd::variablecmds::svg_library`] says. Variable
 /// data that can't be read is left out with a warning; the art opens either way.
-fn open_svg(text: &str, folder: Option<&str>) -> Result<(Document, Vec<String>, Vec<String>)> {
+fn open_svg(text: &str, folder: Option<&str>, allowed: &[String]) -> Result<(Document, Vec<String>, Vec<String>)> {
     let lib = match crate::cmd::variablecmds::svg_library(text) {
-        None => return import_svg_finding(text, folder, &std::collections::HashSet::new()).map(|(doc, warnings, left_out, _)| (doc, warnings, left_out)),
+        None => {
+            return import_svg_finding(text, folder, &std::collections::HashSet::new(), allowed)
+                .map(|(doc, warnings, left_out, _)| (doc, warnings, left_out));
+        }
         Some(Err(e)) => {
-            let (doc, mut warnings, left_out) =
-                import_svg_finding(text, folder, &std::collections::HashSet::new()).map(|(doc, warnings, left_out, _)| (doc, warnings, left_out))?;
+            let (doc, mut warnings, left_out) = import_svg_finding(text, folder, &std::collections::HashSet::new(), allowed)
+                .map(|(doc, warnings, left_out, _)| (doc, warnings, left_out))?;
             warnings.push(format!("the file's variable data wasn't read: {e}"));
             return Ok((doc, warnings, left_out));
         }
         Some(Ok(lib)) => lib,
     };
-    let (mut doc, mut warnings, left_out, found) = import_svg_finding(text, folder, &lib.elements())?;
+    let (mut doc, mut warnings, left_out, found) = import_svg_finding(text, folder, &lib.elements(), allowed)?;
     warnings.extend(crate::cmd::variablecmds::give_svg_library(&mut doc, lib, &found));
     Ok((doc, warnings, left_out))
 }
@@ -756,15 +760,34 @@ fn import_svg_finding(
     text: &str,
     folder: Option<&str>,
     ids: &std::collections::HashSet<String>,
+    allowed: &[String],
 ) -> Result<(Document, Vec<String>, Vec<String>, vectorcraft_svg::Found)> {
     // The importer reads on a thread of its own (for its stack): what may be read is what may be
     // read here.
     let scope = crate::file_access::ScopeHandle::capture();
     // Paths are checked as stored in a document inside `folder` (only the folder is used).
     let document = folder.map(|f| std::path::Path::new(f).join("-").to_string_lossy().into_owned());
+    // A linked file is read from the document's folder, or from a folder the person allowed for it:
+    // a document can't reach the rest of the disk by naming a path.
+    let roots: Vec<std::path::PathBuf> = folder.into_iter().map(std::path::PathBuf::from).chain(allowed.iter().map(std::path::PathBuf::from)).collect();
+    let roots: Vec<&std::path::Path> = roots.iter().map(std::path::PathBuf::as_path).collect();
+    let inside = crate::file_access::AutomationRoots::new(&roots, &[]).ok().flatten();
+    // The folders a link needed that the person hasn't allowed, and how many links each holds.
+    let refused = std::cell::RefCell::new(Vec::new());
     let read = |path: &str| {
         scope.clone().run(|| {
             let path = &super::document_path(path, document.as_deref()).ok()?;
+            if let Some(inside) = &inside
+                && inside.check(path, crate::file_access::Access::Read).is_err()
+            {
+                let folder = std::path::Path::new(path).parent().map(|p| p.to_string_lossy().into_owned())?;
+                let mut refused = refused.borrow_mut();
+                match refused.iter_mut().find(|(f, _)| *f == folder) {
+                    Some((_, n)) => *n += 1,
+                    None => refused.push((folder, 1)),
+                }
+                return None;
+            }
             // Only files (not folders or devices) are read.
             file_stamp(path)?;
             let bytes = read_file(path).ok()?;
@@ -772,9 +795,16 @@ fn import_svg_finding(
             Some((bytes, link))
         })
     };
-    vectorcraft_svg::import_finding_report(text, &vectorcraft_svg::ImportOptions { folder, read: Some(&read) }, ids)
-        .map(|(doc, report, found)| (doc, report.warnings, report.left_out, found))
-        .map_err(err)
+    let (doc, mut warnings, left_out, found) =
+        vectorcraft_svg::import_finding_report(text, &vectorcraft_svg::ImportOptions { folder, read: Some(&read) }, ids)
+            .map(|(doc, report, found)| (doc, report.warnings, report.left_out, found))
+            .map_err(err)?;
+    let refused = refused.into_inner();
+    // Each folder the person hasn't allowed is named once: its images stay missing until they do.
+    for (folder, count) in &refused {
+        warnings.push(format!("{count} linked image(s) are in another folder ({folder}): allow that folder to read them"));
+    }
+    Ok((doc, warnings, left_out, found))
 }
 
 /// Open a file's bytes as the new active document (what `document.open` does) →
@@ -790,6 +820,7 @@ pub fn open_bytes(s: &mut Session, name: &str, bytes: &[u8], path: Option<String
 pub fn open_bytes_with(s: &mut Session, name: &str, bytes: &[u8], path: Option<String>, p: &Value) -> Result<Value> {
     let update_links = s.prefs.update_links == "automatically";
     let p = s.prefs.with_pdf_font_choice(p);
+    let p = s.prefs.with_linked_folders(&p);
     open_read(s, read_for_open(name, bytes, path, &p, update_links, s.prefs.low_res_proxy_eps)?)
 }
 
