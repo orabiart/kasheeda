@@ -94,6 +94,35 @@ jobs:
           path: dist/kasheeda-windows-x64.zip
           if-no-files-found: error
 
+      # The files the zip ships are taken through the path a person takes: an SVG opened and saved as
+      # a Kasheeda document, that document read back, then exported to SVG and PDF. It runs after the
+      # artifact is uploaded, so a failure here is a finding about the build, never a lost build.
+      - name: Open, save, reopen and export a document
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="dist/smoke"
+          mkdir -p "$out"
+          printf '%s\n' \
+            '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="0 0 200 100">' \
+            '  <rect x="10" y="10" width="80" height="40" fill="#00aa00"/>' \
+            '  <text x="10" y="80" font-family="sans-serif" font-size="14">Kasheeda</text>' \
+            '</svg>' > "$out/in.svg"
+          cli="target/x86_64-pc-windows-msvc/release/kasheeda-cli.exe"
+          echo "== open the SVG and save it as a document"
+          "$cli" convert "$out/in.svg" "$out/saved.ka"
+          echo "== read the saved document back"
+          "$cli" info "$out/saved.ka"
+          echo "== export the saved document to SVG and PDF"
+          "$cli" convert "$out/saved.ka" "$out/reopened.svg"
+          "$cli" convert "$out/saved.ka" "$out/exported.pdf"
+          ls -l "$out"
+          test -s "$out/saved.ka"
+          test -s "$out/reopened.svg"
+          test -s "$out/exported.pdf"
+          grep -q 'Kasheeda' "$out/reopened.svg"
+          echo "== the round trip held"
+
       # The Arabic catalog's own test, on the runner that stays: the Linux runner has been taken
       # away mid-build of ui-egui, and this step is where the answer comes from. One test: every
       # row of ar.tsv loads and the catalog raises no warning.
