@@ -19,6 +19,7 @@ pub(crate) mod save;
 
 #[cfg(test)]
 mod tests_lossy_import;
+#[cfg(test)]
 mod tests_read_only_save;
 
 pub use export::{EXPORT_CANCELLED, cancel_exports, export, export_for_screens, export_pdf, hide_exports, reveal, save_command_output};
