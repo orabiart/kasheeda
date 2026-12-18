@@ -552,7 +552,9 @@ fn stroke_panel_window_arabic_word_window_shot() {
             crate::testing::arabic_frame(&app, fixture);
         }
     };
-    app.borrow_mut().run("shape.rectangle", serde_json::json!({"x": 140, "y": 180, "width": 320, "height": 220})).unwrap();
+    // An open path, so the Caps row is live: on a closed shape the caps are disabled, as Illustrator
+    // disables them, and a disabled row draws no icons at all (see the rectangle picture).
+    app.borrow_mut().run("shape.line", serde_json::json!({"x1": 140, "y1": 220, "x2": 460, "y2": 380})).unwrap();
     app.borrow_mut().run("window.panel", serde_json::json!({"panel": "stroke"})).unwrap();
     frames(&mut fixture, 4);
     let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
