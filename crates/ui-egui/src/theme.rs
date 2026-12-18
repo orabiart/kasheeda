@@ -1,6 +1,6 @@
 //! The user's interface choices (brightness, accent, colour scheme) and how they select the root theme.
 
-use craft::theme::{AppSizes, ColorToken, ModeChoice, Rgba, ThemeDef, ThemeId};
+use craft::theme::{AppSizes, ColorToken, ModeChoice, Rgba, Size, ThemeDef, ThemeId};
 use egui::{FontFamily, FontId};
 use serde::{Deserialize, Serialize};
 use std::sync::{Arc, LazyLock};
@@ -109,6 +109,14 @@ impl Scheme {
     }
 }
 
+/// User Interface › Interface Density: how much room the interface gives its rows, targets, labels
+/// and gaps. `comfortable` takes the framework's roomier set with Kasheeda's own metrics over it
+/// ([`SIZES`]); anything else reads as `compact`, the reference app's dense set, which is what the
+/// interface shipped with.
+pub fn density(prefs: &Prefs) -> Size {
+    if prefs.ui_density.trim().eq_ignore_ascii_case("comfortable") { Size::Comfortable } else { Size::Compact }
+}
+
 /// A built-in theme's id; the ids are constants, so the fallback never shows.
 fn theme_id(id: &str) -> ThemeId {
     ThemeId::parse(id).unwrap_or_else(|_| ThemeId::suite_default())
@@ -176,22 +184,22 @@ pub fn kasheeda_theme(id: &ThemeId) -> Option<Arc<ThemeDef>> {
         (ColorToken::SurfacePage, 0xFFFFFF),
         // Ink: near-black grey for body text, two greys below it that still carry their 4.5:1.
         (ColorToken::TextNormal, 0x2B2B2B),
-        (ColorToken::TextMuted, 0x585858),
-        (ColorToken::TextFaint, 0x6B6B6B),
-        (ColorToken::TextDisabled, 0xA0A0A0),
+        (ColorToken::TextMuted, 0x4E4E4E),
+        (ColorToken::TextFaint, 0x5E5E5E),
+        (ColorToken::TextDisabled, 0x969696),
         // Borders and dividers: one quiet hairline grey, no warm cast.
         (ColorToken::LineBorder, 0xE0E0E0),
-        (ColorToken::LineDivider, 0xEAEAEA),
-        (ColorToken::LineControlEdge, 0xD0D0D0),
-        (ColorToken::LineOutline, 0xBDBDBD),
+        (ColorToken::LineDivider, 0xEDEDED),
+        (ColorToken::LineControlEdge, 0xD9D9D9),
+        (ColorToken::LineOutline, 0xC7C7C7),
         // The one colour in the interface: Kasheeda's orange, for what is on, chosen or focused,
         // and its wash behind a selected row.
         (ColorToken::AccentSolid, 0xFF5C33),
         // The brand orange stays as it is, so what sits on it is dark: #1A0A06 on FF5C33 reads at
         // 6.3:1, where white reads at 3.0:1 and would be large-text only.
         (ColorToken::TextOnAccent, 0x1A0A06),
-        (ColorToken::StateHover, 0xF0F0F0),
-        (ColorToken::StatePressed, 0xE6E6E6),
+        (ColorToken::StateHover, 0xECECEC),
+        (ColorToken::StatePressed, 0xE0E0E0),
         (ColorToken::StateSelected, 0xFFE4DA),
         (ColorToken::TextOnSelected, 0x2B2B2B),
     ] {
@@ -220,10 +228,43 @@ const SIZES: &[u8] = br#"{
         "size.page.action": 36,
         "size.page.button": 28,
         "size.page.button_side": 16,
-        "size.page.link": 24
+        "size.page.link": 24,
+        "stroke.icon": 0.085
     },
     "comfortable": {
-        "size.icon.lg": 26
+        "size.icon.lg": 26,
+        "size.rail.width": 46,
+        "size.rail.button": 34,
+        "size.bar.column": 16,
+        "size.bar.tab": 34,
+        "size.bar.tab_large": 42,
+        "size.bar.status": 30,
+        "size.panel_header": 36,
+        "size.dock.column": 320,
+        "size.control.md": 30,
+        "size.button": 28,
+        "size.row.menu": 32,
+        "size.row.item": 30,
+        "size.row.tree": 30,
+        "size.dialog.button": 76,
+        "size.dialog.button_height": 30,
+        "size.hit.target": 10,
+        "size.hit.slop": 4,
+        "space.pad.regular": 12,
+        "space.gap.row": 6,
+        "space.gap.stack": 8,
+        "space.gap.section": 16,
+        "radius.control": 6,
+        "radius.surface": 8,
+        "radius.window": 10,
+        "typography.body.size": 13,
+        "typography.body.line_height": 19,
+        "typography.body_strong.size": 13,
+        "typography.body_strong.line_height": 19,
+        "typography.label.size": 12.5,
+        "typography.label.line_height": 18,
+        "typography.caption.size": 11.5,
+        "typography.caption.line_height": 16
     },
     "compact": {
         "size.control.md": 26,

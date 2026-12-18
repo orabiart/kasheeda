@@ -863,6 +863,8 @@ pub(crate) fn root_env(prefs: &vectorcraft_engine::Prefs, native_ppp: f32, print
         None => RootEnv::new().theme(theme),
     };
     let mut root = base.mode(mode).accent(accent).scale(Scale::new(scaling)).tooltips(prefs.show_tool_tips);
+    // Interface Density: the roomier set or the dense one; every size below it follows the choice.
+    root = root.density(theme::density(prefs));
     // Painted tool cursors grow with UI Scaling only when Scale Cursor Proportional to UI is on.
     root = root.cursor_follows_zoom(prefs.scale_cursor_with_ui);
     root.sizes = theme::app_sizes();
