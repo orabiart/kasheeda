@@ -342,15 +342,18 @@ fn arabic_ui_density_comfortable_and_compact() {
     app.borrow_mut().run("shape.arabicWord", json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "naskh", "size": 240, "x": 150, "y": 430})).unwrap();
     app.borrow_mut().run("select.all", json!({})).unwrap();
     frames(&mut fixture, 4);
+    // One renderer for both pictures: a second one starts without the textures the first was
+    // given, so the second frame's font atlas would have nothing to update.
+    let shots = std::env::var("KASHEEDA_SHOT_DIR").ok();
+    let _render = shots.is_some().then(crate::testing::render_lock);
+    let mut renderer = shots.is_some().then(egui_kittest::wgpu::WgpuTestRenderer::new);
     for (density, name) in [("comfortable", "arabic_ui_density_comfortable"), ("compact", "arabic_ui_density_compact")] {
         app.borrow_mut().session.prefs.ui_density = density.to_owned();
         frames(&mut fixture, 6);
         let zoom = app.borrow().canvas_view().map(|v| v.zoom).unwrap_or_default();
         println!("density {density}: canvas zoom {zoom:.4}");
         let mut paint = fixture.take_paint().expect("paint");
-        if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
-            let _render = crate::testing::render_lock();
-            let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+        if let (Some(dir), Some(renderer)) = (&shots, renderer.as_mut()) {
             renderer.handle_delta(&mut paint.textures_delta);
             let img = renderer.render(fixture.ctx(), &paint).expect("render");
             img.save(format!("{dir}/{name}.png")).expect("save");
