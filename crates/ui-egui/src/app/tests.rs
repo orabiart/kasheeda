@@ -530,3 +530,43 @@ fn arabic_pen_shot() {
         println!("saved arabic_pen_window {}x{}", img.width(), img.height());
     }
 }
+
+/// Pictures of the Stroke panel in the window, for looking at rather than asserting: a rectangle
+/// selected with the panel open, then the same window after the ≡ menu's Hide Options. The name
+/// carries the ui workflow's early screenshot filter on purpose: that step is the only one whose
+/// pictures reach the shots branch, because the steps that publish the later shots are cut off when
+/// the runner is pulled at the end of a long build.
+#[test]
+fn stroke_panel_window_arabic_word_window_shot() {
+    use egui_kittest::TestRenderer;
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    let frames = |fixture: &mut Fixture, n: usize| {
+        for _ in 0..n {
+            crate::testing::arabic_frame(&app, fixture);
+        }
+    };
+    app.borrow_mut().run("shape.rectangle", serde_json::json!({"x": 140, "y": 180, "width": 320, "height": 220})).unwrap();
+    app.borrow_mut().run("window.panel", serde_json::json!({"panel": "stroke"})).unwrap();
+    frames(&mut fixture, 4);
+    let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+    let mut shot = |fixture: &mut Fixture, name: &str| {
+        let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") else { return };
+        let mut paint = fixture.take_paint().expect("paint");
+        let _render = crate::testing::render_lock();
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/{name}.png")).expect("save");
+        println!("saved {name} {}x{}", img.width(), img.height());
+    };
+    shot(&mut fixture, "stroke-panel-window");
+    app.borrow_mut().run("ui.stroke.options", serde_json::json!({})).unwrap();
+    frames(&mut fixture, 4);
+    shot(&mut fixture, "stroke-panel-window-hidden");
+}
