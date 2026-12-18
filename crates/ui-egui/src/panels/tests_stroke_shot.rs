@@ -8,8 +8,11 @@ use super::tests_appearance::{app_with_rect, run};
 use super::*;
 use crate::tests::panel_harness::Panel;
 
+// The name carries the ui workflow's early screenshot filter on purpose: that step (Rail screenshot,
+// real window) is the only one whose pictures reach the shots branch, because the steps that publish
+// the later shots are cut off when the runner is pulled at the end of a long build.
 #[test]
-fn the_stroke_panel_pictured() {
+fn stroke_panel_arabic_word_window_shot() {
     let mut app = app_with_rect();
     run(&mut app, "paint.setStroke", json!({"color": "#222222"}));
     let mut p = Panel::new(app, stroke::show);
