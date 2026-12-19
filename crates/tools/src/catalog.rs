@@ -21,7 +21,8 @@ pub const TOOL_GROUPS: &[&[ToolInfo]] = &[
     &[t("selection", "Selection Tool", Some("V"), "tool-selection")],
     &[
         t("directSelection", "Direct Selection Tool", Some("A"), "tool-direct"),
-        t("groupSelection", "Group Selection Tool", None, "tool-group-select"),
+        // KASHEEDA: Z, the key Mohammed reaches for; the Zoom Tool gave it up for Ctrl+Space.
+        t("groupSelection", "Group Selection Tool", Some("Z"), "tool-group-select"),
     ],
     &[t("magicWand", "Magic Wand Tool", Some("Y"), "tool-magic-wand")],
     &[
@@ -154,7 +155,7 @@ pub const TOOL_GROUPS: &[&[ToolInfo]] = &[
         t("rotateView", "Rotate View Tool", Some("Shift+H"), "tool-rotate-view"),
         t("printTiling", "Print Tiling Tool", None, "tool-print-tiling"),
     ],
-    &[t("zoom", "Zoom Tool", Some("Z"), "tool-zoom")],
+    &[t("zoom", "Zoom Tool", Some("Ctrl+Space"), "tool-zoom")],
 ];
 
 /// Every tool: the toolbar's, then the add-ons' ([`crate::addons::GROUPS`]).

@@ -159,7 +159,9 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
     (
         "file.exportForScreens",
         "Export for Screens…",
-        "Cmd+Alt+E",
+        // KASHEEDA: Mohammed exports with Ctrl+E. Illustrator keeps Alt+Ctrl+E for this dialog and
+        // leaves Ctrl+E unbound, so the key he reaches for collides with nothing there.
+        "Cmd+E",
         "{} opens the dialog (on the document's last settings; while the Artboard tool is in use, with the artboards it has selected chosen); with params = document.exportForScreens (no folder on the web: downloads the files or the zip; openLocation: shows the first file in the file manager; a folder on the desktop with Background Export on: the files are written in the background → {background: true, status})",
     ),
     ("file.documentSetup", "Document Setup…", "Cmd+Alt+P", "{}"),
