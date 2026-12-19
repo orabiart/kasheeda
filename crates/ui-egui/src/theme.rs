@@ -178,8 +178,8 @@ pub fn kasheeda_theme(id: &ThemeId) -> Option<Arc<ThemeDef>> {
         (ColorToken::SurfaceChrome, 0xFAFAFA),
         (ColorToken::SurfaceRaised, 0xFFFFFF),
         (ColorToken::SurfaceControl, 0xFFFFFF),
-        (ColorToken::SurfaceSunken, 0xF0F0F0),
-        (ColorToken::SurfaceCanvas, 0xF0F0F0),
+        (ColorToken::SurfaceSunken, 0xF2F2F2),
+        (ColorToken::SurfaceCanvas, 0xF2F2F2),
         // The page itself is the brightest thing on screen: paper white.
         (ColorToken::SurfacePage, 0xFFFFFF),
         // Ink: near-black grey for body text, two greys below it that still carry their 4.5:1.
@@ -188,18 +188,18 @@ pub fn kasheeda_theme(id: &ThemeId) -> Option<Arc<ThemeDef>> {
         (ColorToken::TextFaint, 0x5E5E5E),
         (ColorToken::TextDisabled, 0x969696),
         // Borders and dividers: one quiet hairline grey, no warm cast.
-        (ColorToken::LineBorder, 0xE0E0E0),
-        (ColorToken::LineDivider, 0xEDEDED),
-        (ColorToken::LineControlEdge, 0xD9D9D9),
-        (ColorToken::LineOutline, 0xC7C7C7),
+        (ColorToken::LineBorder, 0xE6E6E6),
+        (ColorToken::LineDivider, 0xF1F1F1),
+        (ColorToken::LineControlEdge, 0xE2E2E2),
+        (ColorToken::LineOutline, 0xD4D4D4),
         // The one colour in the interface: Kasheeda's orange, for what is on, chosen or focused,
         // and its wash behind a selected row.
         (ColorToken::AccentSolid, 0xFF5C33),
         // The brand orange stays as it is, so what sits on it is dark: #1A0A06 on FF5C33 reads at
         // 6.3:1, where white reads at 3.0:1 and would be large-text only.
         (ColorToken::TextOnAccent, 0x1A0A06),
-        (ColorToken::StateHover, 0xECECEC),
-        (ColorToken::StatePressed, 0xE0E0E0),
+        (ColorToken::StateHover, 0xF0F0F0),
+        (ColorToken::StatePressed, 0xE8E8E8),
         (ColorToken::StateSelected, 0xFFE4DA),
         (ColorToken::TextOnSelected, 0x2B2B2B),
     ] {
@@ -208,8 +208,9 @@ pub fn kasheeda_theme(id: &ThemeId) -> Option<Arc<ThemeDef>> {
     Some(Arc::new(def))
 }
 
-/// The app's sizes over the framework's size sets (`sizes.json`): push buttons have the app's 4-point corners
-/// where the sets give pills, the Home title is 24-point on a 29-point line (its nominal 26 points on 32 at the 92%
+/// The app's sizes over the framework's size sets (`sizes.json`): one soft radius scale for both densities
+/// (push buttons are pills, fields and small controls 10, menus and docked panels 12, windows 14), the Home title is
+/// 24-point on a 29-point line (its nominal 26 points on 32 at the 92%
 /// the body type below is set at) with a 36-point call to action, 28-point New and Open with 16
 /// points beside their labels and 24-point link rows. Home's margin and the gaps between its title, actions, sections,
 /// headings and links are the framework's page tokens, which follow its spacing scale (`space.gap.*`). The compact set
@@ -222,7 +223,11 @@ pub fn kasheeda_theme(id: &ThemeId) -> Option<Arc<ThemeDef>> {
 /// and 11.5-point captions, so they read at 12, 11.5 and 10.5 points, on the rows those nominal sizes gave.
 const SIZES: &[u8] = br#"{
     "all": {
-        "radius.button": 4,
+        "radius.button": "full",
+        "radius.control": 10,
+        "radius.surface": 12,
+        "radius.window": 14,
+        "radius.panel": 12,
         "typography.display.size": 24,
         "typography.display.line_height": 29,
         "size.page.action": 36,
@@ -259,9 +264,6 @@ const SIZES: &[u8] = br#"{
         "space.gap.row": 6,
         "space.gap.stack": 8,
         "space.gap.section": 16,
-        "radius.control": 6,
-        "radius.surface": 8,
-        "radius.window": 10,
         "typography.body.size": 13,
         "typography.body.line_height": 19,
         "typography.body_strong.size": 13,
@@ -284,9 +286,6 @@ const SIZES: &[u8] = br#"{
         "size.bar.tab_large": 44,
         "space.pad.regular": 10,
         "space.gap.row": 5,
-        "radius.control": 5,
-        "radius.surface": 8,
-        "radius.window": 10,
         "size.dialog.button": 72,
         "size.dialog.button_height": 28,
         "size.row.menu": 29,

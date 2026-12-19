@@ -154,6 +154,10 @@ fn arabic_word_window_shot() {
     // KASHEEDA: the floating cards, with the first word selected: the Properties card beside it and
     // the Layers and History cards at the canvas's bottom end. Last, so the picture above is whole.
     if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+        // A card stays off while its own panel is the dock's visible tab, so the picture of the cards
+        // is taken with the dock on Libraries: what a person sees when the dock is not in the way.
+        let _ = app.borrow_mut().run("window.panel", json!({"panel": "libraries"}));
+        frames(&mut fixture, 6);
         let id = word["id"].as_u64().expect("the placed word's id");
         // KASHEEDA: the adjustment rows in the picture: the word carries two colour adjustments and
         // its row is open, so the Layers card lists them under it as rows of their own.
@@ -201,6 +205,9 @@ fn arabic_word_card_sides_shot() {
         }
     };
     frames(&mut fixture, 3);
+    // The dock on Libraries, so the Properties card is not suppressed by its own panel being visible.
+    let _ = app.borrow_mut().run("window.panel", json!({"panel": "libraries"}));
+    frames(&mut fixture, 6);
     let word = app
         .borrow_mut()
         .run("shape.arabicWord", json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "naskh", "size": 260, "x": 120, "y": 420}))

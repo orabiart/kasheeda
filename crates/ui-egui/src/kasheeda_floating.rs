@@ -95,7 +95,7 @@ fn frame(ui: &Ui) -> Frame {
     Frame::new()
         .fill(fill)
         .stroke(Stroke::new(1.0, edge))
-        .corner_radius(CornerRadius::same(8))
+        .corner_radius(CornerRadius::same(14))
         .shadow(Shadow { offset: [0, 2], blur: 16, spread: 0, color: Color32::from_rgba_premultiplied(0, 0, 0, 34) })
         .inner_margin(Margin::same(10))
 }
