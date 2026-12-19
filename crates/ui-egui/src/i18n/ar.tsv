@@ -10367,3 +10367,5 @@ swatch	[Registration]	[تسجيل]
 @msg	This file isn't PDF-compatible. Reading it means interpreting its PostScript, which can take a long time and may not succeed.	هذا الملف غير متوافق مع PDF: لا يحتوي على جزء PDF ولا نسخة تحرير، لذا تتطلب قراءته تفسير PostScript الخاص به، وهو ما قد يستغرق وقتاً طويلاً وقد لا ينجح.
 @msg	{n} more file waiting	{n} ملف في الانتظار
 @msg	{n} more files waiting	{n} ملفات في الانتظار
+	Kashida Join	وصلة الكشيدة
+	Kashida Length	طول الكشيدة

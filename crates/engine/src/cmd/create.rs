@@ -91,7 +91,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Arabic Word",
             [],
             None,
-            "{text: Arabic word or line, style?: \"naskh\"|\"thuluth\" (default naskh), size?=100 (pt, the height of an alef is about 0.76 of it), x?=0 (left edge), y?=100 (baseline)} → {id}: the word joined on one baseline from the Qalam letterforms, as one filled path in the current fill (black when none)",
+            "{text: Arabic word or line, style?: \"naskh\"|\"thuluth\" (default naskh), size?=100 (pt, the height of an alef is about 0.76 of it), x?=0 (left edge), y?=100 (baseline), kashidas?: [{after, length}] (each stretches the join after the letter at index `after`, `length` in the letterforms' units where the em is about 50; a join the two letters do not make is left as it is)} → {id}: the word joined on one baseline from the Qalam letterforms, as one filled path in the current fill (black when none)",
             has_doc,
             arabic_word
         ),
@@ -669,9 +669,10 @@ fn arabic_word(s: &mut Session, p: &Value) -> Result<Value> {
     if !(size.is_finite() && size > 0.0 && size <= 10000.0 && x.is_finite() && y.is_finite()) {
         return Err(bad("shape.arabicWord", "`size` must be a number above 0 and at most 10000; `x` and `y` must be finite"));
     }
+    let kashidas = kashidas_param(p)?;
     let to_page = Affine::new([size / 50.0, 0.0, 0.0, size / 50.0, x, y]);
     let mut all = kurbo::BezPath::new();
-    for mut outline in vectorcraft_brush::qalam::word_outlines(style, text) {
+    for mut outline in vectorcraft_brush::qalam::word_outlines_kashidas(style, text, &kashidas) {
         outline.apply_affine(to_page);
         all.extend(outline.elements().iter().copied());
     }
@@ -681,6 +682,23 @@ fn arabic_word(s: &mut Session, p: &Value) -> Result<Value> {
     let path = PathData::from_bezpath(&all);
     let look = s.new_art_look(vectorcraft_color::Paint::solid(vectorcraft_color::Color::BLACK), vectorcraft_color::Paint::None, 0.0);
     add_look(s, "Arabic Word", path_kind(path, None), look, None)
+}
+
+/// The `kashidas` of `shape.arabicWord`: `[{after, length}]`, where `after` is the index of the letter
+/// the kashida follows and `length` its length in the letterforms' units (about 50 to the em).
+fn kashidas_param(p: &Value) -> Result<Vec<vectorcraft_brush::qalam::Kashida>> {
+    let Some(v) = p.get("kashidas").filter(|v| !v.is_null()) else { return Ok(Vec::new()) };
+    let arr = v.as_array().ok_or_else(|| bad("shape.arabicWord", "`kashidas` must be an array of {after, length}"))?;
+    let mut out = Vec::with_capacity(arr.len());
+    for item in arr {
+        let after = item.get("after").and_then(Value::as_u64).ok_or_else(|| bad("shape.arabicWord", "each kashida needs an integer `after`"))?;
+        let length = item.get("length").and_then(Value::as_f64).ok_or_else(|| bad("shape.arabicWord", "each kashida needs a number `length`"))?;
+        if !(length.is_finite() && (0.0..=2000.0).contains(&length)) {
+            return Err(bad("shape.arabicWord", "a kashida's `length` must be from 0 to 2000 of the letterforms' units"));
+        }
+        out.push(vectorcraft_brush::qalam::Kashida { after: after as usize, length });
+    }
+    Ok(out)
 }
 
 fn line(s: &mut Session, p: &Value) -> Result<Value> {

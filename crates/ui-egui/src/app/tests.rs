@@ -136,6 +136,13 @@ fn arabic_word_window_shot() {
         .run("shape.arabicWord", serde_json::json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "naskh", "size": 260, "x": 120, "y": 420}))
         .unwrap();
     app.borrow_mut().run("shape.arabicWord", serde_json::json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "thuluth", "size": 200, "x": 120, "y": 700})).unwrap();
+    // The same word with its first join stretched: the plain one above it is the before.
+    app.borrow_mut()
+        .run(
+            "shape.arabicWord",
+            serde_json::json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "naskh", "size": 200, "x": 120, "y": 240, "kashidas": [{"after": 0, "length": 15.0}]}),
+        )
+        .unwrap();
     app.borrow_mut().run("select.none", serde_json::json!({})).unwrap();
     app.borrow_mut().run("window.panel.close", serde_json::json!({"panel": "arabicWord"})).unwrap();
     fixture.key(egui::Key::Escape, egui::Modifiers::NONE);

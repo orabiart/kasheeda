@@ -26,11 +26,15 @@ struct Form {
     text: String,
     style: String,
     size: f64,
+    /// The join a kashida stretches: 0 for none, else the 1-based index of the letter it follows.
+    join: f64,
+    /// How much that join stretches, in points on the page.
+    stretch: f64,
 }
 
 impl Default for Form {
     fn default() -> Self {
-        Self { text: String::new(), style: "naskh".to_owned(), size: 120.0 }
+        Self { text: String::new(), style: "naskh".to_owned(), size: 120.0, join: 0.0, stretch: 0.0 }
     }
 }
 
@@ -59,10 +63,25 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
         form.size = n;
     }
 
+    // The kashida: which join stretches, and by how much. 0 leaves every join as the pen drew it.
+    let join = NumberField::new(tl!("Kashida Join"), Bind::given(Some(form.join))).id_salt("arabic-word-join").range(0.0..=20.0).show(ui);
+    if let Some(n) = join.value().copied().flatten() {
+        form.join = n;
+    }
+    let stretch = NumberField::new(tl!("Kashida Length"), Bind::given(Some(form.stretch))).id_salt("arabic-word-stretch").range(0.0..=400.0).show(ui);
+    if let Some(n) = stretch.value().copied().flatten() {
+        form.stretch = n;
+    }
+
     let has_text = !form.text.trim().is_empty();
     if Button::new(tl!("Place Word")).variant(Variant::PRIMARY).enabled(has_text).show(ui).clicked() {
         // Left edge 20 pt in, baseline low enough that the tallest letters (about 0.76 of the size) fit.
-        let params = json!({ "text": form.text, "style": form.style, "size": form.size, "x": 20.0, "y": 20.0 + form.size * 0.8 });
+        let mut params = json!({ "text": form.text, "style": form.style, "size": form.size, "x": 20.0, "y": 20.0 + form.size * 0.8 });
+        // The letterforms are about 50 units to the em, so a length in points is that many units.
+        let after = form.join.round().max(0.0) as usize;
+        if after >= 1 && form.stretch > 0.0 {
+            params["kashidas"] = json!([{ "after": after - 1, "length": form.stretch * 50.0 / form.size.max(8.0) }]);
+        }
         if let Err(e) = app.run("shape.arabicWord", params) {
             app.status(e.to_string());
         }

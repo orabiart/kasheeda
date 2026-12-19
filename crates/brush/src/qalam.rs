@@ -38,6 +38,19 @@ pub struct PlacedGlyph {
     pub glyph: QalamGlyph,
 }
 
+/// Extra length at one join: `after` is the index of the letter the kashida follows (0 puts it
+/// between the first and second letters), and `length` is in the letterforms' own units, where the
+/// word is about 50 units to the em. Only a join the two letters really make takes it.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Kashida {
+    pub after: usize,
+    pub length: f64,
+}
+
+/// How far either side of the baseline (y = 0) the join stub is looked for, in letterform units. A
+/// letter's bowl can cross the same x well above the baseline; the kashida must not take its height.
+const JOIN_BAND: f64 = 10.0;
+
 fn data() -> Option<&'static Value> {
     static CELL: OnceLock<Option<Value>> = OnceLock::new();
     CELL.get_or_init(|| {
@@ -203,12 +216,24 @@ fn pair_overlap(prev: &str, next: &str) -> f64 {
 
 /// Lay a word out on one baseline. Glyph `x` values are shifted so the word starts at 0.
 pub fn layout_word(style: &str, word: &str) -> Vec<PlacedGlyph> {
+    layout_word_kashidas(style, word, &[])
+}
+
+/// [`layout_word`], with the words' joins lengthened by `kashidas`: everything after a stretched
+/// join moves along by that kashida's length, so the letters keep their own shapes and only the
+/// connecting stroke between them grows (the outline itself comes from [`word_outlines_kashidas`]).
+pub fn layout_word_kashidas(style: &str, word: &str, kashidas: &[Kashida]) -> Vec<PlacedGlyph> {
     let toks = tokens(word);
     let mut cur = 0.0_f64;
     let mut out: Vec<PlacedGlyph> = Vec::new();
     for (i, tok) in toks.iter().enumerate() {
         let joined_prev = i > 0 && is_dual(&toks[i - 1]);
         let joined_next = is_dual(tok) && i + 1 < toks.len();
+        // A kashida sits between the letter at `after` and the one after it, and only where the two
+        // letters join at all.
+        if joined_prev {
+            cur += kashidas.iter().filter(|k| k.after + 1 == i && k.length > 0.0).map(|k| k.length).sum::<f64>();
+        }
         let key = match (joined_prev, joined_next) {
             (true, true) => 'm',
             (true, false) => 'f',
@@ -314,7 +339,14 @@ fn wound_alike(path: BezPath) -> BezPath {
 }
 
 pub fn word_outlines(style: &str, word: &str) -> Vec<BezPath> {
-    let placed = layout_word(style, word);
+    word_outlines_kashidas(style, word, &[])
+}
+
+/// [`word_outlines`], with the connecting stroke of every stretched join drawn out to the length its
+/// [`Kashida`] gives: a bar along the baseline between the two letters' own join points, as thick as
+/// the stub it continues, so the word reads as one pen stroke rather than two letters with a gap.
+pub fn word_outlines_kashidas(style: &str, word: &str, kashidas: &[Kashida]) -> Vec<BezPath> {
+    let placed = layout_word_kashidas(style, word, kashidas);
     let r = if style == "thuluth" { 3.5 } else { 3.1 };
     let mut out = Vec::new();
     for p in &placed {
@@ -324,10 +356,90 @@ pub fn word_outlines(style: &str, word: &str) -> Vec<BezPath> {
             out.push(wound_alike(q));
         }
     }
+    for k in kashidas {
+        let i = k.after + 1;
+        if k.length <= 0.0 || i >= placed.len() {
+            continue;
+        }
+        let (a, b) = (&placed[i - 1], &placed[i]);
+        // Only a letter that joins what comes after it takes a kashida; the layout ignored the rest.
+        if b.key != 'm' && b.key != 'f' {
+            continue;
+        }
+        let x0 = a.x + a.glyph.exit;
+        let x1 = b.x + b.glyph.entry;
+        if x1 - x0 < 0.5 {
+            continue;
+        }
+        // The stub's own height, measured just inside the letter on either side of the gap, and
+        // along the baseline only: a bowl crossing the same x sits well above it.
+        let band = ink_band(&a.glyph.paths, a.x, x0 - 1.0)
+            .or_else(|| ink_band(&b.glyph.paths, b.x, x1 + 1.0))
+            .unwrap_or((-4.0, 4.0));
+        out.push(wound_alike(join_bar(x0 - 0.5, x1 + 0.5, band.0, band.1)));
+    }
     for p in &placed {
         out.extend(dots(p, r).into_iter().map(wound_alike));
     }
     out
+}
+
+/// The ink of `paths` (each drawn at `dx` further right) on the vertical line `x`, as its top and
+/// bottom, counting only what lies within [`JOIN_BAND`] of the baseline.
+fn ink_band(paths: &[BezPath], dx: f64, x: f64) -> Option<(f64, f64)> {
+    let (mut top, mut bot) = (f64::INFINITY, f64::NEG_INFINITY);
+    let mut note = |p: Point| {
+        if (p.x + dx - x).abs() <= 1.5 && p.y.abs() <= JOIN_BAND {
+            top = top.min(p.y);
+            bot = bot.max(p.y);
+        }
+    };
+    for path in paths {
+        let (mut cur, mut start) = (Point::ZERO, Point::ZERO);
+        for el in path.elements() {
+            match *el {
+                kurbo::PathEl::MoveTo(p) => {
+                    cur = p;
+                    start = p;
+                }
+                kurbo::PathEl::LineTo(p) => {
+                    along(&kurbo::Line::new(cur, p), &mut note);
+                    cur = p;
+                }
+                kurbo::PathEl::QuadTo(c, p) => {
+                    along(&kurbo::QuadBez::new(cur, c, p), &mut note);
+                    cur = p;
+                }
+                kurbo::PathEl::CubicTo(c1, c2, p) => {
+                    along(&kurbo::CubicBez::new(cur, c1, c2, p), &mut note);
+                    cur = p;
+                }
+                kurbo::PathEl::ClosePath => {
+                    along(&kurbo::Line::new(cur, start), &mut note);
+                    cur = start;
+                }
+            }
+        }
+    }
+    (top.is_finite() && bot.is_finite() && bot > top).then_some((top, bot))
+}
+
+/// Seventeen points along `c`, enough to find the edge of a stub a couple of units wide.
+fn along<T: ParamCurve>(c: &T, f: &mut impl FnMut(Point)) {
+    for i in 0..=16 {
+        f(c.eval(f64::from(i) / 16.0));
+    }
+}
+
+/// A bar along the baseline from `x0` to `x1`, between `top` and `bot`.
+fn join_bar(x0: f64, x1: f64, top: f64, bot: f64) -> BezPath {
+    let mut p = BezPath::new();
+    p.move_to((x0, top));
+    p.line_to((x1, top));
+    p.line_to((x1, bot));
+    p.line_to((x0, bot));
+    p.close_path();
+    p
 }
 
 #[cfg(test)]
@@ -374,6 +486,48 @@ mod tests {
                 }
             }
         }
+    }
+
+    /// The widest ink the outlines carry, left to right.
+    fn width(paths: &[BezPath]) -> f64 {
+        use kurbo::Shape;
+        let mut b = kurbo::Rect::new(f64::INFINITY, f64::INFINITY, f64::NEG_INFINITY, f64::NEG_INFINITY);
+        for p in paths {
+            b = b.union(p.bounding_box());
+        }
+        b.width()
+    }
+
+    #[test]
+    fn a_kashida_lengthens_the_word_by_its_length() {
+        let k = [Kashida { after: 0, length: 24.0 }];
+        for w in ["سمع", "معلم", "كتاب"] {
+            let plain = width(&word_outlines("naskh", w));
+            let stretched = width(&word_outlines_kashidas("naskh", w, &k));
+            assert!((stretched - plain - 24.0).abs() < 1e-6, "{w}: {plain} -> {stretched}");
+        }
+    }
+
+    #[test]
+    fn a_kashida_draws_one_connecting_bar() {
+        let plain = word_outlines("naskh", "سمع");
+        let k = [Kashida { after: 0, length: 30.0 }];
+        let stretched = word_outlines_kashidas("naskh", "سمع", &k);
+        assert_eq!(stretched.len(), plain.len() + 1, "one kashida draws one bar");
+        // The bar is horizontal: it lengthens the word without making it taller.
+        use kurbo::Shape;
+        let tall = |ps: &[BezPath]| ps.iter().map(|p| p.bounding_box()).fold(0.0_f64, |h, b| h.max(b.height()));
+        assert!((tall(&stretched) - tall(&plain)).abs() < 1e-6, "the bar must not add height");
+    }
+
+    #[test]
+    fn a_kashida_between_letters_that_do_not_join_changes_nothing() {
+        // د does not join what comes after it, so nothing may stretch there.
+        let k = [Kashida { after: 0, length: 24.0 }];
+        let plain = word_outlines("naskh", "دار");
+        let same = word_outlines_kashidas("naskh", "دار", &k);
+        assert_eq!(same.len(), plain.len());
+        assert!((width(&same) - width(&plain)).abs() < 1e-9);
     }
 
     #[test]
