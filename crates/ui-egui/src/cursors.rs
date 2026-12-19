@@ -160,10 +160,12 @@ pub fn tool_cursor(c: Cursor) -> cb::Cursor {
         Cursor::LivePaintSelectFace => marked(Arrow, "cursor-mark-square"),
         Cursor::LivePaintSelectEdge => marked(Arrow, "cursor-mark-edge"),
         Cursor::LivePaintSelectOutside => marked(Arrow, "x"),
+        // The canvas draws the Paintbrush's tip itself, at the brush's size and the zoom (see
+        // `brush_cursor`); a caller that asks the service directly gets the ring-marked crosshair.
+        Cursor::Paintbrush => marked(Crosshair, "cursor-mark-ring"),
         Cursor::Lasso
         | Cursor::MagicWand
         | Cursor::Pencil
-        | Cursor::Paintbrush
         | Cursor::Smooth
         | Cursor::PathEraser
         | Cursor::Join

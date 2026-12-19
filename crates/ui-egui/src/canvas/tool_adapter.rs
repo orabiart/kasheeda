@@ -590,7 +590,10 @@ impl CanvasTool for SessionTool<'_> {
         let shown = if cx.precise() { c.precise() } else { c };
         // KASHEEDA: a brush or eraser tip shows its own size on the canvas — a ring the brush's
         // diameter at this zoom, so it grows and shrinks with the size and the zoom.
-        if matches!(shown, vectorcraft_tools::Cursor::BlobBrush | vectorcraft_tools::Cursor::Eraser) {
+        if matches!(
+            shown,
+            vectorcraft_tools::Cursor::BlobBrush | vectorcraft_tools::Cursor::Eraser | vectorcraft_tools::Cursor::Paintbrush
+        ) {
             let size = brush_size_pt(&app, shown);
             return crate::cursors::brush_cursor(size / 2.0, space.view.zoom as f32);
         }
@@ -882,12 +885,17 @@ mod tests;
 /// KASHEEDA: the tip size in points the brush or eraser is set to: the `size` of its Tool Options,
 /// 1 pt when the tool keeps none (a ring is still drawn, so the pointer is never just an arrow).
 fn brush_size_pt(app: &VectorcraftApp, c: vectorcraft_tools::Cursor) -> f32 {
-    let tool = if matches!(c, vectorcraft_tools::Cursor::Eraser) { "eraser" } else { "blobBrush" };
-    app.session
-        .prefs
-        .tool_settings
-        .get(tool)
-        .and_then(|v| v.get("size"))
-        .and_then(serde_json::Value::as_f64)
+    // The Paintbrush keeps its own size, and falls back to the Blob Brush's: both draw a round tip,
+    // and the ring has to be the size the stroke comes out at this zoom.
+    let tools: &[&str] = match c {
+        vectorcraft_tools::Cursor::Eraser => &["eraser"],
+        vectorcraft_tools::Cursor::Paintbrush => &["paintbrush", "blobBrush"],
+        _ => &["blobBrush"],
+    };
+    tools
+        .iter()
+        .filter_map(|tool| app.session.prefs.tool_settings.get(*tool))
+        .filter_map(|v| v.get("size").and_then(serde_json::Value::as_f64))
+        .next()
         .map_or(1.0, |v| v as f32)
 }
