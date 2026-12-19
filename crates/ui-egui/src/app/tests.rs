@@ -160,6 +160,8 @@ fn arabic_word_window_shot() {
         // A card stays off while its own panel is the dock's visible tab, so the picture of the cards
         // is taken with the dock on Libraries: what a person sees when the dock is not in the way.
         let _ = app.borrow_mut().run("window.panel", json!({"panel": "libraries"}));
+        // The card is summoned now: the picture is of it open, which is what Shift+P gives him.
+        app.borrow_mut().ui.floating_cards.properties.expanded = true;
         frames(&mut fixture, 6);
         let id = word["id"].as_u64().expect("the placed word's id");
         // KASHEEDA: the adjustment rows in the picture: the word carries two colour adjustments and
@@ -209,8 +211,8 @@ fn arabic_word_card_sides_shot() {
         }
     };
     frames(&mut fixture, 3);
-    // The dock on Libraries, so the Properties card is not suppressed by its own panel being visible.
-    let _ = app.borrow_mut().run("window.panel", json!({"panel": "libraries"}));
+    // The card is summoned now: both pictures are of it open.
+    app.borrow_mut().ui.floating_cards.properties.expanded = true;
     frames(&mut fixture, 6);
     let word = app
         .borrow_mut()

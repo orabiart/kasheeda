@@ -27,6 +27,8 @@ const CARD_W: f32 = 264.0;
 const GAP: f32 = 20.0;
 /// The card's own margin from the canvas edge.
 const EDGE: f32 = 8.0;
+/// The folded card's disc, and the gap it keeps from the selection.
+const FOLDED: f32 = 28.0;
 /// The least of the Properties card a person can use: below it the card moves beside the bottom
 /// cards rather than stopping this short above them.
 const LEAST_ROOM: f32 = 220.0;
@@ -106,23 +108,11 @@ fn frame(ui: &Ui) -> Frame {
 /// beside it, never under the pointer at the moment it appears, and fades in rather than popping.
 /// Pinned, it stays where it was dragged to, selection or none.
 fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: Rect) {
-    // KASHEEDA: a card never floats while its own panel is the dock's visible tab: the same rows on
-    // screen twice is what made the cards read as noise. Move to another tab, or collapse the dock,
-    // and the card comes back.
-    if crate::panel_docking::visible(app, "properties") {
-        return;
-    }
+    // KASHEEDA: the card is summoned, not shown: it stands beside the selection as a small icon and
+    // opens on a click or Shift+P. The dock may be on Properties while it does - the card carries
+    // only what the dock is not showing, so the two never repeat a field.
     let pinned = app.ui.floating_cards.properties.pinned;
     let sel = app.selection_bounds().map(|b| screen_box(view, b));
-    if app.ui.floating_cards.properties.closed {
-        // Dismissed, it comes back for the next selection: the × closes the card for this one.
-        if sel.is_some_and(|sel| app.ui.floating_cards.dismissed != Some(box_of(sel))) {
-            app.ui.floating_cards.properties.closed = false;
-            app.ui.floating_cards.dismissed = None;
-        } else {
-            return;
-        }
-    }
     if sel.is_none() && !pinned {
         app.ui.floating_cards.placed = None;
         return;
@@ -170,6 +160,10 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
         }
     }
     let room = (limit - at.y - HEAD).max(120.0);
+    if !app.ui.floating_cards.properties.expanded {
+        folded(app, ui, at);
+        return;
+    }
     let id = Id::new("kasheeda-properties-card");
     let pressed = ui.input(|i| i.pointer.any_pressed() && i.pointer.interact_pos().is_some());
     let mut card = None;
@@ -216,9 +210,9 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
             cards.placed = Some((box_of(sel), [rect.min.x - sel.min.x, rect.min.y - sel.min.y], height));
         }
         if close {
-            // Closes the card for this selection and leaves the pin as he set it.
-            cards.properties.closed = true;
-            cards.dismissed = sel.map(box_of);
+            // Folds the card back to its icon beside the selection; the pin stays as he set it.
+            cards.properties.expanded = false;
+            cards.placed = None;
             if cards.active == Some(Card::Properties) {
                 cards.active = None;
             }
@@ -466,4 +460,50 @@ fn notch(ui: &mut Ui, rect: Rect, y: f32, flipped: bool) {
     let (tip, edge) = if flipped { (rect.max.x + NOTCH, rect.max.x) } else { (rect.min.x - NOTCH, rect.min.x) };
     let painter = ui.ctx().layer_painter(egui::LayerId::new(Order::Middle, Id::new("kasheeda-notch"))).with_clip_rect(rect.expand(NOTCH + 2.0));
     painter.add(egui::Shape::convex_polygon(vec![pos2(tip, y), pos2(edge, y - NOTCH), pos2(edge, y + NOTCH)], fill, Stroke::NONE));
+}
+
+/// The card folded to a small, quiet disc beside the selection: the way back to the full card, by a
+/// click or Shift+P, with the key named in its tooltip.
+fn folded(app: &mut VectorcraftApp, ui: &mut Ui, at: Pos2) {
+    let id = Id::new("kasheeda-properties-folded");
+    let side = FOLDED;
+    let env = Env::of(ui);
+    let cx = StyleCx::of_env(ui.ctx(), &env);
+    let raised = cx.color(env.tokens.color.surface.raised).egui();
+    let fill = Color32::from_rgb(raised.r(), raised.g(), raised.b());
+    let edge = cx.color(env.tokens.color.line.border).egui();
+    let ink = cx.color(env.tokens.color.text.normal).egui();
+    let mut opened = false;
+    Area::new(id).order(Order::Middle).fade_in(true).fixed_pos(at).show(ui.ctx(), |ui| {
+        let (rect, hit) = ui.allocate_exact_size(Vec2::splat(side), Sense::click());
+        let painter = ui.painter();
+        painter.circle_filled(rect.center(), side / 2.0, fill);
+        painter.circle_stroke(rect.center(), side / 2.0, Stroke::new(1.0, edge));
+        // Three short rules: the quiet mark of a card of controls, drawn rather than set in a font.
+        for (i, w) in [11.0_f32, 7.0, 9.0].into_iter().enumerate() {
+            let y = rect.center().y - 4.0 + i as f32 * 4.0;
+            painter.line_segment([pos2(rect.center().x - w / 2.0, y), pos2(rect.center().x + w / 2.0, y)], Stroke::new(1.0, ink));
+        }
+        if hit.clicked() {
+            opened = true;
+        }
+        hit.on_hover_text(format!("{} (Shift+P)", tl!("Properties")));
+    });
+    if opened {
+        app.ui.floating_cards.properties.expanded = true;
+    }
+}
+
+/// KASHEEDA: Shift+P opens or folds the Properties card beside the selection, as the reference's
+/// summoned card does. Read before the canvas pass, like Escape, so the key never reaches the canvas
+/// as a tool shortcut, and never while a field has the keyboard.
+pub(crate) fn shortcut(app: &mut VectorcraftApp, ctx: &egui::Context) {
+    if app.any_dialog_open() || ctx.egui_wants_keyboard_input() {
+        return;
+    }
+    let pressed = ctx.input_mut(|i| i.consume_key(egui::Modifiers::SHIFT, egui::Key::P));
+    if pressed {
+        let cards = &mut app.ui.floating_cards;
+        cards.properties.expanded = !cards.properties.expanded;
+    }
 }

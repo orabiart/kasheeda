@@ -164,6 +164,7 @@ pub(crate) fn show_document(app: &mut VectorcraftApp, ui: &mut Ui, win: Win, kin
     // KASHEEDA: Escape closes the floating card the pointer last pressed, and reaches nothing else.
     if kind == BodyKind::Live {
         crate::kasheeda_floating::escape(app, ui.ctx());
+        crate::kasheeda_floating::shortcut(app, ui.ctx());
     }
     let presenting = app.ui.screen_mode == 3;
     let scaling = app.ui_scaling();

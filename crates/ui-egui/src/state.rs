@@ -1409,6 +1409,11 @@ pub enum Card {
 pub struct CardState {
     pub closed: bool,
     pub collapsed: bool,
+    /// KASHEEDA: the Properties card open (the full card) or folded to its small icon beside the
+    /// selection. Kept for the session, not the file: a card he folded stays folded on the next
+    /// selection instead of opening itself again.
+    #[serde(skip)]
+    pub expanded: bool,
     /// KASHEEDA: the Properties card pinned where the user put it: it stays there, selection or
     /// none, instead of standing beside whatever is selected.
     pub pinned: bool,
