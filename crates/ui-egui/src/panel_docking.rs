@@ -1396,7 +1396,8 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut egui::Ui, keeps_tools: boo
                 .panel_menu_always(true)
                 .panel_menu_icon(IconId::new("menu"))
                 .floating_rounded_body(true)
-                .tab_look(PanelTabLook::Block)
+                // KASHEEDA: the reference's tab strip: the shown tab a pill, inked like every other selection.
+                .tab_look(PanelTabLook::Pill)
                 .column_cards(ColumnCards::Stepped)
                 .flush_docks(true),
         )

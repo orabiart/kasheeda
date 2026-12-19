@@ -523,15 +523,17 @@ impl Component for MenuItem<'_> {
         // value menu (`SELECTED`, `ValueMark::Fill`) takes the selection fill and its ink, under the active row's.
         let clear = c(Rgba::TRANSPARENT);
         let rest = tint.map_or(clear, |tint| c(tint.fill));
-        let mut surface = cx.command_row_look();
+        // KASHEEDA: every row is a pill of its own, and the row he is on takes the ink's fill with the
+        // page's white on it: the same selection the rail shows, so selection reads the same everywhere.
+        let mut surface = cx.command_row_look().radius(egui::CornerRadius::same(255));
         surface.fill = surface
             .fill
             .off(States::new(rest, rest, rest, clear))
             .on(States::new(rest, rest, rest, clear))
-            .when(Flags::SELECTED, c(tokens.color.state.selected));
+            .when(Flags::SELECTED, c(tokens.color.text.normal));
         // A checked row keeps its base ink: its mark shows the check.
         let ink = |base: Rgba| {
-            cx.command_row_ink(base).on(States::new(c(base), c(base), c(base), c(text.disabled))).when(Flags::SELECTED, c(text.on_selected))
+            cx.command_row_ink(base).on(States::new(c(base), c(base), c(base), c(text.disabled))).when(Flags::SELECTED, c(tokens.color.surface.page))
         };
         let control = cx.control();
         // A row's content sits `space.pad.regular` in from the popup's own padding, so a label starts clear of the edge.

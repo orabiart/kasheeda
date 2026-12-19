@@ -455,10 +455,12 @@ impl Component for Tab<'_> {
         // A pill panel tab shows its fill as the pill instead of the surface.
         let pill = (key.kind == TabKind::Panel && key.panel_look == PanelTabLook::Pill).then(|| {
             let control = c(colors.surface.control);
+            // KASHEEDA: the shown tab is the ink's pill, the same selection the rail and the menus show.
+            let ink = c(colors.text.normal);
             Pill {
                 fill: Stateful::new(c(clear))
                     .off(States::new(c(clear), control, control, c(clear)))
-                    .on(States::new(control, control, control, control)),
+                    .on(States::new(ink, ink, ink, ink)),
                 radius: UiTokens::corner(tokens.shape.radius.control),
                 height: size.control.sm,
             }
@@ -477,13 +479,17 @@ impl Component for Tab<'_> {
         let ink = |off: Rgba, on: Rgba| {
             Stateful::new(c(off)).off(States::new(c(off), c(off), c(off), disabled)).on(States::new(c(on), c(on), c(on), disabled))
         };
-        let label_ink = match (ribbon, key.role) {
+        // KASHEEDA: a shown pill tab reads in the page's white, on the ink pill under it.
+        let pill_tab = key.kind == TabKind::Panel && key.panel_look == PanelTabLook::Pill;
+        let label_ink = if pill_tab {
+            ink(colors.text.muted, colors.surface.page)
+        } else { match (ribbon, key.role) {
             (true, TabRole::Contextual) => ink(colors.accent.text, colors.accent.text),
             // A ribbon look may rest its tabs in the normal text colour (`RibbonLook::tabs`).
             (true, _) if cx.env::<crate::buttons::RibbonLook>().tab_ink => ink(colors.text.normal, colors.accent.text),
             (true, _) => ink(colors.text.muted, colors.accent.text),
             _ => ink(colors.text.muted, colors.text.normal),
-        };
+        } };
         let sizes = Sizes {
             gap: space.gap.inline,
             icon: size.icon.sm,
