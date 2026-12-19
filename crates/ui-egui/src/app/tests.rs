@@ -125,11 +125,14 @@ fn arabic_word_window_shot() {
     app.borrow_mut().run("window.panel", serde_json::json!({"panel": "arabicWord"})).unwrap();
     frames(&mut fixture, 4);
     let tree = fixture.tree();
-    let field = fixture.by_role(Role::TEXT_INPUT).into_iter().find(|t| tree.name_of(t.node) == Some("Arabic text")).expect("Arabic text field");
+    // KASHEEDA: the picture is shot with the interface in Arabic, so the field's accessible name is
+    // the Arabic label. Match either name: the test used to look for the English one only and broke
+    // the moment the shot moved to Arabic.
+    let field = fixture.by_role(Role::TEXT_INPUT).into_iter().find(|t| matches!(tree.name_of(t.node), Some("Arabic text") | Some("\u{627}\u{644}\u{646}\u{635} \u{627}\u{644}\u{639}\u{631}\u{628}\u{64a}"))).expect("Arabic text field");
     fixture.click(&field).type_text("\u{645}\u{639}\u{644}\u{645}");
     frames(&mut fixture, 3);
     let tree = fixture.tree();
-    let button = fixture.by_role(Role::BUTTON).into_iter().find(|t| tree.name_of(t.node) == Some("Place Word")).expect("Place Word button");
+    let button = fixture.by_role(Role::BUTTON).into_iter().find(|t| matches!(tree.name_of(t.node), Some("Place Word") | Some("\u{636}\u{639} \u{627}\u{644}\u{643}\u{644}\u{645}\u{629}"))).expect("Place Word button");
     fixture.click(&button);
     frames(&mut fixture, 4);
     let count = vectorcraft_engine::inspect::document(&app.borrow().session).to_string().len();
