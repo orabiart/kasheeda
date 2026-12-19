@@ -50,3 +50,31 @@ fn dashed_edge(ui: &Ui, rect: Rect, radius: f32, color: Color32) {
     }
     ui.painter().extend(egui::Shape::dashed_line_with_offset(&points, Stroke::new(1.0, color), &[DASH], &[GAP], 0.0));
 }
+
+/// KASHEEDA: the tools rail as the comp he approved draws it: a pill standing off the window edge,
+/// with the tools inside it exactly where they were. `rect` is the column the dock gave the rail;
+/// painted before the rail's own content, so the tools sit on it.
+pub fn pill_backdrop(ui: &Ui, rect: Rect) {
+    use craft::ui::runtime::env::Env;
+    use craft::ui::style::StyleCx;
+    let env = Env::of(ui);
+    let cx = StyleCx::of_env(ui.ctx(), &env);
+    let fill = opaque(cx.color(env.tokens.color.surface.raised).egui());
+    let surround = opaque(cx.color(env.tokens.color.surface.canvas).egui());
+    // Off the window edge on every side, so the column reads as a rail standing on the window
+    // rather than as a band cut into it.
+    let outer = rect.shrink2(egui::vec2(5.0, 8.0));
+    if outer.width() < 12.0 || outer.height() < 24.0 {
+        return;
+    }
+    // Fully round ends: the radius is half the width, so the top and bottom are true semicircles.
+    let radius = (outer.width() / 2.0).round().clamp(0.0, 255.0) as u8;
+    let painter = ui.painter();
+    painter.rect_filled(outer, egui::CornerRadius::same(radius), surround);
+    painter.rect_filled(outer.shrink(1.0), egui::CornerRadius::same(radius.saturating_sub(1)), fill);
+}
+
+/// The token's colour with no alpha: a rail over a column must not show what lies under it.
+fn opaque(c: egui::Color32) -> egui::Color32 {
+    egui::Color32::from_rgb(c.r(), c.g(), c.b())
+}

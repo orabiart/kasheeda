@@ -502,6 +502,11 @@ fn show_rail(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, m
         GroupAt::Measure(width) => return rail.measure_rail(ui, width, footer).y,
         GroupAt::Show(rect) => rect,
     };
+    // KASHEEDA: the comp's pill rail: the column's own square band is replaced by a rounded rail
+    // standing off the window edge, painted before the tools so they keep their places.
+    if tools_panel {
+        crate::kasheeda_rail::pill_backdrop(ui, rect);
+    }
     let mut out = rail.show_rail(ui, footer);
     if tools_panel {
         // The native footer opener follows the same drawer, focus and customization path.
