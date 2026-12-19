@@ -166,7 +166,8 @@ fn arabic_word_window_shot() {
             st.layers_open.set(vectorcraft_doc::NodeId(id), true);
         }
         app.borrow_mut().run("select.set", serde_json::json!({ "ids": [id] })).unwrap();
-        frames(&mut fixture, 4);
+        // KASHEEDA: the floating card fades in, so the picture waits for it to be whole.
+        frames(&mut fixture, 20);
         let mut paint = fixture.take_paint().expect("paint");
         let _render = crate::testing::render_lock();
         renderer.handle_delta(&mut paint.textures_delta);
@@ -193,6 +194,7 @@ fn arabic_word_card_sides_shot() {
     fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
     fixture.direction(craft::ui::runtime::env::Direction::Rtl);
     app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
     let frames = |fixture: &mut Fixture, n: usize| {
         for _ in 0..n {
             crate::testing::arabic_frame(&app, fixture);
@@ -205,7 +207,7 @@ fn arabic_word_card_sides_shot() {
         .unwrap();
     let id = word["id"].as_u64().expect("the placed word's id");
     app.borrow_mut().run("select.set", json!({"ids": [id]})).unwrap();
-    frames(&mut fixture, 4);
+    frames(&mut fixture, 14);
     let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
     let side = |app: &Rc<RefCell<VectorcraftApp>>| app.borrow().ui.floating_cards.placed.map(|(_, off, _)| off[0]);
     // Near the canvas's start the card has room after the selection.
@@ -217,7 +219,7 @@ fn arabic_word_card_sides_shot() {
         frames(&mut fixture, 3);
     }
     println!("card after the selection: {:?}", side(&app));
-    frames(&mut fixture, 2);
+    frames(&mut fixture, 16);
     let mut paint = fixture.take_paint().expect("paint");
     {
         let _render = crate::testing::render_lock();
@@ -234,7 +236,7 @@ fn arabic_word_card_sides_shot() {
         frames(&mut fixture, 3);
     }
     println!("card before the selection: {:?}", side(&app));
-    frames(&mut fixture, 2);
+    frames(&mut fixture, 16);
     let mut paint = fixture.take_paint().expect("paint");
     {
         let _render = crate::testing::render_lock();
