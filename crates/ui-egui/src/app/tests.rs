@@ -173,26 +173,40 @@ fn arabic_word_window_shot() {
         let img = renderer.render(fixture.ctx(), &paint).expect("render");
         img.save(format!("{dir}/kasheeda-cards.png")).expect("save");
         println!("saved cards {}x{}", img.width(), img.height());
-        // KASHEEDA: the same selection walked to the canvas's right edge, where the Properties card
-        // turns to the selection's other side. The walk stops at the first placement that flipped,
-        // so the picture shows the turn and not the art pushed off the canvas.
-        let mut flipped = false;
+        // KASHEEDA: the same selection at the two ends of the canvas, where the Properties card has
+        // to turn to the selection's other side. Each walk stops at the first placement that moved
+        // the card to the wanted side, so the pictures show the turn and not the art pushed off the
+        // canvas.
+        let card_side = |app: &Rc<RefCell<VectorcraftApp>>| app.borrow().ui.floating_cards.placed.map(|(_, off, _)| off[0]);
+        let mut shoot = |fixture: &mut Fixture, renderer: &mut egui_kittest::wgpu::WgpuTestRenderer, name: &str| {
+            frames(fixture, 2);
+            let mut paint = fixture.take_paint().expect("paint");
+            let _render = crate::testing::render_lock();
+            renderer.handle_delta(&mut paint.textures_delta);
+            let img = renderer.render(fixture.ctx(), &paint).expect("render");
+            img.save(format!("{dir}/{name}.png")).expect("save");
+            println!("saved {name} {}x{}", img.width(), img.height());
+        };
+        // Near the canvas's start the card has room after the selection.
+        for _ in 0..6 {
+            if card_side(&app).is_some_and(|off| off > 0.0) {
+                break;
+            }
+            app.borrow_mut().run("object.move", json!({"dx": -120.0, "dy": 0.0})).unwrap();
+            frames(&mut fixture, 3);
+        }
+        println!("card after the selection: {:?}", card_side(&app));
+        shoot(&mut fixture, &mut renderer, "kasheeda-card-after");
+        // Walked to the canvas's other end, it turns to stand before the selection.
         for _ in 0..12 {
-            if app.borrow().ui.floating_cards.placed.is_some_and(|(_, off, _)| off[0] < 0.0) {
-                flipped = true;
+            if card_side(&app).is_some_and(|off| off < 0.0) {
                 break;
             }
             app.borrow_mut().run("object.move", json!({"dx": 120.0, "dy": 0.0})).unwrap();
             frames(&mut fixture, 3);
         }
-        println!("card flipped to the selection's other side: {flipped}");
-        frames(&mut fixture, 2);
-        let mut paint = fixture.take_paint().expect("paint");
-        let _render = crate::testing::render_lock();
-        renderer.handle_delta(&mut paint.textures_delta);
-        let img = renderer.render(fixture.ctx(), &paint).expect("render");
-        img.save(format!("{dir}/kasheeda-card-flip.png")).expect("save");
-        println!("saved flip {}x{}", img.width(), img.height());
+        println!("card before the selection: {:?}", card_side(&app));
+        shoot(&mut fixture, &mut renderer, "kasheeda-card-flip");
     }
 }
 
