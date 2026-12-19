@@ -152,6 +152,7 @@ impl VectorcraftApp {
                 zoom_tool: None,
                 selection_box: None,
                 selection_bounds: None,
+                neighbour_bounds: None,
                 selection_marks: None,
                 content_bounds: Vec::new(),
                 variable_rows: None,

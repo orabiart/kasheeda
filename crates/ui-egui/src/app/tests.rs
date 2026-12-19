@@ -173,6 +173,26 @@ fn arabic_word_window_shot() {
         let img = renderer.render(fixture.ctx(), &paint).expect("render");
         img.save(format!("{dir}/kasheeda-cards.png")).expect("save");
         println!("saved cards {}x{}", img.width(), img.height());
+        // KASHEEDA: the same selection walked to the canvas's right edge, where the Properties card
+        // turns to the selection's other side. The walk stops at the first placement that flipped,
+        // so the picture shows the turn and not the art pushed off the canvas.
+        let mut flipped = false;
+        for _ in 0..12 {
+            if app.borrow().ui.floating_cards.placed.is_some_and(|(_, off, _)| off[0] < 0.0) {
+                flipped = true;
+                break;
+            }
+            app.borrow_mut().run("object.move", json!({"dx": 120.0, "dy": 0.0})).unwrap();
+            frames(&mut fixture, 3);
+        }
+        println!("card flipped to the selection's other side: {flipped}");
+        frames(&mut fixture, 2);
+        let mut paint = fixture.take_paint().expect("paint");
+        let _render = crate::testing::render_lock();
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/kasheeda-card-flip.png")).expect("save");
+        println!("saved flip {}x{}", img.width(), img.height());
     }
 }
 

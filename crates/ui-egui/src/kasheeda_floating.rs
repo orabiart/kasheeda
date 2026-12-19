@@ -22,8 +22,9 @@ use crate::state::Card;
 
 /// The Properties card's width, from the comp.
 const CARD_W: f32 = 264.0;
-/// Between the selection's box and the card.
-const GAP: f32 = 16.0;
+/// Between the selection's box and the card: far enough that the card reads as standing off the
+/// art rather than on it.
+const GAP: f32 = 20.0;
 /// The card's own margin from the canvas edge.
 const EDGE: f32 = 8.0;
 /// The least of the Properties card a person can use: below it the card moves beside the bottom
@@ -42,8 +43,16 @@ const HISTORY_H: f32 = 196.0;
 const BETWEEN: f32 = 10.0;
 /// The title row's height.
 const HEAD: f32 = 22.0;
+/// What a candidate side costs beyond the plain preference order: leaving the canvas, standing on
+/// an object beside the selection, or landing under the pointer at the moment the card appears.
+const OUTSIDE: f32 = 1000.0;
+const OVER_OBJECT: f32 = 800.0;
+const UNDER_POINTER: f32 = 600.0;
 /// The frame's margin on each side: a card's content is this much narrower than its outer width.
 const INNER: f32 = 20.0;
+/// The card's width as it stands on the canvas: its content, the frame's margins and the hairline
+/// edge. The placement works in these, so the gap it leaves is the gap that shows.
+const CARD_OUT: f32 = CARD_W + INNER + 2.0;
 
 /// Escape closes the active card, before the canvas pass reads the key. Without an active card the
 /// key is left for the canvas, as before.
@@ -84,72 +93,194 @@ fn frame(ui: &Ui) -> Frame {
         .fill(fill)
         .stroke(Stroke::new(1.0, edge))
         .corner_radius(CornerRadius::same(8))
-        .shadow(Shadow { offset: [0, 4], blur: 12, spread: 0, color: Color32::from_rgba_premultiplied(0, 0, 0, 60) })
+        .shadow(Shadow { offset: [0, 2], blur: 16, spread: 0, color: Color32::from_rgba_premultiplied(0, 0, 0, 34) })
         .inner_margin(Margin::same(10))
 }
 
 /// The Properties card, beside the selection.
+///
+/// It stands outside the selection's box on the side with the most room, clear of the objects
+/// beside it, never under the pointer at the moment it appears, and fades in rather than popping.
+/// Pinned, it stays where it was dragged to, selection or none.
 fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: Rect) {
     if app.ui.floating_cards.properties.closed {
         return;
     }
-    let Some(b) = app.selection_bounds() else { return };
-    let sel = screen_box(view, b);
-    // After the selection in reading order; the other side when this one has no room for the card.
-    let mut x = sel.max.x + GAP;
-    let mut flipped = false;
-    if x + CARD_W > canvas.max.x - EDGE {
-        x = sel.min.x - GAP - CARD_W;
-        flipped = true;
+    let pinned = app.ui.floating_cards.properties.pinned;
+    let sel = app.selection_bounds().map(|b| screen_box(view, b));
+    if sel.is_none() && !pinned {
+        app.ui.floating_cards.placed = None;
+        return;
     }
-    let mut x = x.max(canvas.min.x + EDGE);
-    let least = canvas.min.y + EDGE;
-    let most = (canvas.max.y - EDGE - 120.0).max(least);
-    let y = sel.min.y.clamp(least, most);
+    // The card's height from its last pass: an area is laid out where it is put, so the side it
+    // chooses has to use the height it had before this frame drew it.
+    let height = app.ui.floating_cards.properties.rect.map_or(SCROLL_BELOW + HEAD, |r| (r[3] - r[1]).max(120.0));
+    // What it must not stand on: the bottom cards' column, and the objects beside the selection.
+    let mut obstacles = vec![Rect::from_min_max(pos2(bottom_x(canvas), bottom_top(canvas)), canvas.max)];
+    if sel.is_some() {
+        obstacles.extend(app.neighbour_bounds().into_iter().map(|b| screen_box(view, b)));
+    }
+    let pointer = ui.input(|i| i.pointer.hover_pos());
+    let fresh = sel.map(|sel| beside(sel, height, canvas, &obstacles, pointer));
+    let home = pos2(canvas.min.x + EDGE, canvas.min.y + EDGE);
+    let placed = app.ui.floating_cards.placed;
+    let mut at = match (pinned, placed, sel) {
+        (true, _, _) => app.ui.floating_cards.properties.pos.map_or_else(|| fresh.unwrap_or(home), |p| pos2(p[0], p[1])),
+        // The same selection as the card was placed for: it keeps the side it chose, so it follows
+        // the art as the view moves instead of jumping around it.
+        (false, Some((box_, off, used)), Some(sel)) if box_ == box_of(sel) && (used - height).abs() < 2.0 => {
+            sel.min + vec2(off[0], off[1])
+        }
+        _ => fresh.unwrap_or(home),
+    };
+    at.x = at.x.clamp(canvas.min.x + EDGE, (canvas.max.x - EDGE - CARD_OUT).max(canvas.min.x + EDGE));
+    at.y = at.y.clamp(canvas.min.y + EDGE, (canvas.max.y - EDGE - 120.0).max(canvas.min.y + EDGE));
     // Over the bottom cards the card stops above them so all three stay reachable. Where that
-    // leaves too little of the panel to be useful (a short window), it stands beside their column
-    // instead, on the side that has room.
-    let over = x < bottom_x(canvas) + BOTTOM_W && x + CARD_W > bottom_x(canvas);
-    let above = bottom_top(canvas) - GAP - y;
-    let mut room = (canvas.max.y - EDGE - y).max(120.0);
+    // leaves too little of the panel to be useful (a short window), it uses the room it has.
+    let mut limit = canvas.max.y - EDGE;
+    let over = at.x < bottom_x(canvas) + BOTTOM_W && at.x + CARD_OUT > bottom_x(canvas);
     if over {
-        if above >= LEAST_ROOM {
-            room = above;
-        } else {
-            let left = bottom_x(canvas) - GAP - CARD_W;
-            if left >= canvas.min.x + EDGE {
-                x = left;
-                flipped = true;
-            } else {
-                room = above.max(LEAST_ROOM);
-            }
+        let above = bottom_top(canvas) - GAP;
+        if above - at.y >= LEAST_ROOM {
+            limit = above;
         }
     }
+    let room = (limit - at.y - HEAD).max(120.0);
     let id = Id::new("kasheeda-properties-card");
     let pressed = ui.input(|i| i.pointer.any_pressed() && i.pointer.interact_pos().is_some());
     let mut card = None;
-    Area::new(id).order(Order::Middle).fade_in(false).fixed_pos(pos2(x, y)).show(ui.ctx(), |ui| {
+    let mut close = false;
+    let mut pin = None;
+    let mut next = at;
+    let mut moved = false;
+    Area::new(id).order(Order::Middle).fade_in(true).fixed_pos(at).show(ui.ctx(), |ui| {
         let shown = frame(ui)
             .show(ui, |ui| {
                 ui.set_width(CARD_W);
-                let size = vec2((CARD_W - INNER).max(40.0), room);
+                let inner = (CARD_W - INNER).max(40.0);
+                let head = properties_head(ui, id, tl!("Properties"), inner, pinned, &mut close, &mut pin);
+                if head.dragged() {
+                    next = at + head.drag_delta();
+                    moved = true;
+                }
                 if room < SCROLL_BELOW {
-                    body_scrolled(app, ui, size, crate::panels::properties::show);
+                    body_scrolled(app, ui, vec2(inner, room), crate::panels::properties::show);
                 } else {
-                    body_box(app, ui, size, crate::panels::properties::show);
+                    body_box(app, ui, vec2(inner, room), crate::panels::properties::show);
                 }
             })
             .response;
         card = Some(shown.rect);
     });
     if let Some(rect) = card {
-        app.ui.floating_cards.properties.rect = Some([rect.min.x, rect.min.y, rect.max.x, rect.max.y]);
-        let sel_y = sel.center().y;
-        notch(ui, rect, sel_y, flipped);
+        let cards = &mut app.ui.floating_cards;
+        cards.properties.rect = Some([rect.min.x, rect.min.y, rect.max.x, rect.max.y]);
+        if let Some(want) = pin {
+            cards.properties.pinned = want;
+            cards.properties.pos = Some([rect.min.x, rect.min.y]);
+        }
+        if moved {
+            // A card he moved stays where he put it.
+            cards.properties.pinned = true;
+            cards.properties.pos = Some([next.x, next.y]);
+        }
+        if !cards.properties.pinned && let Some(sel) = sel {
+            cards.placed = Some((box_of(sel), [rect.min.x - sel.min.x, rect.min.y - sel.min.y], height));
+        }
+        if close {
+            cards.properties.closed = true;
+            if cards.active == Some(Card::Properties) {
+                cards.active = None;
+            }
+        }
+        if !cards.properties.pinned && let Some(sel) = sel {
+            // The notch points back at the selection from whichever side the card landed on.
+            notch(ui, rect, sel.center().y, rect.center().x < sel.center().x);
+        }
         if pressed && ui.input(|i| i.pointer.interact_pos().is_some_and(|p| rect.contains(p))) {
-            app.ui.floating_cards.active = Some(Card::Properties);
+            cards.active = Some(Card::Properties);
         }
     }
+}
+
+/// `rect` as the four numbers a saved card keeps.
+fn box_of(rect: Rect) -> [f32; 4] {
+    [rect.min.x, rect.min.y, rect.max.x, rect.max.y]
+}
+
+/// How much of `a` and `b` share.
+fn overlap(a: Rect, b: Rect) -> f32 {
+    let w = (a.max.x.min(b.max.x) - a.min.x.max(b.min.x)).max(0.0);
+    let h = (a.max.y.min(b.max.y) - a.min.y.max(b.min.y)).max(0.0);
+    w * h
+}
+
+/// Where the card stands for `sel`: of the four sides, the one that keeps it inside the canvas,
+/// off `obstacles` and away from the pointer, in that order of weight, and the reading-order side
+/// (after the selection, then before it, then below, then above) when two are equally free.
+fn beside(sel: Rect, height: f32, canvas: Rect, obstacles: &[Rect], pointer: Option<Pos2>) -> Pos2 {
+    let inner = Rect::from_min_max(canvas.min + vec2(EDGE, EDGE), canvas.max - vec2(EDGE, EDGE));
+    let mid = (sel.center().x - CARD_OUT / 2.0).clamp(inner.min.x, (inner.max.x - CARD_OUT).max(inner.min.x));
+    let candidates = [
+        pos2(sel.max.x + GAP, sel.min.y),
+        pos2(sel.min.x - GAP - CARD_OUT, sel.min.y),
+        pos2(mid, sel.max.y + GAP),
+        pos2(mid, sel.min.y - GAP - height),
+    ];
+    let area = (CARD_OUT * height).max(1.0);
+    let mut best = candidates[0];
+    let mut best_score = f32::INFINITY;
+    for (order, at) in candidates.into_iter().enumerate() {
+        let r = Rect::from_min_size(at, vec2(CARD_OUT, height));
+        let outside = (inner.min.x - r.min.x).max(0.0)
+            + (r.max.x - inner.max.x).max(0.0)
+            + (inner.min.y - r.min.y).max(0.0)
+            + (r.max.y - inner.max.y).max(0.0);
+        let covered: f32 = obstacles.iter().map(|o| overlap(r, *o)).sum::<f32>() / area;
+        let mut score = order as f32 + outside * OUTSIDE + covered.min(1.0) * OVER_OBJECT;
+        if pointer.is_some_and(|p| r.contains(p)) {
+            score += UNDER_POINTER;
+        }
+        if score < best_score {
+            best_score = score;
+            best = at;
+        }
+    }
+    best
+}
+
+/// The Properties card's title row: the title at the reading-order start, the pin and the × at the
+/// far edge. The row beside the buttons drags the card, which pins it where he drops it.
+fn properties_head(ui: &mut Ui, id: Id, title: &'static str, width: f32, pinned: bool, close: &mut bool, pin: &mut Option<bool>) -> egui::Response {
+    let row = Rect::from_min_size(ui.cursor().min, vec2(width, HEAD));
+    let env = Env::of(ui);
+    let cx = StyleCx::of_env(ui.ctx(), &env);
+    let ink = cx.color(env.tokens.color.text.normal).egui();
+    let accent = cx.color(env.tokens.color.accent.solid).egui();
+    ui.painter().text(pos2(row.max.x, row.center().y), egui::Align2::RIGHT_CENTER, title, egui::FontId::proportional(13.0), ink);
+    let close_at = Rect::from_min_size(pos2(row.min.x, row.center().y - 8.0), vec2(22.0, 16.0));
+    let close_hit = ui.interact(close_at, id.with("close"), Sense::click());
+    ui.painter().text(close_at.center(), egui::Align2::CENTER_CENTER, "\u{d7}", egui::FontId::proportional(15.0), ink);
+    if close_hit.clicked() {
+        *close = true;
+    }
+    let pin_at = Rect::from_min_size(pos2(row.min.x + 24.0, row.center().y - 8.0), vec2(22.0, 16.0));
+    let pin_hit = ui.interact(pin_at, id.with("pin"), Sense::click());
+    // The pin is a small circle: hollow while the card follows the selection, filled in the accent
+    // while it is pinned in place.
+    let c = pin_at.center();
+    if pinned {
+        ui.painter().circle_filled(c, 4.5, accent);
+    } else {
+        ui.painter().circle_stroke(c, 4.5, Stroke::new(1.0, ink));
+    }
+    if pin_hit.clicked() {
+        *pin = Some(!pinned);
+    }
+    ui.advance_cursor_after_rect(row);
+    // The part of the row past the buttons moves the card.
+    let drag = Rect::from_min_max(pos2(row.min.x + 52.0, row.min.y), pos2(row.max.x, row.max.y));
+    ui.interact(drag, id.with("head"), Sense::click_and_drag())
 }
 
 /// The bottom cards' left edge: their home corner at the canvas's bottom end.

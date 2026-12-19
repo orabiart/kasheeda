@@ -1409,6 +1409,9 @@ pub enum Card {
 pub struct CardState {
     pub closed: bool,
     pub collapsed: bool,
+    /// KASHEEDA: the Properties card pinned where the user put it: it stays there, selection or
+    /// none, instead of standing beside whatever is selected.
+    pub pinned: bool,
     pub pos: Option<[f32; 2]>,
     /// Where it last drew, (left, top, right, bottom) in screen points: run only.
     #[serde(skip)]
@@ -1425,6 +1428,11 @@ pub struct FloatingCards {
     pub history: CardState,
     #[serde(skip)]
     pub active: Option<Card>,
+    /// KASHEEDA: the selection box the Properties card was placed for, the corner it chose off that
+    /// box, and the height it was placed at: run only, so the card keeps its side while the view
+    /// moves instead of choosing again every frame.
+    #[serde(skip)]
+    pub placed: Option<([f32; 4], [f32; 2], f32)>,
 }
 
 impl FloatingCards {

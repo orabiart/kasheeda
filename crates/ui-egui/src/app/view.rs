@@ -479,6 +479,35 @@ impl VectorcraftApp {
         b
     }
 
+    /// The boxes of the document's top-level objects other than the selected ones: what the
+    /// floating Properties card keeps off, measured once per revision as the canvas reads it every
+    /// frame. A document with more than 64 top-level objects gives none: a traced photo's art is
+    /// one object, and a card may stand beside art that dense.
+    pub fn neighbour_bounds(&mut self) -> Vec<vectorcraft_geom::Rect> {
+        let Some(st) = self.session.active() else { return Vec::new() };
+        let key = (st.uid, st.revision);
+        if let Some((k, boxes)) = &self.canvas.neighbour_bounds
+            && *k == key
+        {
+            return boxes.clone();
+        }
+        let mut boxes = Vec::new();
+        if let Some(children) = st.doc.children(None)
+            && children.len() <= 64
+        {
+            for node in children {
+                if !node.visible || st.selection.objects.contains(&node.id) {
+                    continue;
+                }
+                if let Some(b) = st.doc.bounds_of(&[node.id], true) {
+                    boxes.push(b);
+                }
+            }
+        }
+        self.canvas.neighbour_bounds = Some((key, boxes.clone()));
+        boxes
+    }
+
     /// The art and the artboards together, the span of the canvas's scroll bars: measured once
     /// per revision, as the canvas reads it every frame.
     pub fn content_bounds(&mut self) -> Option<vectorcraft_geom::Rect> {
