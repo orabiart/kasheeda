@@ -313,7 +313,11 @@ impl Component for Segment {
             c(colors.line.control_edge),
             c(colors.line.divider),
         ));
-        let (muted, off) = (c(colors.text.muted), c(colors.text.disabled));
+        // KASHEEDA: a disabled segment's ink is the muted ink, not the disabled one: the disabled
+        // colour is all but the panel's own background, and a row of thin icons drawn in it read as a
+        // missing control (the Stroke panel's Caps row on a closed path). The dimmed fill still says
+        // the row cannot change.
+        let (muted, off) = (c(colors.text.muted), c(colors.text.muted));
         let ink = Stateful::new(muted).off(States::new(muted, muted, muted, off)).on(States::new(on_ink, on_ink, on_ink, off));
         let control = cx.segment_control();
         SegmentStyle {
