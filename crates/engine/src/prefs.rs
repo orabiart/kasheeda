@@ -666,7 +666,7 @@ impl Default for Prefs {
             ui_brightness: s("light"),
             ui_accent: s("coral"),
             ui_color_scheme: s("modern"),
-            ui_density: s("compact"),
+            ui_density: s("comfortable"),
             canvas_color: s("matchUi"),
             auto_collapse_icon_panels: false,
             tool_group_labels: false,
