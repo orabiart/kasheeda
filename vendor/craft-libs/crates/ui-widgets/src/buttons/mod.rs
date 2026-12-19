@@ -113,6 +113,9 @@ pub enum ActiveLook {
     Control,
     /// KASHEEDA: the accent's solid fill with the strong ink, the rail's active tool in the approved comp.
     SolidAccent,
+    /// KASHEEDA: the reference's selected tool - a filled near-black circle with the glyph in white, no hue
+    /// at all, so the orange stays the only colour on the screen.
+    Ink,
 }
 
 /// The look of a push or split button that asks for no variant. An app sets it once at its root (`RootEnv::values`);

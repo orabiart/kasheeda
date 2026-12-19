@@ -304,6 +304,8 @@ impl Component for Segment {
             ActiveLook::Control => (c(colors.surface.control), c(colors.surface.control), c(colors.text.normal)),
             // KASHEEDA: the rail's solid accent on look.
             ActiveLook::SolidAccent => (c(colors.accent.solid), c(colors.accent.hover), c(colors.text.on_strong)),
+            // KASHEEDA: the reference's selected segment, the ink's fill with the page's white on it.
+            ActiveLook::Ink => (c(colors.text.normal), c(colors.text.normal), c(colors.surface.page)),
         };
         let (clear, disabled) = (c(Rgba::TRANSPARENT), c(colors.state.disabled_fill));
         let fill = cx.state_layer().on(States::new(selected, selected_hover, selected_hover, disabled));

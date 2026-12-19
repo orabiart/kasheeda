@@ -433,6 +433,8 @@ pub(crate) fn icon_face(cx: &StyleCx<'_>) -> IconFace {
         ActiveLook::Control => filled_parts(cx, cx.tokens.color.surface.control),
         // KASHEEDA: a solid accent tile with the strong ink.
         ActiveLook::SolidAccent => crate::buttons::kasheeda::on_parts(cx),
+        // KASHEEDA: the reference's selected tool, the ink's fill with the page's white on it.
+        ActiveLook::Ink => crate::buttons::kasheeda::ink_parts(cx),
     };
     let off = cx.variant_look();
     let (icon, text) = (&cx.tokens.size.icon, &cx.tokens.color.text);
@@ -448,7 +450,14 @@ pub(crate) fn icon_face(cx: &StyleCx<'_>) -> IconFace {
     if let Some(rest) = rest {
         ink.off.rest = cx.color(rest);
     }
-    let radius = tile_corners(cx, &off);
+    // KASHEEDA: the selected tool's tile is a true circle, not a rounded square: its radius is half the
+    // tile, so the glyph sits in a disc the full inner width of the rail.
+    let radius = if cx.env::<ActiveLook>() == ActiveLook::Ink {
+        let side = super::row_height(cx, cx.control().height);
+        egui::CornerRadius::same((side / 2.0).round().clamp(0.0, 255.0) as u8)
+    } else {
+        tile_corners(cx, &off)
+    };
     IconFace {
         surface: on_surface(cx, &off, &on).radius(radius),
         metrics: Metrics::new().min_size(Vec2::splat(super::row_height(cx, cx.control().height))),

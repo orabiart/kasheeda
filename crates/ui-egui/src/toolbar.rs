@@ -451,7 +451,7 @@ fn show_rail(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, m
     let mut rail = ToolRail::new(tl!("Tools"), &model.slots, &current, &model.last_used)
         .opens(opens)
         .tips(&cards)
-        .active_look(ActiveLook::SolidAccent)
+        .active_look(ActiveLook::Ink)
         .density(rail_density(app, &owner))
         .bar_at_rest();
     if let Some(tool) = &located {
