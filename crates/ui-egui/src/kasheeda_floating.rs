@@ -106,6 +106,12 @@ fn frame(ui: &Ui) -> Frame {
 /// beside it, never under the pointer at the moment it appears, and fades in rather than popping.
 /// Pinned, it stays where it was dragged to, selection or none.
 fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: Rect) {
+    // KASHEEDA: a card never floats while its own panel is the dock's visible tab: the same rows on
+    // screen twice is what made the cards read as noise. Move to another tab, or collapse the dock,
+    // and the card comes back.
+    if crate::panel_docking::visible(app, "properties") {
+        return;
+    }
     let pinned = app.ui.floating_cards.properties.pinned;
     let sel = app.selection_bounds().map(|b| screen_box(view, b));
     if app.ui.floating_cards.properties.closed {
@@ -318,8 +324,14 @@ fn bottom(app: &mut VectorcraftApp, ui: &mut Ui, canvas: Rect) {
     let x = bottom_x(canvas);
     let history_at = pos2(x, (canvas.max.y - EDGE - HISTORY_H).max(canvas.min.y + EDGE));
     let layers_at = pos2(x, bottom_top(canvas));
-    card(app, ui, canvas, Card::Layers, tl!("Layers"), layers_at, vec2(BOTTOM_W, LAYERS_H), crate::panels::layers::show);
-    card(app, ui, canvas, Card::History, tl!("History"), history_at, vec2(BOTTOM_W, HISTORY_H), crate::panels::history::show);
+    // KASHEEDA: each card stays off while its own panel is the dock's visible tab, the same rule the
+    // Properties card follows: the dock shows those rows once, not twice.
+    if !crate::panel_docking::visible(app, "layers") {
+        card(app, ui, canvas, Card::Layers, tl!("Layers"), layers_at, vec2(BOTTOM_W, LAYERS_H), crate::panels::layers::show);
+    }
+    if !crate::panel_docking::visible(app, "history") {
+        card(app, ui, canvas, Card::History, tl!("History"), history_at, vec2(BOTTOM_W, HISTORY_H), crate::panels::history::show);
+    }
 }
 
 /// One of the bottom cards: a title that folds it, a × that closes it, and the panel's own body.
