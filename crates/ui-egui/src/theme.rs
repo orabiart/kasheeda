@@ -228,11 +228,11 @@ const SIZES: &[u8] = br#"{
         "size.page.action": 36,
         "size.page.button": 28,
         "size.page.button_side": 16,
-        "size.page.link": 24,
-        "stroke.icon": 0.085
+        "size.page.link": 24
     },
     "comfortable": {
         "size.icon.lg": 26,
+        "stroke.icon": 0.058,
         "size.rail.width": 46,
         "size.rail.button": 34,
         "size.bar.column": 16,
@@ -290,6 +290,7 @@ const SIZES: &[u8] = br#"{
         "size.dialog.button": 72,
         "size.dialog.button_height": 28,
         "size.row.menu": 29,
+        "stroke.icon": 0.065,
         "space.pad.dialog": 22,
         "typography.body.size": 12,
         "typography.body.line_height": 17,
