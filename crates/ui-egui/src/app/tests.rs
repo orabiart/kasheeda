@@ -182,6 +182,7 @@ fn arabic_word_window_shot() {
 /// stand before it. Two pictures, from the one renderer this test made.
 #[test]
 fn arabic_word_card_sides_shot() {
+    use egui_kittest::TestRenderer;
     let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") else { return };
     let app = Rc::new(RefCell::new(app_with_a_document()));
     let shown = Rc::clone(&app);
