@@ -105,6 +105,25 @@ fn kind_icon(kind: LayerKind) -> Option<IconId> {
     }))
 }
 
+/// KASHEEDA: the kind as the row's second line reads it: short, one or two words, under the name.
+fn kind_text<'a>(words: &'a LayersPanelWords, kind: LayerKind) -> &'a str {
+    match kind {
+        LayerKind::Pixel => &words.kind_pixel,
+        LayerKind::Group => &words.kind_group,
+        LayerKind::Adjustment => &words.kind_adjustment,
+        LayerKind::Fill => &words.kind_fill,
+        LayerKind::Text => &words.kind_text,
+        LayerKind::Shape => &words.kind_shape,
+        LayerKind::SmartObject => &words.kind_smart_object,
+        LayerKind::Artboard => &words.kind_artboard,
+        LayerKind::Path => &words.kind_path,
+        LayerKind::Image => &words.kind_image,
+        LayerKind::Object => &words.kind_object,
+        LayerKind::Frame => &words.kind_frame,
+        _ => "",
+    }
+}
+
 /// The row's description for assistive technology: its kind, its flags and its target.
 pub(super) fn row_description(words: &LayersPanelWords, info: &LayerInfo, target: Option<LayerPart>) -> String {
     let kind = match info.kind {
@@ -280,7 +299,8 @@ fn layer_row<'r, T: LayerTree>(cx: &'r PanelContext<'r, T>, id: &T::Id) -> ListR
     // A spine is a blend's guide line, not a layer of its own: it has no eye or lock and starts no drag.
     let spine = info.kind == LayerKind::Spine;
 
-    let mut row = ListRow::new(info.name.clone()).layer(true);
+    // KASHEEDA: the name sits over its kind, as the reference's rows read ("Layer 1" over "group").
+    let mut row = ListRow::new(info.name.clone()).layer(true).description(kind_text(words, info.kind).to_string());
     if !spine {
         row = with_toggles(cx, &info, row, bar);
     }
