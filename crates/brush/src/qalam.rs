@@ -232,7 +232,9 @@ pub fn layout_word_kashidas(style: &str, word: &str, kashidas: &[Kashida]) -> Ve
         // A kashida sits between the letter at `after` and the one after it, and only where the two
         // letters join at all.
         if joined_prev {
-            cur += kashidas.iter().filter(|k| k.after + 1 == i && k.length > 0.0).map(|k| k.length).sum::<f64>();
+            // The word runs right to left, so the letters after the join move left: the join is
+            // between the letter's own left edge (`exit`) and the next letter's right edge (`entry`).
+            cur -= kashidas.iter().filter(|k| k.after + 1 == i && k.length > 0.0).map(|k| k.length).sum::<f64>();
         }
         let key = match (joined_prev, joined_next) {
             (true, true) => 'm',
@@ -373,8 +375,8 @@ pub fn word_outlines_kashidas(style: &str, word: &str, kashidas: &[Kashida]) -> 
         }
         // The stub's own height, measured just inside the letter on either side of the gap, and
         // along the baseline only: a bowl crossing the same x sits well above it.
-        let band = ink_band(&a.glyph.paths, a.x, x0 - 1.0)
-            .or_else(|| ink_band(&b.glyph.paths, b.x, x1 + 1.0))
+        let band = ink_band(&a.glyph.paths, a.x, x0 + 1.0)
+            .or_else(|| ink_band(&b.glyph.paths, b.x, x1 - 1.0))
             .unwrap_or((-4.0, 4.0));
         out.push(wound_alike(join_bar(x0 - 0.5, x1 + 0.5, band.0, band.1)));
     }
