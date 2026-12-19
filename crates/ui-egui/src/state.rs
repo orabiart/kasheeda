@@ -1520,7 +1520,9 @@ impl Default for UiState {
         Self {
             legacy_language: None,
             legacy_window: None,
-            brightness: Brightness::MediumDark,
+            // KASHEEDA: a first start opens the light interface Mohammed chose. It used to open the
+            // suite's medium dark one, and a machine with no saved settings came up dark.
+            brightness: Brightness::Light,
             dock_workspace: std::sync::Arc::new(crate::panel_docking::default_workspace(&[])),
             tools_last_used: Default::default(),
             strips_hidden_with: Default::default(),
