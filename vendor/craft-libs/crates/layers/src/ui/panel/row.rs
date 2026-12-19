@@ -108,18 +108,18 @@ fn kind_icon(kind: LayerKind) -> Option<IconId> {
 /// KASHEEDA: the kind as the row's second line reads it: short, one or two words, under the name.
 fn kind_text<'a>(words: &'a LayersPanelWords, kind: LayerKind) -> &'a str {
     match kind {
-        LayerKind::Pixel => &words.kind_pixel,
-        LayerKind::Group => &words.kind_group,
-        LayerKind::Adjustment => &words.kind_adjustment,
-        LayerKind::Fill => &words.kind_fill,
-        LayerKind::Text => &words.kind_text,
-        LayerKind::Shape => &words.kind_shape,
-        LayerKind::SmartObject => &words.kind_smart_object,
-        LayerKind::Artboard => &words.kind_artboard,
-        LayerKind::Path => &words.kind_path,
-        LayerKind::Image => &words.kind_image,
-        LayerKind::Object => &words.kind_object,
-        LayerKind::Frame => &words.kind_frame,
+        LayerKind::Pixel => words.kind_pixel.as_str(),
+        LayerKind::Group => words.kind_group.as_str(),
+        LayerKind::Adjustment => words.kind_adjustment.as_str(),
+        LayerKind::Fill => words.kind_fill.as_str(),
+        LayerKind::Text => words.kind_text.as_str(),
+        LayerKind::Shape => words.kind_shape.as_str(),
+        LayerKind::SmartObject => words.kind_smart_object.as_str(),
+        LayerKind::Artboard => words.kind_artboard.as_str(),
+        LayerKind::Path => words.kind_path.as_str(),
+        LayerKind::Image => words.kind_image.as_str(),
+        LayerKind::Object => words.kind_object.as_str(),
+        LayerKind::Frame => words.kind_frame.as_str(),
         _ => "",
     }
 }
