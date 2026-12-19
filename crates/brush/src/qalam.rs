@@ -410,7 +410,7 @@ fn ink_band(paths: &[BezPath], dx: f64, x: f64) -> Option<(f64, f64)> {
                     along(&kurbo::QuadBez::new(cur, c, p), &mut note);
                     cur = p;
                 }
-                kurbo::PathEl::CubicTo(c1, c2, p) => {
+                kurbo::PathEl::CurveTo(c1, c2, p) => {
                     along(&kurbo::CubicBez::new(cur, c1, c2, p), &mut note);
                     cur = p;
                 }
