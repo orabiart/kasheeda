@@ -56,7 +56,11 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p shots
-          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui arabic_word_window_shot -- --nocapture 2>&1 | tail -40 | tee shot-window.log
+          KASHEEDA_SHOT_DIR=$PWD/shots timeout 420 cargo test -p vectorcraft-ui-egui arabic_word_window_shot -- --nocapture 2>&1 | tail -40 | tee shot-window.log
+          # KASHEEDA: the floating card's two sides, in a test of its own and under a timeout: a
+          # renderer that hangs on a third picture must not cost the pictures above, which are the
+          # ones a delivery waits on.
+          KASHEEDA_SHOT_DIR=$PWD/shots timeout 420 cargo test -p vectorcraft-ui-egui arabic_word_card_sides_shot -- --nocapture 2>&1 | tail -30 | tee shot-sides.log
           ls -la shots
       - name: Publish the rail screenshot
         continue-on-error: true
