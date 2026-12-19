@@ -150,6 +150,15 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
     };
     at.x = at.x.clamp(canvas.min.x + EDGE, (canvas.max.x - EDGE - CARD_OUT).max(canvas.min.x + EDGE));
     at.y = at.y.clamp(canvas.min.y + EDGE, (canvas.max.y - EDGE - 120.0).max(canvas.min.y + EDGE));
+    // KASHEEDA: it stands clear of the bottom cards' column, never touching its edge: where the side
+    // it chose reaches into the column, it moves to the column's other side when that fits.
+    let column_x = bottom_x(canvas);
+    if at.x + CARD_OUT > column_x {
+        let left = column_x - GAP - CARD_OUT;
+        if left >= canvas.min.x + EDGE {
+            at.x = left;
+        }
+    }
     // Over the bottom cards the card stops above them so all three stay reachable. Where that
     // leaves too little of the panel to be useful (a short window), it uses the room it has.
     let mut limit = canvas.max.y - EDGE;

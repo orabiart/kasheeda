@@ -9,9 +9,10 @@ use egui::{Color32, CornerRadius, Rect, Shadow, Shape, Ui};
 
 use crate::style::UiTokens;
 
-/// The comp's shadow under the active tool's tile: `0 4px 10px rgba(255,92,51,.28)`.
-/// `rgba(255, 92, 51, .28)`, premultiplied as the constant egui's `Shadow` takes.
-pub const TILE_SHADOW: Shadow = Shadow { offset: [0, 4], blur: 10, spread: 0, color: Color32::from_rgba_premultiplied(71, 26, 14, 71) };
+/// The shadow under the active tool's tile: a neutral one now that the tile is the ink's circle, not
+/// the comp's orange glow - an orange halo round a black disc reads as a colour, and selection is
+/// neutral everywhere else.
+pub const TILE_SHADOW: Shadow = Shadow { offset: [0, 3], blur: 9, spread: 0, color: Color32::from_rgba_premultiplied(0, 0, 0, 40) };
 
 /// Reserves the place of the active tile's shadow, painted under the tile once its rect is known.
 pub fn reserve_tile_shadow(ui: &Ui, active: bool) -> Option<ShapeIdx> {

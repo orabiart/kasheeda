@@ -101,6 +101,9 @@ fn arabic_word_window_shot() {
     use craft::ui::contract::Role;
     use egui_kittest::TestRenderer;
     let app = Rc::new(RefCell::new(app_with_a_document()));
+    // The window a person runs: Arabic. Every picture from here is the interface he uses, not the
+    // test locale's English.
+    app.borrow_mut().session.prefs.interface_language = "ar".to_owned();
     let shown = Rc::clone(&app);
     let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
     crate::testing::install(fixture.ctx());
@@ -190,6 +193,7 @@ fn arabic_word_card_sides_shot() {
     use egui_kittest::TestRenderer;
     let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") else { return };
     let app = Rc::new(RefCell::new(app_with_a_document()));
+    app.borrow_mut().session.prefs.interface_language = "ar".to_owned();
     let shown = Rc::clone(&app);
     let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
     crate::testing::install(fixture.ctx());

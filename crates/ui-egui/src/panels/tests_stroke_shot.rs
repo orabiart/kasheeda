@@ -17,7 +17,10 @@ fn stroke_panel_arabic_word_window_shot() {
     run(&mut app, "paint.setStroke", json!({"color": "#222222"}));
     let mut p = Panel::new(app, stroke::show);
     p.room(egui::vec2(320.0, 700.0));
-    // A new room settles over two frames; one leaves the picture blank.
+    // A new room settles over two frames; one leaves the picture blank. The first picture came out
+    // white anyway, so it takes two more before the shot.
+    p.frame();
+    p.frame();
     p.frame();
     p.frame();
     p.shot("stroke-panel");
