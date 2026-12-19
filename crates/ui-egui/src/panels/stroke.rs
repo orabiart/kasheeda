@@ -408,7 +408,7 @@ fn rows(app: &mut VectorcraftApp, ui: &mut Ui) {
     // typed: the keys that size a brush on the canvas size a stroke's weight here, one edit each.
     if let Some(current) = weight
         && ui.rect_contains_pointer(ui.max_rect())
-        && !ui.ctx().wants_keyboard_input()
+        && !ui.ctx().egui_wants_keyboard_input()
     {
         let step = ui.input(|i| {
             if i.key_pressed(egui::Key::CloseBracket) {
