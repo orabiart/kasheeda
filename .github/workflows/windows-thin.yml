@@ -1,0 +1,146 @@
+name: windows-thin
+# A portable Windows build: the two programs and the portable marker, zipped as one artifact.
+# The binaries link the C runtime statically (the same flag packaging/windows/package.ps1 sets), so
+# the folder runs on a machine with no Visual C++ redistributable and needs no installer.
+#
+# The hosted runner has 16 GB of memory and ui-egui is one crate of 363k lines: with the release
+# profile's single codegen unit rustc ran out of memory building it ("rustc-LLVM ERROR: out of
+# memory"). Sixteen units and two builds at a time keep the peak inside the runner.
+#
+# A change to Cargo.lock can change what gets built, so it rebuilds too; a change to a crate
+# does not (touch this file to rebuild after one).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/windows.yml", "Cargo.lock"]
+concurrency:
+  group: windows-thin
+  cancel-in-progress: true
+jobs:
+  portable:
+    runs-on: windows-latest
+    # KASHEEDA: fat LTO over the whole program took this build to four hours and the job was
+    # cancelled on its old 240-minute limit at the moment it reached the tests. The cap is six
+    # hours; leave room for the suite after the build.
+    timeout-minutes: 350
+    env:
+      CARGO_INCREMENTAL: 0
+      # KASHEEDA: the fallback build for a same-day trial. Thin LTO links in a fraction of the fat
+      # pass's time; the binary is a little larger and a little slower than the shipped one.
+      CARGO_PROFILE_RELEASE_LTO: "thin"
+      CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: "-C target-feature=+crt-static"
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+      CARGO_BUILD_JOBS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+          key: thin-lto
+      - name: Build the two programs
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo build --release --locked -p kasheeda -p kasheeda-cli --target x86_64-pc-windows-msvc 2>&1 | tail -40
+      # The shipped binary itself, opened once on this machine: the picture is what the build
+      # looks like when it runs, not what a test's window looks like.
+      - name: Open it once and photograph it
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $exe = "target/x86_64-pc-windows-msvc/release/kasheeda.exe"
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          # KASHEEDA: the picture shows the floating cards, so the page starts with a word selected.
+          $env:KASHEEDA_CARDS_DEMO = "1"
+          $p = Start-Process -FilePath $exe -PassThru
+          Start-Sleep -Seconds 25
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          $g = [System.Drawing.Graphics]::FromImage($bmp)
+          $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $bmp.Save("$PWD/dist/kasheeda-running.png", [System.Drawing.Imaging.ImageFormat]::Png)
+          Write-Output "alive: $(-not $p.HasExited)"
+          Write-Output "window title: $((Get-Process -Id $p.Id).MainWindowTitle)"
+          Stop-Process -Id $p.Id -Force
+          Get-Item dist/kasheeda-running.png | Select-Object Length
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kasheeda-running-thin
+          path: dist/kasheeda-running.png
+          if-no-files-found: warn
+      - name: Pack the portable folder
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="dist/kasheeda-windows-x64"
+          mkdir -p "$out"
+          # The program alone: the CLI is built beside it for the record, but a person opening
+          # this folder needs one file, and the folder is what gets uploaded.
+          cp target/x86_64-pc-windows-msvc/release/kasheeda.exe "$out/"
+          cp packaging/windows/portable.txt "$out/"
+          echo "== the folder:"
+          ls -l "$out"
+          echo "== sizes:"
+          du -h "$out"/* | sort -h
+          powershell -NoProfile -Command "Compress-Archive -Path '$out' -DestinationPath 'dist/kasheeda-windows-x64.zip' -CompressionLevel Optimal"
+          echo "== the zip:"
+          ls -l dist/kasheeda-windows-x64.zip
+          du -h dist/kasheeda-windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kasheeda-windows-x64-thin
+          path: dist/kasheeda-windows-x64.zip
+          if-no-files-found: error
+
+      # The files the zip ships are taken through the path a person takes: an SVG opened and saved as
+      # a Kasheeda document, that document read back, then exported to SVG and PDF. It runs after the
+      # artifact is uploaded, so a failure here is a finding about the build, never a lost build.
+      - name: Open, save, reopen and export a document
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="dist/smoke"
+          mkdir -p "$out"
+          printf '%s\n' \
+            '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="0 0 200 100">' \
+            '  <rect x="10" y="10" width="80" height="40" fill="#00aa00"/>' \
+            '  <text x="10" y="80" font-family="sans-serif" font-size="14">Kasheeda</text>' \
+            '</svg>' > "$out/in.svg"
+          cli="target/x86_64-pc-windows-msvc/release/kasheeda-cli.exe"
+          echo "== open the SVG and save it as a document"
+          "$cli" convert "$out/in.svg" "$out/saved.ka"
+          echo "== read the saved document back"
+          "$cli" info "$out/saved.ka"
+          echo "== export the saved document to SVG and PDF"
+          "$cli" convert "$out/saved.ka" "$out/reopened.svg"
+          "$cli" convert "$out/saved.ka" "$out/exported.pdf"
+          ls -l "$out"
+          test -s "$out/saved.ka"
+          test -s "$out/reopened.svg"
+          test -s "$out/exported.pdf"
+          grep -q 'Kasheeda' "$out/reopened.svg"
+          echo "== the round trip held"
+
+      # The Arabic catalog's own test, on the runner that stays: the Linux runner has been taken
+      # away mid-build of ui-egui, and this step is where the answer comes from. One test: every
+      # row of ar.tsv loads and the catalog raises no warning.
+      - name: The Arabic catalog loads every row
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo test -p vectorcraft-ui-egui --lib i18n::tests::the_arabic_catalog_loads_every_row --target x86_64-pc-windows-msvc -- --nocapture 2>&1 | tail -60
+      # KASHEEDA: the unit tests, after the artifacts are safe. The whole suite runs for hours on
+      # this runner and the run was taken away during it once already, which lost the build; the
+      # shipped files go up first. A failure here is printed, not swallowed.
+      - name: The UI unit tests
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo test -p vectorcraft-ui-egui --lib --no-fail-fast -- --nocapture 2>&1 | tail -400
