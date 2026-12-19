@@ -368,9 +368,11 @@ pub fn word_outlines_kashidas(style: &str, word: &str, kashidas: &[Kashida]) -> 
         if b.key != 'm' && b.key != 'f' {
             continue;
         }
-        let x0 = a.x + a.glyph.exit;
-        let x1 = b.x + b.glyph.entry;
-        if x1 - x0 < 0.5 {
+        // The word runs right to left: the previous letter's left edge is the right-hand end of the
+        // gap and the next letter's right edge is the left-hand one.
+        let (x0, x1) = (a.x + a.glyph.exit, b.x + b.glyph.entry);
+        let (lo, hi) = (x0.min(x1), x0.max(x1));
+        if hi - lo < 0.5 {
             continue;
         }
         // The stub's own height, measured just inside the letter on either side of the gap, and
@@ -378,7 +380,7 @@ pub fn word_outlines_kashidas(style: &str, word: &str, kashidas: &[Kashida]) -> 
         let band = ink_band(&a.glyph.paths, a.x, x0 + 1.0)
             .or_else(|| ink_band(&b.glyph.paths, b.x, x1 - 1.0))
             .unwrap_or((-4.0, 4.0));
-        out.push(wound_alike(join_bar(x0 - 0.5, x1 + 0.5, band.0, band.1)));
+        out.push(wound_alike(join_bar(lo - 0.5, hi + 0.5, band.0, band.1)));
     }
     for p in &placed {
         out.extend(dots(p, r).into_iter().map(wound_alike));
