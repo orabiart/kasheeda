@@ -1433,6 +1433,11 @@ pub struct FloatingCards {
     /// moves instead of choosing again every frame.
     #[serde(skip)]
     pub placed: Option<([f32; 4], [f32; 2], f32)>,
+    /// KASHEEDA: the selection the Properties card was dismissed on. Its × closes the card for that
+    /// selection and no longer: the next selection brings it back. Run only, so a dismissal never
+    /// outlives the session the way closing the Layers or History card does.
+    #[serde(skip)]
+    pub dismissed: Option<[f32; 4]>,
 }
 
 impl FloatingCards {

@@ -41,8 +41,11 @@ const BOTTOM_W: f32 = 300.0;
 const LAYERS_H: f32 = 236.0;
 const HISTORY_H: f32 = 196.0;
 const BETWEEN: f32 = 10.0;
-/// The title row's height.
-const HEAD: f32 = 22.0;
+/// The title row's height: tall enough for the 24 pt hit areas the close and pin buttons keep.
+const HEAD: f32 = 26.0;
+/// The close and pin buttons' side, and the glyph the close draws.
+const BUTTON: f32 = 24.0;
+const CLOSE_GLYPH: f32 = 18.0;
 /// What a candidate side costs beyond the plain preference order: leaving the canvas, standing on
 /// an object beside the selection, or landing under the pointer at the moment the card appears.
 const OUTSIDE: f32 = 1000.0;
@@ -103,11 +106,17 @@ fn frame(ui: &Ui) -> Frame {
 /// beside it, never under the pointer at the moment it appears, and fades in rather than popping.
 /// Pinned, it stays where it was dragged to, selection or none.
 fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: Rect) {
-    if app.ui.floating_cards.properties.closed {
-        return;
-    }
     let pinned = app.ui.floating_cards.properties.pinned;
     let sel = app.selection_bounds().map(|b| screen_box(view, b));
+    if app.ui.floating_cards.properties.closed {
+        // Dismissed, it comes back for the next selection: the × closes the card for this one.
+        if sel.is_some_and(|sel| app.ui.floating_cards.dismissed != Some(box_of(sel))) {
+            app.ui.floating_cards.properties.closed = false;
+            app.ui.floating_cards.dismissed = None;
+        } else {
+            return;
+        }
+    }
     if sel.is_none() && !pinned {
         app.ui.floating_cards.placed = None;
         return;
@@ -163,10 +172,14 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
                     next = at + head.drag_delta();
                     moved = true;
                 }
+                // KASHEEDA: the quick shape edit, not the whole Properties panel. The dock already
+                // shows the type, appearance, fill, stroke and align blocks for the same selection,
+                // and a field on screen twice is what made the card read as noise. The dock stays
+                // the authority for everything the card leaves out.
                 if room < SCROLL_BELOW {
-                    body_scrolled(app, ui, vec2(inner, room), crate::panels::properties::show);
+                    body_scrolled(app, ui, vec2(inner, room), crate::panels::properties::transform_section);
                 } else {
-                    body_box(app, ui, vec2(inner, room), crate::panels::properties::show);
+                    body_box(app, ui, vec2(inner, room), crate::panels::properties::transform_section);
                 }
             })
             .response;
@@ -188,7 +201,9 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
             cards.placed = Some((box_of(sel), [rect.min.x - sel.min.x, rect.min.y - sel.min.y], height));
         }
         if close {
+            // Closes the card for this selection and leaves the pin as he set it.
             cards.properties.closed = true;
+            cards.dismissed = sel.map(box_of);
             if cards.active == Some(Card::Properties) {
                 cards.active = None;
             }
@@ -258,28 +273,31 @@ fn properties_head(ui: &mut Ui, id: Id, title: &'static str, width: f32, pinned:
     let ink = cx.color(env.tokens.color.text.normal).egui();
     let accent = cx.color(env.tokens.color.accent.solid).egui();
     ui.painter().text(pos2(row.max.x, row.center().y), egui::Align2::RIGHT_CENTER, title, egui::FontId::proportional(13.0), ink);
-    let close_at = Rect::from_min_size(pos2(row.min.x, row.center().y - 8.0), vec2(22.0, 16.0));
+    // The close: a large cross in the card's own ink, always drawn, on a 24 pt target.
+    let close_at = Rect::from_center_size(pos2(row.min.x + BUTTON / 2.0, row.center().y), Vec2::splat(BUTTON));
     let close_hit = ui.interact(close_at, id.with("close"), Sense::click());
-    ui.painter().text(close_at.center(), egui::Align2::CENTER_CENTER, "\u{d7}", egui::FontId::proportional(15.0), ink);
+    ui.painter().text(close_at.center(), egui::Align2::CENTER_CENTER, "\u{d7}", egui::FontId::proportional(CLOSE_GLYPH), ink);
     if close_hit.clicked() {
         *close = true;
     }
-    let pin_at = Rect::from_min_size(pos2(row.min.x + 24.0, row.center().y - 8.0), vec2(22.0, 16.0));
+    close_hit.on_hover_text(tl!("Close"));
+    // The pin: a small circle beside it, hollow while the card follows the selection and filled in
+    // the accent while it is pinned in place. A different shape from the cross, and its own words.
+    let pin_at = Rect::from_center_size(pos2(row.min.x + BUTTON + BUTTON / 2.0 + 2.0, row.center().y), Vec2::splat(BUTTON));
     let pin_hit = ui.interact(pin_at, id.with("pin"), Sense::click());
-    // The pin is a small circle: hollow while the card follows the selection, filled in the accent
-    // while it is pinned in place.
     let c = pin_at.center();
     if pinned {
-        ui.painter().circle_filled(c, 4.5, accent);
+        ui.painter().circle_filled(c, 5.0, accent);
     } else {
-        ui.painter().circle_stroke(c, 4.5, Stroke::new(1.0, ink));
+        ui.painter().circle_stroke(c, 5.0, Stroke::new(1.0, ink));
     }
     if pin_hit.clicked() {
         *pin = Some(!pinned);
     }
+    pin_hit.on_hover_text(if pinned { tl!("Unpin") } else { tl!("Pin") });
     ui.advance_cursor_after_rect(row);
     // The part of the row past the buttons moves the card.
-    let drag = Rect::from_min_max(pos2(row.min.x + 52.0, row.min.y), pos2(row.max.x, row.max.y));
+    let drag = Rect::from_min_max(pos2(row.min.x + BUTTON * 2.0 + 6.0, row.min.y), pos2(row.max.x, row.max.y));
     ui.interact(drag, id.with("head"), Sense::click_and_drag())
 }
 
