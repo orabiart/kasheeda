@@ -157,6 +157,12 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         "{path?, …document.export options}; no path: pick the file, then PNG Options with supplied options retained and defaults for omitted options",
     ),
     (
+        "view.propertiesCard",
+        "Properties Card",
+        "Shift+P",
+        "{open?: bool (omitted: fold what is open and open what is folded)} the Properties card beside the selection, as the reference's summoned card does → {open}",
+    ),
+    (
         "file.exportForScreens",
         "Export for Screens…",
         // KASHEEDA: Mohammed exports with Ctrl+E. Illustrator keeps Alt+Ctrl+E for this dialog and

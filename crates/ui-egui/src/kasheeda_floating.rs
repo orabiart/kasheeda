@@ -494,16 +494,11 @@ fn folded(app: &mut VectorcraftApp, ui: &mut Ui, at: Pos2) {
     }
 }
 
-/// KASHEEDA: Shift+P opens or folds the Properties card beside the selection, as the reference's
-/// summoned card does. Read before the canvas pass, like Escape, so the key never reaches the canvas
-/// as a tool shortcut, and never while a field has the keyboard.
-pub(crate) fn shortcut(app: &mut VectorcraftApp, ctx: &egui::Context) {
-    if app.any_dialog_open() || ctx.egui_wants_keyboard_input() {
-        return;
-    }
-    let pressed = ctx.input_mut(|i| i.consume_key(egui::Modifiers::SHIFT, egui::Key::P));
-    if pressed {
-        let cards = &mut app.ui.floating_cards;
-        cards.properties.expanded = !cards.properties.expanded;
-    }
+/// KASHEEDA: View › Properties Card, the command Edit › Keyboard Shortcuts lists and reassigns like
+/// any other (Shift+P by default): `open` sets the card open or folded, and without it the card
+/// folds what is open and opens what is folded. Returns whether the card is open.
+pub(crate) fn toggle(app: &mut VectorcraftApp, open: Option<bool>) -> bool {
+    let cards = &mut app.ui.floating_cards;
+    cards.properties.expanded = open.unwrap_or(!cards.properties.expanded);
+    cards.properties.expanded
 }

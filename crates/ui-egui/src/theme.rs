@@ -200,8 +200,10 @@ pub fn kasheeda_theme(id: &ThemeId) -> Option<Arc<ThemeDef>> {
         (ColorToken::TextOnAccent, 0x1A0A06),
         (ColorToken::StateHover, 0xF0F0F0),
         (ColorToken::StatePressed, 0xE8E8E8),
-        (ColorToken::StateSelected, 0xFFE4DA),
-        (ColorToken::TextOnSelected, 0x2B2B2B),
+        // KASHEEDA: a selected row is the ink row, as the rail's selected tool is: near-black with
+        // white on it (15.9:1), not the warm wash it had.
+        (ColorToken::StateSelected, 0x1F1F1F),
+        (ColorToken::TextOnSelected, 0xFFFFFF),
     ] {
         light.insert(token, rgb(hex));
     }

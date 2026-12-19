@@ -1907,3 +1907,18 @@ fn a_key_runs_a_ui_command_whose_params_are_all_optional() {
         assert!(dialog_kind(&app).is_some() || !app.ui.status.is_empty(), "{id}: the key opens a dialog or reports why not");
     }
 }
+
+/// Shift+P, the default key of View › Properties Card, folds the open card and opens it again, and
+/// the command is in the shortcut map so Edit › Keyboard Shortcuts can give it another key.
+#[test]
+fn shift_p_folds_and_opens_the_properties_card() {
+    let mut app = app_with_a_selected_rectangle();
+    let listed = app.run("shortcuts.list", json!({"query": "view.propertiesCard"})).unwrap();
+    assert!(listed.as_array().is_some_and(|rows| rows.iter().any(|r| r["id"] == "view.propertiesCard")), "listed: {listed}");
+    let ctx = ready(&mut app);
+    let start = app.ui.floating_cards.properties.expanded;
+    key_frame(&mut app, &ctx, tap(Key::P, Modifiers::SHIFT));
+    assert_ne!(app.ui.floating_cards.properties.expanded, start, "Shift+P folds the open card");
+    key_frame(&mut app, &ctx, tap(Key::P, Modifiers::SHIFT));
+    assert_eq!(app.ui.floating_cards.properties.expanded, start, "Shift+P opens it again");
+}

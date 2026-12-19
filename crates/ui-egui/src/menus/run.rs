@@ -522,6 +522,7 @@ fn run_ui_part5(app: &mut VectorcraftApp, id: &str, p: &Value) -> Option<Result<
         "view.previousArtboard" => go_to_artboard(app, &json!({ "index": "previous" })),
         "view.nextArtboard" => go_to_artboard(app, &json!({ "index": "next" })),
         "view.lastArtboard" => go_to_artboard(app, &json!({ "index": "last" })),
+        "view.propertiesCard" => Ok(json!(crate::kasheeda_floating::toggle(app, p.get("open").and_then(Value::as_bool)))),
         "view.presentation" => {
             app.ui.screen_mode = if app.ui.screen_mode == 3 { 0 } else { 3 };
             Ok(json!(app.ui.screen_mode))
