@@ -47,6 +47,16 @@ they drive the interface by). Help also loses Join Our Discord (no command behin
 Website (this repository under the forked program's name) and the second of its two identically
 named GitHub rows.
 
+**Asked for next, after v0.1.8 ships: a visual tool sheet.** Mohammed wants to see every tool
+before he decides what goes: «لازم سكرين شوت لكل أداة علشان احدد اشيلها ولا اخليها». Pictures from
+the program itself (not icons or drawings): the whole left tool rail at high resolution with each
+flyout opened and shot, and each of the nine menus open; every tool and every row numbered on the
+pictures; and a table beside them of number → English name → Arabic name → group → verdict from
+`KASHEEDA-TOOL-TRIM.md` (certain / needs his call / keep). Delivered as 4 to 6 contact sheets, the
+first one carrying the candidates for removal. The way in is a shot trial in
+`crates/ui-egui/src/app/tests.rs` that opens a menu (or a flyout) and renders the window, the same
+way `arabic_word_window_shot` does.
+
 **Size, measured** (`KASHEEDA-TOOL-TRIM.md`): the shipped v0.1.7 exe is 158,640,640 bytes — 100.4 MB
 of machine code, 47.5 MB of read-only data, of which 32.75 MB is embedded files (21.72 MB of
 translations in 31 languages, 3.75 MB of fonts, 3.08 MB of ICC profiles). Removing tools and menu
