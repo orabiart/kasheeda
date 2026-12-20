@@ -35,6 +35,18 @@ the joins it rebuilt so a dragged join's handle is drawn where the join now is. 
 eight frames and lets go, asserting that the letters after the join moved and that the panel recorded
 a length, and saving `kashida-before.png` and `kashida-after.png`. **No picture of it exists yet.**
 
+**Languages: Arabic and English only** (`kasheeda/trim-languages`, `d0c6aa0` + one Help commit).
+Mohammed approved dropping the other 29 catalogs on 20 Dec: 20.8 MB of the program's read-only
+data, about 6 MB of the download. `EMBEDDED` in `crates/ui-egui/src/i18n.rs` now carries Arabic
+alone; English is the source language and has no catalog. Nothing reads a catalog by name — they are
+`include_str!` at build time — but one thing would have broken: `Lang::from_pref` resolved to the
+**system** language even when this build carried no catalog for it, so an interface on a Japanese or
+German Windows would have called itself that language and drawn English left to right. It now falls
+back to Arabic when the resolved language is not offered (tests still run in English, which is what
+they drive the interface by). Help also loses Join Our Discord (no command behind it), ArtCraft
+Website (this repository under the forked program's name) and the second of its two identically
+named GitHub rows.
+
 **Size, measured** (`KASHEEDA-TOOL-TRIM.md`): the shipped v0.1.7 exe is 158,640,640 bytes — 100.4 MB
 of machine code, 47.5 MB of read-only data, of which 32.75 MB is embedded files (21.72 MB of
 translations in 31 languages, 3.75 MB of fonts, 3.08 MB of ICC profiles). Removing tools and menu
