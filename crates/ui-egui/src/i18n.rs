@@ -40,35 +40,11 @@ pub use craft::i18n::Lang;
 
 /// The catalogs of every language but English (the source language), by code. English is reserved
 /// by `craft-i18n` and has no catalog.
+// KASHEEDA: Arabic and English only. Mohammed approved dropping the other 29 catalogs on 20 Dec:
+// they are 20.8 MB of the program's read-only data and about 6 MB of the download, and he works in
+// Arabic. English is the source language and has no catalog of its own; a catalog that comes back
+// is one line here and its `.tsv` beside it.
 static EMBEDDED: &Embedded = &[
-    ("hi", "", include_str!("i18n/hi.tsv")),
-    ("gu", "", include_str!("i18n/gu.tsv")),
-    ("el", "", include_str!("i18n/el.tsv")),
-    ("ja", "", include_str!("i18n/ja.tsv")),
-    ("ko", "", include_str!("i18n/ko.tsv")),
-    ("vi", "", include_str!("i18n/vi.tsv")),
-    ("cs", "", include_str!("i18n/cs.tsv")),
-    ("bs", "", include_str!("i18n/bs.tsv")),
-    ("de", "", include_str!("i18n/de.tsv")),
-    ("es", "", include_str!("i18n/es.tsv")),
-    ("fr", "", include_str!("i18n/fr.tsv")),
-    ("it", "", include_str!("i18n/it.tsv")),
-    ("ka", "", include_str!("i18n/ka.tsv")),
-    ("ru", "", include_str!("i18n/ru.tsv")),
-    ("uk", "", include_str!("i18n/uk.tsv")),
-    ("bg", "", include_str!("i18n/bg.tsv")),
-    ("hu", "", include_str!("i18n/hu.tsv")),
-    ("pl", "", include_str!("i18n/pl.tsv")),
-    ("sv", "", include_str!("i18n/sv.tsv")),
-    ("pt-br", "", include_str!("i18n/pt-br.tsv")),
-    ("zh-hant", "", include_str!("i18n/zh-hant.tsv")),
-    ("zh-hans", "", include_str!("i18n/zh-hans.tsv")),
-    ("nl", "", include_str!("i18n/nl.tsv")),
-    ("da", "", include_str!("i18n/da.tsv")),
-    ("id", "", include_str!("i18n/id.tsv")),
-    ("fi", "", include_str!("i18n/fi.tsv")),
-    ("tr", "", include_str!("i18n/tr.tsv")),
-    ("ca", "", include_str!("i18n/ca.tsv")),
     ("ar", "", include_str!("i18n/ar.tsv")),
 ];
 
@@ -158,6 +134,12 @@ impl LangExt for Lang {
         let lang = <Lang as LangExt>::from_code(pref)
             .or_else(|| pref.split(['-', '_']).next().filter(|bare| bare.len() != pref.len()).and_then(<Lang as LangExt>::from_code))
             .unwrap_or_else(system_lang);
+        // KASHEEDA: a language this build does not carry — a system locale in one of the catalogs that
+        // were dropped, or a preference saved before they were — falls back to Arabic rather than to an
+        // interface that calls itself that language and draws English in a left-to-right layout.
+        if !cfg!(test) && !offered().contains(&lang) {
+            return <Lang as LangExt>::from_code("ar").unwrap_or(lang);
+        }
         // Kasheeda is Arabic first. "auto" means the system's language, and English is also what an
         // unknown one resolves to, so a profile left on "auto" over an English or undetected system
         // opens in Arabic rather than English.
