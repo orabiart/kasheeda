@@ -85,7 +85,15 @@ rows saves under a megabyte; the download moves by the translations (~6 MB), the
 
 ## Releases
 
-- **v0.1.7-comfortable is the live build** (what Mohammed has): 63,196,733 bytes, cut from
+- **v0.1.8 is the live build (20 Dec, 18:41).** 63,138,700 bytes, cut from `b5ab837` by windows-thin
+  run 50644018228; the zip is on the release, and the run's own picture of the shipped exe is in its
+  `kasheeda-running-thin` artifact.
+  https://github.com/orabiart/kasheeda/releases/tag/v0.1.8
+  Verified by picture from the same sha: `facets.png` and `arabic_word_window.png` from ui run
+  50644016168 (shots branch, COMMIT b5ab837) show no stripe in the Layers tree and no bar down the
+  Properties card's edge; the 60-wide circle stays smooth. A small blue square beside a row's name
+  is the object-kind icon in the layer's colour, which predates this work.
+- v0.1.7-comfortable was the live build (what Mohammed has): 63,196,733 bytes, cut from
   319b1a6 on `ui-ink-rows`, windows-thin run 50558436936 finished green (the whole UI suite).
   https://github.com/orabiart/kasheeda/releases/tag/v0.1.7-comfortable
 - v0.1.5-comfortable: 63,182,605 bytes from 6d38188.
