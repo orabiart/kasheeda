@@ -150,7 +150,7 @@ impl Renderer {
         } else {
             let line = match self.cached_stroke(f, chars, bp, &pieces.line, st, width, fine) {
                 Some(o) => o,
-                None => Arc::new(uncached_outline(&pieces.line, st, width, f.px * 0.25, fine)),
+                None => Arc::new(uncached_outline(&pieces.line, st, width, f.px * 0.01, fine)),
             };
             // Miters, caps and heads can reach past the paint box: a paint drawn as pixels covers
             // them too.
@@ -262,7 +262,7 @@ impl Renderer {
         };
         let line = match self.cached_stroke(f, chars, bp, &pieces.line, st, width, fine) {
             Some(o) => o,
-            None => Arc::new(uncached_outline(&pieces.line, st, width, f.px * 0.25, fine)),
+            None => Arc::new(uncached_outline(&pieces.line, st, width, f.px * 0.01, fine)),
         };
         ctx.set_fill_rule(peniko::Fill::NonZero);
         for clip in std::iter::once(&*line).chain(pieces.heads.iter().map(|h| &h.outline)) {
@@ -311,7 +311,11 @@ impl Renderer {
         width: f64,
         fine: bool,
     ) -> Option<Arc<BezPath>> {
-        let level = (f.px * 0.25).log2().floor() as i32;
+        // KASHEEDA: a stroke's band is cut into straight chords and mitred at every cut, so a thick
+        // stroke shows a corner at each one: at the quarter-pixel tolerance it had, a 60-wide stroke
+        // put a corner every 40 pixels. Twenty-five times finer (a hundredth of a pixel) keeps the
+        // chords and their mitres under half a pixel on the widest stroke.
+        let level = (f.px * 0.01).log2().floor() as i32;
         let tol = 2f64.powi(level);
         // The keys' last field: the tolerance level, and whether long curves are drawn as lines.
         let slot = level.saturating_mul(2).saturating_add(i32::from(fine));
