@@ -410,6 +410,9 @@ fn body_scrolled(app: &mut VectorcraftApp, ui: &mut Ui, size: Vec2, body: fn(&mu
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(rect));
     child.set_clip_rect(rect.intersect(ui.clip_rect()));
     egui::ScrollArea::vertical()
+        // KASHEEDA: no bar down the card's edge. egui's default is a thick dark one, and the
+        // reference interface shows none; the wheel and the trackpad still scroll the card.
+        .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
         .id_salt("kasheeda-properties-scroll")
         .max_height(rect.height())
         .auto_shrink([false, false])

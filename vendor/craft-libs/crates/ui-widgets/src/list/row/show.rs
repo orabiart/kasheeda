@@ -68,8 +68,9 @@ impl Component for ListRow<'_> {
         let c = |rgba: Rgba| cx.color(rgba);
         let form = RowForm::of(key.option, key.command);
         let fill = fill_of(cx, FillKey { striped: key.striped, layer: key.layer, form });
-        // An option sits inset in its popup with rounded corners; every other row is square.
-        let radius = if key.option { UiTokens::corner(tokens.shape.radius.control) } else { CornerRadius::ZERO };
+        // KASHEEDA: every row is a chip with the control radius, as the reference interface draws its
+        // list items: a filled row rounded at its own corners, not a square band across the card.
+        let radius = UiTokens::corner(tokens.shape.radius.control);
         let mut surface = SurfaceLook::new(fill).radius(radius);
         if key.layer {
             surface = surface.border(Stateful::new(c(clear)).when(Flags::SELECTED, c(selected_outline(cx))), tokens.stroke.thin);
