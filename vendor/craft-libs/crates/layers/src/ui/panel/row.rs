@@ -7,7 +7,7 @@ use craft_theme::{LabelColor, Rgba, Srgba};
 use craft_ui::contract::Props as _;
 use craft_ui::list::{ListRow, RowDragSpot, RowInk, ThumbSize, ThumbTarget, ToggleCell, ToggleFace, ToggleState, TrailingFace, TrailingPart};
 use craft_ui::primitives::textures::{Priority, ThumbPaint as PicturePaint, ThumbRequest};
-use craft_ui::primitives::{ContentPainterCx, IconSpec, StrokeWidth};
+use craft_ui::primitives::{ContentPainterCx, IconSpec};
 use craft_ui::runtime::env::Label;
 use craft_ui::style::{Corners, DataColor, SurfaceKind};
 use egui::emath::GuiRounding as _;
@@ -306,9 +306,10 @@ fn layer_row<'r, T: LayerTree>(cx: &'r PanelContext<'r, T>, id: &T::Id) -> ListR
     }
     row = row.clipped(info.clipped).highlight(cx.tree.hovered().as_ref() == Some(id)).italic(info.italic).underline(info.underline);
     if bar {
-        if let Some(color) = info.color {
-            row = row.stripe(color, if info.kind == LayerKind::Layer { StrokeWidth::Heavy } else { StrokeWidth::Thick });
-        }
+        // KASHEEDA: no colour stripe down the row. Every row of a layer repeated the layer's colour as a
+        // full-height bar, so a stack of rows read as one stray blue line running through the layers tree
+        // (the document's highlight colour is #4f80ff). The layer's colour stays in the document and still
+        // inks its selection on the canvas; the corner mark that names the active layer stays here.
         row = row.corner_mark(active);
     }
     if info.dimmed {
