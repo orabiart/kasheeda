@@ -128,3 +128,15 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
 pub(crate) fn placed(ctx: &egui::Context) -> Option<Placed> {
     pstate::<Form>(ctx, ID).placed
 }
+
+/// The joins the placed word has now: the canvas writes them after a handle drag, so the next pass
+/// draws that handle where the join has moved to instead of where it started.
+pub(crate) fn set_kashidas(ctx: &egui::Context, list: &[(usize, f64)]) {
+    let mut form: Form = pstate(ctx, ID);
+    let Some(placed) = form.placed.as_mut() else { return };
+    if placed.kashidas == list {
+        return;
+    }
+    placed.kashidas = list.to_vec();
+    set_pstate(ctx, ID, form);
+}

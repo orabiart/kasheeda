@@ -147,6 +147,99 @@ fn arabic_word_kashida_shot() {
     println!("saved kashida-handles {}x{}", img.width(), img.height());
 }
 
+/// The kashida under the pointer: the word the panel placed, its handle on each join, and the same
+/// word after one handle is dragged left — two pictures, before and after, so the stretch is seen
+/// rather than asserted. Saved when `KASHEEDA_SHOT_DIR` is set; the trial also says the drag reached
+/// the document, so a picture of nothing would fail here first.
+#[test]
+fn arabic_word_kashida_drag_shot() {
+    use craft::ui::contract::Role;
+    use egui::{Event, Modifiers, PointerButton, vec2};
+    use egui_kittest::TestRenderer;
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    app.borrow_mut().session.prefs.interface_language = "ar".to_owned();
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    fixture.direction(craft::ui::runtime::env::Direction::Rtl);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    let frames = |fixture: &mut Fixture, n: usize| {
+        for _ in 0..n {
+            crate::testing::arabic_frame(&app, fixture);
+        }
+    };
+    // One frame that carries the pointer's events, as the host delivers them.
+    let mut frame_events = |fixture: &mut Fixture, events: Vec<Event>| {
+        {
+            let mut held = app.borrow_mut();
+            crate::testing::fixture_input(&mut held, fixture);
+            held.tick(fixture.ctx());
+        }
+        fixture.frame(events);
+    };
+    frames(&mut fixture, 3);
+    app.borrow_mut().run("window.panel", serde_json::json!({"panel": "arabicWord"})).unwrap();
+    frames(&mut fixture, 4);
+    let tree = fixture.tree();
+    let field = fixture
+        .by_role(Role::TEXT_INPUT)
+        .into_iter()
+        .find(|t| matches!(tree.name_of(t.node), Some("Arabic text") | Some("\u{627}\u{644}\u{646}\u{635} \u{627}\u{644}\u{639}\u{631}\u{628}\u{64a}")))
+        .expect("Arabic text field");
+    fixture.click(&field).type_text("\u{645}\u{639}\u{644}\u{645}");
+    frames(&mut fixture, 3);
+    let tree = fixture.tree();
+    let button = fixture
+        .by_role(Role::BUTTON)
+        .into_iter()
+        .find(|t| matches!(tree.name_of(t.node), Some("Place Word") | Some("\u{636}\u{639} \u{627}\u{644}\u{643}\u{644}\u{645}\u{629}")))
+        .expect("Place Word button");
+    fixture.click(&button);
+    frames(&mut fixture, 5);
+
+    // The joins the canvas put a handle on.
+    let handles = crate::kasheeda_kashida::handles(fixture.ctx());
+    assert!(!handles.is_empty(), "the placed word has a join the pen can stretch");
+    let dir = std::env::var("KASHEEDA_SHOT_DIR").ok();
+    let _render = dir.as_ref().map(|_| crate::testing::render_lock());
+    let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+    let mut shoot = |fixture: &mut Fixture, name: &str| {
+        let Some(dir) = dir.as_deref() else { return };
+        let mut paint = fixture.take_paint().expect("paint");
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/{name}")).expect("save");
+        println!("saved {name} {}x{}", img.width(), img.height());
+    };
+    shoot(&mut fixture, "kashida-before.png");
+
+    // A hand on the first handle: press it, pull it 96 points left over eight frames, let go.
+    let at = handles[0].1;
+    frame_events(&mut fixture, vec![Event::PointerMoved(at)]);
+    frame_events(&mut fixture, vec![Event::PointerButton { pos: at, button: PointerButton::Primary, pressed: true, modifiers: Modifiers::NONE }]);
+    for step in 1..=8 {
+        frame_events(&mut fixture, vec![Event::PointerMoved(at - vec2(12.0 * step as f32, 0.0))]);
+    }
+    let end = at - vec2(96.0, 0.0);
+    frame_events(&mut fixture, vec![Event::PointerButton { pos: end, button: PointerButton::Primary, pressed: false, modifiers: Modifiers::NONE }]);
+    frames(&mut fixture, 4);
+
+    let after = crate::kasheeda_kashida::handles(fixture.ctx());
+    assert_eq!(after.len(), handles.len(), "the same joins still have a handle");
+    // The join's own handle stays at the letter it follows; the letters after it move left with the
+    // stretch, so their handles do too.
+    if handles.len() > 1 {
+        assert!(after[1].1.x < handles[1].1.x - 1.0, "the letters after the stretched join moved left: {:?} then {:?}", handles[1].1, after[1].1);
+    }
+    let placed = crate::panels::arabic_word::placed(fixture.ctx()).expect("the placed word");
+    assert!(placed.kashidas.iter().any(|(_, l)| *l > 1.0), "the drag lengthened a join: {:?}", placed.kashidas);
+    shoot(&mut fixture, "kashida-after.png");
+}
+
 /// Types a word in the Arabic Word panel of the whole window, places it, and saves a picture of the window when
 /// `KASHEEDA_SHOT_DIR` is set.
 #[test]

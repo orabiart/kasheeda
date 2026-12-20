@@ -27,7 +27,13 @@ struct Drag {
     base: Vec<(usize, f64)>,
 }
 
+/// KASHEEDA (test): where this pass put the handles, for a trial that drags one of them.
+#[cfg(test)]
+const HANDLES: &str = "kasheeda-kashida-handles";
+
 pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: Rect) {
+    #[cfg(test)]
+    ui.ctx().data_mut(|d| d.insert_temp(Id::new(HANDLES), Vec::<(usize, egui::Pos2)>::new()));
     if app.ui.screen_mode >= 3 || app.any_dialog_open() {
         return;
     }
@@ -60,6 +66,12 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
         if !canvas.contains(at) {
             continue;
         }
+        #[cfg(test)]
+        ui.ctx().data_mut(|d| {
+            let mut list = d.get_temp::<Vec<(usize, egui::Pos2)>>(Id::new(HANDLES)).unwrap_or_default();
+            list.push((after, at));
+            d.insert_temp(Id::new(HANDLES), list);
+        });
         let id = Id::new(("kasheeda-kashida", placed.id, after));
         let hit = Rect::from_center_size(at, vec2(HANDLE * 2.0, HANDLE * 2.0));
         let resp = ui.interact(hit, id, Sense::drag());
@@ -79,7 +91,7 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
                 Some(entry) => entry.1 = length,
                 None => list.push((drag.after, length)),
             }
-            rebuild(app, &placed, &list, Live::Dragging);
+            rebuild(app, ui.ctx(), &placed, &list, Live::Dragging);
         }
         if resp.drag_stopped()
             && let Some(drag) = ui.ctx().data(|d| d.get_temp::<Drag>(id))
@@ -91,7 +103,7 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
                 Some(entry) => entry.1 = length,
                 None => list.push((drag.after, length)),
             }
-            rebuild(app, &placed, &list, Live::Released);
+            rebuild(app, ui.ctx(), &placed, &list, Live::Released);
         }
         let hot = resp.hovered() || resp.dragged();
         painter.circle_filled(at, if hot { HANDLE * 0.62 } else { HANDLE * 0.5 }, if hot { ink } else { edge });
@@ -100,7 +112,7 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
 }
 
 /// The word rebuilt with `list` as its joins, live while a handle moves and committed when it stops.
-fn rebuild(app: &mut VectorcraftApp, placed: &crate::panels::arabic_word::Placed, list: &[(usize, f64)], phase: Live) {
+fn rebuild(app: &mut VectorcraftApp, ctx: &egui::Context, placed: &crate::panels::arabic_word::Placed, list: &[(usize, f64)], phase: Live) {
     let params = json!({
         "id": placed.id,
         "text": placed.text,
@@ -111,6 +123,9 @@ fn rebuild(app: &mut VectorcraftApp, placed: &crate::panels::arabic_word::Placed
         "kashidas": list.iter().filter(|(_, l)| *l > 0.0).map(|(a, l)| json!({ "after": a, "length": l })).collect::<Vec<_>>(),
     });
     live_run(app, "Kashida", "shape.arabicWord", params, phase);
+    // The handles are drawn from the joins the panel recorded, so the one just dragged is recorded
+    // too: the next pass puts it where the join now is instead of where it started.
+    crate::panels::arabic_word::set_kashidas(ctx, list);
 }
 
 fn kashidas(list: &[(usize, f64)]) -> Vec<Kashida> {
@@ -121,4 +136,11 @@ fn kashidas(list: &[(usize, f64)]) -> Vec<Kashida> {
 fn screen_point(view: &CanvasView, p: vectorcraft_geom::Point) -> egui::Pos2 {
     let r = vectorcraft_geom::Rect::new(p.x, p.y, p.x, p.y);
     Rect::from_points(&view.quad(r)).center()
+}
+
+/// KASHEEDA (test): the handles the last pass drew, as the join each stretches and where it sits on
+/// screen. A trial drags one of them the way a hand would.
+#[cfg(test)]
+pub(crate) fn handles(ctx: &egui::Context) -> Vec<(usize, egui::Pos2)> {
+    ctx.data(|d| d.get_temp::<Vec<(usize, egui::Pos2)>>(Id::new(HANDLES)).unwrap_or_default())
 }

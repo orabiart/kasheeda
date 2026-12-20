@@ -63,6 +63,8 @@ jobs:
           KASHEEDA_SHOT_DIR=$PWD/shots timeout 420 cargo test -p vectorcraft-ui-egui arabic_word_card_sides_shot -- --nocapture 2>&1 | tail -30 | tee shot-sides.log
           # KASHEEDA: the kashida handles on the placed word, on their own and under a timeout.
           KASHEEDA_SHOT_DIR=$PWD/shots timeout 420 cargo test -p vectorcraft-ui-egui arabic_word_kashida_shot -- --nocapture 2>&1 | tail -30 | tee shot-kashida.log
+          # KASHEEDA: the kashida dragged under the pointer, before and after, in a trial of its own.
+          KASHEEDA_SHOT_DIR=$PWD/shots timeout 420 cargo test -p vectorcraft-ui-egui arabic_word_kashida_drag_shot -- --nocapture 2>&1 | tail -40 | tee shot-kashida-drag.log
           ls -la shots
       - name: Publish the rail screenshot
         continue-on-error: true
