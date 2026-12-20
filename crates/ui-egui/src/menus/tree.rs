@@ -832,8 +832,9 @@ fn built_in_tree(english_names: bool, listed: &Listed) -> Vec<(&'static str, Vec
             vec![
                 c("Search Commands…", "help.commandPalette"),
                 Sep,
-                c("Join Our Discord", "help.discord"),
-                c("ArtCraft Website", "help.website"),
+                // KASHEEDA: no Discord row and no ArtCraft row. Neither is Kasheeda's: the Discord row
+                // has no command behind it at all, and the ArtCraft one opens this repository under the
+                // name of the program Kasheeda was forked from. Mohammed had both taken out (20 Dec).
                 c("Kasheeda on GitHub", "help.appPage"),
                 c("Kasheeda on GitHub", "help.github"),
                 Sep,
@@ -929,7 +930,7 @@ fn app_menu() -> Vec<Node> {
     let mac = Platforms::MAC;
     vec![
         c("About Kasheeda", "help.about").role(ItemRole::About).platforms(mac),
-        c("Join Our Discord", "help.discord").platforms(mac),
+        // KASHEEDA: no Discord row in the application menu either (see the Help menu).
         sub("Settings", settings).role(ItemRole::Settings).platforms(mac),
         sub("Language", language).role(ItemRole::Language).platforms(mac),
         sub("Appearance", appearance).role(ItemRole::Appearance).platforms(mac),
