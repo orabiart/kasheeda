@@ -35,9 +35,10 @@ jobs:
         with:
           cache-on-failure: true
       - name: Build tests
+        id: build-tests
         # KASHEEDA: a compile error is the one thing whose text has to survive the run. The step keeps
-        # going, the output is written into shots/ where the artifact already looks, and a red job still
-        # leaves the reason behind.
+        # going so its output is written into shots/ where the artifact already looks; the last step of
+        # the job fails the run again if this one did, so nothing goes green on a build that never built.
         continue-on-error: true
         shell: bash
         run: |
@@ -176,6 +177,18 @@ jobs:
           git commit -q -m "shots for ${GITHUB_SHA}"
           git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/shots
           echo "published $(ls | tr '\n' ' ')"
+
+      # KASHEEDA: the red comes back here. The build step above keeps going only so the artifact can
+      # carry its output; a run whose tests did not compile must not read as a pass, and the publish
+      # steps above it must not stand as one.
+      - name: The run fails when the tests did not compile
+        if: always()
+        shell: bash
+        run: |
+          if [ "${{ steps.build-tests.outcome }}" != "success" ]; then
+            echo "the test build failed: see shots/build-tests.log in this run's shots artifact"
+            exit 1
+          fi
 
   engine:
     # Its own runner: linking the engine test binary is heavy enough to crash the linker (SIGBUS)
