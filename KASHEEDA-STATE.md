@@ -79,6 +79,16 @@ first one carrying the candidates for removal. The way in is a shot trial in
 `crates/ui-egui/src/app/tests.rs` that opens a menu (or a flyout) and renders the window, the same
 way `arabic_word_window_shot` does.
 
+**Where the tool sheet stands (00:59).** The shot trial `tool_sheet_shots` is written
+(`kasheeda/tool-sheet`): twenty-eight items, one window picture each, `sheet-NN-<id>.png`, plus the
+table of number, id, English and Arabic name. Its first two ui runs (50678178230, 50691342409) failed
+at **Build tests** — a compile error in that trial, most likely — and this repository's job logs come
+back `BlobNotFound`, so the reason was unreadable. The ui workflow now writes the build output into
+`shots/build-tests.log` inside the shots artifact, keeps going so the artifact can carry it, and then
+**fails the run again** in a last step when the build step did not pass (a red run, not a false
+green, and the publish steps cannot stand as one). Run 50691765844 is the one that will carry the
+text of the error.
+
 **Size, measured** (`KASHEEDA-TOOL-TRIM.md`): the shipped v0.1.7 exe is 158,640,640 bytes — 100.4 MB
 of machine code, 47.5 MB of read-only data, of which 32.75 MB is embedded files (21.72 MB of
 translations in 31 languages, 3.75 MB of fonts, 3.08 MB of ICC profiles). Removing tools and menu
