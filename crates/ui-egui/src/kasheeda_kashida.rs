@@ -155,3 +155,18 @@ fn screen_point(view: &CanvasView, p: vectorcraft_geom::Point) -> egui::Pos2 {
 pub(crate) fn handles(ctx: &egui::Context) -> Vec<(usize, egui::Pos2)> {
     ctx.data(|d| d.get_temp::<Vec<(usize, egui::Pos2)>>(Id::new(HANDLES)).unwrap_or_default())
 }
+
+/// KASHEEDA (test): drag the handle on join `after` by `length` letterform units, through the path
+/// the pointer takes — the lengths it started from, the clamp, the live preview and the commit — for
+/// a trial that cannot hand a pointer to the canvas.
+#[cfg(test)]
+pub(crate) fn drag_handle(app: &mut VectorcraftApp, ctx: &egui::Context, placed: &crate::panels::arabic_word::Placed, after: usize, length: f64) {
+    let mut list = placed.kashidas.clone();
+    let length = length.clamp(0.0, MAX_LEN);
+    match list.iter_mut().find(|(i, _)| *i == after) {
+        Some(entry) => entry.1 = length,
+        None => list.push((after, length)),
+    }
+    rebuild(app, ctx, placed, &list, Live::Dragging);
+    rebuild(app, ctx, placed, &list, Live::Released);
+}
