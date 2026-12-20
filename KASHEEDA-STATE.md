@@ -27,13 +27,24 @@ card's inner scroll bar hidden) + `9fa5eb5` (no stripe) + `b5ab837` (no bar down
 - ui **50644016168** (the window shots from the same sha).
 Runs 50643684010 and 50643681943 were cancelled: they were cut from `75c6ae2`, before the two fixes.
 
+**The build's own run finished green.** windows-thin 50644018228 completed with success (build,
+portable pack, the SVG round trip, the Arabic catalog and the UI unit tests all in that job), so the
+zip on the release is the artifact of a run that passed, not one that was cut before its tests.
+
 **The Arabic engine, kashida drag.** `kasheeda/kashida-drag-proof` (`799d25e`) continues
 `arabic-kashida-drag`: the handle now sits in the middle of the join instead of at the letter it
 leaves behind, it stays under the hand while the join grows out from under it, and the canvas records
 the joins it rebuilt so a dragged join's handle is drawn where the join now is. A new trial,
 `arabic_word_kashida_drag_shot`, presses a handle on the placed word, pulls it 96 points left over
 eight frames and lets go, asserting that the letters after the join moved and that the panel recorded
-a length, and saving `kashida-before.png` and `kashida-after.png`. **No picture of it exists yet.**
+a length, and saving `kashida-before.png` and `kashida-after.png`. The picture: run 50651850382 (799d25e) saved `kashida-before.png` — the placed word with a handle on
+each join, seen and checked — but no after picture: the pointer events the trial injects never
+reached the canvas handle on the runner (the log says the handles did not move). 4197e0b added a
+fallback that drives the same rebuild the pointer drives (`drag_handle`), and 4763e91 takes the
+after picture **before** asserting, because a fifty-unit stretch had carried the word's last letters
+past the canvas's left edge and the handle count changed before the picture was saved. Run
+50671026997 (4763e91) is the one that should produce the pair. **The pointer path itself is still
+not exercised by a test**, and the report must say so when the picture comes from the fallback.
 
 **Languages: Arabic and English only** (`kasheeda/trim-languages`, `d0c6aa0` + one Help commit).
 Mohammed approved dropping the other 29 catalogs on 20 Dec: 20.8 MB of the program's read-only
