@@ -18,13 +18,15 @@ const HANDLE: f32 = 11.0;
 /// The longest one join stretches, in the letterforms' units (about 50 to the em).
 const MAX_LEN: f64 = 60.0;
 
-/// What a drag started from: the join, its length then, and every join's length, so the drag moves
-/// one join and leaves the others where they were.
+/// What a drag started from: the join, its length then, every join's length, so the drag moves one
+/// join and leaves the others where they were, and where the handle was pressed, so it stays under
+/// the pointer while the join grows out from under it.
 #[derive(Clone, Debug)]
 struct Drag {
     after: usize,
     start: f64,
     base: Vec<(usize, f64)>,
+    at: egui::Pos2,
 }
 
 /// KASHEEDA (test): where this pass put the handles, for a trial that drags one of them.
@@ -60,11 +62,21 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
             continue;
         }
         let after = i - 1;
-        // The join in document points, then on screen.
-        let doc = vectorcraft_geom::Point::new(placed.x + (a.x + a.glyph.exit) * scale, placed.y);
-        let at = screen_point(view, doc);
+        // The join in document points, then on screen: its middle, so a stretched join is marked where
+        // it stretched rather than at the letter it left behind.
+        let mid = (a.x + a.glyph.exit + b.x + b.glyph.entry) / 2.0;
+        let doc = vectorcraft_geom::Point::new(placed.x + mid * scale, placed.y);
+        let mut at = screen_point(view, doc);
         if !canvas.contains(at) {
             continue;
+        }
+        let id = Id::new(("kasheeda-kashida", placed.id, after));
+        // While this handle is dragged it stays where the hand put it: the join grows out from under it.
+        if ui.ctx().input(|i| i.pointer.any_down())
+            && let Some(drag) = ui.ctx().data(|d| d.get_temp::<Drag>(id))
+            && drag.after == after
+        {
+            at = drag.at;
         }
         #[cfg(test)]
         ui.ctx().data_mut(|d| {
@@ -72,12 +84,11 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
             list.push((after, at));
             d.insert_temp(Id::new(HANDLES), list);
         });
-        let id = Id::new(("kasheeda-kashida", placed.id, after));
         let hit = Rect::from_center_size(at, vec2(HANDLE * 2.0, HANDLE * 2.0));
         let resp = ui.interact(hit, id, Sense::drag());
         if resp.drag_started() {
             let start = placed.kashidas.iter().find(|(i, _)| *i == after).map_or(0.0, |(_, l)| *l);
-            let drag = Drag { after, start, base: placed.kashidas.clone() };
+            let drag = Drag { after, start, base: placed.kashidas.clone(), at };
             ui.ctx().data_mut(|d| d.insert_temp(id, drag));
         }
         if resp.dragged()
