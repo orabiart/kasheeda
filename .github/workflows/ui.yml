@@ -35,10 +35,15 @@ jobs:
         with:
           cache-on-failure: true
       - name: Build tests
+        # KASHEEDA: a compile error is the one thing whose text has to survive the run. The step keeps
+        # going, the output is written into shots/ where the artifact already looks, and a red job still
+        # leaves the reason behind.
+        continue-on-error: true
         shell: bash
         run: |
           set -o pipefail
-          cargo test -p vectorcraft-ui-egui --no-run -j 2 2>&1 | tail -400
+          mkdir -p shots
+          cargo test -p vectorcraft-ui-egui --no-run -j 2 2>&1 | tee shots/build-tests.log | tail -400
           free -m; df -h /
       # The Arabic catalog, on its own and before anything long: one test says every row of ar.tsv
       # loads and the catalog raises no warning, and it is the first thing to know about a build.
