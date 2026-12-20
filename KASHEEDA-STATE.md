@@ -43,8 +43,11 @@ reached the canvas handle on the runner (the log says the handles did not move).
 fallback that drives the same rebuild the pointer drives (`drag_handle`), and 4763e91 takes the
 after picture **before** asserting, because a fifty-unit stretch had carried the word's last letters
 past the canvas's left edge and the handle count changed before the picture was saved. Run
-50671026997 (4763e91) is the one that should produce the pair. **The pointer path itself is still
-not exercised by a test**, and the report must say so when the picture comes from the fallback.
+50671026997 (4763e91) produced the pair: `kashida-before.png` and `kashida-after.png`, where the
+word's width goes 179.4 pt to 227.4 pt, the letters after the join move left, the handles sit in the
+middle of their joins, and History shows the stretch as one "Kashida" step. That stretch was driven
+by `drag_handle`, the same rebuild the pointer drives; **the pointer path itself is still not
+exercised by a test**, and every report of this feature must say so.
 
 **Languages: Arabic and English only** (`kasheeda/trim-languages`, `d0c6aa0` + one Help commit).
 Mohammed approved dropping the other 29 catalogs on 20 Dec: 20.8 MB of the program's read-only
