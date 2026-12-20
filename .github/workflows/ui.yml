@@ -61,6 +61,8 @@ jobs:
           # renderer that hangs on a third picture must not cost the pictures above, which are the
           # ones a delivery waits on.
           KASHEEDA_SHOT_DIR=$PWD/shots timeout 420 cargo test -p vectorcraft-ui-egui arabic_word_card_sides_shot -- --nocapture 2>&1 | tail -30 | tee shot-sides.log
+          # KASHEEDA: the kashida handles on the placed word, on their own and under a timeout.
+          KASHEEDA_SHOT_DIR=$PWD/shots timeout 420 cargo test -p vectorcraft-ui-egui arabic_word_kashida_shot -- --nocapture 2>&1 | tail -30 | tee shot-kashida.log
           ls -la shots
       - name: Publish the rail screenshot
         continue-on-error: true

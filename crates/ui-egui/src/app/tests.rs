@@ -94,6 +94,59 @@ fn the_close_caption_asks_about_unsaved_documents() {
     assert!(!asks_about_unsaved(&app), "nothing unsaved, nothing asked");
 }
 
+/// The kashida handles, in the window: the word the panel placed, still the panel's, with a handle on
+/// each join the two letters make. Saved when `KASHEEDA_SHOT_DIR` is set. The name carries the ui
+/// workflow's early screenshot filter, which is the step whose pictures reach the shots branch.
+#[test]
+fn arabic_word_kashida_shot() {
+    use craft::ui::contract::Role;
+    use egui_kittest::TestRenderer;
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    app.borrow_mut().session.prefs.interface_language = "ar".to_owned();
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    fixture.direction(craft::ui::runtime::env::Direction::Rtl);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    let frames = |fixture: &mut Fixture, n: usize| {
+        for _ in 0..n {
+            crate::testing::arabic_frame(&app, fixture);
+        }
+    };
+    frames(&mut fixture, 3);
+    app.borrow_mut().run("window.panel", serde_json::json!({"panel": "arabicWord"})).unwrap();
+    frames(&mut fixture, 4);
+    let tree = fixture.tree();
+    let field = fixture
+        .by_role(Role::TEXT_INPUT)
+        .into_iter()
+        .find(|t| matches!(tree.name_of(t.node), Some("Arabic text") | Some("\u{627}\u{644}\u{646}\u{635} \u{627}\u{644}\u{639}\u{631}\u{628}\u{64a}")))
+        .expect("Arabic text field");
+    fixture.click(&field).type_text("\u{645}\u{639}\u{644}\u{645}");
+    frames(&mut fixture, 3);
+    let tree = fixture.tree();
+    let button = fixture
+        .by_role(Role::BUTTON)
+        .into_iter()
+        .find(|t| matches!(tree.name_of(t.node), Some("Place Word") | Some("\u{636}\u{639} \u{627}\u{644}\u{643}\u{644}\u{645}\u{629}")))
+        .expect("Place Word button");
+    fixture.click(&button);
+    // The panel stays open and the word stays the panel's: that is what the handles are drawn for.
+    frames(&mut fixture, 5);
+    let Some(dir) = std::env::var("KASHEEDA_SHOT_DIR").ok() else { return };
+    let mut paint = fixture.take_paint().expect("paint");
+    let _render = crate::testing::render_lock();
+    let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+    renderer.handle_delta(&mut paint.textures_delta);
+    let img = renderer.render(fixture.ctx(), &paint).expect("render");
+    img.save(format!("{dir}/kashida-handles.png")).expect("save");
+    println!("saved kashida-handles {}x{}", img.width(), img.height());
+}
+
 /// Types a word in the Arabic Word panel of the whole window, places it, and saves a picture of the window when
 /// `KASHEEDA_SHOT_DIR` is set.
 #[test]
