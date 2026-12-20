@@ -134,6 +134,100 @@ fn thick_stroke_facets_shot() {
     println!("saved facets {}x{}", img.width(), img.height());
 }
 
+/// The tools Mohammed is deciding about, each shown in the window as it is used, one picture per
+/// item and numbered: the trial sets the tool, opens the panel, or runs the command, and shoots the
+/// whole window. Saved when `KASHEEDA_SHOT_DIR` is set, as `sheet-NN-<id>.png`.
+#[test]
+fn tool_sheet_shots() {
+    use egui_kittest::TestRenderer;
+    #[derive(Clone, Copy)]
+    enum How {
+        Tool,
+        Panel,
+        Command,
+    }
+    // In the order the sheet numbers them: the graphs, the symbols, then the rest.
+    const ITEMS: &[(&str, How)] = &[
+        ("columnGraph", How::Tool),
+        ("stackedColumnGraph", How::Tool),
+        ("barGraph", How::Tool),
+        ("stackedBarGraph", How::Tool),
+        ("lineGraph", How::Tool),
+        ("areaGraph", How::Tool),
+        ("scatterGraph", How::Tool),
+        ("pieGraph", How::Tool),
+        ("radarGraph", How::Tool),
+        ("symbolSprayer", How::Tool),
+        ("symbolShifter", How::Tool),
+        ("symbolScruncher", How::Tool),
+        ("symbolSizer", How::Tool),
+        ("symbolSpinner", How::Tool),
+        ("symbolStainer", How::Tool),
+        ("symbolScreener", How::Tool),
+        ("symbolStyler", How::Tool),
+        ("perspectiveGrid", How::Tool),
+        ("perspectiveSelection", How::Tool),
+        ("slice", How::Tool),
+        ("sliceSelection", How::Tool),
+        ("box3d", How::Tool),
+        ("threeD", How::Panel),
+        ("cssProperties", How::Panel),
+        ("svgInteractivity", How::Panel),
+        ("variables", How::Panel),
+        ("view.videoRulers", How::Command),
+        ("flare", How::Tool),
+    ];
+    let Some(dir) = std::env::var("KASHEEDA_SHOT_DIR").ok() else { return };
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    let frames = |fixture: &mut Fixture, n: usize| {
+        for _ in 0..n {
+            crate::testing::arabic_frame(&app, fixture);
+        }
+    };
+    // Something on the canvas, so a tool is shown against art rather than an empty page.
+    app.borrow_mut().run("shape.rectangle", json!({"x": 120, "y": 120, "width": 220, "height": 160})).unwrap();
+    app.borrow_mut().run("shape.star", json!({"x": 430, "y": 130, "width": 170, "height": 170})).unwrap();
+    frames(&mut fixture, 4);
+    let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+    let mut shoot = |fixture: &mut Fixture, name: &str| {
+        let mut paint = fixture.take_paint().expect("paint");
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/{name}")).expect("save");
+        println!("saved {name} {}x{}", img.width(), img.height());
+    };
+    let mut opened: Option<&str> = None;
+    for (i, (id, how)) in ITEMS.iter().enumerate() {
+        if let Some(panel) = opened.take() {
+            let _ = app.borrow_mut().run("window.panel", json!({"panel": panel}));
+            frames(&mut fixture, 2);
+        }
+        let ran = match how {
+            How::Tool => app.borrow_mut().run("tool.select", json!({"tool": id})).is_ok(),
+            How::Panel => {
+                app.borrow_mut().run("window.panel", json!({"panel": id})).is_ok()
+            }
+            How::Command => app.borrow_mut().run(id, json!({})).is_ok(),
+        };
+        if !ran {
+            println!("skipped {id}: the command refused");
+            continue;
+        }
+        if matches!(how, How::Panel) {
+            opened = Some(*id);
+        }
+        frames(&mut fixture, 4);
+        shoot(&mut fixture, &format!("sheet-{:02}-{}.png", i + 1, id.replace('.', "-")));
+    }
+}
+
 /// Types a word in the Arabic Word panel of the whole window, places it, and saves a picture of the window when
 /// `KASHEEDA_SHOT_DIR` is set.
 #[test]
