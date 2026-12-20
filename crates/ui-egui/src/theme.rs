@@ -170,39 +170,39 @@ pub fn kasheeda_theme(id: &ThemeId) -> Option<Arc<ThemeDef>> {
     let light = &mut def.pins.light.colors;
     let rgb = |hex: u32| Rgba::rgb((hex >> 16) as u8, (hex >> 8) as u8, hex as u8);
     for (token, hex) in [
-        // A cool, very light grey, as Adobe XD draws its light interface: the window, the
-        // panels and the top bar are one near-white grey, and the canvas around the page is a
-        // step darker so the page stands out without a hard edge.
-        (ColorToken::SurfaceBackground, 0xFAFAFA),
-        (ColorToken::SurfacePanel, 0xFAFAFA),
-        (ColorToken::SurfaceChrome, 0xFAFAFA),
+        // The reference interface Mohammed sent: white cards on a soft tinted ground. The rail,
+        // the panels and the cards are paper white; the ground behind them (and around the page)
+        // is a very light green-grey, so a card reads as a card without a heavy border.
+        (ColorToken::SurfaceBackground, 0xF1F5F2),
+        (ColorToken::SurfacePanel, 0xFFFFFF),
+        (ColorToken::SurfaceChrome, 0xFFFFFF),
         (ColorToken::SurfaceRaised, 0xFFFFFF),
-        (ColorToken::SurfaceControl, 0xFFFFFF),
-        (ColorToken::SurfaceSunken, 0xF2F2F2),
-        (ColorToken::SurfaceCanvas, 0xF2F2F2),
+        (ColorToken::SurfaceControl, 0xF3F5F7),
+        (ColorToken::SurfaceSunken, 0xEEF1F3),
+        (ColorToken::SurfaceCanvas, 0xF1F5F2),
         // The page itself is the brightest thing on screen: paper white.
         (ColorToken::SurfacePage, 0xFFFFFF),
         // Ink: near-black grey for body text, two greys below it that still carry their 4.5:1.
-        (ColorToken::TextNormal, 0x2B2B2B),
-        (ColorToken::TextMuted, 0x4E4E4E),
-        (ColorToken::TextFaint, 0x5E5E5E),
-        (ColorToken::TextDisabled, 0x969696),
+        (ColorToken::TextNormal, 0x14171C),
+        (ColorToken::TextMuted, 0x4B5563),
+        (ColorToken::TextFaint, 0x5A6472),
+        (ColorToken::TextDisabled, 0x8A94A0),
         // Borders and dividers: one quiet hairline grey, no warm cast.
-        (ColorToken::LineBorder, 0xE6E6E6),
-        (ColorToken::LineDivider, 0xF1F1F1),
-        (ColorToken::LineControlEdge, 0xE2E2E2),
-        (ColorToken::LineOutline, 0xD4D4D4),
-        // The one colour in the interface: Kasheeda's orange, for what is on, chosen or focused,
-        // and its wash behind a selected row.
-        (ColorToken::AccentSolid, 0xFF5C33),
-        // The brand orange stays as it is, so what sits on it is dark: #1A0A06 on FF5C33 reads at
-        // 6.3:1, where white reads at 3.0:1 and would be large-text only.
-        (ColorToken::TextOnAccent, 0x1A0A06),
-        (ColorToken::StateHover, 0xF0F0F0),
-        (ColorToken::StatePressed, 0xE8E8E8),
+        (ColorToken::LineBorder, 0xECEEF1),
+        (ColorToken::LineDivider, 0xF2F4F6),
+        (ColorToken::LineControlEdge, 0xE6E9ED),
+        (ColorToken::LineOutline, 0xD9DEE4),
+        // The one colour in the interface: Kasheeda's orange, deep enough to carry white type on a
+        // primary button (#C2410C with white reads 5.2:1), for what is on, chosen or focused.
+        (ColorToken::AccentSolid, 0xC2410C),
+        // The reference's primary button is a dark fill with white on it; the orange goes deep
+        // enough for that (white on #C2410C reads 5.2:1) and the light #FF5C33 stays the mark's.
+        (ColorToken::TextOnAccent, 0xFFFFFF),
+        (ColorToken::StateHover, 0xF2F4F6),
+        (ColorToken::StatePressed, 0xE8EBEE),
         // KASHEEDA: a selected row is the ink row, as the rail's selected tool is: near-black with
         // white on it (15.9:1), not the warm wash it had.
-        (ColorToken::StateSelected, 0x1F1F1F),
+        (ColorToken::StateSelected, 0x14171C),
         (ColorToken::TextOnSelected, 0xFFFFFF),
     ] {
         light.insert(token, rgb(hex));
@@ -226,10 +226,10 @@ pub fn kasheeda_theme(id: &ThemeId) -> Option<Arc<ThemeDef>> {
 const SIZES: &[u8] = br#"{
     "all": {
         "radius.button": "full",
-        "radius.control": 10,
-        "radius.surface": 12,
-        "radius.window": 14,
-        "radius.panel": 12,
+        "radius.control": 12,
+        "radius.surface": 20,
+        "radius.window": 20,
+        "radius.panel": 20,
         "typography.display.size": 24,
         "typography.display.line_height": 29,
         "size.page.action": 36,
@@ -345,11 +345,13 @@ mod tests {
         let appearance = Appearance { mode: Mode::Light, contrast: Contrast::Standard, size: Size::Compact, text_size: TextSize::default(), reduced_motion: false };
         let resolved = craft::theme::resolve(&def, appearance, None);
         let c = resolved.tokens.color;
-        // Off-white, not white, and cool or neutral: the background and the panels sit a shade
-        // under white with no warm cast.
-        for (what, v) in [("background", c.surface.background), ("panel", c.surface.panel), ("chrome", c.surface.chrome)] {
-            assert!(relative_luminance(v) < 0.99, "{what} is not pure white: {v:?}");
-            assert!(v.0[2] >= v.0[0], "{what} is cool or neutral, its blue at least its red: {v:?}");
+        // The ground is a soft tinted off-white, not white, and cool or neutral: the panels and the
+        // rail are the white cards that sit on it, as the reference draws them.
+        let ground = c.surface.background;
+        assert!(relative_luminance(ground) < 0.99, "the ground is not pure white: {ground:?}");
+        assert!(ground.0[2] >= ground.0[0], "the ground is cool or neutral, its blue at least its red: {ground:?}");
+        for (what, v) in [("panel", c.surface.panel), ("chrome", c.surface.chrome)] {
+            assert!(relative_luminance(v) >= relative_luminance(ground), "the {what} sits above the ground: {v:?}");
         }
         // Ink a dark grey, not black.
         assert!(relative_luminance(c.text.normal) > 0.005, "the body ink is a grey, not black: {:?}", c.text.normal);
