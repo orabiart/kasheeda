@@ -21,6 +21,22 @@ pub const ID: &str = "arabicWord";
 const MAX_TEXT: usize = 100;
 
 /// What the panel's controls hold, kept in the window's memory (not document state).
+/// The word the panel last placed: the node it made, its parameters, and where it was put. The
+/// canvas reads it to draw a handle on each join, and a dragged handle rebuilds the word from these
+/// same values.
+#[derive(Clone, Debug, PartialEq)]
+pub(crate) struct Placed {
+    pub id: u64,
+    pub text: String,
+    pub style: String,
+    pub size: f64,
+    pub x: f64,
+    pub y: f64,
+    /// The joins this word stretches: the letter each one follows, and its length in the
+    /// letterforms' units (about 50 to the em).
+    pub kashidas: Vec<(usize, f64)>,
+}
+
 #[derive(Clone, Debug, PartialEq)]
 struct Form {
     text: String,
@@ -30,11 +46,13 @@ struct Form {
     join: f64,
     /// How much that join stretches, in points on the page.
     stretch: f64,
+    /// The word the last Place Word made, kept for the canvas handles.
+    placed: Option<Placed>,
 }
 
 impl Default for Form {
     fn default() -> Self {
-        Self { text: String::new(), style: "naskh".to_owned(), size: 120.0, join: 0.0, stretch: 0.0 }
+        Self { text: String::new(), style: "naskh".to_owned(), size: 120.0, join: 0.0, stretch: 0.0, placed: None }
     }
 }
 
@@ -76,14 +94,24 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
     let has_text = !form.text.trim().is_empty();
     if Button::new(tl!("Place Word")).variant(Variant::PRIMARY).enabled(has_text).show(ui).clicked() {
         // Left edge 20 pt in, baseline low enough that the tallest letters (about 0.76 of the size) fit.
-        let mut params = json!({ "text": form.text, "style": form.style, "size": form.size, "x": 20.0, "y": 20.0 + form.size * 0.8 });
+        let (x, y) = (20.0, 20.0 + form.size * 0.8);
         // The letterforms are about 50 units to the em, so a length in points is that many units.
+        let mut kashidas: Vec<(usize, f64)> = Vec::new();
         let after = form.join.round().max(0.0) as usize;
         if after >= 1 && form.stretch > 0.0 {
-            params["kashidas"] = json!([{ "after": after - 1, "length": form.stretch * 50.0 / form.size.max(8.0) }]);
+            kashidas.push((after - 1, form.stretch * 50.0 / form.size.max(8.0)));
         }
-        if let Err(e) = app.run("shape.arabicWord", params) {
-            app.status(e.to_string());
+        let mut params = json!({ "text": form.text, "style": form.style, "size": form.size, "x": x, "y": y });
+        if !kashidas.is_empty() {
+            params["kashidas"] = json!(kashidas.iter().map(|(a, l)| json!({ "after": a, "length": l })).collect::<Vec<_>>());
+        }
+        match app.run("shape.arabicWord", params) {
+            Ok(v) => {
+                if let Some(id) = v.get("id").and_then(|x| x.as_u64()) {
+                    form.placed = Some(Placed { id, text: form.text.clone(), style: form.style.clone(), size: form.size, x, y, kashidas });
+                }
+            }
+            Err(e) => app.status(e.to_string()),
         }
     }
     if !has_text {
@@ -93,4 +121,10 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
     if form != before {
         set_pstate(&ctx, ID, form);
     }
+}
+
+/// The word the panel last placed, if any: the canvas draws a handle on each of its joins and rebuilds
+/// it through `shape.arabicWord {id}` while a handle is dragged.
+pub(crate) fn placed(ctx: &egui::Context) -> Option<Placed> {
+    pstate::<Form>(ctx, ID).placed
 }

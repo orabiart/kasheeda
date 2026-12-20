@@ -319,8 +319,10 @@ pub(crate) fn show_document(app: &mut VectorcraftApp, ui: &mut Ui, win: Win, kin
     if kind == BodyKind::Pane || presenting {
         return pressed;
     }
-    // KASHEEDA: the comp's floating cards over the canvas.
+    // KASHEEDA: the comp's floating cards over the canvas, and the kashida handles on the Arabic
+    // word the panel last placed.
     crate::kasheeda_floating::show(app, ui, &view_now, area);
+    crate::kasheeda_kashida::show(app, ui, &view_now, area);
     if let Some(space) = output.space.as_ref() {
         context_menu::show(app, ui, space, &output.response, request);
     }

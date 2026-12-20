@@ -6,6 +6,7 @@ use vectorcraft_geom::curvature::{self, NoCircle};
 use vectorcraft_geom::{Affine, Anchor, AnchorKind, FillRule, PathData, Point, Rect, SubPath, shapes};
 
 use super::newart::NewArt;
+use super::overprint::edit_counted;
 use super::{
     CommandSpec, NodeId, Result, Session, bad, bool_or, check_numbers, check_switches, cmd, color_value, f64_or, f64_req, finite_numbers, has_doc,
     index_opt, number_or, object_param, str_param, switch_or, text_param,
@@ -91,7 +92,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Arabic Word",
             [],
             None,
-            "{text: Arabic word or line, style?: \"naskh\"|\"thuluth\" (default naskh), size?=100 (pt, the height of an alef is about 0.76 of it), x?=0 (left edge), y?=100 (baseline), kashidas?: [{after, length}] (each stretches the join after the letter at index `after`, `length` in the letterforms' units where the em is about 50; a join the two letters do not make is left as it is)} → {id}: the word joined on one baseline from the Qalam letterforms, as one filled path in the current fill (black when none)",
+            "{text: Arabic word or line, style?: \"naskh\"|\"thuluth\" (default naskh), size?=100 (pt, the height of an alef is about 0.76 of it), x?=0 (left edge), y?=100 (baseline), kashidas?: [{after, length}] (each stretches the join after the letter at index `after`, `length` in the letterforms' units where the em is about 50; a join the two letters do not make is left as it is), id?: number (rebuild that path as this word instead of adding one: its look, its layer and its selection stay, as one undo step)} → {id}: the word joined on one baseline from the Qalam letterforms, as one filled path in the current fill (black when none)",
             has_doc,
             arabic_word
         ),
@@ -680,6 +681,22 @@ fn arabic_word(s: &mut Session, p: &Value) -> Result<Value> {
         return Err(bad("shape.arabicWord", "no letters of `text` are in the letterform data"));
     }
     let path = PathData::from_bezpath(&all);
+    // KASHEEDA: with `id`, the word is rebuilt where it stands instead of added: the node keeps its
+    // place in the layers, its look and the selection, so a dragged join can re-lay the word out live
+    // and the whole drag is one undo step.
+    if let Some(id) = p.get("id").and_then(Value::as_u64).map(NodeId) {
+        let changed = edit_counted(s, "Arabic Word", |d| match d.node_mut(id).map(|n| &mut n.kind) {
+            Some(NodeKind::Path { path: current, .. }) => {
+                *current = path.clone();
+                Ok(1)
+            }
+            _ => Ok(0),
+        })?;
+        if changed == 0 {
+            return Err(bad("shape.arabicWord", "`id` is not a path in this document"));
+        }
+        return Ok(json!({ "id": id.0 }));
+    }
     let look = s.new_art_look(vectorcraft_color::Paint::solid(vectorcraft_color::Color::BLACK), vectorcraft_color::Paint::None, 0.0);
     add_look(s, "Arabic Word", path_kind(path, None), look, None)
 }

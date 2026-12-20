@@ -53,6 +53,7 @@ pub mod icons;
 pub mod io;
 // KASHEEDA: the comp's floating cards (phase 2).
 pub mod kasheeda_floating;
+pub mod kasheeda_kashida;
 pub mod kasheeda_rail;
 // KASHEEDA: startup timings for the phase-0 measurements.
 pub mod startup_timing;
