@@ -31,9 +31,14 @@ Nothing below is merged to `main` except this file. Every branch named here is p
    (`crates/render/src/stroke.rs` -> `effects::stroke::line_outline` -> `kurbo::stroke(..., tol)`),
    at a tolerance of a quarter of a device pixel bucketed to a power of two. On a 60-wide stroke
    that is a corner every 35 to 50 pixels, which is what his picture measures. The path itself is a
-   smooth curve (his blue spine is smooth). Fix committed on `ink/stroke-facets`, unverified.
+   smooth curve (his blue spine is smooth).
+   With `ink/stroke-facets` (tolerance `f.px * 0.01`) the shot test's circle stroked 60 wide is
+   smooth at five times magnification (`facets.png` from run 50637201736, shots branch at 75c6ae2).
+   There is no before picture of the same test at 0.25, so the pair still has to be taken: one build
+   of `ui-cards` with the same test gives the before frame.
 2. **The dark vertical line at the Properties card's edge** was egui's default scroll bar; it is
-   hidden on `ui-cards`. Verified only by the d0e9504 pictures, not by a later one.
+   hidden on `ui-cards`, and the card's edge is clean in `facets.png` (75c6ae2). List rows are
+   rounded chips there too (the selected "Layer 1" row).
 3. **The bright blue vertical line inside the Layers tree** is still there and its source is not
    found. It is #4f80ff, which is the document's `highlightColor` default, and it is not a scroll
    bar. Start from `crates/ui-egui/src/panels/layers/` and the framework's list/tree paint.
@@ -54,9 +59,11 @@ Nothing below is merged to `main` except this file. Every branch named here is p
 
 - 50625729458, ui, `ui-cards` 8c8ce63: **stuck** in "Build tests" for about two hours (the runner
   was pulled mid-build, the log is not retrievable). Cancelled by the dispatch below.
-- 50637201736, ui, `ink/stroke-facets` 75c6ae2: the one to look at. Its early shot step saves
-  `facets.png` (a circle stroked 60 wide and a calligraphic pen stroke), `kashida-handles.png` is
-  not in this branch, and `arabic_word_window.png` carries the new UI language.
+- 50637201736, ui, `ink/stroke-facets` 75c6ae2: finished with the build job failed (the four tests
+  that fail on Linux), but its early shot step published `facets.png` on the `shots` branch at
+  75c6ae2: the circle stroked 60 wide is smooth at five times magnification, and the window shows
+  the rounded list rows and the clean card edge. `arabic_word_window.png` there carries the new UI
+  language. The kashida handles picture is not on this branch.
 
 Shots land on the `shots` branch; `COMMIT` there names the sha they were taken from.
 
