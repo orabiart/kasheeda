@@ -249,6 +249,47 @@ fn arabic_word_kashida_drag_shot() {
     assert!(!after.is_empty(), "the stretched word still has a handle");
 }
 
+/// The pointer itself stretches a join: the canvas handle is pressed, pulled left over six frames and
+/// let go, and the word the panel recorded takes the length. No picture, no fallback: this is the
+/// event path a hand drives.
+#[test]
+fn the_pointer_drags_a_kashida_handle() {
+    use egui::{Event, Modifiers, PointerButton, vec2};
+    let mut app = app_with_a_document();
+    let ctx = crate::testing::ui_context();
+    crate::testing::install(&ctx);
+    app.ui_ctx = Some(ctx.clone());
+    let word = "\u{645}\u{639}\u{644}\u{645}";
+    let id = app.run("shape.arabicWord", json!({"text": word, "style": "naskh", "size": 120, "x": 60, "y": 160})).unwrap()["id"]
+        .as_u64()
+        .expect("the word's id");
+    crate::panels::arabic_word::set_placed(
+        &ctx,
+        crate::panels::arabic_word::Placed { id, text: word.to_owned(), style: "naskh".to_owned(), size: 120.0, x: 60.0, y: 160.0, kashidas: Vec::new() },
+    );
+    let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(1200.0, 800.0));
+    let mut frame = |events: Vec<Event>| {
+        let raw = egui::RawInput { screen_rect: Some(screen), events, ..Default::default() };
+        let mut out = ctx.run_ui(raw, |ui| app.ui(ui));
+        out.textures_delta.clear();
+    };
+    frame(Vec::new());
+    frame(Vec::new());
+    let handles = crate::kasheeda_kashida::handles(&ctx);
+    assert!(!handles.is_empty(), "the word has a join the pen can stretch");
+    let at = handles[0].1;
+    let button = |pressed, pos| Event::PointerButton { pos, button: PointerButton::Primary, pressed, modifiers: Modifiers::NONE };
+    frame(vec![Event::PointerMoved(at)]);
+    frame(vec![button(true, at)]);
+    for step in 1..=6 {
+        frame(vec![Event::PointerMoved(at - vec2(8.0 * step as f32, 0.0))]);
+    }
+    frame(vec![button(false, at - vec2(48.0, 0.0))]);
+    frame(Vec::new());
+    let placed = crate::panels::arabic_word::placed(&ctx).expect("the placed word");
+    assert!(placed.kashidas.iter().any(|(_, l)| *l > 1.0), "the pointer stretched a join: {:?}", placed.kashidas);
+}
+
 /// Types a word in the Arabic Word panel of the whole window, places it, and saves a picture of the window when
 /// `KASHEEDA_SHOT_DIR` is set.
 #[test]

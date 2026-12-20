@@ -140,3 +140,12 @@ pub(crate) fn set_kashidas(ctx: &egui::Context, list: &[(usize, f64)]) {
     placed.kashidas = list.to_vec();
     set_pstate(ctx, ID, form);
 }
+
+/// KASHEEDA (test): record `word` as the word the panel placed, so a trial can draw and drag its
+/// handles without clicking through the panel.
+#[cfg(test)]
+pub(crate) fn set_placed(ctx: &egui::Context, word: Placed) {
+    let mut form: Form = pstate(ctx, ID);
+    form.placed = Some(word);
+    set_pstate(ctx, ID, form);
+}
