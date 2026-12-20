@@ -1,7 +1,45 @@
-# Kasheeda: state at handover (20 Dec 2026, 17:00 Cairo)
+# Kasheeda: state at handover (20 Dec 2026, 17:35 Cairo)
 
-Nothing below is merged to `main` except this file. Every branch named here is pushed to
-`orabiart/kasheeda`.
+Nothing below is merged to `main` except this file and `KASHEEDA-TOOL-TRIM.md`. Every branch named
+here is pushed to `orabiart/kasheeda`.
+
+## This round (17:25–17:35): the two lines, and the build that carries the fixes
+
+**The dark line down the Properties card was still there.** `facets.png` from run 50637201736 was
+looked at directly: a two-pixel vertical line, `#5A6472`, runs the card's whole height at its inner
+right edge. It is **not** egui's scroll area in the floating card (that one is hidden by 97c614a):
+it is the **panel body's own scroll bar**. `Panel::new` gave every docked panel
+`Scroll::vertical()`, whose default indicator is a bar painted at rest along the end edge in
+`text.faint`. Fixed on `kasheeda/v0.1.8` (`b5ab837`) by `.overlay()`: the bar takes no room from the
+content and shows only while the pointer is over the panel. The wheel still scrolls.
+
+**The bright blue vertical line in the Layers tree is the layer's colour stripe.**
+`vendor/craft-libs/crates/layers/src/ui/panel/row.rs:309` draws `LayerInfo::color` as a full-height
+stripe on every row (`ColorBar` look), so the rows of one layer stack into one continuous line. The
+colour is `#4f80ff` because that is the document's default highlight colour. Removed on
+`9fa5eb5` (the colour stays in the document and still inks the canvas selection; the active layer's
+corner mark stays).
+
+**The build.** `kasheeda/v0.1.8` = `75c6ae2` (stroke tolerance 0.01, rounded list rows 97c614a, the
+card's inner scroll bar hidden) + `9fa5eb5` (no stripe) + `b5ab837` (no bar down the panel's edge) =
+**b5ab837**.
+- windows-thin **50644018228** (the portable build; ~4h40m on this runner).
+- ui **50644016168** (the window shots from the same sha).
+Runs 50643684010 and 50643681943 were cancelled: they were cut from `75c6ae2`, before the two fixes.
+
+**The Arabic engine, kashida drag.** `kasheeda/kashida-drag-proof` (`799d25e`) continues
+`arabic-kashida-drag`: the handle now sits in the middle of the join instead of at the letter it
+leaves behind, it stays under the hand while the join grows out from under it, and the canvas records
+the joins it rebuilt so a dragged join's handle is drawn where the join now is. A new trial,
+`arabic_word_kashida_drag_shot`, presses a handle on the placed word, pulls it 96 points left over
+eight frames and lets go, asserting that the letters after the join moved and that the panel recorded
+a length, and saving `kashida-before.png` and `kashida-after.png`. **No picture of it exists yet.**
+
+**Size, measured** (`KASHEEDA-TOOL-TRIM.md`): the shipped v0.1.7 exe is 158,640,640 bytes — 100.4 MB
+of machine code, 47.5 MB of read-only data, of which 32.75 MB is embedded files (21.72 MB of
+translations in 31 languages, 3.75 MB of fonts, 3.08 MB of ICC profiles). Removing tools and menu
+rows saves under a megabyte; the download moves by the translations (~6 MB), the ICC profiles
+(2.8 MB), the fonts (1.2 MB).
 
 ## Branches and what is on them
 
