@@ -47,7 +47,15 @@ they drive the interface by). Help also loses Join Our Discord (no command behin
 Website (this repository under the forked program's name) and the second of its two identically
 named GitHub rows.
 
-**Asked for next, after v0.1.8 ships: a visual tool sheet.** Mohammed wants to see every tool
+**Asked for next, after v0.1.8 ships: a visual tool sheet, 30 items only.** Scope fixed by
+Mohammed: the 9 graph tools, the 8 symbol tools, the perspective tools, the slice tools, 3D Box and
+the 3D panel, the CSS Properties, SVG Interactivity and Variables panels, Show Video Rulers, and the
+Flare tool — about 30, not the 110. Each one **working or open in the program**, not its icon; each
+picture numbered with its Arabic and English name; 3 or 4 contact sheets, one per family (graphs,
+symbols, the rest together); and one line per number saying what breaks if it goes. The other 110
+tools are not to be photographed.
+
+**Earlier note (superseded on scope, still right on method): a visual tool sheet.** Mohammed wants to see every tool
 before he decides what goes: «لازم سكرين شوت لكل أداة علشان احدد اشيلها ولا اخليها». Pictures from
 the program itself (not icons or drawings): the whole left tool rail at high resolution with each
 flyout opened and shot, and each of the nine menus open; every tool and every row numbered on the
