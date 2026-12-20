@@ -25,7 +25,7 @@ use craft_behavior::{ColumnKey, Metrics, NavShape, PartKey, PartRef, PointerButt
 use craft_keymap::Mods;
 use craft_theme::variant::Tone;
 use craft_theme::{Rgba, Stateful, TypeRole, over};
-use egui::{CornerRadius, Pos2, Rect, Vec2};
+use egui::{Pos2, Rect, Vec2};
 
 pub(super) const TOGGLE: PartKey = PartKey::new("toggle");
 pub(super) const TEXT_CELL: PartKey = PartKey::new("text-cell");
