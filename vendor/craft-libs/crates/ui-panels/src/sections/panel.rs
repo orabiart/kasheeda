@@ -109,7 +109,10 @@ impl<'a> Panel<'a> {
             .surface(SurfaceKind::Panel)
             .pad(Pad::Regular)
             .sizing(Sizing::Fill)
-            .scroll(Scroll::vertical())
+            // KASHEEDA: the body's overflow shows as a bar in the panel's end padding, under the pointer only. The
+            // default bar is painted at rest along the panel's whole edge in the faint text ink, which Mohammed read
+            // as a dark line down the Properties card. The wheel still scrolls the body.
+            .scroll(Scroll::vertical().overlay())
             .focus(FocusPolicy::PANE);
         Panel {
             common: Common::new(),
