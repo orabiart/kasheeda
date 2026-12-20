@@ -94,6 +94,46 @@ fn the_close_caption_asks_about_unsaved_documents() {
     assert!(!asks_about_unsaved(&app), "nothing unsaved, nothing asked");
 }
 
+/// Facets on a thick stroke, for looking at rather than asserting: a circle stroked 60 wide, whose
+/// edge is one smooth curve, and a calligraphic pen stroke along a curve. Saved when
+/// `KASHEEDA_SHOT_DIR` is set; the name carries the ui workflow's early screenshot filter.
+#[test]
+fn thick_stroke_facets_shot() {
+    use egui_kittest::TestRenderer;
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    let frames = |fixture: &mut Fixture, n: usize| {
+        for _ in 0..n {
+            crate::testing::arabic_frame(&app, fixture);
+        }
+    };
+    frames(&mut fixture, 3);
+    // A circle stroked 60 wide: its edge is a smooth curve, so a straight run on it is the stroke's.
+    app.borrow_mut().run("shape.ellipse", serde_json::json!({"x": 120, "y": 120, "width": 300, "height": 300})).unwrap();
+    app.borrow_mut().run("stroke.set", serde_json::json!({"weight": 60})).unwrap();
+    frames(&mut fixture, 3);
+    // A calligraphic pen stroke, drawn the way the Arabic pen test draws one.
+    app.borrow_mut()
+        .run("path.arabicPen", serde_json::json!({"points": [[560, 760], [640, 500], [800, 580], [940, 380]], "size": 150, "angleStart": 40, "angleEnd": 30, "roundness": 0.12}))
+        .unwrap();
+    app.borrow_mut().run("select.none", serde_json::json!({})).unwrap();
+    frames(&mut fixture, 6);
+    let Some(dir) = std::env::var("KASHEEDA_SHOT_DIR").ok() else { return };
+    let mut paint = fixture.take_paint().expect("paint");
+    let _render = crate::testing::render_lock();
+    let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+    renderer.handle_delta(&mut paint.textures_delta);
+    let img = renderer.render(fixture.ctx(), &paint).expect("render");
+    img.save(format!("{dir}/facets.png")).expect("save");
+    println!("saved facets {}x{}", img.width(), img.height());
+}
+
 /// Types a word in the Arabic Word panel of the whole window, places it, and saves a picture of the window when
 /// `KASHEEDA_SHOT_DIR` is set.
 #[test]

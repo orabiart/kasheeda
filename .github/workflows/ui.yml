@@ -61,6 +61,8 @@ jobs:
           # renderer that hangs on a third picture must not cost the pictures above, which are the
           # ones a delivery waits on.
           KASHEEDA_SHOT_DIR=$PWD/shots timeout 420 cargo test -p vectorcraft-ui-egui arabic_word_card_sides_shot -- --nocapture 2>&1 | tail -30 | tee shot-sides.log
+          # KASHEEDA: a thick stroke's edge and a pen stroke, for the facets report.
+          KASHEEDA_SHOT_DIR=$PWD/shots timeout 420 cargo test -p vectorcraft-ui-egui thick_stroke_facets_shot -- --nocapture 2>&1 | tail -30 | tee shot-facets.log
           # KASHEEDA: the two densities of one scene, from one build and one renderer: the pair a
           # person picks a density from. The test prints the canvas zoom of each, so the two are
           # known to be the same scene at the same zoom rather than assumed to be.
