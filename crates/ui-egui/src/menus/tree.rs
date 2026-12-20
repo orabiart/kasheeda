@@ -835,7 +835,8 @@ fn built_in_tree(english_names: bool, listed: &Listed) -> Vec<(&'static str, Vec
                 // KASHEEDA: no Discord row and no ArtCraft row. Neither is Kasheeda's: the Discord row
                 // has no command behind it at all, and the ArtCraft one opens this repository under the
                 // name of the program Kasheeda was forked from. Mohammed had both taken out (20 Dec).
-                c("Kasheeda on GitHub", "help.appPage"),
+                // One row, one destination: the repository. The releases page is reachable from there
+                // and from About, and two rows with one name were a fault, not a choice (20 Dec).
                 c("Kasheeda on GitHub", "help.github"),
                 Sep,
                 c("Kasheeda Help…", "help.discover"),
