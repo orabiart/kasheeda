@@ -178,7 +178,7 @@ fn probe_word(app: &mut VectorcraftApp, ctx: &egui::Context) {
     let Some(id) = value["id"].as_u64() else { return };
     crate::panels::arabic_word::set_placed(
         ctx,
-        crate::panels::arabic_word::Placed { id, text: word.to_owned(), style: "naskh".to_owned(), size: 220.0, x: 60.0, y: 300.0, kashidas: Vec::new() },
+        crate::panels::arabic_word::Placed { id, text: word.to_owned(), style: "naskh".to_owned(), size: 220.0, x: 60.0, y: 300.0, kashidas: Vec::new(), alternates: Vec::new() },
     );
 }
 
@@ -192,6 +192,7 @@ fn rebuild(app: &mut VectorcraftApp, ctx: &egui::Context, placed: &crate::panels
         "x": placed.x,
         "y": placed.y,
         "kashidas": list.iter().filter(|(_, l)| *l > 0.0).map(|(a, l)| json!({ "after": a, "length": l })).collect::<Vec<_>>(),
+        "alternates": placed.alternates.iter().map(|(at, form)| json!({ "index": at, "form": form.to_string() })).collect::<Vec<_>>(),
     });
     live_run(app, "Kashida", "shape.arabicWord", params, phase);
     // The handles are drawn from the joins the panel recorded, so the one just dragged is recorded

@@ -35,6 +35,9 @@ pub(crate) struct Placed {
     /// The joins this word stretches: the letter each one follows, and its length in the
     /// letterforms' units (about 50 to the em).
     pub kashidas: Vec<(usize, f64)>,
+    /// The letters drawn in a form of their own: the letter's place in the word, and the form
+    /// (n isolated, i initial, m medial, f final).
+    pub alternates: Vec<(usize, char)>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -108,7 +111,7 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
         match app.run("shape.arabicWord", params) {
             Ok(v) => {
                 if let Some(id) = v.get("id").and_then(|x| x.as_u64()) {
-                    form.placed = Some(Placed { id, text: form.text.clone(), style: form.style.clone(), size: form.size, x, y, kashidas });
+                    form.placed = Some(Placed { id, text: form.text.clone(), style: form.style.clone(), size: form.size, x, y, kashidas, alternates: Vec::new() });
                 }
             }
             Err(e) => app.status(e.to_string()),
@@ -138,6 +141,16 @@ pub(crate) fn set_kashidas(ctx: &egui::Context, list: &[(usize, f64)]) {
         return;
     }
     placed.kashidas = list.to_vec();
+    set_pstate(ctx, ID, form);
+}
+
+/// KASHEEDA: record the forms the word's letters are drawn in, so the canvas and the next rebuild
+/// work from the choice the person made rather than the one the letters' neighbours ask for.
+pub(crate) fn set_alternates(ctx: &egui::Context, list: &[(usize, char)]) {
+    let mut form: Form = pstate(ctx, ID);
+    if let Some(placed) = form.placed.as_mut() {
+        placed.alternates = list.to_vec();
+    }
     set_pstate(ctx, ID, form);
 }
 

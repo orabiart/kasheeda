@@ -267,7 +267,7 @@ fn the_pointer_drags_a_kashida_handle() {
         .expect("the word's id");
     crate::panels::arabic_word::set_placed(
         &ctx,
-        crate::panels::arabic_word::Placed { id, text: word.to_owned(), style: "naskh".to_owned(), size: 150.0, x: 40.0, y: 330.0, kashidas: Vec::new() },
+        crate::panels::arabic_word::Placed { id, text: word.to_owned(), style: "naskh".to_owned(), size: 150.0, x: 40.0, y: 330.0, kashidas: Vec::new(), alternates: Vec::new() },
     );
     // 100% before the frames: the word is drawn at the size it is set in, so its letters read in the
     // picture. Before the frame closure, which holds the app.
@@ -945,4 +945,55 @@ fn stroke_panel_window_arabic_word_window_shot() {
     app.borrow_mut().run("ui.stroke.options", serde_json::json!({})).unwrap();
     frames(&mut fixture, 4);
     shot(&mut fixture, "stroke-panel-hidden");
+}
+
+/// KASHEEDA: one letter of a word drawn in another of its forms, in the program's own window. The
+/// word is placed, photographed, rebuilt with one letter in its final form instead of its medial
+/// one, and photographed again: the pair a person decides a calligrapher's choice from.
+#[test]
+fn arabic_word_alternates_shot() {
+    use egui::vec2;
+    let mut app = app_with_a_document();
+    let ctx = crate::testing::ui_context();
+    crate::testing::install(&ctx);
+    app.ui_ctx = Some(ctx.clone());
+    let word = "\u{645}\u{639}\u{644}\u{645}";
+    let placed = app.run("shape.arabicWord", json!({"text": word, "style": "naskh", "size": 150, "x": 40, "y": 330})).unwrap();
+    let id = placed["id"].as_u64().expect("the word's id");
+    let _ = app.run("view.actualSize", json!({}));
+    let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(1200.0, 800.0));
+    let shots = std::env::var("KASHEEDA_SHOT_DIR").ok();
+    let mut renderer = shots.as_ref().map(|_| egui_kittest::wgpu::WgpuTestRenderer::new());
+    let mut step = |app: &mut VectorcraftApp, name: Option<&str>| -> egui::FullOutput {
+        let raw = egui::RawInput { screen_rect: Some(screen), events: Vec::new(), ..Default::default() };
+        let mut out = ctx.run_ui(raw, |ui| app.ui(ui));
+        if let (Some(dir), Some(renderer), Some(name)) = (shots.as_deref(), renderer.as_mut(), name) {
+            use egui_kittest::TestRenderer;
+            renderer.handle_delta(&mut out.textures_delta);
+            let _guard = crate::testing::render_lock();
+            let img = renderer.render(&ctx, &out).expect("render");
+            img.save(format!("{dir}/{name}")).expect("save");
+            println!("saved {name} {}x{}", img.width(), img.height());
+        } else if let Some(renderer) = renderer.as_mut() {
+            use egui_kittest::TestRenderer;
+            renderer.handle_delta(&mut out.textures_delta);
+        }
+        out
+    };
+    let mut frame = step(&mut app, None);
+    frame.textures_delta.clear();
+    step(&mut app, Some("alternates-before.png"));
+    let plain = vectorcraft_engine::inspect::document(&app.session).to_string().len();
+    // The third letter, drawn in the final form its neighbours do not ask for.
+    app.run("shape.arabicWord", json!({"id": id, "text": word, "style": "naskh", "size": 150, "x": 40, "y": 330, "alternates": [{"index": 2, "form": "f"}]})).expect("the alternate");
+    let after = vectorcraft_engine::inspect::document(&app.session).to_string().len();
+    let mut frame = step(&mut app, None);
+    frame.textures_delta.clear();
+    step(&mut app, Some("alternates-after.png"));
+    println!("document json bytes plain {plain} after {after}");
+    assert_ne!(plain, after, "the letter drawn in its final form changes the word");
+    // The engine's own answer, with no window in the way: the two layouts differ.
+    let plain_paths = vectorcraft_brush::qalam::word_outlines("naskh", word);
+    let alt_paths = vectorcraft_brush::qalam::word_outlines_alternates("naskh", word, &[], &[(2, 'f')]);
+    assert_ne!(format!("{plain_paths:?}"), format!("{alt_paths:?}"), "an alternate draws a different letter");
 }

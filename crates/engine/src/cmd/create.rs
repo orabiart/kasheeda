@@ -92,7 +92,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Arabic Word",
             [],
             None,
-            "{text: Arabic word or line, style?: \"naskh\"|\"thuluth\" (default naskh), size?=100 (pt, the height of an alef is about 0.76 of it), x?=0 (left edge), y?=100 (baseline), kashidas?: [{after, length}] (each stretches the join after the letter at index `after`, `length` in the letterforms' units where the em is about 50; a join the two letters do not make is left as it is), id?: number (rebuild that path as this word instead of adding one: its look, its layer and its selection stay, as one undo step)} → {id}: the word joined on one baseline from the Qalam letterforms, as one filled path in the current fill (black when none)",
+            "{text: Arabic word or line, style?: \"naskh\"|\"thuluth\" (default naskh), size?=100 (pt, the height of an alef is about 0.76 of it), x?=0 (left edge), y?=100 (baseline), kashidas?: [{after, length}] (each stretches the join after the letter at index `after`, `length` in the letterforms' units where the em is about 50; a join the two letters do not make is left as it is), alternates?: [{index, form}] (draw the letter at `index` in the form `form` gives it - "n" isolated, "i" initial, "m" medial, "f" final - instead of the one its neighbours ask for: a calligrapher's choice over one letter; a form the letterform data has none of falls back the way the asked form does), id?: number (rebuild that path as this word instead of adding one: its look, its layer and its selection stay, as one undo step)} → {id}: the word joined on one baseline from the Qalam letterforms, as one filled path in the current fill (black when none)",
             has_doc,
             arabic_word
         ),
@@ -671,9 +671,10 @@ fn arabic_word(s: &mut Session, p: &Value) -> Result<Value> {
         return Err(bad("shape.arabicWord", "`size` must be a number above 0 and at most 10000; `x` and `y` must be finite"));
     }
     let kashidas = kashidas_param(p)?;
+    let alternates = alternates_param(p)?;
     let to_page = Affine::new([size / 50.0, 0.0, 0.0, size / 50.0, x, y]);
     let mut all = kurbo::BezPath::new();
-    for mut outline in vectorcraft_brush::qalam::word_outlines_kashidas(style, text, &kashidas) {
+    for mut outline in vectorcraft_brush::qalam::word_outlines_alternates(style, text, &kashidas, &alternates) {
         outline.apply_affine(to_page);
         all.extend(outline.elements().iter().copied());
     }
@@ -714,6 +715,34 @@ fn kashidas_param(p: &Value) -> Result<Vec<vectorcraft_brush::qalam::Kashida>> {
             return Err(bad("shape.arabicWord", "a kashida's `length` must be from 0 to 2000 of the letterforms' units"));
         }
         out.push(vectorcraft_brush::qalam::Kashida { after: after as usize, length });
+    }
+    Ok(out)
+}
+
+/// The `alternates` of `shape.arabicWord`: `[{index, form}]`, where `index` is the letter's place in
+/// the word (counting the letters the letterforms have, with lam-alef one letter) and `form` is the
+/// shape it is drawn in: n isolated, i initial, m medial, f final.
+fn alternates_param(p: &Value) -> Result<Vec<(usize, char)>> {
+    let Some(v) = p.get("alternates").filter(|v| !v.is_null()) else { return Ok(Vec::new()) };
+    let arr = v.as_array().ok_or_else(|| bad("shape.arabicWord", "`alternates` must be an array of {index, form}"))?;
+    let mut out: Vec<(usize, char)> = Vec::with_capacity(arr.len());
+    for item in arr {
+        let index = item.get("index").and_then(Value::as_u64).ok_or_else(|| bad("shape.arabicWord", "each alternate needs an integer `index`"))? as usize;
+        let form = item
+            .get("form")
+            .and_then(Value::as_str)
+            .and_then(|f| {
+                let mut chars = f.chars();
+                match (chars.next(), chars.next()) {
+                    (Some(c), None) if "nimf".contains(c) => Some(c),
+                    _ => None,
+                }
+            })
+            .ok_or_else(|| bad("shape.arabicWord", "each alternate's `form` must be \"n\", \"i\", \"m\" or \"f\""))?;
+        if out.iter().any(|(at, _)| *at == index) {
+            return Err(bad("shape.arabicWord", "two alternates name the same letter"));
+        }
+        out.push((index, form));
     }
     Ok(out)
 }

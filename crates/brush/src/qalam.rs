@@ -223,6 +223,13 @@ pub fn layout_word(style: &str, word: &str) -> Vec<PlacedGlyph> {
 /// join moves along by that kashida's length, so the letters keep their own shapes and only the
 /// connecting stroke between them grows (the outline itself comes from [`word_outlines_kashidas`]).
 pub fn layout_word_kashidas(style: &str, word: &str, kashidas: &[Kashida]) -> Vec<PlacedGlyph> {
+    layout_word_alternates(style, word, kashidas, &[])
+}
+
+/// [`layout_word`], with the letter at each `(index, form)` of `alternates` drawn in that form
+/// (n isolated, i initial, m medial, f final) instead of the one its neighbours ask for: the choice
+/// a calligrapher makes over a word, letter by letter.
+pub fn layout_word_alternates(style: &str, word: &str, kashidas: &[Kashida], alternates: &[(usize, char)]) -> Vec<PlacedGlyph> {
     let toks = tokens(word);
     let mut cur = 0.0_f64;
     let mut out: Vec<PlacedGlyph> = Vec::new();
@@ -236,12 +243,14 @@ pub fn layout_word_kashidas(style: &str, word: &str, kashidas: &[Kashida]) -> Ve
             // between the letter's own left edge (`exit`) and the next letter's right edge (`entry`).
             cur -= kashidas.iter().filter(|k| k.after + 1 == i && k.length > 0.0).map(|k| k.length).sum::<f64>();
         }
-        let key = match (joined_prev, joined_next) {
+        let asked = match (joined_prev, joined_next) {
             (true, true) => 'm',
             (true, false) => 'f',
             (false, true) => 'i',
             (false, false) => 'n',
         };
+        // A letter the caller names a form for is drawn in that form, whatever its neighbours ask.
+        let key = alternates.iter().find(|(at, _)| *at == i).map_or(asked, |(_, form)| *form);
         let fam = if tok == "لا" { tok.clone() } else { tok.chars().next().and_then(family).map(String::from).unwrap_or_default() };
         let Some(glyph) = pick_form(style, &fam, key) else { continue };
         let x = cur - if joined_prev { glyph.entry } else { glyph.width };
@@ -348,7 +357,12 @@ pub fn word_outlines(style: &str, word: &str) -> Vec<BezPath> {
 /// [`Kashida`] gives: a bar along the baseline between the two letters' own join points, as thick as
 /// the stub it continues, so the word reads as one pen stroke rather than two letters with a gap.
 pub fn word_outlines_kashidas(style: &str, word: &str, kashidas: &[Kashida]) -> Vec<BezPath> {
-    let placed = layout_word_kashidas(style, word, kashidas);
+    word_outlines_alternates(style, word, kashidas, &[])
+}
+
+/// [`word_outlines`], with the letters named in `alternates` drawn in the forms it gives them.
+pub fn word_outlines_alternates(style: &str, word: &str, kashidas: &[Kashida], alternates: &[(usize, char)]) -> Vec<BezPath> {
+    let placed = layout_word_alternates(style, word, kashidas, alternates);
     let r = if style == "thuluth" { 3.5 } else { 3.1 };
     let mut out = Vec::new();
     for p in &placed {
