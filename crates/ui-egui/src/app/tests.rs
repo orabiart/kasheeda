@@ -193,7 +193,7 @@ fn tool_sheet_shots() {
     };
     // Something on the canvas, so a tool is shown against art rather than an empty page.
     app.borrow_mut().run("shape.rectangle", json!({"x": 120, "y": 120, "width": 220, "height": 160})).unwrap();
-    app.borrow_mut().run("shape.star", json!({"x": 430, "y": 130, "width": 170, "height": 170})).unwrap();
+    app.borrow_mut().run("shape.star", json!({"cx": 515, "cy": 215, "radius1": 85, "radius2": 40, "points": 5})).unwrap();
     frames(&mut fixture, 4);
     let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
     let mut shoot = |fixture: &mut Fixture, name: &str| {
