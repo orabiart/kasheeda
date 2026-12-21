@@ -256,9 +256,14 @@ fn tool_sheet_shots() {
             How::Symbol => {
                 if !symbols_open {
                     let _ = app.borrow_mut().run("window.panel", json!({"panel": "symbols"}));
+                    // In front of the dock's other tabs, so the set it holds is in the picture.
+                    let _ = app.borrow_mut().run("window.panel.activate", json!({"panel": "symbols"}));
+                    frames(&mut fixture, 6);
                     symbols_open = true;
                 }
-                for (x, y) in [(300.0, 120.0), (365.0, 150.0), (430.0, 115.0), (480.0, 165.0), (340.0, 195.0)] {
+                // The set stands in the canvas's lower left: the tools' options window is centred over
+                // the canvas, and the set has to stay in view beside it.
+                for (x, y) in [(70.0, 300.0), (125.0, 340.0), (175.0, 305.0), (220.0, 355.0), (95.0, 390.0)] {
                     match app.borrow_mut().run("symbol.place", json!({"name": "Sheet Mark", "x": x, "y": y})) {
                         Ok(value) => {
                             if let Some(instance) = value["id"].as_u64() {
