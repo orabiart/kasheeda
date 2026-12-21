@@ -79,7 +79,24 @@ first one carrying the candidates for removal. The way in is a shot trial in
 `crates/ui-egui/src/app/tests.rs` that opens a menu (or a flyout) and renders the window, the same
 way `arabic_word_window_shot` does.
 
-**Where the tool sheet stands (00:59).** The shot trial `tool_sheet_shots` is written
+**The tool sheet is done (08:52).** Run 50735400691 (branch `kasheeda/tool-sheet` at 0d96131) produced
+all twenty-eight pictures — `sheet-01-columnGraph.png` … `sheet-28-flare.png` — and they are in the
+run's `tool-sheet` artifact. They were assembled into three contact sheets (graphs 01-09, symbols
+10-17, the rest 18-28), each cell a crop of the window with the tool armed or the panel open, the
+number, the English name and the Arabic name, and the table of what breaks if each goes was sent with
+them. The pictures show the tools **armed** (rail and status bar) rather than drawing: the graph and
+symbol tools need a pointer drag to make their art, and pointer drags still do not reach the canvas in
+the harness. The perspective, 3D, panel and video-ruler shots do show their real effect. Nothing was
+removed from the code.
+
+**How the sheet finally got through.** Its step now builds only the library tests it needs and runs
+and uploads before the long build starts (`build-sheet.log`, `shot-tool-sheet.log` and the pictures
+in the `tool-sheet` artifact); three runs before that had their runner taken away inside the
+twenty-seven-minute build. The build step also keeps its output in `shots/build-tests.log` and the
+job's last step fails the run again if the build did not pass, so nothing reads green on a build that
+never built. Local builds are not possible here: the sandbox is one core and one gigabyte.
+
+**Where the tool sheet stood (00:59).** The shot trial `tool_sheet_shots` is written
 (`kasheeda/tool-sheet`): twenty-eight items, one window picture each, `sheet-NN-<id>.png`, plus the
 table of number, id, English and Arabic name. Its first two ui runs (50678178230, 50691342409) failed
 at **Build tests** — a compile error in that trial, most likely — and this repository's job logs come
