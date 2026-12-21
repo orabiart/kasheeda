@@ -260,12 +260,14 @@ fn the_pointer_drags_a_kashida_handle() {
     crate::testing::install(&ctx);
     app.ui_ctx = Some(ctx.clone());
     let word = "\u{645}\u{639}\u{644}\u{645}";
-    let id = app.run("shape.arabicWord", json!({"text": word, "style": "naskh", "size": 120, "x": 60, "y": 160})).unwrap()["id"]
+    // At a size and a zoom a person reads: the letters have to be legible in the picture, and a join
+    // that stretched has to look like a longer line rather than a wider box.
+    let id = app.run("shape.arabicWord", json!({"text": word, "style": "naskh", "size": 220, "x": 60, "y": 300})).unwrap()["id"]
         .as_u64()
         .expect("the word's id");
     crate::panels::arabic_word::set_placed(
         &ctx,
-        crate::panels::arabic_word::Placed { id, text: word.to_owned(), style: "naskh".to_owned(), size: 120.0, x: 60.0, y: 160.0, kashidas: Vec::new() },
+        crate::panels::arabic_word::Placed { id, text: word.to_owned(), style: "naskh".to_owned(), size: 220.0, x: 60.0, y: 300.0, kashidas: Vec::new() },
     );
     let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(1200.0, 800.0));
     // The picture's renderer takes every frame's textures as they come, so the last frame is drawn
@@ -294,6 +296,8 @@ fn the_pointer_drags_a_kashida_handle() {
         img.save(format!("{dir}/{name}")).expect("save");
         println!("saved {name} {}x{}", img.width(), img.height());
     };
+    // 100%: the word is drawn at the size it is set in, so its letters read in the picture.
+    let _ = app.run("view.actualSize", json!({}));
     frame(Vec::new());
     let before_paint = frame(Vec::new());
     shoot(&before_paint, "kashida-pointer-before.png");
@@ -319,6 +323,8 @@ fn the_pointer_drags_a_kashida_handle() {
     let after_paint = frame(vec![button(false, away)]);
     let placed = crate::panels::arabic_word::placed(&ctx).expect("the placed word");
     println!("kashidas after the drag: {:?}", placed.kashidas);
+    // Where the handles sit after the drag: the one that was pulled is the join the picture marks.
+    println!("handles after the drag: {:?}", crate::kasheeda_kashida::handles(&ctx));
     // The picture is taken before the assertion: a drag that did not stretch a join is a picture worth
     // having too, and the numbers above say which it is.
     shoot(&after_paint, "kashida-pointer-after.png");
