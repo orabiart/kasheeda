@@ -101,7 +101,7 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
             use std::sync::atomic::{AtomicBool, Ordering};
             static SAID: AtomicBool = AtomicBool::new(false);
             if !SAID.swap(true, Ordering::Relaxed) {
-                let screen = ui.ctx().screen_rect();
+                let screen = ui.ctx().input(|i| i.screen_rect);
                 let line = format!(
                     "KASHIDA-PROBE handle={after} x={:.1} y={:.1} inner_w={:.1} inner_h={:.1}",
                     at.x,

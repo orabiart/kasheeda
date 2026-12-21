@@ -269,6 +269,9 @@ fn the_pointer_drags_a_kashida_handle() {
         &ctx,
         crate::panels::arabic_word::Placed { id, text: word.to_owned(), style: "naskh".to_owned(), size: 220.0, x: 60.0, y: 300.0, kashidas: Vec::new() },
     );
+    // 100% before the frames: the word is drawn at the size it is set in, so its letters read in the
+    // picture. Before the frame closure, which holds the app.
+    let _ = app.run("view.actualSize", json!({}));
     let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(1200.0, 800.0));
     // The picture's renderer takes every frame's textures as they come, so the last frame is drawn
     // with the fonts and images the frames before it made. Without a picture the deltas are dropped.
@@ -296,8 +299,6 @@ fn the_pointer_drags_a_kashida_handle() {
         img.save(format!("{dir}/{name}")).expect("save");
         println!("saved {name} {}x{}", img.width(), img.height());
     };
-    // 100%: the word is drawn at the size it is set in, so its letters read in the picture.
-    let _ = app.run("view.actualSize", json!({}));
     frame(Vec::new());
     let before_paint = frame(Vec::new());
     shoot(&before_paint, "kashida-pointer-before.png");
