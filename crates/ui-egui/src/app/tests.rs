@@ -958,9 +958,11 @@ fn arabic_word_alternates_shot() {
     crate::testing::install(&ctx);
     app.ui_ctx = Some(ctx.clone());
     let word = "\u{645}\u{639}\u{644}\u{645}";
-    let placed = app.run("shape.arabicWord", json!({"text": word, "style": "naskh", "size": 150, "x": 5, "y": 330})).unwrap();
+    let placed = app.run("shape.arabicWord", json!({"text": word, "style": "naskh", "size": 130, "x": 50, "y": 330})).unwrap();
     let id = placed["id"].as_u64().expect("the word's id");
     let _ = app.run("view.actualSize", json!({}));
+    // No selection: the floating Properties card would otherwise sit over the word.
+    let _ = app.run("select.set", json!({"ids": []}));
     let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(1200.0, 800.0));
     let shots = std::env::var("KASHEEDA_SHOT_DIR").ok();
     let mut renderer = shots.as_ref().map(|_| egui_kittest::wgpu::WgpuTestRenderer::new());
@@ -985,8 +987,9 @@ fn arabic_word_alternates_shot() {
     step(&mut app, Some("alternates-before.png"));
     let plain = vectorcraft_engine::inspect::document(&app.session).to_string().len();
     // The third letter, drawn in the final form its neighbours do not ask for.
-    app.run("shape.arabicWord", json!({"id": id, "text": word, "style": "naskh", "size": 150, "x": 5, "y": 330, "alternates": [{"index": 2, "form": "f"}]})).expect("the alternate");
+    app.run("shape.arabicWord", json!({"id": id, "text": word, "style": "naskh", "size": 130, "x": 50, "y": 330, "alternates": [{"index": 2, "form": "f"}]})).expect("the alternate");
     let after = vectorcraft_engine::inspect::document(&app.session).to_string().len();
+    let _ = app.run("select.set", json!({"ids": []}));
     let mut frame = step(&mut app, None);
     frame.textures_delta.clear();
     step(&mut app, Some("alternates-after.png"));
