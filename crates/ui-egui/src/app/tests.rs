@@ -271,11 +271,11 @@ fn the_pointer_drags_a_kashida_handle() {
     // The picture's renderer takes every frame's textures as they come, so the last frame is drawn
     // with the fonts and images the frames before it made. Without a picture the deltas are dropped.
     let shots = std::env::var("KASHEEDA_SHOT_DIR").ok();
-    let mut renderer = shots.as_ref().map(|_| egui_kittest::wgpu::WgpuTestRenderer::new());
+    let renderer = std::cell::RefCell::new(shots.as_ref().map(|_| egui_kittest::wgpu::WgpuTestRenderer::new()));
     let mut frame = |events: Vec<Event>| {
         let raw = egui::RawInput { screen_rect: Some(screen), events, ..Default::default() };
         let mut out = ctx.run_ui(raw, |ui| app.ui(ui));
-        match renderer.as_mut() {
+        match renderer.borrow_mut().as_mut() {
             Some(renderer) => {
                 use egui_kittest::TestRenderer;
                 renderer.handle_delta(&mut out.textures_delta);
@@ -284,8 +284,19 @@ fn the_pointer_drags_a_kashida_handle() {
         }
         out
     };
+    // The word as it stands in this frame, for the trial's before and after pictures.
+    let shoot = |paint: &egui::FullOutput, name: &str| {
+        let mut held = renderer.borrow_mut();
+        let (Some(dir), Some(renderer)) = (shots.as_deref(), held.as_mut()) else { return };
+        use egui_kittest::TestRenderer;
+        let _render = crate::testing::render_lock();
+        let img = renderer.render(&ctx, paint).expect("render");
+        img.save(format!("{dir}/{name}")).expect("save");
+        println!("saved {name} {}x{}", img.width(), img.height());
+    };
     frame(Vec::new());
-    frame(Vec::new());
+    let before_paint = frame(Vec::new());
+    shoot(&before_paint, "kashida-pointer-before.png");
     let handles = crate::kasheeda_kashida::handles(&ctx);
     assert!(!handles.is_empty(), "the word has a join the pen can stretch");
     let at = handles[0].1;
@@ -300,18 +311,17 @@ fn the_pointer_drags_a_kashida_handle() {
     }
     frame(vec![button(false, at - vec2(48.0, 0.0))]);
     frame(Vec::new());
+    // A click on the empty canvas puts away the menu the release left and takes the selection off, so
+    // the picture holds the word and its stretched join alone.
+    let away = egui::pos2(980.0, 700.0);
+    frame(vec![Event::PointerMoved(away)]);
+    frame(vec![button(true, away)]);
+    let after_paint = frame(vec![button(false, away)]);
     let placed = crate::panels::arabic_word::placed(&ctx).expect("the placed word");
     println!("kashidas after the drag: {:?}", placed.kashidas);
     // The picture is taken before the assertion: a drag that did not stretch a join is a picture worth
     // having too, and the numbers above say which it is.
-    let paint = frame(Vec::new());
-    if let (Some(dir), Some(renderer)) = (&shots, renderer.as_mut()) {
-        use egui_kittest::TestRenderer;
-        let _render = crate::testing::render_lock();
-        let img = renderer.render(&ctx, &paint).expect("render");
-        img.save(format!("{dir}/kashida-pointer-drag.png")).expect("save");
-        println!("saved kashida-pointer-drag.png {}x{}", img.width(), img.height());
-    }
+    shoot(&after_paint, "kashida-pointer-after.png");
     assert!(placed.kashidas.iter().any(|(_, l)| *l > 1.0), "the pointer stretched a join: {:?}", placed.kashidas);
 }
 
