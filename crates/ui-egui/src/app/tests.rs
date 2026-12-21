@@ -198,7 +198,7 @@ fn tool_sheet_shots() {
         }
     };
     // Something on the canvas, so a tool is shown against art rather than an empty page.
-    app.borrow_mut().run("shape.rectangle", json!({"x": 120, "y": 120, "width": 220, "height": 160})).unwrap();
+    let rect = app.borrow_mut().run("shape.rectangle", json!({"x": 120, "y": 120, "width": 220, "height": 160})).ok().and_then(|value| value["id"].as_u64());
     let star = app.borrow_mut().run("shape.star", json!({"cx": 515, "cy": 215, "radius1": 85, "radius2": 40, "points": 5})).ok().and_then(|value| value["id"].as_u64());
     // The symbol the eight symbol cells are shown against: the star becomes a symbol, and each of
     // those cells places instances of it, so the picture holds a set for the tool to work on.
@@ -206,6 +206,10 @@ fn tool_sheet_shots() {
         if let Err(why) = app.borrow_mut().run("symbol.new", json!({"name": "Sheet Mark", "ids": [star]})) {
             println!("no symbol for the sheet: {why}");
         }
+    }
+    // One variable, so the Variables panel is shown with a row in it rather than empty.
+    if let Err(why) = app.borrow_mut().run("variable.define", json!({"name": "Title", "kind": "text"})) {
+        println!("no variable for the sheet: {why}");
     }
     frames(&mut fixture, 4);
     let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
@@ -222,6 +226,7 @@ fn tool_sheet_shots() {
     let mut made: Vec<u64> = Vec::new();
     let mut symbols_open = false;
     let mut told_about_symbols = false;
+    let mut rulers_on = false;
     for (i, (id, how)) in ITEMS.iter().enumerate() {
         if !made.is_empty() {
             let ids = std::mem::take(&mut made);
@@ -232,6 +237,18 @@ fn tool_sheet_shots() {
             symbols_open = false;
             // The last symbol cell's options window goes with it.
             fixture.key(egui::Key::Escape, egui::Modifiers::NONE);
+        }
+        // Show Video Rulers is a view switch, not a tool: the cell after it is shot without them.
+        if rulers_on && *id != "view.videoRulers" {
+            let _ = app.borrow_mut().run("view.videoRulers", json!({}));
+            rulers_on = false;
+        }
+        // A panel shows its rows for a selection, so the panel cells are shot on the rectangle
+        // selected: the CSS a person would lose, not an empty panel asking for a selection.
+        if matches!(*how, How::Panel) {
+            if let Some(rect) = rect {
+                let _ = app.borrow_mut().run("select.set", json!({"ids": [rect]}));
+            }
         }
         // The art this cell's tool works on: a graph of the cell's own type for a graph tool, a set
         // of symbol instances for a symbol tool, and the plain art for every other cell.
@@ -303,6 +320,9 @@ fn tool_sheet_shots() {
         }
         if matches!(how, How::Panel) {
             opened = Some(*id);
+        }
+        if *id == "view.videoRulers" && ran {
+            rulers_on = true;
         }
         // The tool's own options window. The eight symbol tools differ in nothing else before a
         // drag, so each of their cells shows the window with its tool named in the Tool row.
