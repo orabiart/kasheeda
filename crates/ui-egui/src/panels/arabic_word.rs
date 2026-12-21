@@ -261,6 +261,10 @@ pub(crate) fn set_alternates(ctx: &egui::Context, list: &[(usize, char)]) {
 /// one word to be dragged with a real mouse.
 pub(crate) fn set_placed(ctx: &egui::Context, word: Placed) {
     let mut form: Form = pstate(ctx, ID);
+    // The panel shows the word it placed: the field, the pen and the size are the ones that made it.
+    form.text = word.text.clone();
+    form.style = word.style.clone();
+    form.size = word.size;
     form.placed = Some(word);
     set_pstate(ctx, ID, form);
 }

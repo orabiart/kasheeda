@@ -140,13 +140,14 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
     for (at, form) in &placed.alternates {
         let Some(p) = laid.get(*at) else { continue };
         let mid = p.x + p.glyph.width * 0.5;
-        let doc = vectorcraft_geom::Point::new(placed.x + mid * scale, placed.y - (p.glyph.top + 6.0) * scale);
+        // Above the letter: the glyph's own `top` is the height of its ink, measured upwards.
+        let doc = vectorcraft_geom::Point::new(placed.x + mid * scale, placed.y + (p.glyph.top - 6.0) * scale);
         let mark = screen_point(view, doc);
         if !canvas.contains(mark) {
             continue;
         }
-        painter.circle_filled(mark, BADGE, ink);
-        painter.text(mark, egui::Align2::CENTER_CENTER, &form.to_string(), egui::FontId::proportional(10.0), edge);
+        painter.circle_filled(mark, BADGE, ui.visuals().selection.bg_fill);
+        painter.text(mark, egui::Align2::CENTER_CENTER, &form.to_ascii_uppercase().to_string(), egui::FontId::proportional(10.0), egui::Color32::WHITE);
     }
     if probing {
         let (inner_w, inner_h) = ui.ctx().input(|i| i.raw.screen_rect).map(|r| (r.width(), r.height())).unwrap_or((1.0, 1.0));

@@ -1124,6 +1124,9 @@ pub(crate) fn floating_size(panel: &str) -> egui::Vec2 {
         // Tall enough to show every control above its Advanced section, and that section's heading.
         "imageTrace" => egui::vec2(260.0, 420.0),
         crate::addons::packaging::preview::ID => egui::vec2(520.0, 440.0),
+        // Tall enough to show the letters of the word it placed and the forms they can take, last in
+        // it, so the control is in sight instead of behind a scroll.
+        crate::panels::arabic_word::ID => egui::vec2(260.0, 470.0),
         _ => egui::vec2(260.0, 360.0),
     }
 }

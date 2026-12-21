@@ -1022,12 +1022,12 @@ fn arabic_word_alternates_panel_shot() {
     app.ui_ctx = Some(ctx.clone());
     let word = "\u{645}\u{639}\u{644}\u{645}";
     app.run("window.panel", json!({"panel": "arabicWord"})).expect("the Arabic Word panel");
-    let placed = app.run("shape.arabicWord", json!({"text": word, "style": "naskh", "size": 130, "x": 50, "y": 330})).expect("the word");
+    let placed = app.run("shape.arabicWord", json!({"text": word, "style": "naskh", "size": 100, "x": 215, "y": 230})).expect("the word");
     let id = placed["id"].as_u64().expect("the word's id");
     // The panel knows the word it placed, which is what puts the letters on it.
     crate::panels::arabic_word::set_placed(
         &ctx,
-        crate::panels::arabic_word::Placed { id, text: word.to_owned(), style: "naskh".to_owned(), size: 130.0, x: 50.0, y: 330.0, kashidas: Vec::new(), alternates: Vec::new() },
+        crate::panels::arabic_word::Placed { id, text: word.to_owned(), style: "naskh".to_owned(), size: 100.0, x: 215.0, y: 230.0, kashidas: Vec::new(), alternates: Vec::new() },
     );
     let _ = app.run("view.actualSize", json!({}));
     let _ = app.run("select.set", json!({"ids": []}));
