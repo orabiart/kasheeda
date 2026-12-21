@@ -268,9 +268,21 @@ fn the_pointer_drags_a_kashida_handle() {
         crate::panels::arabic_word::Placed { id, text: word.to_owned(), style: "naskh".to_owned(), size: 120.0, x: 60.0, y: 160.0, kashidas: Vec::new() },
     );
     let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(1200.0, 800.0));
+    // The picture's renderer takes every frame's textures as they come, so the last frame is drawn
+    // with the fonts and images the frames before it made. Without a picture the deltas are dropped.
+    let shots = std::env::var("KASHEEDA_SHOT_DIR").ok();
+    let mut renderer = shots.as_ref().map(|_| egui_kittest::wgpu::WgpuTestRenderer::new());
     let mut frame = |events: Vec<Event>| {
         let raw = egui::RawInput { screen_rect: Some(screen), events, ..Default::default() };
-        ctx.run_ui(raw, |ui| app.ui(ui))
+        let mut out = ctx.run_ui(raw, |ui| app.ui(ui));
+        match renderer.as_mut() {
+            Some(renderer) => {
+                use egui_kittest::TestRenderer;
+                renderer.handle_delta(&mut out.textures_delta);
+            }
+            None => out.textures_delta.clear(),
+        }
+        out
     };
     frame(Vec::new());
     frame(Vec::new());
@@ -292,12 +304,10 @@ fn the_pointer_drags_a_kashida_handle() {
     println!("kashidas after the drag: {:?}", placed.kashidas);
     // The picture is taken before the assertion: a drag that did not stretch a join is a picture worth
     // having too, and the numbers above say which it is.
-    let mut paint = frame(Vec::new());
-    if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+    let paint = frame(Vec::new());
+    if let (Some(dir), Some(renderer)) = (&shots, renderer.as_mut()) {
         use egui_kittest::TestRenderer;
         let _render = crate::testing::render_lock();
-        let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
-        renderer.handle_delta(&mut paint.textures_delta);
         let img = renderer.render(&ctx, &paint).expect("render");
         img.save(format!("{dir}/kashida-pointer-drag.png")).expect("save");
         println!("saved kashida-pointer-drag.png {}x{}", img.width(), img.height());
