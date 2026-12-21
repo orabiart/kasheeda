@@ -49,6 +49,19 @@ middle of their joins, and History shows the stretch as one "Kashida" step. That
 by `drag_handle`, the same rebuild the pointer drives; **the pointer path itself is still not
 exercised by a test**, and every report of this feature must say so.
 
+**The Arabic engine, letter alternates.** `kasheeda/letter-alternates` (740facf, on top of the
+pointer-drag proof) gives `shape.arabicWord` an `alternates: [{index, form}]` list, form one of n
+isolated, i initial, m medial, f final: the letter at that index is drawn in that form instead of the
+one its neighbours ask for, in place, in one undo step. The neighbours shape to it, because that is
+what joining means: ask the third letter of m-ayn-lam-m to be final and the ayn before it becomes
+final and the mim after it becomes isolated, forms `i m m f` to `i f f n` in the trial's own log.
+Proven in the program: ui run 50900166307 at 740facf, step "The letter alternates", log
+"document json bytes plain 1369 after 1381", "test app::tests::arabic_word_alternates_shot ... ok";
+the pair `alternates-before.png` / `alternates-after.png` shows the same word in the same crop, the
+lam's medial join gone and its final bowl drawn. What is missing: no panel control to pick a letter
+and its form (the panel-side `set_alternates` exists and nothing calls it), and no badge on a letter
+that carries an alternate.
+
 **Languages: Arabic and English only** (`kasheeda/trim-languages`, `d0c6aa0` + one Help commit).
 Mohammed approved dropping the other 29 catalogs on 20 Dec: 20.8 MB of the program's read-only
 data, about 6 MB of the download. `EMBEDDED` in `crates/ui-egui/src/i18n.rs` now carries Arabic
@@ -206,9 +219,10 @@ rows saves under a megabyte; the download moves by the translations (~6 MB), the
    pasteboard with one flat colour from the theme; a gradient needs the framework's pasteboard paint
    to take a gradient instead of a colour. About half a day including a verification build, on its
    own branch, with some risk to the canvas screenshot tests.
-6. **The Arabic engine.** Built: kashida geometry and the drag handles (above). Not built: in-place
-   letter alternates (pick an alternate for one letter, badge it), the pen profile card with a live
-   sample, the tashkeel panel, and Arabic spacing work.
+6. **The Arabic engine.** Built: kashida geometry and the drag handles (above), and in-place letter
+   alternates in the engine (below this list). Not built: a panel control to choose an alternate, a badge on an
+   alternate letter, the pen profile card with a live sample, the tashkeel panel, and Arabic spacing
+   work.
 7. **Known kashida-drag limits** (honest list): only the word the panel placed last is editable; the
    handles use the placement the panel recorded, so they drift if the word is moved afterwards; a
    stretched join has no badge or marker.
@@ -236,4 +250,9 @@ Shots land on the `shots` branch; `COMMIT` there names the sha they were taken f
    pictures of the whole window, the Layers card and the Properties card, and put them beside
    Mohammed's reference screenshot.
 4. Find the blue line in the Layers tree.
-5. Then the Arabic engine's next slice: in-place letter alternates.
+5. The Arabic engine's next slice: a panel control for letter alternates. The engine half is done
+   (`kasheeda/letter-alternates`, `740facf`, run 50900166307): `shape.arabicWord` takes
+   `alternates: [{index, form}]` with form n isolated / i initial / m medial / f final, the letter is
+   drawn in that form, and the letters around it shape to it, so a letter asked to be final makes the
+   one before it final and the one after it isolated. One undo step. What is missing is the panel:
+   pick a letter, pick its form, see it, and a badge on the letter that carries one.
