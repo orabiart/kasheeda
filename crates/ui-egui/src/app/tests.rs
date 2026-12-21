@@ -1008,3 +1008,64 @@ fn arabic_word_alternates_shot() {
     let alt_paths = vectorcraft_brush::qalam::word_outlines_alternates("naskh", word, &[], &[(2, 'f')]);
     assert_ne!(format!("{plain_paths:?}"), format!("{alt_paths:?}"), "an alternate draws a different letter");
 }
+
+
+/// The panel control: the word placed from the panel shows its letters, a letter carries a badge when
+/// it is drawn in a form of its own, and choosing that form rebuilds the word in place while the
+/// letters around it take the forms its change leaves them in.
+#[test]
+fn arabic_word_alternates_panel_shot() {
+    use egui::vec2;
+    let mut app = app_with_a_document();
+    let ctx = crate::testing::ui_context();
+    crate::testing::install(&ctx);
+    app.ui_ctx = Some(ctx.clone());
+    let word = "\u{645}\u{639}\u{644}\u{645}";
+    app.run("window.panel", json!({"panel": "arabicWord"})).expect("the Arabic Word panel");
+    let placed = app.run("shape.arabicWord", json!({"text": word, "style": "naskh", "size": 130, "x": 50, "y": 330})).expect("the word");
+    let id = placed["id"].as_u64().expect("the word's id");
+    // The panel knows the word it placed, which is what puts the letters on it.
+    crate::panels::arabic_word::set_placed(
+        &ctx,
+        crate::panels::arabic_word::Placed { id, text: word.to_owned(), style: "naskh".to_owned(), size: 130.0, x: 50.0, y: 330.0, kashidas: Vec::new(), alternates: Vec::new() },
+    );
+    let _ = app.run("view.actualSize", json!({}));
+    let _ = app.run("select.set", json!({"ids": []}));
+    let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(1200.0, 800.0));
+    let shots = std::env::var("KASHEEDA_SHOT_DIR").ok();
+    let mut renderer = shots.as_ref().map(|_| egui_kittest::wgpu::WgpuTestRenderer::new());
+    let mut step = |app: &mut VectorcraftApp, name: Option<&str>| -> egui::FullOutput {
+        let raw = egui::RawInput { screen_rect: Some(screen), events: Vec::new(), ..Default::default() };
+        let mut out = ctx.run_ui(raw, |ui| app.ui(ui));
+        if let (Some(dir), Some(renderer), Some(name)) = (shots.as_deref(), renderer.as_mut(), name) {
+            use egui_kittest::TestRenderer;
+            renderer.handle_delta(&mut out.textures_delta);
+            let _guard = crate::testing::render_lock();
+            let img = renderer.render(&ctx, &out).expect("render");
+            img.save(format!("{dir}/{name}")).expect("save");
+            println!("saved {name} {}x{}", img.width(), img.height());
+        } else if let Some(renderer) = renderer.as_mut() {
+            use egui_kittest::TestRenderer;
+            renderer.handle_delta(&mut out.textures_delta);
+        }
+        out
+    };
+    let mut frame = step(&mut app, None);
+    frame.textures_delta.clear();
+    step(&mut app, Some("alternates-panel-before.png"));
+    let before = vectorcraft_engine::inspect::document(&app.session).to_string().len();
+    // The panel's own control: the third letter, drawn in its final form.
+    crate::panels::arabic_word::set_alternate(&mut app, &ctx, 2, "f");
+    let after = vectorcraft_engine::inspect::document(&app.session).to_string().len();
+    let mut frame = step(&mut app, None);
+    frame.textures_delta.clear();
+    step(&mut app, Some("alternates-panel-after.png"));
+    println!("panel document json bytes {before} -> {after}");
+    assert_ne!(before, after, "the letter drawn in its final form changes the word");
+    let recorded = crate::panels::arabic_word::placed(&ctx).expect("the placed word");
+    assert_eq!(recorded.alternates, vec![(2usize, 'f')], "the panel records the form it chose, for the badge and the next rebuild");
+    // The badge the panel puts on that letter: its chip is named for the letter and the mark.
+    let letters = vectorcraft_brush::qalam::word_letters(word);
+    println!("the word's letters {letters:?}");
+    assert_eq!(letters.len(), 4, "the word is four letters, so letter 3 is the lam");
+}

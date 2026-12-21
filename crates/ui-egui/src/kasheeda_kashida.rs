@@ -8,13 +8,15 @@
 use craft::behavior::CanvasView;
 use egui::{Id, Rect, Sense, Stroke, Ui, vec2};
 use serde_json::json;
-use vectorcraft_brush::qalam::{Kashida, layout_word_kashidas};
+use vectorcraft_brush::qalam::{Kashida, layout_word_alternates};
 
 use crate::VectorcraftApp;
 use crate::panels::{Live, live_run};
 
 /// The handle's side, in screen points.
 const HANDLE: f32 = 11.0;
+/// The badge's radius, in screen points: the mark on a letter drawn in a form of its own.
+const BADGE: f32 = 7.0;
 /// The longest one join stretches, in the letterforms' units (about 50 to the em).
 const MAX_LEN: f64 = 60.0;
 
@@ -47,7 +49,9 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
         return;
     }
     let scale = placed.size / 50.0;
-    let laid = layout_word_kashidas(&placed.style, &placed.text, &kashidas(&placed.kashidas));
+    // The word as the document now draws it: the joins it stretches and the letters drawn in a form
+    // of their own, so the handles sit on the joins that are there.
+    let laid = layout_word_alternates(&placed.style, &placed.text, &kashidas(&placed.kashidas), &placed.alternates);
     if laid.len() < 2 {
         return;
     }
@@ -130,6 +134,19 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
         let hot = resp.hovered() || resp.dragged();
         painter.circle_filled(at, if hot { HANDLE * 0.62 } else { HANDLE * 0.5 }, if hot { ink } else { edge });
         painter.circle_stroke(at, if hot { HANDLE * 0.62 } else { HANDLE * 0.5 }, Stroke::new(1.5, ink));
+    }
+    // KASHEEDA: the badge on a letter drawn in a form of its own, so the alternate is visible in the
+    // document and not only in the panel: a disc above the letter, carrying the form's letter.
+    for (at, form) in &placed.alternates {
+        let Some(p) = laid.get(*at) else { continue };
+        let mid = p.x + p.glyph.width * 0.5;
+        let doc = vectorcraft_geom::Point::new(placed.x + mid * scale, placed.y - (p.glyph.top + 6.0) * scale);
+        let mark = screen_point(view, doc);
+        if !canvas.contains(mark) {
+            continue;
+        }
+        painter.circle_filled(mark, BADGE, ink);
+        painter.text(mark, egui::Align2::CENTER_CENTER, &form.to_string(), egui::FontId::proportional(10.0), edge);
     }
     if probing {
         let (inner_w, inner_h) = ui.ctx().input(|i| i.raw.screen_rect).map(|r| (r.width(), r.height())).unwrap_or((1.0, 1.0));

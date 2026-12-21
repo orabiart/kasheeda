@@ -48,14 +48,14 @@ jobs:
           set -o pipefail
           cargo test -p vectorcraft-ui-egui --lib i18n::tests::the_arabic_catalog_loads_every_row -- --nocapture 2>&1 | tail -40
       # KASHEEDA: the letter alternates, on their own and early: one word, one letter drawn in a form
-      # of its own, a picture of each.
+      # of its own, a picture of each, and the panel control that chooses it with the badge it shows.
       - name: The letter alternates
         continue-on-error: true
         shell: bash
         run: |
           set -o pipefail
           mkdir -p shots
-          KASHEEDA_SHOT_DIR=$PWD/shots timeout 600 cargo test -p vectorcraft-ui-egui --lib arabic_word_alternates_shot -- --nocapture 2>&1 | tail -40 | tee shots/shot-alternates.log
+          KASHEEDA_SHOT_DIR=$PWD/shots timeout 900 cargo test -p vectorcraft-ui-egui --lib arabic_word_alternates -- --nocapture 2>&1 | tail -60 | tee shots/shot-alternates.log
       # A shot of the real window (rail, icons and all) on its own, before the suite: the suite runs
       # for tens of minutes and a runner that is taken away mid-run leaves no picture behind. This
       # step is a picture, not a verdict: the suite below is what decides the build.

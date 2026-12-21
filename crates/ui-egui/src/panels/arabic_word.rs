@@ -51,11 +51,15 @@ struct Form {
     stretch: f64,
     /// The word the last Place Word made, kept for the canvas handles.
     placed: Option<Placed>,
+    /// The letter being drawn another way: 1 for the first letter of the word, 0 for none.
+    letter: f64,
+    /// The form that letter takes: "auto" as its neighbours shape it, else n, i, m or f.
+    form: String,
 }
 
 impl Default for Form {
     fn default() -> Self {
-        Self { text: String::new(), style: "naskh".to_owned(), size: 120.0, join: 0.0, stretch: 0.0, placed: None }
+        Self { text: String::new(), style: "naskh".to_owned(), size: 120.0, join: 0.0, stretch: 0.0, placed: None, letter: 0.0, form: "auto".to_owned() }
     }
 }
 
@@ -112,17 +116,115 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
             Ok(v) => {
                 if let Some(id) = v.get("id").and_then(|x| x.as_u64()) {
                     form.placed = Some(Placed { id, text: form.text.clone(), style: form.style.clone(), size: form.size, x, y, kashidas, alternates: Vec::new() });
+                    form.letter = 0.0;
+                    form.form = "auto".to_owned();
                 }
             }
             Err(e) => app.status(e.to_string()),
+        }
+    }
+    // The letters of the word last placed: pick one and draw it in a form of its own. A letter that
+    // can be drawn another way carries a badge on its own, and one drawn in a form its neighbours did
+    // not ask for keeps a stronger one, so the control is found without being looked for.
+    let mut rebuild_now: Option<Placed> = None;
+    if let Some(placed) = form.placed.clone() {
+        let letters = vectorcraft_brush::qalam::word_letters(&placed.text);
+        if !letters.is_empty() {
+            Text::new(tl!("Letters")).show(ui);
+            let mut picked: Option<usize> = None;
+            ui.horizontal_wrapped(|ui| {
+                // The word reads right to left, so the first letter is drawn at the right.
+                for i in (0..letters.len()).rev() {
+                    let letter = &letters[i];
+                    let carries = placed.alternates.iter().find(|(at, _)| *at == i).map(|(_, f)| *f);
+                    let mut label = letter.clone();
+                    if carries.is_some() {
+                        label.push('\u{2022}');
+                    }
+                    let selected = form.letter.round().max(0.0) as usize == i + 1;
+                    let button = Button::new(label).variant(if selected { Variant::PRIMARY } else { Variant::SECONDARY });
+                    if button.show(ui).clicked() {
+                        picked = Some(i);
+                    }
+                }
+            });
+            if let Some(i) = picked {
+                form.letter = (i + 1) as f64;
+                form.form = placed.alternates.iter().find(|(at, _)| *at == i).map(|(_, f)| f.to_string()).unwrap_or_else(|| "auto".to_owned());
+            }
+            let forms = [
+                Entry::new("auto".to_owned(), tl!("As drawn")),
+                Entry::new("n".to_owned(), tl!("Isolated")),
+                Entry::new("i".to_owned(), tl!("Initial")),
+                Entry::new("m".to_owned(), tl!("Medial")),
+                Entry::new("f".to_owned(), tl!("Final")),
+            ];
+            let pick = Select::new(tl!("Letter form"), Bind::given(Mixed::Same(form.form.clone())), &forms).show(ui);
+            if let Some(choice) = pick.events.committed() {
+                form.form = choice.clone();
+                let at = form.letter.round().max(0.0) as usize;
+                if at >= 1 {
+                    let mut next = placed.clone();
+                    next.alternates = alternate_list(&placed, at - 1, &form.form);
+                    rebuild_now = Some(next);
+                }
+            }
         }
     }
     if !has_text {
         Text::new(tl!("Type a word, choose a pen, then Place Word.")).shade(Shade::Muted).show(ui);
     }
 
+    if let Some(next) = rebuild_now {
+        form.placed = Some(next.clone());
+        rebuild(app, &next);
+    }
+
     if form != before {
         set_pstate(&ctx, ID, form);
+    }
+}
+
+/// The letter forms the word carries once letter `at` (0-based) is drawn in `form`, "auto" leaving it
+/// to its neighbours: the list the engine takes, with the letter's old form replaced.
+fn alternate_list(placed: &Placed, at: usize, form: &str) -> Vec<(usize, char)> {
+    let mut list = placed.alternates.clone();
+    list.retain(|(i, _)| *i != at);
+    if let Some(f) = form.chars().next().filter(|_| form != "auto") {
+        list.push((at, f));
+        list.sort();
+    }
+    list
+}
+
+/// Draw letter `at` (0-based) of the word placed last in `form`: "auto" as its neighbours shape it,
+/// else n isolated, i initial, m medial, f final. The same step the panel's own control takes, for a
+/// trial that cannot work a popup.
+pub(crate) fn set_alternate(app: &mut VectorcraftApp, ctx: &egui::Context, at: usize, form: &str) {
+    let mut state: Form = pstate(ctx, ID);
+    let Some(placed) = state.placed.clone() else { return };
+    let mut next = placed.clone();
+    next.alternates = alternate_list(&placed, at, form);
+    state.placed = Some(next.clone());
+    state.letter = (at + 1) as f64;
+    state.form = form.to_owned();
+    set_pstate(ctx, ID, state);
+    rebuild(app, &next);
+}
+
+/// The word placed last, rebuilt with the joins and the letter forms it now carries. The engine
+/// rebuilds it in place, so one choice is one undo step, and the letters around the chosen one take
+/// the forms its change leaves them in the same step.
+fn rebuild(app: &mut VectorcraftApp, placed: &Placed) {
+    let mut params = json!({ "id": placed.id, "text": placed.text, "style": placed.style, "size": placed.size, "x": placed.x, "y": placed.y });
+    if !placed.kashidas.is_empty() {
+        params["kashidas"] = json!(placed.kashidas.iter().filter(|(_, l)| *l > 0.0).map(|(a, l)| json!({ "after": a, "length": l })).collect::<Vec<_>>());
+    }
+    if !placed.alternates.is_empty() {
+        params["alternates"] = json!(placed.alternates.iter().map(|(at, f)| json!({ "index": at, "form": f.to_string() })).collect::<Vec<_>>());
+    }
+    if let Err(e) = app.run("shape.arabicWord", params) {
+        app.status(e.to_string());
     }
 }
 

@@ -193,6 +193,20 @@ pub fn pick_form(style: &str, fam: &str, key: char) -> Option<QalamGlyph> {
     order.chars().find_map(|q| load_form(style, fam, q))
 }
 
+/// The letters `word` is laid out as, in reading order: the characters, with a lam-alef joined into
+/// one letter as the letterforms draw it. The panel names the letters by these, so a letter's number
+/// means the same thing to the person choosing one and to the layout.
+pub fn word_letters(word: &str) -> Vec<String> {
+    tokens(word)
+}
+
+/// Whether the letterforms have `form` of `letter` in `style`: what the panel offers, so it never
+/// names a form the pen cannot draw.
+pub fn has_form(style: &str, letter: &str, form: char) -> bool {
+    let fam = if letter == "لا" { letter.to_owned() } else { letter.chars().next().and_then(family).map(String::from).unwrap_or_default() };
+    load_form(style, &fam, form).is_some()
+}
+
 fn tokens(word: &str) -> Vec<String> {
     let chars: Vec<char> = word.chars().filter(|c| family(*c).is_some()).collect();
     let mut out = Vec::new();
