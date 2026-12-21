@@ -4,9 +4,13 @@ on:
   push:
     branches: [main]
     paths: ["crates/ui-egui/**", "crates/engine/**", ".github/workflows/ui.yml"]
+# One run per branch, and only a push replaces a running one. A manual dispatch waits its turn
+# instead of cancelling what is already running: the suite takes about half an hour, and a second
+# dispatch used to kill the first at its last screenshot, so no run ever reached its end and the
+# verdict was never visible.
 concurrency:
-  group: ui
-  cancel-in-progress: true
+  group: ui-${{ github.ref_name }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 jobs:
   build:
     runs-on: ubuntu-latest
