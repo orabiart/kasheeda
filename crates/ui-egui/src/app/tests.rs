@@ -145,26 +145,32 @@ fn tool_sheet_shots() {
         Tool,
         Panel,
         Command,
+        /// A graph tool: the picture is of a graph of that type, so each of the nine shows what it
+        /// makes rather than the same rectangle as its neighbours.
+        Graph(&'static str),
+        /// One of the eight symbol tools: the picture is of a symbol set, the Symbols panel and the
+        /// tool's options window, the only place the eight differ before a drag.
+        Symbol,
     }
     // In the order the sheet numbers them: the graphs, the symbols, then the rest.
     const ITEMS: &[(&str, How)] = &[
-        ("columnGraph", How::Tool),
-        ("stackedColumnGraph", How::Tool),
-        ("barGraph", How::Tool),
-        ("stackedBarGraph", How::Tool),
-        ("lineGraph", How::Tool),
-        ("areaGraph", How::Tool),
-        ("scatterGraph", How::Tool),
-        ("pieGraph", How::Tool),
-        ("radarGraph", How::Tool),
-        ("symbolSprayer", How::Tool),
-        ("symbolShifter", How::Tool),
-        ("symbolScruncher", How::Tool),
-        ("symbolSizer", How::Tool),
-        ("symbolSpinner", How::Tool),
-        ("symbolStainer", How::Tool),
-        ("symbolScreener", How::Tool),
-        ("symbolStyler", How::Tool),
+        ("columnGraph", How::Graph("column")),
+        ("stackedColumnGraph", How::Graph("stackedColumn")),
+        ("barGraph", How::Graph("bar")),
+        ("stackedBarGraph", How::Graph("stackedBar")),
+        ("lineGraph", How::Graph("line")),
+        ("areaGraph", How::Graph("area")),
+        ("scatterGraph", How::Graph("scatter")),
+        ("pieGraph", How::Graph("pie")),
+        ("radarGraph", How::Graph("radar")),
+        ("symbolSprayer", How::Symbol),
+        ("symbolShifter", How::Symbol),
+        ("symbolScruncher", How::Symbol),
+        ("symbolSizer", How::Symbol),
+        ("symbolSpinner", How::Symbol),
+        ("symbolStainer", How::Symbol),
+        ("symbolScreener", How::Symbol),
+        ("symbolStyler", How::Symbol),
         ("perspectiveGrid", How::Tool),
         ("perspectiveSelection", How::Tool),
         ("slice", How::Tool),
@@ -193,7 +199,14 @@ fn tool_sheet_shots() {
     };
     // Something on the canvas, so a tool is shown against art rather than an empty page.
     app.borrow_mut().run("shape.rectangle", json!({"x": 120, "y": 120, "width": 220, "height": 160})).unwrap();
-    app.borrow_mut().run("shape.star", json!({"cx": 515, "cy": 215, "radius1": 85, "radius2": 40, "points": 5})).unwrap();
+    let star = app.borrow_mut().run("shape.star", json!({"cx": 515, "cy": 215, "radius1": 85, "radius2": 40, "points": 5})).ok().and_then(|value| value["id"].as_u64());
+    // The symbol the eight symbol cells are shown against: the star becomes a symbol, and each of
+    // those cells places instances of it, so the picture holds a set for the tool to work on.
+    if let Some(star) = star {
+        if let Err(why) = app.borrow_mut().run("symbol.new", json!({"name": "Sheet Mark", "ids": [star]})) {
+            println!("no symbol for the sheet: {why}");
+        }
+    }
     frames(&mut fixture, 4);
     let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
     let mut shoot = |fixture: &mut Fixture, name: &str| {
@@ -204,13 +217,76 @@ fn tool_sheet_shots() {
         println!("saved {name} {}x{}", img.width(), img.height());
     };
     let mut opened: Option<&str> = None;
+    // What the last cell put on the canvas, cleared before the next one: a cell holds the subject
+    // its own tool works on and nothing a cell before it made.
+    let mut made: Vec<u64> = Vec::new();
+    let mut symbols_open = false;
+    let mut told_about_symbols = false;
     for (i, (id, how)) in ITEMS.iter().enumerate() {
+        if !made.is_empty() {
+            let ids = std::mem::take(&mut made);
+            let _ = app.borrow_mut().run("edit.clear", json!({"ids": ids}));
+        }
+        if symbols_open && !matches!(*how, How::Symbol) {
+            let _ = app.borrow_mut().run("window.panel.close", json!({"panel": "symbols"}));
+            symbols_open = false;
+            // The last symbol cell's options window goes with it.
+            fixture.key(egui::Key::Escape, egui::Modifiers::NONE);
+        }
+        // The art this cell's tool works on: a graph of the cell's own type for a graph tool, a set
+        // of symbol instances for a symbol tool, and the plain art for every other cell.
+        match *how {
+            How::Graph(kind) => match app.borrow_mut().run("graph.create", json!({
+                "type": kind,
+                "x": 150.0,
+                "y": 330.0,
+                "width": 430.0,
+                "height": 270.0,
+                "categories": ["2024", "2025", "2026"],
+                "series": ["Sales", "Costs", "Profit"],
+                "rows": [[4, 2, 1], [6, 3, 2], [5, 4, 3], [8, 5, 4]]
+            })) {
+                Ok(value) => {
+                    if let Some(graph) = value["id"].as_u64() {
+                        made.push(graph);
+                    }
+                }
+                Err(why) => println!("no {kind} graph for {id}: {why}"),
+            },
+            How::Symbol => {
+                if !symbols_open {
+                    let _ = app.borrow_mut().run("window.panel", json!({"panel": "symbols"}));
+                    symbols_open = true;
+                }
+                for (x, y) in [(300.0, 120.0), (365.0, 150.0), (430.0, 115.0), (480.0, 165.0), (340.0, 195.0)] {
+                    match app.borrow_mut().run("symbol.place", json!({"name": "Sheet Mark", "x": x, "y": y})) {
+                        Ok(value) => {
+                            if let Some(instance) = value["id"].as_u64() {
+                                made.push(instance);
+                            }
+                        }
+                        Err(why) => {
+                            if !told_about_symbols {
+                                println!("no symbol set for {id}: {why}");
+                                told_about_symbols = true;
+                            }
+                        }
+                    }
+                }
+            }
+            _ => {}
+        }
+        // The perspective grid is the two perspective cells' subject. Picking the perspective tool
+        // turns it on, so every other cell puts it away first.
+        if !matches!(*id, "perspectiveGrid" | "perspectiveSelection") {
+            let _ = app.borrow_mut().run("perspective.grid.show", json!({"visible": false}));
+        }
         if let Some(panel) = opened.take() {
             let _ = app.borrow_mut().run("window.panel", json!({"panel": panel}));
             frames(&mut fixture, 2);
         }
         let ran = match how {
-            How::Tool => app.borrow_mut().run("tool.select", json!({"tool": id})).is_ok(),
+            How::Tool | How::Graph(_) | How::Symbol => app.borrow_mut().run("tool.select", json!({"tool": id})).is_ok(),
             How::Panel => {
                 app.borrow_mut().run("window.panel", json!({"panel": id})).is_ok()
             }
@@ -222,6 +298,13 @@ fn tool_sheet_shots() {
         }
         if matches!(how, How::Panel) {
             opened = Some(*id);
+        }
+        // The tool's own options window. The eight symbol tools differ in nothing else before a
+        // drag, so each of their cells shows the window with its tool named in the Tool row.
+        if matches!(*how, How::Symbol) {
+            if let Err(why) = app.borrow_mut().run("tool.options", json!({"tool": id})) {
+                println!("no options window for {id}: {why}");
+            }
         }
         frames(&mut fixture, 4);
         shoot(&mut fixture, &format!("sheet-{:02}-{}.png", i + 1, id.replace('.', "-")));
