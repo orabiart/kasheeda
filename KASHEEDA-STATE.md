@@ -91,6 +91,28 @@ Video Rulers returns the rulers to general units on its second press instead of 
 trial that would hide them (`view.rulers`) is a run of its own that was not spent. Nothing was removed
 from the code: the sheet is a decision sheet, and Mohammed decides.
 
+**The pointer drag, proven in the program (19:41).** `the_pointer_drags_a_kashida_handle` passed on
+`kasheeda/kashida-drag-proof` at 33c4d3a, run 50836875251: `handle at [326.2 318.0]`, joins before
+`[]`, after `[(0, 12.0)]`, `handles after the drag [(0,[350.2 318.0]), ...]`, and the Properties card
+went from W 224.3 pt to 260.3 pt. The trial now sets the word at 150 at 100% zoom, takes a picture
+before the drag and one after, with the same crop, and prints where the handles end up so the join
+that moved can be marked. The picture is a calligraphic word, not typeset letters: what it shows is
+the join longer and the word wider, which is what a kashida is.
+
+**The bug the trial found.** The join lengthened by nothing at first: the length came from
+`resp.drag_delta()`, the step since the last frame, which is zero on the frame the hand lets go, so
+the release committed 0.0. It is now `hand_travel` - the pointer's distance from where it pressed -
+so the pull shows while the hand moves and the release commits what was pulled.
+
+**The real mouse on Windows (20:50).** The first run, 50827158636 at 27b9800, proved the probe works
+in the shipped program: with `KASHEEDA_KASHIDA_PROBE` set it opened a document, placed the word and
+wrote the handle's position, and the screenshots show the running window with the word and its
+handles. The scripted click did not stretch the join (`kashidas=[]` before and after, the pictures
+identical), because the point it pressed is under the floating Properties card. Two later runs
+(b1e5ae6, 4a59014) ran the step and uploaded no artifact at all, and the step's own log only becomes
+readable when the job ends, so the reason is not yet known. Until a run shows a join above zero from
+the system pointer, the Windows claim stays unproven and the evidence is the in-program trial.
+
 **The pointer trial (10:47).** `the_pointer_drags_a_kashida_handle` on `kasheeda/kashida-drag-proof`
 at 2099842 now prints the handle's position and the word's kashidas before and after the press, pull
 and release, and takes its own picture (`kashida-pointer-drag.png`) from the frame it drew, before it
