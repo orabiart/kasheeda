@@ -272,8 +272,6 @@ fn the_pointer_drags_a_kashida_handle() {
     // 100% before the frames: the word is drawn at the size it is set in, so its letters read in the
     // picture. Before the frame closure, which holds the app.
     let _ = app.run("view.actualSize", json!({}));
-    // The Properties card stands over the word's right end at 100%; the picture is of the word.
-    app.ui.floating_cards.properties.expanded = false;
     let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(1200.0, 800.0));
     // The picture's renderer takes every frame's textures as they come, so the last frame is drawn
     // with the fonts and images the frames before it made. Without a picture the deltas are dropped.
