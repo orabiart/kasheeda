@@ -240,7 +240,12 @@ fn tool_sheet_shots() {
         }
         // Show Video Rulers is a view switch, not a tool: the cell after it is shot without them.
         if rulers_on && *id != "view.videoRulers" {
-            let _ = app.borrow_mut().run("view.videoRulers", json!({}));
+            // The switch says whether the rulers show now; one press puts them away, and a second
+            // only if the first left them on.
+            let shown = app.borrow_mut().run("view.videoRulers", json!({})).ok().and_then(|value| value.as_bool());
+            if shown == Some(true) {
+                let _ = app.borrow_mut().run("view.videoRulers", json!({}));
+            }
             rulers_on = false;
         }
         // A panel shows its rows for a selection, so the panel cells are shot on the rectangle
@@ -319,6 +324,14 @@ fn tool_sheet_shots() {
             continue;
         }
         if matches!(how, How::Panel) {
+            // Floated where the window leaves it whole: docked, the panel is a narrow strip at the
+            // window's edge and its rows are cut off in the picture.
+            if let Err(why) = app.borrow_mut().run(
+                "window.panel.float",
+                json!({"panel": id, "x": 300.0, "y": 120.0, "width": 430.0, "height": 560.0}),
+            ) {
+                println!("no float for {id}: {why}");
+            }
             opened = Some(*id);
         }
         if *id == "view.videoRulers" && ran {
