@@ -79,7 +79,26 @@ first one carrying the candidates for removal. The way in is a shot trial in
 `crates/ui-egui/src/app/tests.rs` that opens a menu (or a flyout) and renders the window, the same
 way `arabic_word_window_shot` does.
 
-**The tool sheet is done (08:52).** Run 50735400691 (branch `kasheeda/tool-sheet` at 0d96131) produced
+**The tool sheet, as delivered (10:45).** Run 50756938696 on `kasheeda/tool-sheet` at e2176d0 is the
+version the sheet was sent from: twenty-eight pictures, each cell the tool's own icon at three times
+its size beside the number, the English and Arabic names, and the picture of that item working. The
+nine graph cells stand on a graph of their own type; the eight symbol cells on a set of six symbol
+instances with the Symbols panel in front and the tool's options window naming it; the perspective,
+3D and panel cells on their own panels, floated whole over a selected rectangle, so the CSS card shows
+the rectangle's real CSS. Every cell clears what the cell before it made, and the perspective grid
+shows only in the two perspective cells. One blemish: the flare cell keeps the rulers, because Show
+Video Rulers returns the rulers to general units on its second press instead of hiding them, and the
+trial that would hide them (`view.rulers`) is a run of its own that was not spent. Nothing was removed
+from the code: the sheet is a decision sheet, and Mohammed decides.
+
+**The pointer trial (10:47).** `the_pointer_drags_a_kashida_handle` on `kasheeda/kashida-drag-proof`
+at 2099842 now prints the handle's position and the word's kashidas before and after the press, pull
+and release, and takes its own picture (`kashida-pointer-drag.png`) from the frame it drew, before it
+asserts. It has not run yet: the last run on that branch was 4763e91, cancelled. Until a run of
+2099842 prints a kashida longer than 1.0 after the drag, the pointer path is unproven and the stretch
+pictures are the fallback's.
+
+**The tool sheet, first delivery (08:52).** Run 50735400691 (branch `kasheeda/tool-sheet` at 0d96131) produced
 all twenty-eight pictures — `sheet-01-columnGraph.png` … `sheet-28-flare.png` — and they are in the
 run's `tool-sheet` artifact. They were assembled into three contact sheets (graphs 01-09, symbols
 10-17, the rest 18-28), each cell a crop of the window with the tool armed or the panel open, the
