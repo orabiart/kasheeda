@@ -1,10 +1,13 @@
 # KASHEEDA: a real mouse on a kashida handle, in the shipped program.
 #
-# The program is started with KASHEEDA_KASHIDA_PROBE set: it places one Arabic word and writes
-# kashida-probe.txt with the handle's position inside the window. This script reads that, puts the
-# cursor on the handle through the operating system, presses, pulls left in steps and lets go, and
-# photographs the screen before, during and after. What the pictures show is the OS's own input
-# reaching the program, which is the one thing a test's injected events cannot show.
+# The program is started with KASHEEDA_KASHIDA_PROBE set: it opens a document, places one Arabic word
+# and writes kashida-probe.txt with the window size, the joins it holds and where each handle sits.
+# This script puts the cursor on a handle through the operating system, presses, pulls left in steps
+# and lets go, and photographs the screen before and after. What the pictures show is the OS's own
+# input reaching the program, which is the one thing a test's injected events cannot show.
+#
+# A handle can sit under a floating card, so the script tries the handles in turn and keeps the first
+# one whose pull the program records.
 
 $ErrorActionPreference = "Stop"
 $exe = "target/x86_64-pc-windows-msvc/release/kasheeda.exe"
@@ -22,18 +25,6 @@ if (-not (Test-Path kashida-probe.txt)) {
     Stop-Process -Id $p.Id -Force
     exit 1
 }
-$line = Get-Content kashida-probe.txt -Raw
-Write-Output "probe: $line"
-$m = [regex]::Match($line, 'x=([0-9.]+) y=([0-9.]+) inner_w=([0-9.]+) inner_h=([0-9.]+)')
-if (-not $m.Success) {
-    Write-Output "the probe line did not parse"
-    Stop-Process -Id $p.Id -Force
-    exit 1
-}
-$x = [double]$m.Groups[1].Value
-$y = [double]$m.Groups[2].Value
-$iw = [double]$m.Groups[3].Value
-$ih = [double]$m.Groups[4].Value
 
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 Add-Type -TypeDefinition @"
@@ -59,37 +50,73 @@ function Shot([string]$name) {
     Write-Output "saved $name"
 }
 
-Copy-Item kashida-probe.txt dist/kashida-probe-before.txt -Force
-Write-Output "before: $(Get-Content dist/kashida-probe-before.txt -Raw)"
+$text = Get-Content kashida-probe.txt -Raw
+Write-Output "probe: $($text -replace "`r?`n", ' | ')"
+$head = [regex]::Match($text, 'inner_w=([0-9.]+) inner_h=([0-9.]+) kashidas=\[([^\]]*)\]')
+if (-not $head.Success) {
+    Write-Output "the probe line did not parse"
+    Stop-Process -Id $p.Id -Force
+    exit 1
+}
+$iw = [double]$head.Groups[1].Value
+$ih = [double]$head.Groups[2].Value
+$handles = [regex]::Matches($text, 'handle=(\d+) x=([0-9.]+) y=([0-9.]+)')
+Write-Output "window $iw x $ih in points; $($handles.Count) handles"
+if ($handles.Count -eq 0) {
+    Write-Output "the word drew no handles"
+    Stop-Process -Id $p.Id -Force
+    exit 1
+}
 
 $h = $p.MainWindowHandle
 [KasheedaMouse]::SetForegroundWindow($h) | Out-Null
 Start-Sleep -Milliseconds 900
 $rc = [KasheedaMouse+RECT]::new()
 [KasheedaMouse]::GetClientRect($h, [ref]$rc) | Out-Null
-$pt = [KasheedaMouse+POINT]::new()
-$pt.X = [int]($x / $iw * $rc.Right)
-$pt.Y = [int]($y / $ih * $rc.Bottom)
-[KasheedaMouse]::ClientToScreen($h, [ref]$pt) | Out-Null
-$sx = $pt.X
-$sy = $pt.Y
-Write-Output "client $($rc.Right)x$($rc.Bottom); the handle is at $sx,$sy on screen"
+$cw = $rc.Right
+$ch = $rc.Bottom
+Write-Output "client $cw x $ch"
 
-Shot "kashida-mouse-before.png"
-[KasheedaMouse]::SetCursorPos($sx, $sy) | Out-Null
-Start-Sleep -Milliseconds 300
-[KasheedaMouse]::mouse_event(0x0002, 0, 0, 0, [UIntPtr]::Zero)
-for ($i = 1; $i -le 10; $i++) {
-    [KasheedaMouse]::SetCursorPos(($sx - $i * 8), $sy) | Out-Null
-    Start-Sleep -Milliseconds 90
+function Screen-Point([double]$x, [double]$y) {
+    $pt = [KasheedaMouse+POINT]::new()
+    $pt.X = [int]($x / $iw * $cw)
+    $pt.Y = [int]($y / $ih * $ch)
+    [KasheedaMouse]::ClientToScreen($h, [ref]$pt) | Out-Null
+    return $pt
 }
-Start-Sleep -Milliseconds 300
-Shot "kashida-mouse-dragging.png"
-[KasheedaMouse]::mouse_event(0x0004, 0, 0, 0, [UIntPtr]::Zero)
-Start-Sleep -Milliseconds 600
+
+Copy-Item kashida-probe.txt dist/kashida-probe-before.txt -Force
+Shot "kashida-mouse-before.png"
+
+$won = $false
+foreach ($m in $handles) {
+    $after = $m.Groups[1].Value
+    $pt = Screen-Point ([double]$m.Groups[2].Value) ([double]$m.Groups[3].Value)
+    Write-Output "handle $after at $($pt.X),$($pt.Y) on screen"
+    [KasheedaMouse]::SetCursorPos($pt.X, $pt.Y) | Out-Null
+    Start-Sleep -Milliseconds 300
+    [KasheedaMouse]::mouse_event(0x0002, 0, 0, 0, [UIntPtr]::Zero)
+    for ($i = 1; $i -le 10; $i++) {
+        [KasheedaMouse]::SetCursorPos(($pt.X - $i * 8), $pt.Y) | Out-Null
+        Start-Sleep -Milliseconds 90
+        if ($i -eq 6) { Shot "kashida-mouse-dragging.png" }
+    }
+    Start-Sleep -Milliseconds 200
+    [KasheedaMouse]::mouse_event(0x0004, 0, 0, 0, [UIntPtr]::Zero)
+    Start-Sleep -Milliseconds 700
+    $now = Get-Content kashida-probe.txt -Raw
+    Write-Output "after handle $after: $($now -replace "`r?`n", ' | ')"
+    if ($now -notmatch 'kashidas=\[\]') {
+        $won = $true
+        break
+    }
+}
+
+Start-Sleep -Milliseconds 400
 Shot "kashida-mouse-after.png"
 Copy-Item kashida-probe.txt dist/kashida-probe-after.txt -Force
-Write-Output "after: $(Get-Content dist/kashida-probe-after.txt -Raw)"
-Copy-Item kashida-probe.txt dist/kashida-probe.txt -Force
+Write-Output "after: $(Get-Content dist/kashida-probe-after.txt -Raw -replace "`r?`n", ' | ')"
+Write-Output "a join stretched: $won"
 Write-Output "alive: $(-not $p.HasExited)"
 Stop-Process -Id $p.Id -Force
+if (-not $won) { exit 1 }

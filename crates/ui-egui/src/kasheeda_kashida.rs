@@ -58,6 +58,10 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
     let ink = ui.visuals().text_color();
     let edge = ui.visuals().extreme_bg_color;
     let painter = ui.painter_at(canvas);
+    // KASHEEDA (probe): every handle this pass draws, written to a file after the loop, so a script on
+    // a real machine knows where each one is and can try them in turn.
+    let probing = std::env::var_os("KASHEEDA_KASHIDA_PROBE").is_some();
+    let mut probe_handles: Vec<(usize, egui::Pos2)> = Vec::new();
     for i in 1..laid.len() {
         let (a, b) = (&laid[i - 1], &laid[i]);
         // Only a join the two letters make can stretch.
@@ -87,22 +91,8 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
             list.push((after, at));
             d.insert_temp(Id::new(HANDLES), list);
         });
-        if std::env::var_os("KASHEEDA_KASHIDA_PROBE").is_some() {
-            use std::sync::atomic::{AtomicBool, Ordering};
-            let (inner_w, inner_h) = ui.ctx().input(|i| i.raw.screen_rect).map(|r| (r.width(), r.height())).unwrap_or((1.0, 1.0));
-            // Written every pass: the window of a shipped program has no console, and a script reads
-            // the file before the drag and after it to know what the joins were and what they became.
-            let line = format!(
-                "KASHIDA-PROBE handle={after} x={:.1} y={:.1} inner_w={inner_w:.1} inner_h={inner_h:.1} kashidas={:?}",
-                at.x,
-                at.y,
-                placed.kashidas
-            );
-            let _ = std::fs::write("kashida-probe.txt", &line);
-            static SAID: AtomicBool = AtomicBool::new(false);
-            if !SAID.swap(true, Ordering::Relaxed) {
-                println!("{line}");
-            }
+        if probing {
+            probe_handles.push((after, at));
         }
         let hit = Rect::from_center_size(at, vec2(HANDLE * 2.0, HANDLE * 2.0));
         let resp = ui.interact(hit, id, Sense::drag());
@@ -140,6 +130,21 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
         let hot = resp.hovered() || resp.dragged();
         painter.circle_filled(at, if hot { HANDLE * 0.62 } else { HANDLE * 0.5 }, if hot { ink } else { edge });
         painter.circle_stroke(at, if hot { HANDLE * 0.62 } else { HANDLE * 0.5 }, Stroke::new(1.5, ink));
+    }
+    if probing {
+        let (inner_w, inner_h) = ui.ctx().input(|i| i.raw.screen_rect).map(|r| (r.width(), r.height())).unwrap_or((1.0, 1.0));
+        // Written every pass: the window of a shipped program has no console, and a script reads the
+        // file before the drag and after it to know where the handles are and what the joins became.
+        let mut text = format!("KASHIDA-PROBE inner_w={inner_w:.1} inner_h={inner_h:.1} kashidas={:?}\n", placed.kashidas);
+        for (after, at) in &probe_handles {
+            text.push_str(&format!("handle={after} x={:.1} y={:.1}\n", at.x, at.y));
+        }
+        let _ = std::fs::write("kashida-probe.txt", &text);
+        use std::sync::atomic::{AtomicBool, Ordering};
+        static SAID: AtomicBool = AtomicBool::new(false);
+        if !SAID.swap(true, Ordering::Relaxed) {
+            println!("{text}");
+        }
     }
 }
 
