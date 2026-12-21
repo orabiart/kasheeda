@@ -27,6 +27,9 @@ struct Drag {
     start: f64,
     base: Vec<(usize, f64)>,
     at: egui::Pos2,
+    /// Where the hand pressed: the join lengthens by how far the pointer has travelled from here, not
+    /// by the last frame's step, so the length follows the hand and the release commits the whole pull.
+    from: egui::Pos2,
 }
 
 /// KASHEEDA (test): where this pass put the handles, for a trial that drags one of them.
@@ -88,14 +91,15 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
         let resp = ui.interact(hit, id, Sense::drag());
         if resp.drag_started() {
             let start = placed.kashidas.iter().find(|(i, _)| *i == after).map_or(0.0, |(_, l)| *l);
-            let drag = Drag { after, start, base: placed.kashidas.clone(), at };
+            let from = resp.interact_pointer_pos().unwrap_or(at);
+            let drag = Drag { after, start, base: placed.kashidas.clone(), at, from };
             ui.ctx().data_mut(|d| d.insert_temp(id, drag));
         }
         if resp.dragged()
             && let Some(drag) = ui.ctx().data(|d| d.get_temp::<Drag>(id))
         {
             // Pulling left lengthens the join: the letters after it move left, as the word reads.
-            let moved = resp.drag_delta().x as f64 / zoom / scale;
+            let moved = hand_travel(ui.ctx(), drag.from) / zoom / scale;
             let length = (drag.start - moved).clamp(0.0, MAX_LEN);
             let mut list = drag.base.clone();
             match list.iter_mut().find(|(i, _)| *i == drag.after) {
@@ -107,7 +111,7 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
         if resp.drag_stopped()
             && let Some(drag) = ui.ctx().data(|d| d.get_temp::<Drag>(id))
         {
-            let moved = resp.drag_delta().x as f64 / zoom / scale;
+            let moved = hand_travel(ui.ctx(), drag.from) / zoom / scale;
             let length = (drag.start - moved).clamp(0.0, MAX_LEN);
             let mut list = drag.base.clone();
             match list.iter_mut().find(|(i, _)| *i == drag.after) {
@@ -137,6 +141,13 @@ fn rebuild(app: &mut VectorcraftApp, ctx: &egui::Context, placed: &crate::panels
     // The handles are drawn from the joins the panel recorded, so the one just dragged is recorded
     // too: the next pass puts it where the join now is instead of where it started.
     crate::panels::arabic_word::set_kashidas(ctx, list);
+}
+
+/// How far the hand has travelled across from `from`, in screen points: the whole pull, not the step
+/// since the last frame, so a join lengthens by where the pointer is rather than by how fast it moved.
+fn hand_travel(ctx: &egui::Context, from: egui::Pos2) -> f64 {
+    let now = ctx.input(|i| i.pointer.latest_pos()).unwrap_or(from);
+    (now.x - from.x) as f64
 }
 
 fn kashidas(list: &[(usize, f64)]) -> Vec<Kashida> {
