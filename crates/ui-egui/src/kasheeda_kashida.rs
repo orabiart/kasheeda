@@ -42,6 +42,16 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
     if app.ui.screen_mode >= 3 || app.any_dialog_open() {
         return;
     }
+    // KASHEEDA (probe): a program started with `KASHEEDA_KASHIDA_PROBE` set places one Arabic word
+    // and says where its handles are, so a script on a real machine can put the mouse on one and drag
+    // it. Nothing happens in a window nobody asked this of.
+    if std::env::var_os("KASHEEDA_KASHIDA_PROBE").is_some() {
+        use std::sync::atomic::{AtomicBool, Ordering};
+        static PLACED: AtomicBool = AtomicBool::new(false);
+        if !PLACED.swap(true, Ordering::Relaxed) {
+            probe_word(app, ui.ctx());
+        }
+    }
     let Some(placed) = crate::panels::arabic_word::placed(ui.ctx()) else { return };
     if placed.text.trim().is_empty() {
         return;
@@ -87,6 +97,23 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
             list.push((after, at));
             d.insert_temp(Id::new(HANDLES), list);
         });
+        if std::env::var_os("KASHEEDA_KASHIDA_PROBE").is_some() {
+            use std::sync::atomic::{AtomicBool, Ordering};
+            static SAID: AtomicBool = AtomicBool::new(false);
+            if !SAID.swap(true, Ordering::Relaxed) {
+                let screen = ui.ctx().screen_rect();
+                let line = format!(
+                    "KASHIDA-PROBE handle={after} x={:.1} y={:.1} inner_w={:.1} inner_h={:.1}",
+                    at.x,
+                    at.y,
+                    screen.width(),
+                    screen.height()
+                );
+                println!("{line}");
+                // The window of a shipped program has no console to print to; a script reads the file.
+                let _ = std::fs::write("kashida-probe.txt", &line);
+            }
+        }
         let hit = Rect::from_center_size(at, vec2(HANDLE * 2.0, HANDLE * 2.0));
         let resp = ui.interact(hit, id, Sense::drag());
         if resp.drag_started() {
@@ -124,6 +151,17 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
         painter.circle_filled(at, if hot { HANDLE * 0.62 } else { HANDLE * 0.5 }, if hot { ink } else { edge });
         painter.circle_stroke(at, if hot { HANDLE * 0.62 } else { HANDLE * 0.5 }, Stroke::new(1.5, ink));
     }
+}
+
+/// KASHEEDA (probe): the one word the probe is about, placed and recorded so the handles are drawn.
+fn probe_word(app: &mut VectorcraftApp, ctx: &egui::Context) {
+    let word = "\u{645}\u{639}\u{644}\u{645}";
+    let Ok(value) = app.run("shape.arabicWord", json!({"text": word, "style": "naskh", "size": 220, "x": 60, "y": 300})) else { return };
+    let Some(id) = value["id"].as_u64() else { return };
+    crate::panels::arabic_word::set_placed(
+        ctx,
+        crate::panels::arabic_word::Placed { id, text: word.to_owned(), style: "naskh".to_owned(), size: 220.0, x: 60.0, y: 300.0, kashidas: Vec::new() },
+    );
 }
 
 /// The word rebuilt with `list` as its joins, live while a handle moves and committed when it stops.

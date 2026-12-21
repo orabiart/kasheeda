@@ -74,6 +74,94 @@ jobs:
           name: kasheeda-running-thin
           path: dist/kasheeda-running.png
           if-no-files-found: warn
+      # KASHEEDA: the shipped program with a real mouse on a handle. The probe places one Arabic word
+      # and writes where its handle is; this drives the cursor there, presses, pulls left and lets go.
+      # The stretch that follows is the operating system's own input reaching the program, not an event
+      # a test made up.
+      - name: A real mouse drags a kashida handle
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $exe = "target/x86_64-pc-windows-msvc/release/kasheeda.exe"
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Remove-Item kashida-probe.txt -ErrorAction SilentlyContinue
+          $env:KASHEEDA_KASHIDA_PROBE = "1"
+          $p = Start-Process -FilePath $exe -PassThru
+          for ($i = 0; $i -lt 60; $i++) {
+            Start-Sleep -Seconds 1
+            if (Test-Path kashida-probe.txt) { break }
+          }
+          if (-not (Test-Path kashida-probe.txt)) {
+            Write-Output "no probe line: the program did not place a word"
+            Stop-Process -Id $p.Id -Force
+            exit 1
+          }
+          $line = Get-Content kashida-probe.txt -Raw
+          Write-Output "probe: $line"
+          $m = [regex]::Match($line, 'x=([0-9.]+) y=([0-9.]+) inner_w=([0-9.]+) inner_h=([0-9.]+)')
+          if (-not $m.Success) { Write-Output "the probe line did not parse"; Stop-Process -Id $p.Id -Force; exit 1 }
+          $x = [double]$m.Groups[1].Value; $y = [double]$m.Groups[2].Value
+          $iw = [double]$m.Groups[3].Value; $ih = [double]$m.Groups[4].Value
+
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          Add-Type @"
+          using System;
+          using System.Runtime.InteropServices;
+          public class KasheedaMouse {
+            [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left, Top, Right, Bottom; }
+            [StructLayout(LayoutKind.Sequential)] public struct POINT { public int X, Y; }
+            [DllImport("user32.dll")] public static extern bool GetClientRect(IntPtr h, out RECT r);
+            [DllImport("user32.dll")] public static extern bool ClientToScreen(IntPtr h, ref POINT p);
+            [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+            [DllImport("user32.dll")] public static extern void mouse_event(uint flags, uint dx, uint dy, uint data, UIntPtr extra);
+            [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+          }
+"@
+          function Shot([string]$name) {
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            $bmp.Save("$PWD/dist/$name", [System.Drawing.Imaging.ImageFormat]::Png)
+            Write-Output "saved $name"
+          }
+          $h = $p.MainWindowHandle
+          [KasheedaMouse]::SetForegroundWindow($h) | Out-Null
+          Start-Sleep -Milliseconds 700
+          $rc = [KasheedaMouse+RECT]::new()
+          [KasheedaMouse]::GetClientRect($h, [ref]$rc) | Out-Null
+          $pt = [KasheedaMouse+POINT]::new()
+          $pt.X = [int]($x / $iw * $rc.Right)
+          $pt.Y = [int]($y / $ih * $rc.Bottom)
+          [KasheedaMouse]::ClientToScreen($h, [ref]$pt) | Out-Null
+          $sx = $pt.X; $sy = $pt.Y
+          Write-Output "client $($rc.Right)x$($rc.Bottom); handle on screen at $sx,$sy"
+          Shot "kashida-mouse-before.png"
+          [KasheedaMouse]::SetCursorPos($sx, $sy) | Out-Null
+          Start-Sleep -Milliseconds 250
+          [KasheedaMouse]::mouse_event(0x0002, 0, 0, 0, [UIntPtr]::Zero)
+          for ($i = 1; $i -le 10; $i++) {
+            [KasheedaMouse]::SetCursorPos(($sx - $i * 8), $sy) | Out-Null
+            Start-Sleep -Milliseconds 90
+          }
+          Start-Sleep -Milliseconds 250
+          Shot "kashida-mouse-after.png"
+          [KasheedaMouse]::mouse_event(0x0004, 0, 0, 0, [UIntPtr]::Zero)
+          Start-Sleep -Milliseconds 500
+          Shot "kashida-mouse-released.png"
+          Copy-Item kashida-probe.txt dist/kashida-probe.txt -Force
+          Write-Output "alive: $(-not $p.HasExited)"
+          Stop-Process -Id $p.Id -Force
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kashida-mouse
+          path: |
+            dist/kashida-mouse-*.png
+            dist/kashida-probe.txt
+          if-no-files-found: warn
+
       - name: Pack the portable folder
         shell: bash
         run: |
