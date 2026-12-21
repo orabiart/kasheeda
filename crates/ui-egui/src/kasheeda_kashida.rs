@@ -99,15 +99,13 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
         });
         if std::env::var_os("KASHEEDA_KASHIDA_PROBE").is_some() {
             use std::sync::atomic::{AtomicBool, Ordering};
-            let screen = ui.ctx().input(|i| i.screen_rect());
+            let (inner_w, inner_h) = ui.ctx().input(|i| i.raw.screen_rect).map(|r| (r.width(), r.height())).unwrap_or((1.0, 1.0));
             // Written every pass: the window of a shipped program has no console, and a script reads
             // the file before the drag and after it to know what the joins were and what they became.
             let line = format!(
-                "KASHIDA-PROBE handle={after} x={:.1} y={:.1} inner_w={:.1} inner_h={:.1} kashidas={:?}",
+                "KASHIDA-PROBE handle={after} x={:.1} y={:.1} inner_w={inner_w:.1} inner_h={inner_h:.1} kashidas={:?}",
                 at.x,
                 at.y,
-                screen.width(),
-                screen.height(),
                 placed.kashidas
             );
             let _ = std::fs::write("kashida-probe.txt", &line);
