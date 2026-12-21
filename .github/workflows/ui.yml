@@ -48,6 +48,25 @@ jobs:
           free -m; df -h /
       # The Arabic catalog, on its own and before anything long: one test says every row of ar.tsv
       # loads and the catalog raises no warning, and it is the first thing to know about a build.
+      # KASHEEDA: the visual tool sheet, in a step of its own and uploaded on its own, so a suite that
+      # is taken away later cannot cost the pictures Mohammed is waiting on.
+      - name: The tool sheet pictures
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p shots
+          KASHEEDA_SHOT_DIR=$PWD/shots timeout 900 cargo test -p vectorcraft-ui-egui tool_sheet_shots -- --nocapture 2>&1 | tail -80 | tee shots/shot-tool-sheet.log
+          ls -la shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tool-sheet
+          path: |
+            shots/sheet-*.png
+            shots/shot-tool-sheet.log
+          if-no-files-found: warn
+
       - name: The Arabic catalog loads every row
         shell: bash
         run: |
@@ -63,8 +82,6 @@ jobs:
           set -o pipefail
           mkdir -p shots
           KASHEEDA_SHOT_DIR=$PWD/shots timeout 420 cargo test -p vectorcraft-ui-egui arabic_word_window_shot -- --nocapture 2>&1 | tail -40 | tee shot-window.log
-          # KASHEEDA: one picture per tool Mohammed is deciding about, for the visual tool sheet.
-          KASHEEDA_SHOT_DIR=$PWD/shots timeout 900 cargo test -p vectorcraft-ui-egui tool_sheet_shots -- --nocapture 2>&1 | tail -60 | tee shot-tool-sheet.log
           # KASHEEDA: the floating card's two sides, in a test of its own and under a timeout: a
           # renderer that hangs on a third picture must not cost the pictures above, which are the
           # ones a delivery waits on.
