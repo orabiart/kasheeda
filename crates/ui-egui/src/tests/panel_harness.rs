@@ -32,6 +32,11 @@ pub(crate) struct Panel {
 impl Panel {
     /// Draws `draw` over `app` and settles its first frames.
     pub(crate) fn new(app: VectorcraftApp, draw: fn(&mut VectorcraftApp, &mut Ui)) -> Self {
+        // Before the first frame: while fontconfig's scan for the CJK faces runs, a frame lays the text
+        // out narrower and the next one wider, which moves every control a test measures and then
+        // clicks. One test starts that scan, and in a suite that runs in parallel the tests beside it
+        // measure in the middle of it and fail on a click that landed somewhere else.
+        crate::testing::wait_for_cjk_fonts();
         let app = Rc::new(RefCell::new(app));
         let shown = Rc::clone(&app);
         let mut fixture = Fixture::new(move |ui| draw(&mut shown.borrow_mut(), ui));
