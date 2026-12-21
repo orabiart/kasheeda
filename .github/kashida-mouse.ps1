@@ -22,6 +22,13 @@ for ($i = 0; $i -lt 90; $i++) {
 }
 if (-not (Test-Path kashida-probe.txt)) {
     Write-Output "no probe line: the program did not place a word"
+    Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+    $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+    $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+    $g = [System.Drawing.Graphics]::FromImage($bmp)
+    $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+    $bmp.Save("$PWD/dist/kashida-mouse-noprobe.png", [System.Drawing.Imaging.ImageFormat]::Png)
+    "no probe line" | Out-File -FilePath dist/kashida-probe-none.txt -Encoding utf8
     Stop-Process -Id $p.Id -Force
     exit 1
 }
@@ -64,6 +71,7 @@ $handles = [regex]::Matches($text, 'handle=(\d+) x=([0-9.]+) y=([0-9.]+)')
 Write-Output "window $iw x $ih in points; $($handles.Count) handles"
 if ($handles.Count -eq 0) {
     Write-Output "the word drew no handles"
+    Copy-Item kashida-probe.txt dist/kashida-probe-before.txt -Force
     Stop-Process -Id $p.Id -Force
     exit 1
 }

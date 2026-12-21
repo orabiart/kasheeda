@@ -165,6 +165,10 @@ pub(crate) fn probe_document(app: &mut VectorcraftApp, ctx: &egui::Context) {
         }
     }
     probe_word(app, ctx);
+    // A line before the handles exist: the canvas writes the file again with them, and a script that
+    // finds only this one knows the word was placed but the canvas never drew its handles.
+    let (inner_w, inner_h) = ctx.input(|i| i.raw.screen_rect).map(|r| (r.width(), r.height())).unwrap_or((1.0, 1.0));
+    let _ = std::fs::write("kashida-probe.txt", format!("KASHIDA-PROBE stage=placed inner_w={inner_w:.1} inner_h={inner_h:.1} kashidas=[]\n"));
 }
 
 /// KASHEEDA (probe): the one word the probe is about, placed and recorded so the handles are drawn.

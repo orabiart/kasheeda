@@ -86,7 +86,7 @@ jobs:
         with:
           name: kashida-mouse
           path: |
-            dist/kashida-mouse-*.png
+            dist/kashida-mouse*.png
             dist/kashida-probe*.txt
           if-no-files-found: warn
 
