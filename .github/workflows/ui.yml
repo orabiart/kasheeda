@@ -50,6 +50,16 @@ jobs:
       # A shot of the real window (rail, icons and all) on its own, before the suite: the suite runs
       # for tens of minutes and a runner that is taken away mid-run leaves no picture behind. This
       # step is a picture, not a verdict: the suite below is what decides the build.
+      # KASHEEDA: the pointer drag, by name and on its own, before the long shots: whether a pointer
+      # press, pull and release on the handle stretches the word, with the numbers the trial prints.
+      - name: The pointer drags a kashida handle
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p shots
+          KASHEEDA_SHOT_DIR=$PWD/shots timeout 600 cargo test -p vectorcraft-ui-egui --lib the_pointer_drags_a_kashida_handle -- --nocapture 2>&1 | tail -60 | tee shots/shot-pointer.log
+          ls -la shots
       - name: Rail screenshot, real window
         continue-on-error: true
         shell: bash

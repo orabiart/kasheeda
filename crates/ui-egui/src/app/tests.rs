@@ -270,14 +270,16 @@ fn the_pointer_drags_a_kashida_handle() {
     let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(1200.0, 800.0));
     let mut frame = |events: Vec<Event>| {
         let raw = egui::RawInput { screen_rect: Some(screen), events, ..Default::default() };
-        let mut out = ctx.run_ui(raw, |ui| app.ui(ui));
-        out.textures_delta.clear();
+        ctx.run_ui(raw, |ui| app.ui(ui))
     };
     frame(Vec::new());
     frame(Vec::new());
     let handles = crate::kasheeda_kashida::handles(&ctx);
     assert!(!handles.is_empty(), "the word has a join the pen can stretch");
     let at = handles[0].1;
+    // What the placed word holds before the pointer touches it, and where the handle is.
+    let before = crate::panels::arabic_word::placed(&ctx).map(|placed| placed.kashidas.clone()).unwrap_or_default();
+    println!("handle at {at:?}; kashidas before the drag: {before:?}");
     let button = |pressed, pos| Event::PointerButton { pos, button: PointerButton::Primary, pressed, modifiers: Modifiers::NONE };
     frame(vec![Event::PointerMoved(at)]);
     frame(vec![button(true, at)]);
@@ -287,6 +289,19 @@ fn the_pointer_drags_a_kashida_handle() {
     frame(vec![button(false, at - vec2(48.0, 0.0))]);
     frame(Vec::new());
     let placed = crate::panels::arabic_word::placed(&ctx).expect("the placed word");
+    println!("kashidas after the drag: {:?}", placed.kashidas);
+    // The picture is taken before the assertion: a drag that did not stretch a join is a picture worth
+    // having too, and the numbers above say which it is.
+    let mut paint = frame(Vec::new());
+    if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+        use egui_kittest::TestRenderer;
+        let _render = crate::testing::render_lock();
+        let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(&ctx, &paint).expect("render");
+        img.save(format!("{dir}/kashida-pointer-drag.png")).expect("save");
+        println!("saved kashida-pointer-drag.png {}x{}", img.width(), img.height());
+    }
     assert!(placed.kashidas.iter().any(|(_, l)| *l > 1.0), "the pointer stretched a join: {:?}", placed.kashidas);
 }
 
