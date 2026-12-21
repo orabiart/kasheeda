@@ -42,16 +42,6 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
     if app.ui.screen_mode >= 3 || app.any_dialog_open() {
         return;
     }
-    // KASHEEDA (probe): a program started with `KASHEEDA_KASHIDA_PROBE` set places one Arabic word
-    // and says where its handles are, so a script on a real machine can put the mouse on one and drag
-    // it. Nothing happens in a window nobody asked this of.
-    if std::env::var_os("KASHEEDA_KASHIDA_PROBE").is_some() {
-        use std::sync::atomic::{AtomicBool, Ordering};
-        static PLACED: AtomicBool = AtomicBool::new(false);
-        if !PLACED.swap(true, Ordering::Relaxed) {
-            probe_word(app, ui.ctx());
-        }
-    }
     let Some(placed) = crate::panels::arabic_word::placed(ui.ctx()) else { return };
     if placed.text.trim().is_empty() {
         return;
@@ -151,6 +141,25 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
         painter.circle_filled(at, if hot { HANDLE * 0.62 } else { HANDLE * 0.5 }, if hot { ink } else { edge });
         painter.circle_stroke(at, if hot { HANDLE * 0.62 } else { HANDLE * 0.5 }, Stroke::new(1.5, ink));
     }
+}
+
+/// KASHEEDA (probe): the document and the one word the probe is about. A program started with
+/// `KASHEEDA_KASHIDA_PROBE` set has a window with nothing open, so the probe opens a document first;
+/// then it places one word and records it, so the handles are drawn for a script to put a real mouse
+/// on. Nothing happens in a window nobody asked this of.
+pub(crate) fn probe_document(app: &mut VectorcraftApp, ctx: &egui::Context) {
+    use std::sync::atomic::{AtomicBool, Ordering};
+    static ONCE: AtomicBool = AtomicBool::new(false);
+    if ONCE.swap(true, Ordering::Relaxed) {
+        return;
+    }
+    if app.session.active().is_none() {
+        if let Err(why) = app.run("file.new", json!({})) {
+            println!("the probe could not open a document: {why}");
+            return;
+        }
+    }
+    probe_word(app, ctx);
 }
 
 /// KASHEEDA (probe): the one word the probe is about, placed and recorded so the handles are drawn.

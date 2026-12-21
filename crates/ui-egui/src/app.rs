@@ -720,6 +720,11 @@ impl VectorcraftApp {
             self.perf.early_events_ms = 0.0;
         }
         self.adopt_context(&ctx);
+        // KASHEEDA (probe): a program started with `KASHEEDA_KASHIDA_PROBE` set opens a document and
+        // places one Arabic word, so a script on a real machine can put the mouse on its handle.
+        if std::env::var_os("KASHEEDA_KASHIDA_PROBE").is_some() {
+            crate::kasheeda_kashida::probe_document(self, &ctx);
+        }
         let confined = self.automation_scope(&ctx);
         if let Err(msg) = file_access::confine(confined.as_ref(), || {
             vectorcraft_engine::guard::catch_panic(|| {
