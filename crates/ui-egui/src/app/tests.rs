@@ -958,7 +958,7 @@ fn arabic_word_alternates_shot() {
     crate::testing::install(&ctx);
     app.ui_ctx = Some(ctx.clone());
     let word = "\u{645}\u{639}\u{644}\u{645}";
-    let placed = app.run("shape.arabicWord", json!({"text": word, "style": "naskh", "size": 150, "x": 40, "y": 330})).unwrap();
+    let placed = app.run("shape.arabicWord", json!({"text": word, "style": "naskh", "size": 150, "x": 5, "y": 330})).unwrap();
     let id = placed["id"].as_u64().expect("the word's id");
     let _ = app.run("view.actualSize", json!({}));
     let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(1200.0, 800.0));
@@ -985,7 +985,7 @@ fn arabic_word_alternates_shot() {
     step(&mut app, Some("alternates-before.png"));
     let plain = vectorcraft_engine::inspect::document(&app.session).to_string().len();
     // The third letter, drawn in the final form its neighbours do not ask for.
-    app.run("shape.arabicWord", json!({"id": id, "text": word, "style": "naskh", "size": 150, "x": 40, "y": 330, "alternates": [{"index": 2, "form": "f"}]})).expect("the alternate");
+    app.run("shape.arabicWord", json!({"id": id, "text": word, "style": "naskh", "size": 150, "x": 5, "y": 330, "alternates": [{"index": 2, "form": "f"}]})).expect("the alternate");
     let after = vectorcraft_engine::inspect::document(&app.session).to_string().len();
     let mut frame = step(&mut app, None);
     frame.textures_delta.clear();
@@ -993,6 +993,14 @@ fn arabic_word_alternates_shot() {
     println!("document json bytes plain {plain} after {after}");
     assert_ne!(plain, after, "the letter drawn in its final form changes the word");
     // The engine's own answer, with no window in the way: the two layouts differ.
+    // The letter after a forced final no longer joins it, so it starts a new join of its own.
+    let laid = vectorcraft_brush::qalam::layout_word_alternates("naskh", word, &[], &[(2, 'f')]);
+    let forms: Vec<char> = laid.iter().map(|p| p.key).collect();
+    println!("forms with the alternate {forms:?}");
+    assert_eq!(forms[3], 'n', "the letter after a forced final stands alone");
+    let plain_forms: Vec<char> = vectorcraft_brush::qalam::layout_word("naskh", word).iter().map(|p| p.key).collect();
+    println!("forms plain {plain_forms:?}");
+    assert_eq!(plain_forms[3], 'f', "and in the plain word it ends the word");
     let plain_paths = vectorcraft_brush::qalam::word_outlines("naskh", word);
     let alt_paths = vectorcraft_brush::qalam::word_outlines_alternates("naskh", word, &[], &[(2, 'f')]);
     assert_ne!(format!("{plain_paths:?}"), format!("{alt_paths:?}"), "an alternate draws a different letter");

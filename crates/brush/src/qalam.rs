@@ -231,11 +231,38 @@ pub fn layout_word_kashidas(style: &str, word: &str, kashidas: &[Kashida]) -> Ve
 /// a calligrapher makes over a word, letter by letter.
 pub fn layout_word_alternates(style: &str, word: &str, kashidas: &[Kashida], alternates: &[(usize, char)]) -> Vec<PlacedGlyph> {
     let toks = tokens(word);
+    let asked = |i: usize| alternates.iter().find(|(at, _)| *at == i).map(|(_, form)| *form);
+    // Which letters the word joins, and in which form each is drawn. A form the caller names is
+    // taken as given, and the letters on both sides of it read it as what it is: a letter drawn
+    // isolated or final does not reach the next one, so the next one starts a new join instead of
+    // keeping the form the default layout would have given it.
+    let mut forms: Vec<char> = Vec::with_capacity(toks.len());
+    let mut joins_prev: Vec<bool> = Vec::with_capacity(toks.len());
+    let mut joins_next: Vec<bool> = Vec::with_capacity(toks.len());
+    let mut prev = false;
+    for (i, tok) in toks.iter().enumerate() {
+        let reaches = i + 1 < toks.len() && !matches!(asked(i + 1), Some('n') | Some('f'));
+        let own = match asked(i) {
+            Some(form) => form == 'i' || form == 'm',
+            None => is_dual(tok),
+        };
+        let next = reaches && own;
+        let key = asked(i).unwrap_or(match (prev, next) {
+            (true, true) => 'm',
+            (true, false) => 'f',
+            (false, true) => 'i',
+            (false, false) => 'n',
+        });
+        forms.push(key);
+        joins_prev.push(prev);
+        joins_next.push(next);
+        prev = next;
+    }
     let mut cur = 0.0_f64;
     let mut out: Vec<PlacedGlyph> = Vec::new();
     for (i, tok) in toks.iter().enumerate() {
-        let joined_prev = i > 0 && is_dual(&toks[i - 1]);
-        let joined_next = is_dual(tok) && i + 1 < toks.len();
+        let joined_prev = joins_prev[i];
+        let joined_next = joins_next[i];
         // A kashida sits between the letter at `after` and the one after it, and only where the two
         // letters join at all.
         if joined_prev {
@@ -243,14 +270,7 @@ pub fn layout_word_alternates(style: &str, word: &str, kashidas: &[Kashida], alt
             // between the letter's own left edge (`exit`) and the next letter's right edge (`entry`).
             cur -= kashidas.iter().filter(|k| k.after + 1 == i && k.length > 0.0).map(|k| k.length).sum::<f64>();
         }
-        let asked = match (joined_prev, joined_next) {
-            (true, true) => 'm',
-            (true, false) => 'f',
-            (false, true) => 'i',
-            (false, false) => 'n',
-        };
-        // A letter the caller names a form for is drawn in that form, whatever its neighbours ask.
-        let key = alternates.iter().find(|(at, _)| *at == i).map_or(asked, |(_, form)| *form);
+        let key = forms[i];
         let fam = if tok == "لا" { tok.clone() } else { tok.chars().next().and_then(family).map(String::from).unwrap_or_default() };
         let Some(glyph) = pick_form(style, &fam, key) else { continue };
         let x = cur - if joined_prev { glyph.entry } else { glyph.width };
