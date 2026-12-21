@@ -87,7 +87,7 @@ jobs:
           name: kashida-mouse
           path: |
             dist/kashida-mouse-*.png
-            dist/kashida-probe.txt
+            dist/kashida-probe*.txt
           if-no-files-found: warn
 
       - name: Pack the portable folder

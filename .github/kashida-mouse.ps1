@@ -59,6 +59,9 @@ function Shot([string]$name) {
     Write-Output "saved $name"
 }
 
+Copy-Item kashida-probe.txt dist/kashida-probe-before.txt -Force
+Write-Output "before: $(Get-Content dist/kashida-probe-before.txt -Raw)"
+
 $h = $p.MainWindowHandle
 [KasheedaMouse]::SetForegroundWindow($h) | Out-Null
 Start-Sleep -Milliseconds 900
@@ -85,6 +88,8 @@ Shot "kashida-mouse-dragging.png"
 [KasheedaMouse]::mouse_event(0x0004, 0, 0, 0, [UIntPtr]::Zero)
 Start-Sleep -Milliseconds 600
 Shot "kashida-mouse-after.png"
+Copy-Item kashida-probe.txt dist/kashida-probe-after.txt -Force
+Write-Output "after: $(Get-Content dist/kashida-probe-after.txt -Raw)"
 Copy-Item kashida-probe.txt dist/kashida-probe.txt -Force
 Write-Output "alive: $(-not $p.HasExited)"
 Stop-Process -Id $p.Id -Force
