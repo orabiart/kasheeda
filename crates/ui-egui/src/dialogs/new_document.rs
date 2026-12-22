@@ -929,7 +929,14 @@ mod tests {
 
     /// The open dialog's fields, as `ui.dialog.get` lists them.
     fn fields(app: &VectorcraftApp) -> Value {
-        app.dialogs().unwrap().with(|h| h.get::<Hosted>().unwrap().json_fields().unwrap())
+        let host = app.dialogs().expect("a dialog host");
+        assert!(
+            host.with(|h| h.get::<Hosted>().is_some()),
+            "New Document is not open; the app says {:?} and has {} documents",
+            app.ui.status,
+            app.session.documents().len()
+        );
+        host.with(|h| h.get::<Hosted>().unwrap().json_fields().unwrap())
     }
 
     fn actual_preset_dialog() -> Panel {

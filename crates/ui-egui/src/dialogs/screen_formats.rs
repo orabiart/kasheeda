@@ -12,7 +12,7 @@ use std::cell::Cell;
 use std::rc::Rc;
 use std::sync::LazyLock;
 
-use craft::behavior::{ColumnWidth, IconId};
+use craft::behavior::{ColumnWidth, EditEvent, IconId};
 use craft::egui::{Response, Ui};
 use craft::host::PickRequest;
 use craft::ui::buttons::{Button, IconButton};
@@ -161,7 +161,14 @@ pub(crate) fn save_preset_row(ui: &mut Ui, fields: &mut Map<String, Value>) -> O
     let (mut pick, mut cancel) = (None, false);
     Row::new().show(ui, |ui, _| {
         Text::new(tl!("Name:")).shade(Shade::Muted).show(ui);
-        TextField::new(tl!("Name:"), Bind::bound(&mut typed)).id_salt("efs-save-preset").show(ui);
+        let out = TextField::new(tl!("Name:"), Bind::bound(&mut typed)).id_salt("efs-save-preset").show(ui);
+        // The name Save reads is the field's live draft, so a name typed and then clicked straight on Save
+        // enables it without the field losing focus first.
+        for event in out.events.iter() {
+            if let EditEvent::Update { value, .. } = event {
+                typed = value.clone();
+            }
+        }
         let name = typed.trim();
         if Button::new(tl!("Save")).enabled(!name.is_empty()).show(ui).clicked() {
             pick = Some(PresetPick::Save(name.to_string()));
