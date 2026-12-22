@@ -846,14 +846,16 @@ fn item_row<'r>(cx: &'r RowCx<'_>, key: RowKey, i: usize) -> ListRow<'r> {
         Some(points) => {
             let profile =
                 Picture::painter(Label::Empty, profile_aspect(), move |painter, rect| stroke::paint_profile(painter, rect, Some(points.as_slice())));
-            row = row.trailing_field(profile, |_| {});
+            // Optional: at the narrowest panel width the profile gives up its room before the "Stroke:"
+            // link is squeezed, so the link stays whole instead of being cut to a few points.
+            row = row.optional_field(profile, |_| {});
         }
         None if any_profile => row = row.trailing_space(Picture::painter(Label::Empty, profile_aspect(), |_, _| {})),
         None => {}
     }
     if let Some(widest) = widest_notes {
         row = match stroke_layer.and_then(stroke_notes) {
-            Some(notes) => row.trailing_field(Text::new(notes).shade(Shade::Muted).sample(widest).elide(Elide::End), |_| {}),
+            Some(notes) => row.optional_field(Text::new(notes).shade(Shade::Muted).sample(widest).elide(Elide::End), |_| {}),
             None => row.trailing_space(Text::new(Label::Empty).shade(Shade::Muted).sample(widest)),
         };
     }
