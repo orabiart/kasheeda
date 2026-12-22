@@ -181,6 +181,18 @@ jobs:
           # The whole output of the failures, not the last 400 lines: sixteen tests fail here in a
           # parallel run and their messages are the only record of why.
           KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib panels:: --no-fail-fast -- --nocapture 2>&1 | tail -4000 | tee shot-panels.log
+      # KASHEEDA: the interaction numbers run alone and serially, ahead of the suites that compete
+      # for the runner. The app suite segfaulted on a loaded runner and took the harness's lines with
+      # it, so the numbers live in their own step and their own log; a serial run is also the run a
+      # later one can be compared to, which a run beside a screenshot suite is not.
+      - name: Interaction frame times
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p shots
+          KASHEEDA_SHOT_DIR=$PWD/shots timeout 900 cargo test -p vectorcraft-ui-egui --lib app::tests::interaction_frame_times -- --exact --nocapture --test-threads=1 2>&1 | tail -40 | tee shot-interaction.log
+
       - name: "Window screenshot test: the app and its dialogs"
         continue-on-error: true
         shell: bash
@@ -212,7 +224,7 @@ jobs:
           cd /tmp/shot-logs
           git config user.name "kasheeda ci"
           git config user.email "ci@kasheeda.invalid"
-          cp "$GITHUB_WORKSPACE"/shot-panels.log "$GITHUB_WORKSPACE"/shot-app.log "$GITHUB_WORKSPACE"/shot-dialogs.log "$GITHUB_WORKSPACE"/shot-sixteen-serial.log . 2>/dev/null || true
+          cp "$GITHUB_WORKSPACE"/shot-panels.log "$GITHUB_WORKSPACE"/shot-app.log "$GITHUB_WORKSPACE"/shot-dialogs.log "$GITHUB_WORKSPACE"/shot-sixteen-serial.log "$GITHUB_WORKSPACE"/shot-interaction.log . 2>/dev/null || true
           git add -A
           git commit -q -m "suite logs for ${GITHUB_SHA}" || { echo "nothing new to publish"; exit 0; }
           git push -q origin HEAD:refs/heads/shots
