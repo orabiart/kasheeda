@@ -268,3 +268,75 @@ pub(crate) fn set_placed(ctx: &egui::Context, word: Placed) {
     form.placed = Some(word);
     set_pstate(ctx, ID, form);
 }
+
+#[cfg(test)]
+mod tests {
+    use craft::ui::contract::Role;
+    use vectorcraft_engine::Session;
+
+    use super::*;
+    use crate::tests::panel_harness::Panel;
+
+    /// The app's undo depth: one choice made in the panel is one step.
+    fn undo_depth(panel: &Panel) -> usize {
+        panel.app().session.doc().unwrap().history.undo.len()
+    }
+
+    /// The panel with the word ب س م placed through its own controls: the field, then Place Word.
+    fn panel_with_a_word() -> Panel {
+        let mut app = VectorcraftApp::new(Session::new(), Default::default());
+        app.run("file.new", json!({"width": 400, "height": 400})).unwrap();
+        let mut panel = Panel::new(app, show);
+        panel.room(egui::vec2(400.0, 600.0));
+        panel.type_into("Arabic text", "بسم");
+        panel.click("Place Word");
+        panel.frame();
+        panel
+    }
+
+    /// The Letter form menu is chosen with the mouse, the way a person chooses it: a click opens it, a second
+    /// click on a form redraws the letter picked in that form, the letter keeps the badge that says it is drawn
+    /// another way, and the whole change is one undo step. Choosing a letter is not a change at all.
+    #[test]
+    fn a_form_clicked_in_the_letter_menu_redraws_the_picked_letter_in_it() {
+        let mut panel = panel_with_a_word();
+        let placed = placed(panel.ctx()).expect("the panel placed the word");
+        assert_eq!(placed.text, "بسم");
+        let before = panel.app().session.active().unwrap().doc.clone();
+        let undo = undo_depth(&panel);
+
+        // The word's letters are chips, the first drawn at the right; the middle letter is the one to redraw.
+        assert!(panel.shows("س"), "the panel shows the word's letters: {:?}", panel.names());
+        panel.click("س");
+        let state: Form = pstate(panel.ctx(), ID);
+        assert_eq!(state.letter, 2.0, "the second letter of the word is the one the form applies to");
+        assert!(panel.app().session.active().unwrap().doc == before, "picking a letter changes no shape");
+        assert_eq!(undo_depth(&panel), undo, "and adds no undo step");
+
+        panel.click_role("Letter form", Role::COMBO_BOX);
+        panel.frame();
+        assert!(panel.shows("Final") && panel.shows("As drawn"), "the menu lists the forms: {:?}", panel.names());
+        assert!(panel.app().session.active().unwrap().doc == before, "opening the menu changes no shape");
+        panel.click("Final");
+        panel.frame();
+
+        let state: Form = pstate(panel.ctx(), ID);
+        assert_eq!(state.form, "f", "the panel holds the form the click chose");
+        assert_eq!(state.placed.as_ref().map(|p| p.alternates.clone()), Some(vec![(1usize, 'f')]), "the second letter is drawn in its final form");
+        assert!(panel.app().session.active().unwrap().doc != before, "the word is redrawn in the form the click chose");
+        assert_eq!(undo_depth(&panel), undo + 1, "one click on the menu is one undo step");
+        assert!(panel.shows("س\u{2022}"), "the redrawn letter carries its badge: {:?}", panel.names());
+        assert_eq!(panel.value_role("Letter form", Role::COMBO_BOX).as_deref(), Some("Final"), "the menu shows the form it chose");
+
+        // The form belongs to the letter: another letter of the same word still reads as drawn.
+        panel.click("ب");
+        assert_eq!(panel.value_role("Letter form", Role::COMBO_BOX).as_deref(), Some("As drawn"), "a letter without a form of its own reads as drawn");
+        panel.click("س");
+        assert_eq!(panel.value_role("Letter form", Role::COMBO_BOX).as_deref(), Some("Final"), "the redrawn letter reads as the form it has");
+
+        // One undo takes the whole change back, as it was one click that made it.
+        panel.app().run("edit.undo", json!({})).unwrap();
+        assert!(panel.app().session.active().unwrap().doc == before, "one undo puts the word back as it was");
+        assert_eq!(undo_depth(&panel), undo);
+    }
+}
