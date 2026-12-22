@@ -1069,3 +1069,59 @@ fn arabic_word_alternates_panel_shot() {
     println!("the word's letters {letters:?}");
     assert_eq!(letters.len(), 4, "the word is four letters, so letter 3 is the lam");
 }
+
+/// Phase-0 numbers for the interaction plan: the frame time while scrolling a document of five thousand
+/// paths, and what one move of a two-hundred-object selection costs with the frame that draws it.
+///
+/// Printed, never asserted: the number is the point, and a gate on a shared runner fails on the neighbour's
+/// load rather than on our work. The same runner and the same file before and after is what makes "faster"
+/// mean anything; the run's log is where the before and the after are kept.
+#[test]
+fn interaction_frame_times() {
+    use craft::ui::testing::pointer;
+    use egui::Event;
+
+    let mut app = app_with_a_document();
+    let mut ids = Vec::new();
+    for i in 0..5000 {
+        let (x, y) = ((i % 100) as f64 * 30.0, (i / 100) as f64 * 30.0);
+        let made = app.run("shape.rectangle", json!({"x": x, "y": y, "width": 20.0, "height": 20.0})).expect("a rectangle");
+        if i < 200 {
+            ids.push(made["id"].clone());
+        }
+    }
+    app.run("select.set", json!({"ids": ids})).expect("a selection of the first two hundred");
+    let app = Rc::new(RefCell::new(app));
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    fixture.room(egui::vec2(1440.0, 900.0));
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    let mut frame = |fixture: &mut Fixture, events: Vec<Event>| -> f64 {
+        crate::testing::fixture_input(&mut app.borrow_mut(), fixture);
+        let started = std::time::Instant::now();
+        fixture.frame(events);
+        started.elapsed().as_secs_f64() * 1000.0
+    };
+    for _ in 0..8 {
+        frame(&mut fixture, Vec::new());
+    }
+    let mut scroll = Vec::new();
+    for _ in 0..60 {
+        scroll.push(frame(&mut fixture, vec![pointer::wheel(-40.0)]));
+    }
+    let mut moves = Vec::new();
+    for _ in 0..60 {
+        app.borrow_mut().run("object.move", json!({"dx": 0.5, "dy": 0.5})).expect("a move of the selection");
+        moves.push(frame(&mut fixture, Vec::new()));
+    }
+    let stat = |times: &mut Vec<f64>| {
+        times.sort_by(|a, b| a.partial_cmp(b).expect("a real duration"));
+        (times[times.len() / 2], times[times.len() * 95 / 100])
+    };
+    let (scroll50, scroll95) = stat(&mut scroll);
+    let (move50, move95) = stat(&mut moves);
+    println!("interaction: 5000 paths, 200 selected, 1440x900");
+    println!("scroll frame ms: p50 {scroll50:.2} p95 {scroll95:.2}");
+    println!("move+frame ms: p50 {move50:.2} p95 {move95:.2}");
+}
