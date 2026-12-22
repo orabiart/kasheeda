@@ -68,9 +68,13 @@ use crate::panel_drag::PanelDrag;
 
 /// The Angle field's preset menu, degrees.
 const ANGLE_PRESETS: [f64; 9] = [-180.0, -135.0, -90.0, -45.0, 0.0, 45.0, 90.0, 135.0, 180.0];
-/// The header's columns: the thumbnail with its swatch menu, and the type buttons with Edit Gradient, each as wide
-/// as its content.
-const BESIDE: [ColumnWidth; 2] = [ColumnWidth::Content, ColumnWidth::Content];
+/// The header's columns: the thumbnail with its swatch menu as wide as its content, and the type buttons with Edit
+/// Gradient taking the rest. A content-width second column measures a wrapping row at its least, so the type row
+/// wrapped even in a wide panel and its buttons stood a line below the thumbnail's top.
+const BESIDE: [ColumnWidth; 2] = [ColumnWidth::Content, ColumnWidth::fill(1.0)];
+/// The width the header needs to stand beside the thumbnail: the thumbnail, the five type segments and their gaps.
+/// Below it the header stacks, because the segments are one control that does not wrap and would run past the panel.
+const HEADER_BESIDE_MIN: f32 = 300.0;
 /// The Aspect Ratio field's preset menu, percent.
 const ASPECT_PRESETS: [f64; 9] = [10.0, 25.0, 50.0, 75.0, 100.0, 150.0, 200.0, 300.0, 400.0];
 // PLAN: the sheet drops `HIDE_OPTIONS` and `HIDE_PRESETS`, but each key is read by `show`, `menu_states` and `run`; kept as the op.A5 hide-store keys.
@@ -316,8 +320,17 @@ fn body(app: &mut VectorcraftApp, ui: &mut Ui) {
             fill_box(app, ui, &g, is_grad);
             super::proxy(app, ui);
         });
+    } else if ui.available_width() < HEADER_BESIDE_MIN {
+        // A narrow panel stacks the header: the type buttons go under the thumbnail rather than beside it.
+        Stack::new().show(ui, |ui, _| {
+            Row::new().show(ui, |ui, _| fill_box(app, ui, &g, is_grad));
+            type_row(app, ui);
+            if Button::new(tl!("Edit Gradient")).show(ui).clicked() {
+                app.select_tool("gradient");
+            }
+        });
     } else {
-        // The type buttons go beside the thumbnail, level with its top, or under it in a narrow panel.
+        // The type buttons go beside the thumbnail, level with its top.
         Grid::new(&BESIDE).cells(CellAlign::Top).show(ui, |ui, _| {
             Row::new().show(ui, |ui, _| fill_box(app, ui, &g, is_grad));
             Stack::new().show(ui, |ui, _| {

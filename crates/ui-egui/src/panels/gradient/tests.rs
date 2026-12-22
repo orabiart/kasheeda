@@ -471,7 +471,7 @@ fn the_gradient_panel_stays_inside_its_dock_column() {
     }
 }
 
-/// In a panel at the narrowest panel width the Type, Method, Spread and stop rows wrap: their controls stay inside
+/// In a panel at its least width the Type, Method, Spread and stop rows wrap: their controls stay inside
 /// the panel, except the last type button. The five type buttons are one `Segmented` control, which keeps its
 /// segments on one line, so at this width Freeform Gradient reaches 2 pt past the panel's right edge. The test
 /// holds that button to the 2 pt until the widget can wrap its segments.
@@ -494,7 +494,7 @@ fn the_gradient_rows_wrap_in_a_narrow_panel() {
     ];
     for lang in ["en", "fr"] {
         let asked: Vec<&str> = names.iter().copied().chain(["Freeform Gradient"]).collect();
-        let panel = shown(lang, Place::Floating(crate::panel_docking::PANEL_MIN_WIDTH), select_a_stop, &asked);
+        let panel = shown(lang, Place::Floating(crate::panel_docking::WIDE_PANEL_MIN_WIDTH), select_a_stop, &asked);
         let past = panel.past_named(&names);
         assert!(past.is_empty(), "past the panel in {lang}: {past:?}");
         for freeform in panel.rects("Freeform Gradient") {
