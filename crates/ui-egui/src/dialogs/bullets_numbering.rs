@@ -951,6 +951,11 @@ mod tests {
         let before = state(&panel);
         assert_eq!(before.0, "left");
         panel.click_role("Alignment:", Role::COMBO_BOX);
+        // Whether the press opened the list: its entries are named in the frame, and an Escape that closes
+        // the dialog instead can only be explained by a list that never opened.
+        let listed: Vec<String> =
+            panel.names().into_iter().filter(|name| ["Left", "Center", "Right", "Justify", "Left Align", "Align Left"].contains(&name.as_str())).collect();
+        assert!(!listed.is_empty(), "the press opens the alignment list; the frame names {listed:?} of its entries");
         panel.key(Key::ArrowDown, Modifiers::NONE);
         panel.frame();
         assert_eq!(state(&panel), before, "a highlighted alignment changes no field and leaves the type as it was");
