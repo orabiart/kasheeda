@@ -4,9 +4,6 @@
 # suites' failures against this list, so a run says "no new failures" instead of "sixteen", and a
 # real regression cannot hide among them. Take a line out when its test is fixed.
 #
-# appearance: the "Stroke:" link is squeezed to 8 pt at the narrowest panel width (220 pt) where a
-# 400 pt panel shows it 43 pt wide, so the label is cut rather than shown whole.
-panels::appearance::tests::the_narrowest_group_shows_the_stroke_and_fill_labels_whole
 # gradient: the thumbnail stands 22 pt higher than the type buttons in a 400 pt panel.
 panels::gradient::tests::the_gradient_rows_stay_on_one_line_in_a_wide_panel
 # gradient: rows run past the panel edge in a narrow panel (Diamond Gradient reaches x 746 of 768).
