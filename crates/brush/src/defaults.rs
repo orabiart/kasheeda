@@ -135,6 +135,21 @@ fn calli(name: &str, angle: f64, roundness: f64, size: f64) -> Brush {
     Brush { name: name.into(), kind: BrushKind::Calligraphic(Calligraphic { angle, roundness, size, ..Default::default() }) }
 }
 
+/// A calligraphic brush from Line Vector's catalogue, whose `roundness` is a fraction (1 is round) where
+/// ours is a percentage, and whose single `variation` varies the nib's size.
+fn line_vector_calligraphic(name: &str, angle: f64, roundness: f64, size: f64, variation: f64) -> Brush {
+    Brush {
+        name: name.into(),
+        kind: BrushKind::Calligraphic(Calligraphic {
+            angle,
+            roundness: roundness * 100.0,
+            size,
+            variation: [0.0, 0.0, variation * size],
+            ..Default::default()
+        }),
+    }
+}
+
 /// The default library.
 pub fn defaults() -> &'static [Brush] {
     static LIB: OnceLock<Vec<Brush>> = OnceLock::new();
@@ -143,6 +158,21 @@ pub fn defaults() -> &'static [Brush] {
             calli("3 pt. Round", 0.0, 100.0, 3.0),
             calli("6 pt. Flat", 45.0, 15.0, 6.0),
             calli("10 pt. Oval", 30.0, 45.0, 10.0),
+            // Line Vector's brush catalogue (linestudio.art, 1.0.2), its linear group and the Arabic pens
+            // whose nib our ellipse can hold. The two rectangular nibs (kufi, naskh-rect) and the eight dry
+            // pens are not here: a nib shape and a dryness are not in this model yet.
+            line_vector_calligraphic("مربع ٣", 0.0, 1.0, 3.0, 0.0),
+            line_vector_calligraphic("مربع ٦", 0.0, 1.0, 6.0, 0.0),
+            line_vector_calligraphic("مسطح ٤٥°", 45.0, 0.2, 10.0, 0.0),
+            line_vector_calligraphic("مسطح أفقي", 0.0, 0.2, 10.0, 0.0),
+            line_vector_calligraphic("مسطح رأسي", 90.0, 0.2, 10.0, 0.0),
+            line_vector_calligraphic("فرشاة متغيرة", 30.0, 0.6, 9.0, 0.55),
+            line_vector_calligraphic("قلم نسخ", 80.0, 0.16, 11.0, 0.0),
+            line_vector_calligraphic("قلم ثلث", 80.0, 0.14, 18.0, 0.0),
+            line_vector_calligraphic("قلم ديواني", 90.0, 0.18, 13.0, 0.0),
+            line_vector_calligraphic("قلم رقعة", 65.0, 0.22, 11.0, 0.0),
+            line_vector_calligraphic("قلم فارسي", 50.0, 0.15, 13.0, 0.0),
+            line_vector_calligraphic("قلم مغربي", 20.0, 0.7, 8.0, 0.25),
             Brush {
                 name: "Charcoal".into(),
                 kind: BrushKind::Art(ArtBrush { art: charcoal_art(), colorization: Colorization::Tints, ..Default::default() }),
