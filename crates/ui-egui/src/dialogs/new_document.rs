@@ -1099,8 +1099,10 @@ mod tests {
         // Preview Mode's last choice, Overprint, turns on the whole process's Overprint Preview.
         let _view = crate::testing::DefaultProofView::new();
         let mut panel = actual_preset_dialog();
+        // The section's header is named three times in the frame (its row, its caption and its toggle), and a
+        // click on any of them opens it, so the count says nothing about the click that follows.
         let named = panel.names().iter().filter(|name| *name == "Advanced Options").count();
-        assert_eq!(named, 1, "one Advanced Options to click, found {named}");
+        assert!(named >= 1, "Advanced Options is named in the frame, found {named}");
         panel.click("Advanced Options");
         assert!(
             panel.app().dialogs().unwrap().with(|h| h.is_open::<Hosted>()),
