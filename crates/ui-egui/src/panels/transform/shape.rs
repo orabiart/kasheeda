@@ -3,7 +3,7 @@
 
 use std::ops::RangeInclusive;
 
-use craft::behavior::Mixed;
+use craft::behavior::{EditPolicy, Mixed};
 use craft::ui::buttons::Button;
 use craft::ui::contract::{Bind, Bracket, Props as _, Show as _, ShowContainer as _};
 use craft::ui::form::Field;
@@ -235,7 +235,13 @@ fn corner_kind_row(app: &mut VectorcraftApp, ui: &mut Ui, kind: Option<CornerKin
     let entries = corner_entries();
     let mut edit = None;
     Field::new(tl!("Corner")).show(ui, |ui, _| {
-        edit = Some(Select::new(tl!("Corner"), Bind::given(kind.map_or(Mixed::Mixed, Mixed::Same)), &entries).number_cell().show(ui));
+        // OnCommit: a kind the open menu highlights is not chosen yet, so the arrow keys leave the shape
+        // as it was and only Enter or a click sets a kind.
+        edit = Some(
+            Select::new(tl!("Corner"), Bind::given(kind.map_or(Mixed::Mixed, Mixed::Same)).policy(EditPolicy::OnCommit), &entries)
+                .number_cell()
+                .show(ui),
+        );
     });
     if let Some(edit) = edit {
         apply_edits(app, &edit, EditPath::Scope, |app, k, _| set_live_shape(app, json!({ "kind": k })));
