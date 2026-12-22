@@ -164,7 +164,12 @@ jobs:
           set -o pipefail
           mkdir -p shots
           # Every UI test, not a name filter: a filtered run hid a failing link-label test.
-          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --no-fail-fast -- --nocapture 2>&1 | tail -400 | tee shot.log
+          # Four at a time, not the machine's count: the whole suite at once ran the runner out of
+          # memory and it was taken away mid-step three times tonight (exit 143, "the runner has
+          # received a shutdown signal"), which cost the run its end and its verdict. The steps
+          # above run their modules at full parallelism, and they are what shows a test that
+          # collides with another; this one is here to run everything once and finish.
+          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --no-fail-fast -- --nocapture --test-threads=4 2>&1 | tail -400 | tee shot.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
