@@ -173,6 +173,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
+          set +e
           mkdir -p shots
           # The whole output of the failures, not the last 400 lines: sixteen tests fail here in a
           # parallel run and their messages are the only record of why.
@@ -183,8 +184,13 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p shots
-          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib app:: --no-fail-fast -- --nocapture 2>&1 | tail -400 | tee shot-app.log
-          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib dialogs:: --no-fail-fast -- --nocapture 2>&1 | tail -4000 | tee shot-dialogs.log
+          # Both suites run whatever the first one does: the app suite segfaulted once on a loaded
+          # runner (SIGSEGV, no failing test) and `-e` then skipped the dialogs suite entirely, so the
+          # run had no dialogs log and the check below had nothing to read. Four at a time keeps the
+          # runner's memory in bounds.
+          set +e
+          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib app:: --no-fail-fast -- --nocapture --test-threads=4 2>&1 | tail -400 | tee shot-app.log
+          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib dialogs:: --no-fail-fast -- --nocapture --test-threads=4 2>&1 | tail -4000 | tee shot-dialogs.log
       # KASHEEDA: the two suite logs onto the shots branch the moment they exist. The runner has been
       # taken away after these steps and before the artifact upload three times tonight, and the only
       # record of which tests failed went with it.
@@ -216,7 +222,9 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          names() { grep -a -A 400 '^failures:$' "$1" 2>/dev/null | grep -a -oE '^    [a-z_0-9]+::[a-zA-Z_0-9:]+' | sed 's/^ *//'; }
+          # A log that is not there, or one with no failures, is no failure of this step: `grep` exits
+          # 1 and with `pipefail` and `-e` that ended the step before it printed anything.
+          names() { { grep -a -A 400 '^failures:$' "$1" 2>/dev/null | grep -a -oE '^    [a-z_0-9]+::[a-zA-Z_0-9:]+' | sed 's/^ *//'; } || true; }
           { names shot-panels.log; names shot-dialogs.log; } | sort -u > /tmp/failed.txt
           grep -v '^#' .github/known-linux-failures.txt | grep -v '^$' | sort -u > /tmp/known.txt
           echo "failed (${PWD}):"; cat /tmp/failed.txt
