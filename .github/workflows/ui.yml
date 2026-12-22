@@ -144,6 +144,9 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
+          # A failing test must not end the loop: the first one did, and that is why only one of the
+          # sixteen was measured last time.
+          set +e
           for t in \
             panels::appearance::tests::the_narrowest_group_shows_the_stroke_and_fill_labels_whole \
             panels::gradient::tests::the_gradient_rows_stay_on_one_line_in_a_wide_panel \
