@@ -1052,7 +1052,16 @@ mod tests {
                 assert!(!app.dialogs().unwrap().with(|h| h.is_open::<Hosted>()), "Escape from a modal field cancels New Document");
                 assert!(app.session.documents().is_empty());
             }
+            // The Escape's close lands on the frames after the key: let it, so it cannot take the dialog
+            // this reopens.
+            panel.frame();
+            panel.frame();
             open(&mut panel.app());
+            assert!(
+                panel.app().dialogs().unwrap().with(|h| h.is_open::<Hosted>()),
+                "New Document reopens after the Escape closed it; the app says {:?}",
+                panel.app().ui.status
+            );
             set(&panel.app(), "preset", json!("Cancel fixture")).unwrap();
             panel.frame();
             assert_eq!(fields(&panel.app()), original);
