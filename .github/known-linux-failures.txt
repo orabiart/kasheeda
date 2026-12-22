@@ -1,8 +1,9 @@
-# The tests that fail on the Linux runners and nowhere else, with what each one says. Every one of
-# them is a layout or focus assumption that only holds on the machine it was written on: text is
-# wider here, and there is no window manager to give a popup the keyboard. The run compares the two
-# suites' failures against this list, so a run says "no new failures" instead of "sixteen", and a
-# real regression cannot hide among them. Take a line out when its test is fixed.
+# The tests that fail on the Linux runners and nowhere else, with what each one says. The run
+# compares the two suites' failures against this list, so a run says "no new failures" instead of
+# "eight", and a real regression cannot hide among them. Take a line out when its test is fixed.
+#
+# Nine of the sixteen are fixed and proven by a run; seven are left. save_options went in run
+# 51102651485 at 292a654: the filters offer the template's extensions as the platform names them.
 #
 # gradient: the thumbnail stands 22 pt higher than the type buttons in a 400 pt panel.
 panels::gradient::tests::the_gradient_rows_stay_on_one_line_in_a_wide_panel
@@ -12,8 +13,6 @@ dialogs::bullets_numbering::tests::a_highlighted_alignment_applies_only_once_it_
 # and the four preset cards do not fit on one row (three do), and the labels take two rows.
 dialogs::new_document::tests::canceled_new_document_preview_preserves_preset
 dialogs::new_document::tests::new_document_choice_enter_commits_before_create
-# save_options: the file filters come back as "Kasheeda Template" and "PDF-compatible .ait template".
-dialogs::save_options::tests::save_a_copy_and_template_suggest_their_names
 # screen_formats: a typed name does not enable Save until the field loses focus, and a cancelled
 # field keeps its opening value.
 dialogs::screen_formats::tests::a_new_preset_name_can_be_saved_by_a_direct_click_without_tab
