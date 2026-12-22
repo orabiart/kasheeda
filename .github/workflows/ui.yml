@@ -200,7 +200,7 @@ jobs:
           cd /tmp/shot-logs
           git config user.name "kasheeda ci"
           git config user.email "ci@kasheeda.invalid"
-          cp "$GITHUB_WORKSPACE"/shot-panels.log "$GITHUB_WORKSPACE"/shot-app.log "$GITHUB_WORKSPACE"/shot-dialogs.log . 2>/dev/null || true
+          cp "$GITHUB_WORKSPACE"/shot-panels.log "$GITHUB_WORKSPACE"/shot-app.log "$GITHUB_WORKSPACE"/shot-dialogs.log "$GITHUB_WORKSPACE"/shot-sixteen-serial.log . 2>/dev/null || true
           git add -A
           git commit -q -m "suite logs for ${GITHUB_SHA}" || { echo "nothing new to publish"; exit 0; }
           git push -q origin HEAD:refs/heads/shots
