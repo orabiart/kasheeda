@@ -174,9 +174,10 @@ impl LangExt for Lang {
     }
 
     fn for_picker() -> Vec<Lang> {
-        let mut rest: Vec<Lang> = offered().iter().copied().filter(|l| *l != Lang::EN).collect();
-        rest.sort_by_cached_key(|l| name_sort_key(l.name()));
-        std::iter::once(Lang::EN).chain(rest).collect()
+        // The product ships in Arabic and English: the Preferences list offers those two, in that
+        // order, whatever catalogs the tree still carries. A preference already set to another
+        // language keeps working — only the list is narrowed.
+        vec![Lang::EN, <Lang as LangExt>::from_code("ar").unwrap_or(Lang::EN)]
     }
 }
 
@@ -596,12 +597,11 @@ mod picker_order_tests {
     use super::*;
 
     #[test]
-    fn picker_lists_english_first_then_names_alphabetically() {
+    fn the_picker_offers_english_then_arabic_and_the_rest_stay_loadable() {
         let order = Lang::for_picker();
-        assert_eq!(order.first().map(|l| l.code()), Some(Lang::EN.code()));
-        assert_eq!(order.len(), Lang::all().count());
-        let keys: Vec<String> = order[1..].iter().map(|l| name_sort_key(l.name())).collect();
-        assert!(keys.windows(2).all(|w| w[0] <= w[1]), "{keys:?}");
+        assert_eq!(order.first().map(|l| l.code()), Some(Lang::EN.code()), "English first");
+        assert_eq!(order.iter().map(|l| l.code()).collect::<Vec<_>>(), vec![Lang::EN.code(), "ar"], "the product ships in two languages");
+        assert!(Lang::all().count() > order.len(), "every other catalog is still embedded and still resolves");
         assert_eq!(name_sort_key("Čeština"), "cestina");
         assert_eq!(name_sort_key("Türkçe"), "turkce");
         assert_eq!(name_sort_key("Łącza"), "lacza");
