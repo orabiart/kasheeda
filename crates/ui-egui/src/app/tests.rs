@@ -1111,9 +1111,18 @@ fn interaction_frame_times() {
         scroll.push(frame(&mut fixture, vec![pointer::wheel(-40.0)]));
     }
     let mut moves = Vec::new();
+    let mut commands = Vec::new();
+    let mut draws = Vec::new();
     for _ in 0..60 {
+        let started = std::time::Instant::now();
         app.borrow_mut().run("object.move", json!({"dx": 0.5, "dy": 0.5})).expect("a move of the selection");
+        commands.push(started.elapsed().as_secs_f64() * 1000.0);
         moves.push(frame(&mut fixture, Vec::new()));
+    }
+    // The same frames with nothing changed: what a frame of this document costs on its own, so the
+    // move's price and the drawing's price can be told apart.
+    for _ in 0..60 {
+        draws.push(frame(&mut fixture, Vec::new()));
     }
     let stat = |times: &mut Vec<f64>| {
         times.sort_by(|a, b| a.partial_cmp(b).expect("a real duration"));
@@ -1121,7 +1130,11 @@ fn interaction_frame_times() {
     };
     let (scroll50, scroll95) = stat(&mut scroll);
     let (move50, move95) = stat(&mut moves);
+    let (command50, command95) = stat(&mut commands);
+    let (draw50, draw95) = stat(&mut draws);
     println!("interaction: 5000 paths, 200 selected, 1440x900");
     println!("scroll frame ms: p50 {scroll50:.2} p95 {scroll95:.2}");
     println!("move+frame ms: p50 {move50:.2} p95 {move95:.2}");
+    println!("  the move alone ms: p50 {command50:.2} p95 {command95:.2}");
+    println!("  an unchanged frame ms: p50 {draw50:.2} p95 {draw95:.2}");
 }
