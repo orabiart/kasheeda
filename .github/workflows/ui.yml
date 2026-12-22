@@ -136,6 +136,35 @@ jobs:
             echo "== $t"
             cargo test -p vectorcraft-ui-egui --lib "$t" -- --exact --nocapture 2>&1 | tail -40
           done
+      # KASHEEDA: the sixteen tests that fail when the panels and dialogs suites run in parallel, one
+      # at a time. If they pass here the failure is the suite's, and the fix is in the harness; if
+      # they fail here too it is the program on Linux and the fix is in the program.
+      - name: The sixteen, one at a time
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          for t in \
+            panels::appearance::tests::the_narrowest_group_shows_the_stroke_and_fill_labels_whole \
+            panels::gradient::tests::the_gradient_rows_stay_on_one_line_in_a_wide_panel \
+            panels::gradient::tests::the_gradient_rows_wrap_in_a_narrow_panel \
+            panels::image_trace::tests::preview_trace_and_expand_stay_reachable_in_a_compact_panel \
+            panels::transform::tests::properties_panel_single_rectangle_corner_kind_applies_only_when_chosen \
+            panels::transform::tests::transform_panel_single_rectangle_corner_kind_applies_only_when_chosen \
+            dialogs::bullets_numbering::tests::a_highlighted_alignment_applies_only_once_it_is_chosen \
+            dialogs::composite_fonts::tests::sample_lines_follow_vertical_scale \
+            dialogs::new_document::tests::canceled_new_document_preview_preserves_preset \
+            dialogs::new_document::tests::new_document_choice_enter_commits_before_create \
+            dialogs::new_document::tests::new_document_labels_sit_above_their_fields \
+            dialogs::new_document::tests::new_document_presets_show_four_columns_at_the_default_size \
+            dialogs::save_options::tests::save_a_copy_and_template_suggest_their_names \
+            dialogs::screen_formats::tests::a_new_preset_name_can_be_saved_by_a_direct_click_without_tab \
+            dialogs::screen_formats::tests::cancelled_scale_suffix_and_preset_name_typing_keep_the_opening_values \
+            dialogs::text_import::tests::refused_text_import_does_not_change_the_next_files_options ; do
+            echo "== $t"
+            cargo test -p vectorcraft-ui-egui --lib "$t" -- --exact --nocapture 2>&1 | tail -25
+          done | tee shot-sixteen-serial.log
+
       - name: "Window screenshot test: the panels"
         continue-on-error: true
         shell: bash
