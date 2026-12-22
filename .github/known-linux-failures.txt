@@ -6,20 +6,12 @@
 #
 # gradient: the thumbnail stands 22 pt higher than the type buttons in a 400 pt panel.
 panels::gradient::tests::the_gradient_rows_stay_on_one_line_in_a_wide_panel
-# gradient: rows run past the panel edge in a narrow panel (Diamond Gradient reaches x 746 of 768).
-panels::gradient::tests::the_gradient_rows_wrap_in_a_narrow_panel
-# image_trace: scrolling does not reach the end of the Advanced section in a compact panel.
-panels::image_trace::tests::preview_trace_and_expand_stay_reachable_in_a_compact_panel
 # bullets_numbering: Escape closes the dialog instead of the open list.
 dialogs::bullets_numbering::tests::a_highlighted_alignment_applies_only_once_it_is_chosen
-# composite_fonts: the sample line ratio comes out 52.452 where 72.8325 is expected.
-dialogs::composite_fonts::tests::sample_lines_follow_vertical_scale
 # new_document: the dialog host holds no dialog when the fields are read, so the read unwraps None;
 # and the four preset cards do not fit on one row (three do), and the labels take two rows.
 dialogs::new_document::tests::canceled_new_document_preview_preserves_preset
 dialogs::new_document::tests::new_document_choice_enter_commits_before_create
-dialogs::new_document::tests::new_document_labels_sit_above_their_fields
-dialogs::new_document::tests::new_document_presets_show_four_columns_at_the_default_size
 # save_options: the file filters come back as "Kasheeda Template" and "PDF-compatible .ait template".
 dialogs::save_options::tests::save_a_copy_and_template_suggest_their_names
 # screen_formats: a typed name does not enable Save until the field loses focus, and a cancelled
