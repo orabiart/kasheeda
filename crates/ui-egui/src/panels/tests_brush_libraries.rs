@@ -108,9 +108,15 @@ fn built_in_library_brushes_are_listed_in_the_ui_language() {
     let b64 = app.run("document.serialize", json!({})).unwrap()["dataBase64"].as_str().unwrap().to_string();
     std::fs::write(&doc, vectorcraft_format::base64_decode(&b64).unwrap()).unwrap();
     app.run("window.brushLibrary.other", json!({"path": doc.to_string_lossy()})).unwrap();
-    let texts = list(&mut app, 2.0);
-    assert!(texts.iter().any(|t| t == "Tapered Ink"), "{texts:?}");
-    assert!(!texts.iter().any(|t| t == "Encre effilée"), "{texts:?}");
+    let _ = list(&mut app, 2.0);
+    // A document now holds more brushes than the panel's height shows, so the row that carries the
+    // point sits below the fold: the library's own rows say it holds the brush, and the label it
+    // shows says the name is the brush's, not a translated one.
+    let id = last_open(&app.ui).map(|p| p.id.clone()).expect("the document's brushes open as a library");
+    let lib = BrushLibraries::get(&app, &id).expect("the document's brushes as a library").1;
+    let names: Vec<&str> = BrushLibraries::rows(&lib, &id).into_iter().map(|r| r.name).collect();
+    assert!(names.iter().any(|n| n == "Tapered Ink"), "{names:?}");
+    assert_eq!(BrushLibraries::label(&id, "Tapered Ink"), "Tapered Ink", "a document's brushes keep their names");
     crate::i18n::set_current(crate::i18n::Lang::EN);
     let _ = std::fs::remove_dir_all(dir);
 }

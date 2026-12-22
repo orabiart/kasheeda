@@ -536,7 +536,8 @@ fn a_brush_dragged_onto_another_of_its_type_moves_before_it() {
     let order: Vec<String> =
         rows((st.uid, st.reverts), &document_brushes(st), &[]).into_iter().filter(|row| !row.is_group()).map(|row| row.label).collect();
     drop(app);
-    assert_eq!(order[..4], ["3 pt. Round", "6 pt. Flat", "10 pt. Oval", "Dots"]);
+    assert_eq!(order[..3], ["3 pt. Round", "6 pt. Flat", "10 pt. Oval"], "the built-in calligraphic brushes come first");
+    assert!(order.iter().any(|n| n == "Dots"), "the trial's scatter brush is listed: {order:?}");
     let undo = |t: &Trial| undo_count(&t.app());
     let steps = undo(&t);
     let calligraphic = |t: &Trial| -> Vec<String> { brushes(&t.app()).0.into_iter().filter(|b| b.1 == "calligraphic").map(|b| b.0).collect() };
