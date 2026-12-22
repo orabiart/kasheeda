@@ -42,7 +42,10 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          cargo test -p vectorcraft-ui-egui --no-run -j 2 2>&1 | tail -400
+          # Four jobs: at two the build ran 45 to 70 minutes, long enough that the runner was taken
+          # away mid-build twice tonight, and a killed job saves no cache, so the next run started cold
+          # again. The tests themselves stay at four threads; this is the compiler.
+          cargo test -p vectorcraft-ui-egui --no-run -j 4 2>&1 | tail -400
           free -m; df -h /
       # The Arabic catalog, on its own and before anything long: one test says every row of ar.tsv
       # loads and the catalog raises no warning, and it is the first thing to know about a build.
