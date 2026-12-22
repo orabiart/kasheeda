@@ -182,7 +182,22 @@ fn check_corner_kind_menu(draw: fn(&mut VectorcraftApp, &mut Ui), single: bool, 
 
     p.click_role(menu, Role::COMBO_BOX);
     p.key(Key::ArrowDown, Modifiers::NONE);
-    assert!(p.app().session.active().unwrap().doc == original, "{menu}: highlighting a kind leaves the rectangle as it was");
+    // A highlight that reached the document either changed the corner kinds (the menu applied the one
+    // it highlighted) or changed the node another way (the arrow reached the app as a nudge). Say
+    // which, so the failure names the defect instead of leaving it to be guessed.
+    if p.app().session.active().unwrap().doc != original {
+        let now = kinds(&p);
+        let node = |p: &Panel| {
+            let app = p.app();
+            let node = app.session.active().unwrap().doc.node(NodeId(id)).unwrap();
+            format!("{:?}", node.kind)
+        };
+        panic!(
+            "{menu}: highlighting a kind leaves the rectangle as it was; the corner kinds are now {now:?} where they were {:?}. A kind that changed means the menu applied its highlight; anything else means the arrow reached the app. The node now: {}",
+            [CornerKind::ALL[0]; 4],
+            node(&p)
+        );
+    }
     p.key(Key::Escape, Modifiers::NONE);
     assert!(p.shows(menu), "{menu}: the panel still shows the menu after Escape");
     assert!(p.app().session.active().unwrap().doc == original, "{menu}: Escape leaves the rectangle as it was");
