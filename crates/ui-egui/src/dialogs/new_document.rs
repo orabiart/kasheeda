@@ -1090,7 +1090,14 @@ mod tests {
         // Preview Mode's last choice, Overprint, turns on the whole process's Overprint Preview.
         let _view = crate::testing::DefaultProofView::new();
         let mut panel = actual_preset_dialog();
+        let named = panel.names().iter().filter(|name| *name == "Advanced Options").count();
+        assert_eq!(named, 1, "one Advanced Options to click, found {named}");
         panel.click("Advanced Options");
+        assert!(
+            panel.app().dialogs().unwrap().with(|h| h.is_open::<Hosted>()),
+            "Advanced Options leaves the dialog open; the app says {:?}",
+            panel.app().ui.status
+        );
         for (label, key) in [
             ("Units", "units"),
             ("Background Contents", "backgroundContents"),
