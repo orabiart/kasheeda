@@ -13,10 +13,6 @@ panels::gradient::tests::the_gradient_rows_stay_on_one_line_in_a_wide_panel
 panels::gradient::tests::the_gradient_rows_wrap_in_a_narrow_panel
 # image_trace: scrolling does not reach the end of the Advanced section in a compact panel.
 panels::image_trace::tests::preview_trace_and_expand_stay_reachable_in_a_compact_panel
-# transform: ArrowDown reaches the document instead of the open menu, so the corner kind changes on
-# highlight rather than on Enter. Twice, once per panel that draws the same menu.
-panels::transform::tests::properties_panel_single_rectangle_corner_kind_applies_only_when_chosen
-panels::transform::tests::transform_panel_single_rectangle_corner_kind_applies_only_when_chosen
 # bullets_numbering: Escape closes the dialog instead of the open list.
 dialogs::bullets_numbering::tests::a_highlighted_alignment_applies_only_once_it_is_chosen
 # composite_fonts: the sample line ratio comes out 52.452 where 72.8325 is expected.
