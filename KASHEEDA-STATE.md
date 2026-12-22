@@ -58,9 +58,16 @@ final and the mim after it becomes isolated, forms `i m m f` to `i f f n` in the
 Proven in the program: ui run 50900166307 at 740facf, step "The letter alternates", log
 "document json bytes plain 1369 after 1381", "test app::tests::arabic_word_alternates_shot ... ok";
 the pair `alternates-before.png` / `alternates-after.png` shows the same word in the same crop, the
-lam's medial join gone and its final bowl drawn. What is missing: no panel control to pick a letter
-and its form (the panel-side `set_alternates` exists and nothing calls it), and no badge on a letter
-that carries an alternate.
+lam's medial join gone and its final bowl drawn. The panel half landed after it: the Arabic Word panel lists the letters of the word it placed (one
+button per letter, right to left), a letter drawn in a form of its own carries a badge on its chip,
+and a "Letter form" control offers As drawn, Isolated, Initial, Medial and Final for the chosen
+letter, rebuilding the word in place in one undo step; on the canvas the letter carries a small disc
+with the form's letter on it, above the letter, in the selection colour. The panel opens at 260 by
+470 (the table in `panel_docking.rs`) so the letters and the form sit in sight instead of behind a
+scroll. Proven in run 50925460598 at b430f4b: `arabic_word_alternates_panel_shot` passes (2 tests),
+log "panel document json bytes 1367 -> 1381", "the word's letters [mim, ayn, lam, mim]", and the
+pair `alternates-panel-before.png` / `alternates-panel-after.png` shows the same panel and the same
+word before and after, the selected chip with its badge and the form reading Final.
 
 **Languages: Arabic and English only** (`kasheeda/trim-languages`, `d0c6aa0` + one Help commit).
 Mohammed approved dropping the other 29 catalogs on 20 Dec: 20.8 MB of the program's read-only
