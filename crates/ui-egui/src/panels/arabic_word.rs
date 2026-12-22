@@ -306,8 +306,9 @@ mod tests {
         let undo = undo_depth(&panel);
 
         // The word's letters are chips, the first drawn at the right; the middle letter is the one to redraw.
-        assert!(panel.shows("س"), "the panel shows the word's letters: {:?}", panel.names());
-        panel.click("س");
+        // A chip that carries a badge is named for the letter and the mark, so it is found by its letter.
+        let chip = panel.names().into_iter().find(|name| name.starts_with('س')).unwrap_or_else(|| panic!("the middle letter's chip: {:?}", panel.names()));
+        panel.click(&chip);
         let state: Form = pstate(panel.ctx(), ID);
         assert_eq!(state.letter, 2.0, "the second letter of the word is the one the form applies to");
         assert!(panel.app().session.active().unwrap().doc == before, "picking a letter changes no shape");
@@ -329,9 +330,11 @@ mod tests {
         assert_eq!(panel.value_role("Letter form", Role::COMBO_BOX).as_deref(), Some("Final"), "the menu shows the form it chose");
 
         // The form belongs to the letter: another letter of the same word still reads as drawn.
-        panel.click("ب");
+        let other = panel.names().into_iter().find(|name| name.starts_with('ب')).unwrap_or_else(|| panic!("the first letter's chip: {:?}", panel.names()));
+        panel.click(&other);
         assert_eq!(panel.value_role("Letter form", Role::COMBO_BOX).as_deref(), Some("As drawn"), "a letter without a form of its own reads as drawn");
-        panel.click("س");
+        let redrawn = panel.names().into_iter().find(|name| name.starts_with('س')).unwrap_or_else(|| panic!("the middle letter's chip: {:?}", panel.names()));
+        panel.click(&redrawn);
         assert_eq!(panel.value_role("Letter form", Role::COMBO_BOX).as_deref(), Some("Final"), "the redrawn letter reads as the form it has");
 
         // One undo takes the whole change back, as it was one click that made it.
