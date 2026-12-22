@@ -185,24 +185,6 @@ jobs:
           mkdir -p shots
           KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib app:: --no-fail-fast -- --nocapture 2>&1 | tail -400 | tee shot-app.log
           KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib dialogs:: --no-fail-fast -- --nocapture 2>&1 | tail -4000 | tee shot-dialogs.log
-      # KASHEEDA: the two suites' failures against the list this repository knows about on Linux, so a
-      # run says "no new failures" instead of "sixteen", and a real regression cannot hide among them.
-      # A failure that is not on the list fails this step and the job.
-      - name: No new failures
-        shell: bash
-        run: |
-          set -o pipefail
-          names() { grep -a -A 400 '^failures:$' "$1" 2>/dev/null | grep -a -oE '^    [a-z_0-9]+::[a-zA-Z_0-9:]+' | sed 's/^ *//'; }
-          { names shot-panels.log; names shot-dialogs.log; } | sort -u > /tmp/failed.txt
-          grep -v '^#' .github/known-linux-failures.txt | grep -v '^$' | sort -u > /tmp/known.txt
-          echo "failed (${PWD}):"; cat /tmp/failed.txt
-          if comm -13 /tmp/known.txt /tmp/failed.txt > /tmp/new.txt && [ -s /tmp/new.txt ]; then
-            echo "::error::failures that are not on the known list:"
-            cat /tmp/new.txt
-            exit 1
-          fi
-          echo "every failure is on the known list of $(wc -l < /tmp/known.txt)"
-
       # KASHEEDA: the two suite logs onto the shots branch the moment they exist. The runner has been
       # taken away after these steps and before the artifact upload three times tonight, and the only
       # record of which tests failed went with it.
@@ -226,6 +208,24 @@ jobs:
           git commit -q -m "suite logs for ${GITHUB_SHA}" || { echo "nothing new to publish"; exit 0; }
           git push -q origin HEAD:refs/heads/shots
           echo "published $(ls | tr '\n' ' ')"
+
+      # KASHEEDA: the two suites' failures against the list this repository knows about on Linux, so a
+      # run says "no new failures" instead of "sixteen", and a real regression cannot hide among them.
+      # A failure that is not on the list fails this step and the job.
+      - name: No new failures
+        shell: bash
+        run: |
+          set -o pipefail
+          names() { grep -a -A 400 '^failures:$' "$1" 2>/dev/null | grep -a -oE '^    [a-z_0-9]+::[a-zA-Z_0-9:]+' | sed 's/^ *//'; }
+          { names shot-panels.log; names shot-dialogs.log; } | sort -u > /tmp/failed.txt
+          grep -v '^#' .github/known-linux-failures.txt | grep -v '^$' | sort -u > /tmp/known.txt
+          echo "failed (${PWD}):"; cat /tmp/failed.txt
+          if comm -13 /tmp/known.txt /tmp/failed.txt > /tmp/new.txt && [ -s /tmp/new.txt ]; then
+            echo "::error::failures that are not on the known list:"
+            cat /tmp/new.txt
+            exit 1
+          fi
+          echo "every failure is on the known list of $(wc -l < /tmp/known.txt)"
 
       - name: "Window screenshot test: the integration tests"
         continue-on-error: true
