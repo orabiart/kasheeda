@@ -162,8 +162,11 @@ pub(crate) fn save_preset_row(ui: &mut Ui, fields: &mut Map<String, Value>) -> O
     Row::new().show(ui, |ui, _| {
         Text::new(tl!("Name:")).shade(Shade::Muted).show(ui);
         let out = TextField::new(tl!("Name:"), Bind::bound(&mut typed)).id_salt("efs-save-preset").show(ui);
-        // The name Save reads is the field's live draft, so a name typed and then clicked straight on Save
+        // The name Save reads is the text the field shows, so a name typed and then clicked straight on Save
         // enables it without the field losing focus first.
+        if let Some(shown) = out.value_text.clone() {
+            typed = shown;
+        }
         for event in out.events.iter() {
             if let EditEvent::Update { value, .. } = event {
                 typed = value.clone();
