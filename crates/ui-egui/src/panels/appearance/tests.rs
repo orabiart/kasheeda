@@ -711,7 +711,7 @@ fn the_narrowest_group_shows_the_stroke_and_fill_labels_whole() {
         assert!((stroke_well - fill_well).abs() < 0.5, "the swatches stand at {stroke_well} and {fill_well} pt at {width} pt");
         let weight = one(&shown, "Weight", width);
         assert!(shown.body.contains_rect(weight), "the weight field {weight:?} stands inside the panel {:?} at {width} pt", shown.body);
-        ([stroke, fill], format!("stroke swatch at {stroke_well} pt, weight {weight:?}"))
+        ([stroke, fill], format!("body {:?}, stroke swatch at {stroke_well} pt, weight {weight:?}, nodes {:?}", shown.body, shown.nodes))
     };
     let (wide, _) = links(400.0);
     let (narrow, row) = links(PANEL_MIN_WIDTH);
