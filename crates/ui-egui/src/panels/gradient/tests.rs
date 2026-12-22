@@ -516,7 +516,12 @@ fn the_gradient_rows_stay_on_one_line_in_a_wide_panel() {
         assert!(middles.windows(2).all(|m| (m[0] - m[1]).abs() < 1.0), "{row:?} is not on one line: {middles:?}");
     }
     let (thumb, linear) = (panel.rects("Gradient Fill")[0], panel.rects("Linear Gradient")[0]);
-    assert!((thumb.top() - linear.top()).abs() < 1.0, "the thumbnail {thumb:?} is not level with the type buttons {linear:?}");
+    assert!(
+        (thumb.top() - linear.top()).abs() < 1.0,
+        "the thumbnail {thumb:?} is not level with the type buttons {linear:?}; Type: stands at {:?} and Edit Gradient at {:?}",
+        panel.rects("Type:"),
+        panel.rects("Edit Gradient")
+    );
 }
 
 /// The paints of the selected object's appearance rows, in stack order.
