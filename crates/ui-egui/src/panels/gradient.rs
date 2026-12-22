@@ -74,7 +74,7 @@ const ANGLE_PRESETS: [f64; 9] = [-180.0, -135.0, -90.0, -45.0, 0.0, 45.0, 90.0, 
 const BESIDE: [ColumnWidth; 2] = [ColumnWidth::Content, ColumnWidth::fill(1.0)];
 /// The width the header needs to stand beside the thumbnail: the thumbnail, the five type segments and their gaps.
 /// Below it the header stacks, because the segments are one control that does not wrap and would run past the panel.
-const HEADER_BESIDE_MIN: f32 = 300.0;
+const HEADER_BESIDE_MIN: f32 = 350.0;
 /// The Aspect Ratio field's preset menu, percent.
 const ASPECT_PRESETS: [f64; 9] = [10.0, 25.0, 50.0, 75.0, 100.0, 150.0, 200.0, 300.0, 400.0];
 // PLAN: the sheet drops `HIDE_OPTIONS` and `HIDE_PRESETS`, but each key is read by `show`, `menu_states` and `run`; kept as the op.A5 hide-store keys.
@@ -173,6 +173,12 @@ where
 /// The Type row: Linear, Radial, Conic, Diamond and Freeform for the paint behind the active
 /// proxy (one of them lit when it is a gradient). The Gradient panel's and the Properties panel's.
 pub(crate) fn type_row(app: &mut VectorcraftApp, ui: &mut Ui) {
+    type_row_in(app, ui, true);
+}
+
+/// [`type_row`], wrapping onto a second line when the row is narrow (`wrap`) or keeping its five segments on the
+/// row's one line, beside the thumbnail, where the header holds them.
+fn type_row_in(app: &mut VectorcraftApp, ui: &mut Ui, wrap: bool) {
     let kind = current(app).map(|g| g.gradient.kind);
     let entries = icon_entries([
         (GradientKind::Linear, "dc-grad-linear", tl!("Linear Gradient")),
@@ -181,7 +187,7 @@ pub(crate) fn type_row(app: &mut VectorcraftApp, ui: &mut Ui) {
         (GradientKind::Diamond, "dc-grad-diamond", tl!("Diamond Gradient")),
         (GradientKind::Freeform, "dc-grad-freeform", tl!("Freeform Gradient")),
     ]);
-    Row::new().wrap(true).show(ui, |ui, _| {
+    Row::new().wrap(wrap).show(ui, |ui, _| {
         Text::new(tl!("Type:")).shade(Shade::Muted).show(ui);
         let pick = Segmented::new(tl!("Type"), lit(kind), &entries).show(ui);
         if let Some(k) = pick.events.committed() {
@@ -334,7 +340,7 @@ fn body(app: &mut VectorcraftApp, ui: &mut Ui) {
         Grid::new(&BESIDE).cells(CellAlign::Top).show(ui, |ui, _| {
             Row::new().show(ui, |ui, _| fill_box(app, ui, &g, is_grad));
             Stack::new().show(ui, |ui, _| {
-                type_row(app, ui);
+                type_row_in(app, ui, false);
                 if Button::new(tl!("Edit Gradient")).show(ui).clicked() {
                     app.select_tool("gradient");
                 }

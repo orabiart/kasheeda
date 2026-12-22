@@ -494,7 +494,7 @@ fn the_gradient_rows_wrap_in_a_narrow_panel() {
     ];
     for lang in ["en", "fr"] {
         let asked: Vec<&str> = names.iter().copied().chain(["Freeform Gradient"]).collect();
-        let panel = shown(lang, Place::Floating(crate::panel_docking::WIDE_PANEL_MIN_WIDTH), select_a_stop, &asked);
+        let panel = shown(lang, Place::Floating(crate::panel_docking::GRADIENT_MIN_WIDTH), select_a_stop, &asked);
         let past = panel.past_named(&names);
         assert!(past.is_empty(), "past the panel in {lang}: {past:?}");
         for freeform in panel.rects("Freeform Gradient") {

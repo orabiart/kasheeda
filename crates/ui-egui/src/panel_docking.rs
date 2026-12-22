@@ -46,12 +46,16 @@ pub(crate) const PANEL_MIN_WIDTH: f32 = 220.0;
 /// The least width of a panel whose rows need more than [`PANEL_MIN_WIDTH`]: the Appearance panel's fill and
 /// stroke rows hold a label, a swatch and a weight field on one line (at 220 the label is cut to 8 pt), and the
 /// Gradient panel's type row holds five segments in one control that does not wrap.
-pub(crate) const WIDE_PANEL_MIN_WIDTH: f32 = 264.0;
+pub(crate) const APPEARANCE_MIN_WIDTH: f32 = 264.0;
+/// The Gradient panel's least width: its type row holds five segments in one control that does not wrap, 258 pt
+/// with the row's pads, and at 264 the last segment ran 18 pt past the panel.
+pub(crate) const GRADIENT_MIN_WIDTH: f32 = 288.0;
 
 /// The least width of the panel named `panel`: the Appearance and Gradient panels' rows need more than the rest.
 fn least_width(panel: &str) -> f32 {
     match panel {
-        "appearance" | "gradient" => WIDE_PANEL_MIN_WIDTH,
+        "appearance" => APPEARANCE_MIN_WIDTH,
+        "gradient" => GRADIENT_MIN_WIDTH,
         _ => PANEL_MIN_WIDTH,
     }
 }
