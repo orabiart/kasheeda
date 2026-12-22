@@ -151,6 +151,30 @@ jobs:
           mkdir -p shots
           KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib app:: --no-fail-fast -- --nocapture 2>&1 | tail -400 | tee shot-app.log
           KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib dialogs:: --no-fail-fast -- --nocapture 2>&1 | tail -400 | tee shot-dialogs.log
+      # KASHEEDA: the two suite logs onto the shots branch the moment they exist. The runner has been
+      # taken away after these steps and before the artifact upload three times tonight, and the only
+      # record of which tests failed went with it.
+      - name: Publish the suite logs
+        continue-on-error: true
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -o pipefail
+          rm -rf /tmp/shot-logs
+          if ! git clone -q --depth 1 --branch shots "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/shot-logs; then
+            mkdir -p /tmp/shot-logs
+            git -C /tmp/shot-logs init -q
+          fi
+          cd /tmp/shot-logs
+          git config user.name "kasheeda ci"
+          git config user.email "ci@kasheeda.invalid"
+          cp "$GITHUB_WORKSPACE"/shot-panels.log "$GITHUB_WORKSPACE"/shot-app.log "$GITHUB_WORKSPACE"/shot-dialogs.log . 2>/dev/null || true
+          git add -A
+          git commit -q -m "suite logs for ${GITHUB_SHA}" || { echo "nothing new to publish"; exit 0; }
+          git push -q origin HEAD:refs/heads/shots
+          echo "published $(ls | tr '\n' ' ')"
+
       - name: "Window screenshot test: the integration tests"
         continue-on-error: true
         shell: bash
