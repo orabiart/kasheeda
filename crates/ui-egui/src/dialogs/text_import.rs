@@ -308,6 +308,8 @@ mod tests {
         press(&mut app, &mut frame, Key::Tab, Modifiers::NONE);
         settle(&mut app, &mut frame);
         let fields = host::fields(&app, KIND);
+        // Every field, so a toggle that landed on another key or on nothing says which.
+        println!("after the Replace click the dialog holds {fields:?}; the box stands at {checkbox:?} in the dialog {modal:?}");
         assert_eq!(fields["replaceSpaces"], true, "actual toggle: the Replace box stands at {checkbox:?} in the dialog {modal:?}");
         assert_eq!(fields["spaces"].as_f64(), Some(4.0), "actual focused text");
 

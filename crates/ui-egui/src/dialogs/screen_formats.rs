@@ -703,6 +703,14 @@ mod tests {
         set(&panel, "__savePreset", json!(""));
         panel.click_role("Name:", Role::TEXT_INPUT);
         panel.type_text("Fleet");
+        // Which of the two holds the typed name, the field or the dialog's map, tells whether the typing
+        // missed the field or the row stopped reading it.
+        println!(
+            "after typing Fleet: the Name: field shows {:?}, the dialog holds __savePreset {:?}, Save is {}",
+            panel.value_role("Name:", Role::TEXT_INPUT),
+            fields(&panel).get("__savePreset"),
+            if panel.enabled("Save") { "enabled" } else { "disabled" }
+        );
         assert!(panel.enabled("Save"), "typing a name enables Save before the field loses focus");
         panel.click("Save");
         panel.frame();
