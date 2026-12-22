@@ -229,6 +229,10 @@ fn check_corner_kind_menu(draw: fn(&mut VectorcraftApp, &mut Ui), single: bool, 
     let undo = undo_depth(&p.app());
 
     p.click_role(menu, Role::COMBO_BOX);
+    // What the click opened and what it left behind, for a message that says whether the key reached the open
+    // list or the field beside it.
+    let opened = p.names();
+    let clicked = p.app().session.active().unwrap().doc.clone();
     p.key(Key::ArrowDown, Modifiers::NONE);
     // A highlight that reached the document either changed the corner kinds (the menu applied the one
     // it highlighted) or changed the node another way (the arrow reached the app as a nudge). Say
@@ -248,9 +252,11 @@ fn check_corner_kind_menu(draw: fn(&mut VectorcraftApp, &mut Ui), single: bool, 
             out.unwrap_or_else(|| "the saved forms are equal, so a field outside them changed".to_string())
         };
         panic!(
-            "{menu}: highlighting a kind leaves the rectangle as it was; the corner kinds are now {now:?} where they were {:?}. A kind that changed means the menu applied its highlight; anything else means the arrow reached the app. The node now: {}. First difference: {diff}",
+            "{menu}: highlighting a kind leaves the rectangle as it was; the corner kinds are now {now:?} where they were {:?}. A kind that changed means the menu applied its highlight; anything else means the arrow reached the app. The node now: {}. First difference: {diff}. The click alone changed the document: {}. The tree after the click named {opened:?}. The select stands at {:?}.",
             [CornerKind::ALL[0]; 4],
-            node(&p)
+            node(&p),
+            clicked != original,
+            p.rect_role(menu, Role::COMBO_BOX)
         );
     }
     p.key(Key::Escape, Modifiers::NONE);
