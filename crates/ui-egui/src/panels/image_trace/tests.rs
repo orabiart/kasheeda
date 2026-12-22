@@ -210,6 +210,20 @@ fn scroll_settings(panel: &mut Panel, dy: f32) {
     panel.frame();
 }
 
+/// Scrolls the settings to their end. One wheel event of a thousand points moves a page at most, and the
+/// settings are taller where the text is wider, so a single event reaches the end only in a short panel.
+fn scroll_settings_to_end(panel: &mut Panel) {
+    let mut top = f32::INFINITY;
+    for _ in 0..32 {
+        scroll_settings(panel, -1000.0);
+        let at = if panel.shows("Auto Color") { panel.rect("Auto Color").top() } else { f32::NEG_INFINITY };
+        if at == top {
+            return;
+        }
+        top = at;
+    }
+}
+
 #[test]
 fn preview_trace_and_expand_stay_reachable_in_a_compact_panel() {
     let mut app = traced_app();
@@ -242,8 +256,10 @@ fn preview_trace_and_expand_stay_reachable_in_a_compact_panel() {
     assert!(!panel.shows("Auto Color") || panel.rect("Auto Color").top() < first_preset, "the settings scroll");
     assert_eq!(panel.rect("Trace"), action, "scrolling settings leaves the action in place");
     let ignore = shown(&panel).params["ignoreWhite"].clone();
+    scroll_settings_to_end(&mut panel);
+    let at = panel.shows("Ignore Color").then(|| panel.rect("Ignore Color"));
     panel.click("Ignore Color");
-    assert_ne!(shown(&panel).params["ignoreWhite"], ignore, "scrolling reaches the end of Advanced");
+    assert_ne!(shown(&panel).params["ignoreWhite"], ignore, "scrolling reaches the end of Advanced: Ignore Color stands at {at:?}");
 
     panel.click("Trace");
     assert!(selected_trace(&panel.app()).is_some());
@@ -274,9 +290,10 @@ fn preview_trace_and_expand_stay_reachable_in_a_compact_panel() {
     panel.click("Preview");
     assert_ne!(panel.app().ui.image_trace_preview, preview, "Preview starts in view in a very short panel");
     let ignore = shown(&panel).params["ignoreWhite"].clone();
-    scroll_settings(&mut panel, -1000.0);
+    scroll_settings_to_end(&mut panel);
+    let at = panel.shows("Ignore Color").then(|| panel.rect("Ignore Color"));
     panel.click("Ignore Color");
-    assert_ne!(shown(&panel).params["ignoreWhite"], ignore, "a very short panel still scrolls to the last setting");
+    assert_ne!(shown(&panel).params["ignoreWhite"], ignore, "a very short panel still scrolls to the last setting: Ignore Color stands at {at:?}");
 
     panel.room(egui::vec2(240.0, 100.0));
     panel.frame();
