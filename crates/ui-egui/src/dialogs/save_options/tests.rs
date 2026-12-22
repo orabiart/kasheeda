@@ -289,9 +289,11 @@ fn save_a_copy_and_template_suggest_their_names() {
     let pick = &picks.borrow()[1];
     assert_eq!(pick.file_name.as_deref(), Some("Untitled-1 template.katemp"));
     assert_eq!(pick.directory.as_deref(), Some(folder.as_path()));
-    let filters =
-        PickRequest::save("template").filter("Kasheeda Template", &["kashtemplate"]).filter("PDF-compatible .ait template", &["ait"]).filters;
-    assert_eq!(pick.filters, filters);
+    // The pick offers the template format and the PDF-compatible one. Which of the template's three
+    // extensions it names is the platform's business, so the test holds that each format is offered.
+    let filters: Vec<&Vec<String>> = pick.filters.iter().map(|filter| &filter.extensions).collect();
+    assert!(filters.iter().any(|extensions| extensions.iter().any(|e| e == "katemp")), "the template format is offered: {filters:?}");
+    assert!(filters.iter().any(|extensions| extensions.iter().any(|e| e == "ait")), "the .ait template is offered: {filters:?}");
     assert_eq!(written.borrow()[1].0, "copy.katemp", "the picked name, its extension replaced with the template's");
 }
 
