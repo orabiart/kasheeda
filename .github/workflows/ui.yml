@@ -142,7 +142,9 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p shots
-          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib panels:: --no-fail-fast -- --nocapture 2>&1 | tail -400 | tee shot-panels.log
+          # The whole output of the failures, not the last 400 lines: sixteen tests fail here in a
+          # parallel run and their messages are the only record of why.
+          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib panels:: --no-fail-fast -- --nocapture 2>&1 | tail -4000 | tee shot-panels.log
       - name: "Window screenshot test: the app and its dialogs"
         continue-on-error: true
         shell: bash
@@ -150,7 +152,7 @@ jobs:
           set -o pipefail
           mkdir -p shots
           KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib app:: --no-fail-fast -- --nocapture 2>&1 | tail -400 | tee shot-app.log
-          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib dialogs:: --no-fail-fast -- --nocapture 2>&1 | tail -400 | tee shot-dialogs.log
+          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib dialogs:: --no-fail-fast -- --nocapture 2>&1 | tail -4000 | tee shot-dialogs.log
       # KASHEEDA: the two suite logs onto the shots branch the moment they exist. The runner has been
       # taken away after these steps and before the artifact upload three times tonight, and the only
       # record of which tests failed went with it.
