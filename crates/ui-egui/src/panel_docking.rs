@@ -43,6 +43,15 @@ use crate::toolbar::Owner;
 pub(crate) const CANVAS: &str = "canvas";
 /// The narrowest a panel other than the canvas is drawn, docked or floating.
 pub(crate) const PANEL_MIN_WIDTH: f32 = 220.0;
+/// The Appearance panel's least width. Its fill and stroke rows hold the row's label, its swatch and its
+/// weight field on one line; at [`PANEL_MIN_WIDTH`] the label is cut to a few points ("Stroke:" to 8 pt at
+/// 220, whole at 400), so the panel keeps the 264 pt its own rows ask for.
+pub(crate) const APPEARANCE_MIN_WIDTH: f32 = 264.0;
+
+/// The least width of the panel named `panel`: the Appearance panel's rows need more than the rest.
+fn least_width(panel: &str) -> f32 {
+    if panel == "appearance" { APPEARANCE_MIN_WIDTH } else { PANEL_MIN_WIDTH }
+}
 
 // PLAN: the sheet deletes HEADLESS_AREA, but a command run before the dock first drew (headless, or before the first frame) still needs an area to float into.
 /// The area a command floats into before the dock area ever drew.
@@ -1245,7 +1254,7 @@ impl PanelSpecs<String> for Specs {
         // A toolbar's column is as wide as its grid's steps; every other panel is at least PANEL_MIN_WIDTH wide.
         let spec = match self.grids.iter().find(|(rail, _)| rail == panel) {
             Some((_, grid)) => spec.grid(*grid),
-            None => spec.limits(SizeLimits::at_least(egui::vec2(PANEL_MIN_WIDTH, 0.0))),
+            None => spec.limits(SizeLimits::at_least(egui::vec2(least_width(panel), 0.0))),
         };
         let icon = crate::state::rail_panel(panel).map(|p| p.2).or_else(|| crate::panels::library_panel::parse(panel).map(|_| "library"));
         match icon {
