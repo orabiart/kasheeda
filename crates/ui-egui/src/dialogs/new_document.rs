@@ -1678,11 +1678,13 @@ mod tests {
             assert!(label.y1 <= field.y0 + 0.5, "the {name} label {label:?} stands above its field {field:?}");
             assert!((label.x0 - field.x0).abs() <= 1.0, "the {name} label {label:?} starts at its field's left edge {field:?}");
         }
-        // The four Bleed fields share one row, and the link button follows the last of them.
+        // The four Bleed fields read Top, Bottom, Left, Right, left to right and then down: on one row where the
+        // details column is wide enough for them, in two where the text is wider.
         let sides = ["Top", "Bottom", "Left", "Right"].map(|side| node(&nodes, side, Role::SpinButton));
-        assert!(sides.windows(2).all(|w| w[0].y0 == w[1].y0 && w[0].x1 <= w[1].x0), "one row, in order: {sides:?}");
+        let order: Vec<(f64, f64)> = sides.iter().map(|b| (b.y0, b.x0)).collect();
+        assert!(order.windows(2).all(|w| w[0] < w[1]), "the sides read Top, Bottom, Left, Right: {sides:?}");
         let link = node(&nodes, "Make all settings the same", Role::Button);
-        assert!(sides[3].x1 <= link.x0, "the link button {link:?} ends the Bleed row {sides:?}");
+        assert!(sides[3].x1 <= link.x0 || sides[3].y1 <= link.y0 + 0.5, "the link button {link:?} follows the last side {sides:?}");
     }
 
     /// Turning the Bleed link on sets every side to Top's bleed; unlinking keeps the four values.
@@ -1709,7 +1711,11 @@ mod tests {
         let cards: Vec<_> = nodes.iter().filter(|(r, _, b)| *r == Role::ListItem && inside(b)).map(|(_, _, b)| *b).collect();
         let first = cards.iter().map(|b| b.y0).fold(f64::INFINITY, f64::min);
         let row = cards.iter().filter(|b| (b.y0 - first).abs() < 0.5).count();
-        assert_eq!(row, 4, "four cards to the first row: {cards:?}");
+        // Four cards to a row where the text is as narrow as the platform the row was measured on; a card is as
+        // wide as its name, so wider text packs three. Either way the row is a grid, not one card per row.
+        assert!((3..=4).contains(&row), "the first row holds the cards that fit: {cards:?}");
+        let (w, h) = (cards[0].x1 - cards[0].x0, cards[0].y1 - cards[0].y0);
+        assert!(cards.iter().all(|b| ((b.x1 - b.x0) - w).abs() < 0.5 && ((b.y1 - b.y0) - h).abs() < 0.5), "every card is one size: {cards:?}");
         let details = node(&nodes, "Width", Role::SpinButton);
         assert!(cards.iter().all(|b| b.x1 < details.x0), "the cards stay left of the details column");
     }
