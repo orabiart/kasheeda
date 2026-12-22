@@ -25,7 +25,7 @@
 //! gradient behind the active proxy, keeping its placement (`gradient.presets.*`). Hide Presets in
 //! the panel menu leaves the row out.
 
-use craft::behavior::{ColumnWidth, EditEvent, IconId, Mixed};
+use craft::behavior::{ColumnWidth, EditEvent, IconId, Mixed, Proposal};
 use craft::color_ui::gradient::stops::AltDrop;
 use craft::color_ui::ui::DropperButton;
 use craft::color_ui::ui::gradient::{ColorStop, GradientEditor, GradientStops, StopDrop, StopRef, StopRow, StopRows, StopRules};
@@ -72,9 +72,6 @@ const ANGLE_PRESETS: [f64; 9] = [-180.0, -135.0, -90.0, -45.0, 0.0, 45.0, 90.0, 
 /// Gradient taking the rest. A content-width second column measures a wrapping row at its least, so the type row
 /// wrapped even in a wide panel and its buttons stood a line below the thumbnail's top.
 const BESIDE: [ColumnWidth; 2] = [ColumnWidth::Content, ColumnWidth::fill(1.0)];
-/// The width the header needs to stand beside the thumbnail: the thumbnail, the five type segments and their gaps.
-/// Below it the header stacks, because the segments are one control that does not wrap and would run past the panel.
-const HEADER_BESIDE_MIN: f32 = 350.0;
 /// The Aspect Ratio field's preset menu, percent.
 const ASPECT_PRESETS: [f64; 9] = [10.0, 25.0, 50.0, 75.0, 100.0, 150.0, 200.0, 300.0, 400.0];
 // PLAN: the sheet drops `HIDE_OPTIONS` and `HIDE_PRESETS`, but each key is read by `show`, `menu_states` and `run`; kept as the op.A5 hide-store keys.
@@ -168,6 +165,22 @@ where
     T: Clone + PartialEq + Send + Sync + 'static,
 {
     Bind::given(value.map_or(Mixed::Mixed, Mixed::Same))
+}
+
+/// Whether the header fits on one line in `ui`: the thumbnail in the first column, the type buttons beside
+/// it and Edit Gradient under them. The grid is measured as it draws, at the size its content wants, so a
+/// panel too narrow for that stacks the header instead of wrapping the second cell onto a line of its own,
+/// and a font wider than the one the panel was laid out for moves the header over rather than breaking it.
+fn header_fits_beside(app: &mut VectorcraftApp, ui: &mut Ui, g: &GradientPaint, is_grad: bool) -> bool {
+    let mut header = Grid::new(&BESIDE).cells(CellAlign::Top).id_salt("gradient-header-measure");
+    let needed = header.measure_in(ui, Proposal::Ideal, |ui, _| {
+        Row::new().show(ui, |ui, _| fill_box(app, ui, g, is_grad));
+        Stack::new().show(ui, |ui, _| {
+            type_row_in(app, ui, false);
+            Button::new(tl!("Edit Gradient")).show(ui);
+        });
+    });
+    ui.available_width() >= needed.x
 }
 
 /// The Type row: Linear, Radial, Conic, Diamond and Freeform for the paint behind the active
@@ -326,16 +339,7 @@ fn body(app: &mut VectorcraftApp, ui: &mut Ui) {
             fill_box(app, ui, &g, is_grad);
             super::proxy(app, ui);
         });
-    } else if ui.available_width() < HEADER_BESIDE_MIN {
-        // A narrow panel stacks the header: the type buttons go under the thumbnail rather than beside it.
-        Stack::new().show(ui, |ui, _| {
-            Row::new().show(ui, |ui, _| fill_box(app, ui, &g, is_grad));
-            type_row(app, ui);
-            if Button::new(tl!("Edit Gradient")).show(ui).clicked() {
-                app.select_tool("gradient");
-            }
-        });
-    } else {
+    } else if header_fits_beside(app, ui, &g, is_grad) {
         // The type buttons go beside the thumbnail, level with its top.
         Grid::new(&BESIDE).cells(CellAlign::Top).show(ui, |ui, _| {
             Row::new().show(ui, |ui, _| fill_box(app, ui, &g, is_grad));
@@ -345,6 +349,16 @@ fn body(app: &mut VectorcraftApp, ui: &mut Ui) {
                     app.select_tool("gradient");
                 }
             });
+        });
+    } else {
+        // A panel too narrow for that stacks the header: the type buttons go under the thumbnail rather than
+        // beside it.
+        Stack::new().show(ui, |ui, _| {
+            Row::new().show(ui, |ui, _| fill_box(app, ui, &g, is_grad));
+            type_row(app, ui);
+            if Button::new(tl!("Edit Gradient")).show(ui).clicked() {
+                app.select_tool("gradient");
+            }
         });
     }
     let freeform = is_grad && kind == GradientKind::Freeform;

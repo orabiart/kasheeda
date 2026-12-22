@@ -505,23 +505,28 @@ fn the_gradient_rows_wrap_in_a_narrow_panel() {
 }
 
 /// In a wide panel the rows stay on one line each, and the thumbnail stays level with the top of the type buttons.
+/// The header takes that form at every width the panel is wide enough for it, because it is measured rather
+/// than read off a threshold: 400 pt is the narrowest beside header the five segments fit in on this machine's
+/// fonts, and 700 pt leaves room to spare.
 #[test]
 fn the_gradient_rows_stay_on_one_line_in_a_wide_panel() {
     let rows: [&[&str]; 3] =
         [&["Method:", "Method"], &["Spread:", "Spread", "Repeats"], &["Opacity:", "Opacity", "Location:", "Location", "Delete Stop"]];
     let names: Vec<&'static str> = rows.iter().flat_map(|row| row.iter().copied()).chain(["Gradient Fill", "Linear Gradient"]).collect();
-    let panel = shown("en", Place::Floating(400.0), select_a_stop, &names);
-    for row in rows {
-        let middles = panel.middles(row);
-        assert!(middles.windows(2).all(|m| (m[0] - m[1]).abs() < 1.0), "{row:?} is not on one line: {middles:?}");
+    for width in [400.0, 520.0, 700.0] {
+        let panel = shown("en", Place::Floating(width), select_a_stop, &names);
+        for row in rows {
+            let middles = panel.middles(row);
+            assert!(middles.windows(2).all(|m| (m[0] - m[1]).abs() < 1.0), "{row:?} is not on one line at {width} pt: {middles:?}");
+        }
+        let (thumb, linear) = (panel.rects("Gradient Fill")[0], panel.rects("Linear Gradient")[0]);
+        assert!(
+            (thumb.top() - linear.top()).abs() < 1.0,
+            "at {width} pt the thumbnail {thumb:?} is not level with the type buttons {linear:?}; Type: stands at {:?} and Edit Gradient at {:?}",
+            panel.rects("Type:"),
+            panel.rects("Edit Gradient")
+        );
     }
-    let (thumb, linear) = (panel.rects("Gradient Fill")[0], panel.rects("Linear Gradient")[0]);
-    assert!(
-        (thumb.top() - linear.top()).abs() < 1.0,
-        "the thumbnail {thumb:?} is not level with the type buttons {linear:?}; Type: stands at {:?} and Edit Gradient at {:?}",
-        panel.rects("Type:"),
-        panel.rects("Edit Gradient")
-    );
 }
 
 /// The paints of the selected object's appearance rows, in stack order.
