@@ -308,7 +308,7 @@ mod tests {
         press(&mut app, &mut frame, Key::Tab, Modifiers::NONE);
         settle(&mut app, &mut frame);
         let fields = host::fields(&app, KIND);
-        assert_eq!(fields["replaceSpaces"], true, "actual toggle");
+        assert_eq!(fields["replaceSpaces"], true, "actual toggle: the Replace box stands at {checkbox:?} in the dialog {modal:?}");
         assert_eq!(fields["spaces"].as_f64(), Some(4.0), "actual focused text");
 
         // The original drawing is still open, but an automation command removed the Replace target.
