@@ -353,6 +353,18 @@ fn opens(app: &VectorcraftApp, owner: &Owner) -> Side {
 /// The rail of `owner`, drawn by the dock: measured at a width, or shown in a rect. Returns the
 /// height it takes.
 pub(crate) fn rail_view(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, _cx: &mut BodyCx<'_>) -> f32 {
+    // KASHEEDA: the rail stands as a card off the window's edge, as the comp shows it: a rounded
+    // surface inset from the column, so the tools read as a strip standing on its own rather than a
+    // band painted along the edge. Painted under the buttons, which keep their places.
+    if let GroupAt::Show(_) = at {
+        let card = ui.max_rect().shrink(4.0);
+        let env = craft::ui::runtime::env::Env::of(ui);
+        let cx = craft::ui::style::StyleCx::of_env(ui.ctx(), &env);
+        let raised = cx.color(env.tokens.color.surface.raised).egui();
+        let fill = egui::Color32::from_rgb(raised.r(), raised.g(), raised.b());
+        let edge = cx.color(env.tokens.color.line.border).egui();
+        ui.painter().rect(card, egui::CornerRadius::same(10), fill, egui::Stroke::new(1.0, edge), egui::StrokeKind::Inside);
+    }
     let panel = owner.panel();
     // The model leaves the app for the pass, which lends the app to the footer.
     let mut model = app.dock_rt.rail_models.remove(&panel).unwrap_or_default();

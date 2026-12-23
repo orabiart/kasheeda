@@ -132,23 +132,39 @@ pub fn visible_slots<'a, T: PartialEq>(slots: &'a [ToolSlot<T>], hidden: &[T]) -
         .collect()
 }
 
-/// The rows of a rail of `cells` cells in `columns` columns, as the first cell of each row, split into groups: a row
-/// ends its group when one of its visible slots (`visible`, the slot indices in order) ends a group, or a hidden slot
-/// after it and before the next visible one does. Cells past the visible slots (the Edit Toolbar button) end nothing.
-pub(crate) fn row_groups<T>(slots: &[ToolSlot<T>], visible: &[usize], cells: usize, columns: usize) -> Vec<Vec<usize>> {
+/// The rows of a rail of `cells` cells in `columns` columns, as each row's first cell and its end
+/// (exclusive), split into groups: a row ends its group when one of its visible slots (`visible`, the
+/// slot indices in order) ends a group, or a hidden slot after it and before the next visible one
+/// does. Cells past the visible slots (the Edit Toolbar button) end nothing.
+///
+/// A row never crosses a group: a slot that ends a group ends its row, and the next slot starts the
+/// next one. With more than one column a group of an odd number of slots therefore leaves its last
+/// row half full, and every group's gap falls between rows rather than through the middle of the
+/// group after it.
+pub(crate) fn row_groups<T>(slots: &[ToolSlot<T>], visible: &[usize], cells: usize, columns: usize) -> Vec<Vec<(usize, usize)>> {
     let columns = columns.max(1);
     let ends = |k: usize| {
         let Some(&from) = visible.get(k) else { return false };
         let to = visible.get(k + 1).copied().unwrap_or(slots.len());
         slots[from..to.max(from + 1).min(slots.len())].iter().any(|slot| slot.group_end)
     };
-    let mut groups: Vec<Vec<usize>> = Vec::new();
-    let mut group = Vec::new();
-    for first in (0..cells).step_by(columns) {
-        group.push(first);
-        if (first..(first + columns).min(cells)).any(ends) {
+    let mut groups: Vec<Vec<(usize, usize)>> = Vec::new();
+    let mut group: Vec<(usize, usize)> = Vec::new();
+    let mut first = 0;
+    while first < cells {
+        let mut end = first + 1;
+        while end < (first + columns).min(cells) {
+            if ends(end - 1) {
+                break;
+            }
+            end += 1;
+        }
+        let closes = ends(end - 1);
+        group.push((first, end));
+        if closes {
             groups.push(std::mem::take(&mut group));
         }
+        first = end;
     }
     if !group.is_empty() {
         groups.push(group);

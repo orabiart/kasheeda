@@ -457,9 +457,9 @@ fn grid<T: Value + MemoProps + PlainData>(props: &mut GridProps<'_, T>, ui: &mut
     let cells = visible.len() + usize::from(props.edit_label.is_some());
     let at: Vec<usize> = visible.iter().map(|(index, _)| *index).collect();
     // The first caption among a group's slots heads the group.
-    let caption_of = |group: &[usize]| {
-        let first = *group.first()?;
-        let end = group.last().map_or(first, |last| (last + columns).min(cells));
+    let caption_of = |group: &[(usize, usize)]| {
+        let (first, _) = *group.first()?;
+        let end = group.last().map_or(first, |(_, end)| *end);
         visible.get(first..end.min(visible.len()))?.iter().find_map(|(index, _)| slots[*index].caption.clone())
     };
     let (mut edit_toolbar, mut shown_at) = (None, Vec::with_capacity(visible.len()));
@@ -474,11 +474,11 @@ fn grid<T: Value + MemoProps + PlainData>(props: &mut GridProps<'_, T>, ui: &mut
                 let caption = captions.then(|| caption_of(&group)).flatten();
                 Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
                     if let Some(caption) = caption.clone() {
-                        Text::new(caption).id_salt(("caption", group[0])).role(TypeRole::Caption).shade(Shade::Muted).elide(Elide::End).show(ui);
+                        Text::new(caption).id_salt(("caption", group[0].0)).role(TypeRole::Caption).shade(Shade::Muted).elide(Elide::End).show(ui);
                     }
-                    for &first in &group {
+                    for &(first, end) in &group {
                         Row::new().gap(Gap::Tight).show(ui, |ui, _| {
-                            for k in first..(first + columns).min(cells) {
+                            for k in first..end {
                                 match visible.get(k) {
                                     Some((index, tools)) => {
                                         let slot = &slots[*index];
