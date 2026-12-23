@@ -410,10 +410,9 @@ fn panel_commands_give_the_placement_the_old_tests_checked() {
             assert!(icon_column(end_columns(&layout)).is_none_or(|k| column_panels(&layout)[k].contains(&"properties".to_string())));
         }),
         ("F7 hides and restores the expanded Layers tab", |h| {
+            // Layers fronts the column, so the first press hides it rather than bringing it forward.
             h.f7();
-            assert!(showing(&h.app.ui, "layers"), "the first press activates the tab");
-            h.f7();
-            assert!(!showing(&h.app.ui, "layers"), "a second press hides the active tab");
+            assert!(!showing(&h.app.ui, "layers"), "the first press hides the tab in front");
             assert!(h.hidden("layers"));
             h.f7();
             assert!(showing(&h.app.ui, "layers"), "the next press restores it");
@@ -756,6 +755,9 @@ fn a_panel_that_opens_floating_leaves_the_docked_tabs_as_they_were() {
 #[test]
 fn f7_restores_only_tabs_hidden_with_the_group() {
     let mut h = Harness::new();
+    // Written for Properties in front, which the default column no longer opens on: pin it.
+    h.app.run("window.panel.activate", json!({"panel": "properties"})).unwrap();
+    h.frames(1);
     h.app.run("window.panel.close", json!({"panel": "libraries"})).unwrap();
     assert!(h.hidden("libraries"));
     h.f7();
@@ -770,6 +772,9 @@ fn f7_restores_only_tabs_hidden_with_the_group() {
 #[test]
 fn independently_reopened_tab_is_not_restored_by_the_group_key() {
     let mut h = Harness::new();
+    // Written for Properties in front, which the default column no longer opens on: pin it.
+    h.app.run("window.panel.activate", json!({"panel": "properties"})).unwrap();
+    h.frames(1);
     h.f7();
     assert!(showing(&h.app.ui, "layers"));
     h.f7();
@@ -1108,7 +1113,7 @@ fn a_docked_column_is_never_narrower_than_the_panel_minimum() {
     }
     h.set_layout(layout);
     h.frames(3);
-    assert!(body_width(&h, "Properties") >= PANEL_MIN_WIDTH - 0.5, "saved 100 pt wide: {}", body_width(&h, "Properties"));
+    assert!(body_width(&h, "Layers") >= PANEL_MIN_WIDTH - 0.5, "saved 100 pt wide: {}", body_width(&h, "Layers"));
 }
 
 /// The opaque rects the last frame painted inside `cell`.
