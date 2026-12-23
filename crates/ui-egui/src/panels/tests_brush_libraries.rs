@@ -115,7 +115,7 @@ fn built_in_library_brushes_are_listed_in_the_ui_language() {
     let id = last_open(&app.ui).map(|p| p.id.clone()).expect("the document's brushes open as a library");
     let lib = BrushLibraries::get(&app, &id).expect("the document's brushes as a library").1;
     let names: Vec<&str> = BrushLibraries::rows(&lib, &id).into_iter().map(|r| r.name).collect();
-    assert!(names.iter().any(|n| n == "Tapered Ink"), "{names:?}");
+    assert!(names.contains(&"Tapered Ink"), "{names:?}");
     assert_eq!(BrushLibraries::label(&id, "Tapered Ink"), "Tapered Ink", "a document's brushes keep their names");
     crate::i18n::set_current(crate::i18n::Lang::EN);
     let _ = std::fs::remove_dir_all(dir);
