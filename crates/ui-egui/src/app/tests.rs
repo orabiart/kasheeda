@@ -1090,6 +1090,7 @@ fn interaction_frame_times() {
             ids.push(made["id"].clone());
         }
     }
+    let one_of_them = ids[0].clone();
     app.run("select.set", json!({"ids": ids})).expect("a selection of the first two hundred");
     let app = Rc::new(RefCell::new(app));
     let shown = Rc::clone(&app);
@@ -1124,6 +1125,7 @@ fn interaction_frame_times() {
     let view_after = app.borrow().canvas_view();
     println!("canvas view scrolled: {} (before {view_before:?}, after {view_after:?})", view_before != view_after);
     let scroll_canvas = crate::canvas::real_times();
+    let scroll_panels = crate::test_perf::take_panels();
     let mut moves = Vec::new();
     let mut commands = Vec::new();
     let mut draws = Vec::new();
@@ -1134,6 +1136,7 @@ fn interaction_frame_times() {
         moves.push(frame(&mut fixture, Vec::new()));
     }
     let move_canvas = crate::canvas::real_times();
+    let move_panels = crate::test_perf::take_panels();
     // The same frames with nothing changed: what a frame of this document costs on its own, so the
     // move's price and the drawing's price can be told apart.
     for _ in 0..60 {
@@ -1141,6 +1144,18 @@ fn interaction_frame_times() {
         passes.push(fixture.passes());
     }
     let draw_canvas = crate::canvas::real_times();
+    let draw_panels = crate::test_perf::take_panels();
+    // The same frames with one object selected: whether a dragged frame's price is the selection's
+    // size or the document's, which decides where the fix goes.
+    app.borrow_mut().run("select.set", json!({"ids": [one_of_them]})).expect("a selection of one");
+    let mut single = Vec::new();
+    for _ in 0..30 {
+        app.borrow_mut().run("object.move", json!({"dx": 0.5, "dy": 0.5})).expect("a move of one");
+        single.push(frame(&mut fixture, Vec::new()));
+    }
+    let single_canvas = crate::canvas::real_times();
+    let single_panels = crate::test_perf::take_panels();
+
     let stat = |times: &mut Vec<f64>| {
         times.sort_by(|a, b| a.partial_cmp(b).expect("a real duration"));
         (times[times.len() / 2], times[times.len() * 95 / 100])
@@ -1159,19 +1174,21 @@ fn interaction_frame_times() {
     let most = passes.iter().copied().max().unwrap_or(0);
     let one = passes.iter().filter(|n| **n == 1).count();
     println!("  passes a frame: {one} of {} frames in one pass, {most} the most", passes.len());
-    let split = |label: &str, ((measure, measures), (draw, draws)): ((f64, u32), (f64, u32))| {
+    let (single50, single95) = stat(&mut single);
+    println!("one selected, move+frame ms: p50 {single50:.2} p95 {single95:.2}");
+    let split = |label: &str, ((measure, measures), (draw, draws)): ((f64, u32), (f64, u32)), panels: Vec<(String, f64, u32)>, frames: f64| {
         println!(
-            "  {label}: measuring the edit {:.2} ms a frame ({measures} of 60), drawing {:.2} ms a frame ({draws} of 60)",
-            measure / 60.0,
-            draw / 60.0
+            "  {label}: measuring the edit {:.2} ms a frame ({measures} of {frames}), drawing {:.2} ms a frame ({draws} of {frames})",
+            measure / frames,
+            draw / frames
         );
         // The panels, dearest first: a frame's milliseconds are the canvas's only in part.
-        let panels = crate::test_perf::take_panels();
         let total: f64 = panels.iter().map(|(_, ms, _)| *ms).sum();
-        let named: Vec<String> = panels.iter().take(8).map(|(id, ms, frames)| format!("{id} {:.2} of {frames}", ms / 60.0)).collect();
-        println!("    panels {:.2} ms a frame of the 60; dearest: {}", total / 60.0, named.join(", "));
+        let named: Vec<String> = panels.iter().take(8).map(|(id, ms, _)| format!("{id} {:.2}", ms / frames)).collect();
+        println!("    parts {:.2} ms a frame; dearest: {}", total / frames, named.join(", "));
     };
-    split("scroll", scroll_canvas);
-    split("move", move_canvas);
-    split("unchanged", draw_canvas);
+    split("scroll", scroll_canvas, scroll_panels, 60.0);
+    split("move", move_canvas, move_panels, 60.0);
+    split("one selected", single_canvas, single_panels, 30.0);
+    split("unchanged", draw_canvas, draw_panels, 60.0);
 }
