@@ -128,8 +128,37 @@ impl Colorization {
     }
 }
 
-/// Calligraphic brush: an elliptical nib swept along the path. Sizes are at 1 pt stroke weight
-/// (the stroke weight scales the brush).
+/// The shape of a calligraphic nib's tip.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum NibShape {
+    /// An elliptical tip: the classic broad nib, which narrows to its ends.
+    #[default]
+    Ellipse,
+    /// A rectangular tip, a reed cut flat: it keeps its width out to the corner.
+    Rect,
+}
+
+impl NibShape {
+    /// The shape `id` names, as a stored brush writes it.
+    pub fn parse(id: &str) -> Option<Self> {
+        Some(match id {
+            "ellipse" => NibShape::Ellipse,
+            "rect" => NibShape::Rect,
+            _ => return None,
+        })
+    }
+    /// The shape's name, as a stored brush writes it.
+    pub fn id(self) -> &'static str {
+        match self {
+            NibShape::Ellipse => "ellipse",
+            NibShape::Rect => "rect",
+        }
+    }
+}
+
+/// Calligraphic brush: an elliptical or rectangular nib swept along the path. Sizes are at 1 pt
+/// stroke weight (the stroke weight scales the brush).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Calligraphic {
@@ -145,17 +174,34 @@ pub struct Calligraphic {
     /// where the variation is non-zero, else Fixed — see [`Calligraphic::modes`].
     #[serde(skip_serializing_if = "Option::is_none")]
     pub modes: Option<[Variation; 3]>,
+    /// The nib's shape. Brushes saved before there was one are elliptical.
+    #[serde(default, skip_serializing_if = "is_ellipse")]
+    pub nib: NibShape,
+    /// How dry the pen runs, in percent (0..=100): 0 lays down a solid stroke, and the higher it is
+    /// the more the nib's width breaks into separate streaks with dry gaps between them.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub dryness: f64,
+}
+
+fn is_ellipse(shape: &NibShape) -> bool {
+    *shape == NibShape::Ellipse
+}
+
+fn is_zero(v: &f64) -> bool {
+    *v == 0.0
 }
 
 impl Default for Calligraphic {
     fn default() -> Self {
-        Self { angle: 0.0, roundness: 100.0, size: 3.0, variation: [0.0; 3], modes: None }
+        Self { angle: 0.0, roundness: 100.0, size: 3.0, variation: [0.0; 3], modes: None, nib: NibShape::Ellipse, dryness: 0.0 }
     }
 }
 
 impl Calligraphic {
     /// The ranges of angle (°), roundness (%) and size (pt), and the most each varies.
     pub const RANGES: [(f64, f64); 3] = [(-180.0, 180.0), (0.0, 100.0), (0.0, 1296.0)];
+    /// How dry the pen can run, in percent.
+    pub const DRYNESS_RANGE: (f64, f64) = (0.0, 100.0);
     pub const MAX_VARIATION: [f64; 3] = [180.0, 100.0, 1296.0];
 
     /// How angle, roundness and size vary.
@@ -789,6 +835,7 @@ impl Brush {
                 for (v, max) in c.variation.iter_mut().zip(Calligraphic::MAX_VARIATION) {
                     *v = within(*v, (0.0, max), 0.0);
                 }
+                c.dryness = within(c.dryness, Calligraphic::DRYNESS_RANGE, d.dryness);
             }
             BrushKind::Scatter(s) => {
                 let d = Scatter::default();

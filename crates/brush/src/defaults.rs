@@ -8,7 +8,7 @@ use vectorcraft_color::{Color, Paint};
 use vectorcraft_doc::{Appearance, AppearanceItem, FillLayer, Node, NodeId, NodeKind};
 use vectorcraft_geom::{Anchor, FillRule, PathData, Point, Rect, SubPath, shapes};
 
-use crate::{ArtBrush, ArtScale, Bristle, BristleShape, Brush, BrushKind, Calligraphic, Colorization, Direction, PatternBrush, PatternFit, Scatter};
+use crate::{ArtBrush, ArtScale, Bristle, BristleShape, Brush, BrushKind, Calligraphic, Colorization, Direction, NibShape, PatternBrush, PatternFit, Scatter};
 
 fn fill(c: Color) -> Appearance {
     Appearance { items: vec![AppearanceItem::Fill(FillLayer::new(Paint::solid(c)))], ..Default::default() }
@@ -150,6 +150,23 @@ fn line_vector_calligraphic(name: &str, angle: f64, roundness: f64, size: f64, v
     }
 }
 
+/// A calligraphic brush from Line Vector's catalogue whose nib is cut flat, or which runs dry (or
+/// both). Its `dry` is the fraction the catalogue writes — 0.65 for its dry pens — which is a
+/// percentage here.
+fn line_vector_nib(name: &str, angle: f64, roundness: f64, size: f64, nib: NibShape, dry: f64) -> Brush {
+    Brush {
+        name: name.into(),
+        kind: BrushKind::Calligraphic(Calligraphic {
+            angle,
+            roundness: roundness * 100.0,
+            size,
+            nib,
+            dryness: dry * 100.0,
+            ..Default::default()
+        }),
+    }
+}
+
 /// The default library.
 pub fn defaults() -> &'static [Brush] {
     static LIB: OnceLock<Vec<Brush>> = OnceLock::new();
@@ -158,9 +175,8 @@ pub fn defaults() -> &'static [Brush] {
             calli("3 pt. Round", 0.0, 100.0, 3.0),
             calli("6 pt. Flat", 45.0, 15.0, 6.0),
             calli("10 pt. Oval", 30.0, 45.0, 10.0),
-            // Line Vector's brush catalogue (linestudio.art, 1.0.2), its linear group and the Arabic pens
-            // whose nib our ellipse can hold. The two rectangular nibs (kufi, naskh-rect) and the eight dry
-            // pens are not here: a nib shape and a dryness are not in this model yet.
+            // Line Vector's brush catalogue (linestudio.art, 1.0.2): its linear group, its Arabic pens, the
+            // two cut flat, and its dry pens.
             line_vector_calligraphic("مربع ٣", 0.0, 1.0, 3.0, 0.0),
             line_vector_calligraphic("مربع ٦", 0.0, 1.0, 6.0, 0.0),
             line_vector_calligraphic("مسطح ٤٥°", 45.0, 0.2, 10.0, 0.0),
@@ -173,6 +189,15 @@ pub fn defaults() -> &'static [Brush] {
             line_vector_calligraphic("قلم رقعة", 65.0, 0.22, 11.0, 0.0),
             line_vector_calligraphic("قلم فارسي", 50.0, 0.15, 13.0, 0.0),
             line_vector_calligraphic("قلم مغربي", 20.0, 0.7, 8.0, 0.25),
+            line_vector_nib("قلم نسخ مستطيل", 80.0, 0.16, 11.0, NibShape::Rect, 0.0),
+            line_vector_nib("قلم كوفي", 0.0, 1.0, 10.0, NibShape::Rect, 0.0),
+            line_vector_nib("قلم نسخ جاف", 80.0, 0.16, 11.0, NibShape::Ellipse, 0.65),
+            line_vector_nib("قلم ثلث جاف", 80.0, 0.14, 18.0, NibShape::Ellipse, 0.65),
+            line_vector_nib("قلم ديواني جاف", 90.0, 0.18, 13.0, NibShape::Ellipse, 0.65),
+            line_vector_nib("قلم رقعة جاف", 65.0, 0.22, 11.0, NibShape::Ellipse, 0.65),
+            line_vector_nib("قلم فارسي جاف", 50.0, 0.15, 13.0, NibShape::Ellipse, 0.65),
+            line_vector_nib("قلم كوفي جاف", 0.0, 1.0, 10.0, NibShape::Rect, 0.65),
+            line_vector_nib("فرشاة عريضة جاف", 70.0, 0.18, 26.0, NibShape::Ellipse, 0.65),
             Brush {
                 name: "Charcoal".into(),
                 kind: BrushKind::Art(ArtBrush { art: charcoal_art(), colorization: Colorization::Tints, ..Default::default() }),

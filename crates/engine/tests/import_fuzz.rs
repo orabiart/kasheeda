@@ -5874,6 +5874,7 @@ fn brushes_text() -> &'static str {
             size: 6.0,
             variation: [20.0, 10.0, 2.0],
             modes: Some([Variation::Rotation, Variation::Fixed, Variation::Pressure]),
+            ..Default::default()
         };
         let lib = [
             Brush { name: "Nib".into(), kind: BrushKind::Calligraphic(nib) },

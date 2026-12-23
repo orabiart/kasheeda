@@ -446,6 +446,7 @@ fn ink_and_wash() -> BrushLibrary {
             size: 5.0,
             variation: [0.0, 0.0, 2.5],
             modes: Some([Variation::Fixed, Variation::Fixed, Variation::Pressure]),
+            ..Default::default()
         }),
     };
     let soft = {
@@ -494,6 +495,7 @@ fn calligraphic_nibs() -> BrushLibrary {
             size: 5.0,
             variation: [0.0, 0.0, 4.0],
             modes: Some([Variation::Fixed, Variation::Fixed, Variation::Pressure]),
+            ..Default::default()
         }),
     };
     let brushes = vec![
@@ -539,6 +541,7 @@ fn pressure_sensitive() -> BrushLibrary {
             size,
             variation: [0.0, 0.0, variation],
             modes: Some([Variation::Fixed, Variation::Fixed, Variation::Pressure]),
+            ..Default::default()
         }),
     };
     built(

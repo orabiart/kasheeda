@@ -19,13 +19,16 @@ use crate::{Bristle, BristleShape, Calligraphic, PenAt, Variation, filled, toler
 /// it takes along a whole subpath.
 const MAX_STEPS: f64 = 1024.0;
 
-/// An elliptical nib.
+/// A nib: an ellipse, or a rectangle for a reed cut flat. `off` moves it across the stroke, which
+/// is how a dry pen's ribs sit side by side.
 #[derive(Clone, Copy, Debug)]
 pub(crate) struct Nib {
     u: Vec2,
     v: Vec2,
     a: f64,
     b: f64,
+    rect: bool,
+    off: Vec2,
 }
 
 impl Nib {
@@ -36,12 +39,30 @@ impl Nib {
         let u = Vec2::new(t.cos(), -t.sin());
         let v = Vec2::new(-u.y, u.x);
         let a = (size / 2.0).max(1e-4);
-        Nib { u, v, a, b: (a * roundness.clamp(0.01, 1.0)).max(1e-4) }
+        Nib { u, v, a, b: (a * roundness.clamp(0.01, 1.0)).max(1e-4), rect: false, off: Vec2::ZERO }
+    }
+    /// The same nib cut flat: a rectangle whose support is its corner.
+    pub fn shaped(mut self, shape: crate::NibShape) -> Self {
+        self.rect = shape == crate::NibShape::Rect;
+        self
+    }
+    /// One rib of a dry nib: a share of its width, moved `place` (of the nib's own half-width) along
+    /// its short axis.
+    pub fn rib(self, place: f64, share: f64) -> Self {
+        Nib { off: self.v * (place * self.b), b: (self.b * share).max(1e-4), ..self }
     }
     pub fn support(&self, d: Vec2) -> Vec2 {
-        let (du, dv) = (self.u.dot(d), self.v.dot(d));
-        let den = ((self.a * du).powi(2) + (self.b * dv).powi(2)).sqrt().max(1e-12);
-        (self.u * (self.a * self.a * du) + self.v * (self.b * self.b * dv)) / den
+        let s = if self.rect {
+            // A rectangle's support point is the corner it reaches in that direction.
+            let su = if self.u.dot(d) >= 0.0 { self.a } else { -self.a };
+            let sv = if self.v.dot(d) >= 0.0 { self.b } else { -self.b };
+            self.u * su + self.v * sv
+        } else {
+            let (du, dv) = (self.u.dot(d), self.v.dot(d));
+            let den = ((self.a * du).powi(2) + (self.b * dv).powi(2)).sqrt().max(1e-12);
+            (self.u * (self.a * self.a * du) + self.v * (self.b * self.b * dv)) / den
+        };
+        s + self.off
     }
 }
 
@@ -197,19 +218,50 @@ fn pressured(c: &Calligraphic, base: [f64; 3], pen: PenAt) -> [f64; 3] {
 pub(crate) fn calligraphic(c: &Calligraphic, bp: &BezPath, weight: f64, stroke: &StrokeLayer, name: &str) -> Vec<Node> {
     let mut rng = Rng::new(seed_of(bp, name));
     let base = randomized(c, &mut rng);
-    let subs: Vec<SubPath> = if c.uses_pen() {
-        let nib = |f: f64| {
-            let [angle, round, size] = pressured(c, base, PenAt::of(stroke, f));
-            Nib::new(angle, round / 100.0, size * weight)
-        };
-        // Flattened for the largest nib the pen gives.
-        let size = pressured(c, base, PenAt::uniform(0.0))[2].max(pressured(c, base, PenAt::uniform(1.0))[2]) * weight;
-        tracks(bp, tolerance(size)).iter().flat_map(|t| sweep(t, &nib, Some((t.len() / MAX_STEPS).max(0.25)))).collect()
+    let varies = c.uses_pen();
+    // A dry pen leaves the nib's width down in streaks: the nib is cut into ribs across its short
+    // axis with a gap between them that opens as the pen runs drier, and each rib is swept as its own
+    // stroke. The ribs keep their places along the whole stroke, so the streaks run with it.
+    let dry = (c.dryness / 100.0).clamp(0.0, 1.0);
+    let ribs: Vec<(f64, f64)> = if dry <= 0.0 {
+        Vec::new()
     } else {
-        let [angle, round, size] = base;
-        let nib = Nib::new(angle, round / 100.0, size * weight);
-        tracks(bp, tolerance(size * weight)).iter().flat_map(|t| sweep(t, &|_| nib, None)).collect()
+        let k = (3.0 + dry * 9.0).round().max(2.0) as usize;
+        (0..k)
+            .map(|i| {
+                let place = (i as f64 + 0.5) / k as f64 * 2.0 - 1.0;
+                // A little unevenness, so the streaks do not read as a comb.
+                (place + rng.range(-0.6, 0.6) / k as f64, (1.0 - dry * 0.85) / k as f64 * rng.range(0.75, 1.25))
+            })
+            .collect()
     };
+    let [angle, round, size] = base;
+    let fixed = Nib::new(angle, round / 100.0, size * weight).shaped(c.nib);
+    let nib = move |f: f64| {
+        if varies {
+            let [angle, round, size] = pressured(c, base, PenAt::of(stroke, f));
+            Nib::new(angle, round / 100.0, size * weight).shaped(c.nib)
+        } else {
+            fixed
+        }
+    };
+    // Flattened for the largest nib the pen gives.
+    let widest = if varies {
+        pressured(c, base, PenAt::uniform(0.0))[2].max(pressured(c, base, PenAt::uniform(1.0))[2]) * weight
+    } else {
+        size * weight
+    };
+    let mut subs: Vec<SubPath> = Vec::new();
+    for t in tracks(bp, tolerance(widest)).iter() {
+        let step = varies.then(|| (t.len() / MAX_STEPS).max(0.25));
+        if ribs.is_empty() {
+            subs.extend(sweep(t, &nib, step));
+        } else {
+            for &(place, share) in &ribs {
+                subs.extend(sweep(t, &|f| nib(f).rib(place, share), step));
+            }
+        }
+    }
     if subs.is_empty() {
         return vec![];
     }

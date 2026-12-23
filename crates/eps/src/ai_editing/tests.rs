@@ -10375,6 +10375,7 @@ fn brush_library() -> Vec<vectorcraft_brush::Brush> {
                 size: 6.0,
                 variation: [20.0, 10.0, 2.0],
                 modes: Some([Variation::Rotation, Variation::Fixed, Variation::Pressure]),
+                ..Default::default()
             }),
         },
         Brush {
@@ -10863,6 +10864,7 @@ fn more_brush_settings_are_read_back() {
         size: 9.0,
         variation: [10.0, 5.0, 3.0],
         modes: Some([Variation::Tilt, Variation::Bearing, Variation::Random]),
+        ..Default::default()
     };
     let scatter = Scatter {
         art: brush_art_node(),
