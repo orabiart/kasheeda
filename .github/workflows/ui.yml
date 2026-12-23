@@ -374,6 +374,9 @@ jobs:
           cargo check -p vectorcraft-ui-egui --tests -j 2 2>&1 | tail -300
 
   engine:
+    # The full run's business: a fast run is the interface's Arabic, the kashida, the dots and a
+    # smoke, and the engine job's half hour only holds the fast group's queue open behind it.
+    if: inputs.mode != 'fast'
     # Its own runner: linking the engine test binary is heavy enough to crash the linker (SIGBUS)
     # when it ran in the same job right after the UI build, and a crash there must not cost the UI
     # screenshots. It gets the same disk cleanup as the UI job, and the cache holds the registry
