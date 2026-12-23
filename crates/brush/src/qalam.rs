@@ -199,8 +199,9 @@ pub fn pick_form(style: &str, fam: &str, key: char) -> Option<QalamGlyph> {
 }
 
 /// The letters `word` is laid out as, in reading order: the characters, with a lam-alef joined into
-/// one letter as the letterforms draw it. The panel names the letters by these, so a letter's number
-/// means the same thing to the person choosing one and to the layout.
+/// one letter as the letterforms draw it and a space keeping a place of its own so the numbers
+/// either side of it still count. The panel names the letters by these, so a letter's number means
+/// the same thing to the person choosing one and to the layout.
 pub fn word_letters(word: &str) -> Vec<String> {
     tokens(word)
 }

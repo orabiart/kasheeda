@@ -720,7 +720,8 @@ fn kashidas_param(p: &Value) -> Result<Vec<vectorcraft_brush::qalam::Kashida>> {
 }
 
 /// The `alternates` of `shape.arabicWord`: `[{index, form}]`, where `index` is the letter's place in
-/// the word (counting the letters the letterforms have, with lam-alef one letter) and `form` is the
+/// the word (counting the letters the letterforms have, with lam-alef one letter and a space one
+/// place of its own) and `form` is the
 /// shape it is drawn in: n isolated, i initial, m medial, f final.
 fn alternates_param(p: &Value) -> Result<Vec<(usize, char)>> {
     let Some(v) = p.get("alternates").filter(|v| !v.is_null()) else { return Ok(Vec::new()) };
