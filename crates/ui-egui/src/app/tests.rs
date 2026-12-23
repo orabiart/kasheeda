@@ -1184,7 +1184,7 @@ fn interaction_frame_times() {
         );
         // The panels, dearest first: a frame's milliseconds are the canvas's only in part.
         let total: f64 = panels.iter().map(|(_, ms, _)| *ms).sum();
-        let named: Vec<String> = panels.iter().take(8).map(|(id, ms, _)| format!("{id} {:.2}", ms / frames)).collect();
+        let named: Vec<String> = panels.iter().take(16).map(|(id, ms, _)| format!("{id} {:.2}", ms / frames)).collect();
         println!("    parts {:.2} ms a frame; dearest: {}", total / frames, named.join(", "));
     };
     split("scroll", scroll_canvas, scroll_panels, 60.0);
