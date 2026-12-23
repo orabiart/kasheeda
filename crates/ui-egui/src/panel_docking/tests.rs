@@ -1280,7 +1280,13 @@ fn a_group_dragged_out_of_the_icon_column_floats_expanded_and_its_tabs_switch() 
             .filter(|(_, node)| node.label() == Some("Move tab group"))
             .filter_map(|(_, node)| node.bounds())
             .map(|b| Rect::from_min_max(pos2(b.x0 as f32, b.y0 as f32), pos2(b.x1 as f32, b.y1 as f32)))
-            .rfind(|grip| (grip.center().y - tab.center().y).abs() < 20.0)
+            // The grip nearest the flyout's own tab: another group's grip (the main column's) can sit
+            // at the same height, and picking the last one grabbed that group instead.
+            .filter(|grip| (grip.center().y - tab.center().y).abs() < 20.0)
+            .min_by(|a, b| {
+                let d = |r: &Rect| (r.center() - tab.center()).length();
+                d(a).partial_cmp(&d(b)).unwrap_or(std::cmp::Ordering::Equal)
+            })
             .expect("the flyout's grip");
         h.drag(grip.center(), h.canvas().center());
         h.frames(2);

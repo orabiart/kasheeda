@@ -360,8 +360,10 @@ pub(crate) fn rail_view(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at:
     // surface inset from the column, so the tools read as a strip standing on its own rather than a
     // band painted along the edge. It is painted where the rail drew last pass, before this pass's
     // buttons, which is the only place a background can go under them.
-    if let (GroupAt::Show(_), Some(rect)) = (at, model.rect) {
-        let card = rect.shrink(4.0);
+    if let GroupAt::Show(_) = at {
+        // The clip rect is the whole body the dock gave the rail, which `max_rect` is not: that one
+        // is the strip left after the footer.
+        let card = ui.clip_rect().shrink(4.0);
         let env = craft::ui::runtime::env::Env::of(ui);
         let cx = craft::ui::style::StyleCx::of_env(ui.ctx(), &env);
         let raised = cx.color(env.tokens.color.surface.raised).egui();
@@ -369,12 +371,7 @@ pub(crate) fn rail_view(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at:
         let edge = cx.color(env.tokens.color.line.border).egui();
         ui.painter().rect(card, egui::CornerRadius::same(10), fill, egui::Stroke::new(1.0, edge), egui::StrokeKind::Inside);
     }
-    let top = ui.cursor().min;
-    let width = ui.available_width();
     let height = show_rail(app, ui, owner, at, &mut model);
-    if matches!(at, GroupAt::Show(_)) {
-        model.rect = Some(egui::Rect::from_min_size(top, egui::vec2(width, height)));
-    }
     app.dock_rt.rail_models.insert(panel, model);
     height
 }
@@ -416,9 +413,6 @@ pub(crate) struct RailModel {
     source: Option<SlotSource>,
     slots: Tracked<Vec<ToolSlot<String>>>,
     last_used: Tracked<LastUsed<String>>,
-    /// Where the rail drew last pass: the card behind it is painted there, before this pass's
-    /// buttons, which is the only way to put it under them.
-    rect: Option<egui::Rect>,
 }
 
 impl RailModel {
