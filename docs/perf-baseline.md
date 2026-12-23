@@ -98,15 +98,34 @@ p50 46.58: the drag's own work is 16.35 ms, against 44.78 ms in the run before i
 `d4e73d3`: drag 106.50, idle 61.72). The comparison is drag minus idle inside each run, because two
 runs on different runners are not comparable.
 
-What moved it:
+The harness prints its parts as a **mean** over the phase's frames, and the drag phase includes the
+release frame, which is slower than the rest: read the parts against each other, never as a
+breakdown of the p50.
 
-- `«floating cards»` — the comp's cards over the canvas — was 64.02 ms of that drag frame and is
-  15.37 ms now. The split inside it: `«bottom cards»` 8.49, `«properties card»` 6.87, and of that
-  `«properties body»` 6.82.
-- The card asks for the bounds of the objects beside the selection on every pass, and
-  `neighbour_bounds` was cached on the document's revision — which a drag moves on every frame, so
-  every frame re-measured up to sixty-four objects (`ea764c4`). While a tool is in an interaction the
-  boxes now wait for the frame that ends it, as the content bounds already did.
+A drag frame's parts: `«dock»` 67.37, and inside it `«canvas»` 55.54, `«canvas show»` 54.58,
+`«canvas after»` 29.57, `«canvas widget»` 24.55. `«floating cards»` 29.55 (`«bottom cards»` 14.98,
+`«properties card»` 14.55, of it `«properties body»` 13.71). `«tool host»` 8.44, `«picture»` 7.80.
+The same document, unchanged: `«dock»` 42.20, `«canvas»` 32.61, `«floating cards»` 14.67,
+`«canvas widget»` 17.13, `«tool host»` 7.96.
 
-Still above budget: the drag frame is 62.93 against 16.6. Of it, `«dock»` is 39.19 and `«canvas»`
-29.54. The next number to get is inside the dock.
+Two things these say:
+
+- **The dock holds the canvas.** The canvas area is drawn from inside the dock's pass, so the two
+  numbers are not two costs. The dock's own part, the panel bodies and the rails, is 11.83 of a drag
+  frame and 9.59 of an idle one.
+- **The cards are the drag.** 29.55 against 14.67 unchanged is +14.9, and the whole difference
+  between a drag frame and an idle one is 16.35. Before `ea764c4` the same pair was 64.02 against
+  18.95, +45: the card asked for the bounds of the objects beside the selection on every pass, and
+  `neighbour_bounds` was cached on the document's revision, which a drag moves on every frame, so
+  every frame re-measured up to sixty-four objects. While a tool is in an interaction the boxes now
+  wait for the frame that ends it, as the content bounds already did.
+
+### Properties was drawn twice a frame
+
+The dock's front tab was Properties, and the card beside the selection draws the same panel body:
+5.87 + 6.50 of an idle frame, twice for the same panel. `c5d9cae` fronts the column on Layers
+(`default_workspace`), which is what the comp shows: Properties is the card, and the tab stays in
+the column a click away for the document settings the card has no room for.
+
+Still above budget: the drag frame is 62.93 against 16.6. These are unoptimized-build numbers; the
+application's own readout, in the shipped build, said `ui 18.6 ms` in the same shot.
