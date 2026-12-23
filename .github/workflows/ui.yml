@@ -479,7 +479,10 @@ jobs:
         run: |
           set -o pipefail
           cargo test -p vectorcraft-ui-egui --lib -- panel_docking::tests:: --test-threads=2 2>&1 | tail -80
+      # Always: the picture is the one thing a person looks at, and a failing step above must not
+      # take it away.
       - name: The five words, in a picture
+        if: always()
         continue-on-error: true
         shell: bash
         run: |

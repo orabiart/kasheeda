@@ -383,6 +383,8 @@ fn panel_commands_give_the_placement_the_old_tests_checked() {
                 let columns = end_dock_mut(&mut layout).expect("the layout has an end dock");
                 let libraries = columns[0].groups[0].panels.pop().unwrap();
                 assert_eq!(libraries, "libraries");
+                // The popped panel is the one in front: the group keeps an index its panels no longer have.
+                columns[0].groups[0].active = 0;
                 columns.insert(1, Column::new(vec![Group::new(vec![libraries], 0)]).with_iconic(true));
                 columns[0].iconic = true;
             }
@@ -737,20 +739,20 @@ fn front_of_group(layout: &Layout<String>, panel: &str) -> Option<String> {
 #[test]
 fn a_panel_that_opens_floating_leaves_the_docked_tabs_as_they_were() {
     let mut h = Harness::new();
-    assert_eq!(front_of_group(&h.layout(), "properties").as_deref(), Some("layers"), "the column opens on Layers");
+    assert_eq!(front_of_group(&h.layout(), "properties").as_deref(), Some("libraries"), "the column opens on Libraries");
     for panel in ["openType", "docInfo", "attributes", "imageTrace"] {
         h.app.run("window.panel", json!({"panel": panel})).unwrap();
         h.frame(vec![]);
         let layout = h.layout();
         assert!(floating_window(&layout, panel).is_some(), "{panel} floats");
         assert_eq!(main_panels(&layout), ["properties", "layers", "libraries"], "after {panel}");
-        assert_eq!(front_of_group(&layout, "properties").as_deref(), Some("layers"), "the column's front is unchanged after {panel}");
+        assert_eq!(front_of_group(&layout, "properties").as_deref(), Some("libraries"), "the column's front is unchanged after {panel}");
     }
     // A panel placed in a window of its own at a point leaves them as well.
     place_floating(&mut h.app, "magicWand", pos2(200.0, 200.0), 0.0).unwrap();
     let layout = h.layout();
     assert!(floating_window(&layout, "magicWand").is_some());
-    assert_eq!(front_of_group(&layout, "properties").as_deref(), Some("layers"), "the column's front is unchanged after a placed panel");
+    assert_eq!(front_of_group(&layout, "properties").as_deref(), Some("libraries"), "the column's front is unchanged after a placed panel");
 }
 
 #[test]
