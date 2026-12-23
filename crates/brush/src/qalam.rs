@@ -314,17 +314,30 @@ pub fn layout_word_alternates(style: &str, word: &str, kashidas: &[Kashida], alt
     out
 }
 
+/// Every letter's dots: how many, and where they sit — `a` above the letter, `b` below it, `c` in
+/// its belly. This table is the only thing that decides a word's dots: the letterforms carry dots of
+/// their own for some letters, and those are dropped as the glyph is drawn ([`is_data_dot`]), so a
+/// letter never gets two sets.
 fn dot_spec(c: char) -> Option<(char, usize)> {
     let s = match c {
         'ب' => ('b', 1),
         'ت' | 'ق' | 'ة' => ('a', 2),
         'ث' | 'ش' => ('a', 3),
-        'ن' | 'خ' | 'ذ' | 'ز' | 'ض' | 'ظ' | 'غ' | 'ف' => ('a', 1),
+        'ن' | 'خ' | 'ذ' | 'ز' | 'ض' | 'ظ' | 'غ' | 'ف' | 'ح' => ('a', 1),
         'ي' => ('b', 2),
         'ج' => ('c', 1),
         _ => return None,
     };
     Some(s)
+}
+
+/// Whether a contour is one of the letterform data's own dots. A nuqta in the data is a small round
+/// blob about six units across; the letters' bodies and their small details (a ك's mark, a ه's
+/// counter) are wider or narrower than that.
+fn is_data_dot(p: &BezPath) -> bool {
+    use kurbo::Shape;
+    let b = p.bounding_box();
+    (5.8..=6.8).contains(&b.width()) && (5.8..=6.8).contains(&b.height())
 }
 
 /// Diamond dots like Qalam's (simple; the shapes are not a pen).
@@ -416,6 +429,9 @@ pub fn word_outlines_alternates(style: &str, word: &str, kashidas: &[Kashida], a
     let mut out = Vec::new();
     for p in &placed {
         for path in &p.glyph.paths {
+            if is_data_dot(path) {
+                continue;
+            }
             let mut q = path.clone();
             q.apply_affine(Affine::translate((p.x, 0.0)));
             out.push(wound_alike(q));
@@ -610,6 +626,66 @@ mod tests {
             out.insert(name.clone(), serde_json::to_value(contours).unwrap_or_default());
         }
         std::fs::write(path, serde_json::to_string(&out).unwrap_or_default()).expect("write the words");
+    }
+
+    #[test]
+    fn every_letter_has_its_dots_once_and_where_they_belong() {
+        use kurbo::Shape;
+        // Each letter, how many dots it has, and where they sit: 'a' above, 'b' below, 'c' in the
+        // belly. The table is the whole alphabet, so a letter added or a dot moved shows up here.
+        let table: [(char, usize, char); 28] = [
+            ('ا', 0, 'a'),
+            ('ب', 1, 'b'),
+            ('ت', 2, 'a'),
+            ('ث', 3, 'a'),
+            ('ج', 1, 'c'),
+            ('ح', 1, 'a'),
+            ('خ', 1, 'a'),
+            ('د', 0, 'a'),
+            ('ذ', 1, 'a'),
+            ('ر', 0, 'a'),
+            ('ز', 1, 'a'),
+            ('س', 0, 'a'),
+            ('ش', 3, 'a'),
+            ('ص', 0, 'a'),
+            ('ض', 1, 'a'),
+            ('ط', 0, 'a'),
+            ('ظ', 1, 'a'),
+            ('ع', 0, 'a'),
+            ('غ', 1, 'a'),
+            ('ف', 1, 'a'),
+            ('ق', 2, 'a'),
+            ('ك', 0, 'a'),
+            ('ل', 0, 'a'),
+            ('م', 0, 'a'),
+            ('ن', 1, 'a'),
+            ('ه', 0, 'a'),
+            ('و', 0, 'a'),
+            ('ي', 2, 'b'),
+        ];
+        for (ch, count, side) in table {
+            let out = word_outlines("naskh", &ch.to_string());
+            let (dots, body): (Vec<_>, Vec<_>) = out.iter().partition(|p| is_data_dot(p));
+            assert_eq!(dots.len(), count, "{ch}: dots");
+            if count == 0 {
+                continue;
+            }
+            let mut b = kurbo::Rect::new(f64::INFINITY, f64::INFINITY, f64::NEG_INFINITY, f64::NEG_INFINITY);
+            for p in &body {
+                b = b.union(p.bounding_box());
+            }
+            for d in &dots {
+                let c = d.bounding_box().center();
+                // A dot never sits in the letter's ink: that is what a belly dot drawn at the wrong
+                // height looks like, and what the letterform data's own dots did.
+                assert!(!body.iter().any(|p| p.contains(c)), "{ch}: a dot at {c:?} is inside the letter's ink");
+                match side {
+                    'a' => assert!(c.y < -6.0, "{ch}: a dot at {c:?} is not above the baseline"),
+                    'b' => assert!(c.y > b.y1, "{ch}: a dot at {c:?} is not below the letter"),
+                    _ => assert!(c.y > b.y0 && c.y < b.y1, "{ch}: a belly dot at {c:?} is outside the letter"),
+                }
+            }
+        }
     }
 
     #[test]

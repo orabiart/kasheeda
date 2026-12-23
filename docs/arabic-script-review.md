@@ -47,7 +47,7 @@ thinner one: a spike on the top edge and a step on the bottom edge.
 fix (a tapered patch over every join, as the kashida now has) changes every word and wants a picture
 at 1× before and after.
 
-### 0. The dots: ق draws four, ح draws none in the right place (open, objective)
+### 0. The dots: ق drew four and ح drew none above it (fixed)
 **What.** Two letters come out with the wrong nuqta. Isolated, at 8×:
 - **ق** has **four** dots where it has two: two in the letterform data and two more added by
   `dots()` (`dot_spec` maps ق to two above).
@@ -58,9 +58,11 @@ at 1× before and after.
 and the same shapes in `ar_shots/dots_check.png` (بت جح ن ق شمس).
 **Every other letter checked out**: ب one below, ت two above, ث three, ج one in the belly, خ/ذ/ز/ض/ظ/غ
 /ف/ن one above, ش three, ي two below — the counts match the alphabet.
-**Not fixed.** The fix is a decision about which side owns the dots: either the letterform data carries
-them and `dots()` adds none, or `dots()` carries them all and the data has none. Doing it letter by
-letter without that decision risks the letters that are right today.
+**Fixed.** The table in `dots()` (`dot_spec`) is now the only owner: the letterform data's own dots
+are dropped as the glyph is drawn (`is_data_dot`, a contour about six units across in both axes), ح
+was added to the table above the letter, and ق keeps its two. A test walks all twenty-eight letters
+and checks each one's dot count and placement (`every_letter_has_its_dots_once_and_where_they_belong`).
+The whole brush suite runs on this machine: 151 passed. Before and after: `ar_shots/dots_before_after.png`.
 
 ## Not a defect, a structure to know about
 
