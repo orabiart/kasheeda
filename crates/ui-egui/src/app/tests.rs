@@ -924,14 +924,15 @@ fn arabic_words_shot() {
     frames(&mut fixture, 3);
     // Read right to left, as a calligrapher reads them: a word with dots, one with the lam-alef
     // ligature, one whose letters join over a long run, and one with a kashida between two of them.
-    let words: [(&str, f64, Option<f64>); 4] = [
+    let words: [(&str, f64, Option<f64>); 5] = [
         ("\u{628}\u{633}\u{645}", 60.0, None),
-        ("\u{644}\u{627}", 240.0, None),
-        ("\u{645}\u{62d}\u{645}\u{62f}", 420.0, None),
-        ("\u{645}\u{639}\u{644}\u{645}", 600.0, Some(60.0)),
+        ("\u{644}\u{627}", 210.0, None),
+        ("\u{645}\u{62d}\u{645}\u{62f}", 360.0, None),
+        ("\u{645}\u{639}\u{644}\u{645}", 510.0, Some(60.0)),
+        ("\u{628}\u{633}\u{645} \u{627}\u{644}\u{644}\u{647}", 660.0, None),
     ];
     for (text, y, kashida) in words {
-        let mut args = json!({"text": text, "style": "naskh", "size": 160, "x": 40.0, "y": y});
+        let mut args = json!({"text": text, "style": "naskh", "size": 140, "x": 40.0, "y": y});
         if let Some(length) = kashida {
             args["kashidas"] = json!([{"after": 1, "length": length}]);
         }

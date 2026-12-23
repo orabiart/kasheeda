@@ -136,6 +136,12 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
                 // The word reads right to left, so the first letter is drawn at the right.
                 for i in (0..letters.len()).rev() {
                     let letter = &letters[i];
+                    // A space is one of the tokens the word is laid out from, so the letters keep
+                    // their places, but there is nothing to pick: it is a gap, drawn as one.
+                    if letter.chars().all(char::is_whitespace) {
+                        ui.add_space(6.0);
+                        continue;
+                    }
                     let carries = placed.alternates.iter().find(|(at, _)| *at == i).map(|(_, f)| *f);
                     let mut label = letter.clone();
                     if carries.is_some() {

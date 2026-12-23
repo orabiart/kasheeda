@@ -51,6 +51,11 @@ pub struct Kashida {
 /// letter's bowl can cross the same x well above the baseline; the kashida must not take its height.
 const JOIN_BAND: f64 = 10.0;
 
+/// The gap a space leaves, in letterform units: about a quarter of the em the letterforms are drawn
+/// at, which is what a word space is in naskh. A space also ends the join, so the words around it
+/// are drawn as words rather than run into one another.
+const SPACE_ADVANCE: f64 = 12.5;
+
 fn data() -> Option<&'static Value> {
     static CELL: OnceLock<Option<Value>> = OnceLock::new();
     CELL.get_or_init(|| {
@@ -208,7 +213,7 @@ pub fn has_form(style: &str, letter: &str, form: char) -> bool {
 }
 
 fn tokens(word: &str) -> Vec<String> {
-    let chars: Vec<char> = word.chars().filter(|c| family(*c).is_some()).collect();
+    let chars: Vec<char> = word.chars().filter(|c| family(*c).is_some() || c.is_whitespace()).collect();
     let mut out = Vec::new();
     let mut i = 0;
     while i < chars.len() {
@@ -221,6 +226,10 @@ fn tokens(word: &str) -> Vec<String> {
         }
     }
     out
+}
+
+fn is_space(tok: &str) -> bool {
+    tok.chars().all(char::is_whitespace)
 }
 
 fn pair_overlap(prev: &str, next: &str) -> f64 {
@@ -255,8 +264,9 @@ pub fn layout_word_alternates(style: &str, word: &str, kashidas: &[Kashida], alt
     let mut joins_next: Vec<bool> = Vec::with_capacity(toks.len());
     let mut prev = false;
     for (i, tok) in toks.iter().enumerate() {
-        let reaches = i + 1 < toks.len() && !matches!(asked(i + 1), Some('n') | Some('f'));
-        let own = match asked(i) {
+        let space = is_space(tok);
+        let reaches = i + 1 < toks.len() && !is_space(&toks[i + 1]) && !matches!(asked(i + 1), Some('n') | Some('f'));
+        let own = !space && match asked(i) {
             Some(form) => form == 'i' || form == 'm',
             None => is_dual(tok),
         };
@@ -275,6 +285,10 @@ pub fn layout_word_alternates(style: &str, word: &str, kashidas: &[Kashida], alt
     let mut cur = 0.0_f64;
     let mut out: Vec<PlacedGlyph> = Vec::new();
     for (i, tok) in toks.iter().enumerate() {
+        if is_space(tok) {
+            cur -= SPACE_ADVANCE;
+            continue;
+        }
         let joined_prev = joins_prev[i];
         let joined_next = joins_next[i];
         // A kashida sits between the letter at `after` and the one after it, and only where the two
@@ -554,6 +568,22 @@ mod tests {
             b = b.union(p.bounding_box());
         }
         b.width()
+    }
+
+    #[test]
+    fn a_space_between_two_words_breaks_the_join() {
+        // Every character that is not a letter used to be dropped, spaces included, so a phrase was
+        // laid out as one long word: the letters ran into one another across the gap. A space now
+        // ends the join and leaves a gap of its own.
+        let keys: String = layout_word("naskh", "بسم الله").iter().map(|p| p.key).collect();
+        assert_eq!(keys, "mmfnimf", "the letters either side of the space keep their own forms");
+        let one = width(&word_outlines("naskh", "بسم"));
+        let two = width(&word_outlines("naskh", "الله"));
+        let both = width(&word_outlines("naskh", "بسم الله"));
+        assert!(
+            (both - (one + two + SPACE_ADVANCE)).abs() < 0.5,
+            "the phrase is {both} wide against {one} + a space + {two}"
+        );
     }
 
     #[test]
