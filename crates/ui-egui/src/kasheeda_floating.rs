@@ -72,8 +72,16 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
         return;
     }
     // The bottom cards first: a tall Properties card stands over them, as the comp shows it.
+    #[cfg(test)]
+    let bottom_from = craft::platform::clock::monotonic_ms();
     bottom(app, ui, canvas);
+    #[cfg(test)]
+    crate::test_perf::panel_ms("\u{ab}bottom cards\u{bb}", craft::platform::clock::monotonic_ms() - bottom_from);
+    #[cfg(test)]
+    let props_from = craft::platform::clock::monotonic_ms();
     properties(app, ui, view, canvas);
+    #[cfg(test)]
+    crate::test_perf::panel_ms("\u{ab}properties card\u{bb}", craft::platform::clock::monotonic_ms() - props_from);
 }
 
 /// The selection's box in screen points.
@@ -163,11 +171,15 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
                     next = at + head.drag_delta();
                     moved = true;
                 }
+                #[cfg(test)]
+                let body_from = craft::platform::clock::monotonic_ms();
                 if room < SCROLL_BELOW {
                     body_scrolled(app, ui, vec2(inner, room), crate::panels::properties::show);
                 } else {
                     body_box(app, ui, vec2(inner, room), crate::panels::properties::show);
                 }
+                #[cfg(test)]
+                crate::test_perf::panel_ms("\u{ab}properties body\u{bb}", craft::platform::clock::monotonic_ms() - body_from);
             })
             .response;
         card = Some(shown.rect);
