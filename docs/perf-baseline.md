@@ -90,3 +90,23 @@ and the harness prints the dearest six for each phase.
 **These are unoptimized-build numbers.** The CI sets `CARGO_PROFILE_TEST_OPT_LEVEL: 0`, while the
 shipped build is `opt-level = "s"` with fat LTO: they are worth comparing with each other, before
 and after, and not worth reading as what a person sees.
+
+## The floating cards, and the objects beside the selection
+
+Run `51374558427` @ `ea764c4`, same harness, same document. A drag frame p50 62.93, an idle frame
+p50 46.58: the drag's own work is 16.35 ms, against 44.78 ms in the run before it (`51340044814` @
+`d4e73d3`: drag 106.50, idle 61.72). The comparison is drag minus idle inside each run, because two
+runs on different runners are not comparable.
+
+What moved it:
+
+- `«floating cards»` — the comp's cards over the canvas — was 64.02 ms of that drag frame and is
+  15.37 ms now. The split inside it: `«bottom cards»` 8.49, `«properties card»` 6.87, and of that
+  `«properties body»` 6.82.
+- The card asks for the bounds of the objects beside the selection on every pass, and
+  `neighbour_bounds` was cached on the document's revision — which a drag moves on every frame, so
+  every frame re-measured up to sixty-four objects (`ea764c4`). While a tool is in an interaction the
+  boxes now wait for the frame that ends it, as the content bounds already did.
+
+Still above budget: the drag frame is 62.93 against 16.6. Of it, `«dock»` is 39.19 and `«canvas»`
+29.54. The next number to get is inside the dock.
