@@ -491,6 +491,17 @@ impl VectorcraftApp {
         {
             return boxes.clone();
         }
+        // A drag moves the art under the tool every frame, so the key misses every frame and every
+        // child would be measured again: while a tool is in an interaction the boxes wait for the
+        // frame that ends it, which measures them where the drag leaves the art.
+        if self.canvas.key.as_ref().is_some_and(|k| k.interacting)
+            && let Some((k, boxes)) = &self.canvas.neighbour_bounds
+            && k.0 == key.0
+        {
+            return boxes.clone();
+        }
+        #[cfg(test)]
+        NEIGHBOUR_MEASURES.with(|n| n.set(n.get() + 1));
         let mut boxes = Vec::new();
         if let Some(children) = st.doc.children(None)
             && children.len() <= 64
@@ -542,6 +553,13 @@ impl VectorcraftApp {
         self.canvas.content_bounds.push((key, b));
         b
     }
+}
+
+#[cfg(test)]
+thread_local! {
+    /// How many times this thread measured the objects beside the selection
+    /// ([`VectorcraftApp::neighbour_bounds`]).
+    pub(crate) static NEIGHBOUR_MEASURES: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
 }
 
 #[cfg(test)]
