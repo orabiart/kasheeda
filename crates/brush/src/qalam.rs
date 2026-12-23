@@ -571,6 +571,40 @@ mod tests {
         b.width()
     }
 
+    /// Writes the outlines of a few words as polygons, for looking at outside the app. Not a test of
+    /// behaviour: it runs only when KASHEEDA_WORDS_JSON names a file.
+    #[test]
+    fn write_words_for_inspection() {
+        let Ok(path) = std::env::var("KASHEEDA_WORDS_JSON") else { return };
+        let mut out = serde_json::Map::new();
+        for (name, text) in [("phrase", "بسم الله"), ("nospace", "بسمالله"), ("word", "معلم"), ("lamalef", "لا"), ("dotted", "محمد")] {
+            let mut contours = Vec::new();
+            for p in word_outlines("naskh", text) {
+                let mut poly: Vec<(f64, f64)> = Vec::new();
+                for seg in p.segments() {
+                    let (a, b) = (seg.start(), seg.end());
+                    if poly.is_empty() {
+                        poly.push((a.x, a.y));
+                    }
+                    for k in 1..=8 {
+                        let t = k as f64 / 8.0;
+                        let q = match seg {
+                            kurbo::PathSeg::Line(_) => a.lerp(b, t),
+                            kurbo::PathSeg::Quad(q) => q.eval(t),
+                            kurbo::PathSeg::Cubic(c) => c.eval(t),
+                        };
+                        poly.push((q.x, q.y));
+                    }
+                }
+                if poly.len() > 2 {
+                    contours.push(poly);
+                }
+            }
+            out.insert(name.to_string(), serde_json::to_value(contours).unwrap_or_default());
+        }
+        std::fs::write(path, serde_json::to_string(&out).unwrap_or_default()).expect("write the words");
+    }
+
     #[test]
     fn a_space_between_two_words_breaks_the_join() {
         // Every character that is not a letter used to be dropped, spaces included, so a phrase was
