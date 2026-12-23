@@ -187,7 +187,7 @@ pub(crate) fn show_document(app: &mut VectorcraftApp, ui: &mut Ui, win: Win, kin
     }
     let presenting = app.ui.screen_mode == 3;
     let scaling = app.ui_scaling();
-    let target = view_target(app, win);
+    let target = timed!("\u{ab}view target\u{bb}", view_target(app, win));
     // A measuring run applies no view request: the view, its request and its fit wait for the pass
     // that shows the canvas.
     let measuring = craft::ui::runtime::measure::active(ui.ctx());
