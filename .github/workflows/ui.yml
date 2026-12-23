@@ -279,32 +279,47 @@ jobs:
           fi
           echo "every failure is on the known list of $(wc -l < /tmp/known.txt)"
 
-      - name: "Window screenshot test: the integration tests"
+      # Everything the steps above did not run, in short steps that name themselves in their logs.
+      # Six runs today did their work and lost their tail: the runner was shut down mid-step (exit
+      # 143, "The runner has received a shutdown signal"), and because the step piped through
+      # `tail -400` it had printed nothing for the twenty minutes before that, so there was nothing
+      # to read. Each step here streams to its own log on disk as it goes, and no step runs a whole
+      # suite: one module of the library, or one integration file, with its own timeout.
+      - name: The rest of the library's tests
         continue-on-error: true
         shell: bash
         run: |
           set -o pipefail
           mkdir -p shots
-          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --tests --no-fail-fast -- --nocapture 2>&1 | tail -400 | tee shot-tests.log
-      # Everything the steps above did not run, in two halves, two at a time. One step running the
-      # whole suite was taken away by the runner four times today (steps 23-26 skipped, no artifact,
-      # no verdict): the run did all its work and lost its tail. The heavy modules already have their
-      # own steps above (panels, the app, the dialogs), so this one covers the rest, in two halves so
-      # that a runner lost in the first still leaves the second half's verdict and the pictures.
-      - name: "Window screenshot test: the rest, first half"
+          KASHEEDA_SHOT_DIR=$PWD/shots timeout 1500 cargo test -p vectorcraft-ui-egui --lib --no-fail-fast -- --nocapture --test-threads=2 --skip app:: --skip dialogs:: --skip panels:: 2>&1 | tee shots/shot-rest-a.log | tail -20
+      # One file at a time: a hang costs its own ten minutes and names the file, and a file that
+      # fails does not stop the ones after it.
+      - name: The integration tests, one file at a time
         continue-on-error: true
         shell: bash
         run: |
           set -o pipefail
           mkdir -p shots
-          KASHEEDA_SHOT_DIR=$PWD/shots timeout 1200 cargo test -p vectorcraft-ui-egui --lib --no-fail-fast -- --nocapture --test-threads=2 --skip app:: --skip dialogs:: --skip panels:: 2>&1 | tail -400 | tee shot-rest-a.log
-      - name: "Window screenshot test: the rest, second half"
-        continue-on-error: true
+          for f in crates/ui-egui/tests/*.rs; do
+            name=$(basename "$f" .rs)
+            echo "=== $name"
+            KASHEEDA_SHOT_DIR=$PWD/shots timeout 600 cargo test -p vectorcraft-ui-egui --test "$name" --no-fail-fast -- --nocapture 2>&1 | tee "shots/integration-$name.log" | tail -5
+            echo "=== $name done"
+          done
+      # What the two steps above said, in one place: the run's verdict has to survive a step whose
+      # own output the runner took away.
+      - name: The tail of the suite, counted
+        if: always()
         shell: bash
         run: |
-          set -o pipefail
-          mkdir -p shots
-          KASHEEDA_SHOT_DIR=$PWD/shots timeout 1200 cargo test -p vectorcraft-ui-egui --tests --no-fail-fast -- --nocapture --test-threads=2 2>&1 | tail -400 | tee shot-rest-b.log
+          echo "== the rest of the library"
+          grep -h "test result" shots/shot-rest-a.log || echo "no verdict (the step did not finish)"
+          echo "== the integration files"
+          for f in shots/integration-*.log; do
+            [ -e "$f" ] || continue
+            echo "-- $f"
+            grep -h "test result" "$f" || echo "   no verdict (the file did not finish)"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
