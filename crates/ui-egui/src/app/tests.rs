@@ -1128,6 +1128,18 @@ fn interaction_frame_times() {
     dragged.push(frame(&mut fixture, vec![pointer::moved(from)]));
     dragged.push(frame(&mut fixture, vec![pointer::press(from)]));
     let drag_interaction = app.borrow().session.active().is_some_and(|st| st.interaction.is_some());
+    // Latency: how many frames and how long from the pointer's move to the frame whose canvas shows
+    // the document that move made. One frame is the app's own floor: it draws the edit in the frame
+    // it is made in, so a frame's time is the wait.
+    let shown_revision = |app: &Rc<std::cell::RefCell<VectorcraftApp>>| app.borrow().canvas.key.as_ref().map(|k| k.revision);
+    let document_revision = |app: &Rc<std::cell::RefCell<VectorcraftApp>>| app.borrow().session.active().map(|st| st.revision);
+    let mut latency_ms = frame(&mut fixture, vec![pointer::moved(from + egui::vec2(12.0, 0.0))]);
+    let mut latency_frames = 1;
+    while latency_frames < 6 && shown_revision(&app) != document_revision(&app) {
+        latency_ms += frame(&mut fixture, Vec::new());
+        latency_frames += 1;
+    }
+    println!("latency: the pointer moved, the frame showing the edit came {latency_frames} frame(s) later, {latency_ms:.2} ms");
     let drag_revision = app.borrow().session.active().map(|st| st.revision);
     let mut to = from;
     for i in 1..=60 {

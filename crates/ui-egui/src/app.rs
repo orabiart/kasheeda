@@ -682,7 +682,11 @@ impl VectorcraftApp {
             .large_tabs(large_tabs)
             .tabs(|ui, _cx| {
                 if !presenting && let Ok(mut app) = app.try_borrow_mut() {
+                    #[cfg(test)]
+                    let tabs_from = monotonic_ms();
                     chrome::doc_tabs(&mut app, ui);
+                    #[cfg(test)]
+                    crate::test_perf::panel_ms("\u{ab}doc tabs\u{bb}", monotonic_ms() - tabs_from);
                 }
             })
             .show(ui, |ui, _cx| {
@@ -706,7 +710,11 @@ impl VectorcraftApp {
                             crate::doc_windows::show_window(app, w);
                         }
                     } else {
+                        #[cfg(test)]
+                        let shown_from = monotonic_ms();
                         canvas::show(app, ui);
+                        #[cfg(test)]
+                        crate::test_perf::panel_ms("\u{ab}canvas show\u{bb}", monotonic_ms() - shown_from);
                     }
                 }
                 // Over the canvas inside the rulers, so the rulers and scroll bars stay uncovered.
