@@ -675,6 +675,8 @@ impl VectorcraftApp {
         // The tab strip and the document are two closures of one panel: they take the app in
         // turn, and a borrow that fails (a closure re-entered) skips its part.
         let app = std::cell::RefCell::new(self);
+        #[cfg(test)]
+        let panel_started = monotonic_ms();
         CanvasPanel::new()
             .opening(opening)
             .large_tabs(large_tabs)
@@ -716,6 +718,8 @@ impl VectorcraftApp {
                     chrome::isolation_bar(app, ui, view.rect);
                 }
             });
+        #[cfg(test)]
+        crate::test_perf::panel_ms("\u{ab}canvas panel\u{bb}", monotonic_ms() - panel_started);
     }
 
     /// Lay out the whole window, once per pass. The guard confines a pass that carries injected

@@ -1076,6 +1076,12 @@ fn bounds_measures() -> u64 {
     crate::app::view::CONTENT_MEASURES.with(|n| n.replace(0))
 }
 
+/// How many times the canvas has drawn a document since the last call: a frame draws it once unless
+/// the framework measures the layout with a run of its own first.
+fn shown_documents() -> u64 {
+    crate::canvas::SHOWN_DOCUMENTS.with(|n| n.replace(0))
+}
+
 /// Phase-0 numbers for the interaction plan: the frame time while scrolling a document of five thousand
 /// paths, and what one move of a two-hundred-object selection costs with the frame that draws it.
 ///
@@ -1133,6 +1139,7 @@ fn interaction_frame_times() {
     let scroll_canvas = crate::canvas::real_times();
     let scroll_panels = crate::test_perf::take_panels();
     let scroll_bounds = bounds_measures();
+    let scroll_shown = shown_documents();
     let mut moves = Vec::new();
     let mut commands = Vec::new();
     let mut draws = Vec::new();
@@ -1145,6 +1152,7 @@ fn interaction_frame_times() {
     let move_canvas = crate::canvas::real_times();
     let move_panels = crate::test_perf::take_panels();
     let move_bounds = bounds_measures();
+    let move_shown = shown_documents();
     // The same frames with nothing changed: what a frame of this document costs on its own, so the
     // move's price and the drawing's price can be told apart.
     for _ in 0..60 {
@@ -1154,6 +1162,7 @@ fn interaction_frame_times() {
     let draw_canvas = crate::canvas::real_times();
     let draw_panels = crate::test_perf::take_panels();
     let draw_bounds = bounds_measures();
+    let draw_shown = shown_documents();
     // The same frames with one object selected: whether a dragged frame's price is the selection's
     // size or the document's, which decides where the fix goes.
     app.borrow_mut().run("select.set", json!({"ids": [one_of_them]})).expect("a selection of one");
@@ -1165,6 +1174,7 @@ fn interaction_frame_times() {
     let single_canvas = crate::canvas::real_times();
     let single_panels = crate::test_perf::take_panels();
     let single_bounds = bounds_measures();
+    let single_shown = shown_documents();
     // A drag as a hand makes it: press on the selected object, move the pointer, release. The
     // command above rebuilds the document too, but a drag is the path a person's mouse takes.
     let view = app.borrow().canvas_view().expect("a canvas view");
@@ -1182,6 +1192,7 @@ fn interaction_frame_times() {
     let drag_canvas = crate::canvas::real_times();
     let drag_panels = crate::test_perf::take_panels();
     let drag_bounds = bounds_measures();
+    let drag_shown = shown_documents();
     let drag_changed = app.borrow().session.active().map(|st| st.revision) != drag_revision;
 
     let stat = |times: &mut Vec<f64>| {
@@ -1216,6 +1227,7 @@ fn interaction_frame_times() {
         println!("    parts {:.2} ms a frame; dearest: {}", total / frames, named.join(", "));
     };
     println!("content bounds measured: scroll {scroll_bounds}, move {move_bounds}, one selected {single_bounds}, unchanged {draw_bounds}, drag {drag_bounds}");
+    println!("canvas drawn: scroll {scroll_shown}, move {move_shown}, one selected {single_shown}, unchanged {draw_shown}, drag {drag_shown}");
     let (drag50, drag95) = stat(&mut dragged);
     println!("a drag by the pointer, frame ms: p50 {drag50:.2} p95 {drag95:.2} (the document changed: {drag_changed})");
     split("scroll", scroll_canvas, scroll_panels, 60.0);

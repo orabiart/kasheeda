@@ -99,6 +99,13 @@ pub(crate) fn canvas_id(win: Win) -> egui::Id {
 }
 
 /// Paint the current window's document canvas, or the Home screen, or an empty window.
+#[cfg(test)]
+thread_local! {
+    /// How many times this thread has drawn a document's canvas: a frame draws it once, unless the
+    /// framework measures the layout with a run of its own first.
+    pub(crate) static SHOWN_DOCUMENTS: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+}
+
 /// The time `e` takes, named for [`crate::test_perf`]'s totals in unit tests; `e` alone otherwise.
 #[cfg(test)]
 macro_rules! timed {
@@ -180,6 +187,8 @@ struct Body {
 /// Window `win`'s document in the framework canvas, filling the rest of `ui`. True when the canvas
 /// background got a press this pass, which asks for a pane's window to become the current one.
 pub(crate) fn show_document(app: &mut VectorcraftApp, ui: &mut Ui, win: Win, kind: BodyKind) -> bool {
+    #[cfg(test)]
+    SHOWN_DOCUMENTS.with(|n| n.set(n.get() + 1));
     let area = ui.available_rect_before_wrap();
     // KASHEEDA: Escape closes the floating card the pointer last pressed, and reaches nothing else.
     if kind == BodyKind::Live {
