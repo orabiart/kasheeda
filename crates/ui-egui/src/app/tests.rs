@@ -924,9 +924,18 @@ fn arabic_words_shot() {
     frames(&mut fixture, 3);
     // Read right to left, as a calligrapher reads them: a word with dots, one with the lam-alef
     // ligature, one whose letters join over a long run, and one with a kashida between two of them.
-    let words: [(&str, f64, &str); 4] = [("\u{628}\u{633}\u{645}", 60.0, "naskh"), ("\u{644}\u{627}", 240.0, "naskh"), ("\u{645}\u{62d}\u{645}\u{62f}", 420.0, "naskh"), ("\u{639}\u{644}\u{645}\u{64a}", 600.0, "naskh")];
-    for (text, y, style) in words {
-        app.borrow_mut().run("shape.arabicWord", json!({"text": text, "style": style, "size": 160, "x": 40.0, "y": y})).expect("a word");
+    let words: [(&str, f64, Option<f64>); 4] = [
+        ("\u{628}\u{633}\u{645}", 60.0, None),
+        ("\u{644}\u{627}", 240.0, None),
+        ("\u{645}\u{62d}\u{645}\u{62f}", 420.0, None),
+        ("\u{645}\u{639}\u{644}\u{645}", 600.0, Some(60.0)),
+    ];
+    for (text, y, kashida) in words {
+        let mut args = json!({"text": text, "style": "naskh", "size": 160, "x": 40.0, "y": y});
+        if let Some(length) = kashida {
+            args["kashidas"] = json!([{"after": 1, "length": length}]);
+        }
+        app.borrow_mut().run("shape.arabicWord", args).expect("a word");
     }
     app.borrow_mut().run("select.none", json!({})).expect("deselect");
     frames(&mut fixture, 4);

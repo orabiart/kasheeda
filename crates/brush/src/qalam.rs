@@ -423,12 +423,18 @@ pub fn word_outlines_alternates(style: &str, word: &str, kashidas: &[Kashida], a
         if hi - lo < 0.5 {
             continue;
         }
-        // The stub's own height, measured just inside the letter on either side of the gap, and
-        // along the baseline only: a bowl crossing the same x sits well above it.
-        let band = ink_band(&a.glyph.paths, a.x, x0 + 1.0)
-            .or_else(|| ink_band(&b.glyph.paths, b.x, x1 - 1.0))
-            .unwrap_or((-4.0, 4.0));
-        out.push(wound_alike(join_bar(lo - 0.5, hi + 0.5, band.0, band.1)));
+        // Each end of the bar takes the stub's own height, measured just inside the letter it
+        // meets and along the baseline only: a bowl crossing the same x sits well above it. The
+        // exit stub and the entry stub are rarely the same thickness, and a bar cut to one of them
+        // steps where it meets the other; taking both ends makes it taper from one into the other.
+        let band_a = ink_band(&a.glyph.paths, a.x, x0 + 1.0);
+        let band_b = ink_band(&b.glyph.paths, b.x, x1 - 1.0);
+        let (band_lo, band_hi) = match (band_a, band_b) {
+            (Some(right), Some(left)) => (left, right),
+            (Some(one), None) | (None, Some(one)) => (one, one),
+            (None, None) => ((-4.0, 4.0), (-4.0, 4.0)),
+        };
+        out.push(wound_alike(join_bar_taper(lo - 0.5, hi + 0.5, band_lo, band_hi)));
     }
     for p in &placed {
         out.extend(dots(p, r).into_iter().map(wound_alike));
@@ -484,12 +490,12 @@ fn along<T: ParamCurve>(c: &T, f: &mut impl FnMut(Point)) {
 }
 
 /// A bar along the baseline from `x0` to `x1`, between `top` and `bot`.
-fn join_bar(x0: f64, x1: f64, top: f64, bot: f64) -> BezPath {
+fn join_bar_taper(lo: f64, hi: f64, band_lo: (f64, f64), band_hi: (f64, f64)) -> BezPath {
     let mut p = BezPath::new();
-    p.move_to((x0, top));
-    p.line_to((x1, top));
-    p.line_to((x1, bot));
-    p.line_to((x0, bot));
+    p.move_to((lo, band_lo.0));
+    p.line_to((hi, band_hi.0));
+    p.line_to((hi, band_hi.1));
+    p.line_to((lo, band_lo.1));
     p.close_path();
     p
 }
@@ -548,6 +554,34 @@ mod tests {
             b = b.union(p.bounding_box());
         }
         b.width()
+    }
+
+    #[test]
+    fn a_kashida_flows_between_the_two_stubs() {
+        // The exit stub and the entry stub are rarely the same thickness. A bar cut to one of them
+        // steps where it meets the other, which reads as the kashida breaking the letter; taking
+        // each end from the letter it meets makes it taper instead.
+        let word = "معلم";
+        let k = [Kashida { after: 1, length: 40.0 }];
+        let placed = layout_word_kashidas("naskh", word, &k);
+        let (a, b) = (&placed[1], &placed[2]);
+        let (x0, x1) = (a.x + a.glyph.exit, b.x + b.glyph.entry);
+        let (lo, hi) = (x0.min(x1), x0.max(x1));
+        let band_a = ink_band(&a.glyph.paths, a.x, x0 + 1.0).expect("the exit stub");
+        let band_b = ink_band(&b.glyph.paths, b.x, x1 - 1.0).expect("the entry stub");
+        assert!(
+            (band_a.0 - band_b.0).abs() > 0.5 || (band_a.1 - band_b.1).abs() > 0.5,
+            "the two stubs are the same thickness here, so this word cannot show the step: {band_a:?} {band_b:?}"
+        );
+        let out = word_outlines_kashidas("naskh", word, &k);
+        let at_hi = ink_band(&out, 0.0, hi - 0.5).expect("ink at the right end of the bar");
+        let at_lo = ink_band(&out, 0.0, lo + 0.5).expect("ink at the left end of the bar");
+        for (got, want, side) in [(at_hi, band_a, "right"), (at_lo, band_b, "left")] {
+            assert!(
+                (got.0 - want.0).abs() < 0.8 && (got.1 - want.1).abs() < 0.8,
+                "the {side} end of the kashida is {got:?} against the stub it meets, {want:?}"
+            );
+        }
     }
 
     #[test]
