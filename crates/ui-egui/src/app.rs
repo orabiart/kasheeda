@@ -661,6 +661,14 @@ impl VectorcraftApp {
     /// Window › Arrange › Tile is on) and the isolation bar over it. While the current document is
     /// in a floating window, the tab strip's document draws as a pane.
     pub(crate) fn canvas_area(&mut self, ui: &mut egui::Ui) {
+        #[cfg(test)]
+        let started = monotonic_ms();
+        self.canvas_area_inner(ui);
+        #[cfg(test)]
+        crate::test_perf::panel_ms("\u{ab}canvas\u{bb}", monotonic_ms() - started);
+    }
+
+    fn canvas_area_inner(&mut self, ui: &mut egui::Ui) {
         let opening = !self.opening.pending.is_empty();
         let presenting = self.ui.presenting();
         let large_tabs = self.session.prefs.large_tabs;

@@ -1378,6 +1378,14 @@ pub(crate) fn continue_move(app: &mut VectorcraftApp, panel: &str, grab: egui::V
 /// Presentation Mode hides every panel and rail; the canvas stays. `keeps_tools`: the shell around the dock hides the
 /// panels and keeps the tools (Shift+Tab), as its `ShellCx` says; [`chrome_state`] is for code outside its pass.
 pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut egui::Ui, keeps_tools: bool) {
+    #[cfg(test)]
+    let started = craft::platform::clock::monotonic_ms();
+    show_inner(app, ui, keeps_tools);
+    #[cfg(test)]
+    crate::test_perf::panel_ms("\u{ab}dock\u{bb}", craft::platform::clock::monotonic_ms() - started);
+}
+
+fn show_inner(app: &mut VectorcraftApp, ui: &mut egui::Ui, keeps_tools: bool) {
     let ctx = ui.ctx().clone();
     if let Some(panel) = app.dock_rt.raise.take() {
         raise(app, &ctx, &panel);

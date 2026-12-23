@@ -1160,7 +1160,7 @@ fn interaction_frame_times() {
         // The panels, dearest first: a frame's milliseconds are the canvas's only in part.
         let panels = crate::test_perf::take_panels();
         let total: f64 = panels.iter().map(|(_, ms, _)| *ms).sum();
-        let named: Vec<String> = panels.iter().take(6).map(|(id, ms, _)| format!("{id} {:.2}", ms / 60.0)).collect();
+        let named: Vec<String> = panels.iter().take(8).map(|(id, ms, frames)| format!("{id} {:.2} of {frames}", ms / 60.0)).collect();
         println!("    panels {:.2} ms a frame of the 60; dearest: {}", total / 60.0, named.join(", "));
     };
     split("scroll", scroll_canvas);
