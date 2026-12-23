@@ -21,14 +21,21 @@ letterform units, about a quarter em). The letter picker draws it as a gap so th
 aligned. Test: `a_space_between_two_words_breaks_the_join`.
 **Left open.** The gap is a constant, not adjustable.
 
-### 2. The kashida stepped where it met the letter (fixed, 86b855d)
-**What.** The bar took its thickness from one stub only (the exit stub of the letter before it, else
-the entry stub of the letter after), so where the two differ the bar necks down — at 8× it reads as a
-thin neck between the bar and the meem's head, which is the kashida breaking the letter.
+### 2. A thin neck between the kashida and the meem's head (open; not a joining defect)
+**What.** At the join where a kashida meets the meem, the bar comes down to a thin neck before the
+head flares out. At 8× this reads as the kashida breaking the letter.
 **Evidence.** `ar_shots/kashida-after.png`, cropped to 470..620 × 150..230 and enlarged 8×
 (`ar_shots/kashida_join_zoom.png`).
-**Fix.** Both stubs are measured and the bar tapers between them (`join_bar_taper`). Test:
-`a_kashida_flows_between_the_two_stubs`.
+**What was tried (86b855d).** The bar used to take its thickness from one stub only, so I made it
+measure both and taper between them.
+**What that did: nothing measurable.** The before and after pictures are the same at normal size
+(`ar_shots/kashida_normal_size.png`), and the per-column ink thickness across the join is identical
+before and after (median 8 px both; the biggest step between neighbouring columns is 13 px at the same
+x both times). The 8× difference is antialiasing. So the neck is not the bar's end: it is the meem's
+own entry stub in the letterform data, and it is in both pictures.
+**Left open.** Whether the kashida should keep the bar's full weight into the head is a letterform
+decision, not a joining one: it would mean the bar running into the letter and covering the stub, and
+it changes every meem in the program.
 
 ### 3. A spike at an ordinary join (open, small)
 **What.** Where two letters meet, the two outlines overlap by `DEFAULT_OVERLAP` = 1.5 units and are
