@@ -437,11 +437,15 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           cache-on-failure: true
+      # The library's tests only: the sixteen integration binaries link the whole application each
+      # and are the full run's business. A change under vendor/craft-libs rebuilds every crate after
+      # it, and the whole of `--no-run` outran the runner (a build of 65 minutes was taken away
+      # mid-step); the library alone fits.
       - name: Build the interface's tests
         shell: bash
         run: |
           set -o pipefail
-          cargo test -p vectorcraft-ui-egui --no-run -j 2 2>&1 | tail -200
+          cargo test -p vectorcraft-ui-egui --lib --no-run -j 2 2>&1 | tail -200
           free -m
       - name: The brush crate
         shell: bash
