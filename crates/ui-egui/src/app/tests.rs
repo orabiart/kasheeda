@@ -1116,8 +1116,10 @@ fn interaction_frame_times() {
     let _ = frame(&mut fixture, vec![Event::PointerMoved(on_canvas)]);
     let view_before = app.borrow().canvas_view();
     let mut scroll = Vec::new();
+    let mut passes = Vec::new();
     for _ in 0..60 {
         scroll.push(frame(&mut fixture, vec![Event::PointerMoved(on_canvas), pointer::wheel(-40.0)]));
+        passes.push(fixture.passes());
     }
     let view_after = app.borrow().canvas_view();
     println!("canvas view scrolled: {} (before {view_before:?}, after {view_after:?})", view_before != view_after);
@@ -1136,6 +1138,7 @@ fn interaction_frame_times() {
     // move's price and the drawing's price can be told apart.
     for _ in 0..60 {
         draws.push(frame(&mut fixture, Vec::new()));
+        passes.push(fixture.passes());
     }
     let draw_canvas = crate::canvas::real_times();
     let stat = |times: &mut Vec<f64>| {
@@ -1151,6 +1154,11 @@ fn interaction_frame_times() {
     println!("move+frame ms: p50 {move50:.2} p95 {move95:.2}");
     println!("  the move alone ms: p50 {command50:.2} p95 {command95:.2}");
     println!("  an unchanged frame ms: p50 {draw50:.2} p95 {draw95:.2}");
+    // A fixture frame runs egui's passes until nothing is discarded: a frame is not always one
+    // pass, and a time is only as meaningful as what it counts.
+    let most = passes.iter().copied().max().unwrap_or(0);
+    let one = passes.iter().filter(|n| **n == 1).count();
+    println!("  passes a frame: {one} of {} frames in one pass, {most} the most", passes.len());
     let split = |label: &str, ((measure, measures), (draw, draws)): ((f64, u32), (f64, u32))| {
         println!(
             "  {label}: measuring the edit {:.2} ms a frame ({measures} of 60), drawing {:.2} ms a frame ({draws} of 60)",
