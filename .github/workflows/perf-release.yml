@@ -8,6 +8,11 @@ name: perf-release
 # Its log, shot-interaction-release.log, is the reference number for the app's feel.
 on:
   workflow_dispatch:
+  # The workflow lives on the work branch only, and a dispatch by name needs it on the default
+  # branch: a push that touches it runs it, as the bench workflow does.
+  push:
+    branches: [kasheeda/line-vector-parity]
+    paths: [".github/workflows/perf-release.yml"]
 concurrency:
   group: perf-release
   cancel-in-progress: true
