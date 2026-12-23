@@ -1290,7 +1290,8 @@ fn a_group_dragged_out_of_the_icon_column_floats_expanded_and_its_tabs_switch() 
         assert!(!window.column.iconic, "{icon}: the window is expanded");
         assert!(in_iconic_column(&layout, "swatches"), "{icon}: the icon column stays collapsed");
         for panel in tabs {
-            let tab = h.tab(panel).unwrap_or_else(|| panic!("{icon}: the {panel} tab is drawn"));
+            let drawn: Vec<&str> = h.nodes.iter().filter(|(_, n)| n.role() == egui::accesskit::Role::Tab).filter_map(|(_, n)| n.label()).collect();
+            let tab = h.tab(panel).unwrap_or_else(|| panic!("{icon}: the {panel} tab is drawn; the tabs are {drawn:?}"));
             h.click(tab.center());
             h.frames(1);
             assert!(showing(&h.app.ui, panel), "{icon}: a click on the {panel} tab shows it");
