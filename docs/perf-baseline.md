@@ -59,3 +59,34 @@ The two runs are also not comparable with each other: the same idle-frame measur
 38.14 ms beside the screenshot suites and 50.78 ms alone, so only numbers from the same step
 configuration belong in the same comparison. From here on, the isolated step is the one that
 counts, and 539ca50 is its "before".
+
+## The split: run 51214870219 at 5f9cd5d
+
+The same test, now with the wheel reaching the canvas (the view moved from centre y 396 to
+3080.75) and with the canvas's own real times printed beside the frame's. `shot-interaction.log`:
+
+    interaction: 5000 paths, 200 selected, 1440x900
+    scroll frame ms: p50 34.17 p95 39.54
+    move+frame ms: p50 88.24 p95 97.95
+      the move alone ms: p50 3.36 p95 3.67
+      an unchanged frame ms: p50 38.72 p95 43.24
+      scroll: measuring the edit 0.00 ms a frame (0 of 60), drawing 4.33 ms a frame (60 of 60)
+      move: measuring the edit 2.09 ms a frame (60 of 60), drawing 0.11 ms a frame (60 of 60)
+      unchanged: measuring the edit 0.00 ms a frame (0 of 60), drawing 0.00 ms a frame (0 of 60)
+
+What these say:
+
+- **The canvas is not what a dragged frame pays for.** Measuring the change costs 2.09 ms a frame
+  and drawing it 0.11 ms, against a frame of 88.24. Even a scroll frame draws in 4.33 ms.
+- **An idle frame costs 38.72 ms with no canvas work at all.** That is the interface around the
+  canvas, paid on every frame of every interaction.
+- **A move frame is 88.24 − 38.72 ≈ 50 ms dearer than an idle one, and only about 2.2 ms of that
+  is the canvas.** The command is 3.36 ms. The other ~45 ms is the rest of the interface reacting
+  to the document having changed — the panels, which are the parts that read the document.
+
+So the next number to get is which panel. `c0189f9` times every panel's body by id in unit tests
+and the harness prints the dearest six for each phase.
+
+**These are unoptimized-build numbers.** The CI sets `CARGO_PROFILE_TEST_OPT_LEVEL: 0`, while the
+shipped build is `opt-level = "s"` with fat LTO: they are worth comparing with each other, before
+and after, and not worth reading as what a person sees.
