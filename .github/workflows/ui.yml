@@ -435,21 +435,23 @@ jobs:
         run: |
           set -o pipefail
           cargo test -p vectorcraft-ui-egui --lib i18n::tests::the_arabic_catalog_loads_every_row -- --nocapture 2>&1 | tail -40
+      # The interface's Arabic, run the way the full suite runs it: with the shot directory set and
+      # four at a time. Without the directory the shot tests leave their texture deltas unapplied and
+      # egui panics on the drop, which is a fault of the invocation, not of the interface.
       - name: The Arabic word in the interface
         shell: bash
         run: |
           set -o pipefail
-          cargo test -p vectorcraft-ui-egui --lib -- arabic --test-threads=2 2>&1 | tail -60
+          mkdir -p shots
+          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib --no-fail-fast -- arabic --nocapture --test-threads=4 2>&1 | tail -80 | tee shots/fast-arabic.log
       - name: The kashida
         shell: bash
         run: |
           set -o pipefail
-          cargo test -p vectorcraft-ui-egui --lib -- kashida --test-threads=2 2>&1 | tail -60
-      - name: The dots
-        shell: bash
-        run: |
-          set -o pipefail
-          cargo test -p vectorcraft-ui-egui --lib -- dot --test-threads=2 2>&1 | tail -80
+          mkdir -p shots
+          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib --no-fail-fast -- kashida --nocapture --test-threads=4 2>&1 | tail -60 | tee shots/fast-kashida.log
+      # The dots have one owner and one test over all twenty-eight letters, in the brush crate: that
+      # crate's step above is where they are checked, in seconds.
       - name: The interface smoke
         shell: bash
         run: |
