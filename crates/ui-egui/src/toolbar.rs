@@ -353,11 +353,15 @@ fn opens(app: &VectorcraftApp, owner: &Owner) -> Side {
 /// The rail of `owner`, drawn by the dock: measured at a width, or shown in a rect. Returns the
 /// height it takes.
 pub(crate) fn rail_view(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, _cx: &mut BodyCx<'_>) -> f32 {
+    let panel = owner.panel();
+    // The model leaves the app for the pass, which lends the app to the footer.
+    let mut model = app.dock_rt.rail_models.remove(&panel).unwrap_or_default();
     // KASHEEDA: the rail stands as a card off the window's edge, as the comp shows it: a rounded
     // surface inset from the column, so the tools read as a strip standing on its own rather than a
-    // band painted along the edge. Painted under the buttons, which keep their places.
-    if let GroupAt::Show(_) = at {
-        let card = ui.max_rect().shrink(4.0);
+    // band painted along the edge. It is painted where the rail drew last pass, before this pass's
+    // buttons, which is the only place a background can go under them.
+    if let (GroupAt::Show(_), Some(rect)) = (at, model.rect) {
+        let card = rect.shrink(4.0);
         let env = craft::ui::runtime::env::Env::of(ui);
         let cx = craft::ui::style::StyleCx::of_env(ui.ctx(), &env);
         let raised = cx.color(env.tokens.color.surface.raised).egui();
@@ -365,10 +369,12 @@ pub(crate) fn rail_view(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at:
         let edge = cx.color(env.tokens.color.line.border).egui();
         ui.painter().rect(card, egui::CornerRadius::same(10), fill, egui::Stroke::new(1.0, edge), egui::StrokeKind::Inside);
     }
-    let panel = owner.panel();
-    // The model leaves the app for the pass, which lends the app to the footer.
-    let mut model = app.dock_rt.rail_models.remove(&panel).unwrap_or_default();
+    let top = ui.cursor().min;
+    let width = ui.available_width();
     let height = show_rail(app, ui, owner, at, &mut model);
+    if matches!(at, GroupAt::Show(_)) {
+        model.rect = Some(egui::Rect::from_min_size(top, egui::vec2(width, height)));
+    }
     app.dock_rt.rail_models.insert(panel, model);
     height
 }
@@ -410,6 +416,9 @@ pub(crate) struct RailModel {
     source: Option<SlotSource>,
     slots: Tracked<Vec<ToolSlot<String>>>,
     last_used: Tracked<LastUsed<String>>,
+    /// Where the rail drew last pass: the card behind it is painted there, before this pass's
+    /// buttons, which is the only way to put it under them.
+    rect: Option<egui::Rect>,
 }
 
 impl RailModel {
