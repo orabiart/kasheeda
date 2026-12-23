@@ -80,12 +80,19 @@ the Gumroad page shows placeholder covers only, and the app is an arm64 Mac bina
 here. The reference is therefore a canonical naskh (Amiri, OFL, shaped with HarfBuzz through PIL's
 Raqm layout), rendered at the same ink width as ours, with the numbers below.
 
+Measured on «بسم الله», both scaled to the same ink width of 314 px:
+
 | | ours | Amiri, same width |
 | --- | --- | --- |
-| «بسم الله» ink width × height | pending the shot | — |
-| stroke thickness, median / max | pending | — |
-| separate ink blobs (letters + dots) | pending | — |
-| widest gap inside the ink (the word space) | pending | — |
+| ink height | 202 px | 239 px (ours 18% shorter) |
+| ink area | 7198 px² | 6597 px² |
+| stroke thickness, median / max | 19 / 83 px | 17 / 91 px |
+| separate ink blobs | 4 | 6 |
+| widest gap inside the ink (the word space) | 44 px (14% of the width) | 61 px (19%) |
+
+Read as comparisons, not as defects: our word is flatter (shorter for its width), its strokes are a
+little thicker in the middle and its word space is narrower than a text naskh's. The blob count
+differs because the reference separates pieces ours joins.
 
 The overlay (`ar_shots/overlay.png`) puts ours in red, the reference in dark grey and the overlap in
 purple, both on the bottom of their ink.
