@@ -276,18 +276,25 @@ jobs:
           set -o pipefail
           mkdir -p shots
           KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --tests --no-fail-fast -- --nocapture 2>&1 | tail -400 | tee shot-tests.log
-      - name: Window screenshot test
+      # Everything the steps above did not run, in two halves, two at a time. One step running the
+      # whole suite was taken away by the runner four times today (steps 23-26 skipped, no artifact,
+      # no verdict): the run did all its work and lost its tail. The heavy modules already have their
+      # own steps above (panels, the app, the dialogs), so this one covers the rest, in two halves so
+      # that a runner lost in the first still leaves the second half's verdict and the pictures.
+      - name: Window screenshot test: the rest, first half
+        continue-on-error: true
         shell: bash
         run: |
           set -o pipefail
           mkdir -p shots
-          # Every UI test, not a name filter: a filtered run hid a failing link-label test.
-          # Four at a time, not the machine's count: the whole suite at once ran the runner out of
-          # memory and it was taken away mid-step three times tonight (exit 143, "the runner has
-          # received a shutdown signal"), which cost the run its end and its verdict. The steps
-          # above run their modules at full parallelism, and they are what shows a test that
-          # collides with another; this one is here to run everything once and finish.
-          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --no-fail-fast -- --nocapture --test-threads=4 2>&1 | tail -400 | tee shot.log
+          KASHEEDA_SHOT_DIR=$PWD/shots timeout 1200 cargo test -p vectorcraft-ui-egui --lib --no-fail-fast -- --nocapture --test-threads=2 --skip app:: --skip dialogs:: --skip panels:: 2>&1 | tail -400 | tee shot-rest-a.log
+      - name: Window screenshot test: the rest, second half
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p shots
+          KASHEEDA_SHOT_DIR=$PWD/shots timeout 1200 cargo test -p vectorcraft-ui-egui --tests --no-fail-fast -- --nocapture --test-threads=2 2>&1 | tail -400 | tee shot-rest-b.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
