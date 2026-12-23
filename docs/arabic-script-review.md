@@ -47,6 +47,21 @@ thinner one: a spike on the top edge and a step on the bottom edge.
 fix (a tapered patch over every join, as the kashida now has) changes every word and wants a picture
 at 1× before and after.
 
+### 0. The dots: ق draws four, ح draws none in the right place (open, objective)
+**What.** Two letters come out with the wrong nuqta. Isolated, at 8×:
+- **ق** has **four** dots where it has two: two in the letterform data and two more added by
+  `dots()` (`dot_spec` maps ق to two above).
+- **ح** has **no dot above** at all: `dot_spec` (`crates/brush/src/qalam.rs:317`) has no entry for ح, so
+  nothing is added, and the dot the data carries sits inside the belly, where a ج's dot belongs.
+
+**Evidence.** `ar_shots/letters_check.png` (ق ح ف ك at 8×, rendered from the program's own outlines),
+and the same shapes in `ar_shots/dots_check.png` (بت جح ن ق شمس).
+**Every other letter checked out**: ب one below, ت two above, ث three, ج one in the belly, خ/ذ/ز/ض/ظ/غ
+/ف/ن one above, ش three, ي two below — the counts match the alphabet.
+**Not fixed.** The fix is a decision about which side owns the dots: either the letterform data carries
+them and `dots()` adds none, or `dots()` carries them all and the data has none. Doing it letter by
+letter without that decision risks the letters that are right today.
+
 ## Not a defect, a structure to know about
 
 The word command has no nib: `text`, `style` (naskh | thuluth), `size`, `x`, `y`, `kashidas`,

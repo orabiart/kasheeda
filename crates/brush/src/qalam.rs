@@ -577,9 +577,16 @@ mod tests {
     fn write_words_for_inspection() {
         let Ok(path) = std::env::var("KASHEEDA_WORDS_JSON") else { return };
         let mut out = serde_json::Map::new();
-        for (name, text) in [("phrase", "بسم الله"), ("nospace", "بسمالله"), ("word", "معلم"), ("lamalef", "لا"), ("dotted", "محمد")] {
+        let mut words: Vec<(String, String)> = [("phrase", "بسم الله"), ("nospace", "بسمالله"), ("word", "معلم"), ("lamalef", "لا"), ("dotted", "محمد"), ("bt", "بت"), ("jh", "جح"), ("n", "ن"), ("q", "ق"), ("sh", "شمس")]
+            .into_iter()
+            .map(|(n, t)| (n.to_string(), t.to_string()))
+            .collect();
+        for ch in "ابتثجحخدذرزسشصضطظعغفقكلمنهوي".chars() {
+            words.push((format!("L{ch}"), ch.to_string()));
+        }
+        for (name, text) in words {
             let mut contours = Vec::new();
-            for p in word_outlines("naskh", text) {
+            for p in word_outlines("naskh", &text) {
                 let mut poly: Vec<(f64, f64)> = Vec::new();
                 for seg in p.segments() {
                     let (a, b) = (seg.start(), seg.end());
@@ -600,7 +607,7 @@ mod tests {
                     contours.push(poly);
                 }
             }
-            out.insert(name.to_string(), serde_json::to_value(contours).unwrap_or_default());
+            out.insert(name.clone(), serde_json::to_value(contours).unwrap_or_default());
         }
         std::fs::write(path, serde_json::to_string(&out).unwrap_or_default()).expect("write the words");
     }
