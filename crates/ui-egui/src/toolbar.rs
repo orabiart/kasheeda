@@ -485,8 +485,13 @@ fn show_rail(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, m
     let mut tools_edit = None;
     let footer = |ui: &mut Ui, footer: RailFooter| {
         if tools_panel {
-            bottom_controls(app, ui, footer);
+            // KASHEEDA: the rail ends on the colour, as the comp shows it. The modes and the
+            // search/Edit Toolbar buttons come first, then the fill and stroke the next stroke
+            // takes, which is the last thing in the rail.
+            draw_mode_controls(app, ui, footer);
             tools_edit = search_and_edit_buttons(app, ui, footer);
+            ui.add_space(4.0);
+            color_controls(app, ui);
         } else if let Some(id) = bar {
             crate::custom_toolbars::add_menu(app, ui, id, footer, measured);
             if let Some(label) = &all_tools_label {
@@ -827,13 +832,9 @@ fn quad_bounds(quad: &[Point; 4]) -> vectorcraft_geom::Rect {
     quad[1..].iter().fold(vectorcraft_geom::Rect::from_points(quad[0], quad[0]), |b, p| b.union_pt(*p))
 }
 
-/// The Fill/Stroke proxy, Color/Gradient/None, the drawing modes and screen mode under the rail's
-/// tools: in two columns the three drawing modes show, in one only the current one, which cycles
-/// them. A row the rail is too narrow for goes on in the next line. The All Tools drawer's Show
-/// section hides any of them. The rail draws the rule that parts them from the tools, and they scroll with the tools
-/// in a short rail.
-fn bottom_controls(app: &mut VectorcraftApp, ui: &mut Ui, footer: RailFooter) {
-    let two = footer.columns > 1;
+/// The Fill/Stroke proxy and the Color/Gradient/None chips: the colour the next stroke takes, and the
+/// last thing in the rail. The All Tools drawer's Show section hides either of them.
+fn color_controls(app: &mut VectorcraftApp, ui: &mut Ui) {
     let show = app.ui.toolbar_show;
     if show.fill_stroke {
         crate::panels::proxy(app, ui);
@@ -867,6 +868,15 @@ fn bottom_controls(app: &mut VectorcraftApp, ui: &mut Ui, footer: RailFooter) {
             None => {}
         }
     }
+}
+
+/// The drawing modes and screen mode under the rail's tools: in two columns the three drawing modes
+/// show, in one only the current one, which cycles them. A row the rail is too narrow for goes on in
+/// the next line. The All Tools drawer's Show section hides any of them. The rail draws the rule that
+/// parts them from the tools, and they scroll with the tools in a short rail.
+fn draw_mode_controls(app: &mut VectorcraftApp, ui: &mut Ui, footer: RailFooter) {
+    let two = footer.columns > 1;
+    let show = app.ui.toolbar_show;
     let modes = [
         (vectorcraft_engine::DrawMode::Normal, "dc-draw-normal", "Draw Normal", "normal"),
         (vectorcraft_engine::DrawMode::Behind, "dc-draw-behind", "Draw Behind", "behind"),
