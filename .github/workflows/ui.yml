@@ -474,11 +474,13 @@ jobs:
           KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib --no-fail-fast -- kashida --nocapture --test-threads=4 2>&1 | tail -60 | tee shots/fast-kashida.log
       # The dots have one owner and one test over all twenty-eight letters, in the brush crate: that
       # crate's step above is where they are checked, in seconds.
+      # One at a time: these tests drive the same window and the same globals, and a failure that
+      # only shows when two run together says nothing about the interface.
       - name: The interface smoke
         shell: bash
         run: |
           set -o pipefail
-          cargo test -p vectorcraft-ui-egui --lib -- panel_docking::tests:: --test-threads=2 2>&1 | tail -80
+          cargo test -p vectorcraft-ui-egui --lib -- panel_docking::tests:: --test-threads=1 2>&1 | tail -80
       # Always: the picture is the one thing a person looks at, and a failing step above must not
       # take it away.
       - name: The five words, in a picture
