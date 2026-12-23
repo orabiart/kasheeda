@@ -902,6 +902,45 @@ fn arabic_pen_shot() {
     }
 }
 
+/// The Arabic word, large, for looking at rather than asserting: the same letters a calligrapher
+/// reads for joins, dots, the lam-alef ligature and the kashida. Each word is its own path from
+/// `shape.arabicWord`, so a defect in the letterform data or the joining shows at a size a person
+/// can judge.
+#[test]
+fn arabic_words_shot() {
+    use egui_kittest::TestRenderer;
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    fixture.room(egui::vec2(1440.0, 900.0));
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    let frames = |fixture: &mut Fixture, n: usize| {
+        for _ in 0..n {
+            crate::testing::arabic_frame(&app, fixture);
+        }
+    };
+    frames(&mut fixture, 3);
+    // Read right to left, as a calligrapher reads them: a word with dots, one with the lam-alef
+    // ligature, one whose letters join over a long run, and one with a kashida between two of them.
+    let words: [(&str, f64, &str); 4] = [("\u{628}\u{633}\u{645}", 60.0, "naskh"), ("\u{644}\u{627}", 240.0, "naskh"), ("\u{645}\u{62d}\u{645}\u{62f}", 420.0, "naskh"), ("\u{639}\u{644}\u{645}\u{64a}", 600.0, "naskh")];
+    for (text, y, style) in words {
+        app.borrow_mut().run("shape.arabicWord", json!({"text": text, "style": style, "size": 160, "x": 40.0, "y": y})).expect("a word");
+    }
+    app.borrow_mut().run("select.none", json!({})).expect("deselect");
+    frames(&mut fixture, 4);
+    let mut paint = fixture.take_paint().expect("paint");
+    if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+        let _render = crate::testing::render_lock();
+        let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/arabic_words.png")).expect("save");
+        println!("saved arabic_words {}x{}", img.width(), img.height());
+    }
+}
+
 /// Pictures of the Stroke panel in the window, for looking at rather than asserting: a rectangle
 /// selected with the panel open, then the same window after the ≡ menu's Hide Options. The name
 /// carries the ui workflow's early screenshot filter on purpose: that step is the only one whose
