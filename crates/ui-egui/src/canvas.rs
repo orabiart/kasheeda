@@ -99,6 +99,24 @@ pub(crate) fn canvas_id(win: Win) -> egui::Id {
 }
 
 /// Paint the current window's document canvas, or the Home screen, or an empty window.
+/// The time `e` takes, named for [`crate::test_perf`]'s totals in unit tests; `e` alone otherwise.
+#[cfg(test)]
+macro_rules! timed {
+    ($name:expr, $e:expr) => {{
+        let started = craft::platform::clock::monotonic_ms();
+        let value = $e;
+        crate::test_perf::panel_ms($name, craft::platform::clock::monotonic_ms() - started);
+        value
+    }};
+}
+
+#[cfg(not(test))]
+macro_rules! timed {
+    ($name:expr, $e:expr) => {
+        $e
+    };
+}
+
 pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
     // A press in the frame that ends a stale pick is the pick's, not the restored tool's, whichever of the frame's
     // passes the tool host gives it in.
@@ -379,7 +397,7 @@ fn show_body(
         if !presenting {
             crate::dialogs::revolve_gizmo::show(app, ui, space);
         }
-        selection_widgets::show(app, ui, space, win, kind);
+        timed!("\u{ab}selection widgets\u{bb}", selection_widgets::show(app, ui, space, win, kind));
         out.edited = compass(app, ui, space).or_else(|| scroll_bars(app, ui, space));
         if app.ui.screen_mode < 3 {
             let strip = crate::dialogs::simplify_slider::showing(app) || crate::dialogs::smooth_slider::showing(app);
@@ -395,7 +413,7 @@ fn show_body(
         }
         let editing = app.session.tool_wants_text();
         let editor = crate::type_editing::show(app, ui);
-        out.reply = pass.map(|pass| tool_adapter::run(app, ui, pass));
+        out.reply = pass.map(|pass| timed!("\u{ab}tool host\u{bb}", tool_adapter::run(app, ui, pass)));
         if let Some(editor) = editor
             && pass.is_some_and(|pass| matches!(pass.press.phase, PressPhase::Release { .. } | PressPhase::Cancel { .. }))
         {
@@ -408,10 +426,10 @@ fn show_body(
         }
     }
     paint_into(ui, hollow, |ui| widgets::show_hollow_corners(app, ui, space, kind));
-    paint_into(ui, marks, |ui| selection::show(app, ui, space, win, kind));
-    paint_into(ui, shown_widgets, |ui| widgets::show(app, ui, space, win, kind));
+    paint_into(ui, marks, |ui| timed!("\u{ab}marks\u{bb}", selection::show(app, ui, space, win, kind)));
+    paint_into(ui, shown_widgets, |ui| timed!("\u{ab}widgets\u{bb}", widgets::show(app, ui, space, win, kind)));
     drops::show(app, ui, win, kind);
-    raster::picture(app, ui, space, win, kind);
+    timed!("\u{ab}picture\u{bb}", raster::picture(app, ui, space, win, kind));
     out
 }
 
