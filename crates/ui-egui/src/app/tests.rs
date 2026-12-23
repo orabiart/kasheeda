@@ -1119,6 +1119,29 @@ fn interaction_frame_times() {
     for _ in 0..8 {
         frame(&mut fixture, Vec::new());
     }
+    // A drag as a hand makes it: press on the selected object, move the pointer, release. It runs
+    // first, while the view still fits the whole document and the object is on screen: a scroll
+    // takes the art out from under a pointer held at the view it started at.
+    let view = app.borrow().canvas_view().expect("a canvas view");
+    let from = view.to_screen(vectorcraft_geom::Point::new(10.0, 10.0));
+    let mut dragged = Vec::new();
+    dragged.push(frame(&mut fixture, vec![pointer::moved(from)]));
+    dragged.push(frame(&mut fixture, vec![pointer::press(from)]));
+    let drag_interaction = app.borrow().session.active().is_some_and(|st| st.interaction.is_some());
+    let drag_revision = app.borrow().session.active().map(|st| st.revision);
+    let mut to = from;
+    for i in 1..=60 {
+        to = from + egui::vec2(i as f32 * 2.0, 0.0);
+        dragged.push(frame(&mut fixture, vec![pointer::moved(to)]));
+    }
+    dragged.push(frame(&mut fixture, vec![pointer::release(to)]));
+    let drag_canvas = crate::canvas::real_times();
+    let drag_panels = crate::test_perf::take_panels();
+    let drag_bounds = bounds_measures();
+    let drag_shown = shown_documents();
+    let drag_changed = app.borrow().session.active().map(|st| st.revision) != drag_revision;
+    let _ = crate::canvas::real_times();
+    let _ = crate::test_perf::take_panels();
     // The canvas's own times, kept apart from the frame's: what a frame costs and what the canvas
     // costs in it are different questions, and the answer to the second is not the answer to the
     // first.
@@ -1175,25 +1198,6 @@ fn interaction_frame_times() {
     let single_panels = crate::test_perf::take_panels();
     let single_bounds = bounds_measures();
     let single_shown = shown_documents();
-    // A drag as a hand makes it: press on the selected object, move the pointer, release. The
-    // command above rebuilds the document too, but a drag is the path a person's mouse takes.
-    let view = app.borrow().canvas_view().expect("a canvas view");
-    let from = view.to_screen(vectorcraft_geom::Point::new(25.0, 25.0));
-    let mut dragged = Vec::new();
-    dragged.push(frame(&mut fixture, vec![pointer::moved(from)]));
-    dragged.push(frame(&mut fixture, vec![pointer::press(from)]));
-    let drag_revision = app.borrow().session.active().map(|st| st.revision);
-    let mut to = from;
-    for i in 1..=60 {
-        to = from + egui::vec2(i as f32 * 2.0, 0.0);
-        dragged.push(frame(&mut fixture, vec![pointer::moved(to)]));
-    }
-    dragged.push(frame(&mut fixture, vec![pointer::release(to)]));
-    let drag_canvas = crate::canvas::real_times();
-    let drag_panels = crate::test_perf::take_panels();
-    let drag_bounds = bounds_measures();
-    let drag_shown = shown_documents();
-    let drag_changed = app.borrow().session.active().map(|st| st.revision) != drag_revision;
 
     let stat = |times: &mut Vec<f64>| {
         times.sort_by(|a, b| a.partial_cmp(b).expect("a real duration"));
@@ -1229,7 +1233,9 @@ fn interaction_frame_times() {
     println!("content bounds measured: scroll {scroll_bounds}, move {move_bounds}, one selected {single_bounds}, unchanged {draw_bounds}, drag {drag_bounds}");
     println!("canvas drawn: scroll {scroll_shown}, move {move_shown}, one selected {single_shown}, unchanged {draw_shown}, drag {drag_shown}");
     let (drag50, drag95) = stat(&mut dragged);
-    println!("a drag by the pointer, frame ms: p50 {drag50:.2} p95 {drag95:.2} (the document changed: {drag_changed})");
+    println!(
+        "a drag by the pointer, frame ms: p50 {drag50:.2} p95 {drag95:.2} (the press began an interaction: {drag_interaction}, the document changed: {drag_changed})"
+    );
     split("scroll", scroll_canvas, scroll_panels, 60.0);
     split("move", move_canvas, move_panels, 60.0);
     split("one selected", single_canvas, single_panels, 30.0);
