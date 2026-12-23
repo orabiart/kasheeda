@@ -737,20 +737,20 @@ fn front_of_group(layout: &Layout<String>, panel: &str) -> Option<String> {
 #[test]
 fn a_panel_that_opens_floating_leaves_the_docked_tabs_as_they_were() {
     let mut h = Harness::new();
-    assert_eq!(front_of_group(&h.layout(), "properties").as_deref(), Some("properties"));
+    assert_eq!(front_of_group(&h.layout(), "properties").as_deref(), Some("layers"), "the column opens on Layers");
     for panel in ["openType", "docInfo", "attributes", "imageTrace"] {
         h.app.run("window.panel", json!({"panel": panel})).unwrap();
         h.frame(vec![]);
         let layout = h.layout();
         assert!(floating_window(&layout, panel).is_some(), "{panel} floats");
         assert_eq!(main_panels(&layout), ["properties", "layers", "libraries"], "after {panel}");
-        assert_eq!(front_of_group(&layout, "properties").as_deref(), Some("properties"), "Properties stays in front after {panel}");
+        assert_eq!(front_of_group(&layout, "properties").as_deref(), Some("layers"), "the column's front is unchanged after {panel}");
     }
     // A panel placed in a window of its own at a point leaves them as well.
     place_floating(&mut h.app, "magicWand", pos2(200.0, 200.0), 0.0).unwrap();
     let layout = h.layout();
     assert!(floating_window(&layout, "magicWand").is_some());
-    assert_eq!(front_of_group(&layout, "properties").as_deref(), Some("properties"), "Properties stays in front after a placed panel");
+    assert_eq!(front_of_group(&layout, "properties").as_deref(), Some("layers"), "the column's front is unchanged after a placed panel");
 }
 
 #[test]
@@ -1295,16 +1295,10 @@ fn a_group_dragged_out_of_the_icon_column_floats_expanded_and_its_tabs_switch() 
 #[test]
 fn the_panel_column_opens_on_layers_and_keeps_properties_behind_it() {
     // The column that holds the dock's own tabs: Properties, Layers, Libraries.
-    let front = |ws: &Workspace<String>| {
-        dock_columns(ws.layout())
-            .into_iter()
-            .flat_map(|column| &column.groups)
-            .find(|group| group.panels.iter().any(|p| p.as_str() == "properties"))
-            .map(|group| group.panels[group.active].clone())
-    };
     let default = default_workspace(&[]);
-    assert_eq!(front(&default).as_deref(), Some("layers"), "the column opens on Layers");
+    assert_eq!(front_of_group(default.layout(), "properties").as_deref(), Some("layers"), "the column opens on Layers");
     assert!(default.layout().contains(&"properties".to_string()), "Properties is still a tab in the column");
     // A workspace that names its own front keeps it.
-    assert_eq!(front(&builtin_workspace(&["properties"], 2)).as_deref(), Some("properties"));
+    let named = builtin_workspace(&["properties"], 2);
+    assert_eq!(front_of_group(named.layout(), "properties").as_deref(), Some("properties"));
 }
