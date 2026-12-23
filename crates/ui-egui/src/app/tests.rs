@@ -913,7 +913,10 @@ fn arabic_words_shot() {
     let shown = Rc::clone(&app);
     let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
     crate::testing::install(fixture.ctx());
-    fixture.room(egui::vec2(1440.0, 900.0));
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    fixture.direction(craft::ui::runtime::env::Direction::Rtl);
     app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
     fixture.record_paint();
     let frames = |fixture: &mut Fixture, n: usize| {
