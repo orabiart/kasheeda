@@ -281,14 +281,14 @@ jobs:
       # no verdict): the run did all its work and lost its tail. The heavy modules already have their
       # own steps above (panels, the app, the dialogs), so this one covers the rest, in two halves so
       # that a runner lost in the first still leaves the second half's verdict and the pictures.
-      - name: Window screenshot test: the rest, first half
+      - name: "Window screenshot test: the rest, first half"
         continue-on-error: true
         shell: bash
         run: |
           set -o pipefail
           mkdir -p shots
           KASHEEDA_SHOT_DIR=$PWD/shots timeout 1200 cargo test -p vectorcraft-ui-egui --lib --no-fail-fast -- --nocapture --test-threads=2 --skip app:: --skip dialogs:: --skip panels:: 2>&1 | tail -400 | tee shot-rest-a.log
-      - name: Window screenshot test: the rest, second half
+      - name: "Window screenshot test: the rest, second half"
         continue-on-error: true
         shell: bash
         run: |
