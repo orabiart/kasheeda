@@ -541,13 +541,19 @@ fn a_brush_dragged_onto_another_of_its_type_moves_before_it() {
     let undo = |t: &Trial| undo_count(&t.app());
     let steps = undo(&t);
     let calligraphic = |t: &Trial| -> Vec<String> { brushes(&t.app()).0.into_iter().filter(|b| b.1 == "calligraphic").map(|b| b.0).collect() };
+    // The three built-ins first, then the catalogue the document opens with: how many brushes that
+    // is, is the library's business, not this test's.
+    let opened = calligraphic(&t);
+    let expect = |first: [&str; 3]| -> Vec<String> {
+        first.iter().map(|n| (*n).to_string()).chain(opened[3..].iter().cloned()).collect()
+    };
     // "10 pt. Oval" onto the left half of "3 pt. Round".
     let (round, oval) = (t.target("3 pt. Round"), t.target("10 pt. Oval"));
     t.gesture(oval.center(), round.center() - vec2(round.rect.width() / 4.0, 0.0), PointerButton::Primary, Modifiers::NONE);
-    assert_eq!(calligraphic(&t), ["10 pt. Oval", "3 pt. Round", "6 pt. Flat"]);
+    assert_eq!(calligraphic(&t), expect(["10 pt. Oval", "3 pt. Round", "6 pt. Flat"]));
     assert_eq!(undo(&t), steps + 1);
     t.run("edit.undo", json!({}));
-    assert_eq!(calligraphic(&t), ["3 pt. Round", "6 pt. Flat", "10 pt. Oval"]);
+    assert_eq!(calligraphic(&t), expect(["3 pt. Round", "6 pt. Flat", "10 pt. Oval"]));
     // "3 pt. Round" onto "Dots", a scatter brush: nothing moves.
     let list = brushes(&t.app()).0;
     t.fixture.settle();

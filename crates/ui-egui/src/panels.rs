@@ -437,6 +437,14 @@ pub(crate) fn set_part_hidden(app: &mut VectorcraftApp, key: &'static str, on: b
 }
 
 pub fn show_icon_panel(app: &mut VectorcraftApp, ui: &mut Ui, id: &str) {
+    #[cfg(test)]
+    let started = craft::platform::clock::monotonic_ms();
+    show_icon_panel_inner(app, ui, id);
+    #[cfg(test)]
+    crate::test_perf::panel_ms(id, craft::platform::clock::monotonic_ms() - started);
+}
+
+fn show_icon_panel_inner(app: &mut VectorcraftApp, ui: &mut Ui, id: &str) {
     match id {
         "swatches" => swatches::show(app, ui),
         "color" => color::show(app, ui),
