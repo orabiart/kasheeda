@@ -1289,3 +1289,22 @@ fn a_group_dragged_out_of_the_icon_column_floats_expanded_and_its_tabs_switch() 
         }
     }
 }
+
+/// The panel column opens on Layers, as the comp has it: Properties is the card beside the selection,
+/// and a Properties tab in front drew that panel's body a second time in every frame.
+#[test]
+fn the_panel_column_opens_on_layers_and_keeps_properties_behind_it() {
+    // The column that holds the dock's own tabs: Properties, Layers, Libraries.
+    let front = |ws: &Workspace<String>| {
+        dock_columns(ws.layout())
+            .into_iter()
+            .flat_map(|column| &column.groups)
+            .find(|group| group.panels.iter().any(|p| p.as_str() == "properties"))
+            .map(|group| group.panels[group.active].clone())
+    };
+    let default = default_workspace(&[]);
+    assert_eq!(front(&default).as_deref(), Some("layers"), "the column opens on Layers");
+    assert!(default.layout().contains(&"properties".to_string()), "Properties is still a tab in the column");
+    // A workspace that names its own front keeps it.
+    assert_eq!(front(&builtin_workspace(&["properties"], 2)).as_deref(), Some("properties"));
+}
