@@ -410,9 +410,10 @@ fn panel_commands_give_the_placement_the_old_tests_checked() {
             assert!(icon_column(end_columns(&layout)).is_none_or(|k| column_panels(&layout)[k].contains(&"properties".to_string())));
         }),
         ("F7 hides and restores the expanded Layers tab", |h| {
-            // Layers fronts the column, so the first press hides it rather than bringing it forward.
             h.f7();
-            assert!(!showing(&h.app.ui, "layers"), "the first press hides the tab in front");
+            assert!(showing(&h.app.ui, "layers"), "the first press activates the tab");
+            h.f7();
+            assert!(!showing(&h.app.ui, "layers"), "a second press hides the active tab");
             assert!(h.hidden("layers"));
             h.f7();
             assert!(showing(&h.app.ui, "layers"), "the next press restores it");
@@ -1113,7 +1114,7 @@ fn a_docked_column_is_never_narrower_than_the_panel_minimum() {
     }
     h.set_layout(layout);
     h.frames(3);
-    assert!(body_width(&h, "Layers") >= PANEL_MIN_WIDTH - 0.5, "saved 100 pt wide: {}", body_width(&h, "Layers"));
+    assert!(body_width(&h, "Libraries") >= PANEL_MIN_WIDTH - 0.5, "saved 100 pt wide: {}", body_width(&h, "Libraries"));
 }
 
 /// The opaque rects the last frame painted inside `cell`.
@@ -1295,13 +1296,14 @@ fn a_group_dragged_out_of_the_icon_column_floats_expanded_and_its_tabs_switch() 
     }
 }
 
-/// The panel column opens on Layers, as the comp has it: Properties is the card beside the selection,
-/// and a Properties tab in front drew that panel's body a second time in every frame.
+/// The panel column opens on Libraries: the comp draws Properties as the card beside the selection and
+/// Layers and History as cards over the canvas, so a dock tab in front showing either drew that
+/// panel's body a second time in every frame.
 #[test]
-fn the_panel_column_opens_on_layers_and_keeps_properties_behind_it() {
+fn the_panel_column_opens_on_libraries_and_keeps_the_card_panels_behind_it() {
     // The column that holds the dock's own tabs: Properties, Layers, Libraries.
     let default = default_workspace(&[]);
-    assert_eq!(front_of_group(default.layout(), "properties").as_deref(), Some("layers"), "the column opens on Layers");
+    assert_eq!(front_of_group(default.layout(), "properties").as_deref(), Some("libraries"), "the column opens on Libraries");
     assert!(default.layout().contains(&"properties".to_string()), "Properties is still a tab in the column");
     // A workspace that names its own front keeps it.
     let named = builtin_workspace(&["properties"], 2);

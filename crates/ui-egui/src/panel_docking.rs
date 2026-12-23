@@ -171,14 +171,14 @@ fn rail_owner_among(toolbars: impl Iterator<Item = u32>, id: &str) -> Option<Own
 /// canvas, and at the end edge the Properties · Layers · Libraries column and the icon column.
 /// Each of `fronts` comes to the front of the group that holds it.
 pub(crate) fn default_workspace(fronts: &[&str]) -> Workspace<String> {
-    // KASHEEDA: Layers fronts the panel column, not Properties. The comp keeps Properties as the card
-    // beside the selection ([`crate::kasheeda_floating`]), and a Properties tab in front of the dock
-    // drew the same panel body a second time in every frame: 5.87 of an idle frame's 46.58 in the
-    // harness. The tab stays in the column, one click away, for the document settings the card has no
-    // room for; it just is not the one that opens.
+    // KASHEEDA: Libraries fronts the panel column. The comp keeps Properties as the card beside the
+    // selection and Layers and History as cards over the canvas ([`crate::kasheeda_floating`]), so a
+    // dock tab showing either drew the same panel body a second time in every frame: Properties cost
+    // 5.87 of an idle frame in the harness, and Layers 14.19. Libraries is the one of the three the
+    // comp does not draw as a card. The other two stay in the column, one click away.
     let mut fronts = fronts.to_vec();
     if !fronts.iter().any(|f| DockTab::ALL.iter().any(|t| t.info().0 == *f)) {
-        fronts.push("layers");
+        fronts.push("libraries");
     }
     builtin_workspace(&fronts, 2)
 }

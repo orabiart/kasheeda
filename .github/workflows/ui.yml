@@ -291,7 +291,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p shots
-          KASHEEDA_SHOT_DIR=$PWD/shots timeout 1500 cargo test -p vectorcraft-ui-egui --lib --no-fail-fast -- --nocapture --test-threads=2 --skip app:: --skip dialogs:: --skip panels:: 2>&1 | tee shots/shot-rest-a.log | tail -20
+          KASHEEDA_SHOT_DIR=$PWD/shots timeout 2400 cargo test -p vectorcraft-ui-egui --lib --no-fail-fast -- --nocapture --test-threads=1 --skip app:: --skip dialogs:: --skip panels:: 2>&1 | tee shots/shot-rest-a.log | tail -20
       # One file at a time: a hang costs its own ten minutes and names the file, and a file that
       # fails does not stop the ones after it.
       - name: The integration tests, one file at a time
@@ -299,6 +299,9 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
+          # The shell runs with -e: without this a failing file ends the loop and the files after it
+          # are never run (it happened on the first try: the loop stopped at the second file).
+          set +e
           mkdir -p shots
           for f in crates/ui-egui/tests/*.rs; do
             name=$(basename "$f" .rs)
