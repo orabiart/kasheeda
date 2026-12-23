@@ -98,7 +98,15 @@ pub(super) fn changed_pixels(
     let placed = placed_changes(entry, shown_key.placed, key.placed, doc, vectorcraft_render::placed_document::made_between)?;
     // Over a frame the worker rendered, the part's share of the whole frame's time is at most 8 ms.
     let budget = if app.canvas.from_worker { 8.0 / app.canvas.last_ms } else { 0.5 };
-    match app.canvas.renderer.changed(shown, doc, opts).and(placed) {
+    #[cfg(test)]
+    let measured_from = monotonic_ms();
+    let change = app.canvas.renderer.changed(shown, doc, opts);
+    #[cfg(test)]
+    REAL_DIFF.with(|c| {
+        let (ms, n) = c.get();
+        c.set((ms + monotonic_ms() - measured_from, n + 1));
+    });
+    match change.and(placed) {
         vectorcraft_render::Changed::Nothing => Some(None),
         vectorcraft_render::Changed::Area(area) => match vectorcraft_render::view_pixels(area, view, w, h) {
             None => Some(None),
@@ -761,6 +769,22 @@ fn first_frame_grace() -> std::time::Duration {
     TEST_FIRST_FRAME_GRACE.with(std::cell::Cell::get)
 }
 
+#[cfg(test)]
+thread_local! {
+    /// The real time the canvas took in unit tests, where [`render_ms`] is a constant: measuring an
+    /// edit against the frame shown, and drawing, each in milliseconds with how many it was
+    /// measured for. A harness that measures frames reads them ([`real_times`]).
+    pub(crate) static REAL_DIFF: std::cell::Cell<(f64, u32)> = const { std::cell::Cell::new((0.0, 0)) };
+    pub(crate) static REAL_DRAW: std::cell::Cell<(f64, u32)> = const { std::cell::Cell::new((0.0, 0)) };
+}
+
+/// The real times the canvas took since the last call, in unit tests: measuring an edit and drawing
+/// it, each as milliseconds and how many it was measured for.
+#[cfg(test)]
+pub(crate) fn real_times() -> ((f64, u32), (f64, u32)) {
+    (REAL_DIFF.with(std::cell::Cell::take), REAL_DRAW.with(std::cell::Cell::take))
+}
+
 /// Draw `region` of `frame` again, into the texture of the frame shown, which then shows `frame`'s
 /// key: only the document changed since the frame shown, in that part of it
 /// ([`changed_pixels`]). `None`: nothing in view changed. `last_ms` stays the whole frame's.
@@ -812,6 +836,11 @@ fn draw_changed(app: &mut VectorcraftApp, frame: &Frame, region: Option<[u32; 4]
     app.canvas.key = Some((*key).clone());
     app.canvas.shown = Some(((*doc).clone(), opts.clone()));
     app.perf.render_ms = render_ms(t0);
+    #[cfg(test)]
+    REAL_DRAW.with(|c| {
+        let (ms, n) = c.get();
+        c.set((ms + monotonic_ms() - t0, n + 1));
+    });
     true
 }
 
@@ -920,6 +949,11 @@ fn draw_frame(app: &mut VectorcraftApp, ui: &Ui, frame: Frame) {
             app.canvas.key = Some(key.clone());
             app.canvas.shown = Some((doc.clone(), opts.clone()));
             app.perf.render_ms = render_ms(t0);
+            #[cfg(test)]
+            REAL_DRAW.with(|c| {
+                let (ms, n) = c.get();
+                c.set((ms + monotonic_ms() - t0, n + 1));
+            });
             app.canvas.last_ms = app.perf.render_ms;
             app.canvas.moved = app.canvas.renderer.stats.moved > 0;
             let stats = app.canvas.renderer.stats;

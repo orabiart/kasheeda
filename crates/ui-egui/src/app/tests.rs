@@ -1106,10 +1106,22 @@ fn interaction_frame_times() {
     for _ in 0..8 {
         frame(&mut fixture, Vec::new());
     }
+    // The canvas's own times, kept apart from the frame's: what a frame costs and what the canvas
+    // costs in it are different questions, and the answer to the second is not the answer to the
+    // first.
+    let _ = crate::canvas::real_times();
+    // The wheel reaches the canvas under the pointer: without a pointer there, a "scroll" frame is
+    // an idle frame, and the first run's scroll number measured exactly that.
+    let on_canvas = egui::pos2(700.0, 450.0);
+    let _ = frame(&mut fixture, vec![Event::PointerMoved(on_canvas)]);
+    let view_before = app.borrow().canvas_view();
     let mut scroll = Vec::new();
     for _ in 0..60 {
-        scroll.push(frame(&mut fixture, vec![pointer::wheel(-40.0)]));
+        scroll.push(frame(&mut fixture, vec![Event::PointerMoved(on_canvas), pointer::wheel(-40.0)]));
     }
+    let view_after = app.borrow().canvas_view();
+    println!("canvas view scrolled: {} (before {view_before:?}, after {view_after:?})", view_before != view_after);
+    let scroll_canvas = crate::canvas::real_times();
     let mut moves = Vec::new();
     let mut commands = Vec::new();
     let mut draws = Vec::new();
@@ -1119,11 +1131,13 @@ fn interaction_frame_times() {
         commands.push(started.elapsed().as_secs_f64() * 1000.0);
         moves.push(frame(&mut fixture, Vec::new()));
     }
+    let move_canvas = crate::canvas::real_times();
     // The same frames with nothing changed: what a frame of this document costs on its own, so the
     // move's price and the drawing's price can be told apart.
     for _ in 0..60 {
         draws.push(frame(&mut fixture, Vec::new()));
     }
+    let draw_canvas = crate::canvas::real_times();
     let stat = |times: &mut Vec<f64>| {
         times.sort_by(|a, b| a.partial_cmp(b).expect("a real duration"));
         (times[times.len() / 2], times[times.len() * 95 / 100])
@@ -1137,4 +1151,14 @@ fn interaction_frame_times() {
     println!("move+frame ms: p50 {move50:.2} p95 {move95:.2}");
     println!("  the move alone ms: p50 {command50:.2} p95 {command95:.2}");
     println!("  an unchanged frame ms: p50 {draw50:.2} p95 {draw95:.2}");
+    let split = |label: &str, ((measure, measures), (draw, draws)): ((f64, u32), (f64, u32))| {
+        println!(
+            "  {label}: measuring the edit {:.2} ms a frame ({measures} of 60), drawing {:.2} ms a frame ({draws} of 60)",
+            measure / 60.0,
+            draw / 60.0
+        );
+    };
+    split("scroll", scroll_canvas);
+    split("move", move_canvas);
+    split("unchanged", draw_canvas);
 }
