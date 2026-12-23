@@ -524,6 +524,15 @@ impl VectorcraftApp {
         if let Some((_, b)) = self.canvas.content_bounds.iter().find(|(k, _)| *k == key) {
             return *b;
         }
+        // While a tool is in an interaction the art moves under it every frame, and its bounds with
+        // it: the walk waits for the frame that ends the interaction, which measures the art where
+        // the interaction leaves it. The bounds size the view and its scroll bars, and that frame
+        // sizes them again; a drag's own frames read the size the drag started with.
+        if self.canvas.key.as_ref().is_some_and(|k| k.interacting)
+            && let Some((_, b)) = self.canvas.content_bounds.iter().rev().find(|((uid, _), _)| *uid == st.uid)
+        {
+            return *b;
+        }
         #[cfg(test)]
         CONTENT_MEASURES.with(|n| n.set(n.get() + 1));
         let boards = st.doc.artboards.iter().map(|a| a.rect).reduce(|r, a| r.union(a));
