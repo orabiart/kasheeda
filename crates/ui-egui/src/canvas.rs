@@ -189,6 +189,8 @@ struct Body {
 pub(crate) fn show_document(app: &mut VectorcraftApp, ui: &mut Ui, win: Win, kind: BodyKind) -> bool {
     #[cfg(test)]
     SHOWN_DOCUMENTS.with(|n| n.set(n.get() + 1));
+    #[cfg(test)]
+    let setup_from = craft::platform::clock::monotonic_ms();
     let area = ui.available_rect_before_wrap();
     // KASHEEDA: Escape closes the floating card the pointer last pressed, and reaches nothing else.
     if kind == BodyKind::Live {
@@ -273,6 +275,8 @@ pub(crate) fn show_document(app: &mut VectorcraftApp, ui: &mut Ui, win: Win, kin
         Some(ViewMove::Jump) => canvas.jumped(),
         None => canvas,
     };
+    #[cfg(test)]
+    crate::test_perf::panel_ms("\u{ab}canvas setup\u{bb}", craft::platform::clock::monotonic_ms() - setup_from);
     let mut body = Body::default();
     #[cfg(test)]
     let canvas_started = craft::platform::clock::monotonic_ms();
@@ -315,14 +319,16 @@ pub(crate) fn show_document(app: &mut VectorcraftApp, ui: &mut Ui, win: Win, kin
     });
     let output = shown.output;
     #[cfg(test)]
-    crate::test_perf::panel_ms("\u{ab}canvas widget\u{bb}", craft::platform::clock::monotonic_ms() - canvas_started);
+    let after_from = craft::platform::clock::monotonic_ms();
+    #[cfg(test)]
+    crate::test_perf::panel_ms("\u{ab}canvas widget\u{bb}", after_from - canvas_started);
     if measuring {
         return false;
     }
     if kind == BodyKind::Live
         && let Some(out) = &output.rulers
     {
-        rulers::apply(app, ui, out);
+        timed!("\u{ab}rulers apply\u{bb}", rulers::apply(app, ui, out));
     }
     let pressed = matches!(output.press.phase, PressPhase::Down { .. });
     let Body { reply, context_at, context_key, edited, arc_view } = body;
@@ -354,10 +360,10 @@ pub(crate) fn show_document(app: &mut VectorcraftApp, ui: &mut Ui, win: Win, kin
     }
     // KASHEEDA: the comp's floating cards over the canvas, and the kashida handles on the Arabic
     // word the panel last placed.
-    crate::kasheeda_floating::show(app, ui, &view_now, area);
-    crate::kasheeda_kashida::show(app, ui, &view_now, area);
+    timed!("\u{ab}floating cards\u{bb}", crate::kasheeda_floating::show(app, ui, &view_now, area));
+    timed!("\u{ab}kashida handles\u{bb}", crate::kasheeda_kashida::show(app, ui, &view_now, area));
     if let Some(space) = output.space.as_ref() {
-        context_menu::show(app, ui, space, &output.response, request);
+        timed!("\u{ab}context menu\u{bb}", context_menu::show(app, ui, space, &output.response, request));
     }
     if let Some(tap) = output.multi_tap
         && app.session.prefs.touch_gestures
@@ -365,6 +371,8 @@ pub(crate) fn show_document(app: &mut VectorcraftApp, ui: &mut Ui, win: Win, kin
     {
         crate::menus::invoke(app, cmd, json!({}));
     }
+    #[cfg(test)]
+    crate::test_perf::panel_ms("\u{ab}canvas after\u{bb}", craft::platform::clock::monotonic_ms() - after_from);
     pressed
 }
 
@@ -438,7 +446,7 @@ fn show_body(
             crate::type_editing::show(app, ui);
         }
     }
-    paint_into(ui, hollow, |ui| widgets::show_hollow_corners(app, ui, space, kind));
+    paint_into(ui, hollow, |ui| timed!("\u{ab}hollow corners\u{bb}", widgets::show_hollow_corners(app, ui, space, kind)));
     paint_into(ui, marks, |ui| timed!("\u{ab}marks\u{bb}", selection::show(app, ui, space, win, kind)));
     paint_into(ui, shown_widgets, |ui| timed!("\u{ab}widgets\u{bb}", widgets::show(app, ui, space, win, kind)));
     timed!("\u{ab}drops\u{bb}", drops::show(app, ui, win, kind));
