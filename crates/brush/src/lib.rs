@@ -187,10 +187,6 @@ fn is_ellipse(shape: &NibShape) -> bool {
     *shape == NibShape::Ellipse
 }
 
-fn is_zero(v: &f64) -> bool {
-    *v == 0.0
-}
-
 impl Default for Calligraphic {
     fn default() -> Self {
         Self { angle: 0.0, roundness: 100.0, size: 3.0, variation: [0.0; 3], modes: None, nib: NibShape::Ellipse, dryness: 0.0 }
