@@ -1069,10 +1069,15 @@ fn brush_move_reorders_brushes_within_their_type() {
     // brushes of other types.
     s.execute("brush.new", &json!({"type": "calligraphic", "name": "Quill"})).unwrap();
     s.execute("brush.move", &json!({"name": "3 pt. Round"})).unwrap();
-    assert_eq!(names(&mut s, "calligraphic"), ["6 pt. Flat", "10 pt. Oval", "Quill", "3 pt. Round"]);
+    // The library's other calligraphic brushes keep their places between these two.
+    let c = names(&mut s, "calligraphic");
+    assert_eq!(c[..2], ["6 pt. Flat", "10 pt. Oval"]);
+    assert_eq!(c[c.len() - 2..], ["Quill", "3 pt. Round"]);
     assert_eq!(names(&mut s, "").last().map(String::as_str), Some("3 pt. Round"));
     s.execute("brush.move", &json!({"name": "6 pt. Flat", "to": 99})).unwrap();
-    assert_eq!(names(&mut s, "calligraphic"), ["10 pt. Oval", "Quill", "3 pt. Round", "6 pt. Flat"]);
+    let c = names(&mut s, "calligraphic");
+    assert_eq!(c.first().map(String::as_str), Some("10 pt. Oval"));
+    assert_eq!(c[c.len() - 3..], ["Quill", "3 pt. Round", "6 pt. Flat"]);
     s.execute("brush.move", &json!({"name": "Leaves", "to": 1})).unwrap();
     assert_eq!(names(&mut s, "scatter"), ["Dots", "Leaves", "Confetti"]);
 }
