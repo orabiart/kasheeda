@@ -505,14 +505,6 @@ jobs:
           set -o pipefail
           mkdir -p shots
           KASHEEDA_SHOT_DIR=$PWD/shots timeout 900 cargo test -p vectorcraft-ui-egui --lib stroke_panel_arabic_word_window_shot -- --nocapture 2>&1 | tail -60 | tee shots/fast-words.log
-      # Dictation: the transcription core, without a microphone or a service (a stub backend), so the
-      # WAV, the request's shape and the key gate are checked here in seconds.
-      - name: Dictation
-        shell: bash
-        run: |
-          set -o pipefail
-          cargo test -p vectorcraft-engine --lib -- dictate:: --nocapture --test-threads=1 2>&1 | tail -30
-          cargo test -p vectorcraft-engine --lib -- capture:: --nocapture --test-threads=1 2>&1 | tail -20
       # The rail docks on either edge: the picture of the right one is what a person looks at, since
       # the left one is the comp's and already known.
       - name: The rail on the right edge, in a picture

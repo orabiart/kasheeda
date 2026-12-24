@@ -87,19 +87,6 @@ same-file = "1.0.6"
 # Credential Manager, the system key store of grant_keys.rs on Windows (see keyring-core below).
 windows-native-keyring-store = "1.1"
 
-# Dictation's microphone (capture.rs): the input device, through cpal on the two desktops that
-# have one without a system library to install. The Linux build records nothing (the runner has no
-# device and cpal there wants ALSA's headers), so the path is not built for it at all.
-[target.'cfg(any(target_os = "windows", target_os = "macos"))'.dependencies]
-cpal = "0.18"
-
-# Dictation (dictate.rs): the transcription request. Already in the graph through craft-font-store
-# and craft-update, with the same features, so it adds no crate.
-[dependencies.ureq]
-version = "3"
-default-features = false
-features = ["rustls", "gzip"]
-
 # The tiles of a HEIC photo decode in parallel on native; wasm stays single-threaded.
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 heic-rs = { version = "=0.1.4", default-features = false, features = ["std", "parallel"], optional = true }

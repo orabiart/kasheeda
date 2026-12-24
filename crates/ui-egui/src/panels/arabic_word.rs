@@ -98,23 +98,6 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
         form.stretch = n;
     }
 
-    // KASHEEDA: dictation, where the Arabic word is typed. Press to record, press again to put what
-    // was said in the field. The microphone is the engine's; the key is the person's own, kept in the
-    // system key store, and without one nothing is recorded (the press says where it goes).
-    if !crate::dictation::has_key(app) {
-        Text::new(tl!("Dictation needs your own transcription key: add it in Preferences › Dictation.")).show(ui);
-    } else {
-        let recording = crate::dictation::recording();
-        let label = if recording { tl!("Stop and Type") } else { tl!("Dictate") };
-        if Button::new(label).variant(Variant::SECONDARY).show(ui).clicked() {
-            match crate::dictation::toggle(app) {
-                Ok(Some(text)) => form.text = text,
-                Ok(None) => app.status(tl!("Listening…").to_owned()),
-                Err(e) => app.status(e),
-            }
-        }
-    }
-
     let has_text = !form.text.trim().is_empty();
     if Button::new(tl!("Place Word")).variant(Variant::PRIMARY).enabled(has_text).show(ui).clicked() {
         // Left edge 20 pt in, baseline low enough that the tallest letters (about 0.76 of the size) fit.

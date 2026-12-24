@@ -5,43 +5,27 @@ sprayer, perspective grid, type on a path, image trace, blend, live paint, envel
 `docs/line-vector-inventory.md` is where the macOS app's own features were read from.
 
 This page answers one question per difference: is it a gap to close, or a difference that is
-closed on purpose? Two are gaps, two are closed. Both gaps need a decision before any code,
-because each one changes what the program does for the person using it, and one of them spends
-money or reaches a third party.
+closed on purpose? One is a gap, two are closed, and one was removed at Mohammed's word. The gap
+that is left needs a decision before any code, because it changes what the program does for the
+person using it.
 
-## 1. Voice assistant — a real gap, and a decision
+## 1. Voice assistant — removed at Mohammed's word
 
 **In Line Vector.** The app asks for the microphone and for speech recognition in Arabic, and its
 own Arabic text says it takes what you say to «المساعد الذكي»: a text-to-assistant dictation, in
 the application.
 
-**In Kasheeda.** Nothing. There is no assistant, no microphone permission and no audio dependency
-anywhere in the workspace (`cpal`, `wasapi`, `hound`, `symphonia`: none).
+**In Kasheeda.** A dictation slice was built on this branch: `crates/engine/src/dictate.rs`, the
+microphone in `capture.rs`, the five `dictate.*` commands, a button in the Arabic Word panel, a key
+row in Preferences, and the transcription key kept in the system key store. It ran green, and the
+Windows build built it.
 
-**What closing it takes.** Audio capture on Windows, a transcription service, and a decision about
-what the assistant does with the text. Two of those are engineering; the third and the service are
-not ours to choose.
+**Mohammed's decision (24 December 2026):** «غير مهم خالص، ياريت تشيله» — take it out. The
+assistant is not a gap to close; it is a feature Line Vector has and Kasheeda will not. The code,
+the commands, the panel button, the preference, the `cpal` and `ureq` dependencies and the
+catalog's dictation rows are all gone, and the CI's dictation step with them.
 
-**Decisions needed.**
-
-- *What does the assistant do?* The smallest honest slice is dictation into the type tools: speak,
-  and the text becomes a text object or goes into the Arabic Word panel. A conversational assistant
-  that runs commands is a much larger piece and a different product.
-- *Which transcription service?* Arabic quality and cost are the whole question:
-  - **Groq (Whisper large-v3, free tier)** — Arabic is good, the free tier is 2,000 requests a
-    day, and it needs an API key that belongs to Mohammed. Nothing on the user's machine changes
-    except that key.
-  - **OpenAI (Whisper / gpt-4o-transcribe)** — the best Arabic of the hosted ones, paid per minute.
-  - **On-device** — no key, no network, no cost per use, but a model of a few hundred MB and Arabic
-    quality below the hosted ones; it also fights the size work Mohammed asked for.
-- *Where does the key live?* The engine already has the system key store (`grant_keys.rs` over
-  `keyring-core`: Credential Manager on Windows, Keychain on macOS, Secret Service on Linux), so a
-  key would sit there, never in a file in the repository and never in the build.
-
-**My pick.** Dictation only, Groq's free tier, the key in the system key store and entered once in
-Settings. It is the only shape that costs Mohammed nothing, sends nothing until he enters a key,
-and can be built and measured in one slice. The mic button would sit in the type tools' options,
-where the other type controls already are.
+Nothing here is open, and nothing comes back without a new decision from him.
 
 ## 2. Licence and trial — a real gap, and a decision
 
@@ -87,7 +71,6 @@ from the shipped build for size. Nothing to port.
 
 ## Order
 
-1. Voice assistant, dictation slice (needs the service decision).
-2. Licence and trial (needs the policy decision).
+1. Licence and trial (needs the policy decision).
 
 Nothing else in the four is open.

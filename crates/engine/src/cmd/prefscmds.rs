@@ -67,7 +67,6 @@ pub const PREF_CATEGORIES: &[&str] = &[
     "Clipboard Handling",
     "Appearance of Black",
     "Devices",
-    "Dictation",
 ];
 
 /// Every unit as (`Unit::key`, `Unit::label`).
@@ -134,9 +133,6 @@ macro_rules! p {
 }
 
 pub const PREF_SPECS: &[PrefSpec] = &[
-    // Dictation: the person's own transcription key. The row draws a field that writes the system key
-    // store, never this table's draft, so the key is not a preference and is never a file.
-    p!("dictationKey", "Dictation", "", "Transcription Key", text),
     // General
     p!("keyboardIncrement", "General", "", "Keyboard Increment", len(0.001, 1296.0, General)),
     p!("constrainAngle", "General", "", "Constrain Angle", num(-360.0, 360.0, "°")),
@@ -528,14 +524,6 @@ fn validate_group(key: &str, current: &Value, v: &Value) -> std::result::Result<
 /// Validate (and normalize) a value for `key`. Numbers may be given as strings; booleans as
 /// "true"/"false"; choices by value or label (case-insensitive).
 pub fn validate(key: &str, v: &Value) -> std::result::Result<Value, String> {
-    // The transcription key is kept in the system key store, never in preferences: the row's field
-    // writes the store itself, so this preference stays empty and nothing puts a key in a file.
-    if key == "dictationKey" {
-        return match v {
-            Value::String(s) if s.is_empty() => Ok(json!("")),
-            _ => Err("`dictationKey` is kept in the system key store, not in preferences: dictate.key keeps it".to_string()),
-        };
-    }
     let sp = spec(key).ok_or_else(|| format!("unknown preference `{key}`"))?;
     let num =
         || v.as_f64().or_else(|| v.as_str().and_then(|s| s.trim().trim_end_matches(|c: char| c.is_alphabetic() || c == '°').trim().parse().ok()));

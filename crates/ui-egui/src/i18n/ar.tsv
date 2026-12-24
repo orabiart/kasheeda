@@ -10376,20 +10376,6 @@ swatch	[Registration]	[تسجيل]
 	Initial	في الأول
 	Medial	في الوسط
 	Final	في الآخر
-	Dictate	إملاء
-	Stop and Type	إيقاف وكتابة
-	Listening…	جاري الاستماع…
-	Transcription Key	مفتاح الإملاء
-	Paste your transcription key	الصق مفتاح الإملاء
-	Save Key	حفظ المفتاح
-	A key is kept.	يوجد مفتاح محفوظ.
-	Dictation	الإملاء
-	Dictation Key	مفتاح الإملاء
-	Start Dictation	بدء الإملاء
-	Stop Dictation	إيقاف الإملاء
-	Transcribe	تحويل الكلام إلى نص
-	Dictation needs your own transcription key: add it in Preferences › Dictation.	الإملاء يحتاج مفتاحك: أضفه من الإعدادات › الإملاء.
-	the transcription key is kept in the system key store	تم حفظ المفتاح في مخزن مفاتيح النظام.
 	Arabic Pen	القلم العربي
 	Ha	هاء
 	Kashida	كشيدة
@@ -10398,26 +10384,8 @@ swatch	[Registration]	[تسجيل]
 @msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or vectorcraft	«التصدير للشاشات» يكتب png أو png8 أو jpg أو webp أو gif أو tiff أو bmp أو tga أو psd أو svg أو svgz أو pdf أو eps أو ai أو vectorcraft
 @msg	`{_1}` is not PDF-compatible: it has no PDF part and no Illustrator editing copy, so reading it means interpreting its PostScript, which takes a long time and may not succeed ({NOT_PDF_AI})	«{_1}» غير متوافق مع PDF: ليس فيه جزء PDF ولا نسخة تحرير من Illustrator، فقراءته تعني تفسير PostScript، وهذا قد يستغرق وقتًا طويلًا وقد لا ينجح ({NOT_PDF_AI})
 @msg	couldn't read {path}: {e}	تعذّرت قراءة {path}: {e}
-@msg	dictation's microphone is built for Windows and macOS; this build records nothing	ميكروفون الإملاء مبني لويندوز وماك؛ هذا الإصدار لا يسجّل
-@msg	nothing is being recorded	لا يوجد تسجيل جارٍ
-@msg	that was {seconds} seconds, longer than the {_1} a dictation takes	كان ذلك {seconds} ثانية، أطول من {_1} التي يستغرقها الإملاء
 @msg	the import was stopped	توقّف الاستيراد
-@msg	the key store wouldn't delete the key: {e}	لم يحذف مخزن المفاتيح المفتاح: {e}
-@msg	the key store wouldn't keep the key: {e}	لم يحفظ مخزن المفاتيح المفتاح: {e}
-@msg	the microphone heard nothing	الميكروفون لم يسمع شيئًا
-@msg	the microphone wouldn't open: {e}	تعذّر فتح الميكروفون: {e}
-@msg	the microphone wouldn't start: {e}	تعذّر تشغيل الميكروفون: {e}
-@msg	the microphone's configuration couldn't be read: {e}	تعذّرت قراءة إعدادات الميكروفون: {e}
-@msg	the recording was lost	ضاع التسجيل
-@msg	the system key store can't be reached: {e}	تعذّر الوصول إلى مخزن مفاتيح النظام: {e}
-@msg	the transcription service answered with something that isn't JSON: {e}	أجابت خدمة تحويل الكلام إلى نص بشيء ليس JSON: {e}
-@msg	the transcription service answered without `text`	أجابت خدمة تحويل الكلام إلى نص بدون `text`
-@msg	the transcription service's answer didn't arrive: {e}	لم يصل رد خدمة تحويل الكلام إلى نص: {e}
-@msg	the web build has no system key store	نسخة الويب ليس فيها مخزن مفاتيح النظام
-@msg	there is no microphone to record from	لا يوجد ميكروفون للتسجيل منه
-@msg	this microphone records in a format dictation can't read ({other})	هذا الميكروفون يسجّل بصيغة لا يستطيع الإملاء قراءتها ({other})
 @msg	{path} is not a WAV	{path} ليس ملف WAV
-@msg	couldn't reach the transcription service: {e}	تعذّر الوصول إلى خدمة تحويل الكلام إلى نص: {e}
 	Search All	بحث في الكل
 @plural	{n} Layer|{n} Layers	لا طبقات|طبقة واحدة|طبقتان|{n} طبقات|{n} طبقة|{n} طبقة
 	This file isn't PDF-compatible. Reading it means interpreting its PostScript, which can take a long time and may not succeed.	هذا الملف غير متوافق مع PDF: قراءته تعني تفسير PostScript، وهذا قد يستغرق وقتًا طويلًا وقد لا ينجح.

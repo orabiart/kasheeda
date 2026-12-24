@@ -43,9 +43,6 @@ fn language_tag<'de, D: serde::Deserializer<'de>>(d: D) -> std::result::Result<S
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Prefs {
-    /// Dictation's transcription key is kept in the system key store (`dictate.key`), never here:
-    /// this field exists so the window's row has a preference, and it is always empty.
-    pub dictation_key: String,
     // General
     /// Arrow-key nudge distance (General → Keyboard Increment), points.
     pub keyboard_increment: f64,
@@ -558,7 +555,6 @@ impl Default for Prefs {
     fn default() -> Self {
         let s = |v: &str| v.to_string();
         Self {
-            dictation_key: String::new(),
             keyboard_increment: 1.0,
             constrain_angle: 0.0,
             corner_radius: 12.0,

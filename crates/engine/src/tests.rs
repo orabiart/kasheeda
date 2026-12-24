@@ -134,7 +134,6 @@ pub(super) mod outlinestroke;
 mod overprint;
 mod package;
 #[cfg(not(target_arch = "wasm32"))]
-mod dictate;
 mod packs;
 mod paintopacity;
 mod paintproxy;

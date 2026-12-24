@@ -33,7 +33,6 @@ pub mod credits;
 pub mod cursors;
 mod custom_toolbars;
 pub mod dialogs;
-pub mod dictation;
 pub mod display_profile;
 pub mod doc_windows;
 pub mod dock;
