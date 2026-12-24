@@ -42,6 +42,12 @@ pub fn has_key(app: &mut VectorcraftApp) -> bool {
     kept
 }
 
+/// Sets what is known about the key, for a test that draws the interface with one kept.
+#[cfg(test)]
+pub fn set_has_key(kept: bool) {
+    HAS_KEY.with(|cell| cell.set(Some(kept)));
+}
+
 /// Whether the microphone is open now: the engine's recorder, which is a thread-local read and not a
 /// command, so the button can ask every frame.
 pub fn recording() -> bool {

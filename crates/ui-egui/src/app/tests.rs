@@ -1373,3 +1373,56 @@ fn the_tool_rail_docked_on_the_right_edge_shot() {
         paint.textures_delta.clear();
     }
 }
+
+/// The Arabic Word panel with dictation ready: the button is where the word is typed, and the picture
+/// lands in `KASHEEDA_SHOT_DIR` as `arabic_word_dictate.png`. The key is a test's: the panel draws the
+/// button once a key is kept, and asks nothing of a key store.
+#[test]
+fn the_arabic_word_panel_offers_dictation() {
+    use egui_kittest::TestRenderer;
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    let mut frame = |app: &Rc<RefCell<VectorcraftApp>>, fixture: &mut Fixture| {
+        crate::testing::fixture_input(&mut app.borrow_mut(), fixture);
+        fixture.frame(Vec::new());
+    };
+    for _ in 0..4 {
+        frame(&app, &mut fixture);
+    }
+    app.borrow_mut().run("window.panel.float", json!({"panel": "arabicWord"})).expect("float the panel");
+    for _ in 0..4 {
+        frame(&app, &mut fixture);
+    }
+    // Without a key the panel says where the key goes, and there is no button to press.
+    let runs = |fixture: &Fixture| -> Vec<String> { fixture.texts().iter().map(|t| t.text.clone()).collect() };
+    let without: Vec<String> = runs(&fixture);
+    println!("the panel without a key paints: {without:?}");
+    assert!(without.iter().any(|t| t.contains("transcription key")), "the panel says where the key goes: {without:?}");
+    // With one, the button is there.
+    crate::dictation::set_has_key(true);
+    for _ in 0..3 {
+        frame(&app, &mut fixture);
+    }
+    let with: Vec<String> = runs(&fixture);
+    println!("the panel with a key paints: {with:?}");
+    assert!(with.iter().any(|t| t == "Dictate"), "the panel offers dictation once a key is kept: {with:?}");
+    let mut paint = fixture.take_paint().expect("paint");
+    if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+        let _render = crate::testing::render_lock();
+        let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/arabic_word_dictate.png")).expect("save");
+        println!("saved arabic_word_dictate {}x{}", img.width(), img.height());
+    } else {
+        paint.textures_delta.clear();
+    }
+    crate::dictation::set_has_key(false);
+}
