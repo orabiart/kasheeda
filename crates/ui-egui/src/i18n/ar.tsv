@@ -10376,3 +10376,17 @@ swatch	[Registration]	[تسجيل]
 	Initial	في الأول
 	Medial	في الوسط
 	Final	في الآخر
+	Dictate	إملاء
+	Stop and Type	إيقاف وكتابة
+	Listening…	جاري الاستماع…
+	Transcription Key	مفتاح الإملاء
+	Paste your transcription key	الصق مفتاح الإملاء
+	Save Key	حفظ المفتاح
+	A key is kept.	يوجد مفتاح محفوظ.
+	Dictation	الإملاء
+	Dictation Key	مفتاح الإملاء
+	Start Dictation	بدء الإملاء
+	Stop Dictation	إيقاف الإملاء
+	Transcribe	تحويل الكلام إلى نص
+	Dictation needs your own transcription key: add it in Preferences › Dictation.	الإملاء يحتاج مفتاحك: أضفه من الإعدادات › الإملاء.
+	the transcription key is kept in the system key store	تم حفظ المفتاح في مخزن مفاتيح النظام.
