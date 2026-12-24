@@ -10399,7 +10399,6 @@ swatch	[Registration]	[تسجيل]
 @msg	`{_1}` is not PDF-compatible: it has no PDF part and no Illustrator editing copy, so reading it means interpreting its PostScript, which takes a long time and may not succeed ({NOT_PDF_AI})	«{_1}» غير متوافق مع PDF: ليس فيه جزء PDF ولا نسخة تحرير من Illustrator، فقراءته تعني تفسير PostScript، وهذا قد يستغرق وقتًا طويلًا وقد لا ينجح ({NOT_PDF_AI})
 @msg	couldn't read {path}: {e}	تعذّرت قراءة {path}: {e}
 @msg	dictation's microphone is built for Windows and macOS; this build records nothing	ميكروفون الإملاء مبني لويندوز وماك؛ هذا الإصدار لا يسجّل
-@msg	not an RTF file: it doesn't start with {{\rtf	ليس ملف RTF: لا يبدأ بـ {{\rtf
 @msg	nothing is being recorded	لا يوجد تسجيل جارٍ
 @msg	that was {seconds} seconds, longer than the {_1} a dictation takes	كان ذلك {seconds} ثانية، أطول من {_1} التي يستغرقها الإملاء
 @msg	the import was stopped	توقّف الاستيراد
@@ -10421,3 +10420,4 @@ swatch	[Registration]	[تسجيل]
 @msg	couldn't reach the transcription service: {e}	تعذّر الوصول إلى خدمة تحويل الكلام إلى نص: {e}
 	Search All	بحث في الكل
 @plural	{n} Layer|{n} Layers	لا طبقات|طبقة واحدة|طبقتان|{n} طبقات|{n} طبقة|{n} طبقة
+	This file isn't PDF-compatible. Reading it means interpreting its PostScript, which can take a long time and may not succeed.	هذا الملف غير متوافق مع PDF: قراءته تعني تفسير PostScript، وهذا قد يستغرق وقتًا طويلًا وقد لا ينجح.
