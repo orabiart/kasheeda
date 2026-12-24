@@ -484,6 +484,15 @@ jobs:
         run: |
           set -o pipefail
           cargo test -p vectorcraft-ui-egui --lib -- panel_docking::tests:: --test-threads=1 2>&1 | tail -80
+      # The frame's own numbers, every fast run: what a change costs is a question about the idle
+      # and dragged frame, and a status-bar reading from one picture is a sample, not a measurement.
+      - name: The frame times
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p shots
+          KASHEEDA_SHOT_DIR=$PWD/shots timeout 900 cargo test -p vectorcraft-ui-egui --lib app::tests::interaction_frame_times -- --exact --nocapture --test-threads=1 2>&1 | tee shots/shot-interaction.log | grep -E "frame ms|parts" | head -12
       # Always: the picture is the one thing a person looks at, and a failing step above must not
       # take it away.
       - name: The five words, in a picture
