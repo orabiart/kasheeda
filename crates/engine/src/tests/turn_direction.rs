@@ -16,6 +16,10 @@ const NOT_A_TURN: &[(&str, &str, &str)] = &[
     ("object.path.simplify", "cornerAngle", "the angle a corner's sides meet at"),
     ("path.arabicPen", "angleEnd", "the nib’s angle on the page, not a turn of the stroke"),
     ("path.arabicPen", "angleStart", "the nib’s angle on the page, not a turn of the stroke"),
+    ("path.arabicPen", "nibAngle", "the nib’s angle on the page, not a turn of the stroke"),
+    ("path.arabicPen.turn", "angle", "the nib’s angle on the page, not a turn of the stroke"),
+    ("path.arabicPen.turn", "angleEnd", "the nib’s angle on the page, not a turn of the stroke"),
+    ("path.arabicPen.turn", "angleStart", "the nib’s angle on the page, not a turn of the stroke"),
     ("perspective.grid.define", "angle", "the viewing angle, 0 to 90°"),
 ];
 
