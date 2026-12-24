@@ -5,10 +5,12 @@
 
 use vectorcraft_brush::{ArabicPen, NibTurn, TaggedContour, arabic_pen_presets, arabic_pen_tagged_turned};
 use vectorcraft_doc::arabic_pen::{ArabicPenStroke, NibPen};
-use vectorcraft_doc::{NodeId, StrokeLayer};
+use vectorcraft_doc::{NodeId, NodeKind, StrokeLayer};
 use vectorcraft_geom::{PathData, SubPath};
 
 use super::common::{path_kind, samples_param, stroke_paint, within_input_bound};
+use serde_json::json;
+
 use super::{Paint, Point, Result, Session, Value, bad, number_or, str_param, switch_or};
 use crate::cmd::create::insert_look;
 
@@ -154,4 +156,99 @@ pub(crate) fn arabic_pen(s: &mut Session, p: &Value) -> Result<Value> {
         node.extras_mut().arabic_pen = Some(Box::new(ArabicPenStroke { spine, pen: nib_pen(&pen, &turns) }));
     }
     Ok(made)
+}
+
+/// `path.arabicPen.turn`: turn the nib of the selected Arabic pen stroke — the angle `angle` at `t`
+/// along the stroke, or the pen's own `angleStart` and `angleEnd` — and sweep the stroke again from
+/// the spine it kept. The stroke is one filled path whose spine and pen are kept on it
+/// (`crate::cmd::draw2::arabicpen` writes them), so a turn made while writing can be changed after
+/// it; a stroke drawn before the record existed, or a plain path, has nothing to sweep and is an
+/// error that says so rather than being redrawn as something else.
+pub(crate) fn arabic_pen_turn(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "path.arabicPen.turn";
+    let roots = super::super::edit::selected_roots(s)?;
+    let t = p.get("t").filter(|v| !v.is_null()).map(|_| number_or(p, "t", 0.5, C)).transpose()?;
+    if let Some(t) = t
+        && !(0.0..=1.0).contains(&t)
+    {
+        return Err(bad(C, format!("`t` must be from 0 to 1, not {t}")));
+    }
+    let angle = match p.get("angle") {
+        None | Some(Value::Null) => None,
+        Some(_) => {
+            let a = number_or(p, "angle", 0.0, C)?;
+            if !a.is_finite() {
+                return Err(bad(C, "`angle` must be a finite angle in degrees"));
+            }
+            Some(a)
+        }
+    };
+    let start = p.get("angleStart").filter(|v| !v.is_null()).map(|_| number_or(p, "angleStart", 0.0, C)).transpose()?;
+    let end = p.get("angleEnd").filter(|v| !v.is_null()).map(|_| number_or(p, "angleEnd", 0.0, C)).transpose()?;
+    if angle.is_none() && start.is_none() && end.is_none() {
+        return Err(bad(C, "give `angle` with `t`, or `angleStart` and `angleEnd`"));
+    }
+    let mut turned = 0;
+    s.edit("Turn the Nib", |d, sel| {
+        let mut new_sel = vec![];
+        for root in &roots {
+            let (id, n) = super::super::pathops::replace_leaves(d, *root, |_, l| {
+                let record = l.extras().arabic_pen.clone()?;
+                let mut node = l.clone();
+                let NodeKind::Path { path: outline, .. } = &mut node.kind else { return None };
+                let mut pen = record.pen.clone();
+                if let Some(a) = start {
+                    pen.angle_start = a;
+                }
+                if let Some(a) = end {
+                    pen.angle_end = a;
+                }
+                if let Some(a) = angle {
+                    let t = t.unwrap_or(0.5);
+                    match pen.turns.iter().position(|&(at, _)| (at - t).abs() < 1e-9) {
+                        Some(i) => pen.turns[i].1 = a,
+                        None => {
+                            pen.turns.push((t, a));
+                            pen.turns.sort_by(|a, b| a.0.total_cmp(&b.0));
+                        }
+                    }
+                }
+                let brush_pen = arabic_pen_of(&pen);
+                let bp = record.spine.to_bezpath();
+                let stroke = StrokeLayer::new(Paint::None, 1.0);
+                let subs: Vec<SubPath> =
+                    arabic_pen_tagged_turned(&brush_pen, &pen.turns, &bp, 1.0, &stroke).into_iter().map(TaggedContour::into_subpath).collect();
+                if subs.is_empty() {
+                    return None;
+                }
+                *outline = PathData::new(subs);
+                node.extras_mut().arabic_pen = Some(Box::new(ArabicPenStroke { spine: record.spine.clone(), pen }));
+                turned += 1;
+                Some(node)
+            })?;
+            if n > 0 {
+                new_sel.push(id);
+            }
+        }
+        sel.set(new_sel.iter().copied());
+        Ok(new_sel)
+    })?;
+    if turned == 0 {
+        return Err(bad(C, "no Arabic pen stroke selected: the selected object was not drawn with the reed pen, or was drawn before the pen kept its spine"));
+    }
+    Ok(json!({ "turned": turned }))
+}
+
+/// The brush crate's pen for a kept record.
+fn arabic_pen_of(pen: &NibPen) -> ArabicPen {
+    ArabicPen {
+        angle_start: pen.angle_start,
+        angle_end: pen.angle_end,
+        size: pen.size,
+        roundness: pen.roundness,
+        entry_taper: pen.entry_taper,
+        exit_taper: pen.exit_taper,
+        hairline: pen.hairline,
+        entry_floor: pen.entry_floor,
+    }
 }

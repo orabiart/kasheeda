@@ -463,6 +463,7 @@ pub(super) const ALLOWED: &[&str] = &[
     "paraStyle.unused",
     "path.appendAnchor",
     "path.arabicPen",
+    "path.arabicPen.turn",
     "path.average",
     "path.averageJoin",
     "path.blob",
