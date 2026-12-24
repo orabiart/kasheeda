@@ -7,10 +7,13 @@ use std::sync::{Mutex, PoisonError};
 // PLAN: assumed import paths through the `craft_ui` facade, as in `prefs_dialog.rs`.
 use craft::host::{PickKind, PickRequest};
 use craft::theme::Rgba;
+use craft::behavior::Mixed;
 use craft::ui::buttons::Button;
 use craft::ui::contract::{Bind, Entry, Props as _, Show as _, ShowContainer as _};
 use craft::ui::form::{SliderField, SliderFieldLayout};
+use craft::ui::display::Text;
 use craft::ui::layout_components::Row;
+use craft::ui::text::TextField;
 use craft::ui::patterns::preferences::{GroupSpec, PageSpec, PathSetting, PrefValue, PreferencesDraft, PreferencesModel, RowKind, RowSpec};
 use craft::ui::runtime::env::{LengthUnits, UnitKind};
 use serde_json::{Map, Value, json};
@@ -380,6 +383,34 @@ impl PreferencesModel for Live<'_> {
         match key {
             "uiScaling" => self.slider(ui, key, 0.75..=2.0, 0.05, Some(UnitKind::Times), |v| json!(v)),
             "anchorSize" => self.slider(ui, key, 1.0..=7.0, 1.0, None, |v| json!(v.round() as i64)),
+            // KASHEEDA: dictation's key. The field holds what is typed this session and nothing else:
+            // a kept key is never shown again, and it goes to the system key store, not to prefs.
+            "dictationKey" => {
+                let mut typed = crate::dictation::draft();
+                let field = TextField::new(tl!("Transcription Key"), Bind::given(Mixed::Same(typed.clone())))
+                    .placeholder(tl!("Paste your transcription key"))
+                    .show(ui);
+                if let Some(text) = field.events.value() {
+                    typed = text.clone();
+                    crate::dictation::set_draft(text.clone());
+                }
+                let kept = crate::dictation::has_key(self.app);
+                Row::new().show(ui, |ui, _| {
+                    if Button::new(tl!("Save Key")).enabled(!typed.trim().is_empty()).show(ui).clicked() {
+                        match crate::dictation::set_key(self.app, &typed) {
+                            Ok(()) => {
+                                crate::dictation::clear_draft();
+                                self.app.status(tl!("the transcription key is kept in the system key store").to_owned());
+                            }
+                            Err(e) => self.app.status(e),
+                        }
+                    }
+                    if kept {
+                        Text::new(tl!("A key is kept.")).show(ui);
+                    }
+                });
+                false
+            }
             "editOriginal" => {
                 let enabled = self.enabled(key);
                 crate::original_editor::show(self.app, ui, enabled);

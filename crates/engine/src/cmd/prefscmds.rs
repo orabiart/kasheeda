@@ -67,6 +67,7 @@ pub const PREF_CATEGORIES: &[&str] = &[
     "Clipboard Handling",
     "Appearance of Black",
     "Devices",
+    "Dictation",
 ];
 
 /// Every unit as (`Unit::key`, `Unit::label`).
@@ -133,6 +134,9 @@ macro_rules! p {
 }
 
 pub const PREF_SPECS: &[PrefSpec] = &[
+    // Dictation: the person's own transcription key. The row draws a field that writes the system key
+    // store, never this table's draft, so the key is not a preference and is never a file.
+    p!("dictationKey", "Dictation", "", "Transcription Key", text),
     // General
     p!("keyboardIncrement", "General", "", "Keyboard Increment", len(0.001, 1296.0, General)),
     p!("constrainAngle", "General", "", "Constrain Angle", num(-360.0, 360.0, "°")),
