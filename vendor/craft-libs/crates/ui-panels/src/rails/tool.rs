@@ -108,6 +108,9 @@ pub struct ToolRailOutput<T> {
     pub torn_off: Option<TornOff<SlotId>>,
     /// The last-used tools after this pass, when the current tool moved a slot's remembered tool.
     pub last_used: Option<LastUsed<T>>,
+    /// KASHEEDA: the rects of the buttons the grid showed this pass, so the host can tell a press on
+    /// the rail's own space from a press a button would have taken.
+    pub shown_at: Vec<Rect>,
 }
 
 impl<T: Value> Outcome for ToolRailOutput<T> {
@@ -764,6 +767,7 @@ impl<'a, T: Value + MemoProps + PlainData + 'static> ToolRail<'a, T> {
             dropped: dropped.or(shown.output.dropped),
             torn_off,
             last_used: last,
+            shown_at: laid.borrow().iter().map(|(_, rect)| *rect).collect(),
             ..shown.output
         }
     }
@@ -821,6 +825,7 @@ impl<T: Value + MemoProps + PlainData + 'static> Component for ToolRail<'_, T> {
             dropped,
             torn_off: None,
             last_used: None,
+            shown_at: Vec::new(),
         }
     }
 }

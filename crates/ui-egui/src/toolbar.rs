@@ -23,7 +23,7 @@ use craft::ui::docking::{DockGrid, GroupAt};
 use craft::ui::form::Field;
 use craft::ui::layout_components::{Row, Stack};
 use craft::ui::pickers::{Anchor9, ReferencePointLook, Select};
-use craft::ui::rails::{LastUsed, RailDensity, RailFooter, RailTool, SlotId, ToolRail, ToolSlot};
+use craft::ui::rails::{LastUsed, RailDensity, RailFooter, RailTool, SlotId, ToolRail, ToolRailOutput, ToolSlot};
 use craft::ui::runtime::commands::{self, CommandRef};
 use craft::ui::text::NumberField;
 use egui::{Pos2, Ui, Vec2};
@@ -485,6 +485,8 @@ fn show_rail(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, m
     };
     let measured = matches!(at, GroupAt::Measure(_));
     let mut tools_edit = None;
+    // KASHEEDA: where the footer drew, so a press on its buttons is the buttons' and not the rail's.
+    let mut footer_at = None;
     let footer = |ui: &mut Ui, footer: RailFooter| {
         if tools_panel {
             // KASHEEDA: the rail ends on the colour, as the comp shows it. The modes and the
@@ -494,6 +496,7 @@ fn show_rail(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, m
             tools_edit = search_and_edit_buttons(app, ui, footer);
             ui.add_space(4.0);
             color_controls(app, ui);
+            footer_at = Some(ui.min_rect());
         } else if let Some(id) = bar {
             crate::custom_toolbars::add_menu(app, ui, id, footer, measured);
             if let Some(label) = &all_tools_label {
@@ -509,11 +512,10 @@ fn show_rail(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, m
         GroupAt::Measure(width) => return rail.measure_rail(ui, width, footer).y,
         GroupAt::Show(rect) => rect,
     };
-    // KASHEEDA: the comp's rail has no grip bar, so the rail moves by a press on its own empty space.
-    // Registered before the grid, which is drawn after this and so keeps the press wherever a button is.
-    let grip = tools_panel.then(|| rail_grip(ui, rect)).flatten();
+    // KASHEEDA: the comp's rail has no grip bar, so the rail moves by a press on its own empty space:
+    // the space the buttons the grid showed and the footer under them leave.
     let mut out = rail.show_rail(ui, footer);
-    if let Some(drop) = grip {
+    if tools_panel && let Some(drop) = rail_grip(ui, rect, &out, footer_at) {
         rail_dropped(app, ui, drop, &owner.panel());
     }
     if tools_panel {
@@ -564,17 +566,9 @@ fn show_rail(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, m
 
 /// The Tools rail's own move grip: the press the rail's empty space takes, and nothing a button
 /// under the pointer would have to give up. Returns the drop point when the pointer lets go.
-fn rail_grip(ui: &mut Ui, rect: egui::Rect) -> Option<(Pos2, Pos2)> {
+fn rail_grip(ui: &Ui, rect: egui::Rect, out: &ToolRailOutput<String>, footer: Option<egui::Rect>) -> Option<(Pos2, Pos2)> {
     crate::kasheeda_rail::set_rail_rect(rect);
-    // A hover, not a drag: a press on a button belongs to the button, and the rail reads the press
-    // from egui's pointer instead of taking it as a widget. The rail's padding is inside its rect
-    // and outside the body's clip, so the clip is widened for this one widget and put back before
-    // the grid is drawn: a press on the padding is a press on the rail.
-    let clip = ui.clip_rect();
-    ui.set_clip_rect(rect.union(clip));
-    let grip = ui.interact(rect, ui.id().with("kasheeda-rail-move"), egui::Sense::hover());
-    ui.set_clip_rect(clip);
-    crate::kasheeda_rail::rail_grab(ui, grip.hovered())
+    crate::kasheeda_rail::rail_grab(ui, rect, &out.shown_at, footer)
 }
 
 /// Docks the rail where it was dropped: the window edge the pointer was on, as one column there, so

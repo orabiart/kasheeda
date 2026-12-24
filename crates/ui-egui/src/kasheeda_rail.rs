@@ -79,11 +79,6 @@ pub fn take_drops() -> u32 {
     DROPS.with(|count| count.replace(0))
 }
 
-/// Whether the rail is being held by the pointer now.
-pub fn grabbed() -> bool {
-    GRABBED.with(std::cell::Cell::get).is_some()
-}
-
 /// Keeps `rect`, the rect the Tools rail was drawn in this pass.
 pub fn set_rail_rect(rect: Rect) {
     RAIL_RECT.with(|kept| kept.set(Some(rect)));
@@ -94,18 +89,27 @@ pub fn rail_rect() -> Option<Rect> {
     RAIL_RECT.with(std::cell::Cell::get)
 }
 
-/// Takes a press inside `rect` that no button took as the start of holding the rail, and returns
-/// where it was grabbed once the pointer lets go: `(grabbed, dropped)`.
+/// Takes a press on the rail's own space as the start of holding the rail, and returns where it was
+/// grabbed once the pointer lets go: `(grabbed, dropped)`.
 ///
-/// The press is read from egui's pointer rather than taken as a widget's drag, so the rail asks for
-/// nothing a button under the pointer would have to give up: the widget is a hover, and a button
-/// drawn over it keeps every press that is its own.
-pub fn rail_grab(ui: &egui::Ui, hovered: bool) -> Option<(egui::Pos2, egui::Pos2)> {
+/// The press is read from egui's pointer, not taken as a widget's drag, and the rail's own space is
+/// what is left when the buttons the grid showed and the footer under them are taken out: a press a
+/// button would have taken is that button's, and a press on the rail between them is the rail's. The
+/// dock draws an interactive widget over the rail's whole body, so a widget here would lose the
+/// press to it; nothing is registered, and nothing a button needs is given up.
+pub fn rail_grab(ui: &egui::Ui, rail: Rect, buttons: &[Rect], footer: Option<Rect>) -> Option<(egui::Pos2, egui::Pos2)> {
     let ctx = ui.ctx();
     let (pressed, down, at) = ctx.input(|input| (input.pointer.primary_pressed(), input.pointer.primary_down(), input.pointer.latest_pos()));
-    if pressed && hovered && let Some(at) = at {
-        GRABBED.with(|kept| kept.set(Some(at)));
-        GRABS.with(|count| count.set(count.get() + 1));
+    if pressed
+        && let Some(at) = at
+    {
+        // A button's own press is the button's: two points of slack around each, so the edge of a
+        // button is still the button's.
+        let taken = buttons.iter().chain(footer.iter()).any(|rect| rect.expand(2.0).contains(at));
+        if rail.contains(at) && !taken {
+            GRABBED.with(|kept| kept.set(Some(at)));
+            GRABS.with(|count| count.set(count.get() + 1));
+        }
     }
     let Some(from) = GRABBED.with(std::cell::Cell::get) else { return None };
     if down {
