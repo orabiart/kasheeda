@@ -81,7 +81,7 @@ pub fn drop_edge(screen: Rect, at: egui::Pos2) -> craft::behavior::dock::DockEdg
 /// pointer is on, drawn over the window rather than in the rail, which is moving.
 pub fn drop_line(ui: &Ui, at: egui::Pos2) {
     let ctx = ui.ctx();
-    let screen = ctx.screen_rect();
+    let screen = ctx.content_rect();
     let edge = drop_edge(screen, at);
     let env = craft::ui::runtime::env::Env::of(ui);
     let cx = craft::ui::style::StyleCx::of_env(ctx, &env);

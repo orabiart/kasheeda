@@ -592,7 +592,7 @@ fn rail_dropped(app: &mut VectorcraftApp, ui: &Ui, grip: &egui::Response, panel:
     if (to - from).length() < 4.0 {
         return;
     }
-    let edge = crate::kasheeda_rail::drop_edge(ctx.screen_rect(), to);
+    let edge = crate::kasheeda_rail::drop_edge(ctx.content_rect(), to);
     let side = if edge == DockEdge::Start { "Start" } else { "End" };
     // The rail is the whole of its column, so the column moves with it.
     let params = json!({ "panel": panel, "side": side, "column": true });
