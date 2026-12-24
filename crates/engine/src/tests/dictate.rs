@@ -27,7 +27,7 @@ impl Backend for Stub {
     fn has_key(&self) -> bool {
         true
     }
-    fn transcribe(&self, wav: &[u8]) -> Result<String, String> {
+    fn transcribe(&self, wav: &[u8]) -> std::result::Result<String, String> {
         assert!(wav.starts_with(b"RIFF"), "the request carries a WAV");
         self.calls.fetch_add(1, Ordering::SeqCst);
         Ok(self.text.clone())
@@ -90,11 +90,11 @@ struct FakeMic {
 }
 
 impl Recorder for FakeMic {
-    fn start(&self) -> Result<(), String> {
+    fn start(&self) -> std::result::Result<(), String> {
         self.running.store(1, Ordering::SeqCst);
         Ok(())
     }
-    fn stop(&self) -> Result<Vec<u8>, String> {
+    fn stop(&self) -> std::result::Result<Vec<u8>, String> {
         if self.running.swap(0, Ordering::SeqCst) == 0 {
             return Err("nothing is being recorded".into());
         }
@@ -134,7 +134,7 @@ fn without_a_key_the_microphone_is_not_opened() {
         fn has_key(&self) -> bool {
             false
         }
-        fn transcribe(&self, _wav: &[u8]) -> Result<String, String> {
+        fn transcribe(&self, _wav: &[u8]) -> std::result::Result<String, String> {
             Err(dictate::no_key())
         }
     }
