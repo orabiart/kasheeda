@@ -464,6 +464,9 @@ fn grid<T: Value + MemoProps + PlainData>(props: &mut GridProps<'_, T>, ui: &mut
     };
     let (mut edit_toolbar, mut shown_at) = (None, Vec::with_capacity(visible.len()));
     let sent = &mut props.sent;
+    // KASHEEDA: the comp's rail is a card the tools stand on, inset from the column's edge. Painted
+    // here, under the buttons and over the container's chrome surface, which would cover it.
+    super::kasheeda::paint_rail_card(ui, ui.max_rect());
     // The grid of buttons sits at the centre of the rail's width.
     Row::new().fill_width().align(RowAlign::Center).show(ui, |ui, _| {
         // The centred row may run its body more than once in a pass (a measuring run first); the last run's buttons

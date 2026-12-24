@@ -356,21 +356,8 @@ pub(crate) fn rail_view(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at:
     let panel = owner.panel();
     // The model leaves the app for the pass, which lends the app to the footer.
     let mut model = app.dock_rt.rail_models.remove(&panel).unwrap_or_default();
-    // KASHEEDA: the rail stands as a card off the window's edge, as the comp shows it: a rounded
-    // surface inset from the column, so the tools read as a strip standing on its own rather than a
-    // band painted along the edge. It is painted where the rail drew last pass, before this pass's
-    // buttons, which is the only place a background can go under them.
-    if let GroupAt::Show(rect) = at {
-        // The group's own rect, which the dock passes: neither `max_rect` nor `clip_rect` of this
-        // Ui is the rail's body (both are the strip left under its content).
-        let card = rect.shrink(4.0);
-        let env = craft::ui::runtime::env::Env::of(ui);
-        let cx = craft::ui::style::StyleCx::of_env(ui.ctx(), &env);
-        let raised = cx.color(env.tokens.color.surface.raised).egui();
-        let fill = egui::Color32::from_rgb(raised.r(), raised.g(), raised.b());
-        let edge = cx.color(env.tokens.color.line.border).egui();
-        ui.painter().rect(card, egui::CornerRadius::same(10), fill, egui::Stroke::new(1.0, edge), egui::StrokeKind::Inside);
-    }
+    // KASHEEDA: the card the tools stand on is the rail's own drawing (the comp's, in the framework's
+    // `rails::kasheeda`), because anything painted here is covered by the rail's chrome surface.
     let height = show_rail(app, ui, owner, at, &mut model);
     app.dock_rt.rail_models.insert(panel, model);
     height
