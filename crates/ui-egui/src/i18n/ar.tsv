@@ -10387,5 +10387,9 @@ swatch	[Registration]	[تسجيل]
 @msg	the import was stopped	توقّف الاستيراد
 @msg	{path} is not a WAV	{path} ليس ملف WAV
 	Search All	بحث في الكل
-@plural	{n} Layer|{n} Layers	لا طبقات|طبقة واحدة|طبقتان|{n} طبقات|{n} طبقة|{n} طبقة
+@plural	{n} Layer|{n} Layers	{n} طبقة|{n} طبقة|{n} طبقتان|{n} طبقات|{n} طبقة|{n} طبقة
 	This file isn't PDF-compatible. Reading it means interpreting its PostScript, which can take a long time and may not succeed.	هذا الملف غير متوافق مع PDF: قراءته تعني تفسير PostScript، وهذا قد يستغرق وقتًا طويلًا وقد لا ينجح.
+@id	transform.xGlyph	س
+@id	transform.yGlyph	ص
+@id	transform.wGlyph	ع
+@id	transform.hGlyph	ط

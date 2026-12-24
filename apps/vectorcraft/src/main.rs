@@ -910,6 +910,11 @@ fn main() -> std::process::ExitCode {
                 // would install this program's own updater over the nightly build.
                 app.set_startup_update_check(!nightly);
                 load_prefs(&mut app, &settings);
+                // KASHEEDA: the interface's language, resolved before the startup document. A new
+                // document's name and its first layer's name are the language's own ("بدون عنوان-١",
+                // "طبقة 1"), and until the first frame the session reads the preference as "auto",
+                // which the engine takes for English.
+                app.session.ui_language = Some(vectorcraft_ui_egui::i18n::LangExt::code(app.ui_language()).to_string());
                 // KASHEEDA: the picture of the floating cards is taken from this program running, so
                 // CI starts it on a page with a selected word (KASHEEDA_CARDS_DEMO=1).
                 if std::env::var_os("KASHEEDA_CARDS_DEMO").is_some() {

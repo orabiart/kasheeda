@@ -450,7 +450,7 @@ impl<'de, const IMAGES: bool, const PREVIEW: bool, const PDF: bool> Deserialize<
             type Value = Stamp<IMAGES, PREVIEW, PDF>;
 
             fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result {
-                f.write_str("a VectorCraft file's JSON object")
+                f.write_str("a Kasheeda file's JSON object")
             }
 
             fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Stamp<IMAGES, PREVIEW, PDF>, A::Error> {
