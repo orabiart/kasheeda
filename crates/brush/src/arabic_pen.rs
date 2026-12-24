@@ -75,9 +75,37 @@ impl ArabicPen {
         s
     }
 
-    fn nib(&self, f: f64, weight: f64) -> Nib {
-        Nib::new(self.angle_at(f), self.roundness.clamp(0.01, 1.0), self.size.max(0.05) * weight * self.width_scale(f))
+    /// The nib at fraction `f` of a stroke whose hand turned it at `turns`: the angle through the
+    /// turns, the width from the pen's own size and tapers. No turns is the plain two-angle pen.
+    fn nib_turned(&self, turns: &[NibTurn], f: f64, weight: f64) -> Nib {
+        let angle = if turns.is_empty() { self.angle_at(f) } else { angle_with_turns(self, turns, f) };
+        Nib::new(angle, self.roundness.clamp(0.01, 1.0), self.size.max(0.05) * weight * self.width_scale(f))
     }
+}
+
+/// A place where the calligrapher turned the pen while writing: `t`, where it sits on the stroke
+/// (0 at the start, 1 at the end), and the nib's angle there in degrees.
+pub type NibTurn = (f64, f64);
+
+/// The nib angle at fraction `f` of a stroke whose hand turned the pen at `turns`: `angle_start` at
+/// 0, each turn's angle where it sits, `angle_end` at 1, each span eased with the same ramp as the
+/// two-angle pen. No turns is the plain start-to-end stroke, so a pen that was never turned draws
+/// what it always drew.
+pub fn angle_with_turns(pen: &ArabicPen, turns: &[NibTurn], f: f64) -> f64 {
+    let f = f.clamp(0.0, 1.0);
+    let mut prev = (0.0, pen.angle_start);
+    for &(t, angle) in turns {
+        let t = t.clamp(0.0, 1.0);
+        if f <= t {
+            let span = t - prev.0;
+            let local = if span > 1e-12 { (f - prev.0) / span } else { 1.0 };
+            return prev.1 + (angle - prev.1) * smooth(local);
+        }
+        prev = (t, angle);
+    }
+    let span = 1.0 - prev.0;
+    let local = if span > 1e-12 { (f - prev.0) / span } else { 1.0 };
+    prev.1 + (pen.angle_end - prev.1) * smooth(local)
 }
 
 /// A named starting pen for a script style. The numbers are starting values to tune by eye, not
@@ -134,8 +162,15 @@ pub fn arabic_pen(pen: &ArabicPen, bp: &BezPath, weight: f64, stroke: &StrokeLay
 /// [`arabic_pen`]'s contours, each with where its vertices came from: the pen parameter `f` and the
 /// edge of the nib. Identity for the outline is built on these tags.
 pub fn arabic_pen_tagged(pen: &ArabicPen, bp: &BezPath, weight: f64, stroke: &StrokeLayer) -> Vec<TaggedContour> {
+    arabic_pen_tagged_turned(pen, &[], bp, weight, stroke)
+}
+
+/// [`arabic_pen_tagged`] for a hand that turned the pen while writing: the nib's angle runs through
+/// `turns` (see [`angle_with_turns`]), its width and tapers as the pen's own. No turns draws the
+/// same stroke as [`arabic_pen_tagged`].
+pub fn arabic_pen_tagged_turned(pen: &ArabicPen, turns: &[NibTurn], bp: &BezPath, weight: f64, stroke: &StrokeLayer) -> Vec<TaggedContour> {
     let size = pen.size.max(0.05) * weight;
-    let nib = |f: f64| pen.nib(f, weight);
+    let nib = |f: f64| pen.nib_turned(turns, f, weight);
     tracks(bp, tolerance(size)).iter().flat_map(|t| sweep_tagged(t, &nib, Some((t.len() / 1024.0).max(0.25)))).collect()
 }
 
@@ -155,6 +190,27 @@ mod tests {
         bp.move_to((0.0, 0.0));
         bp.line_to((len, 0.0));
         bp
+    }
+
+    #[test]
+    fn a_turn_sets_the_angle_where_the_hand_turned_the_pen() {
+        let p = ArabicPen { angle_start: 70.0, angle_end: 30.0, ..Default::default() };
+        // No turns is exactly the two-angle pen, which is what every pen drew before turns existed.
+        for f in [0.0, 0.25, 0.5, 0.75, 1.0] {
+            assert!((angle_with_turns(&p, &[], f) - p.angle_at(f)).abs() < 1e-12, "no turns at {f}");
+        }
+        // A turn at the middle to 10 degrees: the ends stay the pen's own, the middle is the hand's.
+        let turns = [(0.5, 10.0)];
+        assert!((angle_with_turns(&p, &turns, 0.0) - 70.0).abs() < 1e-9);
+        assert!((angle_with_turns(&p, &turns, 0.5) - 10.0).abs() < 1e-9);
+        assert!((angle_with_turns(&p, &turns, 1.0) - 30.0).abs() < 1e-9);
+        // Between them it eases from one to the next, never jumping.
+        let (a, b) = (angle_with_turns(&p, &turns, 0.4), angle_with_turns(&p, &turns, 0.6));
+        assert!(a > 10.0 && a < 70.0 && b > 10.0 && b < 30.0, "{a} {b}");
+        // Two turns are followed in order.
+        let two = [(0.25, 90.0), (0.75, 0.0)];
+        assert!((angle_with_turns(&p, &two, 0.25) - 90.0).abs() < 1e-9);
+        assert!((angle_with_turns(&p, &two, 0.75) - 0.0).abs() < 1e-9);
     }
 
     #[test]

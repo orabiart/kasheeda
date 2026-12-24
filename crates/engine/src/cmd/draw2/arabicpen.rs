@@ -3,7 +3,7 @@
 //! its length and wide across it), it turns as the stroke goes on, and it thins at the terminals,
 //! so the stroke reads as calligraphy rather than as a uniform ribbon.
 
-use vectorcraft_brush::{ArabicPen, TaggedContour, arabic_pen_presets, arabic_pen_tagged};
+use vectorcraft_brush::{ArabicPen, NibTurn, TaggedContour, arabic_pen_presets, arabic_pen_tagged_turned};
 use vectorcraft_doc::StrokeLayer;
 use vectorcraft_geom::{PathData, SubPath};
 
@@ -38,6 +38,7 @@ fn pen_param(p: &Value, c: &str) -> Result<ArabicPen> {
         }
         Ok(())
     };
+    angle("nibAngle", &mut pen.angle_start)?;
     angle("angleStart", &mut pen.angle_start)?;
     angle("angleEnd", &mut pen.angle_end)?;
     let mut within = |key: &str, lo: f64, hi: f64, into: &mut f64| -> Result<()> {
@@ -58,6 +59,36 @@ fn pen_param(p: &Value, c: &str) -> Result<ArabicPen> {
     Ok(pen)
 }
 
+/// The turns `nibTurns` names: `[[t, angle], …]`, `t` from 0 (the stroke's start) to 1 (its end) and
+/// rising, at most [`MAX_NIB_TURNS`] of them, so a hand's turn is a place on the stroke and not a
+/// curve to fit. A turn outside that, or out of order, is an error rather than a clamp, as every
+/// other value here is.
+fn turns_param(p: &Value, c: &str) -> Result<Vec<NibTurn>> {
+    const MAX_NIB_TURNS: usize = 32;
+    let Some(v) = p.get("nibTurns").filter(|v| !v.is_null()) else { return Ok(Vec::new()) };
+    let list = v.as_array().ok_or_else(|| bad(c, "`nibTurns` must be an array of [t, angle]"))?;
+    if list.len() > MAX_NIB_TURNS {
+        return Err(bad(c, format!("`nibTurns` takes at most {MAX_NIB_TURNS} turns")));
+    }
+    let mut out: Vec<NibTurn> = Vec::with_capacity(list.len());
+    for item in list {
+        let pair = item.as_array().filter(|a| a.len() == 2).ok_or_else(|| bad(c, "each nib turn is [t, angle]"))?;
+        let t = pair[0].as_f64().ok_or_else(|| bad(c, "each nib turn's `t` must be a number"))?;
+        let angle = pair[1].as_f64().ok_or_else(|| bad(c, "each nib turn's angle must be a number"))?;
+        if !(0.0..=1.0).contains(&t) {
+            return Err(bad(c, format!("a nib turn's `t` must be from 0 to 1, not {t}")));
+        }
+        if !angle.is_finite() {
+            return Err(bad(c, "a nib turn's angle must be a finite angle in degrees"));
+        }
+        if out.last().is_some_and(|&(prev, _)| t < prev) {
+            return Err(bad(c, "`nibTurns` must rise along the stroke"));
+        }
+        out.push((t, angle));
+    }
+    Ok(out)
+}
+
 /// `path.arabicPen`: the stroke `points` draws, fitted at `fidelity`, swept with the reed pen and
 /// added as one filled path in the current fill.
 pub(crate) fn arabic_pen(s: &mut Session, p: &Value) -> Result<Value> {
@@ -74,6 +105,7 @@ pub(crate) fn arabic_pen(s: &mut Session, p: &Value) -> Result<Value> {
     }
     let closed = switch_or(p, "closed", false, C)?;
     let pen = pen_param(p, C)?;
+    let turns = turns_param(p, C)?;
     let fit = switch_or(p, "fit", true, C)?;
     // The stroke the pen sweeps: the fitted spline, or the points joined by straight segments.
     let subpath = if fit {
@@ -88,7 +120,7 @@ pub(crate) fn arabic_pen(s: &mut Session, p: &Value) -> Result<Value> {
     // would otherwise draw white on the white page.
     let ink = stroke_paint(s);
     let stroke = StrokeLayer::new(ink.clone(), 1.0);
-    let subs: Vec<SubPath> = arabic_pen_tagged(&pen, &bp, 1.0, &stroke).into_iter().map(TaggedContour::into_subpath).collect();
+    let subs: Vec<SubPath> = arabic_pen_tagged_turned(&pen, &turns, &bp, 1.0, &stroke).into_iter().map(TaggedContour::into_subpath).collect();
     if subs.is_empty() {
         return Err(bad(C, "the stroke is too short for the pen to draw"));
     }
