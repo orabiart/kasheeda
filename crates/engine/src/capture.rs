@@ -91,7 +91,7 @@ mod mic {
     use std::sync::{Arc, Mutex};
 
     use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
-    use cpal::{FromSample, SampleFormat, SizedSample};
+    use cpal::{FromSample, Sample, SampleFormat, SizedSample};
 
     use super::{Recorder, mono_16k};
 
