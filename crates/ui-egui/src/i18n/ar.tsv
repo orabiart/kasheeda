@@ -10419,3 +10419,5 @@ swatch	[Registration]	[تسجيل]
 @msg	this microphone records in a format dictation can't read ({other})	هذا الميكروفون يسجّل بصيغة لا يستطيع الإملاء قراءتها ({other})
 @msg	{path} is not a WAV	{path} ليس ملف WAV
 @msg	couldn't reach the transcription service: {e}	تعذّر الوصول إلى خدمة تحويل الكلام إلى نص: {e}
+	Search All	بحث في الكل
+@plural	{n} Layer|{n} Layers	لا طبقات|طبقة واحدة|طبقتان|{n} طبقات|{n} طبقة|{n} طبقة

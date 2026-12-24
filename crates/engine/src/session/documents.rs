@@ -344,6 +344,18 @@ impl Session {
         self.untitled_name(self.untitled_counter)
     }
 
+    /// A new document's first layer, named in the interface's language as the untitled name is:
+    /// `Layer 1`, or in Arabic `طبقة 1`. The name is the document's own, so it travels into the
+    /// file the document is saved to.
+    pub fn default_layer_name(&self) -> String {
+        let lang = self.ui_language.as_deref().unwrap_or(&self.prefs.interface_language);
+        if lang.to_ascii_lowercase().starts_with("ar") {
+            "طبقة 1".to_owned()
+        } else {
+            "Layer 1".to_owned()
+        }
+    }
+
     /// An untitled document's name in the interface's language: `Untitled-1`, or in Arabic
     /// `بدون عنوان-١`, the number in the digits that language writes.
     fn untitled_name(&self, n: u32) -> String {

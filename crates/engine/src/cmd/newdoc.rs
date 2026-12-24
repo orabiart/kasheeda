@@ -910,6 +910,14 @@ pub(crate) fn file_new(s: &mut Session, p: &Value) -> Result<Value> {
         Some(t) => t.to_string(),
         None => s.next_untitled(),
     };
+    // A fresh first layer takes the interface's language, as the untitled name does: «طبقة 1» in
+    // Arabic. A profile's own layer keeps the name the profile gave it.
+    if let Some(first) = d.layers.first_mut() {
+        let layer = Arc::make_mut(first);
+        if layer.name.as_deref() == Some("Layer 1") {
+            layer.name = Some(s.default_layer_name());
+        }
+    }
     d.metadata.created = clock_date(s, "created", date_param(p, "created", C)?);
     let i = s.add_document(d, None);
     // The profile's links keep their relative paths, which name places from the profile's file, as
