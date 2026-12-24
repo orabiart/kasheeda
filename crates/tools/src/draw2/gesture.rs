@@ -2176,6 +2176,7 @@ impl Tool for GestureTool {
             return if self.id == "paintbrush" { Cursor::PaintbrushClose } else { Cursor::PencilClose };
         }
         match self.id {
+            "arabicPen" => Cursor::ArabicPen,
             "paintbrush" => Cursor::Paintbrush,
             "blobBrush" => Cursor::BlobBrush,
             "eraser" => Cursor::Eraser,

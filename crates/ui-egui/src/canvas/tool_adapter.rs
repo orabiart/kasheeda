@@ -597,6 +597,18 @@ impl CanvasTool for SessionTool<'_> {
             let size = brush_size_pt(&app, shown);
             return crate::cursors::brush_cursor(size / 2.0, space.view.zoom as f32);
         }
+        // KASHEEDA: the Arabic pen's nib, at the angle, width and roundness Tool Options gives it, so
+        // the cut is seen under the pointer before the stroke lands.
+        if shown == vectorcraft_tools::Cursor::ArabicPen {
+            let opts = app.session.tool_options();
+            let num = |key: &str, fallback: f64| opts.get(key).and_then(|v| v.as_f64()).unwrap_or(fallback);
+            return crate::cursors::nib_cursor(
+                num("angleStart", 60.0),
+                num("size", 12.0),
+                num("roundness", 0.15),
+                space.view.zoom as f32,
+            );
+        }
         tool_cursor(shown)
     }
 

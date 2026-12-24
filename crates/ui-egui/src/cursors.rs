@@ -86,6 +86,26 @@ pub fn brush_cursor(radius: f32, zoom: f32) -> cb::Cursor {
     PaintedCursor::circle(r).marked(true, None).into()
 }
 
+/// KASHEEDA: the Arabic pen's nib under the pointer — a flat nib, its long axis along the pen's
+/// angle at `width` points and `roundness` across it, so the hand sees the cut it is about to lay
+/// down. A nib too small to see keeps a half-point width, so it is never invisible.
+pub fn nib_cursor(angle_deg: f64, width: f64, roundness: f64, zoom: f32) -> cb::Cursor {
+    let half_w = (width * f64::from(zoom) / 2.0).max(0.75) as f32;
+    let half_t = (width * roundness.clamp(0.01, 1.0) * f64::from(zoom) / 2.0).max(0.5) as f32;
+    let a = angle_deg.to_radians() as f32;
+    let (sin, cos) = a.sin_cos();
+    // The page's y runs down while the pen's angle runs counter-clockwise: the long axis points
+    // along (cos, -sin) on screen and the short one across it.
+    let ring: Vec<Pos2> = (0..24)
+        .map(|i| {
+            let t = i as f32 / 24.0 * std::f32::consts::TAU;
+            let (u, v) = (half_w * t.cos(), half_t * t.sin());
+            Pos2::new(u * cos + v * sin, -u * sin + v * cos)
+        })
+        .collect();
+    PaintedCursor::outline(vec![ring]).marked(true, None).into()
+}
+
 /// The cursor service's cursor for the tools' cursor `c`. A cursor not drawn yet shows the one it
 /// borrows ([`Cursor::stand_in`]).
 pub fn tool_cursor(c: Cursor) -> cb::Cursor {
@@ -111,6 +131,9 @@ pub fn tool_cursor(c: Cursor) -> cb::Cursor {
         Cursor::RotateToward(octant) => turn_toward(octant),
         Cursor::CornerRadius => badged(CursorBadge::Corner),
         Cursor::Pen => tool("cursor-pen-new", TIP, None),
+        // The canvas draws the Arabic pen's nib itself, at the pen's angle (see `nib_cursor`); a
+        // caller that asks the service directly gets the pen.
+        Cursor::ArabicPen => tool("cursor-pen-new", TIP, None),
         Cursor::PenDrawing => tool("pen-tool", TIP, None),
         Cursor::PenAdd => tool("pen-tool", TIP, Some(CursorBadge::Add)),
         Cursor::PenDelete => tool("pen-tool", TIP, Some(CursorBadge::Subtract)),
