@@ -509,7 +509,13 @@ fn show_rail(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, m
         GroupAt::Measure(width) => return rail.measure_rail(ui, width, footer).y,
         GroupAt::Show(rect) => rect,
     };
+    // KASHEEDA: the comp's rail has no grip bar, so the rail moves by a press on its own empty space.
+    // Registered before the grid, which is drawn after this and so keeps the press wherever a button is.
+    let grip = tools_panel.then(|| rail_grip(ui, rect));
     let mut out = rail.show_rail(ui, footer);
+    if let Some(grip) = &grip {
+        rail_dropped(app, ui, grip, &owner.panel());
+    }
     if tools_panel {
         // The native footer opener follows the same drawer, focus and customization path.
         out.edit_toolbar = tools_edit;
@@ -554,6 +560,43 @@ fn show_rail(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, m
         crate::edit_toolbar::drawer(app, ui, &out, opens);
     }
     rect.height()
+}
+
+/// The Tools rail's own move grip: a drag over the whole rail, under the buttons, so a press on the
+/// rail's empty space holds the rail and a press on a button is the button's.
+fn rail_grip(ui: &mut Ui, rect: egui::Rect) -> egui::Response {
+    crate::kasheeda_rail::set_rail_rect(rect);
+    let grip = ui.interact(rect, ui.id().with("kasheeda-rail-move"), egui::Sense::drag());
+    if grip.dragged()
+        && let Some(at) = ui.ctx().pointer_interact_pos()
+    {
+        ui.ctx().set_cursor_icon(egui::CursorIcon::Grabbing);
+        crate::kasheeda_rail::drop_line(ui, at);
+    }
+    grip
+}
+
+/// Docks the rail where it was dropped: the window edge the pointer was on, as one column there, so
+/// the canvas keeps the room between them. A press that does not move is a click on the rail's
+/// background and changes nothing.
+fn rail_dropped(app: &mut VectorcraftApp, ui: &Ui, grip: &egui::Response, panel: &str) {
+    let ctx = ui.ctx().clone();
+    if grip.drag_started() {
+        ctx.data_mut(|data| data.insert_temp(grip.id, ctx.pointer_interact_pos()));
+    }
+    if !grip.drag_stopped() {
+        return;
+    }
+    let from = ctx.data_mut(|data| data.remove_temp::<Option<Pos2>>(grip.id)).flatten();
+    let (Some(from), Some(to)) = (from, ctx.pointer_interact_pos()) else { return };
+    if (to - from).length() < 4.0 {
+        return;
+    }
+    let edge = crate::kasheeda_rail::drop_edge(ctx.screen_rect(), to);
+    let side = if edge == DockEdge::Start { "Start" } else { "End" };
+    // The rail is the whole of its column, so the column moves with it.
+    let params = json!({ "panel": panel, "side": side, "column": true });
+    app.run("window.panel.dock", params).ok();
 }
 
 /// Open a tool's options (`tool.options`, a double-click on its button): the Gradient tool's are

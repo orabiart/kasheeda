@@ -50,3 +50,44 @@ fn dashed_edge(ui: &Ui, rect: Rect, radius: f32, color: Color32) {
     }
     ui.painter().extend(egui::Shape::dashed_line_with_offset(&points, Stroke::new(1.0, color), &[DASH], &[GAP], 0.0));
 }
+
+/// The rect the Tools rail was last drawn in.
+///
+/// The comp's rail has no grip bar, so the rail moves by a press on its own empty space: the press
+/// goes to a button where there is one, and to the rail otherwise. The rect is kept here so a drag
+/// can be tested by pressing on it, and so the line that says where it will dock is drawn at the
+/// edge the pointer is on.
+thread_local! {
+    static RAIL_RECT: std::cell::Cell<Option<Rect>> = const { std::cell::Cell::new(None) };
+}
+
+/// Keeps `rect`, the rect the Tools rail was drawn in this pass.
+pub fn set_rail_rect(rect: Rect) {
+    RAIL_RECT.with(|kept| kept.set(Some(rect)));
+}
+
+/// The rect the Tools rail was drawn in last, when it was.
+pub fn rail_rect() -> Option<Rect> {
+    RAIL_RECT.with(std::cell::Cell::get)
+}
+
+/// The edge the rail docks on when it is dropped with the pointer at `at`: the window's start edge
+/// for a pointer on the first half of it, and its end edge otherwise.
+pub fn drop_edge(screen: Rect, at: egui::Pos2) -> craft::behavior::dock::DockEdge {
+    if at.x < screen.center().x { craft::behavior::dock::DockEdge::Start } else { craft::behavior::dock::DockEdge::End }
+}
+
+/// The line the rail will dock on, while it is held: a bar in the accent at the window edge the
+/// pointer is on, drawn over the window rather than in the rail, which is moving.
+pub fn drop_line(ui: &Ui, at: egui::Pos2) {
+    let ctx = ui.ctx();
+    let screen = ctx.screen_rect();
+    let edge = drop_edge(screen, at);
+    let env = craft::ui::runtime::env::Env::of(ui);
+    let cx = craft::ui::style::StyleCx::of_env(ctx, &env);
+    let accent = cx.color(env.tokens.color.accent.solid).egui();
+    let x = if edge == craft::behavior::dock::DockEdge::Start { screen.left() + 1.5 } else { screen.right() - 1.5 };
+    let bar = Rect::from_min_max(egui::pos2(x - 1.5, screen.top()), egui::pos2(x + 1.5, screen.bottom()));
+    ctx.layer_painter(egui::LayerId::new(egui::Order::Foreground, egui::Id::new("kasheeda-rail-drop")))
+        .rect_filled(bar, CornerRadius::ZERO, accent);
+}

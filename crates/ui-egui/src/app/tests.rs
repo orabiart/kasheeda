@@ -1325,3 +1325,51 @@ fn interaction_frame_times() {
     split("unchanged", draw_canvas, draw_panels, 60.0);
     split("a drag", drag_canvas, drag_panels, 63.0);
 }
+
+/// The rail docked on the window's end edge, in a picture: the comp's rail stands on the left, and
+/// Mohammed's call of 24 December 2026 makes it stop on either edge, so this is what the right one
+/// looks like. Saved to `KASHEEDA_SHOT_DIR` as `rail_docked_right.png`.
+#[test]
+fn the_tool_rail_docked_on_the_right_edge_shot() {
+    use egui_kittest::TestRenderer;
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    let mut frame = |app: &Rc<RefCell<VectorcraftApp>>, fixture: &mut Fixture| {
+        crate::testing::fixture_input(&mut app.borrow_mut(), fixture);
+        fixture.frame(Vec::new());
+    };
+    for _ in 0..4 {
+        frame(&app, &mut fixture);
+    }
+    let columns = |app: &Rc<RefCell<VectorcraftApp>>, fixture: &mut Fixture| {
+        crate::panel_docking::inspect(&app.borrow(), fixture.ctx())["columns"].clone()
+    };
+    println!("the dock's columns, the rail at its start: {}", columns(&app, &mut fixture));
+    app.borrow_mut().run("window.panel.dock", json!({"panel": "tools", "side": "End", "column": true})).expect("the rail docks at the end edge");
+    for _ in 0..4 {
+        frame(&app, &mut fixture);
+    }
+    let after = columns(&app, &mut fixture);
+    println!("the dock's columns, the rail at its end: {after}");
+    let rail = crate::kasheeda_rail::rail_rect().expect("the rail was drawn");
+    println!("the rail's rect after the move: {rail:?} (the window is 1440 wide)");
+    assert!(rail.left() > 720.0, "the rail is drawn on the right half of the window: {rail:?}");
+    let mut paint = fixture.take_paint().expect("paint");
+    if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+        let _render = crate::testing::render_lock();
+        let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/rail_docked_right.png")).expect("save");
+        println!("saved the rail on the right edge {}x{}", img.width(), img.height());
+    } else {
+        paint.textures_delta.clear();
+    }
+}
