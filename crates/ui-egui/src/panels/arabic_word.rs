@@ -106,7 +106,7 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
     } else {
         let recording = crate::dictation::recording();
         let label = if recording { tl!("Stop and Type") } else { tl!("Dictate") };
-        if Button::new(label).show(ui).clicked() {
+        if Button::new(label).variant(Variant::SECONDARY).show(ui).clicked() {
             match crate::dictation::toggle(app) {
                 Ok(Some(text)) => form.text = text,
                 Ok(None) => app.status(tl!("Listening…").to_owned()),
