@@ -360,10 +360,10 @@ pub(crate) fn rail_view(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at:
     // surface inset from the column, so the tools read as a strip standing on its own rather than a
     // band painted along the edge. It is painted where the rail drew last pass, before this pass's
     // buttons, which is the only place a background can go under them.
-    if let GroupAt::Show(_) = at {
-        // The clip rect is the whole body the dock gave the rail, which `max_rect` is not: that one
-        // is the strip left after the footer.
-        let card = ui.clip_rect().shrink(4.0);
+    if let GroupAt::Show(rect) = at {
+        // The group's own rect, which the dock passes: neither `max_rect` nor `clip_rect` of this
+        // Ui is the rail's body (both are the strip left under its content).
+        let card = rect.shrink(4.0);
         let env = craft::ui::runtime::env::Env::of(ui);
         let cx = craft::ui::style::StyleCx::of_env(ui.ctx(), &env);
         let raised = cx.color(env.tokens.color.surface.raised).egui();
