@@ -106,6 +106,9 @@ pub struct NodeExtras {
     /// Outline Stroke and Expand so the outline can go back to a stroke
     /// ([`crate::OutlinedStroke`]).
     pub outlined_stroke: Option<Box<OutlinedStroke>>,
+    /// An Arabic reed pen stroke: the spine and the pen it was swept with, kept so the stroke can
+    /// be drawn again from a changed nib angle (`path.arabicPen.turn`).
+    pub arabic_pen: Option<Box<crate::arabic_pen::ArabicPenStroke>>,
 }
 
 /// No extras: what [`Node::extras`] gives for a node without any.
@@ -142,6 +145,7 @@ pub(super) static NO_EXTRAS: NodeExtras = NodeExtras {
     image_quad: None,
     generated: None,
     outlined_stroke: None,
+    arabic_pen: None,
 };
 
 /// A node's [`NodeExtras`], if it has any ([`Node::extras`]). Extras that are all unset equal

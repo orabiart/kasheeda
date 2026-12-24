@@ -65,6 +65,7 @@ impl Serialize for Node {
             is_default(&e.clip_pieces),
             e.image_quad.is_none(),
             e.outlined_stroke.is_none(),
+            e.arabic_pen.is_none(),
             generated.is_none(),
         ];
         let mut st = s.serialize_struct("Node", skips.iter().filter(|s| !**s).count())?;
@@ -119,6 +120,7 @@ impl Serialize for Node {
         field!("clip_pieces", &e.clip_pieces);
         field!("image_quad", &e.image_quad);
         field!("outlined_stroke", &e.outlined_stroke);
+        field!("arabic_pen", &e.arabic_pen);
         field!("generated", &generated.map(|g| crate::generated::Wire::of(g, self)));
         st.end()
     }
@@ -279,6 +281,8 @@ pub(super) struct NodeWire {
     image_quad: Option<Box<[vectorcraft_geom::Point; 4]>>,
     #[serde(default)]
     outlined_stroke: Option<Box<OutlinedStroke>>,
+    #[serde(default)]
+    arabic_pen: Option<Box<crate::arabic_pen::ArabicPenStroke>>,
     /// Read as it is and checked against the node's kind and art ([`crate::generated`]).
     #[serde(default, deserialize_with = "present_value")]
     generated: Option<serde_json::Value>,
@@ -515,6 +519,7 @@ impl From<NodeWire> for Node {
             clip_pieces: w.clip_pieces,
             image_quad,
             outlined_stroke: w.outlined_stroke,
+            arabic_pen: w.arabic_pen,
             generated: w.generated.and_then(|g| crate::generated::read(g, &mut w.kind)),
         };
         Node {
