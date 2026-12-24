@@ -1426,3 +1426,45 @@ fn the_arabic_word_panel_offers_dictation() {
     }
     crate::dictation::set_has_key(false);
 }
+
+/// What still reads English in an Arabic window: every painted run that holds Latin letters, with
+/// the panel it was painted in, printed for the list Mohammed reviews. Printed, not asserted: the
+/// list is the point, and it shrinks as the terms are approved.
+#[test]
+fn the_arabic_interface_lists_what_still_reads_english() {
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    app.borrow_mut().session.prefs.interface_language = "ar".to_owned();
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    fixture.direction(craft::ui::runtime::env::Direction::Rtl);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    let frames = |fixture: &mut Fixture, n: usize| {
+        for _ in 0..n {
+            crate::testing::arabic_frame(&app, fixture);
+        }
+    };
+    frames(&mut fixture, 4);
+    // The main path: the word panel, and the cards the shell draws over the canvas.
+    for panel in ["arabicWord", "properties", "layers", "libraries"] {
+        app.borrow_mut().run("window.panel", serde_json::json!({ "panel": panel })).ok();
+        frames(&mut fixture, 2);
+    }
+    frames(&mut fixture, 3);
+    let latin = |text: &str| text.chars().any(|c| c.is_ascii_alphabetic());
+    let mut seen: Vec<String> = Vec::new();
+    for text in fixture.texts() {
+        let run = text.text.trim().to_owned();
+        if !run.is_empty() && latin(&run) && !seen.contains(&run) {
+            seen.push(run);
+        }
+    }
+    seen.sort();
+    println!("the Arabic window still paints {} runs with Latin letters:", seen.len());
+    for run in &seen {
+        println!("  english: {run:?}");
+    }
+}
