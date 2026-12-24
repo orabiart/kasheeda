@@ -1822,6 +1822,24 @@ impl Tool for GestureTool {
                 if !self.active {
                     return vec![];
                 }
+                // The Arabic Pen's Ctrl+drag turns the nib where the stroke has reached: the pointer
+                // runs round that point and the nib takes the direction it points, so the hand turns
+                // the pen without lifting it. The stroke takes no point meanwhile.
+                if self.id == "arabicPen" && ev.mods.ctrl {
+                    if let Some(at) = self.points.last().copied() {
+                        let d = p - at;
+                        if d.length() > cx.tol(1.0) {
+                            // The page's y runs down while the pen's angles run counter-clockwise.
+                            let angle = -(d.y.atan2(d.x).to_degrees());
+                            let at = self.points.len() - 1;
+                            match self.nib_turns.iter().rposition(|&(i, _)| i == at) {
+                                Some(i) => self.nib_turns[i].1 = angle,
+                                None => self.nib_turns.push((at, angle)),
+                            }
+                        }
+                    }
+                    return vec![];
+                }
                 if (!self.began && !self.straight && self.id == "pencil" && self.alt_smooth && ev.mods.alt) || self.blob_alt_smooths(ev.mods) {
                     self.smoothing = true;
                 }
