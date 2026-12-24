@@ -7,7 +7,7 @@
 use craft::behavior as cb;
 use craft::behavior::{CountMark, CursorBadge, CursorIcon, CursorPriority, IconId, PaintedCursor, PointerGlyph};
 use craft::ui::primitives::AppIcons;
-use egui::Vec2;
+use egui::{Pos2, Vec2};
 use vectorcraft_tools::Cursor;
 
 /// The set of cursor glyphs the framework's catalog does not have. Every name starts with
