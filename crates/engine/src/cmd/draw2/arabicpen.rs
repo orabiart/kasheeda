@@ -4,7 +4,8 @@
 //! so the stroke reads as calligraphy rather than as a uniform ribbon.
 
 use vectorcraft_brush::{ArabicPen, NibTurn, TaggedContour, arabic_pen_presets, arabic_pen_tagged_turned};
-use vectorcraft_doc::StrokeLayer;
+use vectorcraft_doc::arabic_pen::{ArabicPenStroke, NibPen};
+use vectorcraft_doc::{NodeId, StrokeLayer};
 use vectorcraft_geom::{PathData, SubPath};
 
 use super::common::{path_kind, samples_param, stroke_paint, within_input_bound};
@@ -57,6 +58,21 @@ fn pen_param(p: &Value, c: &str) -> Result<ArabicPen> {
     within("hairline", 0.02, 1.0, &mut pen.hairline)?;
     within("entryFloor", 0.02, 1.0, &mut pen.entry_floor)?;
     Ok(pen)
+}
+
+/// The pen and its turns as the document keeps them with the stroke.
+fn nib_pen(pen: &ArabicPen, turns: &[NibTurn]) -> NibPen {
+    NibPen {
+        size: pen.size,
+        roundness: pen.roundness,
+        angle_start: pen.angle_start,
+        angle_end: pen.angle_end,
+        entry_taper: pen.entry_taper,
+        exit_taper: pen.exit_taper,
+        hairline: pen.hairline,
+        entry_floor: pen.entry_floor,
+        turns: turns.to_vec(),
+    }
 }
 
 /// The turns `nibTurns` names: `[[t, angle], …]`, `t` from 0 (the stroke's start) to 1 (its end) and
@@ -114,7 +130,8 @@ pub(crate) fn arabic_pen(s: &mut Session, p: &Value) -> Result<Value> {
         let anchors = pts.iter().map(|&p| vectorcraft_geom::Anchor::corner(p)).collect::<Vec<_>>();
         SubPath::new(anchors, closed)
     };
-    let bp = PathData::single(subpath).to_bezpath();
+    let spine = PathData::single(subpath);
+    let bp = spine.to_bezpath();
     // A pen writes in ink, not in the fill: the shape is filled with the stroke's paint (black when
     // no stroke is set), as the Pencil and the Paintbrush draw with it. A new document's white fill
     // would otherwise draw white on the white page.
@@ -126,5 +143,15 @@ pub(crate) fn arabic_pen(s: &mut Session, p: &Value) -> Result<Value> {
     }
     let path = PathData::new(subs);
     let look = s.new_art_look(ink, Paint::None, 0.0);
-    insert_look(s, "Arabic Pen", path_kind(path), look, None, true)
+    let made = insert_look(s, "Arabic Pen", path_kind(path), look, None, true)?;
+    // The stroke keeps the spine it was swept along and the pen that swept it, turns included, so
+    // `path.arabicPen.turn` can sweep it again from a changed angle. A stroke drawn before this
+    // record existed has none and stays a plain path.
+    if let Some(id) = made.get("id").and_then(Value::as_u64)
+        && let Ok(mut st) = s.doc_mut()
+        && let Some(node) = std::sync::Arc::make_mut(&mut st.doc).node_mut(NodeId(id))
+    {
+        node.extras_mut().arabic_pen = Some(Box::new(ArabicPenStroke { spine, pen: nib_pen(&pen, &turns) }));
+    }
+    Ok(made)
 }
