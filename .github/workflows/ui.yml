@@ -468,7 +468,9 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p shots
-          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib --no-fail-fast -- arabic --nocapture --test-threads=4 2>&1 | tail -80 | tee shots/fast-arabic.log
+          # The audit test's list is the deliverable: the whole of it also goes to
+          # shots/arabic-english.txt, so the artifact carries it whatever this tail holds.
+          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib --no-fail-fast -- arabic --nocapture --test-threads=4 2>&1 | tail -300 | tee shots/fast-arabic.log
       - name: The kashida
         shell: bash
         run: |

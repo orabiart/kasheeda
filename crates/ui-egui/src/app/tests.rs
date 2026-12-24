@@ -1447,24 +1447,47 @@ fn the_arabic_interface_lists_what_still_reads_english() {
             crate::testing::arabic_frame(&app, fixture);
         }
     };
+    // A run is credited to the first stage that paints it, so the list says where it lives.
+    fn collect(fixture: &Fixture, stage: &str, seen: &mut Vec<String>, out: &mut Vec<(String, String)>) {
+        for text in fixture.texts() {
+            let run = text.text.trim().to_owned();
+            if run.is_empty() || !run.chars().any(|c| c.is_ascii_alphabetic()) || seen.contains(&run) {
+                continue;
+            }
+            seen.push(run.clone());
+            out.push((stage.to_owned(), run));
+        }
+    }
+    let mut seen: Vec<String> = Vec::new();
+    let mut out: Vec<(String, String)> = Vec::new();
     frames(&mut fixture, 4);
+    collect(&fixture, "canvas", &mut seen, &mut out);
     // The main path: the word panel, and the cards the shell draws over the canvas.
     for panel in ["arabicWord", "properties", "layers", "libraries"] {
         app.borrow_mut().run("window.panel", serde_json::json!({ "panel": panel })).ok();
         frames(&mut fixture, 2);
+        collect(&fixture, panel, &mut seen, &mut out);
     }
     frames(&mut fixture, 3);
-    let latin = |text: &str| text.chars().any(|c| c.is_ascii_alphabetic());
-    let mut seen: Vec<String> = Vec::new();
-    for text in fixture.texts() {
-        let run = text.text.trim().to_owned();
-        if !run.is_empty() && latin(&run) && !seen.contains(&run) {
-            seen.push(run);
+    collect(&fixture, "canvas", &mut seen, &mut out);
+    // Grouped in the order the stages were shown, each run once, under where it first appeared.
+    let mut stages: Vec<(String, Vec<String>)> = Vec::new();
+    for (stage, run) in &out {
+        match stages.iter_mut().find(|(name, _)| name.as_str() == stage) {
+            Some((_, runs)) => runs.push(run.clone()),
+            None => stages.push((stage.clone(), vec![run.clone()])),
         }
     }
-    seen.sort();
-    println!("the Arabic window still paints {} runs with Latin letters:", seen.len());
-    for run in &seen {
-        println!("  english: {run:?}");
+    let mut report = format!("the Arabic window still paints {} runs with Latin letters:\n", out.len());
+    for (stage, runs) in &stages {
+        report.push_str(&format!("  panel {stage}: {} runs\n", runs.len()));
+        for run in runs {
+            report.push_str(&format!("  english[{stage}]: {run:?}\n"));
+        }
+    }
+    print!("{report}");
+    // The whole list in the artifact: the step's own tail is a page, and the list is the deliverable.
+    if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+        let _ = std::fs::write(std::path::Path::new(&dir).join("arabic-english.txt"), &report);
     }
 }
