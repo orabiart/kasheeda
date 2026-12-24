@@ -661,6 +661,29 @@ fn undo_and_redo_name_the_step_as_the_history_panel_does() {
     assert_eq!(shown(&mut app, "edit.redo"), "Redo Feather");
 }
 
+/// The Help menu reads in Arabic, and lists this app only: the suite's community links, the second
+/// GitHub row that opened the same repository, and the Safe Mode entry are gone.
+#[test]
+fn the_help_menu_reads_in_arabic_and_lists_this_app_only() {
+    let ar = crate::i18n::Lang::from_code("ar").expect("ar registered");
+    crate::i18n::set_current(ar);
+    let mut app = app_with_a_rectangle();
+    let shown = |app: &mut VectorcraftApp, id: &'static str| shown_label(app, id);
+    for (id, arabic) in [
+        ("help.commandPalette", "بحث في الأوامر…"),
+        ("help.discover", "مساعدة كشيدة…"),
+        ("help.copyTroubleshootingInfo", "نسخ معلومات استكشاف الأخطاء"),
+        ("help.github", "كشيدة على GitHub"),
+        ("help.about", "عن كشيدة"),
+    ] {
+        assert_eq!(shown(&mut app, id).as_deref(), Some(arabic), "{id} in Arabic");
+    }
+    for gone in ["help.discord", "help.website", "help.appPage", "help.safeMode"] {
+        assert!(shown(&mut app, gone).is_none(), "{gone} is no longer a Help row");
+    }
+    crate::i18n::set_current(crate::i18n::Lang::EN);
+}
+
 /// Type › Optical Margin Alignment runs `type.opticalMarginAlignment`, needs a selection, and
 /// is checked while the selected type has it on. Its check, and Type Orientation's, read the
 /// type inside a selected group too.

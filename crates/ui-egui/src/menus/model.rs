@@ -350,6 +350,7 @@ fn rebuild(app: &mut VectorcraftApp, target: Target) {
         refs,
         overrides: app.shortcut_overrides.clone(),
         generation: generation(&listed, &[], &[]),
+        lang: crate::i18n::current(),
     };
     let rows = match app.menus.rows.take().filter(|rows| rows.accepted && rows.inputs == inputs) {
         Some(rows) => rows,
@@ -381,6 +382,10 @@ struct CatalogInputs {
     refs: Vec<(CommandRef, String, bool)>,
     overrides: std::sync::Arc<craft::keymap::Overrides>,
     generation: u64,
+    /// The interface language the rows' titles were made in: a row's title is its English label
+    /// translated, so the catalog is made again when the language changes (or when the first frame
+    /// settles it, which is after the launch's own rebuild).
+    lang: crate::i18n::Lang,
 }
 
 impl PartialEq for CatalogInputs {
@@ -390,6 +395,7 @@ impl PartialEq for CatalogInputs {
             && (self.platform, self.generation) == (other.platform, other.generation)
             && self.plays == other.plays
             && self.refs == other.refs
+            && self.lang == other.lang
     }
 }
 
