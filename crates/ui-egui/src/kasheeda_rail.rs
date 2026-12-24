@@ -61,6 +61,29 @@ thread_local! {
     static RAIL_RECT: std::cell::Cell<Option<Rect>> = const { std::cell::Cell::new(None) };
 }
 
+/// Where a press on the rail's empty space grabbed it, while the pointer holds it.
+thread_local! {
+    static GRABBED: std::cell::Cell<Option<egui::Pos2>> = const { std::cell::Cell::new(None) };
+    static GRABS: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
+    static DROPS: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
+}
+
+/// Counts the presses the rail took as its own since the last call, so a test can tell a press the
+/// rail never received from one it received and did not act on.
+pub fn take_grabs() -> u32 {
+    GRABS.with(|count| count.replace(0))
+}
+
+/// Counts the drops the rail acted on since the last call.
+pub fn take_drops() -> u32 {
+    DROPS.with(|count| count.replace(0))
+}
+
+/// Whether the rail is being held by the pointer now.
+pub fn grabbed() -> bool {
+    GRABBED.with(std::cell::Cell::get).is_some()
+}
+
 /// Keeps `rect`, the rect the Tools rail was drawn in this pass.
 pub fn set_rail_rect(rect: Rect) {
     RAIL_RECT.with(|kept| kept.set(Some(rect)));
@@ -69,6 +92,32 @@ pub fn set_rail_rect(rect: Rect) {
 /// The rect the Tools rail was drawn in last, when it was.
 pub fn rail_rect() -> Option<Rect> {
     RAIL_RECT.with(std::cell::Cell::get)
+}
+
+/// Takes a press inside `rect` that no button took as the start of holding the rail, and returns
+/// where it was grabbed once the pointer lets go: `(grabbed, dropped)`.
+///
+/// The press is read from egui's pointer rather than taken as a widget's drag, so the rail asks for
+/// nothing a button under the pointer would have to give up: the widget is a hover, and a button
+/// drawn over it keeps every press that is its own.
+pub fn rail_grab(ui: &egui::Ui, hovered: bool) -> Option<(egui::Pos2, egui::Pos2)> {
+    let ctx = ui.ctx();
+    let (pressed, down, at) = ctx.input(|input| (input.pointer.primary_pressed(), input.pointer.primary_down(), input.pointer.latest_pos()));
+    if pressed && hovered && let Some(at) = at {
+        GRABBED.with(|kept| kept.set(Some(at)));
+        GRABS.with(|count| count.set(count.get() + 1));
+    }
+    let Some(from) = GRABBED.with(std::cell::Cell::get) else { return None };
+    if down {
+        if let Some(at) = at {
+            ctx.set_cursor_icon(egui::CursorIcon::Grabbing);
+            drop_line(ui, at);
+        }
+        return None;
+    }
+    GRABBED.with(|kept| kept.set(None));
+    DROPS.with(|count| count.set(count.get() + 1));
+    at.map(|to| (from, to))
 }
 
 /// The edge the rail docks on when it is dropped with the pointer at `at`: the window's start edge

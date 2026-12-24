@@ -1344,12 +1344,16 @@ fn the_tool_rail_moves_by_its_empty_space_and_docks_on_the_edge_it_is_dropped_at
     assert_eq!(h.app.session.tool_id(), tool, "and it selects no tool");
     // A drag to the window's end half docks the rail there.
     h.drag(grip, pos2(SCREEN.center().x + 240.0, grip.y));
+    let (grabs, drops) = (crate::kasheeda_rail::take_grabs(), crate::kasheeda_rail::take_drops());
+    println!("the rail took {grabs} press(es) and dropped {drops} of them");
+    assert_eq!((grabs, drops), (1, 1), "the press on the rail's empty space held it and the release dropped it");
     assert_eq!(edge_of(&h), Some(DockEdge::End), "a drop on the end half docks the rail at the end edge");
     let docked = crate::kasheeda_rail::rail_rect().expect("the rail is drawn on the end edge");
     assert!(docked.left() > SCREEN.center().x, "the rail is drawn on the right half: {docked:?}");
     // And back: a drag to the window's start half returns it.
     let grip = pos2(docked.right() - 2.0, docked.center().y);
     h.drag(grip, pos2(SCREEN.center().x - 240.0, grip.y));
+    println!("back: the rail took {} press(es) and dropped {}", crate::kasheeda_rail::take_grabs(), crate::kasheeda_rail::take_drops());
     assert_eq!(edge_of(&h), Some(DockEdge::Start), "a drop on the start half returns the rail");
     let back = crate::kasheeda_rail::rail_rect().expect("the rail is drawn on the start edge");
     assert!(back.right() < SCREEN.center().x, "the rail is drawn on the left half again: {back:?}");
