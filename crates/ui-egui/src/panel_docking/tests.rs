@@ -1295,6 +1295,12 @@ fn a_group_dragged_out_of_the_icon_column_floats_expanded_and_its_tabs_switch() 
         assert_eq!(window_panels(window).len(), 3, "{icon}: the whole group floats");
         assert!(!window.column.iconic, "{icon}: the window is expanded");
         assert!(in_iconic_column(&layout, "swatches"), "{icon}: the icon column stays collapsed");
+        // Wide enough to draw all three tabs: in a narrower window the last of them goes to the
+        // strip's overflow menu, and the point here is the tabs, not the menu.
+        let rect = floating_window(&layout, icon).expect("the group floats").rect;
+        let grip = pos2(rect.right() - 1.0, rect.center().y);
+        h.drag(grip, grip + vec2(240.0, 0.0));
+        h.frames(1);
         for panel in tabs {
             let drawn: Vec<&str> = h.nodes.iter().filter(|(_, n)| n.role() == egui::accesskit::Role::Tab).filter_map(|(_, n)| n.label()).collect();
             let tab = h.tab(panel).unwrap_or_else(|| panic!("{icon}: the {panel} tab is drawn; the tabs are {drawn:?}"));
