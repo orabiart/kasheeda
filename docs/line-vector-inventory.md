@@ -81,7 +81,7 @@ Checked in this repo, not from memory.
 | 90-odd tools incl. charts, perspective grid, type on path, image trace, blend, live paint, shape builder, envelope, puppet warp | 92 tools in `crates/tools/src/catalog.rs`, the same families incl. the nine chart tools and the symbol family | same |
 | 25 languages incl. Arabic | 29 locales in `crates/ui-egui/src/i18n/` incl. `ar` | same, more |
 | `.lv` document, opens `.ai`/`.svg`/`.json` | `.vectorcraft` (and `.ai`, `.svg`, `.pdf` …); no `.lv` | **missing** |
-| Voice assistant | nothing: no assistant, no speech, no microphone use anywhere in `crates/` | **missing** |
+| Voice assistant | nothing, and none wanted: the dictation slice was built and removed at Mohammed's word (24 December 2026, «غير مهم خالص، ياريت تشيله») | **declined, not missing** |
 | Licence key, trial gate, server check | nothing: no licensing or activation code | **missing** |
 | `--render`, `--export-png/pdf/svg` | `kasheeda-cli` (`run --in … --export …`, `mcp`, `bench`) | different shape |
 | Parametric pen brushes (size/roundness/angle/nib) | Arabic Pen Tool plus the qalam letterforms in `vectorcraft-brush` | different model |
