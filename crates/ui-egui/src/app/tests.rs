@@ -1267,6 +1267,22 @@ fn interaction_frame_times() {
         times.sort_by(|a, b| a.partial_cmp(b).expect("a real duration"));
         (times[times.len() / 2], times[times.len() * 95 / 100])
     };
+    // KASHEEDA: the rail's card, measured with and without it in this same process. Two runs on
+    // different machines differ by more than the card costs, so the question can only be asked here.
+    craft::ui::rails::kasheeda::set_rail_card(false);
+    let mut idle_without = Vec::new();
+    for _ in 0..60 {
+        idle_without.push(frame(&mut fixture, Vec::new()));
+    }
+    let _ = crate::canvas::real_times();
+    let _ = crate::test_perf::take_panels();
+    craft::ui::rails::kasheeda::set_rail_card(true);
+    let mut idle_with = Vec::new();
+    for _ in 0..60 {
+        idle_with.push(frame(&mut fixture, Vec::new()));
+    }
+    let _ = crate::canvas::real_times();
+    let _ = crate::test_perf::take_panels();
     let (scroll50, scroll95) = stat(&mut scroll);
     let (move50, move95) = stat(&mut moves);
     let (command50, command95) = stat(&mut commands);
@@ -1276,6 +1292,9 @@ fn interaction_frame_times() {
     println!("move+frame ms: p50 {move50:.2} p95 {move95:.2}");
     println!("  the move alone ms: p50 {command50:.2} p95 {command95:.2}");
     println!("  an unchanged frame ms: p50 {draw50:.2} p95 {draw95:.2}");
+    let (without50, without95) = stat(&mut idle_without);
+    let (with50, with95) = stat(&mut idle_with);
+    println!("the rail's card, same run: idle without p50 {without50:.2} p95 {without95:.2}, with p50 {with50:.2} p95 {with95:.2}");
     // A fixture frame runs egui's passes until nothing is discarded: a frame is not always one
     // pass, and a time is only as meaningful as what it counts.
     let most = passes.iter().copied().max().unwrap_or(0);

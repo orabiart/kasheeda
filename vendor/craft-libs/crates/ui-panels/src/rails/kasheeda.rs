@@ -31,12 +31,30 @@ pub fn paint_tile_shadow(ui: &Ui, at: Option<ShapeIdx>, rect: Option<Rect>) {
 /// No shadow: the comp's is a 16 pt blur, and on a rail this tall it cost 2.85 ms of an idle frame in
 /// the harness (39.41 to 42.26) for a difference no one would notice at a glance.
 pub fn paint_rail_card(ui: &Ui, at: Rect) {
+    if !rail_card() {
+        return;
+    }
     let env = crate::runtime::env::Env::of(ui);
     let cx = crate::style::StyleCx::of_env(ui.ctx(), &env);
     let raised = cx.color(env.tokens.color.surface.raised).egui();
     let fill = Color32::from_rgb(raised.r(), raised.g(), raised.b());
     let edge = cx.color(env.tokens.color.line.border).egui();
     ui.painter().rect(at, CornerRadius::same(10), fill, egui::Stroke::new(1.0, edge), egui::StrokeKind::Inside);
+}
+
+/// Whether the rail paints the comp's card under its tools. On everywhere but a measurement that
+/// compares the interface with and without it in one run: two runs on different machines differ by
+/// more than the card costs, so the question can only be asked inside one process.
+static RAIL_CARD: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
+
+/// Whether the rail paints its card ([`paint_rail_card`]).
+pub fn rail_card() -> bool {
+    RAIL_CARD.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+/// Turns the rail's card on or off, for a measurement that compares the two in one run.
+pub fn set_rail_card(on: bool) {
+    RAIL_CARD.store(on, std::sync::atomic::Ordering::Relaxed);
 }
 
 /// The side of a rail button: two of them and the padding make the comp's 78 px rail.
