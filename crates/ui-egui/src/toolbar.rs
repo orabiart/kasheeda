@@ -567,8 +567,13 @@ fn show_rail(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, m
 fn rail_grip(ui: &mut Ui, rect: egui::Rect) -> Option<(Pos2, Pos2)> {
     crate::kasheeda_rail::set_rail_rect(rect);
     // A hover, not a drag: a press on a button belongs to the button, and the rail reads the press
-    // from egui's pointer instead of taking it as a widget.
+    // from egui's pointer instead of taking it as a widget. The rail's padding is inside its rect
+    // and outside the body's clip, so the clip is widened for this one widget and put back before
+    // the grid is drawn: a press on the padding is a press on the rail.
+    let clip = ui.clip_rect();
+    ui.set_clip_rect(rect.union(clip));
     let grip = ui.interact(rect, ui.id().with("kasheeda-rail-move"), egui::Sense::hover());
+    ui.set_clip_rect(clip);
     crate::kasheeda_rail::rail_grab(ui, grip.hovered())
 }
 
