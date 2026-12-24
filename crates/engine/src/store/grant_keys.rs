@@ -343,7 +343,7 @@ impl OsGrantKeys {
 /// Secret Service on Linux and the BSDs. The same stores, made the same way, that `keyring` 4.2
 /// uses, so entries it kept are read.
 #[cfg(not(target_arch = "wasm32"))]
-fn connect() -> Result<Arc<keyring_core::CredentialStore>, keyring_core::Error> {
+pub(crate) fn connect() -> Result<Arc<keyring_core::CredentialStore>, keyring_core::Error> {
     #[cfg(target_os = "macos")]
     {
         let store: Arc<keyring_core::CredentialStore> = apple_native_keyring_store::keychain::Store::new()?;

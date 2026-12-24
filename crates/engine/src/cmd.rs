@@ -22,6 +22,8 @@ pub(crate) mod create;
 mod css;
 mod cut;
 pub(crate) mod dimension;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod dictate;
 pub(crate) mod distortcmds;
 mod docinfo;
 mod docmenu;
@@ -389,6 +391,9 @@ pub fn command_specs() -> &'static [CommandSpec] {
         // Language packs need a font store, which the web build has none of.
         #[cfg(not(target_arch = "wasm32"))]
         v.extend(packs::specs());
+        // Dictation needs a microphone, a key store and the network, which the web build has none of.
+        #[cfg(not(target_arch = "wasm32"))]
+        v.extend(dictate::specs());
         v.extend(svgfilter::specs());
         v.extend(newart::specs());
         v.extend(colortheme::specs());

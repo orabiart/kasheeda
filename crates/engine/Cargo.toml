@@ -81,10 +81,18 @@ rustix = { workspace = true, features = ["std", "process", "fs"] }
 # Whether a recovery area's lock file is still the one that was opened (`FolderStore::still_named`),
 # and whether two paths a script names are one file (`script::files`). Already in Cargo.lock
 # (walkdir), so this adds no new crate.
+
 [target.'cfg(windows)'.dependencies]
 same-file = "1.0.6"
 # Credential Manager, the system key store of grant_keys.rs on Windows (see keyring-core below).
 windows-native-keyring-store = "1.1"
+
+# Dictation (dictate.rs): the transcription request. Already in the graph through craft-font-store
+# and craft-update, with the same features, so it adds no crate.
+[dependencies.ureq]
+version = "3"
+default-features = false
+features = ["rustls", "gzip"]
 
 # The tiles of a HEIC photo decode in parallel on native; wasm stays single-threaded.
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
