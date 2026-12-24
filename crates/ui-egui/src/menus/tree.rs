@@ -832,14 +832,13 @@ fn built_in_tree(english_names: bool, listed: &Listed) -> Vec<(&'static str, Vec
             vec![
                 c("Search Commands…", "help.commandPalette"),
                 Sep,
-                c("Join Our Discord", "help.discord"),
-                c("ArtCraft Website", "help.website"),
-                c("Kasheeda on GitHub", "help.appPage"),
-                c("Kasheeda on GitHub", "help.github"),
-                Sep,
                 c("Kasheeda Help…", "help.discover"),
-                c("Safe Mode…", "help.safeMode"),
                 c("Copy Troubleshooting Info", "help.copyTroubleshootingInfo"),
+                Sep,
+                // KASHEEDA: the Help menu lists this app only. The suite's community links
+                // (Discord, the studio's website), the second GitHub row that opened the same
+                // repository, and the Safe Mode entry are gone; Safe Mode stays a launch flag.
+                c("Kasheeda on GitHub", "help.github"),
                 Sep,
                 c("About Kasheeda", "help.about").role(ItemRole::About).platforms(not_mac()),
             ],
@@ -929,7 +928,6 @@ fn app_menu() -> Vec<Node> {
     let mac = Platforms::MAC;
     vec![
         c("About Kasheeda", "help.about").role(ItemRole::About).platforms(mac),
-        c("Join Our Discord", "help.discord").platforms(mac),
         sub("Settings", settings).role(ItemRole::Settings).platforms(mac),
         sub("Language", language).role(ItemRole::Language).platforms(mac),
         sub("Appearance", appearance).role(ItemRole::Appearance).platforms(mac),
