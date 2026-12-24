@@ -13,6 +13,8 @@ pub mod inspect;
 pub mod journal;
 pub mod link_watch;
 #[cfg(not(target_arch = "wasm32"))]
+pub mod capture;
+#[cfg(not(target_arch = "wasm32"))]
 pub mod dictate;
 pub mod packs;
 pub mod plugin_events;

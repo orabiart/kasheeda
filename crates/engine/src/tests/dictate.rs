@@ -7,6 +7,7 @@ use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use serde_json::json;
 
+use crate::capture::{self, Recorder};
 use crate::dictate::{self, Backend};
 use crate::*;
 
@@ -80,4 +81,70 @@ fn the_key_command_refuses_something_that_is_not_a_key() {
     let _turn = dictate_lock();
     let mut s = Session::new();
     assert!(s.execute("dictate.key", &json!({"key": 42})).is_err(), "a key is text");
+}
+
+/// A microphone that hands back a fixed WAV, so the commands around it are tested without a device.
+struct FakeMic {
+    audio: std::sync::Mutex<Option<Vec<u8>>>,
+    running: AtomicUsize,
+}
+
+impl Recorder for FakeMic {
+    fn start(&self) -> Result<(), String> {
+        self.running.store(1, Ordering::SeqCst);
+        Ok(())
+    }
+    fn stop(&self) -> Result<Vec<u8>, String> {
+        if self.running.swap(0, Ordering::SeqCst) == 0 {
+            return Err("nothing is being recorded".into());
+        }
+        self.audio.lock().unwrap().take().ok_or_else(|| "the microphone heard nothing".to_owned())
+    }
+    fn recording(&self) -> bool {
+        self.running.load(Ordering::SeqCst) == 1
+    }
+}
+
+#[test]
+fn a_press_of_the_microphone_becomes_the_text_of_what_was_said() {
+    let _turn = dictate_lock();
+    let stub = Arc::new(Stub { text: "الحمد لله".into(), calls: AtomicUsize::new(0) });
+    dictate::set_backend(Some(stub.clone() as Arc<dyn Backend>));
+    let mic = Arc::new(FakeMic { audio: std::sync::Mutex::new(Some(dictate::wav(&vec![0i16; dictate::RATE as usize], dictate::RATE))), running: AtomicUsize::new(0) });
+    capture::set_recorder(Some(mic.clone() as Arc<dyn Recorder>));
+    let mut s = Session::new();
+    let started = s.execute("dictate.listen", &json!({})).unwrap();
+    assert_eq!(started["recording"], true);
+    assert!(s.execute("dictate.status", &json!({})).unwrap()["recording"].as_bool().unwrap(), "the status says the microphone is open");
+    let out = s.execute("dictate.stop", &json!({})).unwrap();
+    assert_eq!(out["text"], "الحمد لله");
+    assert_eq!(out["seconds"].as_f64().unwrap().round(), 1.0, "a second of audio is a second");
+    assert_eq!(stub.calls.load(Ordering::SeqCst), 1);
+    assert!(!s.execute("dictate.status", &json!({})).unwrap()["recording"].as_bool().unwrap(), "the microphone is closed");
+    assert!(s.execute("dictate.stop", &json!({})).is_err(), "a second stop has nothing to send");
+    capture::set_recorder(None);
+    dictate::set_backend(None);
+}
+
+#[test]
+fn without_a_key_the_microphone_is_not_opened() {
+    let _turn = dictate_lock();
+    struct Keyless;
+    impl Backend for Keyless {
+        fn has_key(&self) -> bool {
+            false
+        }
+        fn transcribe(&self, _wav: &[u8]) -> Result<String, String> {
+            Err(dictate::no_key())
+        }
+    }
+    dictate::set_backend(Some(Arc::new(Keyless) as Arc<dyn Backend>));
+    let mic = Arc::new(FakeMic { audio: std::sync::Mutex::new(None), running: AtomicUsize::new(0) });
+    capture::set_recorder(Some(mic.clone() as Arc<dyn Recorder>));
+    let mut s = Session::new();
+    let refused = s.execute("dictate.listen", &json!({})).unwrap_err();
+    assert!(format!("{refused}").contains("Settings › Dictation"), "the refusal says where the key goes: {refused}");
+    assert_eq!(mic.running.load(Ordering::SeqCst), 0, "nothing was opened");
+    capture::set_recorder(None);
+    dictate::set_backend(None);
 }

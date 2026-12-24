@@ -509,7 +509,8 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          cargo test -p vectorcraft-engine --lib -- dictate:: --nocapture --test-threads=1 2>&1 | tail -40
+          cargo test -p vectorcraft-engine --lib -- dictate:: --nocapture --test-threads=1 2>&1 | tail -30
+          cargo test -p vectorcraft-engine --lib -- capture:: --nocapture --test-threads=1 2>&1 | tail -20
       # The rail docks on either edge: the picture of the right one is what a person looks at, since
       # the left one is the comp's and already known.
       - name: The rail on the right edge, in a picture
