@@ -408,6 +408,10 @@ impl<T: Value + MemoProps + PlainData> Draw<'_, T> {
     /// The rail's body: the grid, and under it the host's footer when it scrolls with the slots, after a divider rule
     /// and `space.gap.inline` when that footer draws content, as the footer region shows it.
     fn body(&mut self, ui: &mut Ui, events: &mut Vec<RailEvent<T>>) -> (Option<Id>, Vec<(usize, Rect)>) {
+        // KASHEEDA: the comp's card the rail stands on, under the tools and the footer both, so the
+        // colour at the end sits inside it. Painted here, over the container's chrome surface (which
+        // would cover it) and before the buttons.
+        super::kasheeda::paint_rail_card(ui, ui.max_rect());
         let Some(mut footer) = self.footer.take() else { return self.run(ui, events) };
         let (columns, mut ran) = (self.columns, None);
         Stack::new()
@@ -464,9 +468,6 @@ fn grid<T: Value + MemoProps + PlainData>(props: &mut GridProps<'_, T>, ui: &mut
     };
     let (mut edit_toolbar, mut shown_at) = (None, Vec::with_capacity(visible.len()));
     let sent = &mut props.sent;
-    // KASHEEDA: the comp's rail is a card the tools stand on, inset from the column's edge. Painted
-    // here, under the buttons and over the container's chrome surface, which would cover it.
-    super::kasheeda::paint_rail_card(ui, ui.max_rect());
     // The grid of buttons sits at the centre of the rail's width.
     Row::new().fill_width().align(RowAlign::Center).show(ui, |ui, _| {
         // The centred row may run its body more than once in a pass (a measuring run first); the last run's buttons

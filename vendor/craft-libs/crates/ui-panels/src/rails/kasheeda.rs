@@ -25,17 +25,18 @@ pub fn paint_tile_shadow(ui: &Ui, at: Option<ShapeIdx>, rect: Option<Rect>) {
     ui.painter().set(at, Shape::Rect(TILE_SHADOW.as_shape(rect, radius)));
 }
 
-/// Paints the card the comp's rail stands on: a rounded raised surface with a hairline edge and the
-/// comp's soft shadow, drawn under the tools at `at` (the grid's own rect, inside the rail's padding).
+/// Paints the card the comp's rail stands on: a rounded raised surface with a hairline edge, drawn
+/// under the tools and the footer at `at` (the rail's own body, inside its padding).
+///
+/// No shadow: the comp's is a 16 pt blur, and on a rail this tall it cost 2.85 ms of an idle frame in
+/// the harness (39.41 to 42.26) for a difference no one would notice at a glance.
 pub fn paint_rail_card(ui: &Ui, at: Rect) {
     let env = crate::runtime::env::Env::of(ui);
     let cx = crate::style::StyleCx::of_env(ui.ctx(), &env);
     let raised = cx.color(env.tokens.color.surface.raised).egui();
     let fill = Color32::from_rgb(raised.r(), raised.g(), raised.b());
     let edge = cx.color(env.tokens.color.line.border).egui();
-    let radius = CornerRadius::same(10);
-    ui.painter().add(Shadow { offset: [0, 2], blur: 16, spread: 0, color: Color32::from_rgba_premultiplied(0, 0, 0, 34) }.as_shape(at, radius));
-    ui.painter().rect(at, radius, fill, egui::Stroke::new(1.0, edge), egui::StrokeKind::Inside);
+    ui.painter().rect(at, CornerRadius::same(10), fill, egui::Stroke::new(1.0, edge), egui::StrokeKind::Inside);
 }
 
 /// The side of a rail button: two of them and the padding make the comp's 78 px rail.
