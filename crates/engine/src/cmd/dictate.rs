@@ -18,7 +18,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Dictation",
             [],
             None,
-            "what dictation needs and where it sends → {ready: bool (a key is kept, so a recording may be sent), hasKey: bool, endpoint: string (the transcription service), model: string, language: string (the language the words are taken to be in), maxSeconds: number, recording: bool (the microphone is open now)}",
+            "{} what dictation needs and where it sends → {ready: bool (a key is kept, so a recording may be sent), hasKey: bool, endpoint: string (the transcription service), model: string, language: string (the language the words are taken to be in), maxSeconds: number, recording: bool (the microphone is open now)}",
             always,
             status
         ),
@@ -36,7 +36,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Start Dictation",
             [],
             None,
-            "opens the microphone and records until `dictate.stop` → {recording: true}. Needs a key: without one nothing is recorded, and the refusal says where the key goes",
+            "{} opens the microphone and records until `dictate.stop` → {recording: true}. Needs a key: without one nothing is recorded, and the refusal says where the key goes",
             always,
             listen
         ),
@@ -45,7 +45,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Stop Dictation",
             [],
             None,
-            "stops the recording and sends it → {text: string, seconds: number}. The microphone is closed either way",
+            "{} stops the recording and sends it → {text: string, seconds: number}. The microphone is closed either way",
             always,
             stop
         ),
