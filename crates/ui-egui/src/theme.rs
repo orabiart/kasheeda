@@ -482,21 +482,20 @@ pub fn write_theme_presets() {
         },
     };
     let mut presets = vec![("kasheeda-cool".to_owned(), "كشيدة فاتح بارد".to_owned(), base.clone())];
-    let mut warm = base.clone();
-    warm.id = match craft::theme::ThemeId::parse("kasheeda.warm") {
-        Ok(id) => id,
-        Err(_) => return,
-    };
+    // The dark preset carries the theme's own dark seeds in its light mode, so choosing it keeps the
+    // interface dark whatever Interface Brightness says.
+    let mut dark = base.clone();
+    let Ok(dark_id) = craft::theme::ThemeId::parse_user("kasheeda.dark") else { return };
+    dark.id = dark_id;
+    dark.name = "كشيدة غامق".to_owned();
+    dark.seeds = base.seeds_for(craft::theme::Mode::Dark);
+    presets.push(("kasheeda-dark".to_owned(), "كشيدة غامق".to_owned(), dark));
+    let mut warm = base;
+    let Ok(warm_id) = craft::theme::ThemeId::parse_user("kasheeda.warm") else { return };
+    warm.id = warm_id;
     warm.name = "كشيدة دافئ".to_owned();
     warm.seeds.neutral = warm_neutral();
     presets.push(("kasheeda-warm".to_owned(), "كشيدة دافئ".to_owned(), warm));
-    let mut neutral = base;
-    neutral.id = match craft::theme::ThemeId::parse("kasheeda.neutral") {
-        Ok(id) => id,
-        Err(_) => return,
-    };
-    neutral.name = "كشيدة محايد".to_owned();
-    presets.push(("kasheeda-neutral".to_owned(), "كشيدة محايد".to_owned(), neutral));
     for (stem, _, def) in presets {
         let path = dir.join(format!("{stem}.katheme"));
         if path.exists() {
@@ -528,7 +527,7 @@ mod user_theme_tests {
         write_theme_presets();
         let mut names: Vec<String> = std::fs::read_dir(&dir).unwrap().map(|e| e.unwrap().file_name().to_string_lossy().into_owned()).collect();
         names.sort();
-        assert_eq!(names, ["kasheeda-cool.katheme", "kasheeda-neutral.katheme", "kasheeda-warm.katheme"]);
+        assert_eq!(names, ["kasheeda-cool.katheme", "kasheeda-dark.katheme", "kasheeda-warm.katheme"]);
         let mut prefs = Prefs::default();
         assert!(user_theme(&prefs).is_none(), "no theme chosen is the built-in look");
         prefs.ui_theme = "kasheeda-cool".to_owned();
