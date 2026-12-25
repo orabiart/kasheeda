@@ -74,6 +74,18 @@ jobs:
           name: kasheeda-running-thin
           path: dist/kasheeda-running.png
           if-no-files-found: warn
+      # KASHEEDA: a real mouse resting on a Transform glyph, so the picture shows the tooltip that
+      # spells out س ع ص ط.
+      - name: A real mouse rests on a Transform glyph
+        continue-on-error: true
+        shell: pwsh
+        run: pwsh -NoProfile -File .github/kashida-hover.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kasheeda-hover
+          path: dist/kasheeda-hover-*.png
+          if-no-files-found: warn
       # KASHEEDA: the shipped program with a real mouse on a handle. The probe places one Arabic word
       # and writes where its handle is; the script drives the cursor there, presses, pulls left and lets
       # go. The stretch that follows is the operating system's own input reaching the program.
