@@ -551,7 +551,7 @@ impl Cells<'_> {
         let mut submit = None;
         let mut link_pressed = false;
         let shown_value = (!pass.blank).then_some(current);
-        Field::new(name.clone()).id_salt(field.key()).enabled(self.enabled).side(side).sizing(sizing).show(ui, |ui, _| {
+        let response = Field::new(name.clone()).id_salt(field.key()).enabled(self.enabled).side(side).sizing(sizing).show(ui, |ui, _| {
             let mut number = NumberField::new(name.clone(), Bind::given(shown_value))
                 .range(-bound..=bound)
                 .codec(codec.clone())
@@ -573,6 +573,9 @@ impl Cells<'_> {
                 picked = Menu::context(name.clone(), &shown.edit.response).values().pick(ui, &entries).picked;
             }
         });
+        // KASHEEDA: the caption beside the field spells the field out on hover. The glyph is one
+        // letter in Arabic (س ع ص ط), and the response covers the caption with the box.
+        let _ = response.on_hover_text(name.as_str());
         self.out.unit_picked = self.out.unit_picked.or(picked);
         if let Some(mods) = submit {
             self.out.submitted = self.out.submitted.or(Some((field, mods)));
