@@ -749,6 +749,23 @@ fn arabic_panel_shots() {
         for _ in 0..6 {
             crate::testing::arabic_frame(&app, &mut fixture);
         }
+        // KASHEEDA: the Transform section's glyphs are one letter in Arabic (س ع ص ط); hovering one
+        // says which field it is. The picture is the only proof the tooltip reaches the screen.
+        if id == "transform" {
+            let ar = <crate::i18n::Lang as crate::i18n::LangExt>::from_code("ar").expect("ar registered");
+            let name = crate::i18n::tr_id(ar, "transform.xName", "X position").to_string();
+            let tree = fixture.tree();
+            let target = fixture.by_role(craft::ui::contract::Role::TEXT_INPUT).into_iter().find(|t| tree.name_of(t.node) == Some(name.as_str()));
+            match target {
+                Some(t) => {
+                    fixture.frame(vec![egui::Event::PointerMoved(t.center())]);
+                    for _ in 0..40 {
+                        crate::testing::arabic_frame(&app, &mut fixture);
+                    }
+                }
+                None => println!("no field named {name} in the transform panel"),
+            }
+        }
         let mut paint = fixture.take_paint().expect("paint");
         let _render = crate::testing::render_lock();
         let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
