@@ -2181,3 +2181,18 @@ fn canceled_property_corner_kind_keeps_the_selected_anchors_and_undo() {
     panel.app().run("edit.undo", json!({})).unwrap();
     assert!(panel.app().session.active().unwrap().doc == original);
 }
+
+/// The Transform section's glyph captions are one letter in Arabic (س ع ص ط), so each field's name
+/// spells it out: the caption's tooltip is that name.
+#[test]
+fn the_transform_glyphs_spell_their_field_out_in_arabic() {
+    let ar = crate::i18n::Lang::from_code("ar").expect("ar registered");
+    for (id, english, arabic) in [
+        ("transform.xName", "X position", "الإحداثي السيني (X)"),
+        ("transform.yName", "Y position", "الصادي (Y)"),
+        ("transform.wName", "Width", "العرض (W)"),
+        ("transform.hName", "Height", "الطول (H)"),
+    ] {
+        assert_eq!(crate::i18n::tr_id(ar, id, english), arabic, "{id} names its field in Arabic");
+    }
+}

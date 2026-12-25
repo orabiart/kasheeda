@@ -10393,3 +10393,13 @@ swatch	[Registration]	[تسجيل]
 @id	transform.yGlyph	ص
 @id	transform.wGlyph	ع
 @id	transform.hGlyph	ط
+@id	transform.xName	الإحداثي السيني (X)
+@id	transform.yName	الصادي (Y)
+@id	transform.wName	العرض (W)
+@id	transform.hName	الطول (H)
+@id	transform.angleName	الزاوية
+@id	transform.skewHName	الميل الأفقي
+@id	transform.skewVName	الميل الرأسي
+@id	transform.referencePointName	نقطة المرجع
+@id	transform.link	الحفاظ على نسبة الأبعاد
+@id	transform.relativePosition	الموضع النسبي لنقطة المرجع

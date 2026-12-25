@@ -518,6 +518,9 @@ impl Cells<'_> {
             TransformField::SkewH => (beside(&words.skew_h_glyph), &words.skew_h_name),
             TransformField::SkewV => (beside(&words.skew_v_glyph), &words.skew_v_name),
         };
+        // KASHEEDA: a glyph caption says which field it is on hover. In Arabic the glyphs are one
+        // letter each (س ع ص ط), so the field's name is the only place the letter is spelled out.
+        let side = side.tooltip(name.clone());
         let mut side = side.scrub(true);
         if !matches!(field, TransformField::SkewH | TransformField::SkewV) {
             side.press = self.caption_press;
