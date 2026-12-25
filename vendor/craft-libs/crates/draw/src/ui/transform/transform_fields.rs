@@ -575,7 +575,7 @@ impl Cells<'_> {
         });
         // KASHEEDA: the caption beside the field spells the field out on hover. The glyph is one
         // letter in Arabic (س ع ص ط), and the response covers the caption with the box.
-        let _ = response.on_hover_text(name.as_str());
+        let _ = <egui::Response as Clone>::clone(&response).on_hover_text(name.as_str());
         self.out.unit_picked = self.out.unit_picked.or(picked);
         if let Some(mods) = submit {
             self.out.submitted = self.out.submitted.or(Some((field, mods)));
