@@ -760,10 +760,14 @@ fn arabic_ui_layout_variants_calm_and_compact() {
     {
         let switched = app.borrow_mut().run("window.workspace", json!({"name": workspace}));
         println!("workspace {workspace}: {switched:?}");
-        // Properties docked on the right with Layers, not floating over the page: the organization
-        // the pictures are about is the docking, not a window the user has to move out of the way.
-        let docked = app.borrow_mut().run("window.panel.dock", json!({"panel": "transform", "onto": "layers"}));
-        println!("dock transform onto layers: {docked:?}");
+        // Properties docked on the right, nothing floating over the page: the organization the
+        // pictures are about is the docking, not windows the user has to move out of the way. The
+        // Transform panel closes and the Properties tab of the right dock comes forward, which shows
+        // the same fields in the place a calm window keeps them.
+        let closed = app.borrow_mut().run("window.panel.close", json!({"panel": "transform"}));
+        println!("close the floating Transform panel: {closed:?}");
+        let front = app.borrow_mut().run("window.panel.activate", json!({"panel": "properties"}));
+        println!("bring Properties forward: {front:?}");
         app.borrow_mut().session.prefs.ui_density = density.to_owned();
         frames(&mut fixture, 8);
         let mut paint = fixture.take_paint().expect("paint");
