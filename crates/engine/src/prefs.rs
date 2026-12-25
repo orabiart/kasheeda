@@ -241,6 +241,9 @@ pub struct Prefs {
     /// User Interface › Interface Density: "comfortable" (roomier rows, larger targets, clearer
     /// type) or "compact" (the reference app's dense metrics).
     pub ui_density: String,
+    /// The user's own theme: the stem of a `.katheme` file in the `Themes` folder next to the
+    /// preferences. Empty means the built-in look.
+    pub ui_theme: String,
     pub canvas_color: String,
     pub auto_collapse_icon_panels: bool,
     /// User Interface › Show Tool Group Labels: the toolbar's group names (Select, Shapes, Draw…);
@@ -667,6 +670,7 @@ impl Default for Prefs {
             ui_accent: s("coral"),
             ui_color_scheme: s("modern"),
             ui_density: s("comfortable"),
+            ui_theme: String::new(),
             canvas_color: s("matchUi"),
             auto_collapse_icon_panels: false,
             tool_group_labels: false,

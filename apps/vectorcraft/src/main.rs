@@ -910,6 +910,11 @@ fn main() -> std::process::ExitCode {
                 // would install this program's own updater over the nightly build.
                 app.set_startup_update_check(!nightly);
                 load_prefs(&mut app, &settings);
+                // KASHEEDA: the user's own themes, in a Themes folder beside the preferences. The
+                // three the appearance page starts from are written once; a theme is a device
+                // setting, and `.katheme` is how it moves to another machine.
+                vectorcraft_ui_egui::theme::set_themes_dir(prefs_dir::prefs_dir().map(|d| d.join("Themes")));
+                vectorcraft_ui_egui::theme::write_theme_presets();
                 // KASHEEDA: the interface's language, resolved before the startup document. A new
                 // document's name and its first layer's name are the language's own ("بدون عنوان-١",
                 // "طبقة 1"), and until the first frame the session reads the preference as "auto",

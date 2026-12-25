@@ -884,9 +884,13 @@ pub(crate) fn root_env(prefs: &vectorcraft_engine::Prefs, native_ppp: f32, print
     let scaling = applied_ui_scaling(prefs.ui_scaling);
     // Kasheeda's own light greys (warm off-white, ink a dark grey) replace the suite's where it has
     // them; every other theme resolves as it ships.
-    let base = match theme::kasheeda_theme(&theme) {
+    // A theme of the user's own (`Themes/<ui_theme>.katheme`) takes the place of the built-in one.
+    let base = match theme::user_theme(prefs) {
         Some(def) => RootEnv::new().library_theme(def),
-        None => RootEnv::new().theme(theme),
+        None => match theme::kasheeda_theme(&theme) {
+            Some(def) => RootEnv::new().library_theme(def),
+            None => RootEnv::new().theme(theme),
+        },
     };
     let mut root = base.mode(mode).accent(accent).scale(Scale::new(scaling)).tooltips(prefs.show_tool_tips);
     // Interface Density: the roomier set or the dense one; every size below it follows the choice.

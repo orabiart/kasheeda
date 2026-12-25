@@ -417,3 +417,98 @@ mod tests {
         }
     }
 }
+
+// The user's own themes: a `Themes` folder next to the preferences holding `.katheme` files, and the
+// preference that names the one in use. A theme is a device setting — `.katheme` is how it moves to
+// another machine, never the document.
+
+/// Where the user's theme files are, set by the app at startup (`Themes` beside the preferences).
+static THEMES_DIR: std::sync::OnceLock<Option<std::path::PathBuf>> = std::sync::OnceLock::new();
+
+/// The last theme read, with the stem and modification time it was read at.
+static USER_THEME: std::sync::Mutex<Option<(String, Option<std::time::SystemTime>, Arc<ThemeDef>)>> = std::sync::Mutex::new(None);
+
+/// Point the theme reader at `dir`, the `Themes` folder beside the preferences.
+pub fn set_themes_dir(dir: Option<std::path::PathBuf>) {
+    let _ = THEMES_DIR.set(dir);
+}
+
+/// The folder the user's themes live in, when the app gave one.
+pub fn themes_dir() -> Option<&'static std::path::Path> {
+    THEMES_DIR.get().and_then(|dir| dir.as_deref())
+}
+
+/// The theme the preferences name, read from `Themes/<ui_theme>.katheme`; `None` for the built-in
+/// look, a name with no file, or a file that does not validate. A broken file never changes the
+/// interface silently: it leaves the built-in look, which is what `None` gives.
+pub fn user_theme(prefs: &Prefs) -> Option<Arc<ThemeDef>> {
+    let stem = prefs.ui_theme.trim().to_owned();
+    if stem.is_empty() || stem.contains(['/', '\\']) {
+        return None;
+    }
+    let dir = themes_dir()?;
+    let path = dir.join(format!("{stem}.katheme"));
+    let modified = std::fs::metadata(&path).ok().and_then(|m| m.modified().ok());
+    if let Ok(cached) = USER_THEME.lock()
+        && let Some((cached_stem, cached_at, def)) = cached.as_ref()
+        && *cached_stem == stem
+        && *cached_at == modified
+    {
+        return Some(Arc::clone(def));
+    }
+    let bytes = std::fs::read(&path).ok()?;
+    let file = craft::theme::format::parse(&bytes).ok()?;
+    let def = Arc::new(file.theme);
+    if let Ok(mut cached) = USER_THEME.lock() {
+        *cached = Some((stem, modified, Arc::clone(&def)));
+    }
+    Some(def)
+}
+
+/// Writes the three themes the appearance page starts from into the `Themes` folder, once: the cool
+/// light this app ships (the default), a warm light, and the suite's neutral one. A file that is
+/// already there is left as the user may have changed it.
+pub fn write_theme_presets() {
+    let Some(dir) = themes_dir() else { return };
+    if std::fs::create_dir_all(dir).is_err() {
+        return;
+    }
+    let modern = theme_id("craft.vectorcraft-modern");
+    let base: ThemeDef = match kasheeda_theme(&modern) {
+        Some(def) => (*def).clone(),
+        None => match craft::theme::builtins().iter().find(|t| t.id == modern) {
+            Some(built_in) => built_in.clone(),
+            None => return,
+        },
+    };
+    let mut presets = vec![("kasheeda-cool".to_owned(), "كشيدة فاتح بارد".to_owned(), base.clone())];
+    let mut warm = base.clone();
+    warm.id = match craft::theme::ThemeId::parse("kasheeda.warm") {
+        Ok(id) => id,
+        Err(_) => return,
+    };
+    warm.name = "كشيدة دافئ".to_owned();
+    warm.seeds.neutral = warm_neutral();
+    presets.push(("kasheeda-warm".to_owned(), "كشيدة دافئ".to_owned(), warm));
+    let mut neutral = base;
+    neutral.id = match craft::theme::ThemeId::parse("kasheeda.neutral") {
+        Ok(id) => id,
+        Err(_) => return,
+    };
+    neutral.name = "كشيدة محايد".to_owned();
+    presets.push(("kasheeda-neutral".to_owned(), "كشيدة محايد".to_owned(), neutral));
+    for (stem, _, def) in presets {
+        let path = dir.join(format!("{stem}.katheme"));
+        if path.exists() {
+            continue;
+        }
+        let Ok(file) = craft::theme::format::to_file(&def) else { continue };
+        let Ok(text) = craft::theme::format::write(&file) else { continue };
+        let _ = std::fs::write(path, text);
+    }
+}
+
+/// A warm grey seed: the same lightness as the cool one, a few degrees toward orange.
+fn warm_neutral() -> Rgba {
+    Rgba::rgb(0x8f, 0x86, 0x7d)
+}
