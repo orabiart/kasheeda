@@ -7,6 +7,7 @@ use vectorcraft_engine::Session;
 use super::appearance_section::global_edit_results;
 use super::*;
 use crate::tests::panel_harness::Panel;
+use crate::i18n::LangExt as _;
 use crate::tests::synthetic::key_frame;
 
 /// Two selected groups offer Ungroup and not Isolate Group. The same holds when a path is
