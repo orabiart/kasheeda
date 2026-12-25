@@ -52,11 +52,17 @@ $origin = [KasheedaHover+POINT]::new()
 [KasheedaHover]::ClientToScreen($h, [ref]$origin) | Out-Null
 
 # The Transform card's four captions, as fractions of the window, top to bottom: س ع ص ط.
+# Two points per field: the caption beside it and the box itself, since the tooltip answers for
+# whichever of them the pointer is really over.
 $spots = @(
-    @{ name = "x"; fx = 0.40; fy = 0.472 },
-    @{ name = "w"; fx = 0.40; fy = 0.515 },
-    @{ name = "y"; fx = 0.40; fy = 0.557 },
-    @{ name = "h"; fx = 0.40; fy = 0.601 }
+    @{ name = "x-caption"; fx = 0.400; fy = 0.472 },
+    @{ name = "x-box"; fx = 0.330; fy = 0.472 },
+    @{ name = "w-caption"; fx = 0.400; fy = 0.515 },
+    @{ name = "w-box"; fx = 0.330; fy = 0.515 },
+    @{ name = "y-caption"; fx = 0.400; fy = 0.557 },
+    @{ name = "y-box"; fx = 0.330; fy = 0.557 },
+    @{ name = "h-caption"; fx = 0.400; fy = 0.601 },
+    @{ name = "h-box"; fx = 0.330; fy = 0.601 }
 )
 foreach ($s in $spots) {
     $x = $origin.X + [int]($s.fx * $cw)
