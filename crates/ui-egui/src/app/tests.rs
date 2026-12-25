@@ -758,8 +758,9 @@ fn arabic_panel_shots() {
             let target = fixture.by_role(craft::ui::contract::Role::TEXT_INPUT).into_iter().find(|t| tree.name_of(t.node) == Some(name.as_str()));
             match target {
                 Some(t) => {
-                    fixture.frame(vec![egui::Event::PointerMoved(t.center())]);
-                    for _ in 0..40 {
+                    // The pointer rests on the field long enough for egui's tooltip delay to pass.
+                    for _ in 0..200 {
+                        fixture.frame(vec![egui::Event::PointerMoved(t.center())]);
                         crate::testing::arabic_frame(&app, &mut fixture);
                     }
                 }
