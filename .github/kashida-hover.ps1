@@ -54,15 +54,18 @@ $origin = [KasheedaHover+POINT]::new()
 # The Transform card's four captions, as fractions of the window, top to bottom: س ع ص ط.
 # Two points per field: the caption beside it and the box itself, since the tooltip answers for
 # whichever of them the pointer is really over.
+# A small grid over the Transform card: the two earlier runs landed about 25 pixels above the
+# field row they aimed at (the pointer's tooltip was the reference-point grid's), so the rows are
+# tried a little lower, at both the caption's column and the box's.
 $spots = @(
-    @{ name = "x-caption"; fx = 0.400; fy = 0.472 },
-    @{ name = "x-box"; fx = 0.330; fy = 0.472 },
-    @{ name = "w-caption"; fx = 0.400; fy = 0.515 },
-    @{ name = "w-box"; fx = 0.330; fy = 0.515 },
-    @{ name = "y-caption"; fx = 0.400; fy = 0.557 },
-    @{ name = "y-box"; fx = 0.330; fy = 0.557 },
-    @{ name = "h-caption"; fx = 0.400; fy = 0.601 },
-    @{ name = "h-box"; fx = 0.330; fy = 0.601 }
+    @{ name = "x1"; fx = 0.400; fy = 0.500 },
+    @{ name = "x2"; fx = 0.330; fy = 0.500 },
+    @{ name = "x3"; fx = 0.400; fy = 0.520 },
+    @{ name = "x4"; fx = 0.330; fy = 0.520 },
+    @{ name = "w1"; fx = 0.400; fy = 0.545 },
+    @{ name = "w2"; fx = 0.330; fy = 0.545 },
+    @{ name = "w3"; fx = 0.400; fy = 0.565 },
+    @{ name = "w4"; fx = 0.330; fy = 0.565 }
 )
 foreach ($s in $spots) {
     $x = $origin.X + [int]($s.fx * $cw)
