@@ -299,13 +299,13 @@ pub fn builtins() -> Vec<Builtin> {
         // two columns. Nothing here is chosen yet.
         // Neither opens a panel of its own: a workspace that opens one floats it over the page, and
         // a calm window keeps its panels in the right dock.
-        w("Kasheeda Calm", &["properties", "layers"], &|x| {
+        w("كشيدة — هادئ", &["properties", "layers"], &|x| {
             x.control_bar = false;
             x.rulers = true;
             x.toolbar_advanced = false;
             x.task_bar = false;
         }),
-        w("Kasheeda Compact", &["properties", "layers", "character"], &|x| {
+        w("كشيدة — مضغوط", &["properties", "layers", "character"], &|x| {
             x.control_bar = true;
             x.rulers = true;
             x.toolbar_advanced = true;
@@ -889,7 +889,7 @@ mod tests {
         assert_eq!((steps(&app), double(&app)), (Some(1), Some(false)), "Essentials starts with one column");
         for b in builtins() {
             switch(&mut app, b.name).unwrap();
-            let painting = matches!(b.name, "Painting" | "Kasheeda Compact");
+            let painting = matches!(b.name, "Painting" | "كشيدة — مضغوط");
             assert_eq!(steps(&app), Some(if painting { 2 } else { 1 }), "{}", b.name);
             assert_eq!(double(&app), Some(painting), "Double Column in {}", b.name);
         }
