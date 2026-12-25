@@ -297,19 +297,19 @@ pub fn builtins() -> Vec<Builtin> {
         // workspaces rather than a new layout system: the calm one drops the bars around the canvas
         // and keeps one tool column; the compact one keeps the Control bar and lays the tools in
         // two columns. Nothing here is chosen yet.
-        w("Kasheeda Calm", &["transform", "layers"], &|x| {
+        // Neither opens a panel of its own: a workspace that opens one floats it over the page, and
+        // a calm window keeps its panels in the right dock.
+        w("Kasheeda Calm", &["properties", "layers"], &|x| {
             x.control_bar = false;
             x.rulers = true;
             x.toolbar_advanced = false;
             x.task_bar = false;
-            x.open_panel = Some("transform".into());
         }),
-        w("Kasheeda Compact", &["transform", "layers", "character"], &|x| {
+        w("Kasheeda Compact", &["properties", "layers", "character"], &|x| {
             x.control_bar = true;
             x.rulers = true;
             x.toolbar_advanced = true;
             x.task_bar = false;
-            x.open_panel = Some("transform".into());
         })
         .double_tools(),
         w(TOUCH, &["align"], &|x| {
