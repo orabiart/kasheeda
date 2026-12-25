@@ -40,12 +40,16 @@ fn transform_glyph_tooltip_window_shot() {
     app.session.ui_language = Some("ar".to_owned());
     let mut p = Panel::new(app, properties::show);
     p.room(egui::vec2(340.0, 700.0));
-    p.frame();
-    p.frame();
+    // The panel measures its sections over more than one pass before it paints.
+    for _ in 0..6 {
+        p.frame();
+    }
+    // First the panel on its own, so a blank picture says which of the two is missing.
+    p.shot("transform-panel");
     let name = crate::i18n::tr_id(ar, "transform.xName", "X position").to_string();
     p.hover(&name);
     // The tooltip waits out its hover delay, then draws.
-    for _ in 0..60 {
+    for _ in 0..40 {
         p.frame();
     }
     p.shot("transform-glyph-tooltip");
