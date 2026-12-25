@@ -512,3 +512,38 @@ pub fn write_theme_presets() {
 fn warm_neutral() -> Rgba {
     Rgba::rgb(0x8f, 0x86, 0x7d)
 }
+
+#[cfg(test)]
+mod user_theme_tests {
+    use super::*;
+
+    /// The `Themes` folder beside the preferences: the three presets are written once, the chosen
+    /// theme loads, and a missing or broken file leaves the built-in look rather than half a theme.
+    #[test]
+    fn the_users_theme_loads_from_the_themes_folder() {
+        let dir = std::env::temp_dir().join(format!("kasheeda-themes-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        set_themes_dir(Some(dir.clone()));
+        write_theme_presets();
+        let mut names: Vec<String> = std::fs::read_dir(&dir).unwrap().map(|e| e.unwrap().file_name().to_string_lossy().into_owned()).collect();
+        names.sort();
+        assert_eq!(names, ["kasheeda-cool.katheme", "kasheeda-neutral.katheme", "kasheeda-warm.katheme"]);
+        let mut prefs = Prefs::default();
+        assert!(user_theme(&prefs).is_none(), "no theme chosen is the built-in look");
+        prefs.ui_theme = "kasheeda-cool".to_owned();
+        let cool = user_theme(&prefs).expect("the chosen theme loads");
+        assert!(cool.name.contains("كشيدة"), "{}", cool.name);
+        prefs.ui_theme = "kasheeda-warm".to_owned();
+        let warm = user_theme(&prefs).expect("the warm theme loads");
+        assert_ne!(warm.seeds.neutral, cool.seeds.neutral, "the warm preset is a different grey");
+        prefs.ui_theme = "missing".to_owned();
+        assert!(user_theme(&prefs).is_none(), "a name with no file is the built-in look");
+        std::fs::write(dir.join("broken.katheme"), b"{ this is not a theme").unwrap();
+        prefs.ui_theme = "broken".to_owned();
+        assert!(user_theme(&prefs).is_none(), "a broken file is the built-in look");
+        prefs.ui_theme = "../escape".to_owned();
+        assert!(user_theme(&prefs).is_none(), "a theme name is a file stem, never a path");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
