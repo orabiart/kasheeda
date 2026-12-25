@@ -349,6 +349,9 @@ pub const PREF_SPECS: &[PrefSpec] = &[
         choice(&[("dark", "Dark"), ("mediumDark", "Medium Dark"), ("mediumLight", "Medium Light"), ("light", "Light")])
     ),
     p!("uiColorScheme", "User Interface", "", "Color Scheme", choice(&[("modern", "Modern"), ("classic", "Classic")])),
+    // KASHEEDA: the stem of a `.katheme` file in the `Themes` folder beside the preferences; empty
+    // is the built-in look. The Appearance page picks it; typed here it is a file name.
+    p!("uiTheme", "User Interface", "", "Theme", text),
     p!("uiDensity", "User Interface", "", "Interface Density", choice(&[("comfortable", "Comfortable"), ("compact", "Compact")])),
     p!(
         "uiAccent",

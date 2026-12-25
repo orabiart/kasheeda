@@ -256,6 +256,7 @@ pub(crate) const DESCRIPTIONS: &[(&str, &str)] = &[
     ("scratchSecondary", "The second scratch disk choice: Startup, None or a folder path; Kasheeda stores it but does not use scratch disks yet."),
     // User Interface
     ("uiBrightness", "How light or dark the interface is."),
+    ("uiTheme", "The name of a theme file in the Themes folder beside the preferences; empty keeps the built-in look."),
     ("uiColorScheme", "The set of colors the interface is drawn in."),
     (
         "uiDensity",
