@@ -292,6 +292,26 @@ pub fn builtins() -> Vec<Builtin> {
             x.toolbar_advanced = true;
             x.open_panel = Some("symbols".into());
         }),
+        // KASHEEDA: the two organizations proposed for a calmer window (Mohammed: «مش كده اروق» —
+        // the quiet organization of XD and Figma, tools left and properties right). They are two
+        // workspaces rather than a new layout system: the calm one drops the bars around the canvas
+        // and keeps one tool column; the compact one keeps the Control bar and lays the tools in
+        // two columns. Nothing here is chosen yet.
+        w("Kasheeda Calm", &["transform", "layers"], &|x| {
+            x.control_bar = false;
+            x.rulers = true;
+            x.toolbar_advanced = false;
+            x.task_bar = false;
+            x.open_panel = Some("transform".into());
+        }),
+        w("Kasheeda Compact", &["transform", "layers", "character"], &|x| {
+            x.control_bar = true;
+            x.rulers = true;
+            x.toolbar_advanced = true;
+            x.task_bar = false;
+            x.open_panel = Some("transform".into());
+        })
+        .double_tools(),
         w(TOUCH, &["align"], &|x| {
             x.control_bar = true;
             x.toolbar_advanced = true;
@@ -869,7 +889,7 @@ mod tests {
         assert_eq!((steps(&app), double(&app)), (Some(1), Some(false)), "Essentials starts with one column");
         for b in builtins() {
             switch(&mut app, b.name).unwrap();
-            let painting = b.name == "Painting";
+            let painting = matches!(b.name, "Painting" | "Kasheeda Compact");
             assert_eq!(steps(&app), Some(if painting { 2 } else { 1 }), "{}", b.name);
             assert_eq!(double(&app), Some(painting), "Double Column in {}", b.name);
         }

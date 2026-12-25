@@ -720,6 +720,58 @@ fn arabic_ui_density_comfortable_and_compact() {
     }
 }
 
+/// Two organizations of the same window, one picture each in `KASHEEDA_SHOT_DIR`:
+/// `layout_calm.png` (Kasheeda Calm: no Control bar, one tool column, comfortable) and
+/// `layout_compact.png` (Kasheeda Compact: Control bar, two tool columns, compact). Same document,
+/// same selection, same zoom, the Properties panel in front in both, so the two pictures differ
+/// only in how the window is organized.
+#[test]
+fn arabic_ui_layout_variants_calm_and_compact() {
+    use egui_kittest::TestRenderer;
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    app.borrow_mut().session.prefs.interface_language = "ar".to_owned();
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    fixture.direction(craft::ui::runtime::env::Direction::Rtl);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    let frames = |fixture: &mut Fixture, n: usize| {
+        for _ in 0..n {
+            crate::testing::arabic_frame(&app, fixture);
+        }
+    };
+    // One word on the page and selected, so the Properties panel reads as it does in use.
+    app.borrow_mut().run("view.rulers", json!({})).unwrap();
+    app.borrow_mut().run("window.panel", json!({"panel": "arabicWord"})).unwrap();
+    frames(&mut fixture, 4);
+    app.borrow_mut().run("shape.arabicWord", json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "naskh", "size": 240, "x": 150, "y": 430})).unwrap();
+    let _ = app.borrow_mut().run("window.panel.close", json!({"panel": "arabicWord"}));
+    app.borrow_mut().run("select.all", json!({})).unwrap();
+    frames(&mut fixture, 4);
+    let shots = std::env::var("KASHEEDA_SHOT_DIR").ok();
+    let _render = shots.is_some().then(crate::testing::render_lock);
+    let mut renderer = shots.is_some().then(egui_kittest::wgpu::WgpuTestRenderer::new);
+    for (workspace, density, name) in
+        [("Kasheeda Calm", "comfortable", "layout_calm"), ("Kasheeda Compact", "compact", "layout_compact")]
+    {
+        let switched = app.borrow_mut().run("window.workspace", json!({"name": workspace}));
+        println!("workspace {workspace}: {switched:?}");
+        app.borrow_mut().session.prefs.ui_density = density.to_owned();
+        frames(&mut fixture, 8);
+        let mut paint = fixture.take_paint().expect("paint");
+        if let (Some(dir), Some(renderer)) = (&shots, renderer.as_mut()) {
+            renderer.handle_delta(&mut paint.textures_delta);
+            let img = renderer.render(fixture.ctx(), &paint).expect("render");
+            img.save(format!("{dir}/{name}.png")).expect("save");
+            println!("saved {name} {}x{}", img.width(), img.height());
+        }
+    }
+}
+
 /// Saves one picture per panel in `KASHEEDA_SHOT_DIR`, the whole window in Arabic with that panel
 /// open (`panel_<id>.png`): the panels a reviewer asked to see, each on its own. A panel whose
 /// command refuses the document (no selection, no text) is printed and skipped.
