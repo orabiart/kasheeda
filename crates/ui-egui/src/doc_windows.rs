@@ -364,14 +364,6 @@ pub(crate) fn dock_all(app: &mut VectorcraftApp) {
     app.ui.floating.clear();
 }
 
-/// Gives the main window the keyboard when a floating document's OS window has it.
-#[cfg(not(target_arch = "wasm32"))]
-pub(crate) fn focus_main_window(app: &VectorcraftApp, ctx: &egui::Context) {
-    if WindowHost::of(ctx).viewports_available() && app.ui.floating.iter().any(|w| w.focused) {
-        ctx.send_viewport_cmd_to(egui::ViewportId::ROOT, egui::ViewportCommand::Focus);
-    }
-}
-
 /// Draw the floating document windows, after the main window's canvas, then the drop catcher of the main window's
 /// pane, which waited for the current window's body. Call once per frame from the main window. Art released over a
 /// pane in the frame the pointer reached it drops there then.

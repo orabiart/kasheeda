@@ -17,6 +17,10 @@ bundled-fonts = ["vectorcraft-text/bundled-fonts"]
 # feature still recognizes the files and refuses them with a message. The apps list it beside
 # `bundled-fonts`.
 heif = ["dep:heic-rs", "dep:rayon"]
+# The Craft apps' shared font store, which is also where the language packs (spelling dictionary and
+# hyphenation) are installed from. It is the build's one HTTPS client (ureq, rustls, ring): off, the
+# packs code keeps its [`packs::Backend`] seam and the store is simply absent, so nothing downloads.
+font-store = ["dep:craft-font-store"]
 
 [dependencies]
 craft-codepage = { workspace = true }
@@ -93,7 +97,7 @@ heic-rs = { version = "=0.1.4", default-features = false, features = ["std", "pa
 rayon = { version = "1.12", optional = true }
 # Language packs (packs.rs): the shared font store installs them and finds its folder. Already in
 # Cargo.lock (craft-font-manager), so this adds no new crate.
-craft-font-store = { workspace = true }
+craft-font-store = { workspace = true, optional = true }
 craft-font-catalog = { workspace = true }
 # The MAC that `grants.json` carries (grant_keys.rs) and the random key it is made with, which the
 # user's key store keeps: Keychain on macOS, Credential Manager on Windows, the Secret Service on
