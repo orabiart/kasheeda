@@ -19,7 +19,29 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError, RwLock};
 
+#[cfg(feature = "font-store")]
 pub use craft_font_store::Cancel;
+
+/// A build without the font store downloads nothing, so a cancel token is a flag of the same shape:
+/// the pack code and its tests build unchanged, and cancelling still reports the cancel.
+#[cfg(not(feature = "font-store"))]
+#[derive(Clone, Default)]
+pub struct Cancel(std::sync::Arc<std::sync::atomic::AtomicBool>);
+
+#[cfg(not(feature = "font-store"))]
+impl Cancel {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    pub fn cancel(&self) {
+        self.0.store(true, std::sync::atomic::Ordering::Relaxed);
+    }
+
+    pub fn cancelled(&self) -> bool {
+        self.0.load(std::sync::atomic::Ordering::Relaxed)
+    }
+}
 
 /// One pack the pack index lists.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -104,8 +126,11 @@ pub fn backend() -> Option<Arc<dyn Backend>> {
 /// on): the desktop app and `kasheeda-cli` call it at startup. Without a per-user folder there
 /// are no packs.
 pub fn use_font_store() {
-    let env = craft_font_catalog::FontEnv::from_process();
-    set_backend(craft_font_store::FontStore::for_agent(&env).map(|store| Arc::new(FontStoreBackend::new(store)) as Arc<dyn Backend>));
+    #[cfg(feature = "font-store")]
+    {
+        let env = craft_font_catalog::FontEnv::from_process();
+        set_backend(craft_font_store::FontStore::for_agent(&env).map(|store| Arc::new(FontStoreBackend::new(store)) as Arc<dyn Backend>));
+    }
 }
 
 /// Run installs and index fetches on a thread of their own (the desktop app, so its window keeps
@@ -312,18 +337,21 @@ pub fn remove(locale: &str) -> Result<(), String> {
 /// The pack index this build trusts: craft-i18n's Language pack release `language-packs-2` (75
 /// packs), pinned by the sha256 of its `index.json`. The font store reads
 /// `CRAFT_LANGUAGE_PACK_INDEX` itself, to try packs from a test index (testing only).
+#[cfg(feature = "font-store")]
 pub const PACK_INDEX: craft_font_store::PackIndexPin = craft_font_store::PackIndexPin {
     url: "https://github.com/storytold/craft-i18n/releases/download/language-packs-2/index.json",
     sha256: "b35c7aef0591177f18233b551da16035dcd615549ff874e169ffd19f16fea74b",
 };
 
 /// The font store as the packs [`Backend`].
+#[cfg(feature = "font-store")]
 struct FontStoreBackend {
     store: craft_font_store::FontStore,
     /// The index read or fetched last: an install takes its entry (URL, size, sha256) from it.
     index: Mutex<Option<craft_font_store::PackIndex>>,
 }
 
+#[cfg(feature = "font-store")]
 impl FontStoreBackend {
     fn new(store: craft_font_store::FontStore) -> Self {
         Self { store, index: Mutex::new(None) }
@@ -348,6 +376,7 @@ impl FontStoreBackend {
     }
 }
 
+#[cfg(feature = "font-store")]
 impl Backend for FontStoreBackend {
     fn packs_dir(&self) -> PathBuf {
         self.store.language_packs_dir()
@@ -383,7 +412,7 @@ impl Backend for FontStoreBackend {
 }
 
 /// The font store backend in `dir`, for tests that need the real store without a request.
-#[cfg(test)]
+#[cfg(all(test, feature = "font-store"))]
 pub(crate) fn font_store_in(dir: PathBuf) -> Arc<dyn Backend> {
     Arc::new(FontStoreBackend::new(craft_font_store::FontStore::new(dir, craft_font_store::Caller::Agent)))
 }

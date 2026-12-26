@@ -31,7 +31,7 @@ use super::state::SYSTEM_CLIPBOARD_POLL;
 use super::{
     Arc, AutomationRoots, ControlRequest, Receiver, Session, UiState, VectorcraftApp, View, ViewInfo, background, canvas, chrome, credits, dialogs,
     edits, export_progress, file_access, file_asks, fileio, font_menu, i18n, io, menus, opening, palette, panel_docking, panels, place, placing,
-    plugin_runs, prefs_dialog, recovery, retype_runs, screen_color, shortcuts, theme, trace_runs, unsaved, updates_ui,
+    plugin_runs, prefs_dialog, recovery, retype_runs, screen_color, shortcuts, theme, trace_runs, unsaved,
 };
 
 mod commands;
@@ -214,8 +214,6 @@ impl VectorcraftApp {
             pointer_waits: Vec::new(),
             context: 0,
             ui_ctx: None,
-            #[cfg(not(target_arch = "wasm32"))]
-            updates_rt: Default::default(),
             frame_rate: Default::default(),
             hover_doc: None,
             clipboard_out: None,
@@ -545,7 +543,6 @@ impl VectorcraftApp {
         // the density of the display that shows it.
         self.settle_screen_ppi_if_changed();
         self.refresh_replace_font_warning(false);
-        updates_ui::tick(self, ctx);
         // Read the system clipboard only when that alone decides whether Paste is enabled. A
         // background thread reads it where the host gives one (an unresponsive owner must never
         // stall the frame loop); otherwise, or once that thread is gone, it is read here, at most a

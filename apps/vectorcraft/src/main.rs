@@ -562,17 +562,6 @@ fn log_startup(nightly: bool) {
     }
 }
 
-/// Windows: the update helper is a copy of this program started with `--finish-update`. Nightly is
-/// updated by the Launcher, so it never starts one (`build_flavor` keeps its updater off).
-#[cfg(windows)]
-fn finish_pending_update(nightly: bool) {
-    if !nightly
-        && let Some(result) = craft::update::self_update::finish(&vectorcraft_ui_egui::UPDATE_APP, &std::env::args_os().skip(1).collect::<Vec<_>>())
-    {
-        std::process::exit(i32::from(result.is_err()));
-    }
-}
-
 fn main() -> std::process::ExitCode {
     // KASHEEDA: the phase-0 startup measurement starts here (KASHEEDA_STARTUP_TIMING=1 says so).
     vectorcraft_ui_egui::startup_timing::start();
@@ -582,8 +571,6 @@ fn main() -> std::process::ExitCode {
     // here too.
     let Some(arguments) = prepare_launch() else { return std::process::ExitCode::SUCCESS };
     let nightly = launch_profile::current().is_nightly();
-    #[cfg(windows)]
-    finish_pending_update(nightly);
     // Before any thread starts: the pointer must find a cursor theme on Wayland (#2450).
     #[cfg(target_os = "linux")]
     cursor_theme::apply();
@@ -906,9 +893,6 @@ fn main() -> std::process::ExitCode {
                 let mut app = VectorcraftApp::new(session, services(winit_window.clone()));
                 app.host = Arc::new(host);
                 app.adopt_context(&cc.egui_ctx);
-                // A nightly is updated by the Launcher: it never checks for a stable release, which
-                // would install this program's own updater over the nightly build.
-                app.set_startup_update_check(!nightly);
                 load_prefs(&mut app, &settings);
                 // KASHEEDA: the user's own themes, in a Themes folder beside the preferences. The
                 // three the appearance page starts from are written once; a theme is a device

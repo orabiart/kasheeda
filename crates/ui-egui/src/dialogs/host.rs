@@ -160,7 +160,6 @@ pub(crate) fn pump(app: &mut VectorcraftApp, ctx: &egui::Context) {
         crate::io::save::pump,
         crate::unsaved::pump,
         super::safe_mode::pump,
-        crate::updates_ui::pump,
         super::profile_mismatch::pump,
         crate::recovery::pump,
         super::missing_links::pump,
