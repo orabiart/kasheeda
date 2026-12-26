@@ -2727,10 +2727,10 @@ mod candidate_tests {
             assert!(resolve_text_wrap(&mut doc).is_ok());
             let warped = ai::WarpedType::unchecked(vec![(id, (*look).clone())]);
             let filled = std::collections::HashMap::from([(id, Filled { text: vec![id], objects: vec![id] })]);
-            let mut notes = vec![];
+            let mut notes = crate::import::Notes::new();
             let settled = settle_warped_type(warped, &mut doc, &filled, &BTreeSet::new(), [&BTreeSet::new(); 2], &mut vec![], &mut notes);
             assert_eq!(settled.is_ok(), ok, "{texts} text objects");
-            assert_eq!(notes, ["warped text objects that came in as drawn art, not as editable type: 1"]);
+            assert_eq!(notes.shown, ["warped text objects that came in as drawn art, not as editable type: 1"]);
         }
     }
 

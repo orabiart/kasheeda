@@ -12266,7 +12266,7 @@ fn live_envelope_kinds() -> Vec<(&'static str, vectorcraft_doc::live::EnvelopeKi
 
 /// `doc` written and read back from its editing data: the top object on its first layer, the
 /// writer's warnings and the reader's notes.
-fn envelope_back(doc: &Document) -> (Node, Vec<String>, Vec<String>) {
+fn envelope_back(doc: &Document) -> (Node, Vec<String>, crate::import::Notes) {
     let (p, warnings) = private_data(doc, &opts()).unwrap();
     let (back, notes) = crate::ai_alone(&p.data).unwrap();
     let a = back.layers[0].children().unwrap();
@@ -12509,7 +12509,7 @@ fn envelopes_past_the_readers_checks_are_written_as_their_art() {
 /// A document of `envelopes` envelopes and `images` embedded images with one Warp, the images first
 /// when `images_first`, saved and opened again: the live envelopes, the images with their Warp live
 /// and all the objects it opens with, the save's warnings and the open's notes.
-fn envelopes_and_warped_images(envelopes: usize, images: usize, images_first: bool) -> (usize, usize, usize, Vec<String>, Vec<String>) {
+fn envelopes_and_warped_images(envelopes: usize, images: usize, images_first: bool) -> (usize, usize, usize, Vec<String>, crate::import::Notes) {
     use vectorcraft_doc::live::{EnvelopeKind, EnvelopeOptions};
     let mut doc = Document::new(200.0, 100.0);
     let layer = doc.layers[0].id;
@@ -12711,7 +12711,7 @@ fn on_large_canvas(mut doc: Document) -> Document {
 }
 
 /// A route an envelope was read back by: its name, the envelope and the reader's notes.
-type EnvelopeRoute = (&'static str, Node, Vec<String>);
+type EnvelopeRoute = (&'static str, Node, crate::import::Notes);
 
 /// The envelope `doc` holds alone on its first layer, read back from the editing data alone and
 /// beside a page that draws as `doc` does ([`read_with_page`]); and the writer's warnings.
@@ -12987,7 +12987,7 @@ fn alone(envelope: Node) -> Document {
 /// `doc` written, then read back through its editing copy beside a page that draws as `doc` does,
 /// its live objects as their art: the objects on its first layer, the writer's warnings and the
 /// reader's notes.
-fn read_with_page(doc: &Document) -> (Vec<Arc<Node>>, Vec<String>, Vec<String>) {
+fn read_with_page(doc: &Document) -> (Vec<Arc<Node>>, Vec<String>, crate::import::Notes) {
     let (p, warnings) = private_data(doc, &opts()).unwrap();
     let mut page = doc.clone();
     let ids: Vec<vectorcraft_doc::NodeId> = page.layers[0].children().into_iter().flatten().map(|n| n.id).collect();
