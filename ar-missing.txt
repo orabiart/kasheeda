@@ -1,0 +1,55 @@
+menu strings (10):
+  Enter
+  Esc
+  PDF
+  Q
+  Shift
+  Theme
+  Turn the Nib
+  X11 (XWayland)
+  كشيدة — مضغوط
+  كشيدة — هادئ
+
+tl! strings (1):
+  PDF
+
+undo labels (1):
+  Turn the Nib
+
+undo label templates (0):
+
+effect names (0):
+
+messages (27):
+  Return to Stroke: no outlined strokes selected
+  `alternates` must be an array of {{index, form}}
+  `angle` must be a finite angle in degrees
+  `id` is not a path in this document
+  `kashidas` must be an array of {{after, length}}
+  `nibTurns` must be an array of [t, angle]
+  `nibTurns` must rise along the stroke
+  `nibTurns` takes at most {MAX_NIB_TURNS} turns
+  `preset` must be one of naskh, thuluth, ruqaa, kufi, dot, not `{name}`
+  `t` must be from 0 to 1, not {t}
+  `{key}` must be a finite angle in degrees
+  a kashida's `length` must be from 0 to 2000 of the letterforms' units
+  a nib turn's `t` must be from 0 to 1, not {t}
+  a nib turn's angle must be a finite angle in degrees
+  each alternate needs an integer `index`
+  each alternate's `form` must be "n", "i", "m" or "f"
+  each kashida needs a number `length`
+  each kashida needs an integer `after`
+  each nib turn is [t, angle]
+  each nib turn's `t` must be a number
+  each nib turn's angle must be a number
+  give `angle` with `t`, or `angleStart` and `angleEnd`
+  no Arabic pen stroke selected: the selected object was not drawn with the reed pen, or was drawn before the pen kept its spine
+  not an RTF file: it doesn't start with {{\rtf
+  postScriptAI must be true or false
+  the stroke is too short for the pen to draw
+  two alternates name the same letter
+
+render-site labels (0):
+
+swatch names (0):
+

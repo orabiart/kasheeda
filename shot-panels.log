@@ -1,0 +1,1895 @@
+[1m[33mwarning[0m[1m: missing `[lints]` to inherit `[workspace.lints]`[0m
+  [1m[94m--> [0mapps/kasheeda-bench/Cargo.toml
+   [1m[94m= [0m[1mnote[0m: `cargo::missing_lints_inheritance` is set to `warn` by default
+[1m[96mhelp[0m: to inherit `workspace.lints, add:
+   [1m[94m|[0m
+[1m[94m16[0m [92m~ [0mserde_json.workspace = true
+[1m[94m17[0m [92m+ [lints][0m
+[1m[94m18[0m [92m+ workspace = true[0m
+   [1m[94m|[0m
+[1m[96mhelp[0m: to clarify your intent to not inherit, add:
+   [1m[94m|[0m
+[1m[94m16[0m [92m~ [0mserde_json.workspace = true
+[1m[94m17[0m [92m+ [lints][0m
+   [1m[94m|[0m
+[1m[33mwarning[0m: `kasheeda-bench` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: unused import: `crate::rails::RailDensity`[0m
+ [1m[94m--> [0mvendor/craft-libs/crates/ui-panels/src/docking/targets.rs:9:5
+  [1m[94m|[0m
+[1m[94m9[0m [1m[94m|[0m use crate::rails::RailDensity;
+  [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `craft-ui-panels` (lib) generated 1 warning (run `cargo fix --lib -p craft-ui-panels` to apply 1 suggestion)
+[1m[33mwarning[0m[1m: unused import: `StrokeTrail`[0m
+ [1m[94m--> [0mvendor/craft-libs/crates/ui-canvas/src/canvas_controls/brush/trials.rs:4:27
+  [1m[94m|[0m
+[1m[94m4[0m [1m[94m|[0m use super::{CoverageMask, StrokeTrail};
+  [1m[94m|[0m                           [1m[33m^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused imports: `on_canvas_view` and `story_view`[0m
+ [1m[94m--> [0mvendor/craft-libs/crates/ui-canvas/src/canvas_controls/brush/trials.rs:5:44
+  [1m[94m|[0m
+[1m[94m5[0m [1m[94m|[0m use crate::canvas::testing::canvas_story::{on_canvas_view, story_view};
+  [1m[94m|[0m                                            [1m[33m^^^^^^^^^^^^^^[0m  [1m[33m^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: unused import: `crate::contract::Show as _`[0m
+ [1m[94m--> [0mvendor/craft-libs/crates/ui-canvas/src/canvas_controls/brush/trials.rs:6:5
+  [1m[94m|[0m
+[1m[94m6[0m [1m[94m|[0m use crate::contract::Show as _;
+  [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: unused import: `Frames`[0m
+ [1m[94m--> [0mvendor/craft-libs/crates/ui-canvas/src/canvas_controls/brush/trials.rs:8:22
+  [1m[94m|[0m
+[1m[94m8[0m [1m[94m|[0m use crate::testing::{Frames, trial};
+  [1m[94m|[0m                      [1m[33m^^^^^^[0m
+
+[1m[33mwarning[0m[1m: unused imports: `Shape` and `Ui`[0m
+  [1m[94m--> [0mvendor/craft-libs/crates/ui-canvas/src/canvas_controls/brush/trials.rs:10:12
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m use egui::{Shape, Ui};
+   [1m[94m|[0m            [1m[33m^^^^^[0m  [1m[33m^^[0m
+
+[1m[33mwarning[0m[1m: function `stamped` is never used[0m
+  [1m[94m--> [0mvendor/craft-libs/crates/ui-canvas/src/canvas_controls/brush/trials.rs:12:4
+   [1m[94m|[0m
+[1m[94m12[0m [1m[94m|[0m fn stamped(serials: &mut Serials) -> CoverageMask {
+   [1m[94m|[0m    [1m[33m^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `craft-ui-canvas` (lib) generated 6 warnings (run `cargo fix --lib -p craft-ui-canvas` to apply 5 suggestions)
+[1m[33mwarning[0m: craft-proof@0.1.0: CRAFT_I18N_DIR is unset: craft-proof embeds no Language data (English spelling falls back to system Hunspell or the built-in Moby word list; no hyphenation)
+[1m[33mwarning[0m[1m: unused variable: `stroke`[0m
+   [1m[94m--> [0mcrates/brush/src/arabic_pen.rs:171:96
+    [1m[94m|[0m
+[1m[94m171[0m [1m[94m|[0m [1m[94m...[0mp: &BezPath, weight: f64, stroke: &StrokeLayer) -> Vec<TaggedContour> {
+    [1m[94m|[0m                              [1m[33m^^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_stroke`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `ss`[0m
+  [1m[94m--> [0mcrates/brush/src/outline.rs:63:19
+   [1m[94m|[0m
+[1m[94m63[0m [1m[94m|[0m         let (pts, ss) = span(&c.poly, &s, a, b);
+   [1m[94m|[0m                   [1m[33m^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_ss`[0m
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+   [1m[94m--> [0mcrates/brush/src/qalam.rs:100:13
+    [1m[94m|[0m
+[1m[94m100[0m [1m[94m|[0m     let mut flush = |tok: &mut String, nums: &mut Vec<f64>| {
+    [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^[0m
+    [1m[94m|[0m         [1m[94m|[0m
+    [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+   [1m[94m--> [0mcrates/brush/src/qalam.rs:108:13
+    [1m[94m|[0m
+[1m[94m108[0m [1m[94m|[0m     let mut emit = |cmd: char, nums: &mut Vec<f64>, path: &mut BezPath, open: &mut bool| {
+    [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^[0m
+    [1m[94m|[0m         [1m[94m|[0m
+    [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m: `vectorcraft-brush` (lib) generated 4 warnings (run `cargo fix --lib -p vectorcraft-brush` to apply 4 suggestions)
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+  [1m[94m--> [0mcrates/engine/src/cmd/draw2/arabicpen.rs:35:13
+   [1m[94m|[0m
+[1m[94m35[0m [1m[94m|[0m     let mut angle = |key: &str, into: &mut f64| -> Result<()> {
+   [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^[0m
+   [1m[94m|[0m         [1m[94m|[0m
+   [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+  [1m[94m--> [0mcrates/engine/src/cmd/draw2/arabicpen.rs:47:13
+   [1m[94m|[0m
+[1m[94m47[0m [1m[94m|[0m     let mut within = |key: &str, lo: f64, hi: f64, into: &mut f64| -> Result<()> {
+   [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^^[0m
+   [1m[94m|[0m         [1m[94m|[0m
+   [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+   [1m[94m--> [0mcrates/engine/src/cmd/draw2/arabicpen.rs:153:23
+    [1m[94m|[0m
+[1m[94m153[0m [1m[94m|[0m         && let Ok(mut st) = s.doc_mut()
+    [1m[94m|[0m                   [1m[94m----[0m[1m[33m^^[0m
+    [1m[94m|[0m                   [1m[94m|[0m
+    [1m[94m|[0m                   [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m: `vectorcraft-engine` (lib) generated 3 warnings (run `cargo fix --lib -p vectorcraft-engine` to apply 3 suggestions)
+[1m[33mwarning[0m[1m: unused doc comment[0m
+   [1m[94m--> [0mcrates/ui-egui/src/canvas.rs:101:1
+    [1m[94m|[0m
+[1m[94m101[0m [1m[94m|[0m /// Paint the current window's document canvas, or the Home screen, or an empty window.
+    [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mrustdoc does not generate documentation for macro invocations[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused doc comment[0m
+  [1m[94m--> [0mcrates/ui-egui/src/kasheeda_rail.rs:54:1
+   [1m[94m|[0m
+[1m[94m54[0m [1m[94m|[0m [1m[33m/[0m /// The rect the Tools rail was last drawn in.
+[1m[94m55[0m [1m[94m|[0m [1m[33m|[0m ///
+[1m[94m56[0m [1m[94m|[0m [1m[33m|[0m /// The comp's rail has no grip bar, so the rail moves by a press on its own empty space: the press
+[1m[94m57[0m [1m[94m|[0m [1m[33m|[0m /// goes to a button where there is one, and to the rail otherwise. The rect is kept here so a drag
+[1m[94m58[0m [1m[94m|[0m [1m[33m|[0m /// can be tested by pressing on it, and so the line that says where it will dock is drawn at the
+[1m[94m59[0m [1m[94m|[0m [1m[33m|[0m /// edge the pointer is on.
+   [1m[94m|[0m [1m[33m|_[0m[1m[94m--------------------------[0m[1m[33m^[0m
+   [1m[94m|[0m   [1m[94m|[0m
+   [1m[94m|[0m   [1m[94mrustdoc does not generate documentation for macro invocations[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+[1m[33mwarning[0m[1m: unused doc comment[0m
+  [1m[94m--> [0mcrates/ui-egui/src/kasheeda_rail.rs:64:1
+   [1m[94m|[0m
+[1m[94m64[0m [1m[94m|[0m /// Where a press on the rail's empty space grabbed it, while the pointer holds it.
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mrustdoc does not generate documentation for macro invocations[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+[1m[33mwarning[0m[1m: unused import: `craft::behavior::Mixed`[0m
+  [1m[94m--> [0mcrates/ui-egui/src/prefs_dialog/model.rs:10:5
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m use craft::behavior::Mixed;
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused import: `craft::ui::display::Text`[0m
+  [1m[94m--> [0mcrates/ui-egui/src/prefs_dialog/model.rs:14:5
+   [1m[94m|[0m
+[1m[94m14[0m [1m[94m|[0m use craft::ui::display::Text;
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: unused import: `craft::ui::text::TextField`[0m
+  [1m[94m--> [0mcrates/ui-egui/src/prefs_dialog/model.rs:16:5
+   [1m[94m|[0m
+[1m[94m16[0m [1m[94m|[0m use craft::ui::text::TextField;
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated type alias `egui::WidgetType`: Renamed to `egui::Role` (a re-export of `accesskit::Role`). Note that some variants were renamed too, e.g. `WidgetType::TextEdit` is now `Role::TextInput`.[0m
+  [1m[94m--> [0mcrates/ui-egui/src/kasheeda_rail.rs:27:61
+   [1m[94m|[0m
+[1m[94m27[0m [1m[94m|[0m     response.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label));
+   [1m[94m|[0m                                                             [1m[33m^^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(deprecated)]` on by default
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+   [1m[94m--> [0mcrates/ui-egui/src/canvas/home.rs:126:55
+    [1m[94m|[0m
+[1m[94m126[0m [1m[94m|[0m                 let hit = ui.interact(rect, egui::Id::new(("learn-card", skill.id)), egui::Sense::click());
+    [1m[94m|[0m                                                       [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+   [1m[94m--> [0mcrates/ui-egui/src/kasheeda_floating.rs:157:18
+    [1m[94m|[0m
+[1m[94m157[0m [1m[94m|[0m     let id = Id::new("kasheeda-properties-card");
+    [1m[94m|[0m                  [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+   [1m[94m--> [0mcrates/ui-egui/src/kasheeda_floating.rs:336:18
+    [1m[94m|[0m
+[1m[94m336[0m [1m[94m|[0m     let id = Id::new(("kasheeda-card", which == Card::Layers));
+    [1m[94m|[0m                  [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+   [1m[94m--> [0mcrates/ui-egui/src/kasheeda_floating.rs:440:80
+    [1m[94m|[0m
+[1m[94m440[0m [1m[94m|[0m     let painter = ui.ctx().layer_painter(egui::LayerId::new(Order::Middle, Id::new("kasheeda-notch"))).with_clip_rect(rect.expand(N[1m[94m...[0m
+    [1m[94m|[0m                                                                                [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+  [1m[94m--> [0mcrates/ui-egui/src/kasheeda_kashida.rs:43:45
+   [1m[94m|[0m
+[1m[94m43[0m [1m[94m|[0m     ui.ctx().data_mut(|d| d.insert_temp(Id::new(HANDLES), Vec::<(usize, egui::Pos2)>::new()));
+   [1m[94m|[0m                                             [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+  [1m[94m--> [0mcrates/ui-egui/src/kasheeda_kashida.rs:84:22
+   [1m[94m|[0m
+[1m[94m84[0m [1m[94m|[0m         let id = Id::new(("kasheeda-kashida", placed.id, after));
+   [1m[94m|[0m                      [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+  [1m[94m--> [0mcrates/ui-egui/src/kasheeda_kashida.rs:94:71
+   [1m[94m|[0m
+[1m[94m94[0m [1m[94m|[0m             let mut list = d.get_temp::<Vec<(usize, egui::Pos2)>>(Id::new(HANDLES)).unwrap_or_default();
+   [1m[94m|[0m                                                                       [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+  [1m[94m--> [0mcrates/ui-egui/src/kasheeda_kashida.rs:96:31
+   [1m[94m|[0m
+[1m[94m96[0m [1m[94m|[0m             d.insert_temp(Id::new(HANDLES), list);
+   [1m[94m|[0m                               [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+   [1m[94m--> [0mcrates/ui-egui/src/kasheeda_kashida.rs:242:61
+    [1m[94m|[0m
+[1m[94m242[0m [1m[94m|[0m     ctx.data(|d| d.get_temp::<Vec<(usize, egui::Pos2)>>(Id::new(HANDLES)).unwrap_or_default())
+    [1m[94m|[0m                                                             [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+   [1m[94m--> [0mcrates/ui-egui/src/kasheeda_rail.rs:144:77
+    [1m[94m|[0m
+[1m[94m144[0m [1m[94m|[0m     ctx.layer_painter(egui::LayerId::new(egui::Order::Foreground, egui::Id::new("kasheeda-rail-drop")))
+    [1m[94m|[0m                                                                             [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+  [1m[94m--> [0mcrates/ui-egui/src/credits.rs:78:13
+   [1m[94m|[0m
+[1m[94m78[0m [1m[94m|[0m     let mut info = AboutInfo::new(crate::os_window::name(), tl!("Open-source vector illustration in pure Rust."), crate::os_window::[1m[94m...[0m
+   [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^[0m
+   [1m[94m|[0m         [1m[94m|[0m
+   [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+    [1m[94m--> [0mcrates/ui-egui/src/i18n/tests.rs:1234:13
+     [1m[94m|[0m
+[1m[94m1234[0m [1m[94m|[0m     let mut add = |out: &mut String, what: &str, missing: BTreeSet<String>| {
+     [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^[0m
+     [1m[94m|[0m         [1m[94m|[0m
+     [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+   [1m[94m--> [0mcrates/ui-egui/src/app/tests.rs:176:13
+    [1m[94m|[0m
+[1m[94m176[0m [1m[94m|[0m     let mut frame_events = |fixture: &mut Fixture, events: Vec<Event>| {
+    [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^^^^^^^^[0m
+    [1m[94m|[0m         [1m[94m|[0m
+    [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+    [1m[94m--> [0mcrates/ui-egui/src/app/tests.rs:1247:13
+     [1m[94m|[0m
+[1m[94m1247[0m [1m[94m|[0m     let mut frame = |fixture: &mut Fixture, events: Vec<Event>| -> f64 {
+     [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^[0m
+     [1m[94m|[0m         [1m[94m|[0m
+     [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+    [1m[94m--> [0mcrates/ui-egui/src/app/tests.rs:1426:13
+     [1m[94m|[0m
+[1m[94m1426[0m [1m[94m|[0m     let mut frame = |app: &Rc<RefCell<VectorcraftApp>>, fixture: &mut Fixture| {
+     [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^[0m
+     [1m[94m|[0m         [1m[94m|[0m
+     [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m[1m: function `set_alternates` is never used[0m
+   [1m[94m--> [0mcrates/ui-egui/src/panels/arabic_word.rs:257:15
+    [1m[94m|[0m
+[1m[94m257[0m [1m[94m|[0m pub(crate) fn set_alternates(ctx: &egui::Context, list: &[(usize, char)]) {
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `vectorcraft-ui-egui` (lib test) generated 23 warnings (run `cargo fix --lib -p vectorcraft-ui-egui --tests` to apply 8 suggestions)
+[1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 0.44s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/vectorcraft-ui-egui/b9a38806fbf8a6e9/out/vectorcraft_ui_egui-b9a38806fbf8a6e9)
+
+running 1555 tests
+test panels::actions::tests::button_mode_switches_the_view_and_is_kept_with_the_preferences ... ok
+test panels::actions::tests_edits::an_excluded_stop_does_not_hold_and_batch_refuses_an_included_one ... ok
+test panels::actions::tests_edits::action_options_sets_the_function_key_and_color_and_keeps_the_steps ... ok
+test panels::actions::tests_edits::an_align_step_to_the_key_object_fails_without_a_key ... ok
+test panels::actions::tests_edits::an_inserted_align_item_keeps_the_align_to_of_its_insertion ... ok
+test panels::actions::tests_edits::an_inserted_align_item_with_anchors_selected_keeps_the_menu_params ... ok
+test panels::actions::tests_edits::batch_refuses_an_action_with_a_view_step ... ok
+test panels::actions::tests_edits::an_inserted_pathfinder_effect_item_keeps_the_pathfinder_options_of_its_insertion ... ok
+test panels::actions::tests_edits::delete_after_new_set_targets_the_new_set ... ok
+test panels::actions::tests_edits::delete_selection_asks_and_then_deletes_the_selected_set ... ok
+test panels::actions::tests_edits::create_new_set_names_a_set_that_recordings_go_into ... ok
+test panels::actions::tests_edits::clear_deletes_every_set_and_clears_what_named_them ... ok
+test panels::actions::tests_edits::delete_step_keeps_an_open_record_stop_on_its_place ... ok
+test panels::actions::tests_edits::delete_step_removes_one_step_and_moves_the_exclusions_up ... ok
+test panels::actions::tests_edits::clear_refuses_bad_params_changed_sets_and_a_running_action ... ok
+test panels::actions::tests_edits::delete_step_refuses_bad_params_and_changes_nothing ... ok
+test panels::actions::tests_edits::deleting_the_default_and_the_last_set_leaves_an_empty_panel ... ok
+test panels::actions::tests_edits::deleting_a_set_closes_its_batch_dialog ... ok
+test panels::actions::tests_edits::deleting_sets_keeps_a_recording_in_its_set ... ok
+test panels::actions::tests_edits::deleting_sets_moves_or_clears_the_selected_action ... ok
+test panels::actions::tests_edits::insert_menu_item_goes_after_the_given_step_or_at_the_end_runs_nothing_and_plays_as_the_menu_runs_it ... ok
+test panels::actions::tests_edits::insert_menu_item_refuses_what_no_menu_item_runs_and_changes_nothing ... ok
+test panels::actions::tests_edits::insert_select_object_goes_after_the_given_step_and_plays_as_a_selection_by_note ... ok
+test panels::actions::tests_edits::insert_select_object_refuses_bad_params_and_changes_nothing ... ok
+test panels::actions::tests_edits::insert_select_path_refuses_what_is_not_one_whole_path_and_changes_nothing ... ok
+test panels::actions::tests_edits::insert_select_path_stores_the_selected_path_changes_nothing_and_plays_by_selecting_it ... ok
+test panels::actions::tests_edits::insert_stop_refuses_bad_params_and_changes_nothing ... ok
+test panels::actions::tests_edits::insert_stop_goes_after_the_given_step_or_at_the_end_and_keeps_exclusions ... ok
+test panels::actions::tests_edits::move_step_between_actions_and_sets_keeps_file_roundtrip ... ok
+test panels::actions::tests_edits::move_step_within_action_updates_order_exclusions_and_selection ... ok
+test panels::actions::tests_edits::new_action_asks_for_a_name_and_set_and_records_into_the_new_action ... ok
+test panels::actions::tests_edits::every_pathfinder_effect_item_step_holds_the_options_its_click_applies ... ok
+test panels::actions::tests_edits::ok_deletes_the_asked_set_after_an_earlier_set_is_deleted_under_the_question ... ok
+test panels::actions::tests_edits::new_action_refuses_bad_params_and_adds_nothing ... ok
+test panels::actions::tests_edits::options_with_a_field_that_is_not_an_index_change_nothing ... ok
+test panels::actions::tests_edits::rename_action_renames_one_action_and_refuses_bad_params ... ok
+test panels::actions::tests_edits::reset_and_clear_ask_before_they_change_the_sets ... ok
+test panels::actions::tests_edits::move_step_rejects_invalid_and_oversize_destinations_without_changes ... ok
+test panels::actions::tests_edits::reset_append_adds_the_built_in_set_with_a_free_number_and_keeps_the_rest ... ok
+test panels::actions::tests_edits::reset_on_the_built_in_set_makes_it_current_then_changes_nothing ... ok
+test panels::actions::tests_edits::reset_params_text_names_the_question_key_ui_inspect_lists ... ok
+test panels::actions::tests_edits::set_edits_keep_an_open_record_stop_on_its_action ... ok
+test panels::actions::tests_edits::reset_replaces_every_set_with_the_built_in_set_and_clears_what_named_the_old_ones ... ok
+test panels::actions::tests_edits::reset_refuses_bad_params_and_a_running_action_and_changes_nothing ... ok
+test panels::actions::tests_edits::stale_action_options_do_not_rename_the_copy_that_took_its_index ... ok
+test panels::actions::tests_edits::step_and_set_edits_keep_an_open_insert_menu_item_on_its_place ... ok
+test panels::actions::tests_edits::the_duplicate_command_copies_by_index_and_keeps_recordings_and_dialogs_in_place ... ok
+test panels::actions::tests_edits::stale_set_options_do_not_rename_the_set_that_took_its_index ... ok
+test panels::actions::tests_files::a_saved_select_object_step_survives_and_bad_ones_are_refused ... ok
+test panels::actions::tests_files::a_recording_after_a_restart_goes_into_the_set_current_before_it ... ok
+test panels::actions::tests_files::a_saved_current_set_that_is_gone_falls_back_to_the_first_set ... ok
+test panels::actions::tests_files::a_saved_select_path_step_survives_and_a_damaged_one_is_refused ... ok
+test panels::actions::tests_files::a_saved_view_step_survives_as_version_6 ... ok
+test panels::actions::tests_files::a_saved_stop_survives_and_older_files_still_load ... ok
+test panels::actions::tests_files::a_step_with_no_label_is_left_out ... ok
+test panels::actions::tests_files::an_inserted_menu_item_saves_and_loads ... ok
+test panels::actions::tests_files::another_apps_set_saves_and_loads_back_with_its_excluded_steps ... ok
+test panels::actions::tests_files::excluded_steps_do_not_play_and_survive_saved_sets ... ok
+test panels::actions::tests_files::browser_picks_load_and_replace_action_sets_without_a_file_reader ... ok
+test panels::actions::tests_files::load_actions_adds_a_set_and_keeps_the_others ... ok
+test panels::actions::tests_files::load_actions_bounds_what_it_reports_of_unknown_commands ... ok
+test panels::actions::tests_files::load_actions_names_another_apps_set_after_its_file ... ok
+test panels::actions::tests_files::load_actions_reads_another_apps_action_set ... ok
+test panels::actions::tests_files::load_actions_reads_a_file_no_further_than_one_byte_past_its_limit ... ok
+test panels::actions::tests_files::load_actions_reads_set_selection_steps_as_select_object ... ok
+test panels::actions::tests_files::built_in_actions_play_and_edit_the_drawing ... ok
+test panels::actions::tests_files::load_actions_refuses_a_file_that_is_not_an_action_set ... ok
+test panels::actions::tests_files::load_actions_reports_steps_with_unknown_commands ... ok
+test panels::actions::tests_files::recorded_values_keep_a_step_out ... ok
+test panels::actions::tests_files::loaded_preferences_read_a_damaged_automatic_align_to_as_off ... ok
+test panels::actions::tests_files::replace_actions_clears_what_named_the_old_sets_and_reads_aia_files ... ok
+test panels::actions::tests_files::save_actions_does_not_write_a_set_load_actions_refuses ... ok
+test panels::actions::tests_files::save_actions_and_load_actions_round_trip_a_set ... ok
+test panels::actions::tests_files::save_actions_refuses_a_step_that_sets_a_folder_preference ... ok
+test panels::actions::tests_files::replace_actions_refuses_bad_params_bad_files_and_a_running_action ... ok
+test panels::actions::tests_files::step_bytes_count_what_a_step_adds_to_an_action_set_file ... ok
+test panels::actions::tests_files::save_actions_saves_the_set_it_was_chosen_for ... ok
+test panels::actions::tests_files::steps_stand_for_commands_that_run_with_no_values ... ok
+test panels::actions::tests_files::steps_do_not_stand_for_file_commands_paste_undo_or_add_ons ... ok
+test panels::actions::tests_files::set_selection_steps_with_bad_values_are_left_out ... ok
+test panels::actions::tests_files::the_built_in_reflect_follows_the_turned_box ... ok
+test panels::actions::tests_keys::a_double_press_shortcut_keeps_the_function_key ... ok
+test panels::actions::tests_keys::action_keys_and_a_command_shortcut_in_one_frame_all_run ... ok
+test panels::actions::tests_keys::function_keys_and_colors_are_kept_with_the_preferences_and_in_set_files ... ok
+test panels::actions::tests_keys::an_action_key_runs_a_shortcut_for_the_web_build ... ok
+test panels::actions::tests_keys::an_action_keeps_a_commands_ctrl_shortcut_for_a_cmd_function_key ... ok
+test panels::actions::tests_keys::loaded_preferences_keep_function_keys_and_skip_reserved_keys_at_playback ... ok
+test panels::actions::tests_keys::function_keys_play_their_action_and_preserve_other_assignments ... ok
+test panels::actions::tests_keys::shortcut_precedence_assignment_preserves_command_bindings ... ok
+test panels::actions::tests_keys::shortcut_precedence_command_edits_retain_action_keys ... ok
+test panels::actions::tests_keys::shortcut_precedence_applies_while_the_type_tool_edits ... ok
+test panels::actions::tests_keys::shortcut_precedence_preferences_and_files_retain_action_keys ... ok
+test panels::actions::tests_limits::a_deleted_recording_action_does_not_limit_recorded_commands ... ok
+test panels::actions::tests_keys::shortcut_precedence_duplicate_keys_play_the_first_action_once ... ok
+test panels::actions::tests_limits::a_journal_rewrite_or_a_direct_commit_is_checked_on_the_next_frame ... ok
+test panels::actions::tests_limits::a_recorded_command_whose_noted_values_do_not_fit_is_left_out ... ok
+test panels::actions::tests_limits::a_stop_reached_while_recording_a_full_action_is_left_out ... ok
+test panels::actions::tests_limits::a_recorded_batch_that_edits_another_document_is_left_out_when_it_grows ... ok
+test panels::actions::tests_limits::duplicate_keeps_action_set_files_within_their_limits ... ok
+test panels::actions::tests_limits::a_set_renamed_while_it_records_is_measured_again ... ok
+test panels::actions::tests_limits::inserted_steps_keep_an_action_set_that_load_actions_reads ... ok
+test panels::actions::tests_limits::excluding_steps_keeps_an_action_set_file_within_8_mib ... ok
+test panels::actions::tests_limits::place_cursor_exec_checks_recording_step_limit_on_completion ... ok
+test panels::actions::tests_limits::new_action_keeps_an_action_set_file_within_its_limits ... ok
+test panels::actions::tests_limits::recorded_commands_keep_an_action_at_10_000_steps ... ok
+test panels::actions::tests_limits::load_actions_refuses_a_set_that_would_save_larger_than_8_mib ... ok
+test panels::actions::tests_limits::recorded_commands_keep_an_action_set_file_within_8_mib ... ok
+test panels::actions::tests_limits::script_run_checks_recording_step_limit_on_completion ... ok
+test panels::actions::tests_limits::steps_inserted_into_a_recording_keep_an_action_set_that_load_actions_reads ... ok
+test panels::actions::tests_limits::renaming_keeps_an_action_set_file_within_8_mib ... ok
+test panels::actions::tests_limits::steps_recorded_after_an_exclusion_past_the_last_step_are_included ... ok
+test panels::actions::tests_limits::steps_inserted_into_the_action_being_recorded_into_count_the_recorded_steps ... ok
+test panels::actions::tests_limits::stop_leaves_out_recorded_steps_past_the_limits ... ok
+test panels::actions::tests_limits::tool_commit_checks_recording_step_limit ... ok
+test panels::actions::tests_limits::tool_exec_checks_recording_byte_limit ... ok
+test panels::actions::tests_limits::script_run_checks_recording_byte_limit_on_completion ... ok
+test panels::actions::tests_menu::menu_insert_rows_open_their_dialog_on_the_selected_step_the_action_end_or_the_recording ... ok
+test panels::actions::tests_menu::the_panel_menu_states_follow_selection_recording_and_playback ... ok
+test panels::actions::tests_limits::tool_commit_checks_recording_byte_limit ... ok
+test panels::actions::tests_limits::tool_exec_checks_recording_step_limit ... ok
+test panels::actions::tests_playback::a_failing_view_item_names_the_step_in_the_action ... ok
+test panels::actions::tests_playback::a_failing_step_after_a_view_item_keeps_what_played_before_it ... ok
+test panels::actions::tests_playback::a_failing_step_ends_a_paced_playback_with_its_error ... ok
+test panels::actions::tests_playback::a_script_plays_the_actions_on_the_active_artboard ... ok
+test panels::actions::tests_playback::a_script_plays_the_panels_actions ... ok
+test panels::actions::tests_playback::a_paced_error_names_the_step_in_the_action ... ok
+test panels::actions::tests_playback::a_paced_playback_ends_when_another_document_becomes_active ... ok
+test panels::actions::tests_playback::a_view_step_played_while_recording_is_recorded ... ok
+test panels::actions::tests_playback::a_select_path_step_plays_step_by_step_and_a_changed_path_ends_the_playback ... ok
+test panels::actions::tests_playback::actions_play_on_the_artboard_active_when_they_play ... ok
+test panels::actions::tests_playback::a_select_object_step_that_finds_nothing_stops_the_playback ... ok
+test panels::actions::tests_playback::an_action_with_a_key_no_longer_read_still_plays ... ok
+test panels::actions::tests_playback::accelerated_playback_plays_every_step_as_one_undo_step ... ok
+test panels::actions::tests_playback::an_action_with_an_unknown_command_does_not_play ... ok
+test panels::actions::tests_playback::an_action_recorded_while_another_plays_plays_its_steps ... ok
+test panels::actions::tests_playback::an_error_counts_excluded_steps ... ok
+test panels::actions::tests_playback::an_error_after_a_view_item_names_the_step_in_the_action ... ok
+test panels::actions::tests_playback::an_error_in_a_recorded_batch_names_the_batch_step ... ok
+test panels::actions::tests_playback::an_error_of_the_whole_batch_names_no_step ... ok
+test panels::actions::tests_playback::an_inserted_menu_item_plays_step_by_step ... ok
+test panels::actions::tests_playback::automatic_align_reaches_the_align_steps_of_a_recorded_batch_run ... ok
+test panels::actions::tests_playback::an_inserted_view_item_plays_in_its_place_at_accelerated ... ok
+test panels::actions::tests_playback::an_inserted_view_item_plays_step_by_step_and_with_pauses ... ok
+test panels::actions::tests_playback::distribute_actions_play_on_the_artboard_active_when_they_play ... ok
+test panels::actions::tests_playback::closing_the_playing_document_ends_a_paced_playback ... ok
+test panels::actions::tests_playback::pause_for_starts_each_pause_in_the_frame_after_the_step ... ok
+test panels::actions::tests_playback::control_requests_come_before_the_step_that_is_due ... ok
+test panels::actions::tests_playback::pause_for_waits_the_seconds_between_steps ... ok
+test panels::actions::tests_playback::playback_options_sets_each_speed_and_refuses_bad_values ... ok
+test panels::actions::tests_playback::play_action_by_name_finds_the_action_and_the_set_narrows_it ... ok
+test panels::actions::tests_playback::step_by_step_plays_one_step_per_frame_and_redraws_between_steps ... ok
+test panels::actions::tests_playback::step_by_step_runs_no_step_until_the_window_draws_the_one_before ... ok
+test panels::actions::tests_playback::the_script_after_the_startup_scripts_plays_the_panels_actions ... ok
+test panels::actions::tests_playback::stop_ends_a_paced_playback_and_another_action_waits_for_it ... ok
+test panels::actions::tests_recording::a_recording_keeps_its_steps_when_a_canceled_undo_group_drops_earlier_entries ... ok
+test panels::actions::tests_recording::a_new_actions_recording_follows_its_action ... ok
+test panels::actions::tests_recording::an_action_records_a_message_and_shows_it_again_when_played ... ok
+test panels::actions::tests_recording::a_stop_inserted_while_recording_goes_at_the_recording_position ... ok
+test panels::actions::tests_recording::begin_recording_after_selected_step_preserves_order_and_exclusions ... ok
+test panels::actions::tests_recording::begin_recording_selected_action_adds_steps_without_new_action ... ok
+test panels::actions::tests_recording::insert_menu_item_goes_into_the_recording ... ok
+test panels::actions::tests_playback::step_by_step_waits_while_the_window_is_hidden ... ok
+test panels::actions::tests_recording::insert_select_path_goes_into_the_recording ... ok
+test panels::actions::tests_recording::steps_recorded_into_the_middle_of_an_action_keep_the_selected_step_and_dialog_on_their_steps ... ok
+test panels::actions::tests_recording::step_edits_while_recording_into_an_action_keep_the_recording_in_place ... ok
+test panels::actions::tests_stops::a_paced_playback_holds_at_a_stop_when_another_document_became_active ... ok
+test panels::actions::tests_stops::a_stop_nested_in_a_recorded_batch_holds_too ... ok
+test panels::actions::tests_stops::a_stop_reached_while_recording_is_recorded ... ok
+test panels::actions::tests_stops::a_stop_with_an_empty_message_still_waits ... ok
+test panels::actions::tests_stops::accelerated_playback_holds_at_a_stop_and_play_plays_the_rest ... ok
+test panels::actions::tests_stops::an_error_after_a_stop_names_the_step_in_the_action ... ok
+test panels::actions::tests_stops::an_inserted_view_item_plays_up_to_a_stop ... ok
+test panels::actions::tests_stops::allow_continue_offers_continue_and_stop_closes_the_box_and_keeps_waiting ... ok
+test panels::actions::tests_stops::play_on_from_a_stop_uses_the_document_active_then ... ok
+test panels::actions::tests_stops::step_by_step_and_pause_for_hold_at_a_stop ... ok
+test panels::actions::tests_stops::stop_at_a_stop_ends_the_playback_and_keeps_the_steps_run ... ok
+test panels::actions::tests_stops::steps_before_a_stop_play_with_a_key_no_longer_read ... ok
+test panels::align::tests::a_button_runs_the_artboard_command_only_with_the_artboard_tool ... ok
+test panels::align::tests::a_dimmed_align_or_distribute_button_says_why ... ok
+test panels::actions::tests_stops::stops_first_last_and_in_a_row_each_wait ... ok
+test panels::align::tests::a_key_object_makes_align_align_to_it ... ok
+test panels::align::tests::a_lone_object_aligns_to_the_artboard ... ok
+test panels::align::tests::a_shortcut_runs_its_align_panel_button ... ok
+test panels::align::tests::a_key_anchor_is_chosen_named_and_aligned_to ... ok
+test panels::align::tests::align_to_commands_with_the_artboard_tool ... ok
+test panels::align::tests::align_to_key_object_fails_when_the_topmost_object_cannot_be_the_key ... ok
+test panels::actions::tests_stops::the_message_waits_for_a_dialog_already_open ... ok
+test panels::align::tests::align_to_key_object_makes_a_selected_guide_the_key ... ok
+test panels::align::tests::align_to_key_object_with_a_key_anchor ... ok
+test panels::align::tests::align_to_selection_with_anchor_points_returns_selection ... ok
+test panels::align::tests::align_to_selection_with_one_object_and_the_artboard_tool_returns_selection ... ok
+test panels::align::tests::align_to_shows_artboard_while_one_object_is_selected ... ok
+test panels::align::tests::align_to_key_object_needs_two_selected_objects ... ok
+test panels::align::tests::align_to_key_object_makes_the_topmost_object_the_key ... ok
+test panels::align::tests::distribute_buttons_space_the_anchor_points_of_one_path ... ok
+test panels::align::tests::object_align_aligns_anchor_points_to_each_other ... ok
+test panels::align::tests::object_align_follows_align_to ... ok
+test panels::align::tests::anchor_points_of_one_path_align_to_each_other ... ok
+test panels::align::tests::align_to_shows_its_choice_again_once_the_key_is_cleared ... ok
+test panels::align::tests::single_object_aligns_to_artboard ... ok
+test panels::align::tests::object_align_lists_the_align_to_choices ... ok
+test panels::align::tests::the_align_buttons_align_guides_selected_alone_to_artboard ... ok
+test panels::align::tests::the_artboard_spacing_can_be_negative ... ok
+test panels::align::tests::the_align_to_choice_is_kept_with_the_ui_state ... ok
+test panels::align::tests::the_align_buttons_align_the_selected_artboards ... ok
+test panels::align::tests::the_artboard_spacing_is_measured_from_a_selected_artboard ... ok
+test panels::align::tests::the_distribute_buttons_need_three_artboards_without_a_spacing ... ok
+test panels::align::tests::the_distribute_buttons_follow_align_to_artboard ... ok
+test panels::align::tests::the_distribute_buttons_send_the_spacing_with_a_key_guide ... ok
+test panels::align::tests::the_distribute_buttons_space_guides_selected_alone ... ok
+test panels::align::tests::the_other_align_buttons_align_to_the_align_to_choice ... ok
+test panels::align::tests::the_distribute_objects_buttons_send_the_spacing_with_a_key_object ... ok
+test panels::align::tests::the_distribute_buttons_space_the_selected_artboards ... ok
+test panels::appearance::tests::a_mixed_selection_lists_what_its_objects_share ... ok
+test panels::appearance::tests::a_duplicate_highlights_the_copies_above_the_originals ... ok
+test panels::appearance::tests::a_plug_in_choice_lists_the_plug_ins_values ... ok
+test panels::appearance::tests::add_new_fill_selects_the_new_fill_alone ... ok
+test panels::appearance::tests::a_plug_in_effect_s_editor_is_named_in_the_ui_language ... ok
+test panels::appearance::tests::a_plug_in_effect_s_editor_follows_its_manifest ... ok
+test panels::appearance::tests::drops_pick_the_command ... ok
+test panels::appearance::tests::first_subject_is_the_node_the_document_holds ... ok
+test panels::appearance::tests::an_appearance_row_held_across_file_revert_is_not_dropped_on_the_footer ... ok
+test panels::appearance::tests::deleting_an_opacity_row_sets_it_back_to_default ... ok
+test panels::appearance::tests::removing_items_keeps_a_surviving_item_opacity_row_selected ... ok
+test panels::appearance::tests::images_show_a_contents_row_with_new_fills_and_strokes_below_it ... ok
+test panels::appearance::tests::groups_show_a_contents_row_and_type_a_characters_row_in_their_slot ... ok
+test panels::appearance::tests::the_footer_actions_are_buttons_without_a_pressed_state ... ok
+test panels::appearance::tests::the_effect_editor_lists_a_loaded_glass_texture ... ok
+test panels::appearance::tests::the_selection_summary_is_reused_until_the_document_or_its_subjects_change ... ok
+test panels::appearance::tests::with_nothing_selected_it_lists_what_new_art_gets ... ok
+test panels::appearance::tests::the_effect_editor_sets_what_its_dialog_rows_change ... ok
+test panels::artboards::tests::a_batch_in_one_document_makes_the_artboard_tools_artboard_active ... ok
+test panels::artboards::tests::a_batch_that_switches_documents_and_back_keeps_the_active_artboard ... ok
+test panels::artboards::tests::a_batchs_fit_to_artwork_bounds_step_fits_each_selected_artboard ... ok
+test panels::artboards::tests::a_new_size_for_the_selected_artboards_leaves_a_locked_one ... ok
+test panels::artboards::tests::a_right_click_with_the_artboard_tool_selects_the_artboard_under_the_pointer ... ok
+test panels::artboards::tests::all_on_active_artboard_takes_the_active_artboard ... ok
+test panels::artboards::tests::alt_clicking_new_artboard_opens_artboard_options_for_the_new_artboard ... ok
+test panels::arabic_word::tests::a_form_clicked_in_the_letter_menu_redraws_the_picked_letter_in_it ... ok
+test panels::artboards::tests::artboard_options_groups_are_a_section_gap_apart ... ok
+test panels::artboards::tests::choosing_the_artboard_tool_starts_it_on_the_active_artboard ... ok
+test panels::artboards::tests::delete_empty_artboards_deletes_the_empty_ones_and_selects_one_left ... ok
+test panels::artboards::tests::dragging_a_row_onto_new_artboard_duplicates_it ... ok
+test panels::artboards::tests::fit_to_art_is_measured_for_each_version_of_the_document ... ok
+test panels::artboards::tests::fit_to_artwork_bounds_and_selected_art_resize_the_active_artboard ... ok
+test panels::artboards::tests::fit_to_artwork_bounds_fits_each_selected_artboard_to_its_own_art ... ok
+test panels::artboards::tests::in_place_pastes_put_a_copy_on_each_artboard_the_artboard_tool_selects ... ok
+test panels::appearance::tests::the_narrowest_group_shows_the_stroke_and_fill_labels_whole ... ok
+test panels::artboards::tests::new_artboard_options_with_an_empty_name_add_the_default_name ... ok
+test panels::artboards::tests::paste_and_cut_with_the_artboard_tool_make_its_artboard_active ... ok
+test panels::artboards::tests::select_all_artboards_chooses_the_tool_and_needs_a_document ... ok
+test panels::artboards::tests::list_events_and_menu_rows_reach_their_commands ... ok
+test panels::artboards::tests::shift_clicking_rows_selects_several_artboards ... ok
+test panels::artboards::tests::switching_documents_with_the_artboard_tool_keeps_the_active_artboard ... ok
+test panels::artboards::tests::the_artboard_tools_context_menu_locks_and_unlocks_artboards ... ok
+test panels::artboards::tests::the_artboard_tools_lock_entries_have_something_to_change ... ok
+test panels::artboards::tests::the_artboard_tools_menu_acts_on_the_active_artboard_without_a_selection ... ok
+test panels::artboards::tests::the_artboard_tools_menu_cuts_and_copies_the_selected_artboards ... ok
+test panels::artboards::tests::the_artboard_tools_menu_deletes_empty_artboards_and_opens_dialogs ... ok
+test panels::artboards::tests::the_artboard_tools_menu_entries_run_on_the_selected_artboards ... ok
+test panels::artboards::tests::the_artboard_tools_menu_fits_the_selected_artboards_and_undoes ... ok
+test panels::artboards::tests::the_artboard_tools_menu_leaves_out_what_cannot_run ... ok
+test panels::artboards::tests::the_artboard_tools_menu_lists_the_pages_entries_in_order ... ok
+test panels::artboards::tests::the_artboard_tools_menu_replays_its_cut_and_copy_in_a_new_session ... ok
+test panels::artboards::tests::the_artboard_tools_options_make_its_artboard_active ... ok
+test panels::artboards::tests::the_artboard_tools_menu_publishes_its_cut_and_copy ... ok
+test panels::artboards::tests::the_artboard_tools_paste_goes_to_the_right_click ... ok
+test panels::artboards::tests::the_control_bar_resizes_the_active_artboard_about_the_reference_point ... ok
+test panels::artboards::tests::control_bar_name_cancels_typing_and_commits_one_rename ... ok
+test panels::artboards::tests::the_lock_column_locks_and_unlocks_an_artboard ... ok
+test panels::artboards::tests::the_open_menu_reads_what_the_right_click_measured ... ok
+test panels::artboards::tests::the_panel_menus_artboard_options_opens_the_active_artboards_options ... ok
+test panels::artboards::tests::the_panel_menus_convert_to_artboards_converts_the_selected_objects ... ok
+test panels::artboards::tests::the_panel_menus_duplicate_artboards_copies_every_selected_artboard ... ok
+test panels::artboards::tests::the_panel_menus_new_artboard_makes_the_new_artboard_active ... ok
+test panels::artboards::tests::the_panel_menus_rename_numbers_several_selected_artboards ... ok
+test panels::artboards::tests::the_panel_menus_rename_opens_on_a_selected_artboard ... ok
+test panels::artboards::tests::the_panels_rearrange_lays_out_only_what_the_artboard_tool_selected ... ok
+test panels::artboards::tests::the_row_menu_renames_the_right_clicked_artboard_with_any_tool ... ok
+test panels::artboards::tests::the_row_menus_rename_opens_the_rename_dialog_for_the_selected_artboards ... ok
+test panels::attributes::tests::panel_options_set_how_many_recent_urls_the_menu_lists ... ok
+test panels::attributes::tests::the_browser_opens_web_and_mail_urls_only ... ok
+test panels::artboards::tests::the_list_fills_the_panel_and_the_bottom_bar_follows_its_height ... ok
+test panels::attributes::tests::panel_shows_the_selections_attributes ... ok
+test panels::brushes::tests::a_brush_dragged_onto_another_of_its_type_moves_before_it ... ok
+test panels::blend::tests::canceled_step_and_distance_typing_leaves_the_blend_and_history_unchanged ... ok
+test panels::blend::tests::canceled_dropdown_choices_leave_blend_options_and_defaults_unchanged ... ok
+test panels::brushes::tests::a_shift_click_after_selecting_other_art_starts_from_its_brush ... ok
+test panels::brushes::tests::alt_delete_button_asks_when_a_selected_brush_is_used ... ok
+test panels::brushes::tests::a_brushs_menu_acts_on_it_or_on_the_selection_it_is_in ... ok
+test panels::brushes::tests::delete_button_cancel_keeps_selected_brushes_strokes_and_history ... ok
+test panels::brushes::tests::deleting_five_brushes_uses_one_selection_question ... ok
+test panels::brushes::tests::library_brush_previews_show_the_patterns_their_art_uses ... ok
+test panels::brushes::tests::frames_after_the_first_serialise_and_hash_no_brush ... ok
+test panels::brushes::tests::menu_delete_used_brush_requires_remove_strokes_or_cancel ... ok
+test panels::brushes::tests::previews_follow_the_swatches_images_and_pattern_options_their_art_uses ... ok
+test panels::brushes::tests::panel_events_run_their_commands ... ok
+test panels::brushes::tests::rows_of_two_brushes_with_one_name_show_the_first ... ok
+test panels::brushes::tests::previews_render_again_only_when_what_they_show_changes ... ok
+test panels::brushes::tests::select_all_unused_selects_the_brushes_no_stroke_paints_with ... ok
+test panels::brushes::tests::selecting_other_art_ends_the_brush_multi_selection ... ok
+test panels::character::tests::bold_and_italic_pick_the_familys_own_faces ... ok
+test panels::character::tests::character_direction_does_nothing_at_an_empty_caret ... ok
+test panels::character::tests::character_kerning_setter_and_automatic_pair_value ... ok
+test panels::character::tests::copy_and_cut_take_a_story_that_left_the_edited_frame ... ok
+test panels::character::tests::a_change_runs_its_commands_with_the_panels_params ... ok
+test panels::character::tests::kashidas_menu_item_handles_default_and_mixed_ranges ... ok
+test panels::character::tests::kept_selected_stories_follow_the_document_and_the_selection ... ok
+test panels::character::tests::kerning_at_a_caret_sets_the_pair_not_the_whole_text ... ok
+test panels::character::tests::leading_field_counts_the_final_empty_paragraph ... ok
+test panels::character::tests::leading_field_shows_the_paragraph_auto_leading ... ok
+test panels::character::tests::leading_follows_the_paragraphs_the_type_tool_selection_covers ... ok
+test panels::character::tests::leading_of_a_whole_object_takes_in_the_empty_last_paragraph ... ok
+test panels::character::tests::leading_of_an_inline_graphic_follows_its_own_size ... ok
+test panels::character::tests::highlight_commands_ask_the_framework_to_focus_the_field_by_key ... ok
+test panels::character::tests::leading_shows_the_auto_leading_of_the_em_size ... ok
+test panels::character::tests::leading_picked_from_the_list_with_block_on_moves_the_line_gap ... ok
+test panels::character::tests::leading_typed_with_block_on_moves_the_line_gap ... ok
+test panels::character::tests::leading_typed_in_properties_with_block_on_moves_the_line_gap ... ok
+test panels::brushes::tests::drops_on_the_panel_run_their_commands ... ok
+test panels::character::tests::reset_panel_closes_only_its_own_undo_group ... ok
+test panels::character::tests::reset_panel_resets_every_attribute_but_the_font ... ok
+test panels::character::tests::panels_show_the_same_with_the_kept_selected_stories ... ok
+test panels::character::tests::reset_panel_with_block_on_keeps_the_line_gap ... ok
+test panels::character::tests::scaled_collapsed_text_keeps_nondimensional_controls_available ... ok
+test panels::character::tests::scaled_character_fields_show_document_sizes_and_mixed_group_values ... ok
+test panels::character::tests::scaled_dimensions_do_not_show_false_mixed_values_from_roundoff ... ok
+test panels::character::tests::scaled_range_fields_follow_the_type_tool_selection ... ok
+test panels::character::tests::panels_work_out_the_selected_stories_once_per_frame ... ok
+test panels::character::tests::select_all_in_threaded_text_formats_and_copies_the_whole_story ... ok
+test panels::character::tests::selected_stories_list_each_frame_once ... ok
+test panels::character::tests::shared_text_flag_optical_margin_three_object_selections ... ok
+test panels::character::tests::shared_text_flag_vertical_three_object_selections ... ok
+test panels::character::tests::selection_tool_fields_read_every_frame_of_the_story ... ok
+test panels::character::tests::selection_tool_changes_reach_every_frame_of_the_story ... ok
+test panels::character::tests::story_changes_follow_the_edited_frames_thread_after_the_first_saved_frame_leaves ... ok
+test panels::character::tests::story_changes_leave_out_a_frame_that_left_and_take_in_a_frame_that_joined ... ok
+test panels::character::tests::snap_to_glyph_options_scroll_into_view_and_turn_snapping_on ... ok
+test panels::character::tests::snap_to_glyph_options_show_from_the_menu_and_set_the_options ... ok
+test panels::character::tests::story_changes_stay_in_the_edited_frame_once_its_thread_is_removed ... ok
+test panels::character::tests::superscript_and_subscript_decide_from_the_characters_they_change ... ok
+test panels::character::tests::story_changes_take_in_locked_and_hidden_frames ... ok
+test panels::character::tests::the_panels_rows_follow_the_preferences_and_hide_options ... ok
+test panels::character::tests::underline_command_underlines_a_mixed_selection ... ok
+test panels::character::tests::variable_fonts_get_a_slider_per_axis ... ok
+test panels::character::tests::the_panel_menu_rows_run_their_commands_and_check_by_state ... ok
+test panels::color::tests::a_cmyk_colour_typed_in_an_rgb_document_keeps_its_numbers ... ok
+test panels::color::tests::a_global_colour_shows_the_tint_row_and_the_t_row_sets_its_tint ... ok
+test panels::color::tests::a_cmyk_swatch_keeps_its_space_through_a_save_and_open ... ok
+test panels::color::tests::a_mixed_selection_has_no_colour_to_edit ... ok
+test panels::color::tests::a_gradient_stop_and_a_freeform_point_keep_the_panels_model_in_a_cmyk_document ... ok
+test panels::color::tests::a_mode_change_leaves_a_colour_that_is_already_in_that_model_alone ... ok
+test panels::color::tests::color_panel_events_run_their_commands ... ok
+test panels::color::tests::create_new_swatch_requires_a_drawing_but_copy_color_remains_available ... ok
+test panels::color::tests::create_new_swatch_keeps_the_shown_colors_model_in_a_cmyk_document ... ok
+test panels::color::tests::lab_colours_show_lab_sliders_with_signed_ranges ... ok
+test panels::color::tests::picked_mesh_points_are_the_color_the_panel_shows_and_edits ... ok
+test panels::color::tests::pure_blue_is_out_of_gamut_in_rgb ... ok
+test panels::color::tests::rgb_percent_switches_the_units_through_the_commands ... ok
+test panels::color::tests::gamut_follows_a_profile_change ... ok
+test panels::color::tests::the_picked_mode_comes_back_after_a_restart ... ok
+test panels::color::tests::the_mode_follows_the_colours_model ... ok
+test panels::color::tests::ui_color_panel_answers_an_error_for_a_mode_off_the_menu ... ok
+test panels::color::tests::ui_color_panel_answers_junk_params_without_a_panic ... ok
+test panels::color::tests::ui_color_panel_picks_a_mode_as_the_menu_does ... ok
+test panels::color_guide::tests::a_batch_follows_the_spot_color_across_documents ... ok
+test panels::color_guide::tests::a_chosen_color_becomes_the_base_and_selecting_art_keeps_it ... ok
+test panels::color::tests::the_wells_show_a_gradient_and_none_as_the_tools_proxy_does ... ok
+test panels::color_guide::tests::a_deleted_color_group_ends_the_link ... ok
+test panels::color_guide::tests::a_dragged_spot_tint_becomes_a_tint_swatch ... ok
+test panels::color_guide::tests::a_guide_color_applies_without_moving_the_base_until_set_as_base ... ok
+test panels::color_guide::tests::a_deleted_spot_color_ends_the_link ... ok
+test panels::color_guide::tests::a_renamed_spot_color_stays_the_base ... ok
+test panels::color_guide::tests::a_resting_link_keeps_the_color_it_showed ... ok
+test panels::character::tests::superscript_and_underline_decide_from_the_text_with_the_typing_applied ... ok
+test panels::color_guide::tests::a_script_run_ends_the_link ... ok
+test panels::color_guide::tests::a_tinted_spot_base_gives_lighter_tints_and_a_lost_link_gives_process_colors ... ok
+test panels::color_guide::tests::a_spot_color_base_gives_tints_of_that_spot_color ... ok
+test panels::color_guide::tests::limit_to_library_snaps_the_panel_and_follows_the_document_swatches ... ok
+test panels::color_guide::tests::edit_or_apply_without_art_saves_the_limited_colours_as_a_group ... ok
+test panels::color_guide::tests::save_color_group_saves_limited_cells_in_their_own_model ... ok
+test panels::color_guide::tests::save_color_group_saves_the_selected_cells_in_grid_order ... ok
+test panels::color_guide::tests::save_color_group_without_a_selection_saves_the_harmony_colors ... ok
+test panels::color_guide::tests::save_colors_as_swatches_saves_each_selected_cell ... ok
+test panels::color_guide::tests::saved_cells_keep_their_model_in_a_cmyk_document ... ok
+test panels::color_guide::tests::an_undone_rename_keeps_the_link ... ok
+test panels::color_guide::tests::saved_spot_tints_are_tint_swatches_of_the_spot_color ... ok
+test panels::color_guide::tests::save_actions_follow_the_drawing_when_it_closes_and_reopens ... ok
+test panels::color_themes::tests::a_theme_the_find_field_hides_is_not_acted_on ... ok
+test panels::color_themes::tests::a_short_color_themes_panel_keeps_create_actions_in_view ... ok
+test panels::color_themes::tests::a_slider_edit_changes_only_the_selected_custom_color ... ok
+test panels::color_themes::tests::cmyk_and_lab_slider_edits_keep_their_models ... ok
+test panels::color_themes::tests::create_save_edit_and_resave_a_theme ... ok
+test panels::color_themes::tests::footer_buttons_are_off_for_a_hidden_pick ... ok
+test panels::color_themes::tests::keyboard_theme_menu_uses_the_focused_row_without_a_document ... ok
+test panels::color_themes::tests::my_themes_edit_add_to_swatches_and_delete ... ok
+test panels::color_themes::tests::set_active_color_keeps_the_model_in_a_cmyk_document ... ok
+test panels::color_themes::tests::color_theme_choice_escape_keeps_slider_mode ... ok
+test panels::color_themes::tests::color_theme_choice_escape_keeps_custom_colors_and_selection ... ok
+test panels::color_themes::tests::set_active_color_paints_selected_characters_as_a_swatch_click_does ... ok
+test panels::color_themes::tests::set_active_color_with_nothing_selected_sets_the_default_for_new_art ... ok
+test panels::color_themes::tests::set_active_color_paints_the_active_proxy_with_the_selected_color ... ok
+test panels::color_themes::tests::the_find_field_lists_themes_whose_names_hold_its_text ... ok
+test panels::color_themes::tests::the_theme_being_made_keeps_its_model_in_a_cmyk_document ... ok
+test panels::color_themes::tests::the_sliders_keep_the_numbers_they_set ... ok
+test panels::color_themes::tests::with_a_rule_a_slider_edit_rebuilds_the_theme_from_the_edited_color ... ok
+test panels::color_themes::tests::the_theme_menu_follows_its_row_when_the_list_is_filtered ... ok
+test panels::doc_info::tests::cached_rows_read_timing ... ignored, manual timing probe; performance depends on machine load
+test panels::color_themes::tests::the_theme_menu_closes_when_its_row_disappears_or_the_document_changes ... ok
+test panels::doc_info::tests::document_shows_transparency_and_the_artboard_tools_selection ... ok
+test panels::css_properties::tests::generated_css_notices_keep_the_actions_in_a_short_panel ... ok
+test panels::doc_info::tests::categories_filter_the_panel_and_save_writes_the_report ... ok
+test panels::doc_info::tests::image_details_show_in_the_interface_language ... ok
+test panels::doc_info::tests::names_in_rows_are_told_from_labels ... ok
+test panels::doc_info::tests::save_writes_the_category_the_panel_shows ... ok
+test panels::doc_info::tests::test_doc_info_counts_entire_document ... ok
+test panels::doc_info::tests::test_doc_info_panel_menu_toggles_state ... ok
+test panels::doc_info::tests::repeat_value_uses_locale_plural_forms_and_drawn_count ... ok
+test panels::doc_info::tests::test_doc_info_selection_only_keeps_selected_artboard ... ok
+test panels::doc_info::tests::test_doc_info_selection_only_toggles_and_filters_counts ... ok
+test panels::doc_info::tests::values_follow_interface_language_and_keep_names ... ok
+test panels::doc_info::tests::the_path_area_is_worked_out_only_while_objects_is_shown ... ok
+test panels::doc_info::tests::frames_that_fetch_nothing_reuse_the_cached_rows ... ok
+test panels::flattener_preview::tests::a_click_with_alt_latched_by_the_app_zooms_out ... ok
+test panels::flattener_preview::tests::a_click_zooms_in_about_the_point_and_an_alt_click_zooms_out ... ok
+test panels::flattener_preview::tests::edits_wait_for_refresh_and_settings_drive_the_report ... ok
+test panels::flattener_preview::tests::click_zoom_stays_inside_the_zoom_range ... ok
+test panels::flattener_preview::tests::the_flattener_selectors_and_preview_fit_a_narrow_dock ... ok
+test panels::flattener_preview::tests::the_compact_flattener_applies_a_preset_and_refreshes_the_snapshot ... ok
+test panels::flattener_preview::tests::another_drawing_at_the_same_index_and_revision_gets_its_own_preview ... ok
+test panels::glyphs::tests::a_cells_corner_triangle_opens_its_alternates_and_a_pick_inserts_one ... ok
+test panels::glyphs::tests::a_double_click_applies_a_feature_value_to_one_letter_of_a_joined_word ... ok
+skipped: /home/runner/Library/Fonts/KufiMurabbaPIIIX-Heavy.ttf is not installed
+test panels::glyphs::tests::a_final_letters_alternates_apply_from_alternates_and_from_entire_font ... ok
+test panels::glyphs::tests::a_glyph_choice_lets_the_current_form_be_chosen_again ... ok
+test panels::glyphs::tests::a_glyph_that_cannot_be_applied_disables_the_menu_item ... ok
+skipped: /home/runner/Library/Fonts/KufiMurabbaPIIIX-Heavy.ttf is not installed
+test panels::glyphs::tests::a_glyph_that_cannot_go_on_the_selection_is_dimmed_and_says_why ... ok
+test panels::glyphs::tests::a_normalized_glyph_without_a_text_target_preserves_the_insertion_error ... ok
+test panels::glyphs::tests::a_pick_at_the_end_of_a_full_frame_follows_the_character_to_the_next_frame ... ok
+test panels::flattener_preview::tests::the_flattener_selectors_keep_their_caption_rows_when_the_panel_is_wide ... ok
+test panels::flattener_preview::tests::the_panel_takes_a_snapshot_and_highlights_in_red ... ok
+test panels::glyphs::tests::a_pick_replaces_a_threaded_story_that_select_all_selected ... ok
+test panels::glyphs::tests::a_pick_replaces_the_selected_character_and_says_why_when_it_cannot ... ok
+test panels::glyphs::tests::a_positional_variant_no_feature_draws_replaces_the_glyph ... ok
+skipped: /home/runner/Library/Fonts/KufiMurabbaPIIIX-Heavy.ttf is not installed
+test panels::glyphs::tests::a_presentation_form_inserts_its_letter_so_the_word_joins ... ok
+test panels::glyphs::tests::a_pick_replaces_a_threaded_story_whose_first_frame_holds_one_character ... ok
+test panels::glyphs::tests::a_pick_that_cannot_be_drawn_leaves_the_text_as_it_was ... ok
+test panels::glyphs::tests::a_variant_no_feature_draws_replaces_the_glyph ... ok
+test panels::glyphs::tests::alternates_are_found_once_per_revision ... ok
+test panels::glyphs::tests::a_wider_pick_on_the_selected_character_moves_the_selection_with_it ... ok
+test panels::glyphs::tests::an_unencoded_glyphs_corner_triangle_applies_its_alternates_to_the_selection ... ok
+test panels::glyphs::tests::an_unlisted_choice_without_gsub_can_be_reset_from_the_default_cell ... ok
+test panels::glyphs::tests::alternates_for_current_selection_lists_and_replaces_the_selected_character ... ok
+test panels::glyphs::tests::entire_font_applies_a_glyph_no_feature_reaches_to_its_letter ... ok
+test panels::glyphs::tests::encoded_characters_normalize_only_arabic_presentation_forms ... ok
+test panels::glyphs::tests::entire_font_lists_the_unencoded_glyphs ... ok
+test panels::glyphs::tests::entire_font_applies_an_unlisted_glyph_at_the_selections_variable_axes ... ok
+skipped: built without craft-fonts (set CRAFT_FONTS_DIR to a craft-fonts checkout to run it)
+test panels::glyphs::tests::east_asian_glyph_forms_in_the_panel_menu_set_the_selected_characters_form ... ok
+test panels::glyphs::tests::glyph_form_items_at_a_caret_follow_all_the_text ... ok
+test panels::glyphs::tests::right_clicking_an_alternate_cell_offers_apply_alternate ... ok
+test panels::glyphs::tests::the_default_glyph_is_listed_when_the_font_leaves_it_out ... ok
+test panels::glyphs::tests::insert_glyph_is_disabled_without_a_text_target ... ok
+test panels::glyphs::tests::the_preview_step_is_kept_in_the_ui_preferences ... ok
+test panels::glyphs::tests::the_selected_character_is_the_range_start_or_the_one_before_the_caret ... ok
+test panels::glyphs::tests::the_show_menu_lists_the_fonts_opentype_categories ... ok
+test panels::glyphs::tests::the_grid_lists_the_same_cells_from_the_character_list_read_once ... ok
+test panels::glyphs::tests::right_clicking_a_glyph_cell_offers_insert_glyph ... ok
+test panels::gradient::tests::a_gradient_saved_as_a_swatch_keeps_its_stops_models_in_a_cmyk_document ... ok
+test panels::gradient::tests::a_color_dropped_on_the_ramp_keeps_its_model_in_a_cmyk_document ... ok
+test panels::gradient::tests::a_picked_diamond_stays_with_the_gradient_it_was_picked_on ... ok
+test panels::gradient::tests::a_selected_stop_and_a_picked_diamond_stay_selected_when_the_document_tab_moves ... ok
+test panels::gradient::tests::a_selected_diamond_shows_and_sets_its_midpoint_in_location ... ok
+test panels::gradient::tests::a_swatch_color_on_a_stop_or_a_point_keeps_its_model_in_a_cmyk_document ... ok
+test panels::gradient::tests::add_to_swatches_requires_a_drawing_even_when_the_default_gradient_remains ... ok
+test panels::gradient::tests::cmd_click_on_the_gradient_fill_box_resets_only_the_selected_characters ... ok
+test panels::gradient::tests::cmd_click_on_the_gradient_fill_box_gives_an_unpainted_stroke_its_weight ... ok
+test panels::gradient::tests::dropped_colours_recolour_or_add_an_opaque_stop ... ok
+test panels::gradient::tests::a_dropped_swatch_adds_or_recolours_a_stop ... ok
+test panels::gradient::tests::the_aspect_field_keeps_a_mirrored_conic_mirrored ... ok
+test panels::gradient::tests::the_aspect_field_is_dimmed_for_the_default_gradient ... ok
+test panels::gradient::tests::escape_ends_the_stop_eyedropper_and_returns_to_the_gradient_tool ... ok
+
+thread 'panels::gradient::tests::the_gradient_rows_stay_on_one_line_in_a_wide_panel' (10221) panicked at crates/ui-egui/src/panels/gradient/tests.rs:523:9:
+at 400 pt the thumbnail [[532.0 196.0] - [562.0 226.0]] is not level with the type buttons [[572.2 232.0] - [618.2 262.0]]; Type: stands at [[[532.0 239.0] - [566.2 255.0]]] and Edit Gradient at [[[532.0 268.0] - [628.3 296.0]]]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test panels::gradient::tests::the_gradient_rows_stay_on_one_line_in_a_wide_panel ... FAILED
+test panels::gradient::tests::the_gradient_rows_wrap_in_a_narrow_panel ... ok
+test panels::gradient::tests::the_presets_menu_applies_to_the_active_row_of_the_kind_in_front ... ok
+test panels::gradient::tests::the_presets_menu_applies_to_the_fill_in_front_over_an_active_stroke_row ... ok
+test panels::gradient::tests::the_shape_builders_freeform_fill_is_edited_by_its_stops ... ok
+test panels::gradient::tests::the_stop_eyedropper_arms_the_eyedropper_for_the_stop ... ok
+test panels::graphic_styles::tests::a_delete_event_asks_then_deletes_every_selected_style ... ok
+test panels::graphic_styles::tests::a_dragged_graphic_style_carries_the_source_document_to_the_canvas ... ok
+test panels::graphic_styles::tests::a_fill_or_a_stroke_alone_or_a_hidden_fill_shows_no_slash ... ok
+test panels::graphic_styles::tests::a_plain_pick_applies_the_style_and_shift_or_cmd_apply_nothing ... ok
+test panels::graphic_styles::tests::a_rename_left_open_does_not_carry_over_to_another_document ... ok
+test panels::gradient::tests::the_presets_menu_applies_to_the_stroke_in_front_over_an_active_fill_row ... ok
+test panels::graphic_styles::tests::a_style_dropped_on_another_with_alt_replaces_that_style ... ok
+test panels::graphic_styles::tests::a_style_dropped_on_new_graphic_style_is_duplicated_at_the_end ... ok
+test panels::graphic_styles::tests::a_style_dropped_on_delete_graphic_style_is_deleted_as_the_button_deletes ... ok
+test panels::graphic_styles::tests::a_style_with_no_fill_and_no_stroke_shows_an_outlined_shape_and_a_red_slash ... ok
+test panels::graphic_styles::tests::art_or_an_appearance_dropped_on_a_style_with_alt_replaces_that_style ... ok
+test panels::graphic_styles::tests::delete_confirmation_keeps_matching_styles_in_another_drawing ... ok
+test panels::graphic_styles::tests::delete_confirmation_keeps_the_style_restored_by_revert ... ok
+test panels::graphic_styles::tests::a_style_held_across_file_revert_is_not_dropped_on_the_footer ... ok
+test panels::graphic_styles::tests::graphic_styles_accepts_artwork_only_from_its_document ... ok
+test panels::graphic_styles::tests::graphic_styles_rejects_a_foreign_appearance_after_next_document ... ok
+test panels::graphic_styles::tests::merge_asks_for_a_name_and_a_reorder_moves_styles ... ok
+test panels::graphic_styles::tests::new_graphic_style_reports_when_no_drawing_can_open_its_dialog ... ok
+test panels::graphic_styles::tests::right_click_context_menu_default_style_disables_options_and_delete ... ok
+test panels::graphic_styles::tests::graphic_styles_rejects_an_appearance_carried_across_file_revert ... ok
+test panels::graphic_styles::tests::the_row_menu_extras_run_their_commands ... ok
+test panels::graphic_styles::tests::the_white_fill_of_a_style_with_no_paint_covers_the_characters_whatever_its_contents_row ... ok
+test panels::graphic_styles::tests::thumbnails_are_versioned_by_look_and_change_when_a_style_changes ... ok
+test panels::history::tests::a_step_named_like_an_effect_keeps_its_own_name ... ok
+test panels::history::tests::an_effect_kept_from_its_dialog_preview_is_named_after_the_effect ... ok
+test panels::graphic_styles::tests::the_new_and_delete_buttons_name_their_alt_click ... ok
+test panels::gradient::tests::the_gradient_panel_stays_inside_its_dock_column ... ok
+test panels::history::tests::keyboard_activation_steps_to_the_focused_state ... ok
+test panels::history::tests::effects_have_the_same_name_in_history_appearance_and_the_effect_menu ... ok
+test panels::history::tests::plain_steps_read_the_menu_row_and_unknown_steps_have_no_name ... ok
+test panels::history::tests::keyboard_opens_dismisses_and_activates_the_focused_rows_menu ... ok
+test panels::history::tests::right_clicking_an_earlier_state_opens_its_menu_without_stepping ... ok
+test panels::history::tests::steps_named_after_a_style_list_the_template_around_the_name ... ok
+test panels::history::tests::switching_documents_dismisses_the_row_menu_without_clearing_either_history ... ok
+test panels::history::tests::the_history_rows_step_one_state_and_clear_without_touching_the_document ... ok
+test panels::history::tests::stepping_settles_typing_and_follows_the_snapshot_when_rows_shift ... ok
+test panels::history::tests::the_new_document_button_makes_a_document_from_the_selected_state ... ok
+test panels::history::tests::copying_a_state_resolves_pending_tool_edits_without_copying_a_neighbor ... ok
+test panels::history::tests::the_row_menu_makes_a_new_document_from_that_snapshot ... ok
+test panels::history::tests::the_row_menu_clears_undo_and_redo_without_changing_art ... ok
+test panels::image_trace::tests::a_preset_button_with_no_image_selected_changes_the_panel_settings_as_the_preset_menu_does ... ok
+test panels::image_trace::tests::a_quick_trace_leaves_the_panel_as_it_was ... ok
+test panels::history::tests::the_row_menu_steps_backward_and_forward_to_the_target ... ok
+test panels::image_trace::tests::a_color_group_the_active_document_lacks_is_all ... ok
+test panels::image_trace::tests::a_saved_preset_changed_elsewhere_leaves_the_panel_settings_as_custom ... ok
+test panels::image_trace::tests::a_saved_preset_in_brackets_is_not_another_saved_preset ... ok
+test panels::image_trace::tests::a_refused_preset_name_keeps_the_dialog_open ... ok
+test panels::image_trace::tests::a_trace_off_the_ui_thread_is_adopted_when_it_lands ... ok
+test panels::image_trace::tests::adjusting_sketch_threshold_changes_the_vector_result_and_can_be_undone ... ok
+test panels::image_trace::tests::an_object_traced_between_two_renames_shows_the_last_name ... ok
+test panels::image_trace::tests::an_object_traced_with_a_reused_preset_name_that_was_renamed_shows_custom ... ok
+test panels::image_trace::tests::advanced_is_a_section_that_stays_as_it_was_left ... ok
+test panels::image_trace::tests::create_strokes_traces_again_and_keeps_one_kind_on ... ok
+test panels::image_trace::tests::holding_the_eye_button_shows_the_source_image_until_released ... ok
+test panels::image_trace::tests::ignore_color_rejects_signs_in_hex ... ok
+test panels::image_trace::tests::closing_a_drawing_discards_only_its_own_trace_draft ... ok
+test panels::actions::tests_edits::every_listed_menu_item_runs_from_the_menu_what_its_step_holds has been running for over 60 seconds
+test panels::image_trace::tests::manage_presets_saves_renames_and_deletes_a_preset_of_the_panel_settings ... ok
+test panels::image_trace::tests::preview_is_kept_with_the_preferences_and_reset_to_default_leaves_it ... ok
+test panels::image_trace::tests::document_library_colors_lists_the_documents_color_groups ... ok
+test panels::image_trace::tests::native_file_revert_discards_pending_settings_for_reused_trace_ids ... ok
+test panels::image_trace::tests::properties_shows_the_divider_slider_in_the_split_view ... ok
+test panels::image_trace::tests::quick_trace_activates_the_existing_floating_panel ... ok
+test panels::image_trace::tests::preview_turned_on_with_nothing_selected_traces_when_the_object_is_selected_again ... ok
+test panels::image_trace::tests::renames_between_frames_leave_a_reselected_object_on_its_own_preset ... ok
+test panels::image_trace::tests::renaming_another_saved_preset_with_the_same_settings_keeps_the_panel_preset ... ok
+test panels::image_trace::tests::selecting_an_object_traced_with_a_renamed_preset_shows_the_new_name ... ok
+test panels::image_trace::tests::selecting_an_object_traced_with_a_deleted_preset_shows_custom ... ok
+test panels::image_trace::tests::preview_trace_and_expand_stay_reachable_in_a_compact_panel ... ok
+test panels::image_trace::tests::settings_that_wait_are_dropped_when_their_object_changed_since ... ok
+test panels::image_trace::tests::settings_that_wait_are_kept_when_a_plain_image_is_traced_in_between ... ok
+test panels::image_trace::tests::settings_that_wait_follow_a_renamed_or_deleted_preset ... ok
+test panels::image_trace::tests::settings_that_wait_stay_with_their_object ... ok
+test panels::image_trace::tests::settings_that_wait_come_back_when_their_object_is_selected_again ... ok
+test panels::image_trace::tests::sketch_quick_trace_reveals_all_adjustments_and_keeps_the_source ... ok
+test panels::image_trace::tests::the_control_bar_and_properties_show_a_renamed_or_changed_preset_as_the_panel_does ... ok
+test panels::image_trace::tests::sketch_adjustment_sliders_retrace_on_release ... ok
+test panels::image_trace::tests::the_divider_slider_keeps_an_exact_divider_and_a_drag_is_one_undo_step ... ok
+test panels::image_trace::tests::the_panel_looks_its_target_up_once_per_document_revision ... ok
+test panels::image_trace::tests::the_preset_list_is_read_once_for_each_change_of_the_saved_presets ... ok
+test panels::image_trace::tests::the_sliders_and_selects_start_in_one_column ... ok
+test panels::image_trace::tests::the_target_lookup_matches_sorting_the_whole_selection ... ok
+test panels::image_trace::tests::the_target_lookup_obeys_canonical_roots_and_explicit_id_validation ... ok
+test panels::image_trace::tests::the_trace_controls_work_when_another_object_is_selected_first ... ok
+test panels::image_trace::tests::the_palette_shows_in_color_mode_and_traces_again ... ok
+test panels::image_trace::tests::the_selected_preset_button_follows_the_preset_menu ... ok
+test panels::image_trace::tests::trace_view_and_preview_work_when_another_object_is_selected_first ... ok
+test panels::image_trace::tests::view_and_expand_work_when_another_object_is_selected_first ... ok
+test panels::info::tests::a_move_shows_the_change_until_the_release ... ok
+test panels::image_trace::tests::with_preview_off_a_slider_change_waits_for_trace ... ok
+test panels::info::tests::scaled_type_shows_its_scaled_size ... ok
+test panels::info::tests::several_objects_show_only_the_paint_they_share ... ok
+test panels::info::tests::show_options_names_a_tint_and_a_gradient_swatch ... ok
+test panels::info::tests::the_rows_follow_the_tool_in_use ... ok
+test panels::info::tests::w_and_h_follow_use_preview_bounds ... ok
+test panels::layers::tests::a_layer_row_still_deletes_its_layer ... ok
+test panels::image_trace::tests::turning_preview_on_traces_the_changes_that_waited ... ok
+test panels::layers::tests::a_layer_without_art_shows_no_square ... ok
+test panels::info::tests::a_solid_tint_and_its_channels_fit_in_the_narrowest_info_panel ... ok
+test panels::layers::tests::a_selection_change_keeps_the_display_order ... ok
+test panels::layers::tests::a_layer_with_all_its_art_selected_shows_the_full_square ... ok
+test panels::layers::tests::a_selection_square_drop_after_next_document_leaves_the_new_artwork_in_place ... ok
+test panels::layers::tests::a_selection_square_drop_after_file_revert_leaves_the_restored_artwork_in_place ... ok
+test panels::layers::tests::a_target_circle_drop_after_file_revert_leaves_the_restored_appearance_in_place ... ok
+test panels::layers::tests::a_target_circle_refuses_a_paint_and_dragged_art ... ok
+test panels::layers::tests::a_target_circle_refuses_an_appearance_from_another_document ... ok
+test panels::layers::tests::an_adjustment_row_deletes_its_effect ... ok
+test panels::layers::tests::an_adjustment_row_drops_where_it_lands ... ok
+test panels::layers::tests::an_open_row_shows_its_adjustment_rows ... ok
+test panels::layers::tests::a_target_circle_takes_another_rows_appearance_and_refuses_its_own ... ok
+test panels::layers::tests::a_targeted_circle_with_an_appearance_shows_both_ring_and_dot ... ok
+test panels::layers::tests::column_events_reach_their_commands ... ok
+test panels::layers::tests::context_menu_others_actions_object_row_resolves_to_holding_layer ... ok
+test panels::layers::tests::context_menu_others_actions_preserve_multiselected_layers ... ok
+test panels::layers::tests::context_menu_others_actions_sublayer_state_enables_all_commands ... ok
+test panels::layers::tests::appearance_marker_names_its_state_and_keeps_targeting_actions ... ok
+test panels::layers::tests::delete_selection_asks_only_for_layers_with_art ... ok
+test panels::layers::tests::delete_selection_refusals_and_a_document_change ... ok
+test panels::layers::tests::delete_selection_refuses_an_appearance_from_another_document ... ok
+test panels::layers::tests::deleting_a_layer_that_holds_art_asks_first ... ok
+test panels::layers::tests::cmd_alt_l_opens_new_layer_options ... ok
+test panels::layers::tests::delete_selection_reduces_a_dropped_appearance_to_basic ... ok
+test panels::layers::tests::full_layers_are_the_layers_with_all_their_art_selected ... ok
+test panels::layers::tests::horizontal_and_vertical_guide_rows_show_their_own_drawn_glyphs ... ok
+test panels::layers::tests::dragging_a_target_circle_moves_or_copies_the_appearance ... ok
+test panels::layers::tests::idle_frames_walk_no_node_for_the_selection_squares ... ok
+test panels::layers::tests::mask_editing_lists_only_the_mask ... ok
+test panels::layers::tests::each_document_keeps_its_selection_square_anchor ... ok
+test panels::layers::tests::row_events_reach_their_commands ... ok
+test panels::layers::tests::only_generated_names_are_translated ... ok
+test panels::layers::tests::rows_list_by_depth_and_ruler_guide_nodes_get_no_object_row ... ok
+test panels::layers::tests::row_menus_list_plugin_commands ... ok
+test panels::layers::tests::shift_clicking_a_target_circle_selects_a_range_of_rows ... ok
+test panels::layers::tests::layer_row_footer_drops_after_next_document_leave_the_new_document_alone ... ok
+test panels::layers::tests::target_circle_marks_follow_targeted_and_styled ... ok
+test panels::layers::tests::the_filter_command_reads_its_lists_by_name ... ok
+test panels::layers::tests::shift_clicking_a_selection_square_selects_the_art_of_a_range_of_rows ... ok
+test panels::layers::tests::the_order_revision_follows_what_the_display_order_reads ... ok
+test panels::layers::tests::the_footer_counts_the_layers ... ok
+test panels::layers::tests::shift_clicking_the_first_selection_square_adds_or_removes_one_row ... ok
+test panels::layers::tests_reveal::a_canvas_selection_reveals_its_active_layer ... ok
+test panels::layers::tests_reveal::a_repeated_locate_reveals_the_row_it_already_highlighted ... ok
+test panels::layers::tests_reveal::delete_selection_approval_does_not_remove_restored_layer_art ... ok
+test panels::layers::tests::the_target_circle_anchor_does_not_carry_over_to_another_document ... ok
+test panels::layers::tests_reveal::isolation_drops_highlights_outside_the_isolated_art ... ok
+test panels::layers::tests_reveal::isolation_keeps_a_confirmed_delete_to_the_rows_listed ... ok
+test panels::layers::tests_reveal::isolation_keeps_alt_clicks_on_eyes_and_locks_inside_it ... ok
+test panels::layers::tests_reveal::isolation_keeps_delete_to_the_rows_listed ... ok
+test panels::layers::tests_reveal::isolation_keeps_drops_on_the_isolated_row_inside_it ... ok
+test panels::layers::tests_reveal::isolation_keeps_new_layers_to_the_rows_listed ... ok
+test panels::layers::tests_reveal::isolation_keeps_rename_and_locate_to_the_rows_listed ... ok
+test panels::layers::tests_reveal::isolation_keeps_the_panel_menu_to_the_rows_listed ... ok
+test panels::layers::tests_reveal::isolation_lists_only_the_isolated_art_and_exit_lists_every_layer_again ... ok
+test panels::layers::tests_reveal::isolation_opens_the_isolated_row_and_keeps_drops_inside_it ... ok
+test panels::layers::tests_reveal::isolation_opens_the_isolated_row_of_each_document ... ok
+test panels::layers::tests_reveal::isolation_with_show_layers_only_lists_the_isolated_group_or_object ... ok
+test panels::layers::tests_reveal::rename_names_the_current_layer_and_refuses_several_or_hidden_rows ... ok
+test panels::layers::tests_reveal::rename_opens_the_name_field_of_the_selected_object ... ok
+test panels::layers::tests_reveal::row_thumbnails_wait_for_the_end_of_a_drag ... ok
+test panels::layers::tests_reveal::with_show_layers_only_locate_object_becomes_locate_layer ... ok
+test panels::layers::tests_reveal::closing_a_document_releases_only_its_layer_thumbnails ... ok
+test panels::layers::tests_reveal::with_the_option_a_document_becoming_active_locates_nothing ... ok
+test panels::layers::tests_reveal::with_the_option_a_selection_made_during_a_drag_is_located_when_it_ends ... ok
+test panels::layers::tests_reveal::inline_rename_does_not_change_a_saved_layer_after_file_revert ... ok
+test panels::layers::tests_reveal::with_the_option_a_selection_recalled_from_the_panel_menu_is_not_located ... ok
+test panels::layers::tests_reveal::with_the_option_a_selected_object_is_opened_and_scrolled_into_view ... ok
+test panels::layers::tests_reveal::with_the_option_and_show_layers_only_the_active_layer_is_revealed ... ok
+test panels::layers::tests_reveal::with_the_option_the_panel_menu_locates_nothing ... ok
+test panels::layers::tests_reveal::with_the_option_the_located_object_is_revealed_instead_of_its_active_layer ... ok
+test panels::layers::tests_reveal::with_the_option_the_panels_own_clicks_locate_nothing ... ok
+test panels::layers::tests_reveal::with_the_option_art_the_panel_does_not_list_opens_nothing ... ok
+test panels::layers::thumbs::tests::a_row_whose_object_becomes_a_long_path_is_drawn_again_on_the_worker ... ok
+test panels::layers::thumbs::tests::a_symbol_instance_and_a_placed_document_count_the_art_they_show ... ok
+test panels::layers::thumbs::tests::a_symbol_that_holds_itself_is_not_small_and_is_counted_to_an_end ... ok
+test panels::layers::tests_reveal::without_the_option_a_selection_leaves_the_rows_and_the_scroll_as_they_were ... ok
+test panels::layers::thumbs::tests::empty_subpaths_text_runs_and_symbol_lookups_take_steps ... ok
+test panels::layers::thumbs::tests::symbols_that_each_hold_many_instances_are_counted_within_the_step_limit ... ok
+test panels::layers::thumbs::tests::the_anchors_of_an_opacity_mask_count_unless_it_is_disabled ... ok
+test panels::layers::thumbs::tests::the_first_thumbnail_goes_to_the_worker_by_anchors_as_well_as_objects ... ok
+test panels::layers::thumbs::tests::type_meshes_and_images_count_their_work_as_anchors ... ok
+test panels::layers::thumbs::tests::a_long_paths_thumbnail_is_made_on_the_worker_and_matches_one_made_here ... ok
+test panels::layers::thumbs::tests::an_instance_of_a_long_symbols_thumbnail_is_made_on_the_worker_and_matches_one_made_here ... ok
+test panels::learn::tests::a_tool_name_in_a_step_is_a_link_that_locates_the_tool ... ok
+test panels::learn::tests::enter_on_the_tutorial_opened_before_opens_it_again ... ok
+test panels::learn::tests::every_tutorial_has_its_own_readable_sample ... ok
+test panels::learn::tests::a_click_on_the_skill_or_tutorial_opened_before_opens_it_again ... ok
+test panels::learn::tests::finishing_tutorials_fills_their_skill_s_ring_and_count ... ok
+test panels::learn::tests::learn_finish_and_learn_next_follow_the_practice ... ok
+test panels::learn::tests::learn_locate_tool_is_unavailable_while_the_toolbars_are_hidden ... ok
+test panels::learn::tests::learn_locate_tool_rejects_a_missing_or_unknown_tool ... ok
+test panels::learn::tests::a_step_s_check_box_marks_only_that_step ... ok
+test panels::learn::tests::learn_mark_step_checks_its_params ... ok
+test panels::learn::tests::learn_show_rejects_a_missing_or_unknown_tutorial ... ok
+test panels::learn::tests::learn_show_opens_a_tutorial_and_learn_list_lists_them ... ok
+test panels::learn::tests::learn_tab_and_learn_skill_reject_a_missing_or_unknown_value ... ok
+test panels::learn::tests::learn_tab_skill_and_back_move_the_view ... ok
+test panels::learn::tests::finishing_a_tutorial_offers_next_up_in_its_skill ... ok
+test panels::learn::tests::reset_progress_clears_only_the_progress ... ok
+test panels::learn::tests::the_catalog_is_valid ... ok
+test panels::learn::tests::saved_progress_is_read_leniently ... ok
+test panels::learn::tests::the_next_tutorial_is_the_next_one_in_the_same_skill ... ok
+test panels::learn::tests::the_practice_commands_reject_a_missing_or_unknown_tutorial ... ok
+test panels::learn::tests::the_preferences_keep_the_progress ... ok
+test panels::learn::tests::learn_skills_shows_the_list_of_skills ... ok
+test panels::learn::tests::the_last_tutorial_of_a_skill_offers_back_to_skills ... ok
+test panels::learn::tests::view_more_opens_the_tutorial_s_sample_as_a_new_untitled_document ... ok
+test panels::learn::tests::window_learn_shows_and_hides_the_panel ... ok
+test panels::libraries::tests::a_highlighted_library_becomes_current_only_once_it_is_chosen ... ok
+test panels::learn::tests::window_learn_shows_a_hidden_dock ... ok
+test panels::libraries::tests::a_library_drop_of_a_swatch_row_held_across_file_revert_adds_nothing ... ok
+test panels::libraries::tests::a_shrunk_thumbnail_keeps_its_color_beside_clear_pixels ... ok
+test panels::libraries::tests::a_library_drop_does_not_collect_unrelated_artwork_after_a_document_switch ... ok
+row: an item onto another's top half lands before it
+test panels::learn::tests::the_tabs_rows_and_back_run_their_commands ... ok
+test panels::libraries::tests::a_spot_swatch_dropped_on_the_list_stays_spot ... ok
+row: an item onto a grouped item's bottom half lands after it, in its group
+row: an item onto a group header goes into that group
+test panels::libraries::tests::gradients_and_patterns_come_from_swatches_and_paint_the_selection ... ok
+test panels::libraries::tests::libraries_are_exported_and_imported_from_the_panel_menu ... ok
+row: New Group… and Rename Group… run with their library and group
+row: a group header onto a group's top half moves the group
+row: a character style's menu applies, adds, renames and deletes
+row: an item dragged away from the groups leaves its group
+row: art onto a graphic's top half is added before it
+row: art onto a grouped graphic's bottom half is added after it, in its group
+row: a colour onto a group header is added to that group
+test panels::libraries::tests::graphic_thumbnails_decode_a_few_a_frame_and_once ... ok
+row: the panel menu creates a library and acts on the current one
+row: art below the items is added ungrouped
+test panels::libraries::tests::menu_rows_and_dialogs_run_library_commands ... ok
+test panels::libraries::tests::the_panel_searches_and_shows_groups ... ok
+test panels::library_panel::tests::a_clicked_library_color_becomes_the_color_guides_base ... ok
+test panels::library_panel::tests::a_panel_closes_when_its_library_is_gone ... ok
+test panels::library_panel::tests::a_persistent_panel_whose_file_is_gone_is_listed_as_missing_until_located ... ok
+row: an empty library takes art anywhere
+test panels::library_panel::tests::adding_selected_library_items_requires_an_open_drawing ... ok
+test panels::library_panel::tests::an_open_panel_whose_library_is_missing_is_brought_forward_by_its_id_when_not_persistent ... ok
+test panels::library_panel::tests::built_in_library_swatches_are_listed_in_the_ui_language ... ok
+test panels::library_panel::tests::clicking_a_library_pattern_adds_the_pattern_and_applies_it_to_the_active_proxy ... ok
+row: gradients and patterns come from swatches and paint the selection
+test panels::library_panel::tests::clicking_a_library_swatch_adds_and_applies_it_in_one_step ... ok
+test panels::library_panel::tests::each_library_opens_in_a_panel_of_its_own ... ok
+test panels::library_panel::tests::every_view_saves_as_itself ... ok
+test panels::libraries::tests::typed_library_group_and_item_names_reach_the_library_commands ... ok
+test panels::library_panel::tests::library_panel_builds_its_rows_once_per_library_and_language ... ok
+test panels::library_panel::tests::locate_library_leaves_a_panel_whose_library_is_there_alone ... ok
+test panels::library_panel::tests::locate_library_loads_browser_contents_into_the_missing_panel ... ok
+row: the list view shows hex values and takes drops by row
+test panels::library_panel::tests::locate_library_reads_a_missing_library_whose_panel_is_no_longer_persistent ... ok
+test panels::library_panel::tests::locating_a_library_open_in_its_own_panel_brings_that_panel_forward ... ok
+test panels::libraries::tests::gestures_on_the_panel_run_library_commands ... ok
+test panels::library_panel::tests::modifier_clicks_select_and_add_to_swatches_adds_the_selection ... ok
+test panels::library_panel::tests::persistent_panels_reopen_at_startup_with_their_settings ... ok
+test panels::library_panel::tests::previous_and_next_show_the_neighbouring_library_in_the_same_panel ... ok
+test panels::library_panel::tests::library_item_menu_adds_the_target_or_its_selection_without_applying_paint ... ok
+test panels::library_panel::tests::save_dialog_writes_user_libraries_that_the_window_menu_lists ... ok
+test panels::library_panel::tests::saving_to_a_file_and_opening_a_palette_file ... ok
+test panels::library_panel::tests::swatch_exchange_files_without_a_path_open_in_the_library_panel ... ok
+test panels::library_panel::tests::the_save_dialog_writes_swatch_exchange_files ... ok
+test panels::magic_wand::tests::color_tolerance_fields_go_to_100_in_a_cmyk_document ... ok
+test panels::magic_wand::tests::each_tolerance_field_has_its_own_accessible_name ... ok
+test panels::navigator::tests::a_navigator_edit_moves_the_view_to_the_document_point_it_shows ... ok
+test panels::library_panel::tests::other_library_opens_browser_pick_contents_for_each_panel_kind ... ok
+test panels::library_panel::tests::the_swatch_libraries_footer_button_uses_the_interface_language ... ok
+test panels::navigator::tests::panel_options_set_the_view_box_color_and_solid_dashes ... ok
+test panels::navigator::tests::no_image_is_rendered_during_a_drag_and_one_is_after_it ... ok
+test panels::navigator::tests::the_panel_menu_rows_check_and_open_what_they_name ... ok
+test panels::navigator::tests::navigator_reports_a_malformed_zoom_entry ... ok
+test panels::navigator::tests::the_thumbnail_draws_dashed_lines_as_solid_lines_with_the_option ... ok
+test panels::navigator::tests::the_thumbnail_is_made_again_when_view_artboard_contents_only_changes ... ok
+test panels::navigator::tests::the_thumbnail_draws_only_the_art_inside_the_artboards_with_the_option ... ok
+test panels::navigator::tests::view_artboard_contents_only_is_on_by_default_and_a_saved_off_stays_off ... ok
+test panels::opentype::tests::a_missing_font_offers_no_stylistic_sets ... ok
+test panels::navigator::tests::the_zoom_field_sets_the_typed_zoom_at_any_ui_scaling ... ok
+test panels::opentype::tests::a_panel_row_sets_its_feature_on_the_selected_text ... ok
+test panels::opentype::tests::caret_with_the_same_position_still_applies_it ... ok
+test panels::opentype::tests::caret_items_read_every_character_they_change ... ok
+test panels::navigator::tests::status_bar_reports_a_malformed_zoom_entry ... ok
+test panels::opentype::tests::clicking_reset_opentype_features_clears_the_rows ... ok
+test panels::opentype::tests::east_asian_items_skip_an_empty_frame_of_a_selected_story ... ok
+test panels::opentype::tests::kana_style_and_roman_italics_show_with_the_east_asian_options ... ok
+test panels::opentype::tests::kana_style_and_roman_italics_turn_on_and_off ... ok
+test panels::opentype::tests::ligature_note_reads_every_frame_of_the_story ... ok
+test panels::opentype::tests::mixed_positions_show_mixed_and_take_the_choice ... ok
+test panels::opentype::tests::clicking_turn_on_sets_that_feature_in_one_undo_step ... ok
+test panels::opentype::tests::multiple_stylistic_sets_stay_independent ... ok
+test panels::opentype::tests::proportional_metrics_reaches_a_selected_object_and_the_text_at_a_caret ... ok
+test panels::opentype::tests::proportional_metrics_shows_with_the_east_asian_options ... ok
+test panels::opentype::tests::proportional_lining_figures ... ok
+test panels::opentype::tests::proportional_metrics_turns_on_and_off_for_a_mixed_range ... ok
+test panels::opentype::tests::proportional_oldstyle_keeps_pnum ... ok
+test panels::opentype::tests::select_all_from_an_empty_frame_reads_the_whole_story ... ok
+test panels::opentype::tests::east_asian_items_decide_from_the_text_with_the_typing_applied ... ok
+test panels::opentype::tests::selection_tool_features_reach_every_frame_of_the_story ... ok
+test panels::opentype::tests::right_clicking_an_opentype_row_offers_turn_on_or_turn_off ... ok
+test panels::opentype::tests::tabular_lining_keeps_lnum ... ok
+test panels::opentype::tests::the_panel_menu_stylistic_sets_submenu_turns_sets_on_and_off ... ok
+test panels::paragraph::tests::alignment_buttons_show_the_resolved_alignment_and_direction_sets_it ... ok
+test panels::paragraph::tests::bullets_and_numbering_draws_every_preset_and_its_buttons ... ok
+test panels::paragraph::tests::bunri_kinshi_toggle_follows_kinsoku_and_the_selected_paragraphs ... ok
+test panels::opentype::tests::turn_on_preserves_the_mixed_character_range_and_undo_restores_its_runs ... ok
+test panels::paragraph::tests::convert_to_text_keeps_the_caret_by_its_character_in_threaded_type ... ok
+test panels::paragraph::tests::convert_to_text_makes_the_selected_paragraphs_numbers_characters ... ok
+test panels::paragraph::tests::insert_kashidas_shows_with_the_indic_options_and_reset_panel_turns_it_off ... ok
+test panels::paragraph::tests::kinsoku_set_shows_a_custom_set_by_name ... ok
+test panels::paragraph::tests::kinsoku_shori_type_sets_the_selected_paragraphs_in_one_undo_step ... ok
+test panels::paragraph::tests::korean_line_break_anywhere_toggles_the_selected_paragraphs_in_one_undo_step ... ok
+test panels::paragraph::tests::kurikaeshi_moji_shori_toggle_follows_the_selected_paragraphs ... ok
+test panels::paragraph::tests::mojikumi_menu_offers_and_sets_every_predefined_set ... ok
+test panels::paragraph::tests::more_options_opens_bullets_and_numbering_on_its_tab ... ok
+test panels::paragraph::tests::paragraph_mixed_alignment_auto_direction_and_split_runs ... ok
+test panels::paragraph::tests::paragraph_mixed_alignment_caret_unicode_boundaries_and_uniform_controls ... ok
+test panels::paragraph::tests::paragraph_mixed_alignment_click_center_and_undo ... ok
+test panels::paragraph::tests::paragraph_mixed_alignment_explicit_rtl_and_empty_controls ... ok
+test panels::paragraph::tests::paragraph_mixed_alignment_object_group_and_no_text_controls ... ok
+test panels::paragraph::tests::paragraph_mixed_direction_buttons_show_neither ... ok
+test panels::paragraph::tests::canceling_paragraph_dropdown_choices_preserves_text_and_undo_history ... ok
+test panels::paragraph::tests::reset_panel_leaves_an_undo_group_open_in_another_document ... ok
+test panels::paragraph::tests::reset_panel_resets_the_hyphenation_options ... ok
+test panels::paragraph::tests::reset_panel_resets_paragraphs_with_different_values_in_one_step ... ok
+test panels::paragraph::tests::selection_tool_convert_to_text_takes_every_frame_of_the_story ... ok
+test panels::paragraph::tests::selection_tool_paragraph_changes_reach_every_frame_of_the_story ... ok
+test panels::paragraph::tests::the_bullets_button_and_its_presets_set_the_list_and_reset_panel_clears_it ... ok
+test panels::paragraph::tests::the_control_bar_shows_its_paragraph_section_for_selected_type_only ... ok
+test panels::paragraph::tests::the_numbered_list_button_and_its_presets_set_the_list_and_reset_panel_clears_it ... ok
+test panels::paragraph::tests::the_paragraph_menu_sets_each_of_the_four_composers ... ok
+test panels::paragraph::tests::reset_panel_resets_the_mojikumi_set_and_tab_stops_in_one_step ... ok
+test panels::paragraph::tests::toggling_the_line_composer_keeps_the_shaping ... ok
+test panels::pathfinder::tests::batch_pathfinder_step_becomes_the_one_repeated ... ok
+test panels::pathfinder::tests::actions_panel_play_records_pathfinder_step ... ok
+test panels::pathfinder::tests::cmd_4_does_nothing_before_an_operation_has_run ... ok
+test panels::pathfinder::tests::cmd_4_repeats_the_operation_a_panel_button_ran_last ... ok
+test panels::pathfinder::tests::compound_shape_commands_do_not_set_history ... ok
+test panels::pathfinder::tests::compound_shape_items_follow_the_selection ... ok
+test panels::pathfinder::tests::direct_operation_becomes_the_one_repeated ... ok
+test panels::pathfinder::tests::failed_batch_pathfinder_step_keeps_history ... ok
+test panels::pathfinder::tests::failed_operation_keeps_history ... ok
+test panels::pathfinder::tests::pathfinder_options_open_and_ok_sets_what_the_next_divide_uses ... ok
+test panels::pathfinder::tests::members_of_two_compound_shapes_are_compared_together ... ok
+test panels::pathfinder::tests::repeat_uses_current_pathfinder_options ... ok
+test panels::pathfinder::tests::repeat_with_one_path_keeps_art_and_history ... ok
+test panels::pathfinder::tests::selected_members_take_the_mode_with_the_setting_on ... ok
+test panels::pathfinder::tests::shape_modes_show_a_question_mark_while_the_selected_members_modes_differ ... ok
+test panels::pathfinder::tests::shape_modes_take_the_shapes_of_an_expanded_stroke_in_a_group ... ok
+test panels::pathfinder::tests::successful_trap_keeps_history ... ok
+test panels::pathfinder::tests::the_compound_shapes_setting_is_saved_and_older_preferences_read_as_off ... ok
+test panels::pathfinder::tests::shape_modes_show_no_question_mark_without_mixed_members ... ok
+test panels::pathfinder::tests::the_repeat_row_names_the_last_operation ... ok
+test panels::pathfinder::tests::trap_opens_its_options_and_ok_traps_the_selection ... ok
+test panels::pathfinder::tests::the_compound_shapes_setting_swaps_click_and_alt_on_the_shape_modes ... ok
+test panels::pattern_options::tests::a_name_draft_does_not_follow_pattern_options_to_the_next_document ... ok
+test panels::pattern_options::tests::scrolling_a_short_docked_form_reaches_its_last_action ... ok
+test panels::pattern_options::tests::shift_enter_in_the_name_field_renames_the_pattern_and_keeps_the_focus ... ok
+test panels::pattern_options::tests::the_wheel_steps_the_focused_number_field_only_under_the_pointer ... ok
+test panels::preflight::tests::a_finding_menu_can_be_opened_dismissed_and_run_from_the_keyboard ... ok
+test panels::preflight::tests::a_finding_menu_stays_on_its_original_finding_after_recheck ... ok
+test panels::preflight::tests::cancelling_output_choices_preserves_custom_ppi_and_the_diagnostic_report ... ok
+test panels::preflight::tests::clicking_a_preflight_finding_on_a_locked_artboard_reports_the_problem ... ok
+test panels::preflight::tests::clicking_a_preflight_finding_selects_and_zooms_to_its_artwork ... ok
+test panels::preflight::tests::preflight_panel_does_not_present_stale_results_during_a_drag ... ok
+test panels::preflight::tests::preflight_navigation_reports_partial_selection_and_zooms_to_selectable_artwork ... ok
+test panels::preflight::tests::preflight_panel_rechecks_edits_undo_and_document_switches ... ok
+test panels::preflight::tests::preflight_panel_rechecks_missing_files_on_its_timer_and_on_request ... ok
+test panels::preflight::tests::switching_documents_dismisses_the_finding_menu ... ok
+test panels::properties::artboard_sections::tests::artboard_fill_keyboard_proposals_wait_for_a_committed_choice ... ok
+test panels::properties::artboard_sections::tests::artboard_name_keyboard_drafts_cancel_or_commit_once ... ok
+test panels::properties::document_sections::tests::canceling_the_units_popup_leaves_the_document_unchanged ... ok
+test panels::properties::document_sections::tests::idle_frames_replay_the_document_sections ... ok
+test panels::properties::document_sections::tests::memoized_sections_land_where_direct_ones_do ... ok
+test panels::properties::document_sections::tests::sections_below_the_fold_keep_their_controls ... ok
+test panels::properties::document_sections::tests::the_frame_that_picks_units_shows_the_increment_in_them ... ok
+test panels::properties::document_sections::tests::the_memoized_sections_run_their_picks ... ok
+test panels::properties::tests::a_lone_percentage_in_w_is_that_share_of_the_width ... ok
+test panels::properties::tests::a_relative_live_rectangle_shows_its_radius_as_a_length ... ok
+test panels::properties::tests::a_drag_does_not_measure_the_sections_on_each_move ... ok
+test panels::properties::tests::a_selection_change_draws_the_window_in_one_pass ... ignored, with the Layers panel open a selection change takes a second pass: the row adds a component, see the TODO above
+test panels::properties::tests::a_symbol_instance_turns_about_its_registration_point ... ok
+test panels::properties::tests::a_selection_change_draws_the_panel_in_one_pass ... ok
+test panels::paragraph::tests::compact_paragraph_dock_keeps_localized_alignment_and_spacing_usable ... ok
+test panels::properties::tests::a_whole_live_shape_with_direct_selection_shows_the_corners_link ... ok
+test panels::properties::tests::an_edit_during_a_drag_is_measured_when_the_drag_ends_without_a_new_revision ... ok
+test panels::properties::tests::a_typed_rotation_turns_about_the_reference_point ... ok
+test panels::properties::tests::artboard_coordinate_fields_move_art_in_properties_and_transform ... ok
+test panels::properties::tests::artboard_history_duplicate_undo_delete_uses_remaining_board ... ok
+test panels::properties::tests::artboard_history_new_undo_backspace_uses_remaining_board ... ok
+test panels::properties::tests::artboard_history_new_undo_delete_uses_remaining_board ... ok
+test panels::properties::tests::artboard_history_valid_multiselection_survives_undo_redo ... ok
+test panels::properties::tests::artboard_menu_preserves_last_artboard ... ok
+test panels::properties::tests::artboard_history_undo_prunes_only_removed_indices ... ok
+test panels::properties::tests::artboard_trash_preserves_last_artboard ... ok
+test panels::properties::tests::artboard_menu_deletes_selected_artboards_in_one_undo_step ... ok
+test panels::properties::tests::artboard_width_resizes_every_selected_artboard_in_properties_and_transform ... ok
+test panels::properties::tests::artboard_trash_deletes_selected_artboards_in_one_undo_step ... ok
+test panels::properties::tests::character_section_shows_the_type_tool_selections_style ... ok
+test panels::properties::tests::detach_takes_the_chosen_object_off_the_path ... ok
+test panels::properties::tests::canceled_property_corner_kind_keeps_the_selected_anchors_and_undo ... ok
+test panels::properties::tests::dynamic_text_rows_follow_the_selected_area_type ... ok
+test panels::properties::tests::edit_artboards_fill_sets_every_selected_artboard ... ok
+test panels::properties::tests::edit_artboards_orientation_turns_every_selected_artboard ... ok
+test panels::properties::tests::edit_artboards_preset_sizes_every_selected_artboard ... ok
+test panels::properties::tests::direct_selected_corners_show_their_kind_and_radius ... ok
+test panels::properties::tests::edit_artboards_scales_the_art_with_scale_artwork_with_artboard ... ok
+test panels::properties::tests::edit_artboards_renames_the_active_artboard ... ok
+test panels::properties::tests::edit_artboards_shows_the_preset_and_flips_the_orientation ... ok
+test panels::properties::tests::global_edit_options_groups_are_a_stack_gap_apart ... ok
+test panels::properties::tests::nothing_selected_shows_document_once ... ok
+test panels::properties::tests::global_edit_starting_closes_the_quick_action_options ... ok
+test panels::properties::tests::objects_on_path_options_set_pivot_and_rotate_in_one_undo_step ... ok
+test panels::properties::tests::objects_on_path_groups_show_objects_on_path_options ... ok
+test panels::properties::tests::one_group_offers_ungroup_and_isolate_group ... ok
+test panels::properties::tests::properties_remove_effect_requires_the_whole_symbol_instance ... ok
+test panels::properties::tests::one_clip_group_has_edit_clipping_path_and_edit_contents_at_the_top ... ok
+test panels::properties::tests::properties_variable_font_button_for_variable_type ... ok
+test panels::properties::tests::one_effect_has_a_delete_icon_in_appearance ... ok
+test panels::properties::tests::quick_actions_follow_the_selection ... ok
+test panels::properties::tests::several_paths_offer_group_clipping_mask_and_unite ... ok
+test panels::properties::tests::selected_guides_show_their_position_in_a_transform_section ... ok
+test panels::properties::tests::quick_actions_are_listed_again_only_after_a_change ... ok
+test panels::properties::tests::start_global_edit_quick_action_and_escape ... ok
+test panels::properties::tests::the_corners_pop_up_sets_picked_corners_across_paths ... ok
+test panels::properties::tests::the_corners_link_opens_the_settings_of_the_picked_corners ... ok
+test panels::properties::tests::the_global_edit_result_count_is_cached ... ok
+test panels::properties::tests::the_flip_buttons_mirror_about_the_reference_point ... ok
+test panels::properties::tests::the_graph_sections_column_and_marker_follow_the_series_they_would_change ... ok
+test panels::properties::tests::the_transform_glyphs_spell_their_field_out_in_arabic ... ok
+test panels::properties::tests::the_graph_section_needs_one_graph_selected ... ok
+test panels::properties::tests::the_corners_pop_up_takes_every_corner_of_a_whole_path_and_mixed_rounding ... ok
+test panels::properties::tests::the_width_profile_of_a_brushed_stroke_offers_only_uniform ... ok
+test panels::properties::tests::the_width_profile_row_follows_a_selection_change ... ok
+test panels::properties::tests::two_groups_offer_ungroup_without_isolate_group ... ok
+test panels::properties::tests::vertical_alignment_buttons_align_the_selected_area_type ... ok
+test panels::properties::tests::the_width_profile_shows_while_another_selected_stroke_has_a_variable_width ... ok
+test panels::properties::tests::type_quick_actions_show_text_commands_and_create_outlines ... ok
+test panels::actions::tests_edits::every_listed_menu_item_runs_from_the_menu_what_its_step_holds ... ok
+test panels::retype::tests::a_failed_search_leaves_the_list_as_it_was ... ok
+test panels::retype::tests::choosing_a_listed_font_sets_it_on_the_selected_live_text ... ok
+test panels::retype::tests::more_shows_the_next_five_the_search_found_whatever_is_selected_now ... ok
+test panels::retype::tests::more_adds_fonts_until_none_is_left ... ok
+test panels::retype::tests::typing_updates_the_preview_without_enter_and_escape_keeps_it ... ok
+test panels::separations::tests::a_highlighted_profile_is_assigned_only_once_it_is_chosen ... ok
+test panels::separations::tests::a_short_separations_panel_scrolls_to_the_color_settings_actions ... ok
+test panels::separations::tests::assign_choices_give_the_profile_params_of_the_color_mode ... ok
+test panels::retype::tests::find_lists_the_matching_fonts_and_shows_the_panel ... ok
+test panels::separations::tests::browser_profile_pick_reports_why_it_cannot_load ... ok
+test panels::separations::tests::color_settings_and_assign_profile_scroll_the_color_settings_into_view ... ok
+test panels::separations::tests::load_profile_only_offers_a_picker_that_returns_a_path ... ok
+test panels::separations::tests::proof_targets_match_the_proof_setup_menu ... ok
+test panels::retype::tests::preview_sets_the_size_and_text_and_reset_keeps_them ... ok
+test panels::stroke::tests::custom_arrowhead_thumbnails_preserve_where_the_stroke_ends ... ok
+test panels::stroke::tests::editing_an_extended_dash_keeps_other_stroke_options_and_is_undoable ... ok
+test panels::separations::tests::tab_reaches_color_settings_before_any_manual_scroll ... ok
+test panels::stroke::tests::wide_profiles_fit_their_preview ... ok
+test panels::stroke::tests::width_profile_thumbnails_do_not_widen_a_short_taper ... ok
+test panels::stroke::tests::width_profile_thumbnails_keep_a_late_peak ... ok
+test panels::stroke::tests::width_profile_thumbnails_keep_sharp_changes_and_visible_endpoints ... ok
+test panels::stroke::tests::while_typing_the_panel_strokes_the_selected_characters ... ok
+test panels::svg_interactivity::tests::enter_applies_the_event_script_and_shift_enter_adds_a_line ... ok
+test panels::svg_interactivity::tests::keyboard_selection_edits_and_removes_the_chosen_event ... ok
+test panels::svg_interactivity::tests::panel_lists_the_selections_events ... ok
+test panels::svg_interactivity::tests::native_file_revert_discards_the_unsubmitted_script_draft ... ok
+test panels::svg_interactivity::tests::picking_an_event_reveals_its_row_in_a_short_panel ... ok
+test panels::swatches::tests::a_batch_moves_the_selection_only_with_its_group ... ok
+test panels::swatches::tests::a_clicked_color_swatch_becomes_the_color_guides_base ... ok
+test panels::swatches::tests::a_clicked_spot_color_swatch_becomes_a_linked_color_guide_base ... ok
+test panels::swatches::tests::a_cmd_drop_of_other_paints_or_rows_makes_no_spot_color ... ok
+test panels::swatches::tests::a_color_alt_dropped_on_registration_becomes_a_new_swatch ... ok
+test panels::swatches::tests::a_color_cmd_dropped_on_empty_list_space_becomes_a_spot_swatch ... ok
+test panels::swatches::tests::a_color_cmd_dropped_on_the_panel_becomes_a_spot_swatch ... ok
+test panels::swatches::tests::a_dropped_tint_follows_the_captured_color_only_with_cmd ... ok
+test panels::swatches::tests::a_foreign_swatch_row_payload_cannot_move_or_replace_local_swatches ... ok
+test panels::swatches::tests::a_paint_dropped_on_the_panel_becomes_a_swatch ... ok
+test panels::svg_interactivity::tests::script_draft_does_not_follow_the_editor_to_other_artwork ... ok
+test panels::swatches::tests::a_swatch_row_drag_held_across_file_revert_moves_nothing ... ok
+test panels::swatches::tests::alt_click_links_the_selected_stop_to_a_global_swatch ... ok
+test panels::swatches::tests::alt_click_recolors_the_selected_freeform_point ... ok
+test panels::swatches::tests::alt_click_recolors_the_selected_gradient_stop ... ok
+test panels::swatches::tests::alt_dragging_a_swatch_onto_another_of_its_kind_replaces_its_color ... ok
+test panels::swatches::tests::a_swatch_row_drag_reorders_only_its_source_document ... ok
+test panels::swatches::tests::alt_dropping_a_gradient_on_a_gradient_swatch_replaces_it ... ok
+test panels::swatches::tests::art_alt_dropped_on_a_pattern_swatch_replaces_its_tile_art ... ok
+test panels::swatches::tests::art_dropped_on_the_panel_becomes_a_pattern_swatch ... ok
+test panels::swatches::tests::bracketed_user_swatches_and_groups_can_be_deleted_and_edited ... ok
+test panels::swatches::tests::cmd_drops_of_tints_and_with_alt_follow_the_replacement_rule ... ok
+test panels::swatches::tests::color_group_options_opens_on_a_sole_selected_group ... ok
+test panels::swatches::tests::cancel_rolls_the_preview_back ... ok
+test panels::swatches::tests::context_menu::a_swatch_deleted_while_its_menu_is_open_disables_actions ... ok
+test panels::swatches::tests::context_menu::item_commands_run_on_the_clicked_swatch_and_paint_nothing ... ok
+test panels::swatches::tests::context_menu::reserved_swatches_have_disabled_item_actions ... ok
+test panels::swatches::tests::color_group_options_without_a_group_opens_on_the_selected_group ... ok
+test panels::swatches::tests::delete_confirmation_keeps_matching_swatches_in_another_drawing ... ok
+test panels::swatches::tests::delete_asks_then_removes_the_selection_and_unlinks_art ... ok
+test panels::swatches::tests::delete_confirmation_keeps_the_swatch_restored_by_revert ... ok
+test panels::swatches::tests::delete_swatch_skips_rows_replaced_during_the_drag ... ok
+test panels::swatches::tests::deselecting_keeps_the_arts_swatch_highlighted ... ok
+test panels::swatches::tests::deleting_several_swatches_asks_once_for_all_of_them ... ok
+test panels::swatches::tests::double_click_opens_swatch_options_and_ok_edits_linked_art ... ok
+test panels::swatches::tests::double_clicking_a_pattern_edits_it_without_painting_its_tile ... ok
+test panels::swatches::tests::drops_on_the_buttons_and_the_panel_run_their_commands ... ok
+test panels::swatches::tests::footer_drops_carry_selected_swatches_that_find_hides ... ok
+test panels::swatches::tests::footer_drops_ignore_rows_from_another_document ... ok
+test panels::swatches::tests::images_and_unswatched_text_highlight_no_swatch ... ok
+test panels::swatches::tests::kind_filter ... ok
+test panels::swatches::tests::lab_spot_tiles_show_the_colour_the_spot_colors_options_pick ... ok
+test panels::swatches::tests::menu_targets_follow_the_panel_selection ... ok
+test panels::swatches::tests::new_color_group_dialog_makes_a_group_from_swatches_or_artwork ... ok
+test panels::swatches::tests::new_swatch_dialog_prefills_the_active_colour_and_saves_into_the_selected_group ... ok
+test panels::swatches::tests::new_swatch_skips_rows_replaced_during_the_drag ... ok
+test panels::swatches::tests::only_unlinked_process_swatches_can_travel_as_canvas_color ... ok
+test panels::swatches::tests::idle_frames_replay_the_swatch_rows ... ok
+test panels::swatches::tests::reordering_moves_into_groups_as_one_undo_step_each ... ok
+test panels::swatches::tests::rows_dragged_before_a_revert_are_left_alone ... ok
+test panels::retype::tests::a_search_that_left_out_shapes_says_so ... ok
+test panels::swatches::tests::rows_dragged_in_the_session_are_checked_after_every_command ... ok
+test panels::swatches::tests::show_recent_colors_keeps_collecting_and_reads_as_on_unless_false ... ok
+test panels::swatches::tests::swatches_ignore_artwork_from_another_document_with_the_same_object_id ... ok
+test panels::swatches::tests::switching_documents_clears_the_selection ... ok
+test panels::swatches::tests::the_active_tint_or_gradient_swatch_is_highlighted_and_a_tint_edits_its_base ... ok
+test panels::swatches::tests::selecting_art_scrolls_to_its_swatch ... ok
+test panels::swatches::tests::swatches_made_from_an_rgb_fill_stay_rgb_in_a_cmyk_document ... ok
+test panels::swatches::tests::the_footer_acts_on_the_panels_selection ... ok
+test panels::swatches::tests::the_selection_follows_sorting_and_group_edits ... ok
+test panels::swatches::tests::the_footer_menu_buttons_report_that_they_open_a_menu ... ok
+test panels::swatches::tests::the_footer_buttons_are_buttons_and_only_the_stateful_ones_announce_pressed ... ok
+test panels::symbols::tests::a_stale_delete_symbol_question_deletes_nothing ... ok
+test panels::symbols::tests::a_symbol_dragged_from_another_document_is_not_duplicated ... ok
+test panels::swatches::tests::the_swatch_libraries_menu_fits_its_rows_like_a_library_panels_menu ... ok
+test panels::symbols::tests::alt_art_drop_on_a_symbol_redefines_that_symbol_in_one_step ... ok
+test panels::symbols::tests::alt_shift_art_drop_on_a_symbol_redefines_it_and_keeps_the_art ... ok
+test panels::symbols::tests::an_imported_symbols_thumbnail_frames_its_whole_art ... ok
+test panels::symbols::tests::current_is_the_current_symbol_list_answers ... ok
+test panels::symbols::tests::an_alt_art_drop_that_cannot_redefine_changes_nothing ... ok
+test panels::symbols::tests::delete_symbol_asks_first_and_alt_click_deletes_an_unused_symbol_at_once ... ok
+test panels::symbols::tests::dialog_fields_to_symbol_params ... ok
+test panels::symbols::tests::edit_symbol_from_the_panel_centers_the_art_on_the_active_artboard_or_the_view ... ok
+test panels::symbols::tests::a_narrow_control_bar_drops_the_symbol_rows_before_the_transform_link ... ok
+test panels::symbols::tests::idle_frames_of_the_panel_and_its_menu_run_no_command ... ok
+test panels::symbols::tests::instance_flags_are_found_once_per_revision_and_match_a_walk_of_the_selection ... ok
+test panels::symbols::tests::mapped_art_fills_its_box_in_the_box_s_proportions ... ok
+test panels::symbols::tests::old_delete_instances_keeps_the_instance_restored_by_revert ... ok
+test panels::symbols::tests::old_delete_symbol_yes_keeps_the_symbol_restored_by_revert ... ok
+test panels::symbols::tests::old_expand_instances_keeps_the_instance_restored_by_revert ... ok
+test panels::symbols::tests::panel_view_sets_the_view_of_each_panel ... ok
+test panels::separations::tests::assign_rows_follow_the_document_color_mode ... ok
+test panels::symbols::tests::picked_symbols_stay_with_their_document_and_are_rechecked_before_deleting ... ok
+test panels::symbols::tests::reset_transformation_is_enabled_for_a_transformed_instance_and_resets_it ... ok
+test panels::symbols::tests::properties_and_symbols_panels_walk_the_selection_once_per_revision ... ok
+test panels::symbols::tests::symbol_options_checks_keep_art ... ok
+test panels::symbols::tests::the_in_use_question_expands_or_deletes_the_instances ... ok
+test panels::symbols::tests::select_all_unused_picks_the_unused_symbols_and_delete_deletes_them ... ok
+test panels::symbols::tests::the_panel_menus_edit_symbol_edits_the_instances_symbol_or_the_panels ... ok
+test panels::symbols::tests::thumbnails_are_bounded_in_size ... ok
+test panels::symbols::tests::thumbnails_show_the_symbols_a_symbol_nests ... ok
+test panels::tabs::tests::a_command_drag_guide_follows_the_grabbed_stop ... ok
+test panels::tabs::tests::a_drag_that_moves_no_stop_records_no_undo_step ... ok
+test panels::tabs::tests::a_refused_first_stop_adds_nothing_and_records_no_undo ... ok
+test panels::tabs::tests::above_text_keeps_the_panel_bar_in_the_window ... ok
+test panels::tabs::tests::above_text_keeps_the_zoom_on_a_ruler_wider_than_asked ... ok
+test panels::tabs::tests::above_text_puts_the_panel_at_the_top_when_below_the_text_does_not_fit ... ok
+test panels::tabs::tests::a_stop_added_on_a_mixed_selection_sets_every_selected_text ... ok
+test panels::tabs::tests::above_text_puts_the_ruler_over_the_text_at_the_zoom ... ok
+test panels::tabs::tests::an_x_typed_past_the_next_stop_keeps_the_stop_selected ... ok
+test panels::tabs::tests::delete_tab_after_the_last_stop_deletes_the_stop_the_ruler_shows_selected ... ok
+test panels::tabs::tests::dragging_a_stop_draws_a_guide_through_the_text ... ok
+test panels::tabs::tests::indent_markers_after_select_all_follow_text_that_reflows_into_the_next_frame ... ok
+test panels::tabs::tests::clear_all_tabs_is_on_when_another_frame_of_the_story_has_stops ... ok
+test panels::tabs::tests::indent_markers_after_select_all_keep_each_story_paragraphs_indents ... ok
+test panels::tabs::tests::indent_markers_after_select_all_list_a_split_paragraph_once ... ok
+test panels::tabs::tests::indent_markers_on_selected_threaded_frames_follow_the_story_and_set_a_split_paragraph_once ... ok
+test panels::tabs::tests::indent_markers_on_one_threaded_frame_set_its_locked_and_hidden_frames ... ok
+test panels::tabs::tests::indent_markers_over_many_threaded_paragraphs_send_one_format_command ... ok
+test panels::tabs::tests::indent_markers_on_some_threaded_frames_list_the_whole_story_once ... ok
+test panels::tabs::tests::lower_marker_bounds_cover_each_touched_first_line ... ok
+test panels::tabs::tests::indent_markers_show_and_set_a_list_paragraphs_laid_out_indent ... ok
+test panels::tabs::tests::lower_marker_keeps_each_first_line_position_in_one_undo_step ... ok
+test panels::tabs::tests::mixed_indent_upper_marker_keeps_each_left_indent_in_one_undo_step ... ok
+test panels::tabs::tests::panel_menu_does_not_change_stops_while_an_indent_marker_is_selected ... ok
+test panels::tabs::tests::panel_menu_repeats_deletes_and_clears_tab_stops ... ok
+test panels::tabs::tests::selected_marker_position_field_sets_its_absolute_position ... ok
+test panels::tabs::tests::repeat_tab_measures_the_first_stop_from_the_left_indent ... ok
+test panels::tabs::tests::the_ruler_and_repeat_tab_stop_at_256_stops ... ok
+test panels::tabs::tests::the_ruler_shows_text_inside_a_selected_group ... ok
+test panels::tabs::tests::the_ruler_shows_text_selected_after_an_object_that_is_not_text ... ok
+test panels::tabs::tests::selection_tool_tab_stops_reach_every_frame_of_the_story ... ok
+test panels::tabs::tests::the_stop_guide_starts_where_a_wrap_object_lets_the_line_start ... ok
+test panels::tabs::tests::the_stop_guide_follows_rotated_point_and_vertical_type ... ok
+test panels::tabs::tests::typing_x_into_a_paragraph_without_stops_adds_and_selects_a_stop ... ok
+test panels::tabs::tests::typing_the_first_stop_over_mixed_paragraphs_uses_the_displayed_list ... ok
+test panels::tabs::tests::typing_y_into_vertical_type_without_stops_adds_a_stop ... ok
+test panels::tabs::tests::upper_and_lower_marker_drags_map_indents_and_undo_once ... ok
+test panels::tests::paint_params_roundtrip_shapes ... ok
+test panels::tests::a_proxy_drop_of_a_swatch_row_held_across_file_revert_applies_nothing ... ok
+test panels::tests::panel_menu_states_walk_the_mixed_paints_once_per_revision ... ok
+test panels::tests::proxy_events_run_their_commands ... ok
+test panels::tests::proxy_drops_keep_the_dragged_process_color_after_switching_documents ... ok
+test panels::tests::proxy_linked_swatches_stay_in_their_source_drawing ... ok
+test panels::tests_appearance::a_drop_on_delete_above_the_active_effect_keeps_the_highlight_on_its_rows ... ok
+test panels::tests_appearance::a_drop_on_delete_that_removes_the_active_effect_leaves_no_effect_active ... ok
+test panels::tests_appearance::a_row_link_to_a_panel_in_sight_opens_no_popup ... ok
+test panels::tests_appearance::add_new_fill_and_stroke_are_off_without_a_selection ... ok
+test panels::tests_appearance::after_a_contents_click_delete_removes_nothing ... ok
+test panels::tests_appearance::alt_dragging_highlighted_effects_copies_them_together ... ok
+test panels::tests_appearance::after_a_row_click_delete_reaches_the_layers_panel_not_the_artboard_tool ... ok
+test panels::tests_appearance::an_opacity_row_cannot_be_deleted_duplicated_or_dragged ... ok
+test panels::tests_appearance::characters_opens_the_character_panel ... ok
+test panels::symbols::tests::footer_or_menu_row_with_modifiers_to_command ... ok
+test panels::tests_appearance::an_effects_name_edits_it_and_its_empty_space_highlights_it ... ok
+test panels::tests_appearance::clicking_delete_effect_removes_the_effect_from_appearance ... ok
+test panels::tests_appearance::clicking_duplicate_stroke_duplicates_the_stroke_with_one_undo_step ... ok
+test panels::symbols::tests::drop_to_command ... ok
+test panels::tests_appearance::contents_rows_and_drops_elsewhere_change_nothing ... ok
+test panels::tests_appearance::ctrl_clicked_effects_are_deleted_together ... ok
+test panels::tests_appearance::ctrl_clicking_an_effect_of_another_list_starts_a_new_selection ... ok
+test panels::tests_appearance::editing_an_active_effect_keeps_aligned_rows_in_mixed_stacks ... ok
+test panels::tests_appearance::effect_rows_dropped_on_delete_or_duplicate ... ok
+test panels::tests_appearance::dropping_a_selected_row_acts_on_the_selection ... ok
+test panels::tests_appearance::editing_an_effect_keeps_its_original_item_when_the_active_row_changes ... ok
+test panels::tests_appearance::first_selected_is_the_node_the_document_holds ... ok
+test panels::tests_appearance::explicit_effect_items_use_paint_order_with_a_selected_compound_member ... ok
+test panels::tests_appearance::item_effect_rows_toggle_their_eye ... ok
+test panels::tests_appearance::cmd_slash_adds_a_fill_and_cmd_alt_slash_a_stroke_as_the_panel_buttons_do ... ok
+test panels::tests_appearance::object_row_names_the_selection_like_the_control_bar ... ok
+test panels::tests_appearance::reduce_to_basic_enabled_when_any_selected_subject_needs_reduction ... ok
+test panels::tests_appearance::new_effects_keep_implicit_item_targeting_until_confirmation ... ok
+test panels::tests_appearance::panels_show_the_selected_object_after_an_edit_and_after_undo ... ok
+test panels::tests_appearance::right_clicking_a_stroke_row_selects_it_and_exposes_context_menu ... ok
+test panels::tests_appearance::right_clicking_root_object_row_exposes_clear_and_reduce_appearance ... ok
+test panels::tests_appearance::right_clicking_multi_selected_items_shows_plural_duplicate_and_delete ... ok
+test panels::tests_appearance::fill_and_stroke_labels_are_links_and_their_empty_space_only_highlights ... ok
+test panels::tests_appearance::rows_dropped_on_delete_are_removed_and_on_duplicate_copied ... ok
+test panels::tests_appearance::stroke_panel_shows_the_active_rows_weight ... ok
+test panels::tests_appearance::the_stroke_weight_field_edits_with_or_without_a_selection ... ok
+test panels::tests_appearance::transform_effect_dialog_keeps_the_active_items_selection_anchor ... ok
+test panels::tests_appearance::the_opacity_label_opens_the_transparency_panel_on_its_row ... ok
+test panels::tests_appearance::transparency_panel_reads_the_active_item ... ok
+test panels::tests_appearance::transform_effect_dialog_reads_the_selected_compound_members_owner ... ok
+test panels::tests_appearance::transform_effect_name_edits_the_displayed_appearance_target ... ok
+test panels::tests_asset_export::a_failed_3d_export_stops_the_picture_export ... ok
+test panels::tests_asset_export::a_3d_asset_takes_its_format_from_the_row_and_exports_as_a_mesh ... ok
+test panels::tests_appearance::with_nothing_selected_the_swatches_set_up_new_art ... ok
+test panels::tests_asset_export::asset_export_preserves_applied_mobile_preset_folder_choice ... ok
+test panels::tests_asset_export::asset_export_preserves_applied_preset_naming_and_folders_when_saving ... ok
+test panels::tests_asset_export::asset_export_replaces_applied_format_choice_when_saving ... ok
+test panels::tests_asset_export::asset_export_saves_changed_rows_with_applied_preset_fields ... ok
+test panels::tests_asset_export::asset_export_saves_changed_subfolders_from_applied_preset ... ok
+test panels::tests_asset_export::asset_export_accepts_artwork_only_from_its_document ... ok
+test panels::tests_asset_export::empty_remembered_folders_are_create_subfolders_off ... ok
+test panels::tests_asset_export::export_leaves_out_remembered_keys_no_longer_read ... ok
+test panels::tests_asset_export::export_writes_into_the_picked_folder ... ok
+test panels::tests_asset_export::export_uses_a_remembered_folder_per_format ... ok
+test panels::tests_asset_export::open_location_off_leaves_create_subfolders_on ... ok
+test panels::tests_asset_export::format_settings_opens_the_first_rows_format_settings ... ok
+test panels::tests_asset_export::row_edits_keep_create_subfolders_on_and_a_preset_can_turn_it_off ... ok
+test panels::tests_asset_export::the_menu_sets_create_subfolders_and_open_location_and_export_follows_them ... ok
+test panels::tests_asset_export::right_click_selects_an_unselected_tile_and_preserves_a_multi_selection ... ok
+test panels::tests_asset_export::the_panel_saves_mobile_preset_without_subfolders ... ok
+test panels::tests_asset_export::the_preset_menu_saves_changes_and_opens_import_and_export ... ok
+test panels::tests_asset_export::the_preset_menu_applies_saves_and_lists_presets ... ok
+test panels::tests_asset_export::the_rows_are_the_shared_export_settings ... ok
+test panels::tests_asset_export::the_scale_row_fits_the_panel_width ... ok
+test panels::tests_asset_export::tiff_dropdown_exports_only_the_selected_asset_and_shares_settings ... ok
+test panels::tests_asset_export::the_settings_scroll_inside_a_short_panel ... ok
+test panels::tests_asset_export::tiff_panel_preserves_shared_antialias_and_explicit_overrides ... ok
+test panels::tests_asset_export::tiff_cmyk_defaults_match_screens_and_preserve_explicit_rgb ... ok
+test panels::tests_asset_export::tiff_saved_aliases_use_document_defaults_and_explicit_rgb ... ok
+test panels::tests_asset_export::tile_menu_collects_canvas_art_as_one_or_multiple_assets_and_disables_empty_selection ... ok
+test panels::tests_asset_export::tile_menu_exports_only_its_targets ... ok
+test panels::tests_asset_export::tile_menu_rename_opens_the_clicked_assets_inline_field ... ok
+test panels::tests_asset_export::tile_menu_remove_uses_one_undo_step_for_one_or_multiple_assets ... ok
+test panels::tests_blend::a_ramp_drag_is_one_undo_step ... ok
+test panels::tests_asset_export::tile_menu_select_artwork_selects_only_the_clicked_assets_nodes ... ok
+test panels::tests_blend::make_blends_the_selected_objects_in_one_undo_step ... ok
+test panels::tests_blend::ramp_and_reverse_spine_are_dimmed_while_a_selected_key_belongs_to_a_blend_with_no_spine ... ok
+test panels::tests_blend::panel_easing_type_ramp_and_shift_edit_the_blend_and_undo ... ok
+test panels::tests_blend::create_spine_sets_what_new_blends_get_whatever_is_selected ... ok
+test panels::tests_blend::ramp_and_shift_edit_every_selected_blend_and_keep_their_other_options ... ok
+test panels::tests_blend::ramp_is_dimmed_while_a_selected_blend_has_no_spine ... ok
+test panels::tests_blend::the_controls_are_dimmed_until_a_blend_or_two_objects_are_selected ... ok
+test panels::tests_blend::spacing_and_orientation_edit_the_selected_blend ... ok
+test panels::tests_brush_libraries::built_in_library_brushes_are_listed_in_the_ui_language ... ok
+test panels::tests_brush_libraries::clicking_a_library_brush_adds_it_to_the_documents_brushes_in_one_step ... ok
+test panels::tests_brush_libraries::other_library_opens_a_documents_brushes_and_reports_unreadable_files ... ok
+test panels::tests_brush_libraries::save_brushes_writes_a_user_library_that_reopens_and_adds_to_another_document ... ok
+test panels::tests_color_wheel::a_remembered_hue_is_dropped_after_the_paint_changes_while_the_rows_are_hidden ... ok
+test panels::tests_color_wheel::oklch_sliders_follow_the_active_documents_rgb_space ... ok
+test panels::tests_color_wheel_box::a_drag_in_the_field_is_one_undo_step_and_the_strip_sets_the_channel ... ok
+test panels::tests_color_wheel_box::box_pick_inverts_box_pos_for_every_channel ... ok
+test panels::tests_color_wheel_box::the_hue_box_picks_saturation_across_and_brightness_up ... ok
+test panels::tests_color_wheel_box::the_settings_are_kept_and_read_leniently ... ok
+test panels::tests_color_wheel_box::ui_color_wheel_errors_are_translated ... ok
+test panels::tests_color_wheel_box::ui_color_wheel_rejects_other_params ... ok
+test panels::tests_color_wheel_box::ui_color_wheel_sets_and_reads_the_view_and_the_channel ... ok
+test panels::tests_brush_libraries::the_window_menu_and_the_brushes_panel_open_brush_libraries ... ok
+test panels::tests_color_wheel_contrast::a_drag_on_the_wheel_reads_the_background_only_with_the_ratio ... ok
+test panels::tests_color_wheel_contrast::a_move_during_an_interaction_reads_the_background_again ... ok
+test panels::tests_color_wheel_contrast::a_paint_with_no_color_still_shows_the_background ... ok
+test panels::tests_color_wheel_contrast::an_answer_kept_under_other_color_settings_is_asked_again ... ok
+test panels::tests_color_wheel_contrast::nothing_selected_and_nothing_pinned_shows_no_ratio ... ok
+test panels::tests_color_wheel_contrast::an_interaction_reads_the_background_again_for_another_selection ... ok
+test panels::tests_color_wheel_contrast::the_background_chip_shows_the_black_a_pinned_k_is_measured_as ... ok
+test panels::tests_color_wheel_contrast::the_background_is_the_art_behind_the_selection ... ok
+test panels::tests_color_wheel_contrast::the_contrast_for_menu_shows_the_categories_in_the_interface_language ... ok
+test panels::tests_color_wheel_contrast::the_category_changes_the_results_and_graphics_have_no_aaa ... ok
+test panels::tests_color_wheel_contrast::the_panel_menu_sets_the_row_its_category_and_its_background ... ok
+test panels::tests_color_wheel_contrast::the_row_cuts_the_ratio_off_and_fails_aa_just_under_it ... ok
+test panels::tests_color_wheel_contrast::the_row_answers_as_color_contrast_does_inside_a_translucent_group ... ok
+test panels::tests_color_wheel_contrast::the_row_follows_the_default_fill_with_nothing_selected ... ok
+test panels::tests_color_wheel_contrast::the_row_follows_the_picked_mesh_points ... ok
+test panels::tests_color_wheel_contrast::the_settings_are_saved_and_each_key_reads_on_its_own ... ok
+test panels::tests_color_wheel_contrast::ui_color_wheel_answers_junk_params_without_a_panic ... ok
+test panels::tests_color_wheel_contrast::ui_color_wheel_sets_the_keys_given_and_refuses_bad_values ... ok
+test panels::tests_color_wheel_contrast_lines::a_band_narrower_than_the_samples_gets_its_lines ... ok
+test panels::tests_color_wheel_contrast_lines::a_band_that_widens_past_the_samples_is_not_cut_across ... ok
+test panels::tests_color_wheel_contrast::the_row_follows_the_appearance_of_black ... ok
+test panels::tests_color_wheel_contrast_lines::a_drag_that_changes_the_field_finds_its_lines_coarsely_until_it_ends ... ok
+test panels::tests_color_wheel_contrast_lines::a_fill_of_none_keeps_its_lines ... ok
+test panels::tests_color_wheel_contrast_lines::a_line_that_runs_up_the_field_is_found ... ok
+test panels::tests_color_wheel_contrast_lines::graphics_have_one_line ... ok
+test panels::tests_color_wheel_contrast_lines::a_screen_readers_click_applies_the_fix ... ok
+test panels::tests_color_wheel_contrast_lines::the_box_marks_where_its_colors_meet_aa ... ok
+test panels::tests_color_wheel_contrast_lines::the_chip_offers_aaa_once_aa_passes_and_nothing_once_both_pass ... ok
+test panels::tests_color_wheel_contrast_lines::the_chip_applies_the_fix_color_answers ... ok
+test panels::tests_color_wheel_contrast_lines::the_lines_are_hidden_while_alt_is_held ... ok
+test panels::tests_color_wheel_contrast_lines::the_wheels_square_marks_where_its_colors_meet_aa ... ok
+test panels::tests_color_wheel_contrast_lines::the_panel_keeps_its_height_when_the_chip_goes ... ok
+test panels::tests_color_wheel_copy::a_cmyk_fill_copies_its_own_values ... ok
+test panels::tests_brush_libraries::library_panels_serialise_and_hash_their_brushes_once ... ok
+test panels::tests_color_wheel_copy::copy_color_as_is_gray_without_a_solid_color ... ok
+test panels::tests_color_wheel_copy::css_rgb_copies_the_color_and_the_opacity ... ok
+test panels::tests_color_wheel_copy::color_parse_reads_each_copied_text_back ... ok
+test panels::tests_color_wheel_copy::css_oklch_is_gray_while_the_working_space_is_not_srgb ... ok
+test panels::tests_color_wheel_copy::the_menu_ends_with_copy_color_as ... ok
+test panels::tests_color_wheel_copy::nothing_is_copied_without_a_solid_color ... ok
+test panels::tests_color_wheel_copy::without_a_window_the_text_is_answered_and_not_reported_as_copied ... ok
+test panels::tests_color_wheel_document_colors::a_click_gives_a_freeform_point_the_color_alone ... ok
+test panels::tests_appearance::transform_effect_preview_commit_cancel_and_undo_cover_artwork_targets ... ok
+test panels::tests_color_wheel_document_colors::a_click_keeps_a_swatch_link_and_its_tint ... ok
+test panels::tests_color_wheel_document_colors::a_click_on_a_color_sets_the_fill ... ok
+test panels::tests_color_wheel_document_colors::a_click_recolors_the_selected_gradient_stop ... ok
+test panels::tests_color_wheel_copy::with_nothing_selected_the_color_for_new_art_is_copied_without_an_opacity ... ok
+test panels::tests_color_wheel_document_colors::a_drag_on_the_wheel_does_not_read_the_colors_again_until_it_ends ... ok
+test panels::tests_color_wheel_document_colors::show_document_colors_lists_the_art_colors_most_used_first ... ok
+test panels::tests_color_wheel_document_colors::the_saved_setting_reads_leniently ... ok
+test panels::tests_color_wheel_document_colors::ui_color_wheel_sets_document_colors ... ok
+test panels::tests_color_wheel_gamut::the_gamut_setting_is_kept_and_read_leniently ... ok
+test panels::tests_color_wheel_document_colors::the_heading_and_the_colors_follow_the_selection ... ok
+test panels::tests_color_wheel_gamut::ui_color_wheel_sets_gamut ... ok
+test panels::tests_color_wheel_gamut::uncalibrated_cmyk_marks_nothing ... ok
+test panels::tests_color_wheel_harmony::a_complementary_marker_sits_opposite_and_a_click_applies_it ... ok
+test panels::tests_color_wheel_copy::each_item_writes_its_notation ... ok
+test panels::tests_color_wheel_harmony::a_press_held_on_a_marker_applies_the_rules_color ... ok
+test panels::tests_color_wheel_harmony::markers_show_only_on_the_wheel_with_a_color ... ok
+test panels::tests_color_wheel_harmony::the_harmony_settings_are_kept_and_read_leniently ... ok
+test panels::tests_color_wheel_harmony::the_wheel_offers_fifteen_rules_without_monochromatic ... ok
+test panels::tests_color_wheel_harmony::ui_color_wheel_harmony_errors_are_translated ... ok
+test panels::tests_color_wheel_harmony::ui_color_wheel_sets_the_harmony_and_its_rule ... ok
+test panels::tests_color_wheel_gamut::the_setting_shades_the_wheel_and_the_box ... ok
+test panels::tests_color_wheel_hex::a_click_that_commits_the_same_white_keeps_the_remembered_hue ... ok
+test panels::tests_color_wheel_hex::a_freeform_point_takes_the_color_and_the_alpha ... ok
+test panels::tests_color_wheel_hex::a_gradient_stop_takes_the_color_and_the_alpha ... ok
+test panels::tests_color_wheel_harmony::a_gray_markers_turn_from_its_hue ... ok
+test panels::tests_color_wheel_hex::a_no_break_space_in_the_text_is_refused ... ok
+test panels::tests_color_wheel_hex::a_selection_mixing_type_and_art_takes_the_color_and_the_alpha_where_it_can ... ok
+test panels::tests_color_wheel_hex::a_text_typed_for_one_object_does_not_go_to_another_with_the_same_hex ... ok
+test panels::tests_color_wheel_hex::a_text_typed_for_one_object_of_a_symbol_instance_does_not_go_to_another ... ok
+test panels::tests_color_wheel_hex::a_typed_color_keeps_a_cmyk_fill_cmyk ... ok
+test panels::tests_color_wheel_hex::a_wheel_click_after_typing_applies_both ... ok
+test panels::tests_color_wheel_hex::a_wheel_click_in_one_frame_after_typing_applies_both ... ok
+test panels::tests_color_wheel_hex::a_typed_lightness_committed_by_a_click_on_chroma_keeps_both ... ok
+test panels::tests_color_wheel_hex::an_opacity_press_after_typing_keeps_both ... ok
+test panels::tests_color_wheel_hex::an_opacity_press_after_typing_keeps_both_on_a_solid_fill ... ok
+test panels::tests_color_wheel_hex::an_opacity_click_in_one_frame_keeps_its_opacity_over_a_typed_alpha ... ok
+test panels::tests_color_wheel_document_colors::in_large_art_an_edit_reads_the_colors_again_after_half_a_second ... ok
+test panels::tests_color_wheel_hex::retyping_a_tint_color_unlinks_the_swatch ... ok
+test panels::tests_color_wheel_hex::refused_text_changes_nothing_and_says_why ... ok
+test panels::tests_color_wheel_hex::retyping_the_shown_alpha_gives_the_selection_the_shown_opacity ... ok
+test panels::tests_color_wheel_hex::retyping_a_stop_color_changes_nothing ... ok
+test panels::tests_color_wheel_hex::show_hex_field_is_a_setting_of_the_panel ... ok
+test panels::tests_color_wheel_hex::the_field_shows_the_alpha_only_under_full_opacity ... ok
+test panels::tests_color_wheel_hex::the_alpha_applies_without_the_opacity_row_and_no_alpha_keeps_the_opacity ... ok
+test panels::tests_color_wheel_hex::ui_color_wheel_keeps_a_key_given_as_null ... ok
+test panels::tests_color_wheel_hex::typing_hex_with_an_alpha_sets_the_color_and_the_opacity ... ok
+test panels::tests_color_wheel_hex::with_nothing_selected_the_color_goes_to_the_defaults_without_the_alpha ... ok
+test panels::tests_color_wheel_hex::with_only_type_selected_the_color_applies_without_the_alpha ... ok
+test panels::tests_color_wheel_hex::retyping_the_shown_color_in_another_form_changes_nothing ... ok
+test panels::tests_color_wheel_opacity::a_drag_is_one_undo_step ... ok
+test panels::tests_color_wheel_opacity::a_gradient_stop_on_type_takes_the_opacity ... ok
+test panels::tests_color_wheel_opacity::a_selected_gradient_stop_takes_the_opacity ... ok
+test panels::tests_color_wheel_opacity::an_object_without_a_fill_item_leaves_the_row_to_the_next ... ok
+test panels::tests_color_wheel_opacity::an_opacity_edit_and_a_hue_pick_in_one_frame_keep_both ... ok
+test panels::tests_color_wheel_opacity::an_opacity_edit_keeps_the_hue_picked_for_a_white_stop ... ok
+test panels::tests_color_wheel_opacity::an_opacity_edit_and_an_oklch_edit_in_one_frame_keep_both ... ok
+test panels::tests_color_wheel_opacity::saved_settings_read_leniently ... ok
+test panels::tests_color_wheel_opacity::an_opacity_edit_keeps_the_oklch_hue_picked_for_a_white_stop ... ok
+test panels::tests_color_wheel_opacity::screen_readers_read_and_set_the_opacity ... ok
+test panels::tests_color_wheel_opacity::hiding_the_row_during_a_drag_keeps_its_opacity_as_one_undo_step ... ok
+test panels::tests_color_wheel_opacity::show_opacity_is_a_setting_of_the_panel ... ok
+test panels::tests_color_wheel_opacity::an_opacity_edit_keeps_the_hue_given_to_a_gray ... ok
+test panels::tests_color_wheel_opacity::the_row_shows_under_the_box_view ... ok
+test panels::tests_color_wheel_opacity::the_selected_freeform_point_takes_the_opacity ... ok
+test panels::tests_color_wheel_opacity::the_percent_field_takes_a_typed_value ... ok
+test panels::tests_color_wheel_opacity::without_a_selected_stop_the_first_takes_the_opacity ... ok
+test panels::tests_color_wheel_opacity::with_the_stroke_in_front_the_row_sets_the_stroke ... ok
+test panels::tests_color_wheel_vision::a_gray_fill_is_the_same_gray_in_every_chip ... ok
+test panels::tests_color_wheel_vision::saved_settings_read_leniently ... ok
+test panels::tests_color_wheel_opacity::the_slider_sets_the_fill_opacity_and_takes_the_arrow_keys ... ok
+test panels::tests_color_wheel_vision::the_achromatopsia_chip_is_the_gray_of_the_colors_lightness ... ok
+test panels::tests_color_wheel_vision::the_chips_show_the_proof_setup_simulations_of_the_fill ... ok
+test panels::tests_color_wheel_vision::ui_color_wheel_sets_and_reads_the_settings ... ok
+test panels::tests_color_wheel_vision::with_a_none_fill_the_chips_have_no_color ... ok
+test panels::tests_color_wheel_opacity::the_row_is_gray_with_nothing_selected_and_on_type ... ok
+test panels::tests_css_properties::copy_and_export_go_through_the_ui_commands ... ok
+test panels::tests_css_properties::export_keeps_every_note_for_the_hover ... ok
+test panels::tests_css_properties::export_says_in_the_status_bar_when_an_image_could_not_be_decoded ... ok
+test panels::tests_color_wheel_vision::ui_color_wheel_answers_junk_params_without_a_panic ... ok
+test panels::tests_css_properties::the_code_view_shows_the_selections_css_with_the_options ... ok
+test panels::tests_css_properties::generate_css_shows_the_document_while_nothing_is_selected ... ok
+test panels::tests_effectedit::alt_dragging_an_item_duplicates_it_and_several_items_delete_together ... ok
+test panels::tests_effectedit::an_appearance_row_drop_after_next_document_leaves_the_new_stack_alone ... ok
+test panels::tests_effectedit::an_effect_name_opens_its_dialog_prefilled_and_ok_edits_it_in_place ... ok
+test panels::tests_effectedit::effect_rows_drag_to_reorder_and_into_an_item ... ok
+test panels::tests_effectedit::free_distorts_inline_editor_opens_its_dialog_for_the_corners ... ok
+test panels::tests_effectedit::shift_clicking_a_chip_opens_the_mixer_on_that_row ... ok
+test panels::tests_effectedit::stroke_rows_note_dashes_brushes_and_show_all_hidden_attributes ... ok
+test panels::tests_effectedit::the_inline_editor_shows_a_loaded_texture_by_its_size ... ok
+test panels::tests_effectedit::the_thumbnail_drags_the_appearance_and_the_properties_fx_button_opens_the_effects ... ok
+test panels::tests_effectedit::choosing_an_applied_effect_asks_to_edit_it_or_add_another ... ok
+test panels::tests_freeform::the_color_panel_recolours_the_selected_point ... ok
+test panels::tests_icon_buttons::the_align_panel_icons_fill_their_square ... ok
+test panels::tests_icon_buttons::the_pathfinder_panel_icons_fill_their_square ... ok
+test panels::tests_icon_buttons::the_shape_modes_dim_with_the_pathfinders_while_they_are_off ... ok
+test panels::tests_links::a_filter_that_hides_every_image_says_no_matching_images ... ok
+test panels::tests_constrain::enter_modifiers_set_copy_and_proportional ... ok
+test panels::tests_links::a_nested_rows_tooltip_names_what_holds_it ... ok
+test panels::tests_links::a_mask_rows_tooltip_names_its_object_inside_a_symbol ... ok
+test panels::tests_links::copy_info_copies_the_file_names_of_the_links ... ok
+test panels::tests_links::a_row_in_a_stored_brushs_art_finds_its_object ... ok
+test panels::tests_links::edit_original_and_show_in_folder_hand_the_file_to_the_system ... ok
+test panels::tests_links::edit_original_opens_image_and_document_files_only ... ok
+test panels::tests_links::edit_original_opens_raster_images_in_photocraft_without_system_defaults ... ok
+test panels::tests_links::edit_original_with_chosen_editor_still_refuses_automation ... ok
+test panels::tests_links::frames_that_fetch_nothing_reuse_the_cached_rows ... ok
+test panels::tests_links::a_link_inside_a_symbol_is_listed_and_picked_in_the_panel ... ok
+test panels::tests_links::embed_takes_several_selected_linked_images ... ok
+test panels::tests_links::opening_the_panel_on_the_selected_image_leaves_another_document_alone ... ok
+test panels::tests_links::opening_the_panel_on_the_selected_image_reads_the_list_again ... ok
+test panels::tests_links::link_infos_location_row_shows_the_file_in_its_folder ... ok
+test panels::tests_links::placement_options_dialog_applies_to_the_ids_it_was_given ... ok
+test panels::tests_links::placement_options_dialog_changes_nothing_when_a_link_it_opened_on_is_deleted ... ok
+test panels::tests_links::opening_the_panel_on_the_selected_image_shows_its_row_and_link_info ... ok
+test panels::tests_links::placement_options_dialog_keeps_the_links_it_opened_on_when_the_selection_is_emptied ... ok
+test panels::tests_links::placement_options_dialog_keeps_the_links_it_opened_on_when_the_selection_changes ... ok
+test panels::tests_links::placement_options_dialog_sets_the_options ... ok
+test panels::tests_links::replace_image_uses_browser_picker_bytes_and_fits_them_in_one_undo_step ... ok
+test panels::tests_links::replace_image_with_a_desktop_path_remains_linked ... ok
+test panels::tests_links::properties_shows_the_selected_image_and_its_link_actions ... ok
+test panels::tests_links::links_panel_leaves_dcs_images_out_of_embed ... ok
+test panels::tests_links::several_mixed_images_offer_embed_and_unembed ... ok
+test panels::tests_links::right_click_context_menu_in_links_panel ... ok
+test panels::tests_links::the_panel_lists_the_images_with_link_info_for_the_selected_one ... ok
+test panels::tests_links::the_rows_of_images_in_the_layer_tree_have_thumbnails ... ok
+test panels::tests_links::a_long_link_location_fits_the_minimum_width_float ... ok
+test panels::tests_links::unembed_writes_several_images_to_one_picked_folder ... ok
+test panels::tests_links::switching_documents_dismisses_a_links_row_menu ... ok
+test panels::tests_maskview::the_mask_thumbnail_does_not_edit_the_mask_in_isolation_mode ... ok
+test panels::tests_links::several_images_leave_dcs_images_out_of_embed ... ok
+test panels::tests_maskview::the_mask_thumbnail_does_not_edit_the_mask_in_pattern_editing_mode ... ok
+test panels::tests_menu_names::panel_menu_rows_show_names_not_command_ids ... ok
+test panels::tests_maskview::the_mask_thumbnail_only_edits_the_whole_symbol_instance ... ok
+test panels::tests_panel_rows::align_to_shares_the_distribute_spacing_line_inside_the_align_panel ... ok
+test panels::tests_maskview::alt_clicking_the_mask_thumbnail_views_only_the_mask ... ok
+test panels::tests_panel_rows::long_stroke_notes_stay_inside_a_narrow_appearance_panel ... ok
+test panels::tests_panel_rows::the_appearance_swatches_and_labels_line_up ... ok
+test panels::tests_menu_names::panel_menu_rows_with_the_east_asian_options_show_names ... ok
+test panels::tests_panel_rows::the_appearance_swatches_of_neighboring_rows_do_not_touch ... ok
+test panels::tests_panel_rows::the_arrowhead_row_stays_inside_the_stroke_panel ... ok
+test panels::tests_panel_rows::the_arrowhead_scale_and_align_rows_show_their_labels ... ok
+test panels::tests_panel_rows::the_color_themes_hex_row_stays_inside_a_narrow_panel ... ok
+test panels::tests_panel_rows::the_color_wheel_box_and_its_strip_stay_inside_the_panel ... ok
+test panels::tests_panel_rows::the_align_row_wraps_in_a_narrow_properties_panel ... ok
+test panels::tests_panel_rows::the_arrowhead_heads_and_swap_share_one_line_in_the_stroke_panel ... ok
+test panels::tests_panel_rows::the_fill_swatch_lines_up_with_a_dashed_stroke_that_has_a_profile ... ok
+test panels::tests_panel_rows::the_attributes_rows_wrap_in_a_narrow_panel ... ok
+test panels::tests_panel_rows::the_document_info_rows_wrap_in_a_narrow_panel_in_german ... ok
+test panels::tests_panel_rows::the_profile_row_stays_on_one_line_in_a_wide_stroke_panel ... ok
+test panels::tests_panel_rows::the_swatches_footer_stays_inside_a_short_panel ... ok
+test panels::tests_panel_rows::the_magic_wand_rows_wrap_in_a_narrow_panel_in_french ... ok
+test panels::tests_panel_rows::the_symbols_panel_with_no_symbols_says_how_to_make_one ... ok
+test panels::tests_panel_spacing::a_long_document_info_value_wraps_inside_a_narrow_panel ... ok
+test panels::tests_panel_spacing::a_document_info_value_that_does_not_fit_beside_its_label_moves_under_it ... ok
+test panels::tests_panel_rows::the_profile_row_wraps_in_a_narrow_stroke_panel ... ok
+test panels::tests_panel_spacing::empty_links_panel_says_how_to_bring_an_image_in ... ok
+test panels::tests_panel_spacing::document_info_values_end_at_one_edge ... ok
+test panels::tests_panel_spacing::image_trace_create_shows_fills_and_strokes ... ok
+test panels::tests_panel_spacing::info_paints_stand_a_section_apart_from_the_numbers ... ok
+test panels::tests_script_console::copy_selected_copies_from_the_first_to_the_last_selected_line ... ok
+test panels::tests_script_console::clear_works_during_a_run_and_the_run_goes_on_writing ... ok
+test panels::tests_script_console::copy_all_and_copy_selected_put_the_lines_on_the_clipboard ... ok
+test panels::tests_panel_rows::the_variables_footer_wraps_in_a_narrow_panel ... ok
+test panels::tests_script_console::the_console_footer_buttons_run_their_commands_at_minimum_width ... ok
+test panels::tests_stroke::the_panel_rows_start_their_controls_at_one_x ... ok
+saved stroke-panel 800x700
+saved transform-panel 800x700
+test panels::tests_stroke::turning_dashes_on_fits_them_to_corners_and_turning_back_on_restores_the_last_ones ... ok
+saved stroke-panel-hidden 800x700
+test panels::tests_stroke_shot::stroke_panel_arabic_word_window_shot ... ok
+test panels::tests_strokedepth::a_long_custom_arrowhead_preview_fits_in_its_box ... ok
+test panels::tests_strokedepth::a_groups_own_brushed_stroke_dims_the_dropdown ... ok
+saved transform-glyph-tooltip 800x700
+test panels::tests_stroke_shot::transform_glyph_tooltip_window_shot ... ok
+test panels::tests_strokedepth::dropdown_lists_saved_profiles_and_applies_them ... ok
+test panels::tests_strokedepth::flip_buttons_leave_a_brushed_strokes_profile_alone ... ok
+test panels::tests_strokedepth::menu_saves_deletes_and_resets_profiles ... ok
+test panels::tests_script_console::the_console_footer_stays_inside_the_panel_at_minimum_width ... ok
+test panels::tests_strokedepth::arrowhead_select_lists_the_notched_arrow_after_arrow ... ok
+test panels::tests_strokedepth::selecting_another_object_without_an_edit_updates_the_dimming ... ok
+test panels::tests_strokedepth::every_arrowhead_preview_draws_its_head ... ok
+test panels::tests_strokedepth::the_active_stroke_row_decides_whether_the_dropdown_is_dimmed ... ok
+test panels::tests_strokedepth::the_live_paint_bucket_stroke_decides_whether_the_dropdown_is_dimmed ... ok
+test panels::tests_strokeux::a_spinner_step_from_a_weight_shown_as_a_preset_moves_past_it ... ok
+test panels::tests_strokeux::align_stroke_styles_the_characters_the_type_tool_selects ... ok
+test panels::tests_strokedepth::mixed_selection_dims_the_dropdown_only_when_every_stroke_has_a_brush ... ok
+test panels::tests_strokeux::inside_and_outside_are_off_for_open_paths_and_on_for_type ... ok
+test panels::tests_strokeux::mixed_weights_show_blank ... ok
+test panels::tests_strokeux::stroke_style_choices_cross_the_editor_bridge_in_both_directions ... ok
+test panels::tests_strokeux::compact_stroke_miter_limit_only_applies_to_miter_joins ... ok
+test panels::tests_strokeux::the_stroke_panel_shows_the_live_paint_bucket_stroke_as_one_stroke ... ok
+test panels::tests_strokeux::weight_presets_display_cleanly_in_their_native_unit ... ok
+test panels::tests_strokeux::weights_and_dashes_show_in_the_stroke_unit_everywhere ... ok
+test panels::tests_style_libraries::built_in_style_names_show_in_the_ui_language ... ok
+test panels::tests_style_libraries::clicking_a_library_style_adds_and_applies_it_in_one_step ... ok
+test panels::tests_strokeux::every_weight_spinner_steps_to_the_next_preset ... ok
+test panels::tests_style_libraries::save_dialog_writes_user_libraries_that_the_window_menu_lists ... ok
+test panels::tests_style_libraries::saving_to_a_file_and_opening_a_vcstyles_file ... ok
+test panels::tests_style_libraries::paper_cutouts_opens_from_the_window_menu_and_applies_a_layered_style ... ok
+test panels::tests_style_libraries::the_window_menu_and_the_panel_open_every_library ... ok
+test panels::tests_symbol_libraries::built_in_library_symbols_are_listed_in_the_ui_language ... ok
+test panels::tests_strokeux::the_spinner_of_a_blank_weight_steps_from_a_quarter_point ... ok
+test panels::tests_symbol_libraries::other_library_opens_a_documents_symbols_and_reports_unreadable_files ... ok
+test panels::tests_symbol_libraries::the_window_menu_and_the_symbols_panel_open_symbol_libraries ... ok
+test panels::tests_symbol_libraries::clicking_a_library_symbol_adds_it_to_the_documents_symbols_in_one_step ... ok
+test panels::tests_symbol_libraries::save_symbols_writes_a_user_library_that_reopens_and_adds_to_another_document ... ok
+test panels::tests_units::the_preferences_dialog_shows_the_documents_units ... ok
+test panels::tests_units::panels_show_millimetres_after_the_preference_changes ... ok
+test panels::text_styles::tests::a_closed_document_drops_its_pending_style_highlight ... ok
+test panels::text_styles::tests::a_new_style_dialog_highlight_waits_for_its_document ... ok
+test panels::tests_units::type_sizes_follow_units_type ... ok
+test panels::text_styles::tests::a_style_made_in_the_new_style_dialog_is_highlighted ... ok
+test panels::text_styles::tests::alt_clicking_new_character_style_asks_for_its_name ... ok
+test panels::text_styles::tests::auto_leading_style_marks_only_real_overrides ... ok
+test panels::text_styles::tests::character_style_boundary_new_from_menu ... ok
+test panels::text_styles::tests::a_panel_action_runs_its_style_command ... ok
+test panels::text_styles::tests::character_style_options_menu_opens_format_sections ... ok
+test panels::text_styles::tests::character_style_boundary_redefine_from_menu ... ok
+test panels::text_styles::tests::character_style_range_apply_from_panel_control ... ok
+test panels::text_styles::tests::character_style_unicode_boundary_capture_controls ... ok
+test panels::text_styles::tests::new_character_and_paragraph_style_highlights_wait_for_their_panels ... ok
+test panels::tests_strokeux::compact_stroke_miter_limit_uses_the_interface_language ... ok
+test panels::text_styles::tests::new_character_style_object_and_caret_controls ... ok
+test panels::text_styles::tests::new_character_style_without_selection_uses_japanese_defaults ... ok
+test panels::text_styles::tests::new_style_dialog_keeps_the_attributes_from_when_it_opened ... ok
+test panels::tests_units::dialog_lengths_show_in_the_general_unit ... ok
+test panels::text_styles::tests::panel_menu_duplicate_and_delete_update_the_highlighted_style ... ok
+test panels::text_styles::tests::double_clicking_the_normal_style_opens_its_options ... ok
+test panels::text_styles::tests::panel_menu_duplicate_copies_every_highlighted_style ... ok
+test panels::text_styles::tests::panel_menus_load_the_styles_of_a_picked_document ... ok
+test panels::text_styles::tests::redefine_character_style_object_and_caret_controls ... ok
+test panels::text_styles::tests::select_all_unused_highlights_the_unused_styles_for_delete ... ok
+test panels::text_styles::tests::new_character_style_survives_live_typing_and_undo_redo ... ok
+test panels::text_styles::tests::selected_type_range_new_character_style_from_menu ... ok
+test panels::text_styles::tests::selected_type_range_redefine_character_style_from_menu ... ok
+test panels::text_styles::tests::styles_made_from_type_mark_only_real_overrides ... ok
+test panels::text_styles::tests::normal_style_options_keep_the_name_and_define_the_style ... ok
+test panels::text_styles::tests::switching_documents_clears_highlighted_styles_with_matching_names ... ok
+test panels::text_styles::tests::selection_tool_styles_reach_every_frame_of_the_story ... ok
+test panels::text_styles::tests::the_styles_are_listed_once_per_document_version ... ok
+test panels::text_styles::tests::redefine_character_style_survives_live_typing_and_undo_redo ... ok
+test panels::three_d::tests::a_click_on_a_graphics_handle_records_no_undo_step ... ok
+test panels::three_d::tests::a_custom_bevel_picked_for_a_mixed_selection_reaches_every_effect ... ok
+test panels::three_d::tests::a_drag_ends_when_the_panel_is_no_longer_drawn ... ok
+test panels::three_d::tests::a_drag_ends_when_the_selection_goes_away ... ok
+test panels::three_d::tests::a_drag_keeps_its_objects_and_a_new_selection_starts_a_new_step ... ok
+test panels::three_d::tests::a_drag_previews_and_records_one_undo_step_when_released ... ok
+test panels::three_d::tests::a_geometry_effect_after_the_3d_effect_hides_the_graphics_handles ... ok
+test panels::three_d::tests::a_graphics_handle_drags_it_over_its_face_in_one_undo_step ... ok
+test panels::three_d::tests::a_hidden_fill_shows_no_handles_for_its_graphics ... ok
+test panels::text_styles::tests::switching_documents_dismisses_text_styles_row_menus ... ok
+test panels::three_d::tests::a_custom_bevel_sends_its_name_and_points ... ok
+test panels::three_d::tests::a_light_drag_keeps_the_objects_whose_lights_matched_when_it_started ... ok
+test panels::three_d::tests::a_key_leaves_the_other_setting_as_each_selected_effect_has_it ... ok
+test panels::three_d::tests::a_light_list_edit_reaches_only_the_objects_with_the_same_lights ... ok
+test panels::three_d::tests::a_mixed_selection_still_lists_the_first_effects_own_custom_bevel ... ok
+test panels::three_d::tests::a_selection_change_during_a_handle_drag_ends_it ... ok
+test panels::three_d::tests::a_mixed_checkbox_shows_a_dash_and_another_change_keeps_each_effects_value ... ok
+test panels::three_d::tests::a_highlighted_bevel_shape_applies_only_once_it_is_chosen ... ok
+test panels::three_d::tests::an_own_custom_bevel_named_like_a_file_bevel_gets_its_own_label ... ok
+test panels::three_d::tests::art_can_be_added_as_a_graphic_before_any_3d_effect ... ok
+test panels::three_d::tests::a_change_reaches_each_selected_3d_effect_and_no_other_effect ... ok
+test panels::three_d::tests::export_3d_object_adds_the_selected_3d_objects_to_asset_export ... ok
+test panels::three_d::tests::export_3d_object_leaves_out_a_3d_object_inside_another ... ok
+test panels::three_d::tests::export_3d_object_leaves_out_a_group_with_a_3d_fill ... ok
+test panels::three_d::tests::export_3d_object_state_is_worked_out_once_per_revision ... ok
+test panels::three_d::tests::export_3d_object_state_kept_for_a_revision_equals_a_fresh_one ... ok
+test panels::three_d::tests::an_object_type_applies_its_effect_then_changes_it_in_place ... ok
+test panels::three_d::tests::on_revolve_the_materials_tab_maps_onto_the_side_without_a_face_choice ... ok
+test panels::three_d::tests::an_object_type_reaches_every_selected_object_in_one_undo_step ... ok
+test panels::three_d::tests::settings_the_selected_effects_disagree_on_are_unset_so_a_reset_reaches_them_all ... ok
+test panels::three_d::tests::the_bevel_reset_restores_only_the_bevel_settings_of_each_selected_effect ... ok
+test panels::three_d::tests::the_graphics_frame_is_built_once_for_each_revision ... ok
+test panels::three_d::tests::the_arrow_keys_move_the_focused_light ... ok
+test panels::three_d::tests::the_light_settings_are_a_stack_gap_below_the_sphere_and_its_button ... ok
+test panels::three_d::tests::the_lighting_widget_drags_a_light_in_one_undo_step ... ok
+test panels::three_d::tests::the_lighting_widget_selects_a_light_and_moves_it_behind_the_object ... ok
+test panels::three_d::tests::the_panel_finds_a_3d_effect_on_a_fill ... ok
+test panels::three_d::tests::three_d_graphics_accepts_artwork_only_from_its_document ... ok
+test panels::three_d::tests::render_settings_wireframe_turns_the_mode_on_and_off_for_the_selection ... ok
+test panels::three_d::tests::expand_as_wireframes_replaces_the_object_with_its_edges ... ok
+test panels::transform::tests::a_line_shows_and_takes_its_line_properties ... ok
+test panels::transform::tests::a_frame_after_a_shape_shows_the_transform_panel ... ok
+test panels::transform::tests::a_rectangle_corner_kind_without_a_selected_rectangle_changes_nothing ... ok
+test panels::transform::tests::a_rectangle_corner_kind_applies_a_merge_on_another_thread_first ... ok
+test panels::three_d::tests::the_materials_tab_lists_the_graphics_and_maps_one_in_one_undo_step ... ok
+test panels::transform::tests::align_new_objects_menu_item_toggles_the_active_document ... ok
+test panels::transform::tests::align_to_pixel_grid_kept_state_equals_a_full_measure ... ok
+test panels::transform::tests::a_rectangle_shows_linked_and_unlinked_corner_types ... ok
+test panels::transform::tests::a_rectangle_and_an_ellipse_show_their_angle ... ok
+test panels::transform::tests::artboard_fields_keep_the_reference_point ... ok
+test panels::transform::tests::align_to_pixel_grid_state_is_measured_once_per_revision ... ok
+test panels::transform::tests::measure_type_by_glyph_bounds_is_checked_and_resizes_the_box ... ok
+test panels::transform::tests::menu_flips_keep_the_reference_point ... ok
+test panels::transform::tests::an_anchor_selection_shows_and_moves_its_own_box ... ok
+test panels::transform::tests::align_to_pixel_grid_shows_and_sets_the_property ... ok
+test panels::transform::tests::polygon_sides_above_slider_range_remain_editable ... ok
+test panels::transform::tests::polygon_sides_slider_is_shared_by_transform_and_properties ... ok
+test panels::transform::tests::properties_panel_rectangle_corner_kind_applies_only_when_chosen ... ok
+test panels::transform::tests::polygon_sides_slider_drag_is_one_undo_step ... ok
+test panels::transform::tests::rotate_bounding_box_menu_item_turns_the_box_by_the_dialog_angle ... ok
+test panels::transform::tests::rotation_field_shows_the_angle_the_box_keeps ... ok
+test panels::transform::tests::properties_panel_single_rectangle_corner_kind_applies_only_when_chosen ... ok
+test panels::transform::tests::show_on_shape_creation_shows_the_transform_panel_after_a_shape ... ok
+test panels::transform::tests::selected_guides_show_their_position ... ok
+test panels::transform::tests::the_artboard_tool_shows_the_active_artboard ... ok
+test panels::transform::tests::corner_selects_are_as_wide_as_the_corner_radius_field ... ok
+test panels::transform::tests::the_constrain_pie_angle_link_keeps_the_span ... ok
+test panels::transform::tests::the_control_bar_fields_use_the_shared_reference_point ... ok
+test panels::transform::tests::the_menu_choice_also_applies_to_rotation_and_shear ... ok
+test panels::transform::tests::the_shear_field_shows_the_error_for_an_angle_with_no_shear ... ok
+test panels::transform::tests::the_shear_field_takes_angles_from_minus_359_to_359 ... ok
+test panels::transform::tests::transform_panel_rectangle_corner_kind_applies_only_when_chosen ... ok
+test panels::transform::tests::use_preview_bounds_shows_the_size_after_geometry_effects ... ok
+test panels::transform::tests::unlinked_corner_labels_start_in_one_column ... ok
+test panels::transform::tests::transform_panel_single_rectangle_corner_kind_applies_only_when_chosen ... ok
+test panels::transform::tests::use_preview_bounds_shows_the_visual_size_and_checks_the_align_flyout ... ok
+test panels::transparency::tests::a_highlighted_blend_mode_applies_only_once_it_is_chosen ... ok
+test panels::transform::tests::use_registration_point_for_symbol_measures_an_instance_from_its_registration_point ... ok
+test panels::transparency::tests::mask_thumbnails_render_at_the_size_of_their_cells ... ok
+test panels::transparency::tests::knockout_states_and_page_group_items ... ok
+test panels::transparency::tests::mixed_values_show_blank ... ok
+test panels::transform::tests::use_registration_point_for_symbol_follows_a_transformed_instance ... ok
+test panels::transparency::tests::opacity_field_has_a_visible_label_before_it ... ok
+test panels::transparency::tests::state_holds_the_documents_node_and_the_object_thumbnail_leaves_out_the_mask ... ok
+test panels::transparency::tests::the_menu_checks_make_only_for_an_object_without_a_mask ... ok
+test panels::transparency::tests::picking_mesh_points_shows_their_opacity ... ok
+test panels::transparency::tests::panel_in_mask_editing_mode_shows_and_edits_the_masked_object ... ok
+test panels::variables::tests::a_data_set_with_nothing_bound_shows_a_status_message ... ok
+test panels::variables::tests::a_failed_variables_download_reports_its_error_after_the_source_closes ... ok
+test panels::transparency::tests::transparency_shows_each_selected_symbol_parts_values ... ok
+test panels::variables::tests::a_highlight_of_a_deleted_variable_highlights_nothing ... ok
+test panels::variables::tests::browser_dedicated_variable_importers_accept_file_bytes ... ok
+test panels::variables::tests::browser_export_completion_keeps_the_drawing_and_reports_write_failures ... ok
+test panels::variables::tests::browser_variable_import_reads_csv_and_tsv_from_the_file_name ... ok
+test panels::variables::tests::browser_variable_import_reads_xml_from_the_file_name ... ok
+test panels::variables::tests::a_click_on_the_highlighted_row_selects_its_bound_object_again ... ok
+test panels::variables::tests::a_header_click_sorts_the_list_and_a_second_click_reverses_it ... ok
+test panels::variables::tests::context_menu_deletes_clicked_variable_in_one_undo_step ... ok
+test panels::variables::tests::context_menu_disables_edits_when_locked_and_selection_actions_when_empty ... ok
+test panels::variables::tests::context_menu_cannot_act_on_same_named_variable_in_another_document ... ok
+test panels::variables::tests::context_menu_make_text_dynamic_requires_text_without_a_text_binding ... ok
+test panels::variables::tests::context_menu_unbinds_both_group_and_nested_object ... ok
+test panels::variables::tests::context_menu_unbinds_only_clicked_variable ... ok
+test panels::variables::tests::exports_give_the_file_service_the_csv_and_xml_contents ... ok
+test panels::variables::tests::frames_without_a_change_build_the_rows_once ... ok
+test panels::variables::tests::each_input_of_the_rows_builds_them_again ... ok
+test panels::variables::tests::selecting_and_deleting_act_on_the_highlighted_row_only ... ok
+test panels::variables::tests::keyboard_opens_focused_row_menu_without_changing_canvas_selection ... ok
+test panels::variables::tests::the_menu_dialogs_open_instead_of_failing ... ok
+test panels::variables::tests::right_click_highlights_row_and_select_bound_object_uses_it ... ok
+test panels::variables::tests::the_variables_menu_rows_follow_the_row_states ... ok
+test panels::variables::tests::the_data_set_box_refuses_an_empty_or_taken_name ... ok
+test panels::transform::tests::the_menu_chooses_whether_the_object_its_pattern_or_both_transform ... ok
+
+failures:
+
+failures:
+    panels::gradient::tests::the_gradient_rows_stay_on_one_line_in_a_wide_panel
+
+test result: FAILED. 1552 passed; 1 failed; 2 ignored; 0 measured; 3912 filtered out; finished in 136.99s
+
+[1m[91merror[0m: test failed, to rerun pass `-p vectorcraft-ui-egui --lib`
+[1m[91merror[0m: 1 target failed:
+    `-p vectorcraft-ui-egui --lib`

@@ -1,0 +1,40 @@
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m tests/menu_on_second_monitor.rs (target/debug/build/vectorcraft-ui-egui/41f5b0c227ce351f/out/menu_on_second_monitor-41f5b0c227ce351f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m tests/panel_readout_copy.rs (target/debug/build/vectorcraft-ui-egui/72232460ccf60eb6/out/panel_readout_copy-72232460ccf60eb6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m tests/pattern_only_nudge.rs (target/debug/build/vectorcraft-ui-egui/dd1fb21149460954/out/pattern_only_nudge-dd1fb21149460954)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m tests/safe_mode.rs (target/debug/build/vectorcraft-ui-egui/2fd3e00d2ff50a20/out/safe_mode-2fd3e00d2ff50a20)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m tests/selection_tools_toggle.rs (target/debug/build/vectorcraft-ui-egui/5921b0b86177d33a/out/selection_tools_toggle-5921b0b86177d33a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m tests/toolbar_compact.rs (target/debug/build/vectorcraft-ui-egui/e5eccef798e2974a/out/toolbar_compact-e5eccef798e2974a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+

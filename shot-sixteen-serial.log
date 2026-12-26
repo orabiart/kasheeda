@@ -1,0 +1,416 @@
+== panels::appearance::tests::the_narrowest_group_shows_the_stroke_and_fill_labels_whole
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+    [1m[94m--> [0mcrates/ui-egui/src/app/tests.rs:1426:13
+     [1m[94m|[0m
+[1m[94m1426[0m [1m[94m|[0m     let mut frame = |app: &Rc<RefCell<VectorcraftApp>>, fixture: &mut Fixture| {
+     [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^[0m
+     [1m[94m|[0m         [1m[94m|[0m
+     [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m[1m: function `set_alternates` is never used[0m
+   [1m[94m--> [0mcrates/ui-egui/src/panels/arabic_word.rs:257:15
+    [1m[94m|[0m
+[1m[94m257[0m [1m[94m|[0m pub(crate) fn set_alternates(ctx: &egui::Context, list: &[(usize, char)]) {
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `vectorcraft-ui-egui` (lib test) generated 23 warnings (run `cargo fix --lib -p vectorcraft-ui-egui --tests` to apply 8 suggestions)
+[1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 0.43s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/vectorcraft-ui-egui/b9a38806fbf8a6e9/out/vectorcraft_ui_egui-b9a38806fbf8a6e9)
+
+running 1 test
+test panels::appearance::tests::the_narrowest_group_shows_the_stroke_and_fill_labels_whole ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5466 filtered out; finished in 0.81s
+
+== panels::gradient::tests::the_gradient_rows_stay_on_one_line_in_a_wide_panel
+    [1m[94m|[0m
+[1m[94m257[0m [1m[94m|[0m pub(crate) fn set_alternates(ctx: &egui::Context, list: &[(usize, char)]) {
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `vectorcraft-ui-egui` (lib test) generated 23 warnings (run `cargo fix --lib -p vectorcraft-ui-egui --tests` to apply 8 suggestions)
+[1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 0.42s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/vectorcraft-ui-egui/b9a38806fbf8a6e9/out/vectorcraft_ui_egui-b9a38806fbf8a6e9)
+
+running 1 test
+
+thread 'panels::gradient::tests::the_gradient_rows_stay_on_one_line_in_a_wide_panel' (7899) panicked at crates/ui-egui/src/panels/gradient/tests.rs:523:9:
+at 400 pt the thumbnail [[532.0 196.0] - [562.0 226.0]] is not level with the type buttons [[572.2 232.0] - [618.2 262.0]]; Type: stands at [[[532.0 239.0] - [566.2 255.0]]] and Edit Gradient at [[[532.0 268.0] - [628.3 296.0]]]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test panels::gradient::tests::the_gradient_rows_stay_on_one_line_in_a_wide_panel ... FAILED
+
+failures:
+
+failures:
+    panels::gradient::tests::the_gradient_rows_stay_on_one_line_in_a_wide_panel
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5466 filtered out; finished in 0.55s
+
+[1m[91merror[0m: test failed, to rerun pass `-p vectorcraft-ui-egui --lib`
+== panels::gradient::tests::the_gradient_rows_wrap_in_a_narrow_panel
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+    [1m[94m--> [0mcrates/ui-egui/src/app/tests.rs:1426:13
+     [1m[94m|[0m
+[1m[94m1426[0m [1m[94m|[0m     let mut frame = |app: &Rc<RefCell<VectorcraftApp>>, fixture: &mut Fixture| {
+     [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^[0m
+     [1m[94m|[0m         [1m[94m|[0m
+     [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m[1m: function `set_alternates` is never used[0m
+   [1m[94m--> [0mcrates/ui-egui/src/panels/arabic_word.rs:257:15
+    [1m[94m|[0m
+[1m[94m257[0m [1m[94m|[0m pub(crate) fn set_alternates(ctx: &egui::Context, list: &[(usize, char)]) {
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `vectorcraft-ui-egui` (lib test) generated 23 warnings (run `cargo fix --lib -p vectorcraft-ui-egui --tests` to apply 8 suggestions)
+[1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 0.42s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/vectorcraft-ui-egui/b9a38806fbf8a6e9/out/vectorcraft_ui_egui-b9a38806fbf8a6e9)
+
+running 1 test
+test panels::gradient::tests::the_gradient_rows_wrap_in_a_narrow_panel ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5466 filtered out; finished in 1.02s
+
+== panels::image_trace::tests::preview_trace_and_expand_stay_reachable_in_a_compact_panel
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+    [1m[94m--> [0mcrates/ui-egui/src/app/tests.rs:1426:13
+     [1m[94m|[0m
+[1m[94m1426[0m [1m[94m|[0m     let mut frame = |app: &Rc<RefCell<VectorcraftApp>>, fixture: &mut Fixture| {
+     [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^[0m
+     [1m[94m|[0m         [1m[94m|[0m
+     [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m[1m: function `set_alternates` is never used[0m
+   [1m[94m--> [0mcrates/ui-egui/src/panels/arabic_word.rs:257:15
+    [1m[94m|[0m
+[1m[94m257[0m [1m[94m|[0m pub(crate) fn set_alternates(ctx: &egui::Context, list: &[(usize, char)]) {
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `vectorcraft-ui-egui` (lib test) generated 23 warnings (run `cargo fix --lib -p vectorcraft-ui-egui --tests` to apply 8 suggestions)
+[1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 0.42s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/vectorcraft-ui-egui/b9a38806fbf8a6e9/out/vectorcraft_ui_egui-b9a38806fbf8a6e9)
+
+running 1 test
+test panels::image_trace::tests::preview_trace_and_expand_stay_reachable_in_a_compact_panel ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5466 filtered out; finished in 0.89s
+
+== panels::transform::tests::properties_panel_single_rectangle_corner_kind_applies_only_when_chosen
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+    [1m[94m--> [0mcrates/ui-egui/src/app/tests.rs:1426:13
+     [1m[94m|[0m
+[1m[94m1426[0m [1m[94m|[0m     let mut frame = |app: &Rc<RefCell<VectorcraftApp>>, fixture: &mut Fixture| {
+     [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^[0m
+     [1m[94m|[0m         [1m[94m|[0m
+     [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m[1m: function `set_alternates` is never used[0m
+   [1m[94m--> [0mcrates/ui-egui/src/panels/arabic_word.rs:257:15
+    [1m[94m|[0m
+[1m[94m257[0m [1m[94m|[0m pub(crate) fn set_alternates(ctx: &egui::Context, list: &[(usize, char)]) {
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `vectorcraft-ui-egui` (lib test) generated 23 warnings (run `cargo fix --lib -p vectorcraft-ui-egui --tests` to apply 8 suggestions)
+[1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 0.42s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/vectorcraft-ui-egui/b9a38806fbf8a6e9/out/vectorcraft_ui_egui-b9a38806fbf8a6e9)
+
+running 1 test
+test panels::transform::tests::properties_panel_single_rectangle_corner_kind_applies_only_when_chosen ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5466 filtered out; finished in 0.34s
+
+== panels::transform::tests::transform_panel_single_rectangle_corner_kind_applies_only_when_chosen
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+    [1m[94m--> [0mcrates/ui-egui/src/app/tests.rs:1426:13
+     [1m[94m|[0m
+[1m[94m1426[0m [1m[94m|[0m     let mut frame = |app: &Rc<RefCell<VectorcraftApp>>, fixture: &mut Fixture| {
+     [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^[0m
+     [1m[94m|[0m         [1m[94m|[0m
+     [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m[1m: function `set_alternates` is never used[0m
+   [1m[94m--> [0mcrates/ui-egui/src/panels/arabic_word.rs:257:15
+    [1m[94m|[0m
+[1m[94m257[0m [1m[94m|[0m pub(crate) fn set_alternates(ctx: &egui::Context, list: &[(usize, char)]) {
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `vectorcraft-ui-egui` (lib test) generated 23 warnings (run `cargo fix --lib -p vectorcraft-ui-egui --tests` to apply 8 suggestions)
+[1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 0.42s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/vectorcraft-ui-egui/b9a38806fbf8a6e9/out/vectorcraft_ui_egui-b9a38806fbf8a6e9)
+
+running 1 test
+test panels::transform::tests::transform_panel_single_rectangle_corner_kind_applies_only_when_chosen ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5466 filtered out; finished in 0.36s
+
+== dialogs::bullets_numbering::tests::a_highlighted_alignment_applies_only_once_it_is_chosen
+    [1m[94m|[0m
+[1m[94m257[0m [1m[94m|[0m pub(crate) fn set_alternates(ctx: &egui::Context, list: &[(usize, char)]) {
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `vectorcraft-ui-egui` (lib test) generated 23 warnings (run `cargo fix --lib -p vectorcraft-ui-egui --tests` to apply 8 suggestions)
+[1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 0.44s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/vectorcraft-ui-egui/b9a38806fbf8a6e9/out/vectorcraft_ui_egui-b9a38806fbf8a6e9)
+
+running 1 test
+
+thread 'dialogs::bullets_numbering::tests::a_highlighted_alignment_applies_only_once_it_is_chosen' (7988) panicked at crates/ui-egui/src/dialogs/bullets_numbering.rs:957:9:
+the press opens the alignment list and names its other entry; the frame names ["Filled Dot", "Left Indent:", "Position", "Left Indent:", "OK", "Bullets and Numbering", "Alignment:", "Level:", "Actions", "Alignment:", "Numbers", "Bullets and Numbering", "Filled Square", "Cancel", "Dash", "Hollow Circle", "Bullet Character:", "Bullets and Numbering", "Bullet Character:", "Close", "First Line Indent:", "None", "Level:", "Bullets", "First Line Indent:"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test dialogs::bullets_numbering::tests::a_highlighted_alignment_applies_only_once_it_is_chosen ... FAILED
+
+failures:
+
+failures:
+    dialogs::bullets_numbering::tests::a_highlighted_alignment_applies_only_once_it_is_chosen
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5466 filtered out; finished in 0.23s
+
+[1m[91merror[0m: test failed, to rerun pass `-p vectorcraft-ui-egui --lib`
+== dialogs::composite_fonts::tests::sample_lines_follow_vertical_scale
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+    [1m[94m--> [0mcrates/ui-egui/src/app/tests.rs:1426:13
+     [1m[94m|[0m
+[1m[94m1426[0m [1m[94m|[0m     let mut frame = |app: &Rc<RefCell<VectorcraftApp>>, fixture: &mut Fixture| {
+     [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^[0m
+     [1m[94m|[0m         [1m[94m|[0m
+     [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m[1m: function `set_alternates` is never used[0m
+   [1m[94m--> [0mcrates/ui-egui/src/panels/arabic_word.rs:257:15
+    [1m[94m|[0m
+[1m[94m257[0m [1m[94m|[0m pub(crate) fn set_alternates(ctx: &egui::Context, list: &[(usize, char)]) {
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `vectorcraft-ui-egui` (lib test) generated 23 warnings (run `cargo fix --lib -p vectorcraft-ui-egui --tests` to apply 8 suggestions)
+[1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 0.43s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/vectorcraft-ui-egui/b9a38806fbf8a6e9/out/vectorcraft_ui_egui-b9a38806fbf8a6e9)
+
+running 1 test
+test dialogs::composite_fonts::tests::sample_lines_follow_vertical_scale ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5466 filtered out; finished in 0.56s
+
+== dialogs::new_document::tests::canceled_new_document_preview_preserves_preset
+    [1m[94m|[0m
+[1m[94m257[0m [1m[94m|[0m pub(crate) fn set_alternates(ctx: &egui::Context, list: &[(usize, char)]) {
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `vectorcraft-ui-egui` (lib test) generated 23 warnings (run `cargo fix --lib -p vectorcraft-ui-egui --tests` to apply 8 suggestions)
+[1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 0.43s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/vectorcraft-ui-egui/b9a38806fbf8a6e9/out/vectorcraft_ui_egui-b9a38806fbf8a6e9)
+
+running 1 test
+
+thread 'dialogs::new_document::tests::canceled_new_document_preview_preserves_preset' (8015) panicked at crates/ui-egui/src/dialogs/new_document.rs:933:9:
+New Document is not open; the app says "" and has 0 documents
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test dialogs::new_document::tests::canceled_new_document_preview_preserves_preset ... FAILED
+
+failures:
+
+failures:
+    dialogs::new_document::tests::canceled_new_document_preview_preserves_preset
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5466 filtered out; finished in 0.35s
+
+[1m[91merror[0m: test failed, to rerun pass `-p vectorcraft-ui-egui --lib`
+== dialogs::new_document::tests::new_document_choice_enter_commits_before_create
+    [1m[94m|[0m
+[1m[94m257[0m [1m[94m|[0m pub(crate) fn set_alternates(ctx: &egui::Context, list: &[(usize, char)]) {
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `vectorcraft-ui-egui` (lib test) generated 23 warnings (run `cargo fix --lib -p vectorcraft-ui-egui --tests` to apply 8 suggestions)
+[1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 0.43s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/vectorcraft-ui-egui/b9a38806fbf8a6e9/out/vectorcraft_ui_egui-b9a38806fbf8a6e9)
+
+running 1 test
+
+thread 'dialogs::new_document::tests::new_document_choice_enter_commits_before_create' (8036) panicked at crates/ui-egui/src/dialogs/new_document.rs:933:9:
+New Document is not open; the app says "unknown command `bar.commit`" and has 0 documents
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test dialogs::new_document::tests::new_document_choice_enter_commits_before_create ... FAILED
+
+failures:
+
+failures:
+    dialogs::new_document::tests::new_document_choice_enter_commits_before_create
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5466 filtered out; finished in 0.77s
+
+[1m[91merror[0m: test failed, to rerun pass `-p vectorcraft-ui-egui --lib`
+== dialogs::new_document::tests::new_document_labels_sit_above_their_fields
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+    [1m[94m--> [0mcrates/ui-egui/src/app/tests.rs:1426:13
+     [1m[94m|[0m
+[1m[94m1426[0m [1m[94m|[0m     let mut frame = |app: &Rc<RefCell<VectorcraftApp>>, fixture: &mut Fixture| {
+     [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^[0m
+     [1m[94m|[0m         [1m[94m|[0m
+     [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m[1m: function `set_alternates` is never used[0m
+   [1m[94m--> [0mcrates/ui-egui/src/panels/arabic_word.rs:257:15
+    [1m[94m|[0m
+[1m[94m257[0m [1m[94m|[0m pub(crate) fn set_alternates(ctx: &egui::Context, list: &[(usize, char)]) {
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `vectorcraft-ui-egui` (lib test) generated 23 warnings (run `cargo fix --lib -p vectorcraft-ui-egui --tests` to apply 8 suggestions)
+[1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 0.42s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/vectorcraft-ui-egui/b9a38806fbf8a6e9/out/vectorcraft_ui_egui-b9a38806fbf8a6e9)
+
+running 1 test
+test dialogs::new_document::tests::new_document_labels_sit_above_their_fields ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5466 filtered out; finished in 0.32s
+
+== dialogs::new_document::tests::new_document_presets_show_four_columns_at_the_default_size
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+    [1m[94m--> [0mcrates/ui-egui/src/app/tests.rs:1426:13
+     [1m[94m|[0m
+[1m[94m1426[0m [1m[94m|[0m     let mut frame = |app: &Rc<RefCell<VectorcraftApp>>, fixture: &mut Fixture| {
+     [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^[0m
+     [1m[94m|[0m         [1m[94m|[0m
+     [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m[1m: function `set_alternates` is never used[0m
+   [1m[94m--> [0mcrates/ui-egui/src/panels/arabic_word.rs:257:15
+    [1m[94m|[0m
+[1m[94m257[0m [1m[94m|[0m pub(crate) fn set_alternates(ctx: &egui::Context, list: &[(usize, char)]) {
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `vectorcraft-ui-egui` (lib test) generated 23 warnings (run `cargo fix --lib -p vectorcraft-ui-egui --tests` to apply 8 suggestions)
+[1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 0.43s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/vectorcraft-ui-egui/b9a38806fbf8a6e9/out/vectorcraft_ui_egui-b9a38806fbf8a6e9)
+
+running 1 test
+test dialogs::new_document::tests::new_document_presets_show_four_columns_at_the_default_size ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5466 filtered out; finished in 0.33s
+
+== dialogs::save_options::tests::save_a_copy_and_template_suggest_their_names
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+    [1m[94m--> [0mcrates/ui-egui/src/app/tests.rs:1426:13
+     [1m[94m|[0m
+[1m[94m1426[0m [1m[94m|[0m     let mut frame = |app: &Rc<RefCell<VectorcraftApp>>, fixture: &mut Fixture| {
+     [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^[0m
+     [1m[94m|[0m         [1m[94m|[0m
+     [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m[1m: function `set_alternates` is never used[0m
+   [1m[94m--> [0mcrates/ui-egui/src/panels/arabic_word.rs:257:15
+    [1m[94m|[0m
+[1m[94m257[0m [1m[94m|[0m pub(crate) fn set_alternates(ctx: &egui::Context, list: &[(usize, char)]) {
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `vectorcraft-ui-egui` (lib test) generated 23 warnings (run `cargo fix --lib -p vectorcraft-ui-egui --tests` to apply 8 suggestions)
+[1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 0.43s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/vectorcraft-ui-egui/b9a38806fbf8a6e9/out/vectorcraft_ui_egui-b9a38806fbf8a6e9)
+
+running 1 test
+test dialogs::save_options::tests::save_a_copy_and_template_suggest_their_names ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5466 filtered out; finished in 0.25s
+
+== dialogs::screen_formats::tests::a_new_preset_name_can_be_saved_by_a_direct_click_without_tab
+[1m[94m257[0m [1m[94m|[0m pub(crate) fn set_alternates(ctx: &egui::Context, list: &[(usize, char)]) {
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `vectorcraft-ui-egui` (lib test) generated 23 warnings (run `cargo fix --lib -p vectorcraft-ui-egui --tests` to apply 8 suggestions)
+[1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 0.43s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/vectorcraft-ui-egui/b9a38806fbf8a6e9/out/vectorcraft_ui_egui-b9a38806fbf8a6e9)
+
+running 1 test
+after typing Fleet: the Name: field shows Some(""), the dialog holds __savePreset Some(String("")), Save is disabled
+
+thread 'dialogs::screen_formats::tests::a_new_preset_name_can_be_saved_by_a_direct_click_without_tab' (8089) panicked at crates/ui-egui/src/dialogs/screen_formats.rs:714:9:
+typing a name enables Save before the field loses focus
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test dialogs::screen_formats::tests::a_new_preset_name_can_be_saved_by_a_direct_click_without_tab ... FAILED
+
+failures:
+
+failures:
+    dialogs::screen_formats::tests::a_new_preset_name_can_be_saved_by_a_direct_click_without_tab
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5466 filtered out; finished in 0.33s
+
+[1m[91merror[0m: test failed, to rerun pass `-p vectorcraft-ui-egui --lib`
+== dialogs::screen_formats::tests::cancelled_scale_suffix_and_preset_name_typing_keep_the_opening_values
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `vectorcraft-ui-egui` (lib test) generated 23 warnings (run `cargo fix --lib -p vectorcraft-ui-egui --tests` to apply 8 suggestions)
+[1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 0.44s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/vectorcraft-ui-egui/b9a38806fbf8a6e9/out/vectorcraft_ui_egui-b9a38806fbf8a6e9)
+
+running 1 test
+
+thread 'dialogs::screen_formats::tests::cancelled_scale_suffix_and_preset_name_typing_keep_the_opening_values' (8108) panicked at crates/ui-egui/src/dialogs/screen_formats.rs:661:17:
+assertion `left == right` failed
+  left: String("Original")
+ right: "Changed"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test dialogs::screen_formats::tests::cancelled_scale_suffix_and_preset_name_typing_keep_the_opening_values ... FAILED
+
+failures:
+
+failures:
+    dialogs::screen_formats::tests::cancelled_scale_suffix_and_preset_name_typing_keep_the_opening_values
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5466 filtered out; finished in 1.04s
+
+[1m[91merror[0m: test failed, to rerun pass `-p vectorcraft-ui-egui --lib`
+== dialogs::text_import::tests::refused_text_import_does_not_change_the_next_files_options
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `vectorcraft-ui-egui` (lib test) generated 23 warnings (run `cargo fix --lib -p vectorcraft-ui-egui --tests` to apply 8 suggestions)
+[1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 0.43s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/vectorcraft-ui-egui/b9a38806fbf8a6e9/out/vectorcraft_ui_egui-b9a38806fbf8a6e9)
+
+running 1 test
+after the Replace click the dialog holds Object {"characterSet": String("unicode"), "platform": String("windows"), "removeLineReturns": Bool(false), "removeParagraphReturns": Bool(false), "replaceSpaces": Bool(false), "spaces": Number(3)}; the box stands at [[372.6 403.0] - [390.6 433.0]] in the dialog [[198.0 25.0] - [602.0 475.0]]
+
+thread 'dialogs::text_import::tests::refused_text_import_does_not_change_the_next_files_options' (8128) panicked at crates/ui-egui/src/dialogs/text_import.rs:313:9:
+assertion `left == right` failed: actual toggle: the Replace box stands at [[372.6 403.0] - [390.6 433.0]] in the dialog [[198.0 25.0] - [602.0 475.0]]
+  left: Bool(false)
+ right: true
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test dialogs::text_import::tests::refused_text_import_does_not_change_the_next_files_options ... FAILED
+
+failures:
+
+failures:
+    dialogs::text_import::tests::refused_text_import_does_not_change_the_next_files_options
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5466 filtered out; finished in 0.85s
+
+[1m[91merror[0m: test failed, to rerun pass `-p vectorcraft-ui-egui --lib`

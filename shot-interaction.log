@@ -1,0 +1,40 @@
+[1m[33mwarning[0m[1m: function `set_alternates` is never used[0m
+   [1m[94m--> [0mcrates/ui-egui/src/panels/arabic_word.rs:257:15
+    [1m[94m|[0m
+[1m[94m257[0m [1m[94m|[0m pub(crate) fn set_alternates(ctx: &egui::Context, list: &[(usize, char)]) {
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `vectorcraft-ui-egui` (lib test) generated 23 warnings (run `cargo fix --lib -p vectorcraft-ui-egui --tests` to apply 8 suggestions)
+[1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 0.54s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/vectorcraft-ui-egui/b9a38806fbf8a6e9/out/vectorcraft_ui_egui-b9a38806fbf8a6e9)
+
+running 1 test
+test app::tests::interaction_frame_times ... latency: the pointer moved, the frame showing the edit came 1 frame(s) later, 131.17 ms
+canvas view scrolled: true (before Some(CanvasView { rect: [[85.0 72.0] - [1074.0 840.0]], center: (306.0, 396.0), zoom: 0.8939393939393939, rotation: 0.0, flip_x: false, aspect: 1.0 }), after Some(CanvasView { rect: [[85.0 72.0] - [1074.0 840.0]], center: (306.0, 3080.7457627118615), zoom: 0.8939393939393939, rotation: 0.0, flip_x: false, aspect: 1.0 }))
+interaction: 5000 paths, 200 selected, 1440x900
+scroll frame ms: p50 37.91 p95 45.45
+move+frame ms: p50 107.81 p95 112.34
+  the move alone ms: p50 4.19 p95 4.57
+  an unchanged frame ms: p50 41.20 p95 43.70
+the rail's card, same run: idle without p50 35.79 p95 37.81, with p50 37.12 p95 40.69
+  passes a frame: 120 of 120 frames in one pass, 1 the most
+one selected, move+frame ms: p50 95.72 p95 101.04
+content bounds measured: scroll 1, move 60, one selected 30, unchanged 0, drag 1
+canvas drawn: scroll 61, move 60, one selected 30, unchanged 60, drag 75
+a drag by the pointer, frame ms: p50 58.59 p95 61.45 (the press began an interaction: false, the document changed: true)
+  scroll: measuring the edit 0.00 ms a frame (0 of 60), drawing 3.88 ms a frame (60 of 60)
+    parts 206.02 ms a frame; dearest: «dock» 34.43, «canvas» 30.17, «canvas panel» 30.17, «canvas show» 29.39, «canvas after» 15.66, «floating cards» 15.64, «canvas widget» 13.27, «bottom cards» 8.54, «properties card» 7.09, «properties body» 7.04, «picture» 4.04, «widgets» 2.71, «tool host» 1.41, «hollow corners» 1.32, «task bar» 1.30, «marks» 1.09
+  move: measuring the edit 2.92 ms a frame (60 of 60), drawing 0.12 ms a frame (60 of 60)
+    parts 632.98 ms a frame; dearest: «dock» 99.04, «canvas» 94.73, «canvas panel» 94.73, «canvas show» 93.91, «canvas after» 48.97, «floating cards» 48.95, «properties card» 35.03, «canvas setup» 23.30, «view target» 23.25, «canvas widget» 21.60, «bottom cards» 13.91, «properties body» 13.83, «tool host» 6.65, «picture» 3.19, «marks» 3.12, «widgets» 2.90
+  one selected: measuring the edit 1.32 ms a frame (30 of 30), drawing 0.02 ms a frame (30 of 30)
+    parts 561.49 ms a frame; dearest: «dock» 87.94, «canvas» 83.76, «canvas panel» 83.75, «canvas show» 82.93, «canvas after» 46.12, «floating cards» 46.09, «properties card» 32.34, «canvas setup» 23.19, «view target» 23.14, «bottom cards» 13.74, «canvas widget» 13.59, «properties body» 11.15, «tool host» 7.18, «marks» 2.00, «picture» 1.48, «task bar» 1.39
+  unchanged: measuring the edit 0.00 ms a frame (0 of 60), drawing 0.00 ms a frame (0 of 60)
+    parts 220.48 ms a frame; dearest: «dock» 36.86, «canvas» 32.79, «canvas panel» 32.79, «canvas show» 32.06, «canvas widget» 17.18, «canvas after» 14.82, «floating cards» 14.80, «tool host» 8.13, «bottom cards» 8.10, «properties card» 6.70, «properties body» 6.65, «marks» 2.96, «widgets» 2.61, «hollow corners» 1.29, «task bar» 0.79, «selection widgets» 0.70
+  a drag: measuring the edit 2.88 ms a frame (60 of 63), drawing 5.06 ms a frame (63 of 63)
+    parts 387.12 ms a frame; dearest: «dock» 62.16, «canvas» 56.66, «canvas panel» 56.65, «canvas show» 55.70, «canvas after» 30.19, «floating cards» 30.16, «canvas widget» 25.05, «bottom cards» 15.15, «properties card» 15.00, «properties body» 14.23, «tool host» 8.68, «picture» 8.16, «marks» 2.49, «widgets» 1.78, «hollow corners» 1.49, «selection widgets» 1.07
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5466 filtered out; finished in 49.57s
+

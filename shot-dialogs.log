@@ -1,0 +1,1969 @@
+[1m[33mwarning[0m[1m: missing `[lints]` to inherit `[workspace.lints]`[0m
+  [1m[94m--> [0mapps/kasheeda-bench/Cargo.toml
+   [1m[94m= [0m[1mnote[0m: `cargo::missing_lints_inheritance` is set to `warn` by default
+[1m[96mhelp[0m: to inherit `workspace.lints, add:
+   [1m[94m|[0m
+[1m[94m16[0m [92m~ [0mserde_json.workspace = true
+[1m[94m17[0m [92m+ [lints][0m
+[1m[94m18[0m [92m+ workspace = true[0m
+   [1m[94m|[0m
+[1m[96mhelp[0m: to clarify your intent to not inherit, add:
+   [1m[94m|[0m
+[1m[94m16[0m [92m~ [0mserde_json.workspace = true
+[1m[94m17[0m [92m+ [lints][0m
+   [1m[94m|[0m
+[1m[33mwarning[0m: `kasheeda-bench` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: unused import: `crate::rails::RailDensity`[0m
+ [1m[94m--> [0mvendor/craft-libs/crates/ui-panels/src/docking/targets.rs:9:5
+  [1m[94m|[0m
+[1m[94m9[0m [1m[94m|[0m use crate::rails::RailDensity;
+  [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `craft-ui-panels` (lib) generated 1 warning (run `cargo fix --lib -p craft-ui-panels` to apply 1 suggestion)
+[1m[33mwarning[0m[1m: unused import: `StrokeTrail`[0m
+ [1m[94m--> [0mvendor/craft-libs/crates/ui-canvas/src/canvas_controls/brush/trials.rs:4:27
+  [1m[94m|[0m
+[1m[94m4[0m [1m[94m|[0m use super::{CoverageMask, StrokeTrail};
+  [1m[94m|[0m                           [1m[33m^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused imports: `on_canvas_view` and `story_view`[0m
+ [1m[94m--> [0mvendor/craft-libs/crates/ui-canvas/src/canvas_controls/brush/trials.rs:5:44
+  [1m[94m|[0m
+[1m[94m5[0m [1m[94m|[0m use crate::canvas::testing::canvas_story::{on_canvas_view, story_view};
+  [1m[94m|[0m                                            [1m[33m^^^^^^^^^^^^^^[0m  [1m[33m^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: unused import: `crate::contract::Show as _`[0m
+ [1m[94m--> [0mvendor/craft-libs/crates/ui-canvas/src/canvas_controls/brush/trials.rs:6:5
+  [1m[94m|[0m
+[1m[94m6[0m [1m[94m|[0m use crate::contract::Show as _;
+  [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: unused import: `Frames`[0m
+ [1m[94m--> [0mvendor/craft-libs/crates/ui-canvas/src/canvas_controls/brush/trials.rs:8:22
+  [1m[94m|[0m
+[1m[94m8[0m [1m[94m|[0m use crate::testing::{Frames, trial};
+  [1m[94m|[0m                      [1m[33m^^^^^^[0m
+
+[1m[33mwarning[0m[1m: unused imports: `Shape` and `Ui`[0m
+  [1m[94m--> [0mvendor/craft-libs/crates/ui-canvas/src/canvas_controls/brush/trials.rs:10:12
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m use egui::{Shape, Ui};
+   [1m[94m|[0m            [1m[33m^^^^^[0m  [1m[33m^^[0m
+
+[1m[33mwarning[0m[1m: function `stamped` is never used[0m
+  [1m[94m--> [0mvendor/craft-libs/crates/ui-canvas/src/canvas_controls/brush/trials.rs:12:4
+   [1m[94m|[0m
+[1m[94m12[0m [1m[94m|[0m fn stamped(serials: &mut Serials) -> CoverageMask {
+   [1m[94m|[0m    [1m[33m^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `craft-ui-canvas` (lib) generated 6 warnings (run `cargo fix --lib -p craft-ui-canvas` to apply 5 suggestions)
+[1m[33mwarning[0m: craft-proof@0.1.0: CRAFT_I18N_DIR is unset: craft-proof embeds no Language data (English spelling falls back to system Hunspell or the built-in Moby word list; no hyphenation)
+[1m[33mwarning[0m[1m: unused variable: `stroke`[0m
+   [1m[94m--> [0mcrates/brush/src/arabic_pen.rs:171:96
+    [1m[94m|[0m
+[1m[94m171[0m [1m[94m|[0m [1m[94m...[0mp: &BezPath, weight: f64, stroke: &StrokeLayer) -> Vec<TaggedContour> {
+    [1m[94m|[0m                              [1m[33m^^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_stroke`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `ss`[0m
+  [1m[94m--> [0mcrates/brush/src/outline.rs:63:19
+   [1m[94m|[0m
+[1m[94m63[0m [1m[94m|[0m         let (pts, ss) = span(&c.poly, &s, a, b);
+   [1m[94m|[0m                   [1m[33m^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_ss`[0m
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+   [1m[94m--> [0mcrates/brush/src/qalam.rs:100:13
+    [1m[94m|[0m
+[1m[94m100[0m [1m[94m|[0m     let mut flush = |tok: &mut String, nums: &mut Vec<f64>| {
+    [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^[0m
+    [1m[94m|[0m         [1m[94m|[0m
+    [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+   [1m[94m--> [0mcrates/brush/src/qalam.rs:108:13
+    [1m[94m|[0m
+[1m[94m108[0m [1m[94m|[0m     let mut emit = |cmd: char, nums: &mut Vec<f64>, path: &mut BezPath, open: &mut bool| {
+    [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^[0m
+    [1m[94m|[0m         [1m[94m|[0m
+    [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m: `vectorcraft-brush` (lib) generated 4 warnings (run `cargo fix --lib -p vectorcraft-brush` to apply 4 suggestions)
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+  [1m[94m--> [0mcrates/engine/src/cmd/draw2/arabicpen.rs:35:13
+   [1m[94m|[0m
+[1m[94m35[0m [1m[94m|[0m     let mut angle = |key: &str, into: &mut f64| -> Result<()> {
+   [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^[0m
+   [1m[94m|[0m         [1m[94m|[0m
+   [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+  [1m[94m--> [0mcrates/engine/src/cmd/draw2/arabicpen.rs:47:13
+   [1m[94m|[0m
+[1m[94m47[0m [1m[94m|[0m     let mut within = |key: &str, lo: f64, hi: f64, into: &mut f64| -> Result<()> {
+   [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^^[0m
+   [1m[94m|[0m         [1m[94m|[0m
+   [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+   [1m[94m--> [0mcrates/engine/src/cmd/draw2/arabicpen.rs:153:23
+    [1m[94m|[0m
+[1m[94m153[0m [1m[94m|[0m         && let Ok(mut st) = s.doc_mut()
+    [1m[94m|[0m                   [1m[94m----[0m[1m[33m^^[0m
+    [1m[94m|[0m                   [1m[94m|[0m
+    [1m[94m|[0m                   [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m: `vectorcraft-engine` (lib) generated 3 warnings (run `cargo fix --lib -p vectorcraft-engine` to apply 3 suggestions)
+[1m[33mwarning[0m[1m: unused doc comment[0m
+   [1m[94m--> [0mcrates/ui-egui/src/canvas.rs:101:1
+    [1m[94m|[0m
+[1m[94m101[0m [1m[94m|[0m /// Paint the current window's document canvas, or the Home screen, or an empty window.
+    [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mrustdoc does not generate documentation for macro invocations[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused doc comment[0m
+  [1m[94m--> [0mcrates/ui-egui/src/kasheeda_rail.rs:54:1
+   [1m[94m|[0m
+[1m[94m54[0m [1m[94m|[0m [1m[33m/[0m /// The rect the Tools rail was last drawn in.
+[1m[94m55[0m [1m[94m|[0m [1m[33m|[0m ///
+[1m[94m56[0m [1m[94m|[0m [1m[33m|[0m /// The comp's rail has no grip bar, so the rail moves by a press on its own empty space: the press
+[1m[94m57[0m [1m[94m|[0m [1m[33m|[0m /// goes to a button where there is one, and to the rail otherwise. The rect is kept here so a drag
+[1m[94m58[0m [1m[94m|[0m [1m[33m|[0m /// can be tested by pressing on it, and so the line that says where it will dock is drawn at the
+[1m[94m59[0m [1m[94m|[0m [1m[33m|[0m /// edge the pointer is on.
+   [1m[94m|[0m [1m[33m|_[0m[1m[94m--------------------------[0m[1m[33m^[0m
+   [1m[94m|[0m   [1m[94m|[0m
+   [1m[94m|[0m   [1m[94mrustdoc does not generate documentation for macro invocations[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+[1m[33mwarning[0m[1m: unused doc comment[0m
+  [1m[94m--> [0mcrates/ui-egui/src/kasheeda_rail.rs:64:1
+   [1m[94m|[0m
+[1m[94m64[0m [1m[94m|[0m /// Where a press on the rail's empty space grabbed it, while the pointer holds it.
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mrustdoc does not generate documentation for macro invocations[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+[1m[33mwarning[0m[1m: unused import: `craft::behavior::Mixed`[0m
+  [1m[94m--> [0mcrates/ui-egui/src/prefs_dialog/model.rs:10:5
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m use craft::behavior::Mixed;
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused import: `craft::ui::display::Text`[0m
+  [1m[94m--> [0mcrates/ui-egui/src/prefs_dialog/model.rs:14:5
+   [1m[94m|[0m
+[1m[94m14[0m [1m[94m|[0m use craft::ui::display::Text;
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: unused import: `craft::ui::text::TextField`[0m
+  [1m[94m--> [0mcrates/ui-egui/src/prefs_dialog/model.rs:16:5
+   [1m[94m|[0m
+[1m[94m16[0m [1m[94m|[0m use craft::ui::text::TextField;
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated type alias `egui::WidgetType`: Renamed to `egui::Role` (a re-export of `accesskit::Role`). Note that some variants were renamed too, e.g. `WidgetType::TextEdit` is now `Role::TextInput`.[0m
+  [1m[94m--> [0mcrates/ui-egui/src/kasheeda_rail.rs:27:61
+   [1m[94m|[0m
+[1m[94m27[0m [1m[94m|[0m     response.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label));
+   [1m[94m|[0m                                                             [1m[33m^^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(deprecated)]` on by default
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+   [1m[94m--> [0mcrates/ui-egui/src/canvas/home.rs:126:55
+    [1m[94m|[0m
+[1m[94m126[0m [1m[94m|[0m                 let hit = ui.interact(rect, egui::Id::new(("learn-card", skill.id)), egui::Sense::click());
+    [1m[94m|[0m                                                       [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+   [1m[94m--> [0mcrates/ui-egui/src/kasheeda_floating.rs:157:18
+    [1m[94m|[0m
+[1m[94m157[0m [1m[94m|[0m     let id = Id::new("kasheeda-properties-card");
+    [1m[94m|[0m                  [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+   [1m[94m--> [0mcrates/ui-egui/src/kasheeda_floating.rs:336:18
+    [1m[94m|[0m
+[1m[94m336[0m [1m[94m|[0m     let id = Id::new(("kasheeda-card", which == Card::Layers));
+    [1m[94m|[0m                  [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+   [1m[94m--> [0mcrates/ui-egui/src/kasheeda_floating.rs:440:80
+    [1m[94m|[0m
+[1m[94m440[0m [1m[94m|[0m     let painter = ui.ctx().layer_painter(egui::LayerId::new(Order::Middle, Id::new("kasheeda-notch"))).with_clip_rect(rect.expand(N[1m[94m...[0m
+    [1m[94m|[0m                                                                                [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+  [1m[94m--> [0mcrates/ui-egui/src/kasheeda_kashida.rs:43:45
+   [1m[94m|[0m
+[1m[94m43[0m [1m[94m|[0m     ui.ctx().data_mut(|d| d.insert_temp(Id::new(HANDLES), Vec::<(usize, egui::Pos2)>::new()));
+   [1m[94m|[0m                                             [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+  [1m[94m--> [0mcrates/ui-egui/src/kasheeda_kashida.rs:84:22
+   [1m[94m|[0m
+[1m[94m84[0m [1m[94m|[0m         let id = Id::new(("kasheeda-kashida", placed.id, after));
+   [1m[94m|[0m                      [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+  [1m[94m--> [0mcrates/ui-egui/src/kasheeda_kashida.rs:94:71
+   [1m[94m|[0m
+[1m[94m94[0m [1m[94m|[0m             let mut list = d.get_temp::<Vec<(usize, egui::Pos2)>>(Id::new(HANDLES)).unwrap_or_default();
+   [1m[94m|[0m                                                                       [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+  [1m[94m--> [0mcrates/ui-egui/src/kasheeda_kashida.rs:96:31
+   [1m[94m|[0m
+[1m[94m96[0m [1m[94m|[0m             d.insert_temp(Id::new(HANDLES), list);
+   [1m[94m|[0m                               [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+   [1m[94m--> [0mcrates/ui-egui/src/kasheeda_kashida.rs:242:61
+    [1m[94m|[0m
+[1m[94m242[0m [1m[94m|[0m     ctx.data(|d| d.get_temp::<Vec<(usize, egui::Pos2)>>(Id::new(HANDLES)).unwrap_or_default())
+    [1m[94m|[0m                                                             [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+   [1m[94m--> [0mcrates/ui-egui/src/kasheeda_rail.rs:144:77
+    [1m[94m|[0m
+[1m[94m144[0m [1m[94m|[0m     ctx.layer_painter(egui::LayerId::new(egui::Order::Foreground, egui::Id::new("kasheeda-rail-drop")))
+    [1m[94m|[0m                                                                             [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+  [1m[94m--> [0mcrates/ui-egui/src/credits.rs:78:13
+   [1m[94m|[0m
+[1m[94m78[0m [1m[94m|[0m     let mut info = AboutInfo::new(crate::os_window::name(), tl!("Open-source vector illustration in pure Rust."), crate::os_window::[1m[94m...[0m
+   [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^[0m
+   [1m[94m|[0m         [1m[94m|[0m
+   [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+    [1m[94m--> [0mcrates/ui-egui/src/i18n/tests.rs:1234:13
+     [1m[94m|[0m
+[1m[94m1234[0m [1m[94m|[0m     let mut add = |out: &mut String, what: &str, missing: BTreeSet<String>| {
+     [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^[0m
+     [1m[94m|[0m         [1m[94m|[0m
+     [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+   [1m[94m--> [0mcrates/ui-egui/src/app/tests.rs:176:13
+    [1m[94m|[0m
+[1m[94m176[0m [1m[94m|[0m     let mut frame_events = |fixture: &mut Fixture, events: Vec<Event>| {
+    [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^^^^^^^^[0m
+    [1m[94m|[0m         [1m[94m|[0m
+    [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+    [1m[94m--> [0mcrates/ui-egui/src/app/tests.rs:1247:13
+     [1m[94m|[0m
+[1m[94m1247[0m [1m[94m|[0m     let mut frame = |fixture: &mut Fixture, events: Vec<Event>| -> f64 {
+     [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^[0m
+     [1m[94m|[0m         [1m[94m|[0m
+     [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+    [1m[94m--> [0mcrates/ui-egui/src/app/tests.rs:1426:13
+     [1m[94m|[0m
+[1m[94m1426[0m [1m[94m|[0m     let mut frame = |app: &Rc<RefCell<VectorcraftApp>>, fixture: &mut Fixture| {
+     [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^[0m
+     [1m[94m|[0m         [1m[94m|[0m
+     [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m[1m: function `set_alternates` is never used[0m
+   [1m[94m--> [0mcrates/ui-egui/src/panels/arabic_word.rs:257:15
+    [1m[94m|[0m
+[1m[94m257[0m [1m[94m|[0m pub(crate) fn set_alternates(ctx: &egui::Context, list: &[(usize, char)]) {
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `vectorcraft-ui-egui` (lib test) generated 23 warnings (run `cargo fix --lib -p vectorcraft-ui-egui --tests` to apply 8 suggestions)
+[1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 0.43s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/vectorcraft-ui-egui/b9a38806fbf8a6e9/out/vectorcraft_ui_egui-b9a38806fbf8a6e9)
+
+running 1581 tests
+test addons::dialogs::tests::an_add_on_cancel_leaves_the_other_drawings_interaction_running ... ok
+test addons::dialogs::tests::an_add_on_confirmation_does_not_edit_another_drawing_before_the_pump ... ok
+test addons::dialogs::tests::an_add_on_draft_from_before_file_revert_leaves_the_restored_drawing_alone ... ok
+test addons::dialogs::tests::an_add_on_preview_waits_for_its_opening_drawing ... ok
+test addons::dialogs::tests::keeping_an_add_on_preview_records_the_command_name ... ok
+test addons::dialogs::tests::opening_a_second_add_on_dialog_closes_the_first_and_rolls_back_its_preview ... ok
+test dialogs::action_batch::tests::an_action_with_a_key_no_longer_read_still_plays_in_a_batch ... ok
+test dialogs::action_batch::tests::batch_folder_answers_belong_to_the_dialog_that_asked ... ok
+test addons::dialogs::tests::add_on_dialogs_preview_cancel_and_run_their_command ... ok
+test dialogs::action_batch::tests::data_set_naming_params_follow_dialog_choice ... ok
+test dialogs::action_batch::tests::data_sets_warn_about_a_recorded_save_left_in_place ... ok
+test dialogs::action_insert_menu_item::tests::a_proof_setup_saved_meanwhile_is_listed_by_its_name ... ok
+test dialogs::action_insert_menu_item::tests::arrow_navigation_inserts_the_command_after_the_selected_filtered_result ... ok
+test dialogs::action_insert_menu_item::tests::every_view_item_the_app_runs_is_listed ... ok
+test dialogs::action_insert_menu_item::tests::find_picks_the_one_match_and_notes_none_or_several ... ok
+test dialogs::action_insert_menu_item::tests::rows_show_the_translated_path_and_match_english_shown_text_and_ids ... ok
+test dialogs::action_insert_menu_item::tests::the_list_holds_only_menu_items_that_can_be_steps ... ok
+test dialogs::action_batch::tests::canceled_choices_keep_the_batch_source_destination_and_file_name ... ok
+test dialogs::action_new::tests::cancelled_choices_keep_the_new_action_destination_key_and_color ... ok
+test dialogs::artboard_options::tests::a_size_choice_applies_to_the_other_selected_artboards ... ok
+test dialogs::action_new::tests::committed_choices_are_used_by_record ... ok
+test dialogs::artboard_options::tests::artboard_options_refuses_a_stale_draft_after_confirmed_revert ... ok
+test dialogs::artboard_options::tests::accepted_width_and_pixel_aspect_commit_before_ok_and_cancel_remains_safe ... ok
+test dialogs::artboard_options::tests::confirmation_follows_the_original_artboard_after_reorder ... ok
+test dialogs::artboard_options::tests::confirmation_refuses_to_edit_a_deleted_artboards_replacement ... ok
+test dialogs::artboard_options::tests::confirmation_refuses_to_edit_or_add_artboards_in_another_document ... ok
+test dialogs::artboard_options::tests::fields_reach_their_params ... ok
+test dialogs::artboard_options::tests::fit_is_off_without_art_and_cancel_changes_nothing ... ok
+test dialogs::artboard_options::tests::fit_sets_the_artboard_and_leaves_the_art ... ok
+test dialogs::artboard_options::tests::globals_set_the_preferences_and_an_error_leaves_them ... ok
+test dialogs::artboard_options::tests::new_artboard_takes_the_values_set ... ok
+test dialogs::artboard_options::tests::position_moves_art_only_with_the_tool_option_on ... ok
+test dialogs::artboard_options::tests::unknown_fields_and_wrong_types_are_refused ... ok
+test dialogs::artboard_options::tests::video_options_apply_refuse_a_ratio_out_of_range_and_reach_a_new_artboard ... ok
+test dialogs::artboard_options::tests::width_resizes_every_selected_artboard ... ok
+test dialogs::attributes_panel_options::tests::panel_options_set_the_recent_url_count ... ok
+test dialogs::artboard_options::tests::canceled_numbers_preserve_the_pending_orientation_and_reference_metadata ... ok
+test dialogs::blend_options::tests::blend_options_do_not_transfer_to_another_blend_in_the_same_drawing ... ok
+test dialogs::blend_options::tests::blend_options_does_not_apply_to_art_restored_by_revert ... ok
+test dialogs::blend_options::tests::blend_options_preview_and_cancel_leave_another_drawings_blend_alone ... ok
+test dialogs::blend_options::tests::blend_step_count_keeps_a_live_keyboard_edit ... ok
+test dialogs::blend_options::tests::cancel_keeps_a_selection_made_after_blend_preview ... ok
+test dialogs::blend_options::tests::deselect_after_blend_preview_stays_in_effect ... ok
+test dialogs::blend_options::tests::opening_blend_defaults_does_not_edit_a_later_selected_blend ... ok
+test dialogs::blend_options::tests::on_several_blends_ok_sets_only_the_fields_changed ... ok
+test dialogs::blend_options::tests::opening_blend_options_for_a_selection_does_not_write_defaults ... ok
+test dialogs::blend_options::tests::with_nothing_selected_it_sets_what_new_blends_start_with ... ok
+test dialogs::brush_delete::tests::remove_strokes_runs_the_delete_and_cancel_changes_nothing ... ok
+test dialogs::brush_delete::tests::stale_delete_approval_keeps_the_saved_brush_after_revert ... ok
+test dialogs::brush_delete::tests::yes_asks_again_when_a_stroke_started_using_the_brush ... ok
+test dialogs::brush_delete::tests::yes_deletes_nothing_after_another_document_became_active ... ok
+test dialogs::blend_options::tests::opens_on_the_blend_previews_and_keeps_smooth_color ... ok
+test dialogs::brush_options::tests::a_brush_definition_that_is_not_an_object_still_draws ... ok
+test dialogs::brush_options::tests::a_taken_name_keeps_the_dialog_open ... ok
+test dialogs::brush_options::tests::art_brush_direction_segments_are_named_by_their_tooltips ... ok
+test dialogs::brush_options::document_tests::brush_options_does_not_rename_the_other_drawings_brush ... ok
+test dialogs::brush_options::tests::bristle_options_and_an_unknown_brush ... ok
+test dialogs::brush_options::tests::brush_automation_approval_skips_noop_but_saves_changed_options_in_one_step ... ok
+test dialogs::brush_options::tests::brush_key_color_eyedropper_updates_the_open_dialog ... ok
+test dialogs::brush_options::tests::art_options_name_the_second_width_and_its_menu ... ok
+test dialogs::brush_options::tests::canceled_art_width_drag_restores_the_opening_width ... ok
+test dialogs::brush_options::tests::canceled_bristle_slider_drags_do_not_reach_the_brush ... ok
+test dialogs::brush_options::tests::canceled_pattern_scale_edits_do_not_reach_the_brush ... ok
+test dialogs::brush_options::tests::dialog_fields_become_brush_options_params ... ok
+test dialogs::brush_options::tests::each_tips_sample_paints_the_brush_with_its_method ... ok
+test dialogs::brush_options::tests::escape_ends_the_key_color_pick_and_leaves_brush_options_open ... ok
+test dialogs::brush_options::tests::new_pattern_brush_keeps_a_tile_swatch_choice ... ok
+test dialogs::brush_options::tests::normal_brush_rename_still_saves_and_a_deleted_brush_still_refuses_approval ... ok
+test dialogs::brush_options::tests::ok_redraws_the_strokes_painted_with_the_brush ... ok
+test dialogs::brush_options::tests::options_of_selected_object_change_nothing_after_another_document_became_active ... ok
+test dialogs::brush_options::tests::options_of_selected_object_change_only_the_values_edited_on_each_path ... ok
+test dialogs::brush_options::tests::options_of_selected_object_keep_the_modes_they_show_when_a_value_changes ... ok
+test dialogs::brush_options::tests::options_of_selected_object_set_one_paths_art_brush_settings ... ok
+test dialogs::brush_options::tests::options_of_selected_object_set_one_paths_pattern_scale_mode ... ok
+test dialogs::brush_options::tests::canceled_custom_numbers_and_variation_choices_do_not_reach_the_brush ... ok
+test dialogs::brush_options::tests::options_of_selected_object_set_one_paths_scatter_jitter ... ok
+test dialogs::brush_options::tests::options_of_selected_object_show_what_a_path_can_set_for_each_type ... ok
+test dialogs::brush_options::tests::pattern_options_borrowed_swatch_corner_keeps_its_frame ... ok
+test dialogs::brush_options::tests::pattern_options_keep_the_corner_art_a_corner_borrows ... ok
+test dialogs::brush_options::tests::pattern_options_ok_leaves_corner_tiles_the_menus_were_not_set_to ... ok
+test dialogs::brush_options::tests::pattern_options_preview_and_save_borrowed_corner_before_clearing_source ... ok
+test dialogs::brush_options::tests::pattern_options_selects_swatches_with_reserved_names ... ok
+test dialogs::brush_options::tests::pattern_options_tiles_open_empty_and_show_the_brushs_own_tile ... ok
+test dialogs::brush_options::tests::pattern_tile_menus_use_document_patterns_and_side_none_keeps_dialog_open ... ok
+test dialogs::brush_options::tests::pattern_options_scale_follows_the_pen ... ok
+test dialogs::brush_replace_art::tests::a_button_changes_no_brush_after_another_document_became_active ... ok
+test dialogs::brush_replace_art::tests::an_unused_brush_takes_the_art_without_asking ... ok
+test dialogs::brush_replace_art::tests::art_with_no_width_is_refused_before_it_asks ... ok
+test dialogs::brush_replace_art::tests::each_answer_runs_its_command ... ok
+test dialogs::brush_replace_art::tests::stale_replace_approval_keeps_the_saved_brush_art_after_revert ... ok
+test dialogs::brush_options::tests::unchanged_normal_brush_approval_keeps_the_document_and_undo_history_exact ... ok
+
+thread 'dialogs::bullets_numbering::tests::a_highlighted_alignment_applies_only_once_it_is_chosen' (15352) panicked at crates/ui-egui/src/dialogs/bullets_numbering.rs:957:9:
+the press opens the alignment list and names its other entry; the frame names ["Filled Dot", "Left Indent:", "Position", "Left Indent:", "OK", "Bullets and Numbering", "Alignment:", "Level:", "Actions", "Alignment:", "Numbers", "Bullets and Numbering", "Filled Square", "Cancel", "Dash", "Hollow Circle", "Bullet Character:", "Bullets and Numbering", "Bullet Character:", "Close", "First Line Indent:", "None", "Level:", "Bullets", "First Line Indent:"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test dialogs::bullets_numbering::tests::a_highlighted_alignment_applies_only_once_it_is_chosen ... FAILED
+test dialogs::bullets_numbering::tests::a_preset_fills_in_the_hanging_indent_a_new_list_gets ... ok
+test dialogs::bullets_numbering::tests::a_preset_for_listed_and_unlisted_paragraphs_indents_the_one_joining_the_list ... ok
+test dialogs::bullets_numbering::tests::alignment_alone_on_paragraphs_in_no_list_adds_no_undo_step ... ok
+test dialogs::bullets_numbering::tests::bullets_cancel_keeps_the_other_drawings_pending_edit ... ok
+test dialogs::bullets_numbering::tests::bullets_ok_does_not_change_the_other_drawings_type ... ok
+test dialogs::bullets_numbering::tests::bullets_preview_and_ok_leave_restored_paragraphs_unchanged ... ok
+test dialogs::bullets_numbering::tests::bullets_preview_pauses_in_another_drawing ... ok
+test dialogs::bullets_numbering::tests::cancel_puts_the_type_back_as_it_was ... ok
+test dialogs::bullets_numbering::tests::differing_paragraphs_show_blank_fields_and_keep_what_is_left_alone ... ok
+test dialogs::bullets_numbering::tests::level_alone_on_paragraphs_in_no_list_adds_no_undo_step ... ok
+test dialogs::bullets_numbering::tests::ok_applies_the_marker_alignment_and_indents_as_one_undo_step ... ok
+test dialogs::bullets_numbering::tests::accepted_bullets_close_on_the_next_view_pass ... ok
+test dialogs::bullets_numbering::tests::start_at_gives_the_first_numbered_paragraph_its_number ... ok
+test dialogs::bullets_numbering::tests::the_control_channel_sets_fields_the_dialog_does_not_hold ... ok
+test dialogs::char_style_options::tests::a_first_style_preview_preserves_an_existing_gesture ... ok
+test dialogs::bullets_numbering::tests::the_level_field_sets_the_list_level ... ok
+test dialogs::char_style_options::tests::a_stored_zero_value_reads_as_off_and_turning_it_on_saves_it ... ok
+test dialogs::char_style_options::tests::a_style_dialog_opened_on_a_later_tab_keeps_it_through_its_first_frames ... ok
+test dialogs::char_style_options::tests::a_style_options_confirmation_stays_in_its_opening_document ... ok
+test dialogs::char_style_options::tests::advanced_fields_show_set_values_and_keep_untouched_ones ... ok
+test dialogs::char_style_options::tests::advanced_options_preview_cancel_reset_and_commit ... ok
+test dialogs::char_style_options::tests::a_highlighted_character_color_paint_applies_only_once_it_is_chosen ... ok
+test dialogs::char_style_options::tests::cancelling_style_options_leaves_the_other_documents_gesture ... ok
+test dialogs::char_style_options::tests::cancelling_style_options_preserves_a_newer_gesture_in_the_same_document ... ok
+test dialogs::char_style_options::tests::aki_tsume_and_diacritic_rows_pick_from_the_character_panel_presets ... ok
+test dialogs::char_style_options::tests::character_style_numbers_outside_their_limits_are_errors ... ok
+test dialogs::char_style_options::tests::color_and_opentype_fields_keep_unset_explicit_and_untouched_values ... ok
+test dialogs::char_style_options::tests::color_tint_and_weight_outside_their_limits_are_errors ... ok
+test dialogs::char_style_options::tests::diacritic_position_fields_show_set_reset_and_commit ... ok
+test dialogs::char_style_options::tests::figure_tags_no_menu_entry_matches_leave_the_figure_unset ... ok
+test dialogs::char_style_options::tests::color_and_features_preview_cancel_commit_and_new_style ... ok
+test dialogs::char_style_options::tests::insert_aki_fields_show_set_reset_and_stop_at_the_character_panel_limits ... ok
+test dialogs::char_style_options::tests::insert_aki_fields_commit_to_the_style_and_its_text ... ok
+test dialogs::char_style_options::tests::kana_style_and_roman_italics_are_opentype_switches ... ok
+test dialogs::char_style_options::tests::invalid_number_keeps_last_valid_preview ... ok
+test dialogs::char_style_options::tests::new_character_style_refuses_size_and_leading_errors_at_ok ... ok
+test dialogs::char_style_options::tests::new_character_style_sets_and_resets_advanced_formats ... ok
+test dialogs::char_style_options::tests::number_fields_take_field_arithmetic ... ok
+test dialogs::char_style_options::tests::reset_panel_in_color_and_opentype_clears_only_that_section ... ok
+test dialogs::char_style_options::tests::script_positions_use_document_setup_in_existing_and_new_style_dialogs ... ok
+test dialogs::char_style_options::tests::options_preview_cancel_reset_and_commit_keep_sparse_definition ... ok
+test dialogs::char_style_options::tests::standard_vertical_roman_alignment_has_its_own_row ... ok
+test dialogs::char_style_options::tests::style_options_confirmation_preserves_a_newer_gesture_in_the_same_document ... ok
+test dialogs::char_style_options::tests::size_and_leading_below_minimum_do_not_preview_or_commit ... ok
+test dialogs::char_style_options::tests::style_options_preview_preserves_a_newer_gesture_in_the_same_document ... ok
+test dialogs::char_style_options::tests::style_options_refuse_their_draft_after_file_revert ... ok
+test dialogs::char_style_options::tests::switching_back_leaves_a_new_gesture_in_the_opening_document ... ok
+test dialogs::char_style_options::tests::tate_chu_yoko_offsets_show_set_reset_and_keep_their_limits ... ok
+test dialogs::char_style_options::tests::tate_chu_yoko_offsets_preview_cancel_and_commit_to_the_style_and_its_text ... ok
+test dialogs::char_style_options::tests::the_style_preview_stays_in_its_opening_document ... ok
+test dialogs::char_style_options::tests::unchanged_basic_fields_preserve_original_keys ... ok
+test dialogs::char_style_options::tests::tsume_field_shows_sets_resets_and_commits ... ok
+test dialogs::char_style_options::tests::unchanged_options_keep_local_small_caps_and_history ... ok
+test dialogs::check_spelling::tests::a_check_with_all_layers_off_stays_in_the_shown_object ... ok
+test dialogs::check_spelling::tests::a_restarted_check_still_skips_the_ignored_occurrences ... ok
+test dialogs::check_spelling::tests::a_selected_object_deleted_under_the_dialog_leaves_the_scope ... ok
+test dialogs::check_spelling::tests::a_shown_object_that_leaves_the_scope_starts_the_scope_again ... ok
+test dialogs::check_spelling::tests::a_word_moved_by_another_command_is_not_taken_for_an_ignored_one ... ok
+test dialogs::check_spelling::tests::a_word_taken_out_of_the_custom_dictionary_is_shown_again ... ok
+test dialogs::check_spelling::tests::an_unknown_word_brought_back_before_the_shown_one_is_shown_again ... ok
+test dialogs::check_spelling::tests::change_all_changes_a_whole_checks_worth_of_occurrences_in_one_edit ... ok
+test dialogs::check_spelling::tests::change_all_reaches_a_target_past_a_full_check_of_other_words ... ok
+test dialogs::check_spelling::tests::change_all_reaches_a_target_past_the_checks_limit_in_one_object ... ok
+test dialogs::check_spelling::tests::change_to_the_same_word_changes_nothing_and_goes_on ... ok
+test dialogs::check_spelling::tests::check_spelling_change_all_containing_target_word_terminates ... ok
+test dialogs::check_spelling::tests::check_spelling_change_all_in_one_undo_step ... ok
+test dialogs::check_spelling::tests::check_spelling_dictionary_addition ... ok
+test dialogs::check_spelling::tests::check_spelling_ignores_uneditable_text ... ok
+test dialogs::check_spelling::tests::check_spelling_refused_on_document_switch ... ok
+test dialogs::check_spelling::tests::check_spelling_word_replacement_and_undo_redo ... ok
+test dialogs::check_spelling::tests::ignore_all_and_add_to_dictionary_go_on_past_each_check ... ok
+test dialogs::check_spelling::tests::ignore_and_change_all_reach_a_selected_groups_type_past_the_checks_limit ... ok
+test dialogs::check_spelling::tests::ignore_and_change_all_reach_every_word_of_a_selected_groups_type ... ok
+test dialogs::check_spelling::tests::ignore_positions_move_with_the_edits_before_them ... ok
+test dialogs::check_spelling::tests::ignore_goes_on_through_the_rest_of_the_same_type_object ... ok
+test dialogs::check_spelling::tests::ignore_reaches_the_last_of_more_unknown_words_than_one_check_lists ... ok
+test dialogs::check_spelling::tests::queued_spelling_changes_leave_reverted_text_unchanged ... ok
+test dialogs::check_spelling::tests::test_extract_sentence_context ... ok
+test dialogs::check_spelling::tests::test_extract_sentence_context_multiline ... ok
+test dialogs::check_spelling::tests::reopening_keeps_the_unchecked_all_layers_scope_for_change_all ... ok
+test dialogs::color_balance::tests::color_adjustment_cancel_leaves_the_new_documents_interaction_intact ... ok
+test dialogs::color_balance::tests::color_adjustment_ok_leaves_a_later_edit_in_its_document_intact ... ok
+test dialogs::check_spelling::tests::text_changed_under_the_dialog_is_checked_again_from_its_start ... ok
+test dialogs::color_balance::tests::color_adjustment_stays_in_its_opening_document_with_preview_off ... ok
+test dialogs::color_balance::tests::color_adjustment_stays_in_its_opening_document_with_preview_on ... ok
+test dialogs::color_balance::tests::global_mode_shifts_the_tints_of_global_colours ... ok
+test dialogs::color_balance::tests::previews_live_and_commits_one_undo_step ... ok
+test dialogs::color_balance::tests::stale_color_adjustment_leaves_the_fill_restored_by_revert ... ok
+test dialogs::color_group_options::tests::an_old_rename_draft_keeps_the_color_group_restored_by_revert ... ok
+test dialogs::color_group_options::tests::renames_the_group_and_keeps_a_refused_name_open ... ok
+test dialogs::color_group_options::tests::renames_only_the_group_it_opened_on ... ok
+test dialogs::color_picker::tests::a_picker_opened_without_a_document_leaves_a_document_opened_later_unchanged ... ok
+test dialogs::color_picker::tests::an_artboard_shows_its_background_color_live ... ok
+test dialogs::color_picker::tests::a_fill_or_stroke_picker_leaves_a_reverted_document_unchanged ... ok
+test dialogs::color_picker::tests::an_untouched_picker_leaves_an_artboard_without_a_color ... ok
+test dialogs::color_picker::tests::artboard_pickers_for_the_same_index_in_different_documents_have_separate_instances ... ok
+test dialogs::color_picker::tests::canceling_a_fill_or_stroke_picker_preserves_the_other_documents_interaction ... ok
+test dialogs::color_picker::tests::canceling_an_artboard_picker_preserves_the_other_documents_interaction ... ok
+test dialogs::color_picker::tests::confirming_a_fill_or_stroke_picker_in_another_document_leaves_both_unchanged ... ok
+test dialogs::color_picker::tests::confirming_an_artboard_picker_in_another_document_leaves_both_unchanged ... ok
+test dialogs::color_picker::tests::an_untouched_picker_keeps_an_artboards_rgb_color_in_a_cmyk_document ... ok
+test dialogs::color_picker::tests::fill_and_stroke_pickers_preview_only_in_their_opening_document ... ok
+test dialogs::color_picker::tests::ok_makes_the_picked_color_the_color_guides_base ... ok
+test dialogs::color_picker::tests::open_set_hex_and_confirm_fills ... ok
+test dialogs::color_picker::tests::sampler_above_the_field_previews_and_cancel_restores_the_original ... ok
+test dialogs::color_picker::tests::every_mode_draws_and_cmyk_documents_get_cmyk ... ok
+test dialogs::color_picker::tests::the_artboard_picker_previews_only_in_its_opening_document ... ok
+test dialogs::color_picker::tests::the_artboard_picker_leaves_restored_artboards_unchanged ... ok
+test dialogs::color_picker::tests::the_selection_shows_the_colour_live ... ok
+test dialogs::command::tests::a_row_gutter_left_as_opened_follows_the_gutter ... ok
+test dialogs::command::tests::area_type_options_choices_match_the_params_doc ... ok
+test dialogs::command::tests::a_parameter_row_sets_its_commands_param ... ok
+test dialogs::command::tests::document_scoped_dialog_confirms_only_in_its_opening_document ... ok
+test dialogs::command::tests::document_scoped_dialog_rejects_an_invalid_document_id ... ok
+test dialogs::command::tests::grid_repeat_options_preview_on_the_canvas ... ok
+test dialogs::command::tests::grid_repeat_options_refuse_values_from_before_file_revert ... ok
+test dialogs::command::tests::choice_fields_list_the_values_their_commands_take ... ok
+test dialogs::command::tests::radial_repeat_options_have_no_preview ... ok
+test dialogs::command::tests::rasterize_color_model_is_a_dropdown_of_the_models_the_command_takes ... ok
+test dialogs::command::tests::set_fold_angle_opens_its_dialog_on_the_selected_lines_angle ... ok
+test dialogs::command::tests::set_fold_angle_s_angle_row_keeps_the_commands_range ... ok
+test dialogs::command::tests::set_fold_angle_s_ok_changes_nothing_in_another_document ... ok
+test dialogs::command::tests::set_fold_angle_s_ok_changes_the_lines_the_dialog_opened_on ... ok
+test dialogs::command::tests::set_fold_angle_s_ok_refuses_the_lines_file_revert_restored ... ok
+test dialogs::command::tests::sliver_widths_show_in_the_stroke_unit_unless_it_rounds_them_to_zero ... ok
+test dialogs::command::tests::text_wrap_offset_is_a_distance_within_the_commands_range ... ok
+test dialogs::command::tests::hosted_commands_keep_actual_keyboard_edits_until_ok ... ok
+test dialogs::composite_fonts::sample::zoom_tests::composite_sample_zoom_accepts_pointer_and_keyboard_choices ... ok
+test dialogs::composite_fonts::sample::zoom_tests::composite_sample_zoom_preserves_an_automation_edit_during_a_popup ... ok
+test dialogs::composite_fonts::tests::a_held_composite_fonts_ok_keeps_the_draft_with_its_opening_document ... ok
+test dialogs::composite_fonts::sample::zoom_tests::composite_sample_zoom_escape_restores_the_opening_value ... ok
+test dialogs::composite_fonts::tests::a_set_past_the_most_is_refused ... ok
+test dialogs::composite_fonts::tests::composite_fonts_approval_does_not_replace_definitions_restored_by_revert ... ok
+test dialogs::composite_fonts::tests::composite_fonts_change_on_ok_as_one_undo_step ... ok
+test dialogs::composite_fonts::tests::composite_fonts_go_through_files ... ok
+test dialogs::composite_fonts::tests::custom_character_sets_are_edited_in_the_dialog ... ok
+test dialogs::composite_fonts::tests::custom_character_sets_draw_their_characters_and_the_buttons ... ok
+test dialogs::composite_fonts::tests::custom_sets_sharing_a_name_keep_the_dialog_open ... ok
+test dialogs::composite_fonts::tests::delayed_load_and_replace_leave_the_reopened_composite_fonts_draft_alone ... ok
+test dialogs::composite_fonts::tests::a_highlighted_part_style_applies_only_once_it_is_chosen ... ok
+test dialogs::composite_fonts::tests::load_and_replace_accept_a_browser_picked_file ... ok
+test dialogs::composite_fonts::tests::oversized_browser_composite_font_files_leave_the_draft_unchanged ... ok
+test dialogs::composite_fonts::tests::sample_fields_are_set_and_checked ... ok
+test dialogs::composite_fonts::tests::sample_lines_follow_the_parts ... ok
+test dialogs::composite_fonts::tests::sample_lines_measure_the_faces_that_draw_the_glyphs ... ok
+test dialogs::composite_fonts::tests::sample_lines_follow_vertical_scale ... ok
+test dialogs::composite_fonts::tests::sample_lines_read_the_icf_box_and_estimate_a_missing_cap_height ... ok
+test dialogs::composite_fonts::tests::shared_or_empty_names_keep_the_dialog_open ... ok
+test dialogs::composite_fonts::tests::the_sample_takes_the_custom_sets ... ok
+test dialogs::composite_fonts::tests::the_sample_draws_color_glyphs_in_their_colors ... ok
+test dialogs::corners::tests::a_live_radius_edit_applies_to_the_corners_that_opened_the_dialog ... ok
+test dialogs::corners::tests::corners_edits_a_star ... ok
+test dialogs::corners::tests::malformed_explicit_corner_targets_never_open_a_partial_edit ... ok
+test dialogs::corners::tests::double_clicking_a_direct_selected_corner_edits_it_alone ... ok
+test dialogs::corners::tests::relative_radius_is_a_percentage_of_each_corners_own_maximum ... ok
+test dialogs::curvature_circle_options::tests::invalid_values_are_errors_and_change_nothing ... ok
+test dialogs::curvature_circle_options::tests::without_a_window_opening_the_options_is_an_error ... ok
+test dialogs::corners::tests::ui_corners_opens_on_the_selection_and_leaves_mixed_values_alone ... ok
+test dialogs::custom_dictionary::tests::a_done_that_cant_be_saved_changes_nothing ... ok
+test dialogs::custom_dictionary::tests::add_and_delete_apply_on_done ... ok
+test dialogs::dimension::tests::arrow_style_list_names_each_style_once ... ok
+test dialogs::custom_dictionary::tests::done_preserves_dictionary_changes_made_after_opening ... ok
+test dialogs::dimension::tests::canceled_properties_choices_preserve_the_dimension_and_undo_history ... ok
+test dialogs::dimension::tests::dimension_dialog_fields_save_and_cancel ... ok
+test dialogs::dimension::tests::dimension_properties_picker_cannot_edit_a_dimension_restored_by_file_revert ... ok
+test dialogs::dimension::tests::dimension_properties_picker_keeps_its_source_document ... ok
+test dialogs::document_setup::tests::a_bad_color_field_is_an_error_and_changes_nothing ... ok
+test dialogs::document_setup::tests::a_bleed_draft_applies_once_committed ... ok
+test dialogs::document_setup::tests::a_grid_color_box_opens_on_a_preset_name_or_a_short_list ... ok
+test dialogs::document_setup::tests::a_grid_color_box_opens_the_color_picker_and_its_ok_sets_that_color ... ok
+test dialogs::document_setup::tests::a_grid_color_box_opens_the_picker_when_the_field_names_a_preset ... ok
+test dialogs::document_setup::tests::a_grid_color_hex_draft_applies_once_committed ... ok
+test dialogs::document_setup::tests::a_grid_color_hex_edit_keeps_the_other_entry_as_it_is ... ok
+test dialogs::document_setup::tests::a_grid_colors_preset_chosen_with_enter_sets_both_colors ... ok
+test dialogs::document_setup::tests::a_hex_edit_committed_with_a_preset_choice_keeps_the_presets_other_color ... ok
+test dialogs::document_setup::tests::a_highlighted_grid_colors_preset_changes_nothing_until_it_is_chosen ... ok
+test dialogs::document_setup::tests::a_highlighted_language_changes_nothing_until_it_is_chosen ... ok
+test dialogs::document_setup::tests::a_language_chosen_with_enter_brings_its_quotes ... ok
+test dialogs::dimension::tests::canceled_tool_options_controls_do_not_leak_into_the_saved_style ... ok
+test dialogs::document_setup::tests::a_profile_and_a_mode_change_assign_the_profile_first ... ok
+test dialogs::document_setup::tests::a_revert_refuses_a_stale_document_setup_for_both_confirmation_paths ... ok
+test dialogs::document_setup::tests::an_unchanged_grid_color_picker_ok_keeps_the_colors_own_model ... ok
+test dialogs::document_setup::tests::document_setup_opens_on_the_documents_own_grid_colors ... ok
+test dialogs::document_setup::tests::edit_artboards_applies_settings_and_closes_the_dialog ... ok
+test dialogs::document_setup::tests::edit_artboards_with_invalid_settings_keeps_the_dialog_and_tool ... ok
+test dialogs::document_setup::tests::every_tab_draws_and_ok_is_one_undo_step ... ok
+test dialogs::document_setup::tests::grid_color_picker_cancel_keeps_a_short_list ... ok
+test dialogs::document_setup::tests::grid_color_picker_without_its_color_or_its_dialog_is_an_error ... ok
+test dialogs::document_setup::tests::ok_applies_the_focused_bleed_draft ... ok
+test dialogs::document_setup::tests::ok_assigns_the_profiles_with_the_other_changes_in_one_undo_step ... ok
+test dialogs::document_setup::tests::ok_assigns_the_rgb_profile ... ok
+test dialogs::document_setup::tests::ok_converts_the_color_mode_with_the_other_changes_in_one_undo_step ... ok
+test dialogs::document_setup::tests::ok_with_a_larger_bleed_counts_the_art_short_of_it ... ok
+test dialogs::document_setup::tests::ok_without_convert_keeps_the_color_numbers ... ok
+test dialogs::document_setup::tests::a_later_tab_picked_before_the_first_frame_stays_shown ... ok
+test dialogs::document_setup::tests::source_document_is_required_to_confirm_document_setup ... ok
+test dialogs::document_setup::tests::source_document_is_required_to_edit_artboards_from_document_setup ... ok
+test dialogs::document_setup::tests::the_grid_colors_menu_names_a_preset_only_for_its_own_colors ... ok
+test dialogs::document_setup::tests::the_grid_preview_shows_the_document_setting_for_a_bad_field ... ok
+test dialogs::document_setup::tests::the_grid_preview_follows_edits_in_the_open_dialog ... ok
+test dialogs::document_setup::tests::the_transparency_tab_previews_the_pending_grid_size_and_colors ... ok
+test dialogs::duotone::tests::canceled_swatch_and_curve_choices_preserve_the_process_tone ... ok
+test dialogs::dxf_import::tests::a_scale_the_field_refuses_on_tab_imports_the_scale_it_restores ... ok
+test dialogs::dxf_import::tests::actual_layout_and_unit_enter_and_scale_blur_import_the_accepted_choices ... ok
+test dialogs::duotone::tests::hex_escape_discards_the_modal_preview_for_each_color_representation ... ok
+test dialogs::dxf_import::tests::actual_layout_popup_escape_restores_the_preview_and_import ... ok
+test dialogs::dxf_import::tests::bad_options_keep_the_dialog_open ... ok
+test dialogs::dxf_import::tests::actual_unit_popup_escape_restores_the_import_unit ... ok
+test dialogs::dxf_import::tests::opening_a_drawing_asks_for_the_import_options ... ok
+test dialogs::dxf_import::tests::placing_a_drawing_asks_then_places_one_group ... ok
+test dialogs::edit_selection::tests::cancel_leaves_them_and_a_shared_name_keeps_the_dialog_open ... ok
+test dialogs::edit_selection::tests::it_needs_a_saved_selection ... ok
+test dialogs::edit_selection::tests::nothing_changes_until_ok_and_all_edits_are_one_undo_step ... ok
+test dialogs::edit_views::tests::it_needs_a_saved_view ... ok
+test dialogs::dxf_import::tests::escape_while_typing_a_scale_cancels_the_import ... ok
+test dialogs::effect::tests::a_pathfinder_effect_opens_pathfinder_options_with_its_own_values ... ok
+test dialogs::effect::tests::a_pathfinder_precision_scaled_past_its_range_opens_at_the_bound_and_ok_keeps_it ... ok
+test dialogs::effect::tests::a_shared_rows_dialog_edits_each_objects_copy ... ok
+test dialogs::effect::tests::edit_and_add_new_still_open_after_an_idle_effect_prompt ... ok
+test dialogs::effect::tests::lists_drawn_in_a_dialogs_body_are_the_documented_values ... ok
+test dialogs::effect::tests::load_texture_reads_the_picked_image_into_the_effect ... ok
+test dialogs::effect::tests::old_effect_approval_does_not_answer_a_new_edit_or_add_question ... ok
+test dialogs::effect::tests::a_delayed_texture_reply_only_reaches_the_effect_opening_that_requested_it ... ok
+test dialogs::effect::tests::standalone_effect_cancel_preserves_a_replaced_preview_in_the_same_drawing ... ok
+test dialogs::effect::tests::standalone_effect_cancel_preserves_the_other_drawings_edit ... ok
+test dialogs::effect::tests::standalone_effect_ok_can_be_retried_on_the_opening_drawing ... ok
+test dialogs::effect::tests::standalone_effect_ok_cannot_change_the_reloaded_drawing ... ok
+test dialogs::effect::tests::standalone_effect_preview_stays_with_the_opening_drawing ... ok
+test dialogs::effect::tests::standalone_effect_replacement_keeps_its_own_preview ... ok
+test dialogs::effect::tests::zig_zag_ridges_and_roughen_detail_show_no_percent_sign ... ok
+test dialogs::effect_adjust::tests::brightness_slider_escape_restores_hosted_fields_and_the_live_effect ... ok
+test dialogs::effect_adjust::tests::graph_escape_restores_the_curve_during_a_held_drag ... ok
+test dialogs::effect_adjust::tests::points_escape_restores_the_curve_after_live_typing ... ok
+test dialogs::effect_gallery::tests::gallery_ownership_cancel_preserves_a_replaced_preview_in_the_same_drawing ... ok
+test dialogs::effect_gallery::tests::gallery_ownership_cancel_preserves_the_other_drawings_edit ... ok
+test dialogs::effect_gallery::tests::gallery_ownership_ok_refuses_a_reloaded_drawing ... ok
+test dialogs::effect_gallery::tests::gallery_ownership_ok_refuses_the_other_drawing_and_can_retry ... ok
+test dialogs::effect_gallery::tests::gallery_ownership_preview_resumes_in_the_opening_drawing ... ok
+test dialogs::effect_gallery::tests::gallery_ownership_replacement_keeps_its_own_preview_and_answer ... ok
+en: window [[0.0 0.0] - [800.0 500.0]], Gallery [[137.0 25.0] - [663.5 475.0]], picture [[149.0 90.0] - [286.2 186.0]], OK [[575.5 433.0] - [651.5 463.0]]
+en: Cutout [[265.0 243.0] - [448.7 294.0]], Levels [[565.5 228.0] - [645.5 258.0]], Preview checkbox [[414.8 433.0] - [432.8 463.0]]
+de: window [[0.0 0.0] - [800.0 500.0]], Gallery [[134.0 25.0] - [665.7 475.0]], picture [[146.0 90.0] - [283.2 186.0]], OK [[577.7 433.0] - [653.7 463.0]]
+de: Cutout [[262.0 243.0] - [450.8 294.0]], Levels [[580.4 228.0] - [660.4 258.0]], Preview checkbox [[411.5 433.0] - [429.5 463.0]]
+ja: window [[0.0 0.0] - [800.0 500.0]], Gallery [[135.0 25.0] - [665.4 475.0]], picture [[147.0 90.0] - [284.2 186.0]], OK [[577.4 433.0] - [653.4 463.0]]
+ja: Cutout [[263.0 243.0] - [450.6 294.0]], Levels [[567.4 228.0] - [647.4 258.0]], Preview checkbox [[422.7 433.0] - [440.7 463.0]]
+test dialogs::effect_gallery::tests::localized_compact_gallery_pointer_applies_and_cancels ... ok
+test dialogs::effect_gallery::tests::settings_load_texture_answers_into_the_gallery ... ok
+test dialogs::effect_gallery::tests::stack_ok_is_one_undo_step ... ok
+test dialogs::effect_gallery::tests::stack_preview_is_one_interaction ... ok
+en: expected "Levels", found Some("Levels")
+de: expected "Stufen", found Some("Stufen")
+ja: expected "レベル数", found Some("レベル数")
+test dialogs::effect_params::tests::gallery_cutout_setting_uses_its_localized_label ... ok
+test dialogs::effect_rows::tests::blur_center_cancel_restores_a_stored_center_without_rounding_it ... ok
+test dialogs::effect::tests::radial_blur_center_outside_the_bounds_opens_at_the_edge_and_ok_keeps_it ... ok
+test dialogs::effect_rows::tests::blur_center_escape_restores_the_center_during_a_held_drag ... ok
+test dialogs::effect_rows::tests::scribble_settings_escape_restores_custom_rows ... ok
+test dialogs::effect_rows::tests::blur_center_fields_leaving_unreadable_text_restores_the_center_typing_previewed ... ok
+test dialogs::effect_rows::tests::scribble_settings_escape_restores_the_rows_the_keys_highlighted ... ok
+test dialogs::envelope::tests::cancelling_an_envelope_dialog_keeps_the_other_drawings_active_edit ... ok
+test dialogs::effect_rows::tests::texture_escape_restores_the_texture_the_keys_highlighted ... ok
+test dialogs::envelope::tests::edit_contents_reads_edit_envelope_while_editing ... ok
+test dialogs::envelope::tests::envelope_warp_refuses_preview_and_ok_in_the_other_drawing ... ok
+test dialogs::envelope::tests::envelope_warp_and_mesh_do_not_preview_or_apply_to_restored_art ... ok
+test dialogs::envelope::tests::options_dialog_starts_from_the_envelope_and_without_one_sets_the_defaults ... ok
+test dialogs::envelope::tests::real_options_controls_enable_dependents_and_confirm_defaults_without_preview ... ok
+test dialogs::envelope::tests::real_mesh_counts_and_reset_maintain_shape_edits_reach_the_model ... ok
+test dialogs::envelope::tests::reset_items_take_the_make_items_place_while_an_envelope_is_selected ... ok
+test dialogs::envelope::tests::reset_mesh_dialog_switches_the_kind_and_cancel_rolls_back ... ok
+test dialogs::envelope::tests::real_warp_choice_radio_and_slider_edits_reach_the_preview_and_ok ... ok
+test dialogs::envelope::tests::warp_dialog_previews_and_ok_keeps_one_step ... ok
+test dialogs::envelope::tests::the_control_bar_switches_to_edit_contents_and_back ... ok
+test dialogs::expand::tests::actual_fill_and_stroke_choices_leave_those_paints_unexpanded ... ok
+test dialogs::expand::tests::alt_before_any_ok_expands_with_the_defaults ... ok
+test dialogs::expand::tests::alt_expands_at_once_with_the_choices_ok_last_expanded_with ... ok
+test dialogs::expand::tests::alt_opens_the_dialog_when_the_kept_choices_expand_nothing_in_the_selection ... ok
+test dialogs::expand::tests::alt_refuses_a_selection_with_appearance_attributes_and_a_bad_immediate ... ok
+test dialogs::expand::tests::expand_approval_does_not_expand_artwork_restored_by_revert ... ok
+test dialogs::expand::tests::expand_gradient_to_is_disabled_for_a_pattern_fill_alone ... ok
+test dialogs::expand::tests::expand_is_dimmed_for_two_fills_but_not_for_a_plain_rectangle ... ok
+test dialogs::expand::tests::expand_keeps_its_draft_when_another_drawing_is_active ... ok
+test dialogs::expand::tests::expand_waits_for_expand_appearance_on_a_line_with_an_effect ... ok
+test dialogs::expand::tests::opens_with_what_applies_and_ok_expands_the_gradient_to_a_mesh ... ok
+test dialogs::expand::tests::stroke_for_a_symbol_instances_art_needs_object ... ok
+test dialogs::expand::tests::actual_gradient_controls_apply_and_remember_the_typed_object_count ... ok
+test dialogs::expand::tests::the_dialog_opens_on_the_choices_ok_last_expanded_with ... ok
+test dialogs::failed_plugins::tests::retry_all_runs_under_the_read_roots_the_list_opened_under ... ok
+test dialogs::failed_plugins::tests::the_failed_plugins_list_names_each_file_and_retry_all_loads_it ... ok
+test dialogs::file_info::tests::a_file_info_confirmation_stays_with_its_document ... ok
+test dialogs::eyedropper::tests::the_trees_set_the_options ... ok
+test dialogs::file_info::tests::a_reopened_file_info_confirmation_uses_the_new_drafts_document ... ok
+test dialogs::file_info::tests::an_imported_template_fills_the_fields_and_ok_is_one_undo_step ... ok
+test dialogs::file_info::tests::browser_template_saves_export_the_draft_and_preserve_it_on_cancel_or_failure ... ok
+test dialogs::file_info::tests::browser_picked_templates_enter_the_merge_choice_and_edit_only_the_draft ... ok
+test dialogs::file_info::tests::file_info_draws_and_ok_is_one_undo_step ... ok
+test dialogs::file_info::tests::stale_file_info_cannot_replace_metadata_restored_by_revert ... ok
+test dialogs::find_links::tests::a_file_is_chosen_only_when_the_choice_is_clear ... ok
+test dialogs::find_links::tests::a_row_without_its_path_shows_the_files_found_for_its_objects ... ok
+test dialogs::find_links::tests::another_folder_starts_the_choices_over ... ok
+test dialogs::find_links::tests::cancel_closes_the_dialog_and_stops_its_search ... ok
+test dialogs::find_links::tests::copy_into_the_documents_folder_copies_before_relinking ... ok
+test dialogs::find_links::tests::copy_leaves_placed_documents_where_they_are ... ok
+test dialogs::file_info::tests::ok_waits_for_the_merge_choice_of_a_template_being_imported ... ok
+test dialogs::find_links::tests::copy_takes_an_image_in_a_symbol_into_the_documents_folder ... ok
+test dialogs::find_links::tests::files_not_relinked_go_back_to_linked_file_not_found ... ok
+test dialogs::find_links::tests::the_last_find_in_folder_answer_keeps_the_open_notes ... ok
+test dialogs::find_links::tests::find_in_folder_relinks_the_missing_files_to_the_files_found ... ok
+test dialogs::find_links::tests::the_links_panel_looks_for_the_selected_or_the_missing_files ... ok
+test dialogs::find_replace::tests::a_cached_match_cannot_replace_text_restored_by_revert ... ok
+test dialogs::find_replace::tests::a_changed_search_starts_again ... ok
+test dialogs::find_replace::tests::edit_find_next_starts_at_the_first_restored_match_with_that_frame_selected ... ok
+test dialogs::find_replace::tests::a_search_place_stays_in_its_document_and_given_params_win ... ok
+test dialogs::find_replace::tests::find_next_goes_on_from_the_last_search ... ok
+test dialogs::find_replace::tests::find_with_other_text_starts_at_the_first_match ... ok
+test dialogs::find_replace::tests::replace_waits_for_a_match_of_the_text_as_it_is ... ok
+test dialogs::find_replace::tests::the_buttons_step_through_the_matches ... ok
+test dialogs::find_replace::tests::the_edit_menu_rows_open_their_dialogs ... ok
+test dialogs::flare_options::tests::a_click_fills_in_the_options_and_draws_a_flare_there ... ok
+test dialogs::flare_options::tests::a_pending_flare_click_waits_for_its_original_drawing ... ok
+test dialogs::flare_options::tests::a_pending_flare_does_not_draw_on_restored_art ... ok
+test dialogs::flare_options::tests::cancelling_toolbar_options_preserves_an_existing_interaction ... ok
+test dialogs::flare_options::tests::reset_puts_the_defaults_back_and_keeps_where_a_click_opened_it ... ok
+test dialogs::flare_options::tests::reset_updates_live_preview_and_cancel_discards_art_and_options ... ok
+test dialogs::flare_options::tests::with_a_flare_selected_the_options_show_its_settings_and_ok_draws_it_again ... ok
+test dialogs::find_replace::tests::the_match_line_follows_the_active_drawing_and_find_query ... ok
+test dialogs::flatten::tests::a_refused_flatten_stays_on_its_original_drawing ... ok
+test dialogs::flatten::tests::cancelling_flatten_leaves_a_second_drawings_interaction_alone ... ok
+test dialogs::flatten::tests::flatten_ok_refuses_a_reverted_drawing ... ok
+test dialogs::flatten::tests::flatten_ok_waits_for_its_original_drawing ... ok
+test dialogs::flatten::tests::cancel_rolls_the_preview_back_and_ok_flattens_as_one_step ... ok
+test dialogs::flatten::tests::flatten_preview_pauses_in_a_second_drawing ... ok
+test dialogs::flatten::tests::flattened_art_resolution_keeps_a_live_keyboard_edit ... ok
+test dialogs::flatten::tests::pdf_flattener_resolution_keeps_a_live_keyboard_edit ... ok
+test dialogs::flatten::tests::save_preset_keeps_the_options_and_lists_them ... ok
+test dialogs::flattener_presets::tests::edits_save_saved_presets_and_leave_built_in_ones ... ok
+test dialogs::flatten::tests::ok_says_in_the_status_bar_when_an_image_could_not_be_decoded ... ok
+test dialogs::flattener_presets::tests::saved_presets_persist_with_the_ui_state_and_preferences_still_apply ... ok
+test dialogs::form::plugin_field_tests::every_catalog_writes_the_ppi_unit_after_the_number ... ok
+test dialogs::form::plugin_field_tests::fields_and_json_round_trip_by_row_kind ... ok
+test dialogs::form::plugin_field_tests::number_lists_read_as_typed_within_their_limits ... ok
+test dialogs::form::typed_number_tests::whole_numbers_are_integers_and_fractions_stay_fractions ... ok
+test dialogs::flattener_presets::tests::import_and_export_go_through_files ... ok
+test dialogs::freehand::tests::a_canceled_fidelity_drag_or_typed_value_leaves_the_dialog_and_the_tool ... ok
+test dialogs::free_distort::tests::axis_nudges_keep_the_other_coordinate_exact_through_preview_and_ok ... ok
+test dialogs::freehand::tests::a_new_fidelity_changes_what_the_blob_brush_draws ... ok
+test dialogs::freehand::tests::a_new_fidelity_changes_what_the_pencil_draws ... ok
+test dialogs::freehand::tests::live_curve_fitting_off_shows_the_points_until_the_release_fits_them ... ok
+test dialogs::freehand::tests::changing_one_tip_component_preserves_the_other_fractional_tool_setting ... ok
+test dialogs::freehand::tests::smooth_tool_options_set_the_smoothness ... ok
+test dialogs::freehand::tests::ok_sets_each_tools_options ... ok
+test dialogs::freehand::tests::the_blob_brush_and_eraser_size_can_follow_the_pen_pressure ... ok
+test dialogs::freehand::tests::the_blob_brush_options_set_what_a_stroke_merges_with_and_selects ... ok
+test dialogs::freehand::tests::the_fidelity_keys_step_finely_at_the_low_end ... ok
+test dialogs::freehand::tests::the_blob_brush_size_offers_the_stylus_wheel ... ok
+test dialogs::freehand::tests::the_new_path_is_selected_only_with_keep_selected_on ... ok
+test dialogs::gradient_stop::tests::a_mode_command_that_changes_nothing_stops_counting_as_its_own_edit ... ok
+test dialogs::gradient_stop::tests::confirm_applies_colour_opacity_and_location ... ok
+test dialogs::gradient_stop::tests::discards_edits_when_only_a_secondary_selected_gradient_is_replaced ... ok
+test dialogs::gradient_stop::tests::its_earlier_paint_set_again_from_elsewhere_closes_the_popover ... ok
+test dialogs::gradient_stop::tests::its_live_color_drag_stays_open_and_commits_once ... ok
+test dialogs::gradient_stop::tests::a_cmyk_stop_keeps_its_other_channels_when_one_is_typed_or_dragged ... ok
+test dialogs::gradient_stop::tests::on_a_freeform_gradient_it_edits_the_selected_point ... ok
+test dialogs::gradient_stop::tests::redo_after_a_stop_crosses_its_neighbor_does_not_reopen_on_the_neighbor ... ok
+test dialogs::gradient_stop::tests::the_popover_closes_when_its_stop_goes_away ... ok
+test dialogs::gradient_stop::tests::the_popover_discards_a_pending_edit_after_selecting_other_art ... ok
+test dialogs::gradient_stop::tests::the_popover_discards_a_pending_edit_after_file_revert ... ok
+test dialogs::gradient_stop::tests::the_popover_discards_confirmed_edits_to_a_replacement_gradient ... ok
+test dialogs::gradient_stop::tests::the_popover_discards_live_edits_to_a_replacement_gradient ... ok
+test dialogs::gradient_stop::tests::the_popover_goes_beside_the_art_it_edits ... ok
+test dialogs::gradient_stop::tests::the_popover_does_not_send_live_edits_to_another_stop ... ok
+test dialogs::gradient_stop::tests::the_popover_keeps_editing_the_stop_after_moving_it ... ok
+test dialogs::gradient_stop::tests::undo_after_a_stop_crosses_its_neighbor_does_not_edit_the_neighbor ... ok
+test dialogs::gradient_stop::tests::undo_of_its_own_edit_keeps_the_popover_open ... ok
+test dialogs::graph_data::tests::a_column_drag_ends_where_released_and_the_shown_width_entered_sets_every_column ... ok
+test dialogs::graph_data::tests::a_column_width_in_points_maps_to_whole_digits ... ok
+test dialogs::gradient_stop::tests::undo_after_a_long_live_drag_keeps_the_popover_open ... ok
+test dialogs::graph_data::tests::browser_graph_data_import_reads_picked_bytes_without_a_path_reader ... ok
+test dialogs::graph_data::tests::data_opens_the_sheet_and_apply_redraws_the_graph ... ok
+test dialogs::graph_data::tests::enter_moves_in_the_entry_box_and_the_sheet_and_applies_elsewhere ... ok
+test dialogs::graph_data::tests::graph_data_after_file_revert_cannot_apply_the_old_draft ... ok
+test dialogs::graph_data::tests::graph_data_after_file_revert_keeps_the_old_sheet_on_worksheet_revert ... ok
+test dialogs::graph_data::tests::graph_data_apply_cannot_change_the_other_drawings_graph ... ok
+test dialogs::graph_data::tests::graph_data_import_does_not_reactivate_the_document_of_a_closed_sheet ... ok
+test dialogs::graph_data::tests::graph_data_import_keeps_late_answers_out_of_a_reopened_sheet ... ok
+test dialogs::graph_data::tests::graph_data_revert_keeps_the_draft_in_the_other_drawing ... ok
+test dialogs::graph_data::tests::a_sheet_sent_wider_and_taller_than_a_graph_is_cut_to_one ... ok
+test dialogs::graph_data::tests::opening_and_applying_unchanged_keeps_the_data ... ok
+test dialogs::graph_data::tests::the_entry_box_writes_its_text_and_moves_the_picked_cell ... ok
+test dialogs::graph_data::tests::the_sheet_holds_labels_in_the_first_row_and_column ... ok
+test dialogs::graph_data::tests::transpose_and_switch_xy ... ok
+test dialogs::graph_data::tests::utf16_without_a_byte_order_mark_reads_by_its_line_breaks ... ok
+test dialogs::graph_design::tests::column_opens_from_the_graph_menu_and_applies_the_design_and_its_options ... ok
+test dialogs::graph_data::tests::import_data_refuses_a_file_larger_than_its_limit ... ok
+test dialogs::graph_design::tests::graph_column_draft_after_file_revert_leaves_the_restored_columns_alone ... ok
+test dialogs::graph_design::tests::graph_column_and_marker_keep_their_opening_graph ... ok
+test dialogs::graph_design::tests::graph_design_manager_drops_queued_renames_after_the_drawing_changes ... ok
+test dialogs::graph_design::tests::graph_design_footer_ok_applies_column_and_marker_designs_unless_dismissed ... ok
+test dialogs::graph_design::tests::graph_marker_draft_after_file_revert_leaves_the_restored_markers_alone ... ok
+test dialogs::graph_design::tests::marker_lists_a_loaded_documents_designs_and_ok_copies_the_one_picked_in ... ok
+test dialogs::graph_design::tests::marker_lists_the_designs_and_applies_the_one_picked ... ok
+test dialogs::graph_design::tests::graph_design_manager_refreshes_rename_drafts_after_the_drawing_changes ... ok
+test dialogs::graph_type::tests::a_side_without_its_own_scale_shows_the_scale_drawn_on_it ... ok
+test dialogs::graph_type::tests::a_type_button_changes_the_graph_type_and_keeps_its_data ... ok
+test dialogs::graph_type::tests::an_overridden_axis_needs_a_maximum_above_its_minimum ... ok
+test dialogs::graph_type::tests::a_data_change_calculates_the_tick_values_again ... ok
+test dialogs::graph_type::tests::line_width_goes_with_draw_filled_lines ... ok
+test dialogs::graph_type::tests::ok_changes_nothing_in_another_document ... ok
+test dialogs::graph_type::tests::graph_type_refuses_to_change_the_restored_graph ... ok
+test dialogs::graph_type::tests::ok_changes_the_graph_the_dialog_opened_on ... ok
+test dialogs::graph_type::tests::override_calculated_values_starts_from_the_calculated_tick_values ... ok
+test dialogs::graph_type::tests::override_starts_from_the_tick_values_of_the_type_picked ... ok
+test dialogs::graph_type::tests::picked_series_take_the_type_and_the_value_axis ... ok
+test dialogs::graph_type::tests::ok_with_nothing_changed_adds_no_step_of_history ... ok
+test dialogs::graph_type::tests::the_dimmed_fields_show_the_calculated_tick_values ... ok
+test dialogs::graph_type::tests::the_fields_keep_to_the_command_s_limits ... ok
+test dialogs::graph_type::tests::the_graph_menu_opens_graph_type_on_the_selected_graph ... ok
+test dialogs::graph_type::tests::the_menu_lists_a_page_per_axis_of_the_type ... ok
+test dialogs::graph_type::tests::the_menus_list_the_values_the_command_takes ... ok
+test dialogs::graph_type::tests::typed_number_and_text_rows_reach_the_draft_only_when_committed ... ok
+test dialogs::graphic_style_options::tests::graphic_style_options_leave_restored_definitions_alone ... ok
+test dialogs::graphic_style_options::tests::names_a_new_style_then_renames_it ... ok
+test dialogs::graphic_style_options::tests::renaming_a_style_does_not_change_a_matching_name_in_another_drawing ... ok
+test dialogs::graph_type::tests::real_cancelled_and_committed_controls_apply_only_the_accepted_graph_options ... ok
+test dialogs::halftone::tests::vector_halftone_refuses_its_draft_after_file_revert ... ok
+test dialogs::host::opening_tests::an_old_verdict_does_not_answer_a_replacement_opened_by_its_callback ... ok
+test dialogs::host::opening_tests::cancelling_a_replacement_runs_only_its_cancel_callback ... ok
+test dialogs::host::opening_tests::held_ok_uses_the_replacement_openings_callback ... ok
+test dialogs::host::opening_tests::pumping_a_replacement_before_ok_keeps_its_callback ... ok
+test dialogs::hyphenation::tests::hyphenation_approval_refuses_to_change_restored_text ... ok
+test dialogs::hyphenation::tests::hyphenation_confirm_keeps_the_opening_caret_paragraph ... ok
+test dialogs::hyphenation::tests::hyphenation_confirm_keeps_the_opening_selection ... ok
+test dialogs::hyphenation::tests::hyphenation_confirm_leaves_the_other_drawing_unchanged ... ok
+test dialogs::hyphenation::tests::hyphenation_confirms_the_caret_paragraph_after_buffered_typing ... ok
+test dialogs::hyphenation::tests::hyphenation_dialog_leaves_unchanged_values_alone ... ok
+test dialogs::hyphenation::tests::hyphenation_dialog_sets_the_paragraphs_options ... ok
+test dialogs::halftone::tests::vector_halftone_without_preview_refuses_ok_after_file_revert ... ok
+test dialogs::indexed_color::tests::commits_the_chosen_palette_as_one_step ... ok
+test dialogs::indexed_color::tests::indexed_color_form_edits_update_the_preview_and_confirmation ... ok
+test dialogs::indexed_color::tests::indexed_color_preview_and_ok_leave_reloaded_pixels_unchanged ... ok
+test dialogs::indexed_color::tests::indexed_color_preview_and_ok_leave_the_other_drawings_pixels_unchanged ... ok
+test dialogs::javascript_files::tests::arrow_navigation_changes_which_javascript_file_remove_unlinks ... ok
+test dialogs::javascript_files::tests::automation_javascript_files_dialog_hides_outside_root_paths ... ok
+test dialogs::javascript_files::tests::browser_can_link_a_url_without_offering_a_local_file_picker ... ok
+test dialogs::javascript_files::tests::choose_puts_the_picked_file_in_as_a_file_url ... ok
+test dialogs::javascript_files::tests::opens_on_the_documents_linked_files ... ok
+test dialogs::justification::tests::cancelling_justification_keeps_the_other_drawings_new_interaction ... ok
+test dialogs::justification::tests::justification_approval_leaves_text_in_the_other_drawing_unchanged ... ok
+en, Cancel: [[198.0 66.0] - [602.0 435.0]]; ui.inspect after typing Some(8.0), after checkbox (Some(8.0), Some(true))
+test dialogs::justification::tests::justification_dialog_follows_the_story_thread_at_ok ... ok
+test dialogs::justification::tests::justification_dialog_leaves_unchanged_values_alone_and_refuses_values_out_of_order ... ok
+test dialogs::justification::tests::justification_dialog_previews_and_cancel_restores ... ok
+test dialogs::justification::tests::justification_dialog_sets_the_paragraphs_options ... ok
+test dialogs::justification::tests::justification_dialog_takes_the_story_into_a_frame_that_left_its_thread ... ok
+test dialogs::justification::tests::justification_does_not_preview_or_apply_after_revert ... ok
+en, Cancel: committed counts 5/5, hyphenation false/false, after first 3/2, undo 0
+en, OK: [[198.0 66.0] - [602.0 435.0]]; ui.inspect after typing Some(8.0), after checkbox (Some(8.0), Some(true))
+en, OK: committed counts 8/8, hyphenation true/true, after first 3/2, undo 1
+en, ui.dialog.confirm: [[198.0 66.0] - [602.0 435.0]]; ui.inspect after typing Some(8.0), after checkbox (Some(8.0), Some(true))
+en, ui.dialog.confirm: committed counts 8/8, hyphenation true/true, after first 3/2, undo 1
+de, Cancel: [[198.0 66.0] - [602.0 435.0]]; ui.inspect after typing Some(8.0), after checkbox (Some(8.0), Some(true))
+de, Cancel: committed counts 5/5, hyphenation false/false, after first 3/2, undo 0
+de, OK: [[198.0 66.0] - [602.0 435.0]]; ui.inspect after typing Some(8.0), after checkbox (Some(8.0), Some(true))
+de, OK: committed counts 8/8, hyphenation true/true, after first 3/2, undo 1
+de, ui.dialog.confirm: [[198.0 66.0] - [602.0 435.0]]; ui.inspect after typing Some(8.0), after checkbox (Some(8.0), Some(true))
+de, ui.dialog.confirm: committed counts 8/8, hyphenation true/true, after first 3/2, undo 1
+fr, Cancel: [[159.0 66.0] - [641.7 435.0]]; ui.inspect after typing Some(8.0), after checkbox (Some(8.0), Some(true))
+fr, Cancel: committed counts 5/5, hyphenation false/false, after first 3/2, undo 0
+fr, OK: [[159.0 66.0] - [641.7 435.0]]; ui.inspect after typing Some(8.0), after checkbox (Some(8.0), Some(true))
+fr, OK: committed counts 8/8, hyphenation true/true, after first 3/2, undo 1
+test dialogs::justification::tests::justification_minimum_input_updates_validation_and_paragraphs ... ok
+test dialogs::justification::tests::justification_preview_leaves_text_in_the_other_drawing_unchanged ... ok
+test dialogs::justification::tests::selection_tool_justification_reaches_every_frame_of_the_story ... ok
+test dialogs::kinsoku_sets::tests::add_reads_unicode_code_points ... ok
+test dialogs::kinsoku_sets::tests::based_on_follows_a_renamed_set ... ok
+fr, ui.dialog.confirm: [[159.0 66.0] - [641.7 435.0]]; ui.inspect after typing Some(8.0), after checkbox (Some(8.0), Some(true))
+fr, ui.dialog.confirm: committed counts 8/8, hyphenation true/true, after first 3/2, undo 1
+test dialogs::kinsoku_sets::tests::canceled_keyboard_choices_do_not_change_unicode_add_or_the_next_new_set ... ok
+test dialogs::kinsoku_sets::tests::east_asian_menu_rows_show_with_the_option ... ok
+test dialogs::kinsoku_sets::tests::empty_kinsoku_list_shows_none_in_the_preset_picker ... ok
+ja, Cancel: [[198.0 66.0] - [602.0 435.0]]; ui.inspect after typing Some(8.0), after checkbox (Some(8.0), Some(true))
+test dialogs::kinsoku_sets::tests::kinsoku_sets_change_on_ok_as_one_undo_step ... ok
+ja, Cancel: committed counts 5/5, hyphenation false/false, after first 3/2, undo 0
+test dialogs::kinsoku_sets::tests::new_after_delete_does_not_take_the_deleted_name ... ok
+test dialogs::kinsoku_sets::tests::ok_keeps_sets_added_while_open_and_refuses_malformed_sets ... ok
+ja, OK: [[198.0 66.0] - [602.0 435.0]]; ui.inspect after typing Some(8.0), after checkbox (Some(8.0), Some(true))
+test dialogs::kinsoku_sets::tests::ok_sets_the_document_the_dialog_opened_on ... ok
+ja, OK: committed counts 8/8, hyphenation true/true, after first 3/2, undo 1
+test dialogs::kinsoku_sets::tests::old_ok_keeps_restored_kinsoku_rules_and_the_current_tab ... ok
+test dialogs::kinsoku_sets::tests::shared_reserved_or_empty_names_keep_the_dialog_open ... ok
+test dialogs::layer_options::tests::a_percentage_set_before_template_turns_dimming_on_goes_to_every_layer ... ok
+test dialogs::layer_options::tests::a_percentage_typed_before_template_goes_to_every_layer ... ok
+test dialogs::layer_options::tests::explicit_automation_can_name_the_generated_caption_or_clear_a_name ... ok
+test dialogs::layer_options::tests::explicit_settings_still_override_changes_made_while_options_are_open ... ok
+test dialogs::layer_options::tests::invalid_layer_options_targets_do_not_open_a_partial_dialog ... ok
+test dialogs::layer_options::tests::layer_options_and_new_layers_follow_their_document ... ok
+test dialogs::layer_options::tests::layer_options_edit_the_layer_and_ok_is_one_undo_step ... ok
+test dialogs::layer_options::tests::layer_options_for_several_layers_send_only_the_settings_set ... ok
+test dialogs::layer_options::tests::layer_options_params_text_names_the_dialog_key_ui_inspect_lists ... ok
+test dialogs::layer_options::tests::layer_options_refuses_a_stale_draft_after_confirmed_revert ... ok
+test dialogs::layer_options::tests::new_layer_options_make_a_layer_and_objects_get_name_show_and_lock ... ok
+test dialogs::layer_options::tests::new_layer_options_ok_checks_isolation_again ... ok
+test dialogs::layer_options::tests::normal_multi_row_approval_preserves_mixed_names_and_options ... ok
+ja, ui.dialog.confirm: [[198.0 66.0] - [602.0 435.0]]; ui.inspect after typing Some(8.0), after checkbox (Some(8.0), Some(true))
+ja, ui.dialog.confirm: committed counts 8/8, hyphenation true/true, after first 3/2, undo 1
+test dialogs::hyphenation::tests::hyphenation_keeps_focused_edits_until_cancel_or_ok ... ok
+test dialogs::layer_options::tests::normal_name_edits_other_options_and_cancel_keep_their_intended_effects ... ok
+test dialogs::layer_options::tests::template_for_several_layers_leaves_lock_and_dimming_to_each_layer ... ok
+test dialogs::layer_options::tests::template_keeps_dim_images_that_was_set ... ok
+test dialogs::layer_options::tests::template_set_and_set_back_leaves_lock_and_dimming_alone ... ok
+test dialogs::layer_options::tests::template_shows_the_percentage_it_dims_to ... ok
+test dialogs::layer_options::tests::unchanged_approval_of_a_deleted_row_still_reports_the_command_error ... ok
+test dialogs::layers_panel_options::tests::locate_selected_objects_is_off_by_default_and_kept_with_the_ui_state ... ok
+test dialogs::layers_panel_options::tests::panel_options_params_text_names_the_dialog_key_ui_inspect_lists ... ok
+test dialogs::layers_panel_options::tests::panel_options_round_trip_and_apply ... ok
+test dialogs::liquify::tests::type_under_the_brush_is_reported_in_the_status_bar ... ok
+test dialogs::live_paint_gaps::tests::a_color_with_an_alpha_part_is_not_previewed ... ok
+test dialogs::live_paint_gaps::tests::a_failed_preview_draws_no_earlier_gaps ... ok
+test dialogs::live_paint_gaps::tests::closing_the_original_document_dismisses_gap_options ... ok
+test dialogs::live_paint_gaps::tests::gap_confirmation_stays_with_its_document ... ok
+test dialogs::live_paint_gaps::tests::gap_preview_and_ok_do_not_edit_live_paint_restored_by_revert ... ok
+test dialogs::live_paint_gaps::tests::gap_preview_disappears_in_another_document_and_resumes_on_return ... ok
+test dialogs::live_paint_gaps::tests::ok_on_unchanged_options_records_no_undo_step ... ok
+test dialogs::live_paint_gaps::tests::the_canvas_draws_the_previewed_gaps ... ok
+test dialogs::live_paint_gaps::tests::the_menu_item_opens_gap_options_which_preview_the_gaps_and_ok_keeps_them ... ok
+test dialogs::missing_fonts::tests::a_document_changed_while_its_dialog_waits_lists_its_new_fonts ... ok
+test dialogs::missing_fonts::tests::a_search_folder_that_fails_is_not_tried_again ... ok
+test dialogs::missing_fonts::tests::closing_the_dialog_stops_its_search ... ok
+test dialogs::missing_fonts::tests::edit_original_asks_about_the_placed_documents_fonts ... ok
+test dialogs::missing_fonts::tests::files_go_with_their_fonts_by_name ... ok
+test dialogs::missing_fonts::tests::find_fonts_opens_find_font_on_the_missing_font ... ok
+test dialogs::missing_fonts::tests::find_fonts_works_on_the_dialog_s_own_document ... ok
+test dialogs::missing_fonts::tests::find_in_folder_asks_for_the_folder_and_the_dialog_comes_back_searching_it ... ok
+test dialogs::missing_fonts::tests::find_in_folder_searches_for_the_fonts_of_the_dialogs_document ... ok
+test dialogs::missing_fonts::tests::generic_families_are_not_asked_about ... ok
+test dialogs::missing_fonts::tests::missing_fonts_are_asked_about_after_the_missing_links ... ok
+test dialogs::missing_fonts::tests::one_dialog_at_a_time_document_by_document ... ok
+test dialogs::missing_fonts::tests::reopening_an_open_document_does_not_ask_about_its_fonts_again ... ok
+test dialogs::layer_options::tests::normal_unchanged_ok_preserves_names_document_and_history ... ok
+test dialogs::missing_fonts::tests::the_documents_fonts_folder_is_offered_and_searched_off_the_ui_thread ... ok
+test dialogs::missing_fonts::tests::the_frame_after_an_open_works_out_the_missing_fonts_once ... ok
+test dialogs::missing_fonts::tests::the_web_says_how_many_fonts_are_missing ... ok
+test dialogs::missing_fonts::tests::the_question_comes_back_after_a_dialog_that_took_its_place ... ok
+test dialogs::missing_links::tests::a_missing_file_folder_search_starts_only_in_the_opening_drawing ... ok
+test dialogs::missing_links::tests::a_web_open_with_unreadable_and_modified_links_keeps_both_lines ... ok
+test dialogs::missing_links::tests::a_missing_file_replacement_is_refused_after_file_revert ... ok
+test dialogs::missing_links::tests::an_open_with_unreadable_links_keeps_import_notes_reachable ... ok
+test dialogs::missing_links::tests::accepting_a_modified_link_offer_does_not_update_another_drawing ... ok
+test dialogs::missing_links::tests::apply_to_all_replaces_the_others_from_the_same_folder ... ok
+test dialogs::missing_links::tests::find_linked_files_relinks_nothing_after_file_revert ... ok
+test dialogs::missing_links::tests::modified_links_after_the_missing_ones_keep_the_open_notes ... ok
+test dialogs::missing_links::tests::delayed_missing_file_picker_keeps_the_other_drawing_untouched ... ok
+test dialogs::missing_links::tests::modified_links_are_offered_for_update_when_the_preference_asks ... ok
+test dialogs::missing_links::tests::the_last_missing_link_answer_keeps_the_open_notes ... ok
+test dialogs::missing_links::tests::opening_without_linked_files_asks_to_replace_or_ignore_each ... ok
+test dialogs::missing_links::tests::the_questions_about_linked_files_wait_or_become_lines ... ok
+test dialogs::missing_links::tests::typed_missing_file_replacement_keeps_the_other_drawing_untouched ... ok
+test dialogs::navigator_panel_options::tests::panel_options_params_text_names_the_dialog_key_ui_inspect_lists ... ok
+test dialogs::navigator_panel_options::tests::panel_options_set_the_view_box_color_and_solid_dashes ... ok
+test dialogs::missing_links::tests::the_last_replace_keeps_the_open_notes ... ok
+test dialogs::new_brush::tests::ok_opens_the_types_brush_options_and_their_ok_makes_the_brush ... ok
+test dialogs::new_brush::tests::the_new_brush_type_chooser_waits_for_its_source_drawing ... ok
+test dialogs::new_brush::tests::the_type_chooser_and_brush_options_require_a_new_opening_after_revert ... ok
+test dialogs::new_color_group::tests::a_color_group_draft_cannot_change_the_drawing_restored_by_revert ... ok
+test dialogs::new_color_group::tests::color_group_does_not_convert_the_other_drawings_artwork ... ok
+test dialogs::new_document::tests::a_card_pick_keeps_the_chosen_units ... ok
+test dialogs::new_document::tests::a_new_layout_keeps_the_columns_a_presets_rows_showed ... ok
+test dialogs::new_document::tests::a_preset_fills_the_details_and_create_makes_the_document ... ok
+test dialogs::new_brush::tests::ok_makes_the_brush_from_the_art_the_dialog_opened_with ... ok
+test dialogs::new_document::tests::a_presets_rows_reach_the_document_create_makes ... ok
+test dialogs::new_document::tests::a_recent_saved_preset_keeps_its_units_and_name ... ok
+test dialogs::new_document::tests::align_new_objects_checkbox_follows_the_preset_and_reaches_the_document ... ok
+saved arabic_new_document_advanced 1440x900
+test dialogs::new_document::tests::arabic_new_document_advanced_options_shot ... ok
+dialog host language: Lang(30), interface language: Lang(30)
+New Document over the window in Arabic: 54 of 79 runs read Arabic: ["ملف", "تحرير", "كائن", "نص", "تحديد", "تأثير", "عرض", "نافذة", "مساعدة", "الأساسيات", "—", "", "0°", "–", "أداة التحديد", "التصيير 0.0 ms", "الواجهة 13.9 ms", "– fps", "الالتصاق", "انقر الكائن لتحديده  |  Shift+انقر لتحديد عدة كائنات  |  Alt+اسحب الكائن لاستنساخه", "الخصائص", "الطبقات", "المكتبات", "إنشاء مكتبة جديدة", "المكتبات المحلية", "احفظ الرسومات والألوان وأنماط النص هنا لاستخدامها في أي مستند. المكتبات محفوظة على هذا الجهاز — بدون حساب.", "مستند جديد", "الأخيرة", "جوال", "ويب", "طباعة", "أفلام وفيديو", "فنون ورسوم توضيحية", "هوية بصرية", "وسائل التواصل", "محفوظ", "قوالب المستندات الفارغة الجاهزة (\u{2068}8\u{2069})", "ليتر", "612 × 792 pt", "ليغال", "612 × 1008 pt", "تابلويد", "792 × 1224 pt", "A3", "841.89 × 1190.551 pt", "A4", "595.276 × 841.89 pt", "A5", "419.528 × 595.276 pt", "B4", "708.661 × 1000.63 pt", "B5", "498.898 × 708.661 pt", "تفاصيل القالب الجاهز", "بدون عنوان-١", "العرض", "612 pt", "نقاط", "الارتفاع", "792 pt", "مساحات العمل", "1", "الاتجاه", "هامش القص", "أعلى", "0 pt", "أسفل", "0 pt", "يسار", "0 pt", "يمين", "0 pt", "محتوى الخلفية", "شفاف (افتراضي)", "خيارات متقدمة", "مزيد من الإعدادات", "إدارة ملفات التعريف", "إنشاء", "إغلاق"]
+test dialogs::new_document::tests::bleed_fields_stay_inside_the_dialog ... ok
+saved arabic_new_document_dialog 1440x900
+test dialogs::new_document::tests::arabic_new_document_dialog_reads_in_arabic ... ok
+test dialogs::new_document::tests::canceled_new_document_artboards_preserve_preset ... ok
+test dialogs::new_document::tests::canceled_new_document_background_preserves_preset ... ok
+test dialogs::new_document::tests::canceled_new_document_bleed_preserves_preset ... ok
+test dialogs::new_document::tests::canceled_new_document_color_mode_preserves_preset ... ok
+test dialogs::new_document::tests::canceled_new_document_columns_preserve_preset_rows ... ok
+
+thread 'dialogs::new_document::tests::canceled_new_document_preview_preserves_preset' (17178) panicked at crates/ui-egui/src/dialogs/new_document.rs:933:9:
+New Document is not open; the app says "" and has 0 documents
+test dialogs::new_document::tests::canceled_new_document_height_preserves_preset ... ok
+test dialogs::new_document::tests::canceled_new_document_preview_preserves_preset ... FAILED
+test dialogs::new_document::tests::canceled_new_document_spacing_preserves_preset ... ok
+test dialogs::new_document::tests::canceled_new_document_raster_effects_preserve_preset ... ok
+test dialogs::new_document::tests::canceled_new_document_units_preserve_preset_unit_policy ... ok
+test dialogs::new_document::tests::canceled_new_document_width_preserves_preset ... ok
+test dialogs::new_document::tests::columns_follow_a_presets_rows_as_artboards_change ... ok
+test dialogs::new_document::tests::manage_profiles_edits_and_resets_the_profiles ... ok
+test dialogs::new_document::tests::more_settings_and_manage_profiles_stand_in_a_row ... ok
+test dialogs::new_document::tests::more_settings_is_a_popup_holding_only_the_artboard_layout ... ok
+test dialogs::new_document::tests::new_document_bleed_link_turned_on_sets_every_side_to_top ... ok
+test dialogs::new_document::tests::create_commits_the_focused_width_without_a_prior_tab ... ok
+test dialogs::new_document::tests::new_document_details_are_not_clipped_at_the_right_edge ... ok
+
+thread 'dialogs::new_document::tests::new_document_choice_enter_commits_before_create' (17189) panicked at crates/ui-egui/src/dialogs/new_document.rs:933:9:
+New Document is not open; the app says "unknown command `bar.commit`" and has 0 documents
+test dialogs::new_document::tests::new_document_choice_enter_commits_before_create ... FAILED
+test dialogs::new_document::tests::new_document_labels_sit_above_their_fields ... ok
+test dialogs::new_document::tests::new_document_details_stay_in_rows_in_small_windows ... ok
+test dialogs::new_document::tests::new_document_presets_show_four_columns_at_the_default_size ... ok
+test dialogs::new_document::tests::orientation_shows_two_page_icons_beside_artboards ... ok
+test dialogs::new_document::tests::preset_details_rows_stand_a_stack_gap_apart ... ok
+test dialogs::new_document::tests::recent_cards_keep_the_orientation_they_were_made_in ... ok
+test dialogs::new_document::tests::resting_preset_cards_stand_on_a_tile ... ok
+test dialogs::new_document::tests::save_preset_saves_what_more_settings_set ... ok
+test dialogs::new_document::tests::the_dialog_opens_in_the_general_units_over_a_recent_entry ... ok
+test dialogs::new_document::tests::units_chosen_in_the_menu_survive_tabs_and_presets ... ok
+test dialogs::new_swatch::tests::a_new_swatch_is_not_made_in_the_restored_drawing ... ok
+test dialogs::new_swatch::tests::a_new_swatch_stays_with_its_opening_drawing ... ok
+test dialogs::new_swatch::tests::a_tint_opens_as_a_named_tint_swatch ... ok
+test dialogs::new_swatch::tests::a_warning_corrects_the_new_colour_only_until_ok ... ok
+test dialogs::new_swatch::tests::an_untouched_name_uses_the_opening_drawings_swatches ... ok
+test dialogs::new_text_style::tests::new_character_style_confirmation_stays_in_its_document ... ok
+test dialogs::new_text_style::tests::new_character_style_is_refused_after_file_revert ... ok
+test dialogs::new_text_style::tests::new_paragraph_style_confirmation_stays_in_its_document ... ok
+test dialogs::new_text_style::tests::new_paragraph_style_is_refused_after_file_revert ... ok
+test dialogs::object_mosaic::tests::a_callers_params_open_the_dialog_with_their_values ... ok
+test dialogs::object_mosaic::tests::a_constrained_size_under_the_minimum_grows_in_proportion ... ok
+test dialogs::object_mosaic::tests::a_count_reaches_the_command ... ok
+test dialogs::object_mosaic::tests::a_refused_field_keeps_the_dialog_open ... ok
+test dialogs::object_mosaic::tests::a_tiny_image_opens_with_a_size_the_command_takes ... ok
+test dialogs::object_mosaic::tests::a_warning_from_another_drawing_goes_on_return_to_the_original_image ... ok
+test dialogs::object_mosaic::tests::both_away_warnings_go_on_return_to_the_original_image ... ok
+test dialogs::object_mosaic::tests::constrain_ratio_percentages_and_use_ratio_set_the_fields ... ok
+test dialogs::object_mosaic::tests::held_mosaic_does_not_delete_a_raster_created_after_undo ... ok
+test dialogs::object_mosaic::tests::held_mosaic_does_not_delete_a_raster_restored_by_revert ... ok
+test dialogs::object_mosaic::tests::held_mosaic_does_not_delete_another_drawings_raster ... ok
+test dialogs::object_mosaic::tests::percentages_convert_against_the_image_scaled_while_the_dialog_is_open ... ok
+test dialogs::object_mosaic::tests::setting_percentages_from_outside_keeps_the_size_or_is_refused ... ok
+test dialogs::object_mosaic::tests::ui_dialog_set_refuses_what_the_command_refuses ... ok
+en, save false: modal [[198.0 142.0] - [602.0 358.0]], pivot [[257.4 207.0] - [280.4 230.0]], cells [("Top left", [[257.4 207.0] - [265.0 214.7]]), ("Top", [[265.0 207.0] - [272.7 214.7]]), ("Top right", [[272.7 207.0] - [280.4 214.7]]), ("Left", [[257.4 214.7] - [265.0 222.3]]), ("Center", [[265.0 214.7] - [272.7 222.3]]), ("Right", [[272.7 214.7] - [280.4 222.3]]), ("Bottom left", [[257.4 222.3] - [265.0 230.0]]), ("Bottom", [[265.0 222.3] - [272.7 230.0]]), ("Bottom right", [[272.7 222.3] - [280.4 230.0]])], Rotate [[257.4 236.0] - [337.4 266.0]], Reset [[257.4 272.0] - [310.5 300.0]], footer [[432.0 316.0] - [508.0 346.0]]
+en, save true: modal [[198.0 142.0] - [602.0 358.0]], pivot [[257.4 207.0] - [280.4 230.0]], cells [("Top left", [[257.4 207.0] - [265.0 214.7]]), ("Top", [[265.0 207.0] - [272.7 214.7]]), ("Top right", [[272.7 207.0] - [280.4 214.7]]), ("Left", [[257.4 214.7] - [265.0 222.3]]), ("Center", [[265.0 214.7] - [272.7 222.3]]), ("Right", [[272.7 214.7] - [280.4 222.3]]), ("Bottom left", [[257.4 222.3] - [265.0 230.0]]), ("Bottom", [[265.0 222.3] - [272.7 230.0]]), ("Bottom right", [[272.7 222.3] - [280.4 230.0]])], Rotate [[257.4 236.0] - [337.4 266.0]], Reset [[257.4 272.0] - [310.5 300.0]], footer [[514.0 316.0] - [590.0 346.0]]
+de, save false: modal [[196.0 142.0] - [604.2 358.0]], pivot [[279.2 207.0] - [302.2 230.0]], cells [("Oben links", [[279.2 207.0] - [286.9 214.7]]), ("Oben", [[286.9 207.0] - [294.5 214.7]]), ("Oben rechts", [[294.5 207.0] - [302.2 214.7]]), ("Links", [[279.2 214.7] - [286.9 222.3]]), ("Mitte", [[286.9 214.7] - [294.5 222.3]]), ("Rechts", [[294.5 214.7] - [302.2 222.3]]), ("Unten links", [[279.2 222.3] - [286.9 230.0]]), ("Unten", [[286.9 222.3] - [294.5 230.0]]), ("Unten rechts", [[294.5 222.3] - [302.2 230.0]])], Rotate [[279.2 236.0] - [359.2 266.0]], Reset [[279.2 272.0] - [379.9 300.0]], footer [[421.2 316.0] - [506.1 346.0]]
+de, save true: modal [[196.0 142.0] - [604.2 358.0]], pivot [[279.2 207.0] - [302.2 230.0]], cells [("Oben links", [[279.2 207.0] - [286.9 214.7]]), ("Oben", [[286.9 207.0] - [294.5 214.7]]), ("Oben rechts", [[294.5 207.0] - [302.2 214.7]]), ("Links", [[279.2 214.7] - [286.9 222.3]]), ("Mitte", [[286.9 214.7] - [294.5 222.3]]), ("Rechts", [[294.5 214.7] - [302.2 222.3]]), ("Unten links", [[279.2 222.3] - [286.9 230.0]]), ("Unten", [[286.9 222.3] - [294.5 230.0]]), ("Unten rechts", [[294.5 222.3] - [302.2 230.0]])], Rotate [[279.2 236.0] - [359.2 266.0]], Reset [[279.2 272.0] - [379.9 300.0]], footer [[512.1 316.0] - [592.2 346.0]]
+fr, save false: modal [[198.0 142.0] - [602.0 358.0]], pivot [[271.6 207.0] - [294.6 230.0]], cells [("En haut à gauche", [[271.6 207.0] - [279.3 214.7]]), ("Haut", [[279.3 207.0] - [287.0 214.7]]), ("En haut à droite", [[287.0 207.0] - [294.6 214.7]]), ("Gauche", [[271.6 214.7] - [279.3 222.3]]), ("Centre", [[279.3 214.7] - [287.0 222.3]]), ("Droite", [[287.0 214.7] - [294.6 222.3]]), ("En bas à gauche", [[271.6 222.3] - [279.3 230.0]]), ("Bas", [[279.3 222.3] - [287.0 230.0]]), ("En bas à droite", [[287.0 222.3] - [294.6 230.0]])], Rotate [[271.6 236.0] - [351.6 266.0]], Reset [[271.6 272.0] - [359.0 300.0]], footer [[423.4 316.0] - [499.4 346.0]]
+fr, save true: modal [[198.0 142.0] - [602.0 358.0]], pivot [[271.6 207.0] - [294.6 230.0]], cells [("En haut à gauche", [[271.6 207.0] - [279.3 214.7]]), ("Haut", [[279.3 207.0] - [287.0 214.7]]), ("En haut à droite", [[287.0 207.0] - [294.6 214.7]]), ("Gauche", [[271.6 214.7] - [279.3 222.3]]), ("Centre", [[279.3 214.7] - [287.0 222.3]]), ("Droite", [[287.0 214.7] - [294.6 222.3]]), ("En bas à gauche", [[271.6 222.3] - [279.3 230.0]]), ("Bas", [[279.3 222.3] - [287.0 230.0]]), ("En bas à droite", [[287.0 222.3] - [294.6 230.0]])], Rotate [[271.6 236.0] - [351.6 266.0]], Reset [[271.6 272.0] - [359.0 300.0]], footer [[505.4 316.0] - [590.0 346.0]]
+ja, save false: modal [[198.0 142.0] - [602.0 358.0]], pivot [[252.4 207.0] - [275.4 230.0]], cells [("左上", [[252.4 207.0] - [260.1 214.7]]), ("上", [[260.1 207.0] - [267.7 214.7]]), ("右上", [[267.7 207.0] - [275.4 214.7]]), ("左", [[252.4 214.7] - [260.1 222.3]]), ("中央", [[260.1 214.7] - [267.7 222.3]]), ("右", [[267.7 214.7] - [275.4 222.3]]), ("左下", [[252.4 222.3] - [260.1 230.0]]), ("下", [[260.1 222.3] - [267.7 230.0]]), ("右下", [[267.7 222.3] - [275.4 230.0]])], Rotate [[252.4 236.0] - [332.4 266.0]], Reset [[252.4 272.0] - [305.2 300.0]], footer [[432.0 316.0] - [508.0 346.0]]
+ja, save true: modal [[198.0 142.0] - [602.0 358.0]], pivot [[252.4 207.0] - [275.4 230.0]], cells [("左上", [[252.4 207.0] - [260.1 214.7]]), ("上", [[260.1 207.0] - [267.7 214.7]]), ("右上", [[267.7 207.0] - [275.4 214.7]]), ("左", [[252.4 214.7] - [260.1 222.3]]), ("中央", [[260.1 214.7] - [267.7 222.3]]), ("右", [[267.7 214.7] - [275.4 222.3]]), ("左下", [[252.4 222.3] - [260.1 230.0]]), ("下", [[260.1 222.3] - [267.7 230.0]]), ("右下", [[267.7 222.3] - [275.4 230.0]])], Rotate [[252.4 236.0] - [332.4 266.0]], Reset [[252.4 272.0] - [305.2 300.0]], footer [[514.0 316.0] - [590.0 346.0]]
+test dialogs::objects_on_path_options::compact_objects_on_path_options_pivot_rotate_reset_and_save ... ok
+test dialogs::option_form::tests::a_disabled_row_refuses_its_field_and_a_bad_colour_keeps_the_dialog_open ... ok
+test dialogs::new_document::tests::orientation_remains_clickable_in_compact_web_windows ... ok
+test dialogs::option_form::tests::a_nullable_length_row_restores_null_when_its_typing_is_canceled ... ok
+test dialogs::option_form::tests::cancelling_a_shape_builder_gap_preset_keeps_the_custom_length_on_ok ... ok
+test dialogs::option_form::tests::each_options_dialog_opens_on_its_tools_options_and_ok_sets_them ... ok
+test dialogs::para_style_options::tests::a_first_style_preview_preserves_an_existing_gesture ... ok
+test dialogs::para_style_options::tests::a_repeated_tab_position_keeps_the_stop_edited_last ... ok
+test dialogs::para_style_options::tests::a_style_options_confirmation_is_refused_after_its_document_closes ... ok
+test dialogs::para_style_options::tests::a_style_options_confirmation_stays_in_its_opening_document ... ok
+test dialogs::option_form::tests::bucket_width_escape_restores_the_draft_and_only_ok_sets_accepted_typing ... ok
+test dialogs::para_style_options::tests::bunri_kinshi_is_set_by_the_east_asian_section ... ok
+test dialogs::para_style_options::tests::cancelling_style_options_leaves_the_other_documents_gesture ... ok
+test dialogs::para_style_options::tests::cancelling_style_options_preserves_a_newer_gesture_in_the_same_document ... ok
+test dialogs::para_style_options::tests::add_leaves_a_stop_at_the_largest_position_alone ... ok
+test dialogs::para_style_options::tests::each_section_sets_its_attributes_and_keeps_the_others ... ok
+test dialogs::para_style_options::tests::invalid_tab_stops_keep_the_dialog_open ... ok
+test dialogs::para_style_options::tests::invalid_values_keep_the_dialog_open ... ok
+test dialogs::para_style_options::tests::korean_line_break_anywhere_is_set_by_the_east_asian_section ... ok
+test dialogs::para_style_options::tests::preview_cancel_and_ok_update_the_paragraphs_in_one_undo_step ... ok
+test dialogs::para_style_options::tests::reset_panel_clears_only_its_section ... ok
+test dialogs::para_style_options::tests::style_options_confirmation_preserves_a_newer_gesture_in_the_same_document ... ok
+test dialogs::para_style_options::tests::style_options_preview_preserves_a_newer_gesture_in_the_same_document ... ok
+test dialogs::para_style_options::tests::style_options_refuse_their_draft_after_file_revert ... ok
+test dialogs::para_style_options::tests::switching_back_leaves_a_new_gesture_in_the_opening_document ... ok
+test dialogs::para_style_options::tests::tabs_preview_cancel_and_ok_update_the_paragraphs_in_one_undo_step ... ok
+test dialogs::para_style_options::tests::clear_all_tabs_can_be_clicked_in_a_narrow_viewport ... ok
+test dialogs::para_style_options::tests::the_style_preview_stays_in_its_opening_document ... ok
+test dialogs::para_style_options::tests::unchanged_fields_keep_every_attribute_and_set_no_undo_step ... ok
+test dialogs::para_style_options::tests::tabs_section_edits_the_style_stops ... ok
+test dialogs::path_ops::average_document_tests::average_join_approval_stays_with_its_drawing ... ok
+test dialogs::path_ops::average_document_tests::average_path_approval_stays_with_its_drawing ... ok
+test dialogs::path_ops::preview_document_tests::offset_path_skips_the_other_drawings_artwork ... ok
+test dialogs::path_ops::preview_document_tests::path_options_revert_drops_old_preview ... ok
+test dialogs::path_ops::preview_document_tests::simplify_options_never_outline_another_drawings_same_id ... ok
+test dialogs::path_ops::preview_document_tests::path_options_revert_refuses_held_ok_and_accepts_a_new_opening ... ok
+test dialogs::path_ops::split_tests::grid_revert_ignores_a_held_ok_and_accepts_a_fresh_opening ... ok
+test dialogs::path_ops::preview_document_tests::simplify_options_skip_the_other_drawings_artwork ... ok
+test dialogs::path_ops::split_tests::grid_revert_ignores_the_previous_generations_preview ... ok
+test dialogs::path_ops::split_tests::split_into_grid_cancel_preserves_the_other_drawings_edit ... ok
+test dialogs::path_ops::split_tests::split_into_grid_does_not_adopt_a_new_edit_on_return ... ok
+test dialogs::path_ops::split_tests::split_into_grid_keeps_the_draft_when_ok_is_in_another_drawing ... ok
+test dialogs::pdf_presets::tests::a_late_preset_import_keeps_the_reopened_managers_selection ... ok
+test dialogs::pdf_presets::tests::import_and_export_go_through_files ... ok
+test dialogs::pdf_presets::tests::new_edit_and_delete_go_through_the_preset_editor ... ok
+test dialogs::path_ops::split_tests::split_into_grid_skips_preview_in_the_other_drawing ... ok
+test dialogs::perspective_options::tests::perspective_grid_options_show_and_apply_widget_preferences ... ok
+test dialogs::perspective_plane::tests::a_click_to_size_rectangle_goes_on_the_active_plane ... ok
+test dialogs::perspective_plane::tests::double_clicking_a_plane_widget_opens_its_options_and_ok_moves_it ... ok
+test dialogs::perspective_plane::tests::held_plane_options_cannot_move_or_copy_restored_artwork ... ok
+test dialogs::perspective_plane::tests::plane_options_keep_the_plane_and_copied_objects_in_the_opening_document ... ok
+test dialogs::perspective_plane::tests::replacement_plane_options_use_the_replacement_drawing_and_plane ... ok
+test dialogs::placement_options::tests::held_placement_options_do_not_edit_a_link_restored_by_file_revert ... ok
+test dialogs::preview::tests::a_character_change_acts_on_characters_selected_in_the_typing ... ok
+test dialogs::preview::tests::a_dialog_preview_keeps_the_typing_and_shows_its_warning ... ok
+test dialogs::preview::tests::another_edit_in_progress_is_not_previewed_canceled_or_committed ... ok
+test dialogs::preview::tests::ending_typing_for_the_font_menus_keeps_the_typing ... ok
+test dialogs::preview::tests::ok_without_a_preview_keeps_the_typing ... ok
+test dialogs::preview::tests::refused_confirmation_restores_the_art_and_ends_the_preview ... ok
+test dialogs::profile_mismatch::tests::a_paste_question_about_both_models_has_a_choice_for_each ... ok
+test dialogs::profile_mismatch::tests::convert_needs_both_profiles ... ok
+test dialogs::placement_options::tests::held_placement_options_keep_the_link_and_undo_in_the_opening_document ... ok
+test dialogs::proof_setup::tests::a_browser_pick_loads_a_proof_setup_into_the_draft ... ok
+test dialogs::proof_setup::tests::a_canceled_save_leaves_no_folder ... ok
+test dialogs::proof_setup::tests::a_delayed_load_only_changes_the_proof_setup_that_requested_it ... ok
+test dialogs::proof_setup::tests::a_saved_setup_named_with_an_ellipsis_loads ... ok
+test dialogs::proof_setup::tests::a_view_set_while_the_dialog_previews_stays ... ok
+test dialogs::proof_setup::tests::another_dialog_in_its_place_puts_the_view_back ... ok
+test dialogs::proof_setup::tests::back_from_under_another_dialog_it_previews_again ... ok
+test dialogs::proof_setup::tests::cancel_puts_back_a_view_whose_profile_was_removed ... ok
+test dialogs::proof_setup::tests::customize_sets_the_proof_setup_and_turns_proof_colors_on ... ok
+test dialogs::proof_setup::tests::devices_list_every_cmyk_and_rgb_profile ... ok
+test dialogs::proof_setup::tests::load_starts_in_the_folder_once_it_exists ... ok
+test dialogs::profile_mismatch::tests::opening_and_pasting_ask_about_profiles ... ok
+test dialogs::proof_setup::tests::preview_shows_the_settings_and_cancel_puts_the_view_back ... ok
+test dialogs::proof_setup::tests::running_proof_setup_again_keeps_the_open_dialog ... ok
+test dialogs::proof_setup::tests::save_and_load_keep_a_custom_proof_setup ... ok
+test dialogs::proof_setup::tests::saving_a_browser_proof_setup_gives_the_file_service_the_draft_bytes ... ok
+test dialogs::psd_import::tests::a_cursor_loaded_with_show_import_options_on_asks_for_each_psd_file ... ok
+test dialogs::proof_setup::tests::ok_with_an_unknown_device_keeps_the_dialog_open ... ok
+test dialogs::psd_import::tests::a_dropped_files_ok_places_in_the_document_it_was_dropped_on ... ok
+test dialogs::psd_import::tests::a_file_with_slices_asks_with_import_slices_on_either_conversion ... ok
+test dialogs::psd_import::tests::files_with_fewer_than_two_layers_open_without_asking ... ok
+test dialogs::psd_import::tests::files_from_bytes_placed_with_link_take_the_last_choices ... ok
+test dialogs::psd_import::tests::opening_a_layered_file_asks_for_the_import_options ... ok
+test dialogs::psd_import::tests::normal_psd_place_options_wait_for_the_original_drawing ... ok
+test dialogs::psd_import::tests::placing_a_sliced_file_without_link_brings_its_slices_with_the_art ... ok
+test dialogs::psd_import::tests::placing_with_show_import_options_off_takes_the_last_choices ... ok
+test dialogs::psd_import::tests::placing_without_link_asks_and_places_the_layers_as_a_group ... ok
+test dialogs::psd_import::tests::scripted_places_and_places_that_give_layers_dont_ask ... ok
+test dialogs::psd_import::tests::several_files_placed_without_link_take_the_last_choices ... ok
+test dialogs::raster_effects::tests::rasterize_effect_dialog_previews_and_ok_applies_its_options_as_one_undo_step ... ok
+test dialogs::raster_effects::tests::settings_dialog_params_text_names_the_dialog_key_ui_inspect_lists ... ok
+test dialogs::rearrange_artboards::tests::keeps_spacing_when_reopening_after_rearranging ... ok
+test dialogs::rearrange_artboards::tests::rearrange_fields_reach_the_command ... ok
+test dialogs::rearrange_artboards::tests::rearrange_from_the_canvas_menu_waits_for_a_click_with_the_selected_artboards ... ok
+test dialogs::rearrange_artboards::tests::rearrange_opening_does_not_place_a_deleted_artboards_replacement ... ok
+test dialogs::rearrange_artboards::tests::rearrange_opening_for_all_artboards_leaves_a_new_tab_untouched ... ok
+test dialogs::rearrange_artboards::tests::rearrange_opening_for_selected_artboards_cannot_place_in_a_new_tab ... ok
+test dialogs::rearrange_artboards::tests::rearrange_opening_keeps_the_intended_artboards_after_rows_move ... ok
+test dialogs::rearrange_artboards::tests::revert_retires_rearrange_all_artboards_settings ... ok
+test dialogs::rearrange_artboards::tests::revert_retires_rearrange_canvas_placement ... ok
+test dialogs::rearrange_artboards::tests::revert_retires_rearrange_selected_artboards_settings ... ok
+test dialogs::rearrange_artboards::tests::the_placement_outline_starts_at_the_pointer_and_leaves_locked_artboards_out ... ok
+test dialogs::raster_effects::tests::raster_effects_settings_draw_and_ok_is_one_undo_step ... ok
+test dialogs::recolor::tests::a_cancelled_channel_drag_restores_raw_cmyk_tint_model_and_component_cache ... ok
+test dialogs::recolor::tests::a_channel_cancel_before_the_pump_discards_the_pending_row_edit ... ok
+test dialogs::recolor::tests::a_color_added_on_a_markers_line_moves_with_it ... ok
+test dialogs::recolor::tests::a_group_picked_in_the_list_recolors_the_art ... ok
+test dialogs::recolor::tests::a_moved_row_keeps_its_group_swatch ... ok
+test dialogs::recolor::tests::a_moved_row_of_a_listed_group_keeps_its_swatch_at_save_changes ... ok
+test dialogs::recolor::tests::a_new_color_for_a_row_reads_the_shares_again ... ok
+test dialogs::recolor::tests::a_new_color_from_the_edit_tab_drops_the_rows_tint ... ok
+test dialogs::recolor::fixture::preserve_grays_can_be_clicked_in_a_narrow_localized_dialog ... ok
+test dialogs::recolor::tests::a_new_row_goes_above_the_selection_and_takes_merged_colors ... ok
+test dialogs::recolor::tests::a_picked_color_keeps_the_tint_only_of_the_same_color ... ok
+test dialogs::recolor::tests::a_new_group_from_colors_keeps_their_model_in_a_cmyk_document ... ok
+test dialogs::recolor::tests::a_row_giving_a_color_a_new_color_comes_before_one_removing_it ... ok
+test dialogs::recolor::tests::a_row_listing_a_color_exactly_comes_before_a_hex_match ... ok
+test dialogs::recolor::tests::a_tinted_lab_spot_row_shows_the_cmyk_color_the_art_takes ... ok
+test dialogs::recolor::tests::a_removed_color_joins_no_saved_color_group ... ok
+test dialogs::recolor::tests::an_added_color_is_not_an_empty_row ... ok
+test dialogs::recolor::tests::an_added_color_on_the_brightness_wheel_takes_the_base_colors_saturation ... ok
+test dialogs::recolor::tests::an_added_color_takes_the_base_colors_brightness_and_model ... ok
+test dialogs::recolor::tests::an_edit_right_after_another_group_is_a_step ... ok
+test dialogs::recolor::tests::an_empty_row_gives_a_new_group_no_color ... ok
+test dialogs::recolor::tests::an_empty_row_gives_the_group_no_color ... ok
+test dialogs::recolor::tests::an_empty_row_takes_no_harmony_or_wheel_color ... ok
+test dialogs::recolor::tests::accepted_recolor_preset_applies_normally_as_one_artwork_undo_step ... ok
+test dialogs::recolor::tests::an_excluded_row_keeps_its_group_swatch ... ok
+test dialogs::recolor::tests::an_unchanged_save_changes_leaves_nothing_to_redo ... ok
+test dialogs::recolor::tests::apply_params_give_the_group_added_colors_and_keep_its_other_colors ... ok
+test dialogs::recolor::tests::another_group_or_save_changes_leaves_nothing_to_undo ... ok
+test dialogs::recolor::tests::apply_params_send_global_adjust_only_when_it_changes_colors ... ok
+test dialogs::recolor::tests::cancelled_library_tint_drag_restores_the_exact_spot_row ... ok
+test dialogs::recolor::tests::cancelled_global_adjust_drag_restores_absent_or_partial_adjustment_objects ... ok
+test dialogs::recolor::tests::colors_merged_into_a_new_row_take_its_new_color ... ok
+test dialogs::recolor::tests::double_clicking_a_new_color_picks_it_in_its_own_model ... ok
+test dialogs::recolor::tests::dragging_a_prominent_edge_moves_colors_between_rows ... ok
+test dialogs::recolor::tests::find_dims_the_colors_of_the_rows_not_selected ... ok
+test dialogs::recolor::tests::find_shows_the_selected_rows_art_and_dims_the_rest ... ok
+test dialogs::recolor::tests::harmony_rules_fill_the_rows_from_the_base ... ok
+test dialogs::recolor::tests::linked_handles_move_together ... ok
+test dialogs::recolor::tests::merge_and_separate_rows ... ok
+test dialogs::recolor::tests::merge_takes_a_repeated_row_once ... ok
+test dialogs::recolor::tests::other_library_accepts_browser_contents_and_selects_the_loaded_library ... ok
+test dialogs::recolor::tests::preview_updates_keep_held_channel_cancellation ... ok
+test dialogs::recolor::tests::cancelled_recolor_popup_choices_preserve_custom_rows_and_internal_history ... ok
+test dialogs::recolor::tests::preview_updates_keep_held_global_adjust_cancellation ... ok
+test dialogs::recolor::tests::recolor_cancel_leaves_the_other_drawings_pending_edit ... ok
+test dialogs::recolor::tests::recolor_after_file_revert_does_not_restart_the_discarded_preview ... ok
+test dialogs::recolor::tests::recolor_dialog_keeps_the_default_model_without_an_extra_dropdown ... ok
+test dialogs::recolor::tests::recolor_delete_leaves_the_other_drawings_same_named_group ... ok
+test dialogs::recolor::tests::recolor_ok_keeps_the_draft_on_the_opening_drawing ... ok
+test dialogs::recolor::tests::remove_color_drops_added_rows_and_empties_rows_of_art ... ok
+test dialogs::recolor::tests::recolor_preview_does_not_change_the_other_drawings_art ... ok
+test dialogs::recolor::tests::renaming_a_saved_group_keeps_its_exact_colors ... ok
+test dialogs::recolor::tests::save_all_and_prominent_colors_make_color_groups ... ok
+test dialogs::recolor::tests::save_all_colors_leaves_an_empty_row_out ... ok
+test dialogs::recolor::tests::saving_a_group_keeps_added_and_removed_colors ... ok
+test dialogs::recolor::tests::saving_a_group_keeps_the_colors_it_gave_the_linked_art ... ok
+test dialogs::recolor::tests::saving_a_group_keeps_the_swatches_the_art_does_not_use ... ok
+test dialogs::recolor::tests::saving_a_group_snaps_its_colors_to_the_library ... ok
+test dialogs::recolor::tests::saving_a_group_matches_rows_that_list_hex_colors ... ok
+test dialogs::recolor::tests::saving_a_group_that_reads_the_rows_again_keeps_an_added_color ... ok
+test dialogs::recolor::tests::saving_a_group_the_art_links_to_reads_the_rows_again ... ok
+test dialogs::recolor::tests::saving_a_group_twice_with_linked_art_finds_the_row_of_a_swatchs_new_color ... ok
+test dialogs::recolor::tests::saving_a_group_twice_with_unlinked_art_gives_a_row_its_swatch_again ... ok
+test dialogs::recolor::tests::saving_a_group_with_a_swatch_that_is_not_a_color_is_refused ... ok
+test dialogs::recolor::tests::saving_a_group_with_a_swatch_that_is_not_a_color_is_refused_while_previewing ... ok
+test dialogs::recolor::tests::saving_a_group_with_a_global_adjust_applies_it_once ... ok
+test dialogs::recolor::tests::saving_a_group_with_art_adds_no_color_for_an_excluded_row_past_its_swatches ... ok
+test dialogs::recolor::tests::saving_a_group_with_unlinked_art_keeps_the_saved_group_at_ok ... ok
+test dialogs::recolor::tests::saving_a_group_without_art_keeps_a_saved_color_when_its_row_is_excluded ... ok
+test dialogs::recolor::tests::saving_a_group_without_art_keeps_an_excluded_rows_color ... ok
+test dialogs::recolor::tests::saving_a_group_without_art_with_a_global_adjust_applies_it_once ... ok
+test dialogs::recolor::tests::set_base_moves_the_base_mark ... ok
+test dialogs::recolor::tests::the_base_mark_follows_merge_separate_and_randomize ... ok
+test dialogs::recolor::tests::saving_a_group_without_art_with_added_and_removed_colors_keeps_them_at_ok ... ok
+test dialogs::recolor::tests::the_theme_picker_takes_clicks_and_shift_drags_on_the_canvas ... ok
+test dialogs::recolor::tests::theme_picks_apply_again_after_another_group_is_picked ... ok
+test dialogs::recolor::tests::the_color_groups_list_selects_saves_and_deletes_groups ... ok
+test dialogs::recolor::tests::theme_picks_leave_an_empty_row_out ... ok
+test dialogs::recolor::tests::theme_picks_give_the_rows_the_palette_of_the_art_picked ... ok
+test dialogs::recolor::tests::weights_move_the_rows_colors_and_the_art_previews_them ... ok
+test dialogs::recolor::tests::undo_changes_while_a_channel_is_held_retires_its_cancel_source ... ok
+test dialogs::recolor_preset::tests::an_old_recolor_preset_does_not_open_on_restored_artwork ... ok
+test dialogs::relink::tests::each_link_separately_asks_for_a_file_for_each_link_then_relinks_them_all ... ok
+test dialogs::recolor_preset::tests::recolor_preset_does_not_open_artwork_in_another_drawing ... ok
+test dialogs::relink::tests::embedded_images_get_their_own_rows ... ok
+test dialogs::relink::tests::missing_links_from_this_folder_relinks_the_others_found_there ... ok
+test dialogs::relink::tests::one_file_with_two_contents_is_one_row ... ok
+test dialogs::relink::tests::each_link_separately_lets_the_user_choose_new_paths_after_a_refusal ... ok
+test dialogs::relink::tests::relink_is_refused_after_file_revert_for_a_path_confirmation ... ok
+test dialogs::relink::tests::relink_opening_drawing_is_required_for_a_path_confirmation ... ok
+test dialogs::relink::tests::relink_is_refused_after_file_revert_when_the_file_picker_answers ... ok
+test dialogs::relink::tests::relink_opening_drawing_is_required_when_the_file_picker_answers ... ok
+test dialogs::relink::tests::relink_opens_with_the_replace_choice_and_all_instances_relinks_every_copy ... ok
+test dialogs::rename_artboards::tests::nothing_changes_for_an_empty_or_unchanged_name ... ok
+test dialogs::rename_artboards::tests::rename_cannot_use_a_draft_opened_before_file_revert ... ok
+test dialogs::rename_artboards::tests::rename_follows_the_original_artboards_after_reordering ... ok
+test dialogs::rename_artboards::tests::rename_leaves_the_other_targets_alone_if_an_original_artboard_was_removed ... ok
+test dialogs::rename_artboards::tests::rename_waits_for_the_document_it_opened_in ... ok
+test dialogs::rename_artboards::tests::the_menu_item_renames_the_selected_artboards ... ok
+test dialogs::relink::tests::replace_popup_cancel_preserves_selected_instances_and_enter_relinks_all ... ok
+test dialogs::revolve::tests::a_3d_dialog_in_a_millimeters_document_shows_its_lengths_in_millimeters ... ok
+test dialogs::revolve::tests::a_highlighted_map_art_symbol_applies_only_once_it_is_chosen ... ok
+test dialogs::revolve::tests::advanced_visibility_option_is_saved_resettable_and_leaves_preview_geometry_complete ... ok
+test dialogs::revolve::tests::automatic_smooth_shading_previews_saves_and_respects_cancel_and_one_step_undo ... ok
+test dialogs::revolve::tests::light_list_add_select_edit_delete_and_reset_keep_each_light_independent ... ok
+test dialogs::revolve::tests::light_list_stops_at_ten_and_cancel_restores_the_source ... ok
+test dialogs::revolve::tests::lighting_presets_cancel_restores_an_existing_custom_light_rig ... ok
+test dialogs::revolve::tests::lighting_presets_preview_custom_edits_reset_and_commit_as_one_undo_step ... ok
+test dialogs::revolve::tests::a_3d_row_sets_its_param_previews_and_applies_in_one_step ... ok
+test dialogs::revolve::tests::map_art_maps_a_symbol_onto_a_surface_of_extrude_and_bevel_classic ... ok
+test dialogs::revolve::tests::map_art_maps_no_more_surfaces_than_an_object_takes ... ok
+test dialogs::revolve::tests::map_art_surface_preview_takes_the_themes_plot_size ... ok
+test dialogs::revolve::tests::map_art_surfaces_follow_the_active_document ... ok
+test dialogs::revolve::tests::the_3d_length_rows_show_the_document_unit ... ok
+test dialogs::revolve::tests::reset_all_keeps_map_art_and_its_options ... ok
+test dialogs::revolve::tests::the_bevel_repeat_and_the_revolve_segments_show_no_unit ... ok
+test dialogs::revolve::tests::the_bevel_heading_is_a_section_between_cap_and_bevel_shape ... ok
+test dialogs::revolve::tests::the_bevel_reset_restores_the_bevel_settings_and_keeps_the_others ... ok
+test dialogs::revolve::tests::the_track_cube_is_off_while_a_rotation_is_mixed ... ok
+test dialogs::revolve::tests::the_light_color_and_the_custom_shading_color_are_color_wells ... ok
+test dialogs::revolve_gizmo::tests::a_3d_effect_with_preview_off_leaves_another_interaction_alone ... ok
+test dialogs::revolve::tests::the_track_cube_turns_the_classic_effects_live_in_one_undo_step ... ok
+test dialogs::revolve_gizmo::tests::a_press_without_a_drag_changes_nothing ... ok
+test dialogs::revolve_gizmo::tests::a_refused_3d_effect_is_found_with_preview_off ... ok
+test dialogs::revolve_gizmo::tests::a_refused_3d_effect_says_why_and_turns_ok_off ... ok
+test dialogs::revolve_gizmo::tests::free_orbit_and_light_drag_update_the_canvas_and_escape_restores_only_the_gesture ... ok
+test dialogs::revolve_gizmo::tests::light_handle_preserves_the_back_side_and_escape_cancel_and_undo_restore_changes ... ok
+test dialogs::revolve_gizmo::tests::each_ring_changes_only_its_rotation_field_and_cancel_restores_the_source ... ok
+test dialogs::revolve_gizmo::tests::light_height_is_bounded_and_shading_off_disables_the_light_gizmo ... ok
+test dialogs::revolve_gizmo::tests::light_rings_adjust_only_their_angle_and_snap_without_rotating_the_object ... ok
+test dialogs::revolve_gizmo::tests::preview_off_has_no_gizmo_and_edge_on_rings_remain_finite ... ok
+test dialogs::revolve_gizmo::tests::ring_drag_with_shift_snaps_to_15_degrees ... ok
+test dialogs::saturate::tests::commits_without_a_drawn_frame_as_one_step ... ok
+test dialogs::save_for_web::tests::a_browser_preview_goes_beside_a_root_that_is_not_a_folder ... ok
+test dialogs::save_for_web::tests::a_browser_preview_leaves_a_link_named_like_a_preview_folder ... ok
+skipped: only root can give a folder to another user
+test dialogs::save_for_web::tests::a_browser_preview_leaves_what_another_user_owns ... ok
+test dialogs::save_for_web::tests::a_browser_preview_makes_private_folders ... ok
+test dialogs::save_for_web::tests::a_browser_preview_refuses_a_linked_root ... ok
+test dialogs::save_for_web::tests::a_browser_preview_refuses_a_root_others_can_write_to ... ok
+test dialogs::save_for_web::tests::a_browser_preview_removes_old_folders_made_beside_the_root ... ok
+test dialogs::save_for_web::tests::a_browser_preview_removes_old_previews ... ok
+test dialogs::save_for_web::tests::a_browser_preview_removes_only_preview_folders ... ok
+test dialogs::save_for_web::tests::a_browser_preview_skips_a_folder_an_earlier_process_left ... ok
+test dialogs::save_for_web::tests::a_failed_browser_preview_removes_its_folder ... ok
+test dialogs::save_for_web::tests::a_later_browser_preview_leaves_an_earlier_one_alone ... ok
+test dialogs::save_for_web::tests::a_remembered_artboard_missing_from_another_document_falls_back_to_its_first ... ok
+test dialogs::save_for_web::tests::explicit_artboard_changes_update_the_preview_and_saved_pixels ... ok
+test dialogs::save_for_web::tests::explicit_command_artboards_override_the_ui_active_artboard ... ok
+test dialogs::save_for_web::tests::html_output_with_slices_saves_the_page_and_images ... ok
+test dialogs::save_for_web::tests::opening_uses_the_active_artboard_in_a_multiselection_and_preserves_other_settings ... ok
+test dialogs::save_for_web::tests::opens_on_the_active_artboard_with_the_selection_tool_and_exports_it ... ok
+test dialogs::save_for_web::tests::opens_on_the_artboard_tools_active_artboard_and_exports_it ... ok
+test dialogs::save_for_web::tests::optimize_to_file_size_starts_at_the_size_of_the_art_as_it_is_now ... ok
+test dialogs::revolve_gizmo::tests::selected_light_gizmo_edits_only_that_light_and_escape_restores_the_list ... ok
+test dialogs::save_for_web::tests::optimize_to_file_size_starts_at_the_size_of_the_slices_files ... ok
+test dialogs::save_for_web::tests::params_text_names_the_dialog_key_ui_inspect_lists ... ok
+test dialogs::save_for_web::tests::preview_in_browser_opens_the_page ... ok
+test dialogs::save_for_web::tests::preview_in_browser_stays_in_its_folder_and_is_the_persons_to_open ... ok
+test dialogs::save_for_web::tests::save_for_web_does_not_write_another_drawing_when_the_picker_returns ... ok
+test dialogs::save_for_web::tests::optimize_to_file_size_takes_the_settings_that_fit ... ok
+test dialogs::save_for_web::tests::save_for_web_download_waits_for_the_original_drawing ... ok
+test dialogs::save_for_web::tests::save_for_web_requires_a_fresh_approval_after_file_revert ... ok
+test dialogs::save_for_web::tests::save_keeps_the_remembered_transparency_dither ... ok
+test dialogs::save_for_web::tests::save_remembers_and_writes_and_done_only_remembers ... ok
+test dialogs::save_for_web::tests::saving_says_in_the_status_bar_when_an_image_could_not_be_decoded ... ok
+test dialogs::save_for_web::tests::the_web_downloads_and_has_no_browser_preview ... ok
+test dialogs::save_for_web::tests_table::a_shift_holds_at_most_256_colors ... ok
+test dialogs::save_for_web::tests_table::a_shift_keeps_a_map_over_the_limit_whole ... ok
+test dialogs::save_for_web::tests_table::a_shift_skips_entries_the_engine_drops ... ok
+test dialogs::save_for_web::tests_table::an_edit_skips_selected_colors_the_table_does_not_show ... ok
+test dialogs::save_for_web::tests_table::delete_color_compares_lists_written_another_way ... ok
+test dialogs::save_for_web::tests_table::delete_color_fixes_the_palette_and_always_keeps_a_color ... ok
+test dialogs::save_for_web::tests_table::delete_color_reaches_the_saved_file_and_is_remembered ... ok
+test dialogs::save_for_web::tests_table::done_right_after_the_color_picker_remembers_the_shift ... ok
+test dialogs::save_for_web::tests_table::every_table_edit_changes_the_lists_it_names ... ok
+test dialogs::save_for_web::tests_table::restore_brings_back_a_preview_that_failed ... ok
+test dialogs::save_for_web::tests_table::table_edits_match_a_color_written_another_way ... ok
+test dialogs::save_for_web::tests_table::a_picked_color_becomes_a_shift_and_cancel_shifts_nothing ... ok
+test dialogs::save_library::tests::an_old_save_library_approval_cannot_export_definitions_restored_by_revert ... ok
+test dialogs::save_library::tests::reopening_save_library_uses_the_new_drawings_draft ... ok
+test dialogs::save_options::tests::a_formats_rows_and_routing ... ok
+test dialogs::save_library::tests::save_library_waits_for_the_drawing_that_opened_it ... ok
+test dialogs::save_options::tests::a_refused_save_says_so_in_an_alert ... ok
+test dialogs::save_options::tests::a_native_save_options_draft_cannot_redirect_its_path_to_another_drawing ... ok
+test dialogs::save_options::tests::eps_save_as_shows_use_artboards_off_and_writes_the_art_or_the_artboard ... ok
+test dialogs::save_options::tests::eps_save_transparency_follows_the_color_preview ... ok
+test dialogs::save_options::tests::ai_save_options_send_only_the_options_the_version_reads ... ok
+test dialogs::save_options::tests::legacy_ai_saves_the_artboards_checked_in_its_picker ... ok
+test dialogs::save_options::tests::legacy_ai_announces_its_note_grid_name_and_artboard_count ... ok
+test dialogs::save_options::tests::native_version_is_a_menu_of_the_versions_vectorcraft_writes ... ok
+test dialogs::save_options::tests::native_save_options_do_not_write_a_copy_after_file_revert ... ok
+test dialogs::save_options::tests::picking_eps_menu_items_saves_their_values ... ok
+test dialogs::save_options::tests::save_a_copy_and_template_suggest_their_names ... ok
+test dialogs::save_options::tests::save_as_ai_version_7_writes_a_file_per_artboard ... ok
+test dialogs::save_options::tests::save_as_pdf_asks_with_the_save_pdf_dialog_and_remembers_its_options ... ok
+test dialogs::save_options::tests::save_as_template_replaces_a_save_formats_extension ... ok
+test dialogs::save_options::tests::save_options_have_written_labels ... ok
+test dialogs::save_options::tests::save_as_template_writes_ait_when_it_is_picked ... ok
+test dialogs::save_options::tests::save_options_radios_have_no_empty_caption_over_them ... ok
+test dialogs::save_options::tests::save_options_radios_start_in_the_control_column ... ok
+test dialogs::save_options::tests::web_save_as_names_the_file_and_picks_the_format ... ok
+test dialogs::save_pdf::tests::a_failed_save_says_why_in_the_dialog ... ok
+test dialogs::save_pdf::tests::a_page_of_the_arts_bounds_has_no_artboards_section_and_takes_the_options ... ok
+test dialogs::save_pdf::tests::a_page_of_the_arts_bounds_is_written_in_the_background ... ok
+test dialogs::save_pdf::tests::a_deleted_saved_preset_keeps_what_custom_opened_with ... ok
+test dialogs::save_pdf::tests::a_refused_field_leaves_the_whole_request_unset ... ok
+test dialogs::save_pdf::tests::a_refused_settings_object_keeps_the_passwords ... ok
+test dialogs::save_pdf::tests::a_page_of_the_arts_bounds_shows_the_title_only_when_it_is_the_documents_own ... ok
+test dialogs::save_pdf::tests::a_settings_object_in_the_preset_editor_keeps_the_options_it_leaves_out ... ok
+test dialogs::save_pdf::tests::a_settings_object_keeps_the_options_it_leaves_out ... ok
+test dialogs::save_pdf::tests::a_use_artboards_that_is_not_true_or_false_is_refused ... ok
+test dialogs::save_pdf::tests::a_sections_option_reaches_the_pdf ... ok
+test dialogs::save_pdf::tests::an_image_that_couldnt_be_decoded_is_named_in_the_status ... ok
+test dialogs::save_pdf::tests::bad_custom_options_keep_the_dialog_open ... ok
+test dialogs::save_pdf::tests::choosing_a_pdfx_standard_sets_its_version_and_writes_the_standard ... ok
+test dialogs::save_pdf::tests::confirm_runs_export_pdf_with_the_dialog_options ... ok
+test dialogs::save_pdf::tests::custom_confirm_rules ... ok
+test dialogs::save_pdf::tests::confirming_preserves_passwords_supplied_when_opening_the_dialog ... ok
+test dialogs::save_pdf::tests::custom_starts_from_the_preset_and_cancel_goes_back_unchanged ... ok
+test dialogs::save_pdf::tests::flattener_preset_shows_a_name_given_in_any_case ... ok
+test dialogs::save_pdf::tests::pdf_1_3_takes_a_flattener_preset_in_advanced ... ok
+test dialogs::save_pdf::tests::custom_options_are_written_until_a_preset_is_chosen ... ok
+test dialogs::save_pdf::tests::preset_editor_params_text_names_the_dialog_key_ui_inspect_lists ... ok
+test dialogs::save_pdf::tests::presets_reset_the_settings_and_fields_fall_back_to_defaults ... ok
+test dialogs::save_pdf::tests::save_pdf_and_summary_wait_for_the_drawing_that_opened_them ... ok
+test dialogs::save_pdf::tests::save_pdf_flattens_transparent_document_without_modal_prompt ... ok
+test dialogs::save_pdf::tests::save_pdf_opens_with_the_flattener_options_given_and_refuses_bad_ones ... ok
+test dialogs::save_pdf::tests::save_summary_refuses_a_bad_path_and_a_closed_dialog ... ok
+test dialogs::save_pdf::tests::save_summary_requires_a_path ... ok
+test dialogs::save_pdf::tests::save_summary_compares_against_a_replaced_preset ... ok
+test dialogs::save_pdf::tests::save_summary_sees_a_deleted_flattener_preset ... ok
+test dialogs::save_pdf::tests::save_summary_writes_files_on_disk_within_the_automation_roots ... ok
+test dialogs::save_pdf::tests::save_summary_writes_line_breaks_in_values_as_lf ... ok
+test dialogs::save_pdf::tests::save_summary_writes_the_preset_editors_summary ... ok
+test dialogs::save_pdf::tests::save_summary_writes_the_summary_as_text ... ok
+test dialogs::save_pdf::tests::save_summary_sees_a_removed_profile ... ok
+test dialogs::save_pdf::tests::summary_warnings_include_flattener_resolutions_when_flattening_transparency ... ok
+test dialogs::save_pdf::tests::the_range_bleed_and_subset_fields_are_named ... ok
+test dialogs::save_pdf::tests::the_security_section_takes_passwords_that_presets_drop ... ok
+test dialogs::save_pdf::tests::the_save_summary_button_writes_the_summary ... ok
+test dialogs::saved_names::tests::saved_names_edits_stay_with_their_document ... ok
+test dialogs::saved_names::tests::saved_selection_draft_does_not_edit_a_reverted_drawing ... ok
+test dialogs::saved_names::tests::saved_views_draft_does_not_edit_a_reverted_drawing ... ok
+test dialogs::save_pdf::tests::warnings_reach_the_status_and_errors_keep_the_dialog_open ... ok
+after typing Fleet: the Name: field shows Some(""), the dialog holds __savePreset Some(String("")), Save is disabled
+
+thread 'dialogs::screen_formats::tests::a_new_preset_name_can_be_saved_by_a_direct_click_without_tab' (18959) panicked at crates/ui-egui/src/dialogs/screen_formats.rs:714:9:
+typing a name enables Save before the field loses focus
+test dialogs::screen_formats::tests::a_new_preset_name_can_be_saved_by_a_direct_click_without_tab ... FAILED
+test dialogs::screen_formats::tests::cancelled_format_choices_preserve_the_complete_row_and_preset ... ok
+test dialogs::screen_formats::tests::cancelled_settings_format_and_pdf_preset_choices_keep_all_options ... ok
+test dialogs::screen_formats::tests::the_browser_preset_picker_routes_by_content_without_opening_drawings ... ok
+test dialogs::script_run::tests::automation_answers_yes_by_the_confirm_origin_not_its_text ... ok
+test dialogs::shape_builder_options::tests::a_straight_line_drag_merges_only_the_regions_the_line_crosses ... ok
+test dialogs::shape_builder_options::tests::gap_options_share_the_existing_dialog_and_custom_is_capped ... ok
+test dialogs::shape_builder_options::tests::the_fill_area_tool_opens_the_shape_builder_options ... ok
+test dialogs::shapes::tests::a_negative_line_length_draws_and_keeps_the_same_direction ... ok
+test dialogs::shapes::tests::a_reopened_rectangle_uses_the_replacement_click_and_modifier ... ok
+test dialogs::shapes::tests::arc_tool_options_show_a_preview_and_ok_draws_nothing ... ok
+
+thread 'dialogs::screen_formats::tests::cancelled_scale_suffix_and_preset_name_typing_keep_the_opening_values' (18967) panicked at crates/ui-egui/src/dialogs/screen_formats.rs:661:17:
+assertion `left == right` failed
+  left: String("Original")
+ right: "Changed"
+test dialogs::screen_formats::tests::cancelled_scale_suffix_and_preset_name_typing_keep_the_opening_values ... FAILED
+test dialogs::shapes::tests::clicking_height_in_the_ellipse_dialog_copies_width_into_height ... ok
+test dialogs::shapes::tests::rectangle_click_draws_nothing_after_file_revert ... ok
+test dialogs::shapes::tests::rectangle_click_waits_for_its_opening_document ... ok
+test dialogs::shapes::tests::rounded_rectangle_click_dialog_opens_on_and_sets_the_corner_radius ... ok
+test dialogs::shapes::tests::spiral_click_dialog_starts_along_the_constrain_angle ... ok
+test dialogs::shapes::tests::rounded_rectangle_click_dialog_refuses_a_radius_out_of_range ... ok
+test dialogs::shapes::tests::the_arc_preview_follows_the_fields_and_fits_its_frame ... ok
+test dialogs::shapes::tests::spiral_click_dialog_uses_and_updates_tool_options ... ok
+test dialogs::shapes::tests::the_arc_preview_is_the_arc_shape_arc_draws ... ok
+test dialogs::shapes::tests::the_arc_preview_shows_the_options_ok_sets ... ok
+test dialogs::shapes::tests::the_ellipse_dialog_draws_and_keeps_its_anchor_count ... ok
+test dialogs::shapes::tests::the_size_link_carries_to_the_next_size_dialog ... ok
+test dialogs::shapes::tests::tool_options_can_be_confirmed_after_switching_documents ... ok
+test dialogs::slices::tests::confirming_slice_options_still_works_when_the_same_slices_are_selected_in_a_different_order ... ok
+test dialogs::slices::tests::divide_slices_cuts_by_count_or_size ... ok
+test dialogs::shapes::tests::typing_a_width_with_the_link_on_draws_the_shape_in_proportion ... ok
+test dialogs::slices::tests::divide_slices_refuses_its_draft_after_file_revert ... ok
+test dialogs::slices::tests::replacing_slice_options_keeps_the_new_dialogs_target ... ok
+test dialogs::slices::tests::slice_options_opens_on_the_selection_and_ok_sets_them ... ok
+test dialogs::slices::tests::stale_slice_dialog_divide_leaves_the_new_selection_untouched ... ok
+test dialogs::slices::tests::slice_options_refuses_its_draft_after_file_revert ... ok
+test dialogs::slices::tests::stale_slice_dialog_refuses_a_different_document_with_matching_selected_ids ... ok
+test dialogs::slices::tests::stale_slice_dialog_options_leaves_the_new_selection_untouched ... ok
+test dialogs::smart_punctuation::tests::reopened_smart_punctuation_applies_in_its_new_drawing ... ok
+test dialogs::smart_punctuation::tests::menu_item_opens_the_dialog_and_ok_reports_the_counts ... ok
+test dialogs::smart_punctuation::tests::selected_text_only_does_not_expand_to_the_document_after_clearing_selection ... ok
+test dialogs::smart_punctuation::tests::selected_text_only_refuses_later_art_but_entire_document_still_works ... ok
+test dialogs::smart_punctuation::tests::smart_punctuation_refuses_a_draft_from_before_revert ... ok
+test dialogs::smart_punctuation::tests::smart_punctuation_waits_for_its_original_drawing ... ok
+test dialogs::step_repeat::tests::cut_choices_reach_objects_nested_in_groups ... ok
+test dialogs::step_repeat::tests::cut_path_is_sent_only_when_one_is_chosen ... ok
+test dialogs::smart_punctuation::tests::with_nothing_selected_the_whole_document_is_replaced ... ok
+test dialogs::step_repeat::tests::preview_and_ok_stay_on_the_opening_document ... ok
+test dialogs::svg_filter::tests::an_svg_filter_draft_cannot_apply_after_reverting_its_drawing ... ok
+test dialogs::step_repeat::tests::reopening_rolls_back_the_earlier_preview ... ok
+test dialogs::svg_filter::tests::import_adds_the_picked_files_filters ... ok
+test dialogs::svg_filter::tests::browser_filter_import_keeps_the_picked_file_encoding ... ok
+test dialogs::svg_filter::tests::lists_the_documents_filters_and_ok_applies_the_selected_one ... ok
+test dialogs::svg_filter::tests::new_saves_the_code_and_selects_the_filter ... ok
+test dialogs::svg_filter::tests::opened_for_an_applied_filter_ok_replaces_it ... ok
+test dialogs::svg_filter::tests::reopened_svg_filter_uses_the_replacement_openings_drawing ... ok
+test dialogs::svg_filter::tests::svg_filter_ok_leaves_the_other_drawings_artwork_alone ... ok
+test dialogs::svg_filter::tests::the_submenu_lists_the_documents_filters_below_its_commands ... ok
+test dialogs::svg_filter::tests::the_dialog_draws_its_filters_and_buttons ... ok
+test dialogs::svg_options::tests::a_bad_range_in_svg_options_keeps_the_dialog_and_the_saved_options ... ok
+test dialogs::svg_options::tests::all_artboards_export_one_file_each ... ok
+test dialogs::svg_options::tests::export_as_svg_opens_the_options_and_remembers_them ... ok
+test dialogs::svg_options::tests::include_variable_data_reaches_the_file ... ok
+test dialogs::svg_options::tests::profile_encoding_and_embedded_fonts_reach_the_file ... ok
+test dialogs::svg_options::tests::save_as_svg_asks_for_options_then_save_reuses_them ... ok
+test dialogs::svg_options::tests::legacy_svg_saves_keep_document_units ... ok
+test dialogs::svg_options::tests::save_as_svg_from_a_save_panel_passes_only_the_options ... ok
+test dialogs::svg_options::tests::save_as_svg_leaves_out_a_remembered_artboard_the_document_no_longer_has ... ok
+test dialogs::svg_options::tests::show_code_leaves_out_a_linked_image_file_outside_the_read_roots ... ok
+test dialogs::svg_options::tests::show_code_leaves_out_a_linked_javascript_file_outside_the_read_roots ... ok
+test dialogs::svg_options::tests::show_code_under_export_selection_shows_the_selection ... ok
+test dialogs::svg_options::tests::show_in_browser_from_save_as_keeps_hidden_layers_as_the_save_does ... ok
+test dialogs::svg_options::tests::show_in_browser_from_save_as_leaves_the_document_unsaved ... ok
+test dialogs::svg_options::tests::show_in_browser_is_refused_on_the_web_and_for_automation ... ok
+test dialogs::svg_options::tests::show_in_browser_previews_a_document_without_artboards ... ok
+test dialogs::svg_options::tests::show_in_browser_opens_what_ok_writes_without_confirming ... ok
+test dialogs::svg_options::tests::show_in_browser_refuses_a_range_the_document_lacks ... ok
+test dialogs::svg_options::tests::show_in_browser_removes_its_folder_when_a_write_fails ... ok
+test dialogs::svg_options::tests::show_in_browser_under_export_selection_shows_the_selection ... ok
+test dialogs::svg_options::tests::svg_export_keeps_pixels_when_legacy_options_omit_units ... ok
+test dialogs::svg_options::tests::svg_preview_folders_leave_save_for_web_previews_alone ... ok
+test dialogs::svg_options::tests::svg_options_write_and_remember_units_and_decimals ... ok
+test dialogs::swatch_options::tests::reopening_swatch_options_rolls_back_the_replaced_preview ... ok
+test dialogs::swatch_options::tests::swatch_options_cannot_preview_or_rename_a_restored_swatch ... ok
+test dialogs::swatch_options::tests::swatch_options_refuses_a_matching_name_in_another_drawing ... ok
+test dialogs::swatch_options::tests::swatch_options_shows_and_corrects_both_warnings ... ok
+test dialogs::swatch_options::tests::swatch_options_waits_for_another_preview_in_the_original_drawing ... ok
+test dialogs::symbol_options::document_tests::editing_symbol_options_does_not_rename_another_drawings_symbol ... ok
+test dialogs::symbol_options::document_tests::editing_symbol_options_keeps_the_definition_restored_by_revert ... ok
+test dialogs::svg_options::tests::svg_saves_keep_explicit_units_and_allow_pixel_overrides ... ok
+test dialogs::symbol_options::document_tests::new_symbol_does_not_replace_art_selected_after_opening ... ok
+test dialogs::symbolism_options::tests::density_draft_does_not_change_a_symbol_set_that_reuses_an_undone_id ... ok
+test dialogs::symbol_options::document_tests::keyboard_and_pointer_edits_reach_new_and_existing_symbol_options ... ok
+test dialogs::symbolism_options::tests::density_draft_keeps_the_symbol_set_that_was_selected_at_open ... ok
+test dialogs::symbolism_options::tests::density_draft_waits_for_the_drawing_with_its_selected_symbol_set ... ok
+test dialogs::symbolism_options::tests::ok_sets_the_options_with_a_locked_symbol_set_selected ... ok
+test dialogs::symbolism_options::tests::ok_gives_a_new_density_to_the_selected_symbol_set ... ok
+test dialogs::tate_chu_yoko::tests::tate_chu_yoko_approval_refuses_to_change_restored_text ... ok
+test dialogs::tate_chu_yoko::tests::tate_chu_yoko_settings_dialog_returns_a_refused_command_error ... ok
+test dialogs::tate_chu_yoko::tests::tate_chu_yoko_settings_dialog_sets_the_range_the_type_tool_selects ... ok
+test dialogs::tate_chu_yoko::tests::tate_chu_yoko_settings_dialog_sets_up_down_and_left_right ... ok
+test dialogs::tate_chu_yoko::tests::tate_chu_yoko_approval_keeps_its_opening_text_target ... ok
+test dialogs::tate_chu_yoko::tests::tate_chu_yoko_settings_refuses_confirmation_in_another_drawing ... ok
+test dialogs::tate_chu_yoko::tests::tate_chu_yoko_settings_step_the_opening_number_on_ok ... ok
+test dialogs::tests::arc_click_opens_options_and_ok_draws ... ok
+test dialogs::tests::a_failed_tool_choice_restores_the_brush_key_color_initiator ... ok
+test dialogs::tests::confirm_runs_each_dialogs_command ... ok
+test dialogs::tests::effect_dialog_applies_to_its_appearance_item ... ok
+test dialogs::tests::color_halftones_max_radius_stays_in_pixels_whatever_the_units ... ok
+test dialogs::tests::effect_dialog_refuses_a_color_it_cannot_draw ... ok
+test dialogs::tests::effect_preview_is_kept_as_one_undo_step ... ok
+test dialogs::tests::free_distort_drags_one_corner_and_previews_it ... ok
+test dialogs::tests::free_distort_reset_puts_the_corners_back ... ok
+test dialogs::tests::label_and_value_colons_follow_the_ui_language ... ok
+test dialogs::tests::effect_dialogs_edit_a_color_that_document_color_mode_converted ... ok
+test dialogs::tests::menu_dialog_params_text_lists_every_command_whose_dialog_it_opens ... ok
+test dialogs::tests::menu_dialog_opens_the_dialog_keys_its_params_text_names ... ok
+test dialogs::tests::polar_grid_shared_cancel_reopen_zero_counts_and_failed_creation ... ok
+test dialogs::tests::polar_grid_shared_canvas_click_defaults_units_counts_and_history ... ok
+test dialogs::tests::scribble_dialog_settings_presets_load_parameters ... ok
+test dialogs::tests::scribble_dialog_shows_the_angle_as_stored_and_each_variation ... ok
+test dialogs::tests::shadow_and_glow_dialogs_pick_mode_from_a_blend_mode_menu ... ok
+test dialogs::tests::simplify_more_options_opens_the_dialog_key_its_params_text_names ... ok
+test dialogs::tests::split_into_grid_opens_at_the_selections_size_and_previews ... ok
+test dialogs::tests::the_transform_effect_dialog_has_its_controls_previews_them_and_shows_them_again ... ok
+test dialogs::tests::the_transform_effect_names_scale_and_move_controls_by_their_row ... ok
+test dialogs::tests::tool_options_opens_the_dialog_keys_its_params_text_names ... ok
+test dialogs::tests::transform_each_absolute_measures_each_object_its_own_way ... ok
+test dialogs::tests::transform_each_absolute_measures_the_compound_a_member_stands_for ... ok
+test dialogs::tests::transform_each_absolute_reads_mixed_and_sets_every_object ... ok
+test dialogs::tests::transform_each_absolute_reads_mixed_for_a_side_of_zero ... ok
+test dialogs::tests::transform_each_absolute_shows_the_size_the_objects_share ... ok
+test dialogs::tests::transform_each_control_set_of_relative_keeps_the_sizes_after_it ... ok
+test dialogs::tests::transform_each_control_set_takes_a_size_in_units ... ok
+test dialogs::tests::transform_each_names_scale_and_move_controls_by_their_row ... ok
+test dialogs::tests::transform_each_scale_link_follows_a_mode_switch_and_control_sets ... ok
+test dialogs::tests::transform_each_switches_between_relative_and_absolute_scale ... ok
+test dialogs::tests::transform_each_switching_to_absolute_ignores_the_preview ... ok
+test dialogs::tests::unchanged_effect_dialog_preserves_legacy_blend_modes ... ok
+test dialogs::tests_accessibility::split_into_grid_lays_out_its_fields_above_add_guides ... ok
+test dialogs::tests_accessibility::split_into_grid_names_row_and_column_fields_with_context ... ok
+test dialogs::tests_custom_rows::dialogs_with_custom_rows_take_the_width_of_their_rows ... ok
+test dialogs::tests_dxf::bad_dxf_options_keep_the_dialog_open ... ok
+test dialogs::tests_dxf::dwg_is_listed_but_points_to_dxf ... ok
+test dialogs::tests_dxf::export_as_dxf_shows_dxf_options_then_writes_and_remembers_them ... ok
+test dialogs::tests_dxf::include_placed_images_and_fill_hatches_follow_the_preset_and_a_change_shows_custom ... ok
+test dialogs::tests_dxf::the_cnc_cam_preset_sets_the_fields_and_a_change_shows_custom ... ok
+test dialogs::tests_eps::a_flattener_preset_set_from_outside_drops_the_custom_options ... ok
+test dialogs::tests_eps::bad_custom_flattener_options_keep_the_dialog_open ... ok
+test dialogs::tests_eps::custom_flattener_options_are_exported_and_remembered_until_a_preset_is_chosen ... ok
+test dialogs::tests_eps::custom_flattener_options_start_from_the_preset_and_cancel_goes_back_unchanged ... ok
+test dialogs::tests_eps::eps_options_take_saved_flattener_presets_and_refuse_bad_ones ... ok
+test dialogs::tests_eps::export_as_eps_shows_eps_options_then_writes_and_remembers_them ... ok
+test dialogs::tests_eps::opening_an_eps_that_reads_partly_says_why ... ok
+test dialogs::tests_export::a_bad_range_keeps_export_as_open ... ok
+test dialogs::tests::raster_filter_dialogs_preview_and_apply ... ok
+test dialogs::tests_export::a_highlighted_raster_option_applies_only_once_it_is_chosen ... ok
+test dialogs::tests_export::a_format_continues_in_its_options_dialog ... ok
+test dialogs::tests_export::art_a_plot_leaves_out_keeps_hpgl_export_as_open_before_the_save_dialog ... ok
+test dialogs::tests_export::export_as_opened_without_a_drawing_does_not_take_a_later_drawing ... ok
+test dialogs::tests_export::export_as_cannot_use_a_destination_selected_after_native_revert ... ok
+test dialogs::tests_export::export_as_png_picks_the_file_then_shows_png_options ... ok
+test dialogs::tests_export::export_as_png_exports_the_active_artboard ... ok
+test dialogs::tests_export::export_as_refuses_an_approval_from_before_native_revert ... ok
+test dialogs::tests_export::export_as_waits_for_the_drawing_that_opened_it ... ok
+test dialogs::tests_export::export_as_with_a_range_then_png_options_writes_one_file_per_artboard ... ok
+test dialogs::tests_export::export_dialogs_name_their_hints_rows_and_errors_in_the_accessibility_tree ... ok
+test dialogs::tests_export::nothing_to_export_keeps_export_as_open_before_the_save_dialog ... ok
+test dialogs::tests_export::old_ids_and_agents_export_directly_with_a_path ... ok
+test dialogs::tests_export::png_options_name_the_pixel_size_in_the_accessibility_tree ... ok
+test dialogs::tests_export::png_options_wait_for_the_drawing_that_opened_them ... ok
+test dialogs::tests_export_selection::export_as_with_export_selection_writes_the_selection ... ok
+test dialogs::tests_export_selection::export_selection_after_the_question_before_losing_writes_the_selection ... ok
+test dialogs::tests_export::export_as_writes_only_the_chosen_artboard_in_every_format ... ok
+test dialogs::tests_export_selection::export_selection_continues_in_each_formats_options ... ok
+test dialogs::tests_export_selection::export_selection_to_svg_keeps_the_remembered_use_artboards ... ok
+test dialogs::tests_export_selection::export_selection_to_text_writes_the_selected_type ... ok
+test dialogs::tests_export_selection::nothing_selected_stops_before_the_save_panel ... ok
+test dialogs::tests_export_selection::export_selection_without_a_dialog_and_to_plug_ins_writes_the_selection ... ok
+test dialogs::tests_export_selection::rich_black_reaches_files_from_the_export_dialogs ... ok
+test dialogs::tests_hpgl::a_canceled_save_panel_keeps_hpgl_options_open ... ok
+test dialogs::tests_hpgl::an_off_thread_save_panel_remembers_hpgl_options_when_it_answers ... ok
+test dialogs::tests_hpgl::bad_hpgl_options_keep_the_dialog_open ... ok
+test dialogs::tests_hpgl::export_selection_to_hpgl_uses_the_selection_and_is_not_remembered ... ok
+test dialogs::tests_hpgl::export_as_hpgl_shows_hpgl_options_then_writes_and_remembers_them ... ok
+test dialogs::tests_hpgl::hpgl_options_write_nothing_after_another_document_became_active ... ok
+test dialogs::tests_hpgl::pen_table_starts_from_the_art_s_pens_and_comes_back ... ok
+test dialogs::tests_hpgl::pen_table_starts_from_the_pens_of_what_the_export_plots ... ok
+test dialogs::tests_hpgl::pen_table_with_refused_options_keeps_one_pen_per_color ... ok
+test dialogs::tests_hpgl::pen_rows_apply_each_press_once ... ok
+test dialogs::tests_import_pdf::a_password_protected_pdf_asks_for_its_password ... ok
+test dialogs::tests_import_pdf::a_pdf_opened_without_the_dialog_takes_the_pdf_text_preference ... ok
+test dialogs::tests_import_pdf::all_pages_and_a_crop_box ... ok
+test dialogs::tests_import_pdf::an_empty_password_asks_for_the_password_of_an_encrypted_pdf ... ok
+test dialogs::tests_import_pdf::an_empty_password_keeps_a_place_linked ... ok
+test dialogs::tests_import_pdf::a_page_the_field_refuses_on_tab_places_the_page_it_restores ... ok
+test dialogs::tests_import_pdf::an_empty_password_still_asks_for_the_password ... ok
+test dialogs::tests_import_pdf::confirming_a_desktop_pdf_import_queues_the_read_and_closes_the_dialog ... ok
+test dialogs::tests_import_pdf::file_place_without_the_dialog_takes_the_pdf_text_preference ... ok
+test dialogs::tests_import_pdf::import_pdf_pages_as_links_opens_each_page_linked ... ok
+test dialogs::tests_import_pdf::opening_a_multi_page_pdf_asks_for_the_pages ... ok
+test dialogs::tests_import_pdf::opening_a_saved_ai_with_several_artboards_restores_it_without_asking ... ok
+test dialogs::tests_import_pdf::opening_a_pdf_with_editing_data_keeps_its_trim_boxes_unless_a_box_is_picked ... ok
+test dialogs::tests_import_pdf::opening_an_ai_with_unreadable_editing_data_opens_every_page_without_asking ... ok
+test dialogs::tests_import_pdf::pdf_bytes_without_a_pdf_name_take_the_pdf_text_preference ... ok
+test dialogs::tests_import_pdf::opening_an_ai_with_editing_data_reads_it_without_asking ... ok
+test dialogs::tests_import_pdf::pdf_page_footer_ok_opens_the_chosen_range ... ok
+test dialogs::tests_import_pdf::picking_all_or_a_range_sets_the_links_default ... ok
+test dialogs::tests_import_pdf::placing_a_pdf_page_asks_for_the_page_and_crop_box ... ok
+test dialogs::tests_import_pdf::placing_a_saved_ai_still_asks_for_the_page ... ok
+test dialogs::tests_import_pdf::single_page_pdfs_open_directly ... ok
+test dialogs::tests_import_pdf::the_import_dialog_stays_where_there_is_something_to_ask ... ok
+test dialogs::tests_import_pdf::pdf_page_footer_ok_places_the_chosen_page_unless_dismissed ... ok
+test dialogs::tests_import_pdf::the_text_choice_opens_text_as_outlines_and_is_kept ... ok
+test dialogs::tests_import_pdf::the_text_choice_applies_to_embedded_places_only ... ok
+test dialogs::tests_messages::a_message_told_while_a_dialog_is_open_shows_after_it_once_per_text ... ok
+test dialogs::tests_messages::a_question_closes_before_its_command_runs_and_cancel_runs_nothing ... ok
+test dialogs::tests_metafile::export_as_lists_emf_and_wmf_and_writes_them ... ok
+test dialogs::tests_modal::path_sliders_answer_ui_dialog_cancel_and_refuse_bad_fields ... ok
+test dialogs::tests_modal::path_sliders_answer_a_set_with_an_action_in_one_request ... ok
+test dialogs::tests_modal::path_sliders_close_on_a_drawing_switch ... ok
+test dialogs::tests_modal::path_sliders_list_below_a_hosted_dialog_that_top_names ... ok
+test dialogs::tests_modal::path_sliders_close_when_file_revert_restores_the_artwork ... ok
+test dialogs::tests_modal::path_sliders_refuse_a_set_when_another_edit_owns_the_interaction ... ok
+test dialogs::tests_modal::path_sliders_show_in_ui_inspect_and_ui_dialog_confirm_keeps_the_level ... ok
+test dialogs::tests_modal::simplify_slider_and_dialog_simplify_only_the_direct_selected_part_of_a_path ... ok
+test dialogs::tests_modal::simplify_opens_a_slider_whose_drag_previews_fewer_or_more_points ... ok
+test dialogs::tests_modal::simplify_slider_auto_simplify_and_a_click_outside_keep_the_result ... ok
+test dialogs::tests_modal::simplify_slider_escape_puts_the_paths_back ... ok
+test dialogs::tests_modal::simplify_slider_stays_where_it_opened_while_the_preview_changes_the_bounds ... ok
+test dialogs::tests_modal::simplify_slider_opens_at_the_auto_simplify_level_of_the_selection ... ok
+test dialogs::tests_modal::the_simplify_dialog_names_its_anchor_point_counts ... ok
+test dialogs::tests_package::a_canceled_save_before_packaging_writes_no_package ... ok
+test dialogs::tests_package::a_background_package_behind_another_dialog_names_every_font_in_the_status ... ok
+test dialogs::tests_package::a_dirty_documents_save_is_written_before_its_package ... ok
+test dialogs::tests_package::a_long_list_of_fonts_left_out_is_cut_short_in_the_status ... ok
+test dialogs::tests_package::a_package_made_at_once_waits_for_one_in_the_background ... ok
+test dialogs::tests_package::a_failed_save_before_packaging_writes_no_package ... ok
+test dialogs::tests_package::a_package_started_after_its_save_keeps_the_automation_roots ... ok
+test dialogs::tests_package::a_package_status_is_stored_in_english ... ok
+test dialogs::tests_package::a_refused_file_is_named_once ... ok
+test dialogs::tests_package::an_unsaved_document_is_offered_save_as_first ... ok
+test dialogs::tests_package::edits_after_ok_do_not_reach_the_package ... ok
+test dialogs::tests_package::an_english_package_status_is_translated_after_a_language_switch ... ok
+test dialogs::tests_package::held_package_approval_does_not_write_output_after_revert ... ok
+test dialogs::tests_package::fonts_left_out_of_the_package_are_named ... ok
+test dialogs::tests_package::package_is_written_in_the_background_as_it_is_at_once ... ok
+test dialogs::tests_package::package_opening_drawing_is_required_before_saving_or_packaging ... ok
+test dialogs::tests_package::package_save_first_does_not_save_a_different_drawing ... ok
+test dialogs::tests_package::package_without_a_location_says_so ... ok
+test dialogs::tests_package::package_writes_the_folder_then_offers_to_show_it ... ok
+test dialogs::tests_package::the_web_downloads_a_zip ... ok
+test dialogs::tests_perspective::a_late_perspective_import_leaves_the_reopened_managers_selection_alone ... ok
+test dialogs::tests_perspective::define_grid_applies_only_to_the_document_where_it_opened ... ok
+test dialogs::tests_perspective::a_highlighted_define_grid_choice_applies_only_once_it_is_chosen ... ok
+test dialogs::tests_perspective::define_grid_loads_and_saves_presets ... ok
+test dialogs::tests_perspective::define_grid_opens_on_the_grid_and_applies_its_fields ... ok
+test dialogs::tests_perspective::digit_keys_switch_planes_and_the_widget_follows_the_window ... ok
+test dialogs::tests_perspective::define_grid_requires_a_fresh_opening_after_native_revert ... ok
+test dialogs::tests_perspective::perspective_grid_options_hold_automatic_plane_positioning ... ok
+test dialogs::tests_perspective::perspective_grid_view_toggles_flip_their_labels_and_checks ... ok
+test dialogs::tests_perspective::perspective_preset_menus_list_the_views_of_each_type ... ok
+test dialogs::tests_perspective::enter_is_ok_in_define_grid_and_save_grid_as_preset ... ok
+test dialogs::tests_perspective::the_presets_manager_creates_edits_and_deletes_presets ... ok
+test dialogs::tests_perspective::the_presets_manager_imports_browser_contents_and_desktop_paths ... ok
+test dialogs::tests_plugin_export::a_declining_exporter_writes_nothing ... ok
+test dialogs::tests_plugin_export::an_exporter_is_told_its_file_whatever_the_options_are ... ok
+test dialogs::tests_perspective::the_presets_manager_exports_to_a_file_named_after_the_preset ... ok
+test dialogs::tests_plugin_export::an_exporter_with_parameters_asks_for_them_once_the_file_is_picked ... ok
+test dialogs::tests_plugin_export::an_exporter_writes_nothing_once_its_drawing_is_reverted_or_closed ... ok
+test dialogs::tests_plugin_export::an_exporter_writes_the_drawing_its_dialog_opened_on ... ok
+test dialogs::tests_plugin_fields::a_slider_widget_makes_a_whole_number_range_row_of_an_int_parameter ... ok
+test dialogs::tests_plugin_export::export_as_lists_exporters_and_writes_their_file_whole ... ok
+test dialogs::tests_plugin_fields::labels_units_sections_text_and_lists_come_from_the_manifest ... ok
+test dialogs::tests_plugin_fields::plugin_dialogs_show_the_plugins_text_in_the_ui_language ... ok
+test dialogs::tests_plugin_fields::an_open_plugin_dialog_follows_a_change_of_language ... ok
+test dialogs::tests_plugin_fields::the_help_button_opens_the_parameter_s_page ... ok
+test dialogs::tests_plugin_fields::typed_plugin_values_show_rows_and_reach_the_preview_and_the_run ... ok
+test dialogs::tests_plugin_generate::edit_generated_art_is_for_one_object_of_the_document_it_opened_in ... ok
+test dialogs::tests_plugin_fields::visible_when_shows_a_parameter_only_while_its_condition_holds ... ok
+test dialogs::tests_plugin_generate::generator_dialog_validates_supplied_parameters_and_runs_an_empty_object ... ok
+test dialogs::tests_plugin_generate::editing_generated_art_resolves_saved_parameters_after_an_update ... ok
+test dialogs::tests_plugin_import::a_dropped_file_a_placing_importer_reads_is_placed_on_the_canvas ... ok
+test dialogs::tests_plugin_import::a_dropped_file_only_an_importer_reads_opens ... ok
+test dialogs::tests_plugin_import::a_named_placing_importer_skips_built_in_import_options ... ok
+test dialogs::tests_plugin_generate::object_plug_ins_draws_and_edits_generated_art ... ok
+test dialogs::tests_plugin_import::export_as_lists_exporters_and_not_importers ... ok
+test dialogs::tests_plugin_import::file_open_refuses_an_importer_s_file_past_the_limit_before_reading_it ... ok
+test dialogs::tests_plugin_import::importer_filters_leave_out_what_file_open_opens_as_something_else ... ok
+test dialogs::tests_plugin_import::only_file_open_s_dialog_lists_an_importer_s_files ... ok
+test dialogs::tests_plugin_import::a_pick_places_with_the_importer_and_params_given ... ok
+test dialogs::tests_plugin_import::open_with_lists_importers_and_opens_a_file_with_one ... ok
+test dialogs::tests_plugin_import::open_with_asks_for_an_importer_s_parameters_and_passes_them_on ... ok
+test dialogs::tests_plugin_import::the_place_dialog_does_not_read_a_file_a_named_importer_places ... ok
+test dialogs::tests_plugin_import::the_place_dialog_places_paths_with_the_importer_and_params_given ... ok
+test dialogs::tests_print::a_landscape_job_goes_upright_to_a_queue_that_does_not_turn_it ... ok
+test dialogs::tests_print::a_kept_paper_the_new_printer_lists_at_a_built_in_size_becomes_that_size ... ok
+test dialogs::tests_print::a_paper_keyword_another_printer_lists_at_another_size_becomes_a_custom_size ... ok
+test dialogs::tests_print::a_ppd_lists_its_paper_dimensions_by_name ... ok
+test dialogs::tests_print::a_paper_stays_chosen_while_the_new_printer_looks_up_its_sizes ... ok
+test dialogs::tests_print::a_preset_size_the_printer_does_not_list_stays_a_choice ... ok
+test dialogs::tests_print::a_preset_saved_as_a_printer_paper_is_chosen_keeps_its_size ... ok
+test dialogs::tests_print::a_print_preset_keeps_the_scale_link ... ok
+test dialogs::tests_print::a_printer_paper_prints_at_its_size_and_a_preset_replaces_it ... ok
+test dialogs::tests_print::a_scale_set_through_the_dialog_keeps_the_percentage_it_changes ... ok
+test dialogs::tests_print::a_spot_inks_icon_converts_it_to_process_and_back ... ok
+test dialogs::tests_print::choosing_a_printer_again_starts_a_new_paper_lookup ... ok
+test dialogs::tests_print::an_empty_discovery_keeps_the_default_printer ... ok
+test dialogs::tests_print::confirming_after_switching_printers_keeps_the_selected_paper_size ... ok
+test dialogs::tests_print::copies_per_sheet_prints_a_grid_of_each_artboard ... ok
+test dialogs::tests_print::distinct_windows_sizes_matching_one_built_in_size_are_selectable ... ok
+test dialogs::tests_print::done_and_pdf_file_work_while_printers_are_found ... ok
+test dialogs::tests_print::dragging_the_preview_moves_the_placement_on_the_paper ... ok
+test dialogs::tests_print::done_keeps_the_settings_without_printing_and_bad_settings_keep_the_dialog ... ok
+test dialogs::tests_print::long_windows_paper_labels_keep_dimensions_and_collision_numbers ... ok
+test dialogs::tests_print::pending_paper_sizes_arrive_on_a_later_frame ... ok
+test dialogs::tests_print::every_number_and_length_field_is_named ... ok
+test dialogs::tests_print::preset_editor_keeps_its_own_sizes_without_asking_the_default_printer ... ok
+test dialogs::tests_print::print_past_max_pages_neither_prints_nor_saves ... ok
+test dialogs::tests_print::print_preset_changes_survive_a_paused_preview ... ok
+test dialogs::tests_print::print_does_not_send_or_update_the_other_drawing ... ok
+test dialogs::tests_print::print_sends_every_page_to_the_chosen_printer_and_keeps_the_settings ... ok
+test dialogs::tests_print::printer_discovery_runs_off_the_ui_thread ... ok
+test dialogs::tests_print::setup_opens_the_settings_of_the_printer_chosen ... ok
+test dialogs::tests_print::switching_printers_keeps_an_unlisted_paper_as_a_custom_size ... ok
+test dialogs::tests_print::the_media_sizes_follow_the_printer_chosen ... ok
+test dialogs::tests_print::the_control_channel_fills_and_confirms_the_dialog ... ok
+test dialogs::tests_print::the_summary_names_its_pages_options_and_warnings ... ok
+test dialogs::tests_print::the_scale_link_keeps_scale_width_and_height_equal ... ok
+test dialogs::tests_print::windows_paper_sizes_are_read_in_hundredths_of_an_inch ... ok
+test dialogs::tests_print::windows_paper_sizes_that_share_a_name_are_all_listed ... ok
+test dialogs::tests_print::without_a_print_service_print_saves_a_pdf ... ok
+test dialogs::tests_print_advanced::advanced_options_label_and_save_with_the_document ... ok
+test dialogs::tests_print_presets::file_print_with_params_prints_a_preset_by_name ... ok
+test dialogs::tests_print::windows_forms_stay_selected_when_queue_enumeration_order_changes ... ok
+test dialogs::tests_print_presets::presets_files_import_and_export ... ok
+test dialogs::tests_print_presets::the_manager_adds_edits_and_deletes_presets_through_the_editor ... ok
+test dialogs::tests_print_presets::the_print_dialog_saves_and_loads_presets ... ok
+test dialogs::tests_psd::a_flat_psd_is_flattened_and_layers_keep_transparency ... ok
+test dialogs::tests_psd::psd_starts_in_cmyk_for_a_cmyk_document ... ok
+test dialogs::tests_raster_formats::a_cmyk_document_exports_cmyk_by_default ... ok
+test dialogs::tests_print_presets::print_presets_difference_caption_uses_the_visible_default_name ... ok
+test dialogs::tests_raster_formats::palette_options_name_the_transparency_dither_controls ... ok
+test dialogs::tests_raster_formats::palette_options_send_the_transparency_dither ... ok
+test dialogs::tests_raster_formats::save_for_office_and_export_selection_say_when_an_image_could_not_be_decoded ... ok
+test dialogs::tests_raster_formats::save_for_office_documents_picks_the_resolution ... ok
+test dialogs::tests_raster_formats::text_export_options_write_the_stories ... ok
+test dialogs::tests_raster_formats::raster_option_rows_reach_the_export_params ... ok
+test dialogs::tests_raster_formats::webp_is_lossless_by_default ... ok
+test dialogs::tests_raster_supplied_options::raster_options_preserve_supplied_values_through_the_png_command ... ok
+test dialogs::tests_rectangular_grid::rectangular_grid_cancel_discards_edits_and_reopens_from_saved_values ... ok
+test dialogs::tests_rectangular_grid::a_grid_dialog_sends_its_skews_switch_and_fill ... ok
+test dialogs::tests_rectangular_grid::rectangular_grid_canvas_click_opens_the_dialog_with_saved_counts_and_point_defaults ... ok
+test dialogs::tests_rectangular_grid::rectangular_grid_creates_exact_dividers_as_one_undo_redo_step ... ok
+test dialogs::tests_rectangular_grid::rectangular_grid_failed_creation_does_not_save_counts ... ok
+test dialogs::tests_rectangular_grid::rectangular_grid_perspective_click_projects_each_anchor_and_is_one_undo_step ... ok
+test dialogs::tests_rectangular_grid::rectangular_grid_tool_options_with_a_refused_width_stay_open ... ok
+test dialogs::tests_screen_assets::export_selection_as_one_asset ... ok
+test dialogs::tests_rectangular_grid::rectangular_grid_reference_locator_reanchors_to_the_click ... ok
+test dialogs::tests_screen_assets::the_assets_tab_exports_the_checked_assets_into_the_folder ... ok
+test dialogs::tests_screen_assets::export_selection_collects_the_selection_and_opens_the_assets_tab ... ok
+test dialogs::tests_screen_assets::the_assets_tab_leaves_3d_assets_out ... ok
+test dialogs::tests_screens::a_preset_export_reopens_on_its_rows ... ok
+test dialogs::tests_screens::a_preset_with_empty_folders_exports_into_the_folder ... ok
+test dialogs::tests_screens::a_mobile_button_or_preset_sets_the_rows ... ok
+test dialogs::tests_screens::a_queued_download_still_uses_ordinary_edits_in_the_same_loaded_drawing ... ok
+test dialogs::tests_screens::a_queued_download_requires_fresh_confirmation_after_file_revert ... ok
+test dialogs::tests_screens::a_refused_export_keeps_the_dialog_open_with_background_export_on ... ok
+test dialogs::tests_screens::a_queued_export_requires_fresh_confirmation_after_switching_documents ... ok
+test dialogs::tests_screens::an_applied_preset_keeps_its_item_folders ... ok
+test dialogs::tests_screens::an_artboard_name_cannot_reach_the_contents_loaded_by_file_revert ... ok
+test dialogs::tests_screens::an_artboard_name_stays_with_its_document ... ok
+test dialogs::tests_screens::an_export_into_a_folder_keeps_every_note_for_the_hover ... ok
+test dialogs::tests_screens::an_export_into_a_presets_folder_writes_in_the_background ... ok
+test dialogs::tests_screens::an_export_made_at_once_waits_for_one_in_the_background ... ok
+test dialogs::tests_screens::an_export_without_a_folder_replies_with_its_files ... ok
+test dialogs::tests_screens::an_exported_preset_file_is_named_after_the_preset ... ok
+test dialogs::tests_screens::cancel_stops_the_export_before_its_next_file ... ok
+test dialogs::tests_screens::an_artboards_picture_keeps_its_proportions ... ok
+test dialogs::tests_screens::checked_artboards_read_as_a_range ... ok
+test dialogs::tests_screens::edits_after_ok_do_not_reach_the_files ... ok
+test dialogs::tests_screens::export_preset_and_import_preset_go_through_files ... ok
+test dialogs::tests_screens::clear_selection_leaves_nothing_to_export ... ok
+test dialogs::tests_screens::include_artboard_fill_reaches_the_files_and_is_remembered ... ok
+test dialogs::tests_screens::exports_into_the_folder_and_shows_it ... ok
+test dialogs::tests_screens::opens_with_the_rows_selected_in_the_artboards_panel_else_on_the_saved_choice ... ok
+test dialogs::tests_screens::preset_files_ask_off_the_ui_thread ... ok
+test dialogs::tests_screens::opens_with_the_artboards_the_artboard_tool_selected_and_exports_only_them ... ok
+test dialogs::tests_screens::saved_keys_no_longer_read_are_left_out_of_the_dialog_s_export ... ok
+test dialogs::tests_screens::saving_an_applied_preset_keeps_its_bleed_and_fill ... ok
+test dialogs::tests_screens::saving_an_applied_preset_keeps_the_keys_the_dialog_does_not_show ... ok
+test dialogs::tests_screens::setting_the_export_preset_field_applies_the_preset ... ok
+test dialogs::tests_screens::space_on_a_checked_artboard_flips_only_its_own_check ... ok
+test dialogs::tests_screens::renaming_an_artboard_in_export_for_screens_renames_it ... ok
+test dialogs::tests_screens::sub_folders_and_single_file_pdfs ... ok
+test dialogs::tests_screens::the_asset_export_panel_writes_in_the_background_as_at_once ... ok
+test dialogs::tests_screens::the_dialogs_own_rows_and_settings_get_no_unused_option_notes ... ok
+test dialogs::tests_screens::the_artboards_sit_in_a_framed_view_as_tall_as_the_pane_and_the_checked_ones_are_selected ... ok
+test dialogs::tests_screens::the_files_are_written_in_the_background_as_at_once ... ok
+test dialogs::tests_screens::the_format_rows_fit_the_right_column_at_the_default_and_least_window_sizes ... ok
+test dialogs::tests_screens::the_first_artboard_is_clickable_on_open_in_a_short_web_viewport ... ok
+test dialogs::tests_screens::the_status_bar_says_when_an_image_could_not_be_decoded ... ok
+test dialogs::tests_screens::the_web_downloads_one_zip_or_the_file ... ok
+test dialogs::tests_screens::tiff_dropdown_exports_scaled_artboards_with_options_and_reopens ... ok
+test dialogs::tests_screens::tiff_saved_alias_gear_opens_and_edits_settings_in_asset_export ... ok
+test dialogs::tests_shortcut_import::a_set_dropped_with_no_document_open_opens_the_review ... ok
+test dialogs::tests_screens::tiff_saved_alias_gear_opens_and_edits_settings_in_screens ... ok
+test dialogs::tests_shortcut_import::an_imported_function_key_goes_to_its_target ... ok
+test dialogs::tests_shortcut_import::an_imported_shortcut_reaches_a_filter_plugin_picked_as_its_target ... ok
+test dialogs::tests_shortcut_import::kys_files_open_the_review ... ok
+test dialogs::tests_shortcut_import::long_names_stay_within_what_plan_reads ... ok
+test dialogs::tests_shortcut_import::remembered_choices_answer_the_next_import ... ok
+test dialogs::tests_tiff_bmp_tga::bmp_options_keep_their_choices_writable ... ok
+test dialogs::tests_tiff_bmp_tga::targa_keeps_transparency_above_24_bits ... ok
+test dialogs::tests_warp::warp_dialog_remembers_last_confirmed_sliders ... ok
+test dialogs::tests_warp::warp_options_edit_keeps_each_targets_map_version ... ok
+test dialogs::tests_warp::warp_options_existing_style_edit_keeps_stack_target_visibility_and_history ... ok
+test dialogs::tests_shortcut_import::keyboard_shortcuts_import_reads_both_kinds_of_set ... ok
+test dialogs::tests_warp::warp_options_style_orientation_clicks_preview_and_cancel_preserve_redo ... ok
+test dialogs::text_export::tests::selection_only_text_export_stays_on_the_opening_artwork ... ok
+test dialogs::text_import::tests::a_dropped_text_files_ok_places_in_the_document_it_was_dropped_on ... ok
+test dialogs::text_import::tests::a_remembered_character_set_comes_back_and_places_the_file ... ok
+test dialogs::text_import::tests::normal_text_place_options_wait_for_the_original_drawing ... ok
+test dialogs::text_import::tests::placing_a_text_file_asks_for_the_import_options_then_places_area_type ... ok
+after the Replace click the dialog holds Object {"characterSet": String("unicode"), "platform": String("windows"), "removeLineReturns": Bool(false), "removeParagraphReturns": Bool(false), "replaceSpaces": Bool(false), "spaces": Number(3)}; the box stands at [[372.6 403.0] - [390.6 433.0]] in the dialog [[198.0 25.0] - [602.0 475.0]]
+
+thread 'dialogs::text_import::tests::refused_text_import_does_not_change_the_next_files_options' (22104) panicked at crates/ui-egui/src/dialogs/text_import.rs:313:9:
+assertion `left == right` failed: actual toggle: the Replace box stands at [[372.6 403.0] - [390.6 433.0]] in the dialog [[198.0 25.0] - [602.0 475.0]]
+  left: Bool(false)
+ right: true
+test dialogs::text_import::tests::refused_text_import_does_not_change_the_next_files_options ... FAILED
+test dialogs::three_d::drawing_tests::three_d_ownership_cancel_leaves_the_other_drawings_preview_running ... ok
+test dialogs::three_d::drawing_tests::three_d_ownership_ok_refuses_the_other_drawing_and_can_retry ... ok
+test dialogs::three_d::drawing_tests::three_d_ownership_ok_refuses_the_reloaded_drawing ... ok
+test dialogs::three_d::drawing_tests::three_d_ownership_preview_off_preserves_another_drawings_interaction ... ok
+test dialogs::three_d::drawing_tests::three_d_ownership_preview_resumes_only_in_the_opening_drawing ... ok
+test dialogs::three_d::drawing_tests::three_d_ownership_replacement_keeps_its_own_preview ... ok
+test dialogs::three_d::unchanged_tests::refused_three_d_preview_confirmation_retries_the_same_draft ... ok
+test dialogs::tests_warp::warp_options_mixed_styles_change_only_after_explicit_style_choice ... ok
+test dialogs::three_d::unchanged_tests::unchanged_three_d_dialog_approval_keeps_the_exact_document_and_history ... ok
+test dialogs::three_d::unchanged_tests::unchanged_three_d_dialog_preview_cancel_and_ok_record_no_action_steps ... ok
+test dialogs::three_d_classic::tests::a_flat_view_box_edit_moves_scales_and_turns_the_map_within_its_clamps ... ok
+test dialogs::three_d_classic::tests::map_offsets_keep_the_points_a_document_unit_converts_to ... ok
+test dialogs::three_d::unchanged_tests::three_d_dialog_changed_options_commit_once_or_cancel ... ok
+test dialogs::tile_edge_color::tests::a_color_with_an_alpha_part_is_refused ... ok
+test dialogs::tile_edge_color::tests::presets_or_custom_colours_set_the_preference ... ok
+test dialogs::tools::tests::graph_size_does_not_draw_after_file_revert ... ok
+test dialogs::tools::tests::graph_size_does_not_draw_in_a_different_document ... ok
+test dialogs::three_d_materials::tests::held_graphics_drag_is_refused_after_the_opening_drawing_reverts ... ok
+test dialogs::tools::tests::graph_size_without_a_document_keeps_the_source_status ... ok
+test dialogs::tracing_presets::tests::a_file_with_a_fault_changes_nothing ... ok
+test dialogs::tracing_presets::tests::an_opened_file_is_read_no_further_than_the_limit ... ok
+test dialogs::tracing_presets::tests::delayed_import_keeps_the_reopened_tracing_preset_managers_selection ... ok
+test dialogs::tracing_presets::tests::delete_selects_the_next_saved_preset_then_default ... ok
+test dialogs::tracing_presets::tests::a_taken_or_protected_name_keeps_the_editor_open ... ok
+test dialogs::tracing_presets::tests::import_asks_before_replacing_saved_presets ... ok
+test dialogs::tracing_presets::tests::new_and_edit_save_through_the_editor_and_cancel_saves_nothing ... ok
+test dialogs::tracing_presets::tests::the_selected_preset_shows_beside_the_list_under_a_strong_name ... ok
+test dialogs::tracing_presets::tests::the_editor_shows_document_library_s_library_and_colors ... ok
+test dialogs::track_cube::tests::a_face_drag_turns_the_front_toward_the_pointer_and_shift_keeps_one_axis ... ok
+test dialogs::track_cube::tests::an_x_edge_turns_x_only_and_other_edges_keep_their_axis ... ok
+test dialogs::track_cube::tests::angles_read_back_as_they_were_set ... ok
+test dialogs::track_cube::tests::angles_stay_in_the_fields_range_to_a_hundredth ... ok
+test dialogs::track_cube::tests::grips_follow_what_is_under_the_pointer ... ok
+test dialogs::track_cube::tests::the_cube_rotates_as_the_effects_do ... ok
+test dialogs::track_cube::tests::the_ring_turns_z_only ... ok
+test dialogs::transform::tests::a_transform_dialog_sends_its_commands_params ... ok
+test dialogs::track_cube::precision_tests::screen_plane_keys_preserve_the_untouched_rotation_axes_through_preview_and_ok ... ok
+test dialogs::transform::tests::cancelling_transform_leaves_a_second_drawings_interaction_alone ... ok
+test dialogs::transform::tests::move_keeps_transform_patterns_in_the_preference ... ok
+test dialogs::transform::tests::move_opens_on_the_last_move_and_checkboxes ... ok
+test dialogs::transform::tests::move_takes_a_distance_and_an_angle ... ok
+test dialogs::transform::tests::move_takes_a_distance_and_an_angle_set_before_a_frame ... ok
+test dialogs::transform::tests::ok_with_a_preview_is_one_undo_step_and_cancel_restores ... ok
+test dialogs::transform::tests::scale_options_start_from_and_update_the_preferences ... ok
+test dialogs::transform::tests::transform_ok_waits_for_its_original_drawing ... ok
+test dialogs::transform::tests::transform_preview_pauses_before_editing_a_second_drawing ... ok
+test dialogs::transform_each::tests::a_link_that_opens_on_keeps_the_proportions_it_opens_on ... ok
+test dialogs::transform::tests::transform_refuses_its_draft_after_file_revert ... ok
+test dialogs::transform_each::tests::a_refused_copy_keeps_showing_finish_the_active_edit ... ok
+test dialogs::transform_each::tests::a_refused_copy_keeps_showing_switch_back ... ok
+test dialogs::transform_each::tests::cancel_keeps_the_other_documents_gesture_active ... ok
+test dialogs::transform_each::tests::a_refused_copy_keeps_showing_that_the_document_closed ... ok
+test dialogs::transform_each::tests::copy_refuses_its_draft_after_file_revert ... ok
+test dialogs::transform_each::tests::copy_stays_on_the_opening_document ... ok
+test dialogs::transform_each::tests::it_reopens_on_the_values_confirmed_last ... ok
+test dialogs::transform_each::tests::ok_transforms_each_and_keeps_the_scale_options ... ok
+test dialogs::transform_each::tests::preview_and_ok_stay_on_the_opening_document ... ok
+test dialogs::transform_each::tests::switching_back_preserves_a_gesture_that_started_after_the_preview ... ok
+test dialogs::transform_each::tests::the_copy_button_transforms_a_copy_of_each_object ... ok
+test dialogs::transform_each::tests::transform_each_refuses_its_draft_after_file_revert ... ok
+test dialogs::variables::tests::a_data_set_draft_does_not_overwrite_values_restored_by_revert ... ok
+test dialogs::variables::tests::a_data_set_edit_stays_with_the_drawing_that_opened_it ... ok
+test dialogs::variables::tests::a_new_dataset_carries_the_dialogs_values_and_omits_the_empty_ones ... ok
+test dialogs::variables::tests::defining_a_variable_from_the_dialog_works ... ok
+test dialogs::variables::tests::an_untouched_edit_keeps_an_empty_text_value ... ok
+test dialogs::variables::tests::editing_a_dataset_opens_with_the_rows_own_values ... ok
+test dialogs::variables::tests::edit_data_sets_name_field_renames_the_row_it_edits ... ok
+test dialogs::variables::tests::new_data_set_keeps_its_values_when_the_name_is_taken ... ok
+test dialogs::variables::tests::rename_dialogs_start_on_the_preselected_row ... ok
+test dialogs::variables::tests::real_data_set_edits_keep_the_opening_row_and_preserve_cancel ... ok
+test dialogs::variables::tests::the_typed_variable_name_renames_the_opening_variable ... ok
+test dialogs::variables::tests::variable_options_shows_the_name_and_kind_and_changes_either ... ok
+test dialogs::variables::tests::variable_options_fills_the_field_left_unset_after_the_variable_changes ... ok
+test dialogs::warichu::tests::warichu_approval_keeps_its_opening_text_target ... ok
+test dialogs::warichu::tests::warichu_approval_refuses_to_change_restored_text ... ok
+test dialogs::warichu::tests::warichu_settings_dialog_leaves_an_unedited_value_outside_its_range ... ok
+test dialogs::warichu::tests::warichu_settings_dialog_sets_lines_gap_scale_and_alignment ... ok
+test dialogs::warichu::tests::warichu_settings_dialog_sets_the_range_the_type_tool_selects ... ok
+test dialogs::warichu::tests::warichu_settings_refuses_confirmation_in_another_drawing ... ok
+test dialogs::warichu::tests::warichu_settings_step_the_opening_number_on_ok ... ok
+test dialogs::width_point::tests::a_compound_member_edits_both_halves_of_its_owners_point ... ok
+test dialogs::width_point::tests::a_side_width_set_by_control_applies_even_when_it_is_the_value_shown ... ok
+test dialogs::width_point::tests::a_side_width_sets_that_side_of_every_selected_point ... ok
+test dialogs::width_point::tests::a_total_width_above_the_side_limit_does_not_block_ok ... ok
+test dialogs::width_point::tests::adjoining_points_follow_every_changed_point_once ... ok
+test dialogs::width_point::tests::delete_removes_both_halves_of_a_discontinuous_point ... ok
+test dialogs::width_point::tests::delete_removes_every_selected_point ... ok
+test dialogs::width_point::tests::delete_removes_the_point ... ok
+test dialogs::width_point::tests::double_click_opens_it_and_ok_sets_the_widths ... ok
+test dialogs::width_point::tests::either_half_of_a_discontinuous_point_shows_both_sets_of_side_widths ... ok
+test dialogs::width_point::tests::existing_width_point_draft_cannot_edit_a_reverted_path ... ok
+test dialogs::width_point::tests::new_width_point_cancel_and_discard_keep_redo ... ok
+test dialogs::width_point::tests::new_width_point_checkbox_adjusts_adjoining_in_one_step ... ok
+test dialogs::width_point::tests::new_width_point_command_opens_pending_point ... ok
+test dialogs::width_point::tests::new_width_point_double_click_creates_with_history ... ok
+test dialogs::width_point::tests::new_width_point_invalid_command_keeps_document ... ok
+test dialogs::width_point::tests::new_width_point_profile_and_compound_target ... ok
+test dialogs::width_point::tests::ok_and_delete_act_only_in_the_document_the_dialog_opened_in ... ok
+test dialogs::width_point::tests::ok_on_several_points_is_one_undo_step ... ok
+test dialogs::width_point::tests::ok_sets_both_halves_of_a_discontinuous_point_in_one_step ... ok
+test dialogs::width_point::tests::one_point_refuses_a_change_since_the_dialog_opened ... ok
+test dialogs::width_point::tests::pairs_match_the_engine ... ok
+test dialogs::width_point::tests::points_in_a_chain_pair_as_the_engine_pairs_them ... ok
+test dialogs::width_point::tests::prospective_width_point_draft_cannot_edit_a_reverted_path ... ok
+test dialogs::width_point::tests::several_points_adjust_the_point_after_a_pair_from_its_place ... ok
+test dialogs::width_point::tests::several_points_at_nearly_one_place_edit_them_all ... ok
+test dialogs::width_point::tests::several_points_in_a_chain_pair_as_the_engine_pairs_them ... ok
+test dialogs::width_point::tests::several_points_refuse_a_change_in_which_points_pair ... ok
+test dialogs::width_point::tests::several_points_refuse_any_change_since_the_dialog_opened ... ok
+test dialogs::width_point::tests::several_points_refuse_bad_indices ... ok
+test dialogs::width_point::tests::several_points_show_blank_fields_where_they_differ ... ok
+test dialogs::width_point::tests::several_points_with_a_discontinuous_one_edit_each_set ... ok
+test dialogs::width_point::tests::single_width_only_keeps_the_chosen_half_as_one_point ... ok
+test tests::script_dialogs::a_prompt_text_past_the_limit_keeps_the_dialog_open ... ok
+test tests::script_dialogs::alert_waits_and_stop_rolls_back_first_dialog ... ok
+test tests::script_dialogs::close_question_ends_with_a_run_stopped_another_way ... ok
+test tests::script_dialogs::close_while_notification_waits_abandons_or_resumes ... ok
+test tests::script_dialogs::confirm_enter_uses_no_as_default ... ok
+test tests::script_dialogs::dialog_wait_survives_another_modal ... ok
+test tests::script_dialogs::notification_message_with_control_characters_and_a_multiline_title ... ok
+test tests::script_dialogs::only_the_person_turns_off_the_external_script_warning ... ok
+test tests::script_dialogs::prompt_ok_and_cancel_return_values ... ok
+test tests::script_dialogs::the_app_and_a_run_with_nobody_to_ask_give_the_same_results ... ok
+test tests::script_dialogs::the_dialog_opens_in_the_frame_the_run_waits ... ok
+test dialogs::variation::tests::cancelled_variation_controls_do_not_reach_the_eraser_or_blob_brush_options ... ok
+
+failures:
+
+failures:
+    dialogs::bullets_numbering::tests::a_highlighted_alignment_applies_only_once_it_is_chosen
+    dialogs::new_document::tests::canceled_new_document_preview_preserves_preset
+    dialogs::new_document::tests::new_document_choice_enter_commits_before_create
+    dialogs::screen_formats::tests::a_new_preset_name_can_be_saved_by_a_direct_click_without_tab
+    dialogs::screen_formats::tests::cancelled_scale_suffix_and_preset_name_typing_keep_the_opening_values
+    dialogs::text_import::tests::refused_text_import_does_not_change_the_next_files_options
+
+test result: FAILED. 1575 passed; 6 failed; 0 ignored; 0 measured; 3886 filtered out; finished in 237.14s
+
+[1m[91merror[0m: test failed, to rerun pass `-p vectorcraft-ui-egui --lib`
+[1m[91merror[0m: 1 target failed:
+    `-p vectorcraft-ui-egui --lib`

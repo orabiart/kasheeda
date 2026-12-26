@@ -1,0 +1,309 @@
+[1m[33mwarning[0m[1m: missing `[lints]` to inherit `[workspace.lints]`[0m
+  [1m[94m--> [0mapps/kasheeda-bench/Cargo.toml
+   [1m[94m= [0m[1mnote[0m: `cargo::missing_lints_inheritance` is set to `warn` by default
+[1m[96mhelp[0m: to inherit `workspace.lints, add:
+   [1m[94m|[0m
+[1m[94m16[0m [92m~ [0mserde_json.workspace = true
+[1m[94m17[0m [92m+ [lints][0m
+[1m[94m18[0m [92m+ workspace = true[0m
+   [1m[94m|[0m
+[1m[96mhelp[0m: to clarify your intent to not inherit, add:
+   [1m[94m|[0m
+[1m[94m16[0m [92m~ [0mserde_json.workspace = true
+[1m[94m17[0m [92m+ [lints][0m
+   [1m[94m|[0m
+[1m[33mwarning[0m: `kasheeda-bench` (manifest) generated 1 warning
+[1m[33mwarning[0m[1m: unused import: `crate::rails::RailDensity`[0m
+ [1m[94m--> [0mvendor/craft-libs/crates/ui-panels/src/docking/targets.rs:9:5
+  [1m[94m|[0m
+[1m[94m9[0m [1m[94m|[0m use crate::rails::RailDensity;
+  [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `craft-ui-panels` (lib) generated 1 warning (run `cargo fix --lib -p craft-ui-panels` to apply 1 suggestion)
+[1m[33mwarning[0m[1m: unused import: `StrokeTrail`[0m
+ [1m[94m--> [0mvendor/craft-libs/crates/ui-canvas/src/canvas_controls/brush/trials.rs:4:27
+  [1m[94m|[0m
+[1m[94m4[0m [1m[94m|[0m use super::{CoverageMask, StrokeTrail};
+  [1m[94m|[0m                           [1m[33m^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused imports: `on_canvas_view` and `story_view`[0m
+ [1m[94m--> [0mvendor/craft-libs/crates/ui-canvas/src/canvas_controls/brush/trials.rs:5:44
+  [1m[94m|[0m
+[1m[94m5[0m [1m[94m|[0m use crate::canvas::testing::canvas_story::{on_canvas_view, story_view};
+  [1m[94m|[0m                                            [1m[33m^^^^^^^^^^^^^^[0m  [1m[33m^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: unused import: `crate::contract::Show as _`[0m
+ [1m[94m--> [0mvendor/craft-libs/crates/ui-canvas/src/canvas_controls/brush/trials.rs:6:5
+  [1m[94m|[0m
+[1m[94m6[0m [1m[94m|[0m use crate::contract::Show as _;
+  [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: unused import: `Frames`[0m
+ [1m[94m--> [0mvendor/craft-libs/crates/ui-canvas/src/canvas_controls/brush/trials.rs:8:22
+  [1m[94m|[0m
+[1m[94m8[0m [1m[94m|[0m use crate::testing::{Frames, trial};
+  [1m[94m|[0m                      [1m[33m^^^^^^[0m
+
+[1m[33mwarning[0m[1m: unused imports: `Shape` and `Ui`[0m
+  [1m[94m--> [0mvendor/craft-libs/crates/ui-canvas/src/canvas_controls/brush/trials.rs:10:12
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m use egui::{Shape, Ui};
+   [1m[94m|[0m            [1m[33m^^^^^[0m  [1m[33m^^[0m
+
+[1m[33mwarning[0m[1m: function `stamped` is never used[0m
+  [1m[94m--> [0mvendor/craft-libs/crates/ui-canvas/src/canvas_controls/brush/trials.rs:12:4
+   [1m[94m|[0m
+[1m[94m12[0m [1m[94m|[0m fn stamped(serials: &mut Serials) -> CoverageMask {
+   [1m[94m|[0m    [1m[33m^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `craft-ui-canvas` (lib) generated 6 warnings (run `cargo fix --lib -p craft-ui-canvas` to apply 5 suggestions)
+[1m[33mwarning[0m: craft-proof@0.1.0: CRAFT_I18N_DIR is unset: craft-proof embeds no Language data (English spelling falls back to system Hunspell or the built-in Moby word list; no hyphenation)
+[1m[33mwarning[0m[1m: unused variable: `stroke`[0m
+   [1m[94m--> [0mcrates/brush/src/arabic_pen.rs:171:96
+    [1m[94m|[0m
+[1m[94m171[0m [1m[94m|[0m [1m[94m...[0mp: &BezPath, weight: f64, stroke: &StrokeLayer) -> Vec<TaggedContour> {
+    [1m[94m|[0m                              [1m[33m^^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_stroke`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `ss`[0m
+  [1m[94m--> [0mcrates/brush/src/outline.rs:63:19
+   [1m[94m|[0m
+[1m[94m63[0m [1m[94m|[0m         let (pts, ss) = span(&c.poly, &s, a, b);
+   [1m[94m|[0m                   [1m[33m^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_ss`[0m
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+   [1m[94m--> [0mcrates/brush/src/qalam.rs:100:13
+    [1m[94m|[0m
+[1m[94m100[0m [1m[94m|[0m     let mut flush = |tok: &mut String, nums: &mut Vec<f64>| {
+    [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^[0m
+    [1m[94m|[0m         [1m[94m|[0m
+    [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+   [1m[94m--> [0mcrates/brush/src/qalam.rs:108:13
+    [1m[94m|[0m
+[1m[94m108[0m [1m[94m|[0m     let mut emit = |cmd: char, nums: &mut Vec<f64>, path: &mut BezPath, open: &mut bool| {
+    [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^[0m
+    [1m[94m|[0m         [1m[94m|[0m
+    [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m: `vectorcraft-brush` (lib) generated 4 warnings (run `cargo fix --lib -p vectorcraft-brush` to apply 4 suggestions)
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+  [1m[94m--> [0mcrates/engine/src/cmd/draw2/arabicpen.rs:35:13
+   [1m[94m|[0m
+[1m[94m35[0m [1m[94m|[0m     let mut angle = |key: &str, into: &mut f64| -> Result<()> {
+   [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^[0m
+   [1m[94m|[0m         [1m[94m|[0m
+   [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+  [1m[94m--> [0mcrates/engine/src/cmd/draw2/arabicpen.rs:47:13
+   [1m[94m|[0m
+[1m[94m47[0m [1m[94m|[0m     let mut within = |key: &str, lo: f64, hi: f64, into: &mut f64| -> Result<()> {
+   [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^^[0m
+   [1m[94m|[0m         [1m[94m|[0m
+   [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+   [1m[94m--> [0mcrates/engine/src/cmd/draw2/arabicpen.rs:153:23
+    [1m[94m|[0m
+[1m[94m153[0m [1m[94m|[0m         && let Ok(mut st) = s.doc_mut()
+    [1m[94m|[0m                   [1m[94m----[0m[1m[33m^^[0m
+    [1m[94m|[0m                   [1m[94m|[0m
+    [1m[94m|[0m                   [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m: `vectorcraft-engine` (lib) generated 3 warnings (run `cargo fix --lib -p vectorcraft-engine` to apply 3 suggestions)
+[1m[33mwarning[0m[1m: unused doc comment[0m
+  [1m[94m--> [0mcrates/ui-egui/src/kasheeda_rail.rs:54:1
+   [1m[94m|[0m
+[1m[94m54[0m [1m[94m|[0m [1m[33m/[0m /// The rect the Tools rail was last drawn in.
+[1m[94m55[0m [1m[94m|[0m [1m[33m|[0m ///
+[1m[94m56[0m [1m[94m|[0m [1m[33m|[0m /// The comp's rail has no grip bar, so the rail moves by a press on its own empty space: the press
+[1m[94m57[0m [1m[94m|[0m [1m[33m|[0m /// goes to a button where there is one, and to the rail otherwise. The rect is kept here so a drag
+[1m[94m58[0m [1m[94m|[0m [1m[33m|[0m /// can be tested by pressing on it, and so the line that says where it will dock is drawn at the
+[1m[94m59[0m [1m[94m|[0m [1m[33m|[0m /// edge the pointer is on.
+   [1m[94m|[0m [1m[33m|_[0m[1m[94m--------------------------[0m[1m[33m^[0m
+   [1m[94m|[0m   [1m[94m|[0m
+   [1m[94m|[0m   [1m[94mrustdoc does not generate documentation for macro invocations[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused doc comment[0m
+  [1m[94m--> [0mcrates/ui-egui/src/kasheeda_rail.rs:64:1
+   [1m[94m|[0m
+[1m[94m64[0m [1m[94m|[0m /// Where a press on the rail's empty space grabbed it, while the pointer holds it.
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mrustdoc does not generate documentation for macro invocations[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+[1m[33mwarning[0m[1m: unused import: `craft::behavior::Mixed`[0m
+  [1m[94m--> [0mcrates/ui-egui/src/prefs_dialog/model.rs:10:5
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m use craft::behavior::Mixed;
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused import: `craft::ui::display::Text`[0m
+  [1m[94m--> [0mcrates/ui-egui/src/prefs_dialog/model.rs:14:5
+   [1m[94m|[0m
+[1m[94m14[0m [1m[94m|[0m use craft::ui::display::Text;
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: unused import: `craft::ui::text::TextField`[0m
+  [1m[94m--> [0mcrates/ui-egui/src/prefs_dialog/model.rs:16:5
+   [1m[94m|[0m
+[1m[94m16[0m [1m[94m|[0m use craft::ui::text::TextField;
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated type alias `egui::WidgetType`: Renamed to `egui::Role` (a re-export of `accesskit::Role`). Note that some variants were renamed too, e.g. `WidgetType::TextEdit` is now `Role::TextInput`.[0m
+  [1m[94m--> [0mcrates/ui-egui/src/kasheeda_rail.rs:27:61
+   [1m[94m|[0m
+[1m[94m27[0m [1m[94m|[0m     response.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label));
+   [1m[94m|[0m                                                             [1m[33m^^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(deprecated)]` on by default
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+   [1m[94m--> [0mcrates/ui-egui/src/canvas/home.rs:126:55
+    [1m[94m|[0m
+[1m[94m126[0m [1m[94m|[0m                 let hit = ui.interact(rect, egui::Id::new(("learn-card", skill.id)), egui::Sense::click());
+    [1m[94m|[0m                                                       [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+   [1m[94m--> [0mcrates/ui-egui/src/kasheeda_floating.rs:157:18
+    [1m[94m|[0m
+[1m[94m157[0m [1m[94m|[0m     let id = Id::new("kasheeda-properties-card");
+    [1m[94m|[0m                  [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+   [1m[94m--> [0mcrates/ui-egui/src/kasheeda_floating.rs:336:18
+    [1m[94m|[0m
+[1m[94m336[0m [1m[94m|[0m     let id = Id::new(("kasheeda-card", which == Card::Layers));
+    [1m[94m|[0m                  [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+   [1m[94m--> [0mcrates/ui-egui/src/kasheeda_floating.rs:440:80
+    [1m[94m|[0m
+[1m[94m440[0m [1m[94m|[0m     let painter = ui.ctx().layer_painter(egui::LayerId::new(Order::Middle, Id::new("kasheeda-notch"))).with_clip_rect(rect.expand(N[1m[94m...[0m
+    [1m[94m|[0m                                                                                [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+  [1m[94m--> [0mcrates/ui-egui/src/kasheeda_kashida.rs:84:22
+   [1m[94m|[0m
+[1m[94m84[0m [1m[94m|[0m         let id = Id::new(("kasheeda-kashida", placed.id, after));
+   [1m[94m|[0m                      [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead[0m
+   [1m[94m--> [0mcrates/ui-egui/src/kasheeda_rail.rs:144:77
+    [1m[94m|[0m
+[1m[94m144[0m [1m[94m|[0m     ctx.layer_painter(egui::LayerId::new(egui::Order::Foreground, egui::Id::new("kasheeda-rail-drop")))
+    [1m[94m|[0m                                                                             [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+  [1m[94m--> [0mcrates/ui-egui/src/credits.rs:78:13
+   [1m[94m|[0m
+[1m[94m78[0m [1m[94m|[0m     let mut info = AboutInfo::new(crate::os_window::name(), tl!("Open-source vector illustration in pure Rust."), crate::os_window::[1m[94m...[0m
+   [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^[0m
+   [1m[94m|[0m         [1m[94m|[0m
+   [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: function `set_alternate` is never used[0m
+   [1m[94m--> [0mcrates/ui-egui/src/panels/arabic_word.rs:209:15
+    [1m[94m|[0m
+[1m[94m209[0m [1m[94m|[0m pub(crate) fn set_alternate(app: &mut VectorcraftApp, ctx: &egui::Context, at: usize, form: &str) {
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: function `set_alternates` is never used[0m
+   [1m[94m--> [0mcrates/ui-egui/src/panels/arabic_word.rs:257:15
+    [1m[94m|[0m
+[1m[94m257[0m [1m[94m|[0m pub(crate) fn set_alternates(ctx: &egui::Context, list: &[(usize, char)]) {
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m: `vectorcraft-ui-egui` (lib) generated 15 warnings (run `cargo fix --lib -p vectorcraft-ui-egui` to apply 4 suggestions)
+[1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 0.42s
+[1m[92m     Running[0m tests/panel_readout_copy.rs (target/debug/build/vectorcraft-ui-egui/72232460ccf60eb6/out/panel_readout_copy-72232460ccf60eb6)
+
+running 9 tests
+
+thread 'empty_link_info_values_do_not_offer_copy' (34108) panicked at crates/ui-egui/tests/panel_readout_copy.rs:405:5:
+the actual Color Space row is present
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test empty_link_info_values_do_not_offer_copy ... FAILED
+
+thread 'panel_readout_document_value_copies_once_with_feedback_and_cancels_pending_art' (34111) panicked at crates/ui-egui/tests/panel_readout_copy.rs:307:5:
+assertion `left == right` failed: one actual nonmodal confirmation is painted
+  left: 0
+ right: 1
+test panel_readout_document_value_copies_once_with_feedback_and_cancels_pending_art ... FAILED
+
+thread 'info_readout_copy_requires_the_press_and_release_inside_its_bounds' (34109) panicked at crates/ui-egui/tests/panel_readout_copy.rs:601:5:
+assertion `left == right` failed: the actual readout advertises its copy action
+  left: Some("نسخ")
+ right: Some("Copy")
+test info_readout_copy_requires_the_press_and_release_inside_its_bounds ... FAILED
+
+thread 'link_info_stays_visible_while_a_long_image_list_scrolls' (34110) panicked at crates/ui-egui/tests/panel_readout_copy.rs:457:13:
+assertion `left == right` failed: none: the selected image has one visible Name copy target
+  left: 0
+ right: 1
+test link_info_stays_visible_while_a_long_image_list_scrolls ... FAILED
+
+thread 'panel_readout_existing_label_keyboard_and_art_copy_remain_independent' (34121) panicked at crates/ui-egui/tests/panel_readout_copy.rs:253:9:
+assertion `left == right` failed: the existing label selection owns Copy and Cut
+  left: [" "]
+ right: ["234 pt"]
+test panel_readout_existing_label_keyboard_and_art_copy_remain_independent ... FAILED
+
+thread 'panel_readout_info_names_and_truncated_link_metadata_copy_full_displayed_text' (34129) panicked at crates/ui-egui/tests/panel_readout_copy.rs:228:5:
+assertion `left == right` failed: one actual nonmodal confirmation is painted
+  left: 0
+ right: 1
+test panel_readout_info_names_and_truncated_link_metadata_copy_full_displayed_text ... FAILED
+test panel_readout_long_location_fits_and_copies_by_pointer_accessibility_and_keyboard ... ok
+
+thread 'panel_readout_primary_gestures_and_accessible_copy_follow_framework_policy' (34178) panicked at crates/ui-egui/tests/panel_readout_copy.rs:561:5:
+assertion `left == right` failed
+  left: 0
+ right: 1
+test panel_readout_primary_gestures_and_accessible_copy_follow_framework_policy ... FAILED
+
+thread 'review_4714788866_readout_copy_requires_an_inside_primary_press' (34185) panicked at crates/ui-egui/tests/panel_readout_copy.rs:601:5:
+assertion `left == right` failed: the actual readout advertises its copy action
+  left: Some("نسخ")
+ right: Some("Copy")
+test review_4714788866_readout_copy_requires_an_inside_primary_press ... FAILED
+
+failures:
+
+failures:
+    empty_link_info_values_do_not_offer_copy
+    info_readout_copy_requires_the_press_and_release_inside_its_bounds
+    link_info_stays_visible_while_a_long_image_list_scrolls
+    panel_readout_document_value_copies_once_with_feedback_and_cancels_pending_art
+    panel_readout_existing_label_keyboard_and_art_copy_remain_independent
+    panel_readout_info_names_and_truncated_link_metadata_copy_full_displayed_text
+    panel_readout_primary_gestures_and_accessible_copy_follow_framework_policy
+    review_4714788866_readout_copy_requires_an_inside_primary_press
+
+test result: FAILED. 1 passed; 8 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.66s
+
+[1m[91merror[0m: test failed, to rerun pass `-p vectorcraft-ui-egui --test panel_readout_copy`
+[1m[91merror[0m: 1 target failed:
+    `-p vectorcraft-ui-egui --test panel_readout_copy`

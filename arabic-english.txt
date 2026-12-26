@@ -1,0 +1,21 @@
+the Arabic window still paints 15 runs with Latin letters:
+  panel canvas: 8 runs
+  english[canvas]: "التصيير 1.0 ms"
+  english[canvas]: "الواجهة 19.4 ms"
+  english[canvas]: "– fps"
+  english[canvas]: "انقر الكائن لتحديده  |  Shift+انقر لتحديد عدة كائنات  |  Alt+اسحب الكائن لاستنساخه"
+  english[canvas]: "Untitled-1 @ 67.05 % (RGB/معاينة)"
+  english[canvas]: "Layer 1"
+  english[canvas]: "الواجهة 15.3 ms"
+  english[canvas]: "20 fps"
+  panel arabicWord: 1 runs
+  english[arabicWord]: "الواجهة 25.0 ms"
+  panel properties: 2 runs
+  english[properties]: "الواجهة 17.4 ms"
+  english[properties]: "1 pt"
+  panel layers: 2 runs
+  english[layers]: "الواجهة 20.1 ms"
+  english[layers]: "16 fps"
+  panel libraries: 2 runs
+  english[libraries]: "الواجهة 16.9 ms"
+  english[libraries]: "17 fps"

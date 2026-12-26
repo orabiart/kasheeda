@@ -1,0 +1,200 @@
+[1m[92m   Compiling[0m craft-jpeg v0.1.0 (/home/runner/work/kasheeda/kasheeda/vendor/craft-libs/crates/jpeg)
+[1m[92m   Compiling[0m craft-color-ui v0.1.0 (/home/runner/work/kasheeda/kasheeda/vendor/craft-libs/crates/color-ui)
+[1m[92m   Compiling[0m craft-image-codecs v0.1.0 (/home/runner/work/kasheeda/kasheeda/vendor/craft-libs/crates/image-codecs)
+[1m[92m   Compiling[0m vectorcraft-color v0.1.3 (/home/runner/work/kasheeda/kasheeda/crates/color)
+[1m[92m   Compiling[0m craft-stream-codecs v0.1.0 (/home/runner/work/kasheeda/kasheeda/vendor/craft-libs/crates/stream-codecs)
+[1m[92m   Compiling[0m vectorcraft-pathops v0.1.3 (/home/runner/work/kasheeda/kasheeda/crates/pathops)
+[1m[92m   Compiling[0m vectorcraft-doc v0.1.3 (/home/runner/work/kasheeda/kasheeda/crates/doc)
+[1m[92m   Compiling[0m vectorcraft-brush v0.1.3 (/home/runner/work/kasheeda/kasheeda/crates/brush)
+[1m[33mwarning[0m[1m: unused variable: `stroke`[0m
+   [1m[94m--> [0mcrates/brush/src/arabic_pen.rs:171:96
+    [1m[94m|[0m
+[1m[94m171[0m [1m[94m|[0m [1m[94m...[0mp: &BezPath, weight: f64, stroke: &StrokeLayer) -> Vec<TaggedContour> {
+    [1m[94m|[0m                              [1m[33m^^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_stroke`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `ss`[0m
+  [1m[94m--> [0mcrates/brush/src/outline.rs:63:19
+   [1m[94m|[0m
+[1m[94m63[0m [1m[94m|[0m         let (pts, ss) = span(&c.poly, &s, a, b);
+   [1m[94m|[0m                   [1m[33m^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_ss`[0m
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+   [1m[94m--> [0mcrates/brush/src/qalam.rs:100:13
+    [1m[94m|[0m
+[1m[94m100[0m [1m[94m|[0m     let mut flush = |tok: &mut String, nums: &mut Vec<f64>| {
+    [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^[0m
+    [1m[94m|[0m         [1m[94m|[0m
+    [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+   [1m[94m--> [0mcrates/brush/src/qalam.rs:108:13
+    [1m[94m|[0m
+[1m[94m108[0m [1m[94m|[0m     let mut emit = |cmd: char, nums: &mut Vec<f64>, path: &mut BezPath, open: &mut bool| {
+    [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^[0m
+    [1m[94m|[0m         [1m[94m|[0m
+    [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m: `vectorcraft-brush` (lib test) generated 4 warnings (run `cargo fix --lib -p vectorcraft-brush --tests` to apply 4 suggestions)
+[1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 1m 07s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/vectorcraft-brush/bea29e14842e988c/out/vectorcraft_brush-bea29e14842e988c)
+
+running 152 tests
+test arabic_pen::tests::a_turn_sets_the_angle_where_the_hand_turned_the_pen ... ok
+test arabic_pen::tests::angle_runs_from_start_to_end ... ok
+test arabic_pen::tests::draws_a_filled_shape_with_a_thin_exit ... ok
+test arabic_pen::tests::every_swept_vertex_carries_its_pen_parameter ... ok
+test arabic_pen::tests::presets_are_valid_and_distinct ... ok
+test arabic_pen::tests::a_hairline_pen_is_thinner_than_a_full_one ... ok
+test arabic_pen::tests::joined_words_span_their_letters ... ok
+test arabic_pen::tests::taper_is_monotonic_into_the_exit ... ok
+test arabic_pen::tests::terminals_are_thinner_than_the_body ... ok
+test arabic_pen::tests::sample_strokes ... ok
+test arabic_pen::tests::render_joined ... ok
+test arabic_pen::tests::render_letters ... ok
+test qalam::tests::a_kashida_between_letters_that_do_not_join_changes_nothing ... ok
+test qalam::tests::a_kashida_draws_one_connecting_bar ... ok
+test qalam::tests::a_kashida_flows_between_the_two_stubs ... ok
+test outline::tests::hard_nodes_keep_the_pen_parameter_and_edge ... ok
+test outline::tests::a_swept_line_fits_with_few_nodes ... ok
+test qalam::tests::a_space_between_two_words_breaks_the_join ... ok
+test qalam::tests::a_kashida_lengthens_the_word_by_its_length ... ok
+test qalam::tests::joined_pairs_meet_on_the_baseline ... ok
+test qalam::tests::every_letter_has_its_dots_once_and_where_they_belong ... ok
+test outline::tests::the_fitted_path_bounds_the_swept_outline ... ok
+test qalam::tests::path_parser_reads_exponents_and_negatives ... ok
+test qalam::tests::write_words_for_inspection ... ok
+test tests::a_dry_pen_leaves_the_stroke_in_streaks ... ok
+test qalam::tests::outlines_wind_alike ... ok
+test tests::a_fill_with_no_opacity_leaves_the_symbol_art_linked ... ok
+test tests::a_null_calligraphic_modes_setting_stays_when_another_value_changes ... ok
+test tests::a_pattern_tile_keeps_its_curves_on_a_straight_path ... ok
+test qalam::tests::render_qalam_words ... ok
+test tests::a_rect_nib_keeps_its_width_out_to_the_corner ... ok
+test tests::a_mouse_stroke_draws_pen_modes_as_pressure_did ... ok
+test tests::a_pattern_tile_on_a_bent_path_keeps_its_curves ... ok
+test tests::a_strokes_own_jitter_replaces_the_brushs ... ok
+test tests::a_strokes_own_options_change_its_art_and_leave_the_brush ... ok
+test tests::a_straight_run_keeps_the_same_node_kinds_as_a_bend ... ok
+test tests::art_brush_between_guides_keeps_ends ... ok
+test tests::an_ordinary_stroke_is_unaffected_by_the_budget ... ok
+test tests::art_brush_arc_length_mapping_is_linear ... ok
+test tests::art_brush_follows_curves ... ok
+test tests::art_brush_overlap_splits_at_corners ... ok
+test tests::art_brush_proportional_grows_with_weight ... ok
+test tests::art_brush_proportional_keeps_aspect ... ok
+test tests::art_brush_stretches_to_path_length ... ok
+test tests::art_brush_edges_stay_smooth_along_a_curve ... ok
+test tests::art_brush_width_from_the_pen_keeps_a_short_peak ... ok
+test tests::art_colors_list_the_most_used_first ... ok
+test tests::art_brush_width_follows_the_pressure ... ok
+test tests::art_brush_width_follows_tilt_bearing_and_rotation ... ok
+test tests::brightness_jitter_moves_after_the_colorization_in_each_model ... ok
+test qalam::tests::data_loads_both_styles ... ok
+test tests::brightness_jitter_moves_each_copy_the_same_every_time ... ok
+test tests::brightness_jitter_of_zero_changes_nothing ... ok
+test tests::bristle_makes_translucent_strands ... ok
+test tests::bristle_pen_pressure_changes_its_footprint ... ok
+test tests::bristle_pen_orientation_changes_its_footprint ... ok
+test tests::bearing_and_rotation_turn_the_nib ... ok
+test tests::brushes_serde_round_trip ... ok
+test tests::calligraphic_flat_nib_is_thin_along_its_angle ... ok
+test tests::brush_art_written_back_finds_its_renamed_entry_and_numbers_added_art ... ok
+test tests::calligraphic_scales_with_stroke_weight ... ok
+test tests::brushes_without_modes_vary_randomly_as_before ... ok
+test tests::calligraphic_vertical_nib_is_full_width_across_horizontal_stroke ... ok
+test tests::calligraphic_width_at_45_degrees_matches_ellipse_support ... ok
+test tests::closed_calligraphic_makes_a_ring ... ok
+test tests::expand_keeps_fill_and_adds_pieces ... ok
+test tests::hue_jitter_of_zero_changes_nothing ... ok
+test tests::hue_jitter_turns_each_copy_the_same_every_time ... ok
+test tests::hue_jitter_turns_after_the_colorization ... ok
+test tests::hue_jitter_turns_type_every_colorization_and_linked_colors ... ok
+test tests::hue_shift_without_a_key_takes_the_most_used_art_color ... ok
+test tests::jitter_at_a_limit_keeps_the_swatch_link ... ok
+test tests::jitter_too_small_to_change_a_color_keeps_the_swatch_link ... ok
+test tests::every_default_brush_draws_something ... ok
+test tests::null_stroke_option_items_keep_the_items_the_stroke_has ... ok
+test tests::library_defaults_store_and_find ... ok
+test tests::pattern_auto_corners_fill_each_corner_of_a_square ... ok
+test tests::junk_pressure_brushes_draw_finite_art ... ok
+test tests::pattern_auto_corners_after_a_curve_meet_across_the_band ... ok
+test tests::pattern_auto_corners_on_a_short_path_meet_on_the_diagonal ... ok
+test tests::pattern_auto_corners_of_a_tall_tile_meet_on_the_diagonal ... ok
+test tests::pattern_auto_sliced_masks_keep_the_stroke_of_a_squeezed_tile ... ok
+test tests::pattern_auto_corners_stay_within_a_short_path ... ok
+test tests::pattern_auto_sliced_masks_stroked_tiles_at_the_diagonal ... ok
+test tests::bristle_pen_pressure_is_sampled_along_the_stroke ... ok
+test tests::pattern_brush_scale_from_the_pen_changes_where_a_closed_path_wraps_round ... ok
+test tests::pattern_brush_scale_from_the_pen_fits_start_and_end_tiles_where_the_scale_falls_back ... ok
+test tests::pattern_brush_scale_from_the_pen_keeps_a_short_peak ... ok
+test tests::pattern_brush_scale_follows_the_pressure ... ok
+test tests::pattern_brush_scale_follows_tilt_bearing_rotation_and_the_wheel ... ok
+test tests::pattern_corner_art_wins_over_corner_sources ... ok
+test tests::pattern_brush_scale_from_the_pen_places_start_end_and_corner_tiles ... ok
+test tests::pattern_corner_sources_round_trip_and_stay_out_of_brushes_without_them ... ok
+test tests::pattern_corner_source_none_leaves_that_kind_of_corner_empty ... ok
+test tests::pattern_auto_corners_join_a_curve_into_the_corner ... ok
+test tests::pattern_corner_tiles_are_square_to_the_sides ... ok
+test tests::pattern_places_corner_tiles ... ok
+test tests::pattern_tile_count_by_fit ... ok
+test tests::pattern_corner_tiles_sit_on_the_corners_diagonal ... ok
+test tests::pattern_without_end_tile_runs_side_to_path_end ... ok
+test tests::pattern_without_corner_tiles_or_auto_corners_leaves_corners_empty ... ok
+test tests::pattern_without_start_tile_runs_side_to_path_start ... ok
+test tests::pen_driven_nib_outline_follows_the_curve_between_vertices ... ok
+test tests::pen_modes_without_a_recording_draw_the_value_itself ... ok
+test tests::pieces_leave_out_a_mask_whose_root_draws_a_brushed_stroke ... ok
+test tests::pieces_leave_out_what_draws_a_brushed_stroke_by_name ... ok
+test tests::pressure_maps_to_size_along_the_stroke ... ok
+test tests::pen_samples_on_a_straight_ramp_add_no_anchors ... ok
+test tests::pressure_varies_angle_and_roundness ... ok
+test tests::round_nib_is_direction_independent ... ok
+test tests::sanitize_keeps_values_within_their_ranges ... ok
+test tests::saturation_jitter_moves_after_the_colorization_in_each_model ... ok
+test tests::saturation_jitter_moves_each_copy_the_same_every_time ... ok
+test tests::saturation_jitter_moves_type_and_linked_colors ... ok
+test tests::saturation_jitter_of_zero_changes_nothing ... ok
+test tests::scatter_colorization_recolors_type ... ok
+test tests::scatter_count_and_spacing ... ok
+test tests::scatter_is_deterministic_and_randomised ... ok
+test tests::repeated_brush_names_are_numbered_when_read ... ok
+test tests::scatter_spaces_stroked_art_by_its_stroked_width ... ok
+test tests::scatter_values_follow_their_modes ... ok
+test tests::scatter_values_follow_tilt_and_bearing ... ok
+test tests::stain_mixes_type_strokes_too ... ok
+test tests::stored_brush_art_mounts_and_writes_back_only_what_changed ... ok
+test tests::stored_brush_art_owner_names_a_repeated_name_as_listed ... ok
+test tests::storing_brush_art_with_images_keeps_ids_of_its_own ... ok
+test tests::stroke_options_are_checked_and_kept_within_their_ranges ... ok
+test tests::pattern_brush_scale_from_the_pen_wraps_before_a_closed_paths_start ... ok
+test tests::the_stylus_wheel_varies_sizes_and_widths ... ok
+test tests::tints_and_shades_of_black_ink_go_by_its_amount ... ok
+test tests::tints_colorization_uses_stroke_colour ... ok
+test tests::tints_of_a_swatch_stay_linked_to_it ... ok
+test tests::tints_of_black_ink_are_its_amount_of_the_stroke_color ... ok
+test tests::tilt_maps_to_roundness_along_the_stroke ... ok
+test track::tests::a_closed_curves_frame_is_smooth_across_its_seam ... ok
+test track::tests::a_curve_of_no_length_leaves_a_line_a_line ... ok
+test track::tests::a_line_into_a_smooth_curve_keeps_its_direction ... ok
+test tests::trimmed_bristle_strands_read_pressure_where_they_begin ... ok
+test track::tests::a_polylines_frame_stays_on_its_lines ... ok
+test track::tests::a_long_curve_flattened_coarser_is_still_followed ... ok
+test track::tests::an_implicit_closing_line_is_not_a_curve ... ok
+test track::tests::closed_square_has_four_corners ... ok
+test track::tests::rng_is_deterministic ... ok
+test track::tests::straight_track_frames ... ok
+test track::tests::straightness_is_read_off_the_track_not_sampled ... ok
+test track::tests::a_straight_curve_element_beside_a_tight_bend_stays_on_its_line ... ok
+test warp::tests::a_bend_shorter_than_the_sample_grid_is_still_a_bend ... ok
+test warp::tests::a_linked_opacity_mask_bends_with_the_art ... ok
+test warp::tests::a_map_that_misbehaves_still_returns_promptly_and_finite ... ok
+test warp::tests::a_circle_tile_bent_round_a_circle_stays_a_few_curves ... ok
+test tests::scatter_output_is_capped_across_subpaths ... ok
+test tests::pattern_output_is_capped_across_subpaths_not_only_per_run ... ok
+
+test result: ok. 152 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.22s
+
