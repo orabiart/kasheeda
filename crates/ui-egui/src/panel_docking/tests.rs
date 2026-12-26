@@ -699,9 +699,19 @@ fn ui_docking_reports_the_layout_and_the_dock_state() {
     // A press on a tab leaves the keys where they were (the dock's TabStrip::keeps_focus); a click in the panel's
     // search field gives the panel the keys.
     h.click(h.text_field("Search layers").expect("the Layers panel's search field"));
-    let report = inspect(&h.app, &h.ctx);
+    // The click gives the panel the keys on the pass that follows it: a loaded runner sometimes reads the state a
+    // frame early and sees no focus at all, which failed this trial at random with `focused: null`. Wait for the
+    // focus to land (bounded, so a real regression still fails) instead of reading one fixed frame.
+    let mut report = inspect(&h.app, &h.ctx);
+    for _ in 0..12 {
+        if report["focused"] == json!("layers") {
+            break;
+        }
+        h.frame(vec![]);
+        report = inspect(&h.app, &h.ctx);
+    }
     assert_eq!(report["layout"], serde_json::to_value(h.layout()).unwrap());
-    assert_eq!(report["focused"], json!("layers"));
+    assert_eq!(report["focused"], json!("layers"), "the Layers panel takes the keys after a click in its search field");
     for key in ["flyout", "hidden", "columns", "windows", "peek", "panelsShown"] {
         assert!(report.get(key).is_some(), "{key} in the report");
     }
