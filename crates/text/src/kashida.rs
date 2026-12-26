@@ -272,7 +272,7 @@ mod tests {
     #[test]
     fn joining_answers_by_letter() {
         assert!(joins_after('ب') && joins_before('ب'));
-        assert!(joins_after('ا') && !joins_before('ا'), "alef joins only the letter before it");
+        assert!(!joins_after('ا') && joins_before('ا'), "alef joins only the letter before it");
         assert!(!joins_after('د') && joins_before('د'));
         assert!(joins_after('\u{0640}') && joins_before('\u{0640}'), "the tatweel joins both sides");
         assert!(!joins_after(' ') && !joins_before(' ') && !joins_after('a'));
