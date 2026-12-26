@@ -67,6 +67,24 @@ fn pen_app() -> VectorcraftApp {
     app
 }
 
+/// S let go while a modal dialog is open leaves Scale chosen, not the Pen: the dialog holds the
+/// keyboard, so the release never reaches the document. The dialog is the unsaved-changes one, which
+/// any modal of the suite stands for; a tool key released behind a modal keeps its tool.
+#[test]
+fn a_tool_key_let_go_behind_a_modal_dialog_keeps_its_tool() {
+    let mut app = pen_app();
+    let _ctx = crate::unsaved::ready_for_test(&mut app);
+    let keys = Keyboard::new();
+    keys.press_s(&mut app, 0.0);
+    assert_eq!(
+        app.run("file.close", json!({})).unwrap(),
+        json!({ "pending": crate::unsaved::KIND }),
+        "the unsaved-changes dialog opened, so a modal holds the keyboard"
+    );
+    keys.release_s(&mut app, 1.0);
+    assert_eq!(app.session.tool_id(), "scale", "Scale stays behind the dialog");
+}
+
 /// S held from 0 s, its repeats at `repeats`, let go at `release`.
 fn hold_s(app: &mut VectorcraftApp, keys: &Keyboard, repeats: &[f64], release: f64) {
     keys.press_s(app, 0.0);
