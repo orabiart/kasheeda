@@ -12,7 +12,7 @@ pub(in crate::dialogs) fn app() -> VectorcraftApp {
 
 /// Writes a native file for the test to revert to.
 pub(in crate::dialogs) fn save_for_revert(app: &mut VectorcraftApp, tag: &str) -> std::path::PathBuf {
-    let file = std::env::temp_dir().join(format!("vectorcraft-brush-{tag}-{}.vectorcraft", std::process::id()));
+    let file = std::env::temp_dir().join(format!("vectorcraft-brush-{tag}-{}.kashida", std::process::id()));
     app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|err| err.to_string())));
     app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|err| err.to_string())));
     app.run("file.saveAs", json!({"path": file.to_string_lossy()})).unwrap();

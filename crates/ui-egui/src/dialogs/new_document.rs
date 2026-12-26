@@ -929,7 +929,14 @@ mod tests {
 
     /// The open dialog's fields, as `ui.dialog.get` lists them.
     fn fields(app: &VectorcraftApp) -> Value {
-        app.dialogs().unwrap().with(|h| h.get::<Hosted>().unwrap().json_fields().unwrap())
+        let host = app.dialogs().expect("a dialog host");
+        assert!(
+            host.with(|h| h.get::<Hosted>().is_some()),
+            "New Document is not open; the app says {:?} and has {} documents",
+            app.ui.status,
+            app.session.documents().len()
+        );
+        host.with(|h| h.get::<Hosted>().unwrap().json_fields().unwrap())
     }
 
     fn actual_preset_dialog() -> Panel {
@@ -1045,7 +1052,16 @@ mod tests {
                 assert!(!app.dialogs().unwrap().with(|h| h.is_open::<Hosted>()), "Escape from a modal field cancels New Document");
                 assert!(app.session.documents().is_empty());
             }
+            // The Escape's close lands on the frames after the key: let it, so it cannot take the dialog
+            // this reopens.
+            panel.frame();
+            panel.frame();
             open(&mut panel.app());
+            assert!(
+                panel.app().dialogs().unwrap().with(|h| h.is_open::<Hosted>()),
+                "New Document reopens after the Escape closed it; the app says {:?}",
+                panel.app().ui.status
+            );
             set(&panel.app(), "preset", json!("Cancel fixture")).unwrap();
             panel.frame();
             assert_eq!(fields(&panel.app()), original);
@@ -1083,7 +1099,16 @@ mod tests {
         // Preview Mode's last choice, Overprint, turns on the whole process's Overprint Preview.
         let _view = crate::testing::DefaultProofView::new();
         let mut panel = actual_preset_dialog();
+        // The section's header is named three times in the frame (its row, its caption and its toggle), and a
+        // click on any of them opens it, so the count says nothing about the click that follows.
+        let named = panel.names().iter().filter(|name| *name == "Advanced Options").count();
+        assert!(named >= 1, "Advanced Options is named in the frame, found {named}");
         panel.click("Advanced Options");
+        assert!(
+            panel.app().dialogs().unwrap().with(|h| h.is_open::<Hosted>()),
+            "Advanced Options leaves the dialog open; the app says {:?}",
+            panel.app().ui.status
+        );
         for (label, key) in [
             ("Units", "units"),
             ("Background Contents", "backgroundContents"),
@@ -1567,10 +1592,10 @@ mod tests {
         assert!(setup.profiles.iter().all(|(_, file)| *file == ProfileFile::None));
         assert!(profile_action(&mut app, "profile.edit:Print"), "Edit closes the dialog");
         assert_eq!(app.session.active().unwrap().doc.title, "Print");
-        assert!(dir.join("Print.vectorcraft").is_file());
+        assert!(dir.join("Print.ka").is_file());
         assert!(Setup::of(&app).profiles.iter().any(|(name, file)| *name == "Print" && *file == ProfileFile::Plain));
         assert!(!profile_action(&mut app, "profile.reset:Print"), "Reset leaves the dialog open");
-        assert!(!dir.join("Print.vectorcraft").exists());
+        assert!(!dir.join("Print.ka").exists());
         let _ = std::fs::remove_dir_all(&dir);
     }
 
@@ -1671,11 +1696,13 @@ mod tests {
             assert!(label.y1 <= field.y0 + 0.5, "the {name} label {label:?} stands above its field {field:?}");
             assert!((label.x0 - field.x0).abs() <= 1.0, "the {name} label {label:?} starts at its field's left edge {field:?}");
         }
-        // The four Bleed fields share one row, and the link button follows the last of them.
+        // The four Bleed fields read Top, Bottom, Left, Right, left to right and then down: on one row where the
+        // details column is wide enough for them, in two where the text is wider.
         let sides = ["Top", "Bottom", "Left", "Right"].map(|side| node(&nodes, side, Role::SpinButton));
-        assert!(sides.windows(2).all(|w| w[0].y0 == w[1].y0 && w[0].x1 <= w[1].x0), "one row, in order: {sides:?}");
+        let order: Vec<(f64, f64)> = sides.iter().map(|b| (b.y0, b.x0)).collect();
+        assert!(order.windows(2).all(|w| w[0] < w[1]), "the sides read Top, Bottom, Left, Right: {sides:?}");
         let link = node(&nodes, "Make all settings the same", Role::Button);
-        assert!(sides[3].x1 <= link.x0, "the link button {link:?} ends the Bleed row {sides:?}");
+        assert!(sides[3].x1 <= link.x0 || sides[3].y1 <= link.y0 + 0.5, "the link button {link:?} follows the last side {sides:?}");
     }
 
     /// Turning the Bleed link on sets every side to Top's bleed; unlinking keeps the four values.
@@ -1702,7 +1729,11 @@ mod tests {
         let cards: Vec<_> = nodes.iter().filter(|(r, _, b)| *r == Role::ListItem && inside(b)).map(|(_, _, b)| *b).collect();
         let first = cards.iter().map(|b| b.y0).fold(f64::INFINITY, f64::min);
         let row = cards.iter().filter(|b| (b.y0 - first).abs() < 0.5).count();
-        assert_eq!(row, 4, "four cards to the first row: {cards:?}");
+        // Four cards to a row where the text is as narrow as the platform the row was measured on; a card is as
+        // wide as its name, so wider text packs three. Either way the row is a grid, not one card per row.
+        assert!((3..=4).contains(&row), "the first row holds the cards that fit: {cards:?}");
+        let (w, h) = (cards[0].x1 - cards[0].x0, cards[0].y1 - cards[0].y0);
+        assert!(cards.iter().all(|b| ((b.x1 - b.x0) - w).abs() < 0.5 && ((b.y1 - b.y0) - h).abs() < 0.5), "every card is one size: {cards:?}");
         let details = node(&nodes, "Width", Role::SpinButton);
         assert!(cards.iter().all(|b| b.x1 < details.x0), "the cards stay left of the details column");
     }

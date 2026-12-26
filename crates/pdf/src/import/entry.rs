@@ -363,6 +363,11 @@ fn read_opened(
     let [_, _, bleed_left, bleed_right] = doc.setup.bleed;
     let spacing = opts.artboard_gap + bleed_left + bleed_right;
     for (i, &number) in picked.iter().enumerate() {
+        // KASHEEDA: a page of a big file is long enough to answer Cancel, and to move the bar.
+        if vectorcraft_doc::cancel::check().is_err() {
+            return Err(PdfError::Cancelled);
+        }
+        vectorcraft_doc::cancel::progress(i as u64, picked.len() as u64, "page");
         let Some(page) = pages.get(number) else { continue };
         // The chosen box sits at (x, 0); the page draws round it.
         let (init, frame) = crate::pages::frame(page, opts.crop);
@@ -405,7 +410,7 @@ fn read_opened(
         let ai = crate::pages::has_private_data(page);
         if ai {
             drop_page_fill(&mut parts, xf.transform_rect_bbox(crate::pages::page_box(page, CropTo::Crop)));
-            b.warn(OFF_ARTBOARD_NOTE);
+            b.loss(OFF_ARTBOARD_NOTE);
         }
         // A file with several artboards writes, on each page, the art of its neighbours that
         // reaches into the page's box: art lying wholly outside this page is theirs (each page
@@ -562,7 +567,7 @@ fn read_opened(
     }
     warnings.extend(depth_notes);
     let user_unit = picked.first().and_then(|&n| pages.get(n)).map_or(1.0, |page| f64::from(page.user_unit()));
-    Ok(ImportReport { document: doc, warnings, native: crate::editing::editing_in(pdf), only_text, user_unit })
+    Ok(ImportReport { document: doc, warnings, left_out: b.left_out, native: crate::editing::editing_in(pdf), only_text, user_unit })
 }
 
 /// The page a PDF-compatible `.ai` paints under its layers is the editor's page, not art: an opaque

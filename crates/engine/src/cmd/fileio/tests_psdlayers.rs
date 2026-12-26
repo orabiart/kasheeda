@@ -366,7 +366,7 @@ fn layers_open_as_layers_with_their_names_visibility_opacity_and_blend_modes() {
     let d = &s.doc().unwrap().doc;
     assert_eq!((d.layers.len(), d.layers[0].children().map(Vec::len)), (1, Some(1)), "{r}");
     assert_eq!(pixels_of(&s, &d.layers[0].children().unwrap()[0]).1.get_pixel(0, 0).0, [128, 128, 128, 255]);
-    let bad = Session::new().execute("document.open", &json!({"name": "a.psd", "dataBase64": "AAAA", "hiddenLayers": "yes"}));
+    let bad = Session::new().execute("document.open", &json!({"postScriptAI": true, "name": "a.psd", "dataBase64": "AAAA", "hiddenLayers": "yes"}));
     assert!(bad.unwrap_err().to_string().contains("hiddenLayers must be true or false"));
 }
 

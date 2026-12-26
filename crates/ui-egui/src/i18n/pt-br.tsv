@@ -5256,7 +5256,7 @@ variable-list-end	{0}, {1}	{0} e {1}
 @msg	the search couldn't start: try again in a moment	não foi possível iniciar a pesquisa: tente novamente em instantes
 @msg	searching a folder isn't available on the web	pesquisar em uma pasta não está disponível na web
 @msg	every search thread stopped on an internal error (please report this bug)	todos os processos de pesquisa pararam por um erro interno (relate este bug)
-@msg	Kasheeda's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	A pasta Fontes do Kasheeda não está definida aqui: o aplicativo para desktop e o vectorcraft-cli a definem
+@msg	Kasheeda's Fonts folder isn't set here: the desktop app and kasheeda-cli set it	A pasta Fontes do Kasheeda não está definida aqui: o aplicativo para desktop e o kasheeda-cli a definem
 @msg	choose the font files to add	escolha os arquivos de fonte a adicionar
 @msg	not a file	não é um arquivo
 @msg	not a font file	não é um arquivo de fonte
@@ -9142,7 +9142,7 @@ swatch	Yellow Green	Verde-amarelado
 @msg	EPS options: {e}	Opções de EPS: {e}
 @msg	EPS {field} `{s}`: {allowed}	{field} do EPS `{s}`: {allowed}
 @msg	Error.prototype.toString was called on a value that is not an object	Error.prototype.toString foi chamado em um valor que não é um objeto
-@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or vectorcraft	Exportar para Telas grava png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai ou vectorcraft
+@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or kashida	Exportar para Telas grava png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai ou vectorcraft
 @msg	Flare click coordinates must be finite numbers	As coordenadas do clique do Brilho de Lente devem ser números finitos
 @msg	Function.prototype.toString was called on a value that is not a function	Function.prototype.toString foi chamado em um valor que não é uma função
 @msg	HTML Text applies to object slices of type only	Texto HTML se aplica somente a fatias de objeto de texto

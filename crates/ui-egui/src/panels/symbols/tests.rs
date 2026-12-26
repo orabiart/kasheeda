@@ -1440,7 +1440,7 @@ fn a_stale_delete_symbol_question_deletes_nothing() {
 
 fn refuses_symbol_approval_after_revert(name: &str, choice: PromptChoice, after_fresh_approval: (usize, usize)) {
     let mut app = windowed(leaf_and_dot());
-    let file = std::env::temp_dir().join(format!("vectorcraft-symbol-delete-{name}-{choice:?}-{}.vectorcraft", std::process::id()));
+    let file = std::env::temp_dir().join(format!("vectorcraft-symbol-delete-{name}-{choice:?}-{}.kashida", std::process::id()));
     app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|err| err.to_string())));
     app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|err| err.to_string())));
     app.run("file.saveAs", json!({"path": file.to_string_lossy()})).unwrap();

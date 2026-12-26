@@ -116,7 +116,7 @@ fn save_as_uses_the_supplied_alias_extension() {
     let base = folder("save-alias-format");
     let mut s = session(&base);
     let dir = data_folder(&mut s, &base);
-    let target = dir.join("output.vectorcraft");
+    let target = dir.join("output.ka");
     let alias = dir.join("output.svg");
     std::fs::write(&target, "before").unwrap();
     std::os::unix::fs::symlink(&target, &alias).unwrap();
@@ -273,7 +273,7 @@ fn save_as_uses_the_link_name_extension_for_the_encoder() {
     let base = folder("linkformat");
     let mut s = session(&base);
     let dir = data_folder(&mut s, &base);
-    let target = dir.join("drawing.vectorcraft");
+    let target = dir.join("drawing.ka");
     std::fs::write(&target, b"").unwrap();
     std::os::unix::fs::symlink(&target, dir.join("drawing.svg")).unwrap();
     s.execute("file.new", &json!({})).unwrap();
@@ -294,15 +294,15 @@ fn save_as_template_preserves_the_document_file_and_saved_state() {
         &format!(
             "Folder.userData; var d = app.documents.add(); d.saveAs(new File({dir} + '/drawing.svg'));\n\
              var original = d.fullName.fsName;\n\
-             d.saveAs(new File({dir} + '/clean.vctemplate')); vc.log([d.fullName.fsName === original, d.saved]);\n\
+             d.saveAs(new File({dir} + '/clean.katemp')); vc.log([d.fullName.fsName === original, d.saved]);\n\
              vc.run('shape.rectangle', {{x: 10, y: 10, width: 50, height: 20}});\n\
-             d.saveAs(new File({dir} + '/dirty.vctemplate')); vc.log([d.fullName.fsName === original, d.saved]);",
+             d.saveAs(new File({dir} + '/dirty.katemp')); vc.log([d.fullName.fsName === original, d.saved]);",
             dir = quoted(&dir),
         ),
     );
     assert_eq!(out, json!([[true, true], [true, false]]));
-    assert!(dir.join("clean.vctemplate").is_file());
-    assert!(dir.join("dirty.vctemplate").is_file());
+    assert!(dir.join("clean.katemp").is_file());
+    assert!(dir.join("dirty.katemp").is_file());
     let _ = std::fs::remove_dir_all(base);
 }
 
@@ -312,7 +312,7 @@ fn open_uses_the_requested_symlink_filename() {
     let base = folder("openlinkname");
     let mut s = session(&base);
     let dir = data_folder(&mut s, &base);
-    let target = dir.join("drawing.vectorcraft");
+    let target = dir.join("drawing.ka");
     let link = dir.join("drawing.svg");
     std::fs::write(&target, b"<svg xmlns='http://www.w3.org/2000/svg' width='100' height='50'/>").unwrap();
     std::os::unix::fs::symlink(&target, &link).unwrap();
@@ -421,16 +421,16 @@ fn script_file_commands_refuse_non_utf8_resolved_paths() {
     let mut s = session(&base);
     let dir = data_folder(&mut s, &base);
     s.execute("file.new", &json!({"width": 100, "height": 100})).unwrap();
-    let original = dir.join("original.vectorcraft");
+    let original = dir.join("original.ka");
     s.execute("file.saveAs", &json!({"path": original.to_string_lossy()})).unwrap();
     let bytes = std::fs::read(&original).unwrap();
-    let target = dir.join(std::ffi::OsString::from_vec(b"target-\xff.vectorcraft".to_vec()));
+    let target = dir.join(std::ffi::OsString::from_vec(b"target-\xff.ka".to_vec()));
     // A file system that refuses such a name has nothing to refuse.
     if std::fs::write(&target, &bytes).is_err() {
         let _ = std::fs::remove_dir_all(base);
         return;
     }
-    let link = dir.join("alias.vectorcraft");
+    let link = dir.join("alias.ka");
     std::os::unix::fs::symlink(&target, &link).unwrap();
     let lossy = PathBuf::from(target.to_string_lossy().into_owned());
     std::fs::write(&lossy, &bytes).unwrap();
@@ -752,7 +752,7 @@ fn open_reads_linked_files_only_where_the_script_may() {
     let dir = data_folder(&mut s, &base);
     let linked = base.join("outside/linked.svg");
     std::fs::write(&linked, "<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4'><rect width='4' height='4'/></svg>").unwrap();
-    s.execute("document.open", &json!({"path": linked.to_string_lossy()})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": linked.to_string_lossy()})).unwrap();
     assert!(s.active().unwrap().path.is_some(), "the linked file is an open document's file");
     let href = linked.to_string_lossy().replace('\\', "/").replace('&', "&amp;").replace('<', "&lt;").replace('\'', "&apos;");
     std::fs::write(
@@ -779,7 +779,7 @@ fn open_reads_linked_files_only_where_the_script_may() {
     assert_eq!(ims(&s), vec![(64, 64, Some((false, false)))], "the linked file is a placeholder: {:?}", kinds(&s));
     // Opened by the app, a copy of the file reads its image.
     std::fs::copy(dir.join("page.svg"), dir.join("copy.svg")).unwrap();
-    s.execute("document.open", &json!({"path": dir.join("copy.svg").to_string_lossy()})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": dir.join("copy.svg").to_string_lossy()})).unwrap();
     assert!(ims(&s).is_empty() && kinds(&s).iter().any(|k| k.starts_with("Path")), "{:?}", kinds(&s));
     let _ = std::fs::remove_dir_all(base);
 }
@@ -1122,7 +1122,7 @@ fn explicit_crop_box_opens_the_bleed_outside_an_editable_files_trim_box() {
         logged(&mut s, &base, &format!("Folder.userData; app.open(new File({path}), undefined, {{pDFCropToBox: PDFBoxType.PDFCROPBOX}});"));
         let crop = s.active().unwrap().doc.artboards[0].rect;
         // Without the embedded document and without a crop box, the file opens at its trim box too.
-        s.execute("document.open", &json!({"path": file.to_string_lossy(), "editingData": false})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "path": file.to_string_lossy(), "editingData": false})).unwrap();
         let implicit = s.active().unwrap().doc.artboards[0].rect;
         assert_eq!((implicit.width(), implicit.height()), (trim.width(), trim.height()), "{extension}");
         assert_eq!((default.width(), default.height()), (trim.width(), trim.height()), "{extension}");
@@ -1450,7 +1450,7 @@ fn closing_with_save_changes_saves_files_that_keep_every_artboard() {
         data_folder(&mut s, &base)
     };
     for (name, options) in [
-        ("whole.vectorcraft", json!({"range": "2"})),
+        ("whole.ka", json!({"range": "2"})),
         ("whole.ai", json!({"range": "2"})),
         ("native.svg", json!({"preserveEditing": true, "range": "1"})),
     ] {
@@ -1469,7 +1469,7 @@ fn closing_with_save_changes_saves_files_that_keep_every_artboard() {
         );
         assert!(s.documents().is_empty(), "{name}");
         assert_ne!(std::fs::read(&file).unwrap(), before, "{name}");
-        s.execute("document.open", &json!({"path": file.to_string_lossy()})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "path": file.to_string_lossy()})).unwrap();
         assert_eq!(s.active().unwrap().doc.artboards.len(), 2, "{name} keeps both artboards");
     }
     let _ = std::fs::remove_dir_all(base);
@@ -1698,7 +1698,7 @@ fn implicit_multifile_save_redacts_preflight_refusals_before_writing() {
     let mut s = session(&base);
     let hidden = base.join("private-save-directory");
     std::fs::create_dir_all(&hidden).unwrap();
-    let path = hidden.join("drawing.vectorcraft");
+    let path = hidden.join("drawing.ka");
     s.execute("file.new", &json!({"artboards": 2})).unwrap();
     let saved = s.execute("document.save", &json!({"path": path.to_string_lossy(), "separateArtboards": true})).unwrap();
     let files: Vec<_> = saved["files"].as_array().unwrap().iter().map(|p| PathBuf::from(p.as_str().unwrap())).collect();

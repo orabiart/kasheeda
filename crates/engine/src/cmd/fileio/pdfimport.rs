@@ -62,6 +62,10 @@ pub struct LoadOptions {
     /// Each page of a PDF opens as a placed document linked to that page of its file, on an
     /// artboard of its own, instead of as editable art (`linkPages`; see [`linked_pages`]).
     pub link_pages: bool,
+    /// A `.ai` that is PostScript without Illustrator's own copy of its art is refused at once
+    /// unless this is set: its PostScript has to be interpreted, which takes a long time and may
+    /// not succeed (`postScriptAI`).
+    pub postscript_ai: bool,
 }
 
 impl Default for LoadOptions {
@@ -84,6 +88,7 @@ impl Default for LoadOptions {
             embedded_fonts: true,
             native: true,
             link_pages: false,
+            postscript_ai: false,
         }
     }
 }
@@ -138,6 +143,10 @@ impl LoadOptions {
                 .and_then(vectorcraft_eps::NameEncoding::from_label)
                 .ok_or_else(|| bad(cmd, format!("legacyNameEncoding must be one of {}", vectorcraft_eps::NameEncoding::LABELS.join(", "))))?,
         };
+        let postscript_ai = match p.get("postScriptAI").filter(|v| !v.is_null()) {
+            None => false,
+            Some(v) => v.as_bool().ok_or_else(|| bad(cmd, "postScriptAI must be true or false"))?,
+        };
         let link_pages = match p.get("linkPages").filter(|v| !v.is_null()) {
             None => false,
             Some(v) => v.as_bool().ok_or_else(|| bad(cmd, "linkPages must be true or false"))?,
@@ -166,6 +175,7 @@ impl LoadOptions {
             // The command's opt-out also skips the embedded Kasheeda document.
             native: editing_data,
             link_pages,
+            postscript_ai,
         })
     }
 

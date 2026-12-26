@@ -120,7 +120,7 @@ fn batch_steps_compare_new_documents_with_their_initial_state() {
     let data = run(&mut s, "document.serialize", json!({}))["dataBase64"].clone();
     for first in [
         json!({"command": "file.new", "params": {}}),
-        json!({"command": "document.open", "params": {"name": "batch.vectorcraft", "dataBase64": data}}),
+        json!({"command": "document.open", "params": {"name": "batch.ka", "dataBase64": data}}),
     ] {
         let opened = first["command"] == "document.open";
         run(
@@ -474,7 +474,7 @@ fn each_event_reaches_the_plugins_that_name_it_once() {
 
     let dir = std::env::temp_dir().join(format!("vectorcraft-engine-plugin-events-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("events.vectorcraft").to_string_lossy().into_owned();
+    let path = dir.join("events.ka").to_string_lossy().into_owned();
     run(&mut s, "document.save", json!({"path": path}));
     let notices = s.take_plugin_event_notices();
     for id in [all, saves] {
@@ -507,7 +507,7 @@ fn a_save_reaches_the_plugin_when_its_document_closes_first() {
     run(&mut s, "select.set", json!({"ids": [r.0]}));
     let dir = std::env::temp_dir().join(format!("vectorcraft-engine-plugin-events-closed-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    run(&mut s, "document.save", json!({"path": dir.join("closed.vectorcraft").to_string_lossy()}));
+    run(&mut s, "document.save", json!({"path": dir.join("closed.ka").to_string_lossy()}));
     run(&mut s, "file.close", json!({}));
     assert!(s.docs.iter().all(|d| d.uid != doc), "the document closed");
     s.deliver_plugin_events();
@@ -515,7 +515,7 @@ fn a_save_reaches_the_plugin_when_its_document_closes_first() {
 
     run(&mut s, "file.new", json!({"width": 100, "height": 100}));
     let later = s.doc().unwrap().uid;
-    let p = json!({"path": dir.join("later.vectorcraft").to_string_lossy()});
+    let p = json!({"path": dir.join("later.ka").to_string_lossy()});
     let plan = crate::cmd::fileio::save_plan(&s, crate::cmd::fileio::SaveMode::SaveAs, &p).unwrap();
     let job = crate::cmd::fileio::save_job(&mut s, plan).unwrap();
     job.write(|path, bytes| std::fs::write(path, bytes).map_err(|e| EngineError::Other(e.to_string()))).unwrap();
@@ -542,7 +542,7 @@ fn a_plugin_installed_before_the_delivery_gets_no_earlier_events() {
     s.plugin_event_frames = true;
     let dir = std::env::temp_dir().join(format!("vectorcraft-engine-plugin-events-late-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    run(&mut s, "document.save", json!({"path": dir.join("late.vectorcraft").to_string_lossy()}));
+    run(&mut s, "document.save", json!({"path": dir.join("late.ka").to_string_lossy()}));
     run(&mut s, "select.set", json!({"ids": [a.0]}));
     install(&mut s, late, events, &[], "", tpl::LOG_EVENT, &[]);
     s.deliver_plugin_events();
@@ -588,7 +588,7 @@ fn a_change_to_a_document_opened_since_the_last_delivery_gives_its_event() {
     let mut s = session();
     let dir = std::env::temp_dir().join(format!("vectorcraft-engine-plugin-events-new-doc-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("new-doc.vectorcraft").to_string_lossy().into_owned();
+    let path = dir.join("new-doc.ka").to_string_lossy().into_owned();
     run(&mut s, "document.save", json!({"path": path}));
     install(&mut s, id, r#"["selection.changed","document.opened","layer.changed"]"#, &["doc.read"], "", tpl::LOG_EVENT, &[]);
     s.plugin_event_frames = true;
@@ -626,7 +626,7 @@ fn a_module_installed_again_gets_no_event_from_before_its_removal() {
     install(&mut s, id, r#"["document.saved"]"#, &[], "", tpl::LOG_EVENT, &[]);
     let dir = std::env::temp_dir().join(format!("vectorcraft-engine-plugin-events-again-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    run(&mut s, "document.save", json!({"path": dir.join("again.vectorcraft").to_string_lossy()}));
+    run(&mut s, "document.save", json!({"path": dir.join("again.ka").to_string_lossy()}));
     run(&mut s, "plugin.remove", json!({"id": id}));
     install(&mut s, id, r#"["document.saved"]"#, &[], "", tpl::LOG_EVENT, &[]);
     s.deliver_plugin_events();
@@ -645,7 +645,7 @@ fn a_module_installed_again_by_another_session_gets_no_earlier_event() {
     install(&mut s, id, r#"["document.saved"]"#, &[], "", tpl::LOG_EVENT, &[]);
     let dir = std::env::temp_dir().join(format!("vectorcraft-engine-plugin-events-elsewhere-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    run(&mut s, "document.save", json!({"path": dir.join("elsewhere.vectorcraft").to_string_lossy()}));
+    run(&mut s, "document.save", json!({"path": dir.join("elsewhere.ka").to_string_lossy()}));
     let mut other = session();
     run(&mut other, "plugin.remove", json!({"id": id}));
     install(&mut other, id, r#"["document.saved"]"#, &[], "", tpl::LOG_EVENT, &[]);
@@ -690,7 +690,7 @@ fn waiting_events_are_held_while_an_interaction_is_open() {
     s.plugin_event_frames = true;
     let dir = std::env::temp_dir().join(format!("vectorcraft-engine-plugin-events-interaction-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    run(&mut s, "document.save", json!({"path": dir.join("interaction.vectorcraft").to_string_lossy()}));
+    run(&mut s, "document.save", json!({"path": dir.join("interaction.ka").to_string_lossy()}));
     s.begin_interaction("Move").unwrap();
     s.deliver_plugin_events();
     assert!(given(&mut s, id).is_empty(), "not while the interaction is open");
@@ -711,7 +711,7 @@ fn a_save_before_a_failed_batch_step_is_delivered() {
     install(&mut s, id, r#"["document.saved","document.opened"]"#, &[], "", tpl::LOG_EVENT, &[]);
     let dir = std::env::temp_dir().join(format!("vectorcraft-engine-plugin-events-failed-batch-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("failed-batch.vectorcraft").to_string_lossy().into_owned();
+    let path = dir.join("failed-batch.ka").to_string_lossy().into_owned();
     let steps = json!([
         {"command": "document.save", "params": {"path": path}},
         {"command": "document.open", "params": {"path": path}},
@@ -737,7 +737,7 @@ fn a_failed_script_gives_its_save_but_not_its_open() {
     s.plugin_event_frames = true;
     let dir = std::env::temp_dir().join(format!("vectorcraft-engine-plugin-events-failed-script-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    run(&mut s, "document.save", json!({"path": dir.join("failed-script.vectorcraft").to_string_lossy()}));
+    run(&mut s, "document.save", json!({"path": dir.join("failed-script.ka").to_string_lossy()}));
     s.deliver_plugin_events();
     assert_eq!(given(&mut s, id), [json!({"type": "document.saved", "document": doc})]);
     let data = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
@@ -750,7 +750,7 @@ fn a_failed_script_gives_its_save_but_not_its_open() {
     assert_eq!(run(&mut s, "script.run", json!({"source": source, "name": "t.js"}))["running"], true);
     assert!(s.script_pump().is_none(), "paused after its first slice");
     let bytes = vectorcraft_format::base64_decode(&data).unwrap();
-    let index = crate::cmd::fileio::open_bytes(&mut s, "front.vectorcraft", &bytes, None).unwrap()["index"].as_u64().unwrap();
+    let index = crate::cmd::fileio::open_bytes(&mut s, "front.ka", &bytes, None).unwrap()["index"].as_u64().unwrap();
     let front = s.documents()[index as usize].uid;
     let mut slices = 0;
     let r = loop {
@@ -780,7 +780,7 @@ fn a_delivery_between_script_slices_holds_the_script_events() {
     s.plugin_event_frames = true;
     let dir = std::env::temp_dir().join(format!("vectorcraft-engine-plugin-events-between-slices-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    run(&mut s, "document.save", json!({"path": dir.join("between-slices.vectorcraft").to_string_lossy()}));
+    run(&mut s, "document.save", json!({"path": dir.join("between-slices.ka").to_string_lossy()}));
     s.deliver_plugin_events();
     assert_eq!(given(&mut s, id), [json!({"type": "document.saved", "document": doc})]);
     let data = run(&mut s, "document.serialize", json!({}))["dataBase64"].as_str().unwrap().to_string();
@@ -793,7 +793,7 @@ fn a_delivery_between_script_slices_holds_the_script_events() {
     assert_eq!(run(&mut s, "script.run", json!({"source": source, "name": "t.js"}))["running"], true);
     assert!(s.script_pump().is_none(), "paused after its first slice");
     let bytes = vectorcraft_format::base64_decode(&data).unwrap();
-    let index = crate::cmd::fileio::open_bytes(&mut s, "front.vectorcraft", &bytes, None).unwrap()["index"].as_u64().unwrap();
+    let index = crate::cmd::fileio::open_bytes(&mut s, "front.ka", &bytes, None).unwrap()["index"].as_u64().unwrap();
     let front = s.documents()[index as usize].uid;
     s.deliver_plugin_events();
     assert_eq!(given(&mut s, id), [json!({"type": "document.opened", "document": front})], "only the frontend's open, while the run is paused");

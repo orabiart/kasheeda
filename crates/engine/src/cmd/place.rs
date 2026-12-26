@@ -249,6 +249,9 @@ fn load_into(p: &Value, cmd: &str, board: Option<Rect>, link_pdf: bool, slices_o
         Some(v) => v.as_u64().filter(|n| (1..=100_000).contains(n)).ok_or_else(|| bad(cmd, "page must be a whole number from 1"))? as usize,
     };
     let mut opts = fileio::LoadOptions::from_params(cmd, p)?;
+    // KASHEEDA: placing keeps reading a PostScript .ai as it did; only File › Open refuses one
+    // that has no PDF part, because that read is the slow one.
+    opts.postscript_ai = true;
     if let Some(b) = board
         && p.get("dxf").and_then(|d| d.get("fitTo")).is_none()
     {
@@ -360,7 +363,9 @@ fn load_into(p: &Value, cmd: &str, board: Option<Rect>, link_pdf: bool, slices_o
     let anchored = format.id == "dxf" && (opts.dxf.fit || !opts.dxf.center);
     let (mut doc, warnings) = {
         // Of the open options, only a DXF drawing's apply (the colour mode stays the file's).
-        let o = fileio::LoadOptions { dxf: opts.dxf, ..Default::default() };
+        // KASHEEDA: a placed PostScript .ai is still read, as it was before File › Open began
+        // refusing one that has no PDF part.
+        let o = fileio::LoadOptions { dxf: opts.dxf, postscript_ai: true, ..Default::default() };
         let mut l = fileio::load_with(src.name, &src.bytes, &o)?;
         // An Affinity file whose native document couldn't be read is only its preview: it
         // must never silently stand in for the art.

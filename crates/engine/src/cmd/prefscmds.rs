@@ -349,6 +349,10 @@ pub const PREF_SPECS: &[PrefSpec] = &[
         choice(&[("dark", "Dark"), ("mediumDark", "Medium Dark"), ("mediumLight", "Medium Light"), ("light", "Light")])
     ),
     p!("uiColorScheme", "User Interface", "", "Color Scheme", choice(&[("modern", "Modern"), ("classic", "Classic")])),
+    // KASHEEDA: the stem of a `.katheme` file in the `Themes` folder beside the preferences; empty
+    // is the built-in look. The Appearance page picks it; typed here it is a file name.
+    p!("uiTheme", "User Interface", "", "Theme", text),
+    p!("uiDensity", "User Interface", "", "Interface Density", choice(&[("comfortable", "Comfortable"), ("compact", "Compact")])),
     p!(
         "uiAccent",
         "User Interface",
@@ -615,7 +619,7 @@ fn writable_folder(path: &str) -> std::result::Result<(), String> {
     let refused = |e: std::io::Error| format!("Data Recovery can't keep copies in {path}: {e}");
     std::fs::read_dir(dir).map_err(refused)?;
     let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |t| t.as_nanos());
-    let check = dir.join(format!(".vectorcraft-write-check-{}-{nanos}", std::process::id()));
+    let check = dir.join(format!(".ka-write-check-{}-{nanos}", std::process::id()));
     std::fs::create_dir(&check).map_err(refused)?;
     std::fs::remove_dir(&check).map_err(refused)
 }

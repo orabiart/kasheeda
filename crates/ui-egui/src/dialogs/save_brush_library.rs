@@ -1,5 +1,5 @@
 //! Save Brush Library: a name and where it goes: the user library folder (listed under Window →
-//! Brush Libraries → User Defined) or a `.vectorcraft` file picked in a save dialog (a download on
+//! Brush Libraries → User Defined) or a `.kashida` file picked in a save dialog (a download on
 //! the web). OK runs `brush.saveLibrary`. Fields: see [`super::save_library`].
 
 use serde_json::Value;

@@ -101,7 +101,7 @@ fn open_asked_under_roots(app: &mut VectorcraftApp, tagged: &[u8]) {
     use vectorcraft_engine::file_access;
     let dir = crate::tests_folder::Folder::new("profile-mismatch-scope");
     let roots = file_access::AutomationRoots::new(&[dir.as_path()], &[]).unwrap();
-    let r = file_access::confine(roots.as_ref(), || crate::io::open_bytes(app, "tagged.vectorcraft", tagged, None)).unwrap();
+    let r = file_access::confine(roots.as_ref(), || crate::io::open_bytes(app, "tagged.kashida", tagged, None)).unwrap();
     assert_eq!(r, json!({ "dialog": OPEN_KIND }));
     assert!(file_access::current().is_none(), "OK is pressed outside the roots");
     let id = open_id::<ProfileMismatchDialog>(app);
@@ -116,7 +116,7 @@ fn open_confirmed_under_roots(app: &mut VectorcraftApp, tagged: &[u8]) {
     use vectorcraft_engine::file_access;
     let dir = crate::tests_folder::Folder::new("profile-mismatch-confirm-scope");
     let roots = file_access::AutomationRoots::new(&[dir.as_path()], &[]).unwrap();
-    let r = crate::io::open_bytes(app, "tagged.vectorcraft", tagged, None).unwrap();
+    let r = crate::io::open_bytes(app, "tagged.kashida", tagged, None).unwrap();
     assert_eq!(r, json!({ "dialog": OPEN_KIND }));
     let id = open_id::<ProfileMismatchDialog>(app);
     confirm_opens_one_under(app, roots.as_ref(), |app| {
@@ -162,7 +162,7 @@ fn links_read_under_the_roots_of_the_open(app: &mut VectorcraftApp) {
     }
     let update = std::mem::replace(&mut app.session.prefs.update_links, "automatically".into());
     let roots = file_access::AutomationRoots::new(&[inside.as_path()], &[]).unwrap();
-    let r = file_access::confine(roots.as_ref(), || crate::io::open_bytes(app, "linked.vectorcraft", &bytes, None)).unwrap();
+    let r = file_access::confine(roots.as_ref(), || crate::io::open_bytes(app, "linked.kashida", &bytes, None)).unwrap();
     assert_eq!(r, json!({ "dialog": OPEN_KIND }));
     let id = open_id::<ProfileMismatchDialog>(app);
     answer_ok(app, id);
@@ -183,8 +183,8 @@ fn links_read_under_the_roots_of_the_open(app: &mut VectorcraftApp) {
 /// second. `tagged` asks with the settings in force.
 fn files_opened_together_ask_in_turn(app: &mut VectorcraftApp, tagged: &[u8]) {
     let docs = app.session.documents().len();
-    assert_eq!(crate::io::open_bytes(app, "first.vectorcraft", tagged, None).unwrap(), json!({ "dialog": OPEN_KIND }));
-    let r = crate::io::open_bytes(app, "second.vectorcraft", tagged, None).unwrap();
+    assert_eq!(crate::io::open_bytes(app, "first.kashida", tagged, None).unwrap(), json!({ "dialog": OPEN_KIND }));
+    let r = crate::io::open_bytes(app, "second.kashida", tagged, None).unwrap();
     assert_eq!(r, json!({ "dialog": OPEN_KIND, "queued": true }));
     assert_eq!(app.queued_profile_opens.len(), 1);
     let id = open_id::<ProfileMismatchDialog>(app);
@@ -203,7 +203,7 @@ fn files_opened_together_ask_in_turn(app: &mut VectorcraftApp, tagged: &[u8]) {
 fn a_question_waits_for_an_open_dialog(app: &mut VectorcraftApp, tagged: &[u8]) {
     let docs = app.session.documents().len();
     crate::dialogs::confirm::tell(app, "Waiting", "");
-    let r = crate::io::open_bytes(app, "tagged.vectorcraft", tagged, None).unwrap();
+    let r = crate::io::open_bytes(app, "tagged.kashida", tagged, None).unwrap();
     assert_eq!(r, json!({ "dialog": OPEN_KIND, "queued": true }));
     assert!(is_open::<crate::dialogs::confirm::Message>(app), "the message stays");
     assert!(!is_open::<ProfileMismatchDialog>(app) && app.pending_profile_open.is_none());
@@ -221,9 +221,9 @@ fn a_question_waits_for_an_open_dialog(app: &mut VectorcraftApp, tagged: &[u8]) 
 /// Ask When Opening for a mismatch is one of.
 fn a_background_open_whose_question_is_gone_finishes_off_the_ui_thread(app: &mut VectorcraftApp, tagged: &[u8]) {
     let docs = app.session.documents().len();
-    assert_eq!(crate::io::open_bytes(app, "first.vectorcraft", tagged, None).unwrap(), json!({ "dialog": OPEN_KIND }));
-    let path = "/tmp/background.vectorcraft".to_string();
-    let file = fileio::read_for_open_asking("background.vectorcraft", tagged, Some(path.clone()), &json!({}), false, false, true).unwrap();
+    assert_eq!(crate::io::open_bytes(app, "first.kashida", tagged, None).unwrap(), json!({ "dialog": OPEN_KIND }));
+    let path = "/tmp/background.kashida".to_string();
+    let file = fileio::read_for_open_asking("background.kashida", tagged, Some(path.clone()), &json!({}), false, false, true).unwrap();
     assert!(file.read_left());
     let r = open_or_ask(app, file, Some(path.clone()), true).unwrap();
     assert_eq!(r, json!({ "dialog": OPEN_KIND, "queued": true }));
@@ -247,7 +247,7 @@ fn a_background_open_whose_question_is_gone_finishes_off_the_ui_thread(app: &mut
 /// force, the working space sRGB.
 fn an_answer_waits_for_the_question_it_answers(app: &mut VectorcraftApp, tagged: &[u8]) {
     let docs = app.session.documents().len();
-    crate::io::open_bytes(app, "tagged.vectorcraft", tagged, None).unwrap();
+    crate::io::open_bytes(app, "tagged.kashida", tagged, None).unwrap();
     let id = open_id::<ProfileMismatchDialog>(app);
     app.run("edit.colorSettings", json!({"rgb": cms::DISPLAY_P3})).unwrap();
     answer_ok(app, id);
@@ -323,7 +323,7 @@ fn paste_asked_before_another_document_is_active(app: &mut VectorcraftApp) {
 /// The destination still has a mismatch after reopening the saved contents. Its old approval is retired.
 fn paste_asked_before_its_drawing_is_reverted(app: &mut VectorcraftApp) {
     let dir = vectorcraft_testkit::TempDir::new("immediate-profile-mismatch-revert");
-    let path = dir.join("destination.vectorcraft");
+    let path = dir.join("destination.kashida");
     app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|err| err.to_string())));
     app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|err| err.to_string())));
     app.run("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();
@@ -388,7 +388,7 @@ fn a_drop_approval_does_not_copy_restored_source_art() {
     app.run("paint.setFill", json!({"ids": [id.0], "color": "#3366cc"})).unwrap();
     app.run("edit.assignProfile", json!({"rgb": cms::DISPLAY_P3})).unwrap();
     let dir = vectorcraft_testkit::TempDir::new("profile-drop-source-revert");
-    let path = dir.join("source.vectorcraft");
+    let path = dir.join("source.kashida");
     app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|err| err.to_string())));
     app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|err| err.to_string())));
     app.run("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();
@@ -477,14 +477,14 @@ fn opening_and_pasting_ask_about_profiles() {
     let mut app = app();
     let (tagged, plain) = (file(Some(cms::WIDE_GAMUT_RGB)), file(None));
     // The boxes are off: the document opens as the policy says.
-    let r = crate::io::open_bytes(&mut app, "tagged.vectorcraft", &tagged, None).unwrap();
+    let r = crate::io::open_bytes(&mut app, "tagged.kashida", &tagged, None).unwrap();
     assert!(r.get("index").is_some() && !is_open::<ProfileMismatchDialog>(&app));
     assert_eq!(rgb_profile(&app).as_deref(), Some(cms::WIDE_GAMUT_RGB));
 
     // Profile Mismatches: Ask When Opening.
     app.run("edit.colorSettings", json!({"askMismatchOpen": true, "rgbPolicy": "convert"})).unwrap();
     let docs = app.session.documents().len();
-    let r = crate::io::open_bytes(&mut app, "tagged.vectorcraft", &tagged, None).unwrap();
+    let r = crate::io::open_bytes(&mut app, "tagged.kashida", &tagged, None).unwrap();
     assert_eq!(r, json!({ "dialog": OPEN_KIND }));
     assert_eq!(app.session.documents().len(), docs, "not open yet");
     let id = open_id::<ProfileMismatchDialog>(&app);
@@ -493,7 +493,7 @@ fn opening_and_pasting_ask_about_profiles() {
     answer_cancel(&mut app, id);
     assert!(app.pending_profile_open.is_none() && !is_open::<ProfileMismatchDialog>(&app));
     assert_eq!(app.session.documents().len(), docs);
-    crate::io::open_bytes(&mut app, "tagged.vectorcraft", &tagged, None).unwrap();
+    crate::io::open_bytes(&mut app, "tagged.kashida", &tagged, None).unwrap();
     let id = open_id::<ProfileMismatchDialog>(&app);
     set_field(&app, id, "action", json!("useEmbedded")).unwrap();
     answer_ok(&mut app, id);
@@ -510,7 +510,7 @@ fn opening_and_pasting_ask_about_profiles() {
 
     // Missing Profiles: Ask When Opening, and a profile the list doesn't offer.
     app.run("edit.colorSettings", json!({"askMismatchOpen": false, "askMissingOpen": true, "rgbPolicy": "preserveEmbedded"})).unwrap();
-    crate::io::open_bytes(&mut app, "plain.vectorcraft", &plain, None).unwrap();
+    crate::io::open_bytes(&mut app, "plain.kashida", &plain, None).unwrap();
     let id = open_id::<ProfileMismatchDialog>(&app);
     assert_eq!(fields(&app, id)["action"], "leaveAsIs");
     set_field(&app, id, "action", json!("assignProfile")).unwrap();

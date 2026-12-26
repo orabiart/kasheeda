@@ -169,7 +169,7 @@ fn a_swatch_row_drag_held_across_file_revert_moves_nothing() {
     app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
     app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
     let folder = vectorcraft_testkit::TempDir::new("swatch-rows-revert");
-    let path = folder.join("drawing.vectorcraft");
+    let path = folder.join("drawing.kashida");
     app.run("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();
     app.run("shape.ellipse", json!({"x": 20, "y": 20, "width": 20, "height": 20})).unwrap();
     let stale = rows_drag(&app, "Red", &["Red"]);
@@ -521,7 +521,7 @@ fn delete_confirmation_keeps_matching_swatches_in_another_drawing() {
 fn delete_confirmation_keeps_the_swatch_restored_by_revert() {
     let mut app = app();
     let key = crate::dialogs::confirm::KIND;
-    let file = std::env::temp_dir().join(format!("vectorcraft-swatch-delete-revert-{}.vectorcraft", std::process::id()));
+    let file = std::env::temp_dir().join(format!("vectorcraft-swatch-delete-revert-{}.kashida", std::process::id()));
     app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|err| err.to_string())));
     app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|err| err.to_string())));
     app.run("file.saveAs", json!({"path": file.to_string_lossy()})).unwrap();

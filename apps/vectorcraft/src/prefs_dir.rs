@@ -1,5 +1,5 @@
 //! Where Kasheeda keeps its settings (`config.toml`, see `prefs.rs`), and next to it folders of the user's own
-//! (Swatches, Graphic Styles, Fonts, Data Recovery, logs). The desktop app and `vectorcraft-cli`
+//! (Swatches, Graphic Styles, Fonts, Data Recovery, logs). The desktop app and `kasheeda-cli`
 //! (which shares this file) read the same Fonts folder.
 
 use std::path::PathBuf;
@@ -131,7 +131,7 @@ pub fn attach_custom_dictionary(session: &mut vectorcraft_engine::Session) {
     }
 }
 
-/// Keep the custom arrowheads (Stroke panel menu › Edit Arrowheads…) in the `Arrowheads.vectorcraft`
+/// Keep the custom arrowheads (Stroke panel menu › Edit Arrowheads…) in the `Arrowheads.kashida`
 /// file next to the settings, and list the heads it holds.
 pub fn attach_arrowheads(session: &mut vectorcraft_engine::Session) {
     if let Some(path) = store_dir(vectorcraft_engine::cmd::arrowheads::FILE_NAME) {
@@ -139,7 +139,7 @@ pub fn attach_arrowheads(session: &mut vectorcraft_engine::Session) {
     }
 }
 
-/// Keep the custom bevels (`threeD.bevels.edit`) in the `Bevels.vectorcraft` file next to the
+/// Keep the custom bevels (`threeD.bevels.edit`) in the `Bevels.kashida` file next to the
 /// settings, and list the bevels it holds.
 pub fn attach_bevels(session: &mut vectorcraft_engine::Session) {
     if let Some(path) = store_dir(vectorcraft_engine::cmd::bevels::FILE_NAME) {

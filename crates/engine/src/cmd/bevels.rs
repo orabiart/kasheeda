@@ -20,7 +20,7 @@ use super::arrowheads::{may_reach, read, same_file, shown_error};
 use super::{CommandSpec, Result, Session, always, bad, cmd};
 
 /// The bevels file's name, in the folder of the preferences.
-pub const FILE_NAME: &str = "Bevels.vectorcraft";
+pub const FILE_NAME: &str = "Bevels.ka";
 /// The most bevels read from the file; symbols past it are skipped.
 pub const MAX_BEVELS: usize = 256;
 /// The most anchors a bevel's path may have; a symbol past it is skipped.
@@ -371,7 +371,7 @@ fn edit(s: &mut Session, _: &Value) -> Result<Value> {
         }
         None => {
             // Opened in the request's own scope, so the document keeps the roots it was opened under.
-            s.execute("document.open", &json!({ "path": path }))?;
+            s.execute("document.open", &json!({ "postScriptAI": true, "path": path }))?;
         }
     }
     Ok(json!({"path": path, "created": created}))

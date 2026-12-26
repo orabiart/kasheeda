@@ -245,7 +245,7 @@ fn a_saved_document_exports_under_its_file_name() {
     s.execute("file.info", &json!({"title": "Logo: final version"})).unwrap();
     let dir = std::env::temp_dir().join(format!("vc-screens-filename-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    s.execute("document.save", &json!({"path": dir.join("my-logo.vectorcraft").to_string_lossy()})).unwrap();
+    s.execute("document.save", &json!({"path": dir.join("my-logo.ka").to_string_lossy()})).unwrap();
     for (p, name) in [
         (json!({"name": "<filename>__<name>", "formats": [{"format": "png"}]}), "my-logo__Artboard 1.png"),
         (json!({"fullDocument": true, "formats": [{"format": "png"}]}), "my-logo.png"),
@@ -1528,7 +1528,7 @@ fn include_bleed_native_files_hold_the_bleed_once() {
     let [(media, bleed, ..)] = page_sizes(pdf)[..] else { panic!("one page") };
     let reopened = |name: &str, bytes: &[u8]| -> (Session, Vec<PageSizes>) {
         let mut t = Session::new();
-        t.execute("document.open", &json!({"name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap();
+        t.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap();
         let r = t.execute("document.exportPdf", &json!({"bleed": {"useDocument": true}, "preserveEditing": false})).unwrap();
         let pages = page_sizes(&b64(&r));
         (t, pages)

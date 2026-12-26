@@ -550,7 +550,7 @@ fn a_canvas_art_drag_cannot_make_a_graphic_style_after_file_revert() {
     let id = NodeId(app.run("shape.rectangle", json!({"x": 50, "y": 50, "width": 100, "height": 100})).unwrap()["id"].as_u64().unwrap());
     app.run("paint.setFill", json!({"color": "#ff0000", "ids": [id.0]})).unwrap();
     app.run("graphicStyle.new", json!({"name": "Drop Target"})).unwrap();
-    let path = SavedFile(std::env::temp_dir().join(format!("vc-ui-artwork-drop-revert-{}.vectorcraft", std::process::id())));
+    let path = SavedFile(std::env::temp_dir().join(format!("vc-ui-artwork-drop-revert-{}.kashida", std::process::id())));
     app.run("file.saveAs", json!({"path": path.0})).unwrap();
     assert!(path.0.is_file());
     app.run("paint.setFill", json!({"color": "#00ff00", "ids": [id.0]})).unwrap();
@@ -694,7 +694,7 @@ fn an_appearance_drop_after_file_revert_leaves_the_restored_object_unchanged() {
     let source = add(&mut app, 20, "#ff0000");
     let target = add(&mut app, 260, "#0000ff");
     let folder = vectorcraft_testkit::TempDir::new("canvas-appearance-drop-revert");
-    let path = folder.join("drawing.vectorcraft");
+    let path = folder.join("drawing.kashida");
     app.run("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();
     app.run("shape.ellipse", json!({"x": 20, "y": 20, "width": 20, "height": 20})).unwrap();
     app.run("select.none", json!({})).unwrap();
@@ -785,7 +785,7 @@ fn a_style_brush_or_symbol_held_across_file_revert_is_not_dropped_on_the_canvas(
         app.run("path.create", json!({"anchors": [{"x": 200, "y": 150}, {"x": 380, "y": 150}]})).unwrap();
         app.run("select.none", json!({})).unwrap();
         let folder = vectorcraft_testkit::TempDir::new("canvas-panel-item-drop-revert");
-        let path = folder.join("drawing.vectorcraft");
+        let path = folder.join("drawing.kashida");
         app.run("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();
         app.run("shape.ellipse", json!({"x": 20, "y": 250, "width": 20, "height": 20})).unwrap();
         app.run("select.none", json!({})).unwrap();

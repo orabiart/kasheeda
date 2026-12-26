@@ -227,7 +227,7 @@ pub fn save_format(format: Option<&str>, path: Option<&str>) -> std::result::Res
 }
 
 /// `path` for a template in format `f`: kept when its extension names `f`, with the extension
-/// replaced when it names another format (`card.png` → `card.vctemplate`), else with `f`'s
+/// replaced when it names another format (`card.png` → `card.katemp`), else with `f`'s
 /// extension added (`card`, `card v1.2`).
 fn template_path(path: &str, f: &Format) -> String {
     let ext = f.extensions[0];
@@ -1417,7 +1417,7 @@ pub(super) fn specs() -> Vec<CommandSpec> {
             "Save as Template…",
             ["File"],
             None,
-            "{…as document.save} {path? (saved with the format's extension: one naming another format is replaced, and one is added to a name without it), format?: template (default) | ait (also when format is not given and the path ends in .ait), compress?, version?, preview?, precision?} a template that opens as a new untitled document: a native template (.vctemplate), or a PDF-compatible .ait written as a .ai file is (the .ai options and the PDF options, as document.save takes them for .ai; aiVersion 7 is an error); the document is unchanged → {path, format, bytes, warnings}; no path → {dataBase64, format, name: \"<name> template.<ext>\", folder: the Templates folder (preference templatesFolder), warnings}. Under automation read roots, it is refused, before any file is written, while the document links a JavaScript file outside them, as document.save refuses it",
+            "{…as document.save} {path? (saved with the format's extension: one naming another format is replaced, and one is added to a name without it), format?: template (default) | ait (also when format is not given and the path ends in .ait), compress?, version?, preview?, precision?} a template that opens as a new untitled document: a native template (.katemp), or a PDF-compatible .ait written as a .ai file is (the .ai options and the PDF options, as document.save takes them for .ai; aiVersion 7 is an error); the document is unchanged → {path, format, bytes, warnings}; no path → {dataBase64, format, name: \"<name> template.<ext>\", folder: the Templates folder (preference templatesFolder), warnings}. Under automation read roots, it is refused, before any file is written, while the document links a JavaScript file outside them, as document.save refuses it",
             has_doc,
             |s, p| save(s, SaveMode::Template, p)
         ),

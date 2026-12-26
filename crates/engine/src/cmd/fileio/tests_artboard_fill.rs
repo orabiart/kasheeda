@@ -60,7 +60,7 @@ fn file(s: &mut Session, p: Value) -> Vec<u8> {
 /// The file `bytes` named `name`, opened in a new session.
 fn opened(name: &str, bytes: &[u8]) -> Session {
     let mut s = Session::new();
-    s.execute("document.open", &json!({"name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap();
     s
 }
 

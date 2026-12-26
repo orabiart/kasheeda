@@ -33,7 +33,13 @@ pub struct Pending {
     pub hidden: bool,
     /// [`crate::export_progress::now`] when the read started.
     pub(crate) started: f64,
+    /// What the read has done: the pages it has read, so the window's bar moves.
+    pub progress: std::sync::Arc<fileio::progress::Progress>,
 }
+
+/// The longest a file may take to open before the read stops and says so: an import that runs this
+/// long is not one a person is waiting for.
+pub const IMPORT_LIMIT: std::time::Duration = std::time::Duration::from_secs(120);
 
 /// The files being read.
 #[derive(Default)]
@@ -91,13 +97,16 @@ pub fn start_with(app: &mut VectorcraftApp, path: &str, bytes: Vec<u8>, params: 
     let opener = scope.clone();
     let token = CancelToken::new();
     let raised = token.clone();
+    let progress = fileio::progress::Progress::new();
+    let reporting = progress.clone();
     app.jobs().spawn(
         "vectorcraft-open",
         Box::new(move || {
             let r = scope
                 .run(|| {
                     vectorcraft_engine::guard::catch_panic(|| {
-                        cancel::scope(&raised, None, || {
+                        cancel::scope(&raised, Some(reporting.sink()), || {
+                            cancel::with_deadline(IMPORT_LIMIT);
                             // A profile question Edit › Color Settings asks waits for the UI thread.
                             fileio::read_for_open_asking(&name, &bytes, Some(name.clone()), &open_params, update_links, low_res_proxy_eps, true)
                                 .map_err(|e| e.to_string())
@@ -111,7 +120,7 @@ pub fn start_with(app: &mut VectorcraftApp, path: &str, bytes: Vec<u8>, params: 
             let _ = tx.send(r);
         }),
     );
-    track(app, path, done, opener, token)
+    track(app, path, done, opener, token, progress)
 }
 
 /// Do the rest of the read of `file`, read for File › Open from `path` once its profile question
@@ -133,14 +142,21 @@ pub(crate) fn finish_answered(app: &mut VectorcraftApp, path: &str, file: ReadFi
             let _ = tx.send(r);
         }),
     );
-    track(app, path, done, scope, CancelToken::new())
+    track(app, path, done, scope, CancelToken::new(), fileio::progress::Progress::new())
 }
 
 /// Lists the file being read for `path` and tells the status bar → `{background: true, status}`.
-fn track(app: &mut VectorcraftApp, path: &str, done: Receiver<Result<ReadFile, String>>, scope: ScopeHandle, token: CancelToken) -> Value {
+fn track(
+    app: &mut VectorcraftApp,
+    path: &str,
+    done: Receiver<Result<ReadFile, String>>,
+    scope: ScopeHandle,
+    token: CancelToken,
+    progress: std::sync::Arc<fileio::progress::Progress>,
+) -> Value {
     let label = format!("Opening {}", fileio::file_name(path));
     let started = crate::export_progress::now(app);
-    app.opening.pending.push(Pending { path: path.to_string(), label: label.clone(), done, scope, token, hidden: false, started });
+    app.opening.pending.push(Pending { path: path.to_string(), label: label.clone(), done, scope, token, hidden: false, started, progress });
     let status = format!("{label}…");
     app.status(status.clone());
     json!({ "background": true, "status": status })
@@ -237,11 +253,16 @@ pub(crate) fn shown(app: &VectorcraftApp) -> Option<Shown> {
     let waiting: Vec<&Pending> = app.opening.pending.iter().filter(|p| !p.hidden).collect();
     let first = *waiting.first()?;
     let more = waiting.len() - 1;
+    let (done, total) = first.progress.counts();
     Some(Shown {
         title: format!("{}…", crate::i18n::msg(&first.label)),
-        step: tl!("Reading the file…").to_string(),
-        fraction: None,
-        counts: None,
+        step: if total > 0 {
+            crate::i18n::fmt(tl!("Reading page {done} of {total}"), &[("done", &done.to_string()), ("total", &total.to_string())])
+        } else {
+            tl!("Reading the file…").to_string()
+        },
+        fraction: first.progress.fraction().map(|f| f as f32),
+        counts: (total > 0).then(|| format!("{done} / {total}")),
         queued: (more > 0).then(|| crate::i18n::tn(more as u64, "{n} more file waiting", "{n} more files waiting").to_string()),
         started: first.started,
         cancel: "file.cancelOpen",

@@ -7,10 +7,13 @@ use std::sync::{Mutex, PoisonError};
 // PLAN: assumed import paths through the `craft_ui` facade, as in `prefs_dialog.rs`.
 use craft::host::{PickKind, PickRequest};
 use craft::theme::Rgba;
+use craft::behavior::Mixed;
 use craft::ui::buttons::Button;
 use craft::ui::contract::{Bind, Entry, Props as _, Show as _, ShowContainer as _};
 use craft::ui::form::{SliderField, SliderFieldLayout};
+use craft::ui::display::Text;
 use craft::ui::layout_components::Row;
+use craft::ui::text::TextField;
 use craft::ui::patterns::preferences::{GroupSpec, PageSpec, PathSetting, PrefValue, PreferencesDraft, PreferencesModel, RowKind, RowSpec};
 use craft::ui::runtime::env::{LengthUnits, UnitKind};
 use serde_json::{Map, Value, json};

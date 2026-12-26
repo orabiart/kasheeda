@@ -429,3 +429,50 @@ fn the_wells_show_a_gradient_and_none_as_the_tools_proxy_does() {
         assert!(color.shows_value(well), "the Color panel shows a well that reads as {well:?}");
     }
 }
+
+/// A colour typed in CMYK keeps the numbers it was typed with in an RGB document: the panel sends
+/// the colour in its own model and the document stores it as it came, so reading it back gives the
+/// same CMYK values rather than a conversion of them.
+#[test]
+fn a_cmyk_colour_typed_in_an_rgb_document_keeps_its_numbers() {
+    let mut app = app();
+    app.session.fill_active = true;
+    let typed = Color::cmyk(0.2, 0.4, 0.0, 0.1);
+    // The panel's own commit path: the value its CMYK rows build, sent as the colour it is.
+    app.run("paint.setFill", json!({"color": crate::panels::color_json(&typed), "keepModel": true})).unwrap();
+    let stored = crate::panels::current_paints(&app).0.color().expect("a solid fill");
+    assert_eq!(stored, typed, "the document keeps the CMYK numbers typed");
+    // And the panel shows those numbers, not a conversion of them.
+    let shown = model_values(&stored);
+    assert_eq!(shown.model, "cmyk");
+    for (got, want) in shown.values.iter().zip([20.0, 40.0, 0.0, 10.0]) {
+        assert!((got - want).abs() < 0.01, "{shown:?}");
+    }
+}
+
+/// The same colour survives a save and an open: a CMYK swatch in an RGB document comes back CMYK
+/// with its numbers.
+#[test]
+fn a_cmyk_swatch_keeps_its_space_through_a_save_and_open() {
+    let mut app = app();
+    let typed = Color::cmyk(0.15, 0.35, 0.05, 0.2);
+    app.run("swatch.new", json!({"name": "Ink", "color": crate::panels::color_json(&typed), "keepModel": true})).unwrap();
+    let saved = vectorcraft_format::save(&app.session.active().unwrap().doc, false);
+    app.run("document.open", json!({"name": "ink.ka", "dataBase64": vectorcraft_format::base64_encode(&saved)})).unwrap();
+    let doc = &app.session.active().unwrap().doc;
+    let swatch = doc.swatches.iter().find(|s| s.name == "Ink").expect("the swatch");
+    assert_eq!(swatch.paint.color(), Some(typed), "the swatch keeps its CMYK numbers");
+}
+
+/// A mode change inside the panel leaves a colour that is already in that model alone, so the
+/// numbers typed into its CMYK fields stay as typed; a colour in another model still converts.
+#[test]
+fn a_mode_change_leaves_a_colour_that_is_already_in_that_model_alone() {
+    let mut app = app();
+    let typed = Color::cmyk(0.12, 0.34, 0.56, 0.07);
+    app.run("paint.setFill", json!({"color": crate::panels::color_json(&typed), "keepModel": true})).unwrap();
+    let tgt = target_now(&app);
+    assert!(keeps_its_model(ColorPanelMode::CmykSliders, &tgt), "a CMYK colour in CMYK mode keeps its numbers");
+    assert!(!keeps_its_model(ColorPanelMode::RgbSliders, &tgt), "picking RGB converts it");
+    assert_eq!(tgt.color(), Some(typed));
+}

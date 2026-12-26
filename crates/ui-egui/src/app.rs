@@ -152,6 +152,7 @@ impl VectorcraftApp {
                 zoom_tool: None,
                 selection_box: None,
                 selection_bounds: None,
+                neighbour_bounds: None,
                 selection_marks: None,
                 content_bounds: Vec::new(),
                 variable_rows: None,
@@ -660,18 +661,32 @@ impl VectorcraftApp {
     /// Window › Arrange › Tile is on) and the isolation bar over it. While the current document is
     /// in a floating window, the tab strip's document draws as a pane.
     pub(crate) fn canvas_area(&mut self, ui: &mut egui::Ui) {
+        #[cfg(test)]
+        let started = monotonic_ms();
+        self.canvas_area_inner(ui);
+        #[cfg(test)]
+        crate::test_perf::panel_ms("\u{ab}canvas\u{bb}", monotonic_ms() - started);
+    }
+
+    fn canvas_area_inner(&mut self, ui: &mut egui::Ui) {
         let opening = !self.opening.pending.is_empty();
         let presenting = self.ui.presenting();
         let large_tabs = self.session.prefs.large_tabs;
         // The tab strip and the document are two closures of one panel: they take the app in
         // turn, and a borrow that fails (a closure re-entered) skips its part.
         let app = std::cell::RefCell::new(self);
+        #[cfg(test)]
+        let panel_started = monotonic_ms();
         CanvasPanel::new()
             .opening(opening)
             .large_tabs(large_tabs)
             .tabs(|ui, _cx| {
                 if !presenting && let Ok(mut app) = app.try_borrow_mut() {
+                    #[cfg(test)]
+                    let tabs_from = monotonic_ms();
                     chrome::doc_tabs(&mut app, ui);
+                    #[cfg(test)]
+                    crate::test_perf::panel_ms("\u{ab}doc tabs\u{bb}", monotonic_ms() - tabs_from);
                 }
             })
             .show(ui, |ui, _cx| {
@@ -695,7 +710,11 @@ impl VectorcraftApp {
                             crate::doc_windows::show_window(app, w);
                         }
                     } else {
+                        #[cfg(test)]
+                        let shown_from = monotonic_ms();
                         canvas::show(app, ui);
+                        #[cfg(test)]
+                        crate::test_perf::panel_ms("\u{ab}canvas show\u{bb}", monotonic_ms() - shown_from);
                     }
                 }
                 // Over the canvas inside the rulers, so the rulers and scroll bars stay uncovered.
@@ -707,16 +726,25 @@ impl VectorcraftApp {
                     chrome::isolation_bar(app, ui, view.rect);
                 }
             });
+        #[cfg(test)]
+        crate::test_perf::panel_ms("\u{ab}canvas panel\u{bb}", monotonic_ms() - panel_started);
     }
 
     /// Lay out the whole window, once per pass. The guard confines a pass that carries injected
     /// input to the automation roots and turns a panic into an error message.
     pub fn ui(&mut self, ui: &mut egui::Ui) {
+        // KASHEEDA: the launch ends at the first frame; silent unless asked for.
+        crate::startup_timing::first_frame();
         let ctx = ui.ctx().clone();
         if ctx.current_pass_index() == 0 && self.ticked_pass != Some(ctx.cumulative_pass_nr()) {
             self.perf.early_events_ms = 0.0;
         }
         self.adopt_context(&ctx);
+        // KASHEEDA (probe): a program started with `KASHEEDA_KASHIDA_PROBE` set opens a document and
+        // places one Arabic word, so a script on a real machine can put the mouse on its handle.
+        if std::env::var_os("KASHEEDA_KASHIDA_PROBE").is_some() {
+            crate::kasheeda_kashida::probe_document(self, &ctx);
+        }
         let confined = self.automation_scope(&ctx);
         if let Err(msg) = file_access::confine(confined.as_ref(), || {
             vectorcraft_engine::guard::catch_panic(|| {
@@ -856,11 +884,17 @@ pub(crate) fn root_env(prefs: &vectorcraft_engine::Prefs, native_ppp: f32, print
     let scaling = applied_ui_scaling(prefs.ui_scaling);
     // Kasheeda's own light greys (warm off-white, ink a dark grey) replace the suite's where it has
     // them; every other theme resolves as it ships.
-    let base = match theme::kasheeda_theme(&theme) {
+    // A theme of the user's own (`Themes/<ui_theme>.katheme`) takes the place of the built-in one.
+    let base = match theme::user_theme(prefs) {
         Some(def) => RootEnv::new().library_theme(def),
-        None => RootEnv::new().theme(theme),
+        None => match theme::kasheeda_theme(&theme) {
+            Some(def) => RootEnv::new().library_theme(def),
+            None => RootEnv::new().theme(theme),
+        },
     };
     let mut root = base.mode(mode).accent(accent).scale(Scale::new(scaling)).tooltips(prefs.show_tool_tips);
+    // Interface Density: the roomier set or the dense one; every size below it follows the choice.
+    root = root.density(theme::density(prefs));
     // Painted tool cursors grow with UI Scaling only when Scale Cursor Proportional to UI is on.
     root = root.cursor_follows_zoom(prefs.scale_cursor_with_ui);
     root.sizes = theme::app_sizes();

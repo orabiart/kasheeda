@@ -209,7 +209,7 @@ fn general_in(unit: &str) -> Session {
 
 /// `bytes` opened as `name` in `s` → the opened document's units.
 fn opened_units(s: &mut Session, name: &str, bytes: &[u8]) -> Unit {
-    s.execute("document.open", &json!({"name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap();
     units(s)
 }
 
@@ -240,7 +240,7 @@ fn files_that_record_no_units_open_in_the_general_unit() {
     assert_eq!(opened_units(&mut s, "image.png", &png), Unit::Millimeters, "nor does an image");
     assert_eq!(opened_units(&mut s, "old.ai", &ai), Unit::Millimeters, "nor a .ai without ruler units");
     // Only the units change: the page keeps its size in points.
-    s.execute("document.open", &json!({"name": "plain.pdf", "dataBase64": vectorcraft_format::base64_encode(&pdf)})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "plain.pdf", "dataBase64": vectorcraft_format::base64_encode(&pdf)})).unwrap();
     let board = s.doc().unwrap().doc.artboards[0].rect;
     assert!((board.width() - 120.0).abs() < 1e-6 && (board.height() - 60.0).abs() < 1e-6, "{board:?}");
     // With the preference left at points, they open in points as before.
@@ -253,7 +253,7 @@ fn files_that_record_units_keep_them_whatever_the_general_unit() {
     let mut s = general_in("Millimeters");
     assert_eq!(opened_units(&mut s, "inches.ai", &postscript_ai("%AI5_RulerUnits: 0\n")), Unit::Inches, "a .ai's ruler units");
     assert_eq!(opened_units(&mut s, "points.ai", &postscript_ai("%AI5_RulerUnits: 2\n")), Unit::Points, "ruler units in points are kept too");
-    assert_eq!(opened_units(&mut s, "saved.vectorcraft", &exported("Inches", "vectorcraft")), Unit::Inches, "a native file");
+    assert_eq!(opened_units(&mut s, "saved.ka", &exported("Inches", "vectorcraft")), Unit::Inches, "a native file");
     let svg = r#"<svg xmlns="http://www.w3.org/2000/svg" width="2in" height="1in" viewBox="0 0 144 72"><rect width="10" height="10"/></svg>"#;
     assert_eq!(opened_units(&mut s, "inches.svg", svg.as_bytes()), Unit::Inches, "an SVG's root size");
 }
@@ -266,7 +266,7 @@ fn revert_reopens_a_file_without_units_in_the_general_unit() {
     std::fs::write(&path, vectorcraft_testkit::pdf::pdf(&[vectorcraft_testkit::pdf::PdfPage::new(120.0, 60.0, "0 0 0 rg 10 10 50 30 re f")], None))
         .unwrap();
     let mut s = general_in("Millimeters");
-    s.execute("document.open", &json!({"path": path.to_string_lossy()})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path.to_string_lossy()})).unwrap();
     assert_eq!(units(&s), Unit::Millimeters);
     s.execute("shape.rectangle", &json!({"x": 1, "y": 1, "width": 5, "height": 5})).unwrap();
     s.execute("document.setUnits", &json!({"units": "Inches"})).unwrap();

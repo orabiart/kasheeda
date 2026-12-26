@@ -128,7 +128,7 @@ pub(crate) fn save(s: &mut Session, path: &str) {
 }
 
 pub(crate) fn open(s: &mut Session, path: &str) -> Value {
-    s.execute("document.open", &json!({"path": path})).unwrap()
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap()
 }
 
 #[test]
@@ -146,7 +146,7 @@ fn a_placed_link_records_the_file_and_the_document_saves_only_a_preview() {
     assert!(link.modified.is_some_and(|m| m > 1_600_000_000_000), "{link:?}");
     let blob = &s.doc().unwrap().doc.images[&im.key];
     assert!(blob.proxy.is_some() && !blob.is_proxy(), "full pixels, with a preview to save");
-    let doc_path = dir.file("poster.vectorcraft");
+    let doc_path = dir.file("poster.ka");
     save(&mut s, &doc_path);
     let mut saved: Value = serde_json::from_slice(&std::fs::read(&doc_path).unwrap()).unwrap();
     let entry = &saved["images"][&im.key];
@@ -297,11 +297,11 @@ fn the_relative_path_finds_the_file_after_the_folder_moves() {
     write(&pic, &png(600, 300, RED));
     let mut s = session();
     let id = place(&mut s, &pic);
-    save(&mut s, &a.file("poster.vectorcraft"));
+    save(&mut s, &a.file("poster.ka"));
     // Move the document with its links: the old folder is gone.
     std::fs::remove_dir_all(&b.0).unwrap();
     std::fs::rename(&a.0, &b.0).unwrap();
-    let r = open(&mut s, &b.file("poster.vectorcraft"));
+    let r = open(&mut s, &b.file("poster.ka"));
     assert_eq!((r["missingLinks"].clone(), r["modifiedLinks"].clone()), (json!([]), json!([])), "{r}");
     let moved = b.file("art/photo.png");
     let im = image(&s, id);
@@ -324,29 +324,29 @@ fn a_missing_link_keeps_its_relative_path_when_the_moved_document_is_saved() {
     write(&pic, &png(600, 300, RED));
     let mut s = session();
     let id = place(&mut s, &pic);
-    save(&mut s, &a.file("poster.vectorcraft"));
+    save(&mut s, &a.file("poster.ka"));
     // Move the document and its links, then take the links away.
     std::fs::remove_dir_all(&b.0).unwrap();
     std::fs::rename(&a.0, &b.0).unwrap();
     std::fs::rename(b.0.join("art"), away.0.join("art")).unwrap();
-    let r = open(&mut s, &b.file("poster.vectorcraft"));
+    let r = open(&mut s, &b.file("poster.ka"));
     assert_eq!(r["missingLinks"][0]["name"].as_str(), Some("photo.png"), "{r}");
-    save(&mut s, &b.file("poster.vectorcraft"));
+    save(&mut s, &b.file("poster.ka"));
     std::fs::create_dir_all(b.0.join("copies")).unwrap();
-    save(&mut s, &b.file("copies/poster.vectorcraft"));
+    save(&mut s, &b.file("copies/poster.ka"));
     let relative = |path: &str| {
         let mut saved: Value = serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
         saved_image(&mut saved)["link"]["relative"].as_str().map(str::to_string)
     };
-    assert_eq!(relative(&b.file("poster.vectorcraft")).as_deref(), Some("art/photo.png"));
-    assert_eq!(relative(&b.file("copies/poster.vectorcraft")).as_deref(), Some("../art/photo.png"));
+    assert_eq!(relative(&b.file("poster.ka")).as_deref(), Some("art/photo.png"));
+    assert_eq!(relative(&b.file("copies/poster.ka")).as_deref(), Some("../art/photo.png"));
     // Saved again where the last save put it, the file is still named from the folder it was read from.
     s.execute("document.save", &json!({})).unwrap();
-    assert_eq!(relative(&b.file("copies/poster.vectorcraft")).as_deref(), Some("../art/photo.png"));
+    assert_eq!(relative(&b.file("copies/poster.ka")).as_deref(), Some("../art/photo.png"));
     // The links come back: both saved documents find the file.
     std::fs::rename(away.0.join("art"), b.0.join("art")).unwrap();
     let moved = b.file("art/photo.png");
-    for doc in [b.file("poster.vectorcraft"), b.file("copies/poster.vectorcraft")] {
+    for doc in [b.file("poster.ka"), b.file("copies/poster.ka")] {
         let r = open(&mut s, &doc);
         assert_eq!(&r["missingLinks"], &json!([]), "{doc}: {r}");
         assert_eq!(Path::new(&image(&s, id).link.unwrap().path), Path::new(&moved), "{doc}");
@@ -363,7 +363,7 @@ fn a_file_found_elsewhere_then_missing_keeps_the_place_it_was_found() {
     write(&pic, &png(600, 300, RED));
     let mut s = session();
     let id = place(&mut s, &pic);
-    let doc = dir.file("poster.vectorcraft");
+    let doc = dir.file("poster.ka");
     save(&mut s, &doc);
     let beside = dir.file("photo.png");
     std::fs::rename(&pic, &beside).unwrap();
@@ -387,9 +387,9 @@ fn a_file_update_links_finds_after_a_save_elsewhere_keeps_its_place() {
     write(&pic, &png(600, 300, RED));
     let mut s = session();
     let id = place(&mut s, &pic);
-    save(&mut s, &a.file("poster.vectorcraft"));
-    open(&mut s, &a.file("poster.vectorcraft"));
-    let doc = b.file("poster.vectorcraft");
+    save(&mut s, &a.file("poster.ka"));
+    open(&mut s, &a.file("poster.ka"));
+    let doc = b.file("poster.ka");
     save(&mut s, &doc);
     let beside = b.file("photo.png");
     std::fs::rename(&pic, &beside).unwrap();
@@ -412,12 +412,12 @@ fn a_file_found_beside_the_last_save_is_written_where_it_was_found() {
     write(&a.file("art/photo.png"), &png(600, 300, RED));
     let mut s = session();
     place(&mut s, &a.file("art/photo.png"));
-    save(&mut s, &a.file("poster.vectorcraft"));
-    open(&mut s, &a.file("poster.vectorcraft"));
-    save(&mut s, &b.file("poster.vectorcraft"));
+    save(&mut s, &a.file("poster.ka"));
+    open(&mut s, &a.file("poster.ka"));
+    save(&mut s, &b.file("poster.ka"));
     std::fs::rename(a.0.join("art"), b.0.join("art")).unwrap();
-    save(&mut s, &c.file("poster.vectorcraft"));
-    let r = open(&mut s, &c.file("poster.vectorcraft"));
+    save(&mut s, &c.file("poster.ka"));
+    let r = open(&mut s, &c.file("poster.ka"));
     assert_eq!(&r["missingLinks"], &json!([]), "{r}");
 }
 
@@ -433,17 +433,17 @@ fn a_missing_link_comes_back_where_the_document_saved_elsewhere_looks_for_it() {
     write(&a.file("art/photo.png"), &png(600, 300, RED));
     let mut s = session();
     place(&mut s, &a.file("art/photo.png"));
-    save(&mut s, &a.file("poster.vectorcraft"));
+    save(&mut s, &a.file("poster.ka"));
     std::fs::remove_dir_all(&b.0).unwrap();
     std::fs::rename(&a.0, &b.0).unwrap();
     std::fs::rename(b.0.join("art"), away.0.join("art")).unwrap();
-    open(&mut s, &b.file("poster.vectorcraft"));
-    save(&mut s, &c.file("poster.vectorcraft"));
+    open(&mut s, &b.file("poster.ka"));
+    save(&mut s, &c.file("poster.ka"));
     std::fs::rename(away.0.join("art"), b.0.join("art")).unwrap();
     let r = s.execute("links.check", &json!({})).unwrap();
     let found = r["links"][0]["found"].as_str().map(Path::new);
     assert_eq!((r["missing"].as_u64(), found), (Some(0), Some(Path::new(&b.file("art/photo.png")))), "{r}");
-    let r = open(&mut s, &c.file("poster.vectorcraft"));
+    let r = open(&mut s, &c.file("poster.ka"));
     assert_eq!(&r["missingLinks"], &json!([]), "{r}");
 }
 
@@ -497,18 +497,18 @@ fn links_outside_the_layers_find_their_files_after_the_folder_moves() {
         out
     };
     assert_eq!(paths(&s), files(&a));
-    save(&mut s, &a.file("poster.vectorcraft"));
+    save(&mut s, &a.file("poster.ka"));
     // Move the document with its links: the old folder is gone.
     std::fs::remove_dir_all(&b.0).unwrap();
     std::fs::rename(&a.0, &b.0).unwrap();
-    let r = open(&mut s, &b.file("poster.vectorcraft"));
+    let r = open(&mut s, &b.file("poster.ka"));
     assert_eq!((r["missingLinks"].clone(), r["modifiedLinks"].clone()), (json!([]), json!([])), "{r}");
     assert_eq!(paths(&s), files(&b), "the links follow the files");
     // Saved again and moved again.
-    save(&mut s, &b.file("poster.vectorcraft"));
+    save(&mut s, &b.file("poster.ka"));
     std::fs::remove_dir_all(&c.0).unwrap();
     std::fs::rename(&b.0, &c.0).unwrap();
-    let r = open(&mut s, &c.file("poster.vectorcraft"));
+    let r = open(&mut s, &c.file("poster.ka"));
     assert_eq!((r["missingLinks"].clone(), r["modifiedLinks"].clone()), (json!([]), json!([])), "{r}");
     assert_eq!(paths(&s), files(&c));
 }
@@ -528,11 +528,11 @@ fn a_symbols_link_to_a_moved_and_modified_file_takes_its_new_path() {
     s.execute("symbol.new", &json!({"name": "Mark", "ids": [id.0]})).unwrap();
     let in_symbol = stored_image_in(&s, StoredRoot::Symbol(0));
     let id = place(&mut s, &pic);
-    save(&mut s, &a.file("poster.vectorcraft"));
+    save(&mut s, &a.file("poster.ka"));
     write(&pic, &png(30, 30, BLUE));
     std::fs::remove_dir_all(&b.0).unwrap();
     std::fs::rename(&a.0, &b.0).unwrap();
-    let r = open(&mut s, &b.file("poster.vectorcraft"));
+    let r = open(&mut s, &b.file("poster.ka"));
     assert_eq!((r["modifiedLinks"].clone(), r["updatedLinks"][0]["ids"].clone()), (json!([]), json!([id.0, in_symbol.0])), "{r}");
     let moved = PathBuf::from(b.file("art/photo.png"));
     let blue = png(30, 30, BLUE);
@@ -558,7 +558,7 @@ fn a_symbols_link_without_a_relative_path_follows_the_moved_file() {
     let id = place(&mut s, &pic);
     s.execute("symbol.new", &json!({"name": "Mark", "ids": [id.0]})).unwrap();
     place(&mut s, &pic);
-    let doc_path = a.file("poster.vectorcraft");
+    let doc_path = a.file("poster.ka");
     save(&mut s, &doc_path);
     // Removes the relative path of every link under `v` → how many it removed.
     fn unrelative(v: &mut Value) -> usize {
@@ -580,7 +580,7 @@ fn a_symbols_link_without_a_relative_path_follows_the_moved_file() {
     std::fs::write(&doc_path, serde_json::to_vec(&saved).unwrap()).unwrap();
     std::fs::remove_dir_all(&b.0).unwrap();
     std::fs::rename(&a.0, &b.0).unwrap();
-    let r = open(&mut s, &b.file("poster.vectorcraft"));
+    let r = open(&mut s, &b.file("poster.ka"));
     assert_eq!((r["missingLinks"].clone(), r["modifiedLinks"].clone()), (json!([]), json!([])), "{r}");
     let mut paths = vec![];
     s.doc().unwrap().doc.visit_images(|_, im| paths.push(PathBuf::from(&im.link.as_ref().unwrap().path)));
@@ -891,7 +891,7 @@ fn embed_reads_a_distorted_images_file_between_its_corners() {
     s.execute("object.distort", &json!({"corners": [[150, 100], [250, 110], [260, 200], [140, 190]]})).unwrap();
     let corners = |s: &Session| s.doc().unwrap().doc.node(id).unwrap().image_corners().unwrap();
     let before = corners(&s);
-    let doc_path = dir.file("poster.vectorcraft");
+    let doc_path = dir.file("poster.ka");
     save(&mut s, &doc_path);
     std::fs::remove_file(&photo).unwrap();
     open(&mut s, &doc_path);
@@ -1116,7 +1116,7 @@ fn links_commands_act_on_images_outside_the_layers_by_id() {
 fn open_reports_links_outside_the_layers_by_id() {
     let dir = Folder::new("nested-open");
     let mut s = nested_links(&dir);
-    let path = dir.file("poster.vectorcraft");
+    let path = dir.file("poster.ka");
     save(&mut s, &path);
     let ids: Vec<u64> = NESTED.iter().map(|name| row_id(&mut s, name)).collect();
     std::fs::remove_file(dir.file("symbol.png")).unwrap();
@@ -1136,7 +1136,7 @@ fn nested_objects_that_repeat_ids_open_with_ids_of_their_own() {
     let dir = Folder::new("nested-repeat");
     let mut s = nested_links(&dir);
     let layer_image = place(&mut s, &dir.file("symbol.png"));
-    let path = dir.file("poster.vectorcraft");
+    let path = dir.file("poster.ka");
     save(&mut s, &path);
     // The symbol's image takes the id of the image in the layers, the mask's image none.
     let mut saved: Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
@@ -1332,7 +1332,7 @@ fn links_in_stored_brush_art_open_by_id_and_unreadable_entries_stay() {
         Ok(())
     })
     .unwrap();
-    let path = dir.file("poster.vectorcraft");
+    let path = dir.file("poster.ka");
     save(&mut s, &path);
     std::fs::remove_file(dir.file("scatter.png")).unwrap();
     let r = open(&mut s, &path);
@@ -1420,7 +1420,7 @@ fn a_missing_link_renders_its_preview_and_relinks() {
     let mut s = session();
     let id = place(&mut s, &pic);
     let placed = bounds(&s, id);
-    let doc_path = dir.file("poster.vectorcraft");
+    let doc_path = dir.file("poster.ka");
     save(&mut s, &doc_path);
     std::fs::remove_file(&pic).unwrap();
     let r = open(&mut s, &doc_path);
@@ -1498,7 +1498,7 @@ fn relink_missing_links_from_this_folder_finds_the_others_by_name() {
             place(&mut s, &dir.file(n))
         })
         .collect();
-    let doc_path = dir.file("poster.vectorcraft");
+    let doc_path = dir.file("poster.ka");
     save(&mut s, &doc_path);
     // d.png stays where it was: it isn't missing.
     for n in &names[..3] {
@@ -1554,7 +1554,7 @@ fn relink_each_with_copy_copies_nothing_when_a_file_cant_be_read() {
     write(&two, &png(60, 30, RED));
     let mut s = session();
     let (a, c) = (place(&mut s, &one), place(&mut s, &two));
-    save(&mut s, &dir.file("doc/poster.vectorcraft"));
+    save(&mut s, &dir.file("doc/poster.ka"));
     let (x, bad) = (dir.file("new/x.png"), dir.file("new/broken.png"));
     write(&x, &png(60, 30, BLUE));
     write(&bad, b"not an image");
@@ -1576,7 +1576,7 @@ fn relink_with_copy_names_the_documents_folder_by_its_name_outside_the_read_root
     write(&one, &png(60, 30, RED));
     let mut s = session();
     let a = place(&mut s, &one);
-    save(&mut s, &dir.file("doc/poster.vectorcraft"));
+    save(&mut s, &dir.file("doc/poster.ka"));
     let x = dir.file("new/x.png");
     write(&x, &png(60, 30, BLUE));
     let (new, doc) = (Path::new(&x).parent().unwrap().to_path_buf(), Path::new(&one).parent().unwrap().to_path_buf());
@@ -1659,7 +1659,7 @@ fn a_classic_mac_path_is_found_by_its_file_name() {
     place(&mut s, &pic);
     let mut v: Value = serde_json::from_slice(&vectorcraft_format::save(&s.doc().unwrap().doc, false)).unwrap();
     saved_image(&mut v)["link"] = json!({ "path": CLASSIC });
-    let doc_path = dir.file("poster.vectorcraft");
+    let doc_path = dir.file("poster.ka");
     write(&doc_path, &serde_json::to_vec(&v).unwrap());
     let r = open(&mut s, &doc_path);
     let id = s.doc().unwrap().doc.layers[0].children().unwrap()[0].id;
@@ -1741,7 +1741,7 @@ fn a_linked_file_whose_pixels_cant_be_read_is_not_shown() {
     let mut s = session();
     let id = place(&mut s, &pic);
     let shown = image(&s, id);
-    let doc_path = dir.file("poster.vectorcraft");
+    let doc_path = dir.file("poster.ka");
     save(&mut s, &doc_path);
     let cut = dir.file("cut.png");
     write(&cut, &cut_png(300, 100));
@@ -1765,7 +1765,7 @@ fn a_modified_link_follows_the_update_links_preference() {
     let mut s = session();
     let id = place(&mut s, &pic);
     let placed = bounds(&s, id);
-    let doc_path = dir.file("poster.vectorcraft");
+    let doc_path = dir.file("poster.ka");
     save(&mut s, &doc_path);
     write(&pic, &png(400, 400, BLUE));
     let c = s.execute("links.check", &json!({})).unwrap();
@@ -1805,7 +1805,7 @@ fn low_res_proxy_eps_keeps_unchanged_preview_and_automatic_update_reads_modified
     write(&pic, &png(600, 300, RED));
     let mut s = session();
     let id = place(&mut s, &pic);
-    let doc_path = dir.file("poster.vectorcraft");
+    let doc_path = dir.file("poster.ka");
     save(&mut s, &doc_path);
     s.execute("prefs.set", &json!({"key": "lowResProxyEps", "value": true})).unwrap();
     s.execute("prefs.set", &json!({"key": "updateLinks", "value": "askWhenModified"})).unwrap();
@@ -1829,7 +1829,7 @@ fn low_res_proxy_eps_export_uses_full_resolution_from_the_linked_file() {
     write(&pic, &png(600, 300, RED));
     let mut s = session();
     let id = place(&mut s, &pic);
-    let doc_path = dir.file("poster.vectorcraft");
+    let doc_path = dir.file("poster.ka");
     save(&mut s, &doc_path);
     s.execute("prefs.set", &json!({"key": "lowResProxyEps", "value": true})).unwrap();
     let r = open(&mut s, &doc_path);
@@ -1900,7 +1900,7 @@ fn export_reads_a_changed_svg_link_into_its_own_images_only() {
     write(&dir.file("b.png"), &png(600, 300, RED));
     let mut s = session();
     open(&mut s, &svg_path);
-    let doc_path = dir.file("art.vectorcraft");
+    let doc_path = dir.file("art.ka");
     save(&mut s, &doc_path);
     std::fs::remove_file(dir.file("a.png")).unwrap();
     let blue = png(600, 300, BLUE);
@@ -1976,7 +1976,7 @@ fn a_file_read_for_opening_has_its_links_read_and_its_type_laid_out() {
     let r = s.execute("text.create", &json!({"x": 20, "y": 40, "text": "Linked files and type. ".repeat(12), "area": area})).unwrap();
     let text = NodeId(r["id"].as_u64().unwrap());
     s.execute("text.areaOptions", &json!({"ids": [text.0], "columns": 2})).unwrap();
-    let doc_path = dir.file("poster.vectorcraft");
+    let doc_path = dir.file("poster.ka");
     save(&mut s, &doc_path);
     std::fs::remove_file(&gone).unwrap();
     write(&changed, &png(200, 200, RED));
@@ -2022,7 +2022,7 @@ fn type_read_for_opening_has_the_layout_of_a_font_database_with_no_plans() {
         let id = doc.alloc_id();
         doc.insert(Some(layer), usize::MAX, vectorcraft_doc::Node::new(id, NodeKind::Text(Box::new(t)))).unwrap();
     }
-    let doc_path = dir.file("type.vectorcraft");
+    let doc_path = dir.file("type.ka");
     let bytes = vectorcraft_format::save_file(&doc);
     let file = cmd::fileio::read_for_open(&doc_path, &bytes, Some(doc_path.clone()), &Value::Null, false, false).unwrap();
     let mut seen = 0;
@@ -2081,7 +2081,7 @@ fn without_a_file_system_the_saved_preview_shows() {
     let doc = vectorcraft_format::load(&saved).unwrap();
     assert!(doc.images.values().all(|b| b.is_proxy()));
     assert!(near(centre_colour(&doc), RED), "the preview renders");
-    let r = s.execute("document.open", &json!({"name": "poster.vectorcraft", "dataBase64": vectorcraft_format::base64_encode(&saved)})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "name": "poster.ka", "dataBase64": vectorcraft_format::base64_encode(&saved)})).unwrap();
     assert_eq!(r["missingLinks"][0]["ids"], json!([id.0]));
     assert!(near(centre_colour(&s.doc().unwrap().doc), RED));
     // Exports carry the preview.
@@ -2112,12 +2112,12 @@ fn relative_paths_are_written_against_the_saved_file() {
             _ => None,
         }
     };
-    assert_eq!(rel(format!("{root}{sep}doc.vectorcraft")).as_deref(), Some("art/a.png"));
-    assert_eq!(rel(format!("{root}{sep}docs{sep}deep{sep}doc.vectorcraft")).as_deref(), Some("../../art/a.png"));
-    assert_eq!(rel(format!("{root}{sep}art{sep}doc.vectorcraft")).as_deref(), Some("a.png"));
+    assert_eq!(rel(format!("{root}{sep}doc.ka")).as_deref(), Some("art/a.png"));
+    assert_eq!(rel(format!("{root}{sep}docs{sep}deep{sep}doc.ka")).as_deref(), Some("../../art/a.png"));
+    assert_eq!(rel(format!("{root}{sep}art{sep}doc.ka")).as_deref(), Some("a.png"));
     if cfg!(windows) {
-        assert_eq!(rel("D:\\other\\doc.vectorcraft".into()), None, "another drive");
-        assert_eq!(rel("c:\\WORK\\doc.vectorcraft".into()).as_deref(), Some("art/a.png"), "without case");
+        assert_eq!(rel("D:\\other\\doc.ka".into()), None, "another drive");
+        assert_eq!(rel("c:\\WORK\\doc.ka".into()).as_deref(), Some("art/a.png"), "without case");
     }
 }
 
@@ -2128,7 +2128,7 @@ fn a_placed_document_brings_its_links_with_the_files_pixels() {
     write(&pic, &png(600, 300, RED));
     let mut s = session();
     place(&mut s, &pic);
-    let doc_path = dir.file("part.vectorcraft");
+    let doc_path = dir.file("part.ka");
     save(&mut s, &doc_path);
     let mut s = session();
     // As an editable copy (placed linked, it stays one locked object).
@@ -2224,7 +2224,7 @@ fn links_of_an_imported_file_are_found_by_their_relative_folder() {
     assert_eq!((l.path.as_str(), l.relative.as_deref()), ("/no/such/folder/src/photo.png", Some("src/photo.png")));
     assert!(proxy && l.size.is_none() && l.modified.is_none() && l.hash.is_none(), "{l:?}");
     // Saved beside it while the file is missing, the document keeps the folder the file is in.
-    let native = dir.file("poster.vectorcraft");
+    let native = dir.file("poster.ka");
     save(&mut s, &native);
     let mut saved: Value = serde_json::from_slice(&std::fs::read(&native).unwrap()).unwrap();
     assert_eq!(saved_image(&mut saved)["link"]["relative"].as_str(), Some("src/photo.png"));
@@ -2260,7 +2260,7 @@ fn a_recovered_copy_of_an_imported_file_keeps_its_links_folder() {
     s.recovery.set_store(store);
     let r = s.execute("file.recovery.restore", &json!({})).unwrap();
     assert_eq!(r["restored"].as_array().map(Vec::len), Some(1), "{r}");
-    let native = dir.file("poster.vectorcraft");
+    let native = dir.file("poster.ka");
     save(&mut s, &native);
     let mut saved: Value = serde_json::from_slice(&std::fs::read(&native).unwrap()).unwrap();
     assert_eq!(saved_image(&mut saved)["link"]["relative"].as_str(), Some("src/photo.png"));
@@ -2510,7 +2510,7 @@ fn svg_output_names_linked_image_files_a_caller_may_read() {
     place(&mut s, &inside);
     place(&mut s, &nested);
     place(&mut s, &web);
-    save(&mut s, &home.file("doc.vectorcraft"));
+    save(&mut s, &home.file("doc.ka"));
     let doc = std::sync::Arc::make_mut(&mut s.doc_mut().unwrap().doc);
     doc.update_links_where(|l| l.path == nested, |l| l.path = "lib/photo.png".into());
     doc.update_links_where(|l| l.path == web, |l| l.path = url.into());
@@ -2729,7 +2729,7 @@ fn confined_native_output_refuses_a_linked_image_file_outside_the_read_roots() {
     let a = place(&mut s, &photo);
     s.execute("select.set", &json!({"ids": [a.0]})).unwrap();
     s.execute("assets.add", &json!({"ids": [a.0]})).unwrap();
-    let own = home.file("own.vectorcraft");
+    let own = home.file("own.ka");
     s.execute("file.saveAs", &json!({"path": own})).unwrap();
     let before = std::fs::read(&own).unwrap();
     let roots = AutomationRoots::new(&[home.0.as_path()], &[home.0.as_path()]).unwrap();
@@ -2755,7 +2755,7 @@ fn confined_native_output_refuses_a_linked_image_file_outside_the_read_roots() {
     refused(&mut s, "document.export", json!({"format": "pdf", "path": file("export.pdf")}));
     refused(&mut s, "document.export", json!({"format": "ai", "path": file("export.ai")}));
     refused(&mut s, "document.export", json!({"format": "eps", "path": file("export.eps")}));
-    refused(&mut s, "document.export", json!({"format": "vectorcraft", "path": file("export.vectorcraft")}));
+    refused(&mut s, "document.export", json!({"format": "vectorcraft", "path": file("export.ka")}));
     refused(&mut s, "document.exportPdf", json!({}));
     refused(&mut s, "document.exportPdf", json!({"path": file("direct.pdf")}));
     refused(&mut s, "document.exportEps", json!({"path": file("direct.eps")}));
@@ -2765,7 +2765,7 @@ fn confined_native_output_refuses_a_linked_image_file_outside_the_read_roots() {
     // A saved `.ai` file has the artboards as its pages, whatever `useArtboards` says.
     refused(&mut s, "file.saveAs", json!({"path": file("save-as-art.ai"), "useArtboards": false}));
     refused(&mut s, "file.saveAs", json!({"path": file("save-as.eps")}));
-    refused(&mut s, "file.saveCopy", json!({"path": file("copy.vectorcraft")}));
+    refused(&mut s, "file.saveCopy", json!({"path": file("copy.ka")}));
     refused(&mut s, "file.saveAsTemplate", json!({}));
     refused(&mut s, "file.saveAsTemplate", json!({"format": "ait"}));
     refused(&mut s, "document.exportForScreens", json!({"folder": out, "formats": [{"format": "png"}, {"format": "vectorcraft"}]}));
@@ -2774,7 +2774,7 @@ fn confined_native_output_refuses_a_linked_image_file_outside_the_read_roots() {
     refused(&mut s, "assets.export", json!({"folder": out, "formats": [{"format": "eps"}]}));
     assert_eq!(std::fs::read(&own).unwrap(), before, "the document's own file is left as it was");
     let written: Vec<_> = std::fs::read_dir(&home.0).unwrap().map(|e| e.unwrap().file_name()).collect();
-    assert_eq!(written, ["own.vectorcraft"]);
+    assert_eq!(written, ["own.ka"]);
     assert_eq!(image(&s, a).link.map(|l| l.path), Some(photo));
 }
 
@@ -2911,7 +2911,7 @@ fn confined_native_output_leaves_out_an_export_folder_outside_the_read_roots() {
     let mut s = session();
     let r = s.execute("shape.rectangle", &json!({"x": 10, "y": 10, "width": 50, "height": 20})).unwrap();
     let rect: vectorcraft_doc::NodeId = serde_json::from_value(r["id"].clone()).unwrap();
-    s.execute("file.saveAs", &json!({"path": home.file("own.vectorcraft")})).unwrap();
+    s.execute("file.saveAs", &json!({"path": home.file("own.ka")})).unwrap();
     let set_folder = |s: &mut Session, folder: &str| {
         let doc = std::sync::Arc::make_mut(&mut s.doc_mut().unwrap().doc);
         doc.export_settings = serde_json::from_value(json!({"folder": folder, "prefix": "web-"})).unwrap();
@@ -2941,7 +2941,7 @@ fn confined_native_output_leaves_out_an_export_folder_outside_the_read_roots() {
         check(&carried_document("eps", &std::fs::read(&eps).unwrap()), folder, "eps copy");
         let _ = std::fs::remove_dir_all(&package);
         run(s, "file.package", json!({"folder": package, "report": false, "copyFonts": false}));
-        let packaged = std::fs::read(Path::new(&package).join("own Folder").join("own.vectorcraft")).unwrap();
+        let packaged = std::fs::read(Path::new(&package).join("own Folder").join("own.ka")).unwrap();
         check(&vectorcraft_format::load_file(&packaged).unwrap().doc, folder, "package");
     };
     set_folder(&mut s, &outside);
@@ -2964,7 +2964,7 @@ fn confined_svg_output_checks_the_images_of_placed_documents() {
     let roots = AutomationRoots::new(&[home.0.as_path()], &[home.0.as_path()]).unwrap();
     for (photo, outside) in [(away.file("photo.png"), true), (home.file("photo.png"), false)] {
         write(&photo, &png(60, 30, RED));
-        let src = home.file("src.vectorcraft");
+        let src = home.file("src.ka");
         let mut inner = session();
         place(&mut inner, &photo);
         save(&mut inner, &src);

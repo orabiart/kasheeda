@@ -3,7 +3,7 @@ param([Parameter(Mandatory=$true)][string] $FixtureRoot)
 function Assert([bool] $Value, [string] $Message) { if (-not $Value) { throw $Message } }
 $spec = Get-NightlyArchiveSpec '0.24.1-nightly.20261124.17.1.gabcdef012345' 'x64'
 Assert ($spec.Archive -eq 'vectorcraft-0.24.1-nightly.20261124.17.1.gabcdef012345-windows-x86_64-nightly.zip') 'wrong nightly artifact name'
-Assert ($spec.Executables.Count -eq 1 -and $spec.Executables[0] -eq 'vectorcraft.exe') 'nightly must not ship the unqualified CLI'
+Assert ($spec.Executables.Count -eq 1 -and $spec.Executables[0] -eq 'kasheeda.exe') 'nightly must not ship the unqualified CLI'
 Assert ($spec.AppId -eq 'ai.storyteller.vectorcraft.nightly-v1') 'nightly identity is not distinct'
 foreach ($arch in @('x86', 'arm64')) {
   $refused = $false
@@ -15,8 +15,8 @@ foreach ($bad in @('', '0.24.1', '../other', '0.24.1/elsewhere')) {
   try { Get-NightlyArchiveSpec $bad 'x64' | Out-Null } catch { $refused = $true }
   Assert $refused 'unsafe artifact version was accepted'
 }
-Assert-NightlyFlavor 'VectorCraft Nightly' 'VectorCraft 0.24.1-nightly.20261124.17.1.gabcdef012345 (nightly-v1)' '0.24.1-nightly.20261124.17.1.gabcdef012345'
-foreach ($pair in @(@('VectorCraft', 'VectorCraft 0.24.1 (nightly-v1)'), @('VectorCraft Nightly', 'VectorCraft 0.24.1'))) {
+Assert-NightlyFlavor 'Kasheeda Nightly' 'Kasheeda 0.24.1-nightly.20261124.17.1.gabcdef012345 (nightly-v1)' '0.24.1-nightly.20261124.17.1.gabcdef012345'
+foreach ($pair in @(@('Kasheeda', 'Kasheeda 0.24.1 (nightly-v1)'), @('Kasheeda Nightly', 'Kasheeda 0.24.1'))) {
   $refused = $false
   try { Assert-NightlyFlavor $pair[0] $pair[1] '0.24.1-nightly.20261124.17.1.gabcdef012345' } catch { $refused = $true }
   Assert $refused 'stable or mismatched build flavor was accepted'
@@ -63,7 +63,7 @@ try {
   try {
     $names = @($archive.Entries | ForEach-Object { $_.FullName })
     foreach ($name in @($rootNames) + @('OFL-ExampleFamily.txt')) { Assert ($name -in $names) "missing archived notice $name" }
-    foreach ($forbidden in @('portable.txt', 'vectorcraft-cli.exe')) { Assert ($forbidden -notin $names) "unexpected payload $forbidden" }
+    foreach ($forbidden in @('portable.txt', 'kasheeda-cli.exe')) { Assert ($forbidden -notin $names) "unexpected payload $forbidden" }
     $entry = $archive.GetEntry('OFL-ExampleFamily.txt')
     $reader = [IO.StreamReader]::new($entry.Open())
     try { Assert ($reader.ReadToEnd().Contains('font-notice-example')) 'wrong font license bytes in ZIP' } finally { $reader.Dispose() }

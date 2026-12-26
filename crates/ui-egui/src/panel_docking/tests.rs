@@ -383,6 +383,8 @@ fn panel_commands_give_the_placement_the_old_tests_checked() {
                 let columns = end_dock_mut(&mut layout).expect("the layout has an end dock");
                 let libraries = columns[0].groups[0].panels.pop().unwrap();
                 assert_eq!(libraries, "libraries");
+                // The popped panel is the one in front: the group keeps an index its panels no longer have.
+                columns[0].groups[0].active = 0;
                 columns.insert(1, Column::new(vec![Group::new(vec![libraries], 0)]).with_iconic(true));
                 columns[0].iconic = true;
             }
@@ -737,25 +739,28 @@ fn front_of_group(layout: &Layout<String>, panel: &str) -> Option<String> {
 #[test]
 fn a_panel_that_opens_floating_leaves_the_docked_tabs_as_they_were() {
     let mut h = Harness::new();
-    assert_eq!(front_of_group(&h.layout(), "properties").as_deref(), Some("properties"));
+    assert_eq!(front_of_group(&h.layout(), "properties").as_deref(), Some("libraries"), "the column opens on Libraries");
     for panel in ["openType", "docInfo", "attributes", "imageTrace"] {
         h.app.run("window.panel", json!({"panel": panel})).unwrap();
         h.frame(vec![]);
         let layout = h.layout();
         assert!(floating_window(&layout, panel).is_some(), "{panel} floats");
         assert_eq!(main_panels(&layout), ["properties", "layers", "libraries"], "after {panel}");
-        assert_eq!(front_of_group(&layout, "properties").as_deref(), Some("properties"), "Properties stays in front after {panel}");
+        assert_eq!(front_of_group(&layout, "properties").as_deref(), Some("libraries"), "the column's front is unchanged after {panel}");
     }
     // A panel placed in a window of its own at a point leaves them as well.
     place_floating(&mut h.app, "magicWand", pos2(200.0, 200.0), 0.0).unwrap();
     let layout = h.layout();
     assert!(floating_window(&layout, "magicWand").is_some());
-    assert_eq!(front_of_group(&layout, "properties").as_deref(), Some("properties"), "Properties stays in front after a placed panel");
+    assert_eq!(front_of_group(&layout, "properties").as_deref(), Some("libraries"), "the column's front is unchanged after a placed panel");
 }
 
 #[test]
 fn f7_restores_only_tabs_hidden_with_the_group() {
     let mut h = Harness::new();
+    // Written for Properties in front, which the default column no longer opens on: pin it.
+    h.app.run("window.panel.activate", json!({"panel": "properties"})).unwrap();
+    h.frames(1);
     h.app.run("window.panel.close", json!({"panel": "libraries"})).unwrap();
     assert!(h.hidden("libraries"));
     h.f7();
@@ -770,6 +775,9 @@ fn f7_restores_only_tabs_hidden_with_the_group() {
 #[test]
 fn independently_reopened_tab_is_not_restored_by_the_group_key() {
     let mut h = Harness::new();
+    // Written for Properties in front, which the default column no longer opens on: pin it.
+    h.app.run("window.panel.activate", json!({"panel": "properties"})).unwrap();
+    h.frames(1);
     h.f7();
     assert!(showing(&h.app.ui, "layers"));
     h.f7();
@@ -866,7 +874,7 @@ fn other_function_keys_and_keyboard_guards_keep_their_routes() {
     assert!(!showing(&h.app.ui, "layers"), "F7 toggles when the field releases focus");
 
     let dir = vectorcraft_testkit::temp_dir("panel-shortcut-revert");
-    let path = dir.join(format!("panel-shortcut-revert-{}.vectorcraft", std::process::id()));
+    let path = dir.join(format!("panel-shortcut-revert-{}.kashida", std::process::id()));
     let services = crate::Services {
         read: Some(Box::new(|p| std::fs::read(p).map_err(|e| e.to_string()))),
         write: Some(Box::new(|p, data| std::fs::write(p, data).map_err(|e| e.to_string()))),
@@ -1108,7 +1116,7 @@ fn a_docked_column_is_never_narrower_than_the_panel_minimum() {
     }
     h.set_layout(layout);
     h.frames(3);
-    assert!(body_width(&h, "Properties") >= PANEL_MIN_WIDTH - 0.5, "saved 100 pt wide: {}", body_width(&h, "Properties"));
+    assert!(body_width(&h, "Libraries") >= PANEL_MIN_WIDTH - 0.5, "saved 100 pt wide: {}", body_width(&h, "Libraries"));
 }
 
 /// The opaque rects the last frame painted inside `cell`.
@@ -1272,7 +1280,13 @@ fn a_group_dragged_out_of_the_icon_column_floats_expanded_and_its_tabs_switch() 
             .filter(|(_, node)| node.label() == Some("Move tab group"))
             .filter_map(|(_, node)| node.bounds())
             .map(|b| Rect::from_min_max(pos2(b.x0 as f32, b.y0 as f32), pos2(b.x1 as f32, b.y1 as f32)))
-            .rfind(|grip| (grip.center().y - tab.center().y).abs() < 20.0)
+            // The grip nearest the flyout's own tab: another group's grip (the main column's) can sit
+            // at the same height, and picking the last one grabbed that group instead.
+            .filter(|grip| (grip.center().y - tab.center().y).abs() < 20.0)
+            .min_by(|a, b| {
+                let d = |r: &Rect| (r.center() - tab.center()).length();
+                d(a).partial_cmp(&d(b)).unwrap_or(std::cmp::Ordering::Equal)
+            })
             .expect("the flyout's grip");
         h.drag(grip.center(), h.canvas().center());
         h.frames(2);
@@ -1281,11 +1295,82 @@ fn a_group_dragged_out_of_the_icon_column_floats_expanded_and_its_tabs_switch() 
         assert_eq!(window_panels(window).len(), 3, "{icon}: the whole group floats");
         assert!(!window.column.iconic, "{icon}: the window is expanded");
         assert!(in_iconic_column(&layout, "swatches"), "{icon}: the icon column stays collapsed");
+        // Wide enough to draw all three tabs: in a narrower window the last of them goes to the
+        // strip's overflow menu, and the point here is the tabs, not the menu.
+        let rect = floating_window(&layout, icon).expect("the group floats").rect;
+        let grip = pos2(rect.right() - 1.0, rect.center().y);
+        h.drag(grip, grip + vec2(240.0, 0.0));
+        h.frames(1);
         for panel in tabs {
-            let tab = h.tab(panel).unwrap_or_else(|| panic!("{icon}: the {panel} tab is drawn"));
+            let drawn: Vec<&str> = h.nodes.iter().filter(|(_, n)| n.role() == egui::accesskit::Role::Tab).filter_map(|(_, n)| n.label()).collect();
+            let tab = h.tab(panel).unwrap_or_else(|| panic!("{icon}: the {panel} tab is drawn; the tabs are {drawn:?}"));
             h.click(tab.center());
             h.frames(1);
             assert!(showing(&h.app.ui, panel), "{icon}: a click on the {panel} tab shows it");
         }
     }
+}
+
+/// The panel column opens on Libraries: the comp draws Properties as the card beside the selection and
+/// Layers and History as cards over the canvas, so a dock tab in front showing either drew that
+/// panel's body a second time in every frame.
+#[test]
+fn the_panel_column_opens_on_libraries_and_keeps_the_card_panels_behind_it() {
+    // The column that holds the dock's own tabs: Properties, Layers, Libraries.
+    let default = default_workspace(&[]);
+    assert_eq!(front_of_group(default.layout(), "properties").as_deref(), Some("libraries"), "the column opens on Libraries");
+    assert!(default.layout().contains(&"properties".to_string()), "Properties is still a tab in the column");
+    // A workspace that names its own front keeps it.
+    let named = builtin_workspace(&["properties"], 2);
+    assert_eq!(front_of_group(named.layout(), "properties").as_deref(), Some("properties"));
+}
+
+/// The comp's rail has no grip bar: a press on the rail's own empty space holds the rail, and it docks
+/// on the window edge it is dropped at. Mohammed's call, 24 December 2026: the rail moves from any
+/// empty space in it with no grip or dots, stops on the left or the right edge, and keeps its place.
+#[test]
+fn the_tool_rail_moves_by_its_empty_space_and_docks_on_the_edge_it_is_dropped_at() {
+    let mut h = Harness::new();
+    let edge_of = |h: &Harness| column_of(&h.layout(), crate::toolbar::TOOLS).and_then(|(edge, _)| edge).map(|(side, _)| side);
+    assert_eq!(edge_of(&h), Some(DockEdge::Start), "the rail starts on the window's start edge");
+    let rail = crate::kasheeda_rail::rail_rect().expect("the rail was drawn");
+    println!("the rail's rect: {rail:?}");
+    // The rail's own space, beside a button rather than on one: the padding down its side, then its
+    // padding above and below the grid. The first one a press holds is where the drag starts.
+    let candidates = [pos2(rail.left() + 2.0, rail.center().y), pos2(rail.center().x, rail.top() + 4.0), pos2(rail.center().x, rail.bottom() - 4.0)];
+    let mut grabbed_at = None;
+    for at in candidates {
+        let _ = (crate::kasheeda_rail::take_grabs(), crate::kasheeda_rail::take_drops());
+        let tool = h.app.session.tool_id().to_string();
+        h.click(at);
+        let (grabs, drops) = (crate::kasheeda_rail::take_grabs(), crate::kasheeda_rail::take_drops());
+        println!("a click at {at:?}: the rail took {grabs} press(es) and dropped {drops}");
+        // A press that does not move is a click on the rail's background: the rail stays where it is.
+        assert_eq!(edge_of(&h), Some(DockEdge::Start), "a click on the rail's empty space does not move it");
+        if grabs > 0 {
+            assert_eq!(h.app.session.tool_id(), tool, "a press on the rail's empty space selects no tool");
+            grabbed_at = Some(at);
+            break;
+        }
+    }
+    let grip = grabbed_at.expect("the rail takes a press on its own empty space");
+    println!("the rail took its press at {grip:?}");
+    let _ = (crate::kasheeda_rail::take_grabs(), crate::kasheeda_rail::take_drops());
+    // A drag to the window's end half docks the rail there.
+    h.drag(grip, pos2(SCREEN.center().x + 240.0, grip.y));
+    let (grabs, drops) = (crate::kasheeda_rail::take_grabs(), crate::kasheeda_rail::take_drops());
+    println!("the drag took {grabs} press(es) and dropped {drops} of them");
+    assert_eq!((grabs, drops), (1, 1), "the press on the rail's empty space held it and the release dropped it");
+    assert_eq!(edge_of(&h), Some(DockEdge::End), "a drop on the end half docks the rail at the end edge");
+    let docked = crate::kasheeda_rail::rail_rect().expect("the rail is drawn on the end edge");
+    assert!(docked.left() > SCREEN.center().x, "the rail is drawn on the right half: {docked:?}");
+    // And back: a drag from the same spot in the rail, to the window's start half.
+    let offset = grip - rail.min;
+    let grip = pos2(docked.left() + offset.x, docked.top() + offset.y);
+    let _ = (crate::kasheeda_rail::take_grabs(), crate::kasheeda_rail::take_drops());
+    h.drag(grip, pos2(SCREEN.center().x - 240.0, grip.y));
+    println!("back: the rail took {} press(es) and dropped {}", crate::kasheeda_rail::take_grabs(), crate::kasheeda_rail::take_drops());
+    assert_eq!(edge_of(&h), Some(DockEdge::Start), "a drop on the start half returns the rail");
+    let back = crate::kasheeda_rail::rail_rect().expect("the rail is drawn on the start edge");
+    assert!(back.right() < SCREEN.center().x, "the rail is drawn on the left half again: {back:?}");
 }

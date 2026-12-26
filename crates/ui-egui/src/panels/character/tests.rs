@@ -547,7 +547,7 @@ fn superscript_and_subscript_decide_from_the_characters_they_change() {
         t.runs[0].style.position = vectorcraft_doc::CharPosition::Superscript(vectorcraft_doc::ScriptMetrics { size: 50.0, position: 40.0 });
     }
     let data = vectorcraft_format::base64_encode(&vectorcraft_format::save_file(&d));
-    app.run("document.open", json!({"name": "scripts.vectorcraft", "dataBase64": data})).unwrap();
+    app.run("document.open", json!({"name": "scripts.kashida", "dataBase64": data})).unwrap();
     app.run("select.set", json!({"ids": [id.clone()]})).unwrap();
     let runs = |app: &VectorcraftApp| match &app.session.active().unwrap().doc.node(NodeId(id.as_u64().unwrap())).unwrap().kind {
         NodeKind::Text(t) => t.runs.iter().map(|r| r.style.position).collect::<Vec<_>>(),

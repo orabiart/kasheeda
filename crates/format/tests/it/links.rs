@@ -1,4 +1,4 @@
-//! Linked images in `.vectorcraft` files: their link details round-trip, and an image only linked
+//! Linked images in `.kashida` files: their link details round-trip, and an image only linked
 //! images show is saved as its preview.
 
 use std::sync::Arc;

@@ -4660,9 +4660,9 @@ fn series_colours_survive_native_save_open_and_export() {
     s.execute("paint.setFill", &json!({"ids": [first.0], "color": "#f00"})).unwrap();
     s.execute("paint.setFill", &json!({"ids": [second.0], "color": "#008080"})).unwrap();
     let dir = vectorcraft_testkit::TempDir::new("graph-palette");
-    let path = dir.join("palette.vectorcraft");
+    let path = dir.join("palette.ka");
     s.execute("document.save", &json!({"path": path})).unwrap();
-    s.execute("document.open", &json!({"path": path})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     let paints = &s.doc().unwrap().doc.node(id).unwrap().extras().graph.as_ref().unwrap().series_paints;
     assert_eq!(paints.iter().map(|p| p.fill.as_ref().and_then(Paint::color).unwrap().to_hex()).collect::<Vec<_>>(), vec!["#ff0000", "#008080"]);
     s.execute("select.set", &json!({"ids": [id.0]})).unwrap();
@@ -5074,9 +5074,9 @@ fn series_types_survive_save_and_open_and_older_files_have_none() {
     let id = graph(&mut s, "column");
     s.execute("graph.setType", &json!({"seriesIndexes": [1], "type": "line"})).unwrap();
     let dir = vectorcraft_testkit::TempDir::new("graph-kinds");
-    let path = dir.join("kinds.vectorcraft");
+    let path = dir.join("kinds.ka");
     s.execute("document.save", &json!({"path": path})).unwrap();
-    s.execute("document.open", &json!({"path": path})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     assert_eq!(spec(&s, id).series_kinds, [None, Some(GraphKind::Line)]);
     let g: GraphSpec = serde_json::from_value(json!({"kind": "line", "rows": [[1.0, 2.0]]})).unwrap();
     assert!(g.series_kinds.is_empty());
@@ -5255,9 +5255,9 @@ fn value_axis_options_survive_save_and_open_and_are_left_out_when_unset() {
     s.execute("graph.setType", &json!({"valueAxis": "both", "separateScales": true, "rightAxisMin": 0, "rightAxisMax": 2000})).unwrap();
     s.execute("graph.setType", &json!({"seriesIndexes": [1], "valueAxis": "right"})).unwrap();
     let dir = vectorcraft_testkit::TempDir::new("graph-axes");
-    let path = dir.join("axes.vectorcraft");
+    let path = dir.join("axes.ka");
     s.execute("document.save", &json!({"path": path})).unwrap();
-    s.execute("document.open", &json!({"path": path})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     let g = spec(&s, id);
     assert_eq!(
         (g.value_axis, g.separate_scales, g.right_series, g.right_axis_max),
@@ -5458,9 +5458,9 @@ fn tick_and_label_options_survive_save_and_open_and_are_left_out_when_unset() {
     )
     .unwrap();
     let dir = vectorcraft_testkit::TempDir::new("graph-ticks");
-    let path = dir.join("ticks.vectorcraft");
+    let path = dir.join("ticks.ka");
     s.execute("document.save", &json!({"path": path})).unwrap();
-    s.execute("document.open", &json!({"path": path})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     let g = spec(&s, id);
     assert_eq!(
         (g.tick_length, g.tick_marks, g.category_tick_length, g.ticks_between_labels, g.suffix.as_str()),
@@ -5706,7 +5706,7 @@ fn load_coin_library(s: &mut Session) -> String {
     src.execute("file.new", &json!({"width": 800, "height": 800})).unwrap();
     save_coin_design(&mut src);
     let bytes = vectorcraft_format::save_file(&src.doc().unwrap().doc);
-    let p = json!({"dataBase64": vectorcraft_format::base64_encode(&bytes), "name": "Coins.vectorcraft"});
+    let p = json!({"dataBase64": vectorcraft_format::base64_encode(&bytes), "name": "Coins.ka"});
     let r = s.execute("swatch.library.load", &p).unwrap();
     assert_eq!(r["graphDesigns"], 1);
     r["library"].as_str().unwrap().to_string()
@@ -5930,7 +5930,7 @@ fn a_pasted_graph_keeps_its_art_when_only_a_resource_its_design_does_not_use_com
     let saved = vectorcraft_format::base64_encode(&vectorcraft_format::save_file(&s.doc().unwrap().doc));
     s.execute("select.set", &json!({"ids": [id.0, r]})).unwrap();
     s.execute("edit.copy", &json!({})).unwrap();
-    s.execute("document.open", &json!({"name": "b.vectorcraft", "dataBase64": saved})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "b.ka", "dataBase64": saved})).unwrap();
     s.execute("swatch.edit", &json!({"name": "Ink", "color": "#0000ff"})).unwrap();
     for conflict in ["merge", "add"] {
         let r = s.execute("edit.paste", &json!({"swatchConflict": conflict})).unwrap();
@@ -5972,7 +5972,7 @@ fn a_pasted_graph_is_drawn_again_when_its_designs_svg_filter_comes_in_under_anot
     let saved = vectorcraft_format::base64_encode(&vectorcraft_format::save_file(&s.doc().unwrap().doc));
     s.execute("select.set", &json!({"ids": [id.0]})).unwrap();
     s.execute("edit.copy", &json!({})).unwrap();
-    s.execute("document.open", &json!({"name": "b.vectorcraft", "dataBase64": saved})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "b.ka", "dataBase64": saved})).unwrap();
     s.execute("svgFilter.define", &json!({"xml": SHIFT_MORE, "replace": "Shift"})).unwrap();
     s.execute("edit.paste", &json!({})).unwrap();
     let st = s.doc().unwrap();
@@ -6131,7 +6131,7 @@ fn a_symbol_a_library_design_brings_draws_its_graph_with_the_documents_design_it
     src.execute("graph.design", &json!({"new": "A"})).unwrap();
     let bytes = vectorcraft_format::save_file(&src.doc().unwrap().doc);
     let mut s = Session::new();
-    let p = json!({"dataBase64": vectorcraft_format::base64_encode(&bytes), "name": "Lib.vectorcraft"});
+    let p = json!({"dataBase64": vectorcraft_format::base64_encode(&bytes), "name": "Lib.ka"});
     let lib = s.execute("swatch.library.load", &p).unwrap()["library"].as_str().unwrap().to_string();
     // The document's own "B" is a single rectangle, and stays.
     s.execute("file.new", &json!({"width": 800, "height": 800})).unwrap();
@@ -6304,7 +6304,7 @@ fn load_chart_library(s: &mut Session, columns: bool) -> String {
     src.execute("select.set", &json!({"ids": [instance]})).unwrap();
     src.execute("graph.design", &json!({"new": "Chart"})).unwrap();
     let bytes = vectorcraft_format::save_file(&src.doc().unwrap().doc);
-    let p = json!({"dataBase64": vectorcraft_format::base64_encode(&bytes), "name": "Charts.vectorcraft"});
+    let p = json!({"dataBase64": vectorcraft_format::base64_encode(&bytes), "name": "Charts.ka"});
     s.execute("swatch.library.load", &p).unwrap()["library"].as_str().unwrap().to_string()
 }
 
@@ -6462,7 +6462,7 @@ fn a_symbol_pasted_twice_whose_designs_swatch_takes_the_documents_color_is_added
     s.execute("select.set", &json!({"ids": [instance]})).unwrap();
     s.execute("edit.copy", &json!({})).unwrap();
     for conflict in ["merge", "add"] {
-        s.execute("document.open", &json!({"name": format!("{conflict}.vectorcraft"), "dataBase64": saved})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "name": format!("{conflict}.ka"), "dataBase64": saved})).unwrap();
         s.execute("swatch.edit", &json!({"name": "Gold", "color": "#0000ff"})).unwrap();
         let r = s.execute("edit.paste", &json!({"swatchConflict": conflict})).unwrap();
         let gold_renamed = r["renamed"].as_array().is_some_and(|a| a.iter().any(|x| x["from"] == "Gold"));
@@ -6568,7 +6568,7 @@ fn a_library_copied_to_user_defined_keeps_its_graph_designs_under_the_loaded_id(
 #[test]
 fn a_swatch_library_file_over_the_size_limit_is_refused_before_it_is_read() {
     let dir = vectorcraft_testkit::TempDir::new("graph-design-library-size");
-    let path = dir.join("big.vectorcraft");
+    let path = dir.join("big.ka");
     let f = std::fs::File::create(&path).unwrap();
     f.set_len(((256 << 20) + 1) as u64).unwrap();
     let mut s = Session::new();
@@ -6584,13 +6584,13 @@ fn a_document_with_graph_designs_and_no_swatches_loads_for_its_designs() {
     let mut d = (*src.doc().unwrap().doc).clone();
     d.swatches.clear();
     d.swatch_groups.clear();
-    let p = json!({"dataBase64": vectorcraft_format::base64_encode(&vectorcraft_format::save_file(&d)), "name": "Pills.vectorcraft"});
+    let p = json!({"dataBase64": vectorcraft_format::base64_encode(&vectorcraft_format::save_file(&d)), "name": "Pills.ka"});
     let mut s = Session::new();
     let r = s.execute("swatch.library.load", &p).unwrap();
     assert_eq!((r["count"].clone(), r["graphDesigns"].clone()), (json!(0), json!(1)));
     // Without graph designs it has nothing to offer.
     d.graph_designs.clear();
-    let p = json!({"dataBase64": vectorcraft_format::base64_encode(&vectorcraft_format::save_file(&d)), "name": "Bare.vectorcraft"});
+    let p = json!({"dataBase64": vectorcraft_format::base64_encode(&vectorcraft_format::save_file(&d)), "name": "Bare.ka"});
     let e = s.execute("swatch.library.load", &p).unwrap_err().to_string();
     assert!(e.contains("has no swatches of its own"), "{e}");
 }
@@ -6689,7 +6689,7 @@ fn a_library_design_brings_its_symbols_with_their_symbol_options() {
     src.execute("graph.design", &json!({"new": "Corner Mark"})).unwrap();
     let bytes = vectorcraft_format::save_file(&src.doc().unwrap().doc);
     let mut s = Session::new();
-    let p = json!({"dataBase64": vectorcraft_format::base64_encode(&bytes), "name": "Corners.vectorcraft"});
+    let p = json!({"dataBase64": vectorcraft_format::base64_encode(&bytes), "name": "Corners.ka"});
     let lib = s.execute("swatch.library.load", &p).unwrap()["library"].as_str().unwrap().to_string();
     s.execute("file.new", &json!({"width": 800, "height": 800})).unwrap();
     s.execute("graph.design", &json!({"library": lib, "add": "Corner Mark"})).unwrap();
@@ -6708,9 +6708,9 @@ fn designs_and_markers_survive_save_and_open() {
     let id = graph(&mut s, "line");
     s.execute("graph.marker", &json!({"seriesIndexes": [0], "design": "Pill"})).unwrap();
     let dir = vectorcraft_testkit::TempDir::new("graph-designs");
-    let path = dir.join("designs.vectorcraft");
+    let path = dir.join("designs.ka");
     s.execute("document.save", &json!({"path": path})).unwrap();
-    s.execute("document.open", &json!({"path": path})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     assert_eq!(s.execute("graph.design", &json!({})).unwrap()["designs"], json!(["Pill"]));
     assert_eq!(spec(&s, id).series_markers, [Some("Pill".to_string())]);
     assert!(serde_json::to_value(GraphSpec::default()).unwrap().get("seriesMarkers").is_none());
@@ -7121,9 +7121,9 @@ fn column_designs_survive_save_and_open_and_follow_their_design() {
     let v = s.execute("graph.column", &json!({"id": id.0, "seriesIndexes": [0]})).unwrap();
     assert_eq!(v, json!({"designs": ["Coin"], "design": "Coin", "columnType": "repeating", "each": 2.5, "fractions": "scale"}));
     let dir = vectorcraft_testkit::TempDir::new("graph-column-designs");
-    let path = dir.join("columns.vectorcraft");
+    let path = dir.join("columns.ka");
     s.execute("document.save", &json!({"path": path})).unwrap();
-    s.execute("document.open", &json!({"path": path})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     let options = ColumnDesign { design: "Coin".into(), column_type: ColumnType::Repeating, each: 2.5, fractions: Fractions::Scale };
     assert_eq!(spec(&s, id).series_columns, [Some(options.clone()), Some(options)]);
     assert!(serde_json::to_value(GraphSpec::default()).unwrap().get("seriesColumns").is_none());
@@ -7653,10 +7653,10 @@ fn legends_in_wedges_put_the_series_labels_inside_the_pie() {
     assert!(!spec(&s, id).pie_legend_in_wedges);
     assert!(s.execute("graph.setType", &json!({"pieLegend": "inside"})).is_err());
     let dir = vectorcraft_testkit::TempDir::new("graph-pie");
-    let path = dir.join("pie.vectorcraft");
+    let path = dir.join("pie.ka");
     s.execute("graph.setType", &json!({"pieLegend": "wedges", "piePosition": "stacked", "pieSort": "all"})).unwrap();
     s.execute("document.save", &json!({"path": path})).unwrap();
-    s.execute("document.open", &json!({"path": path})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     let g = spec(&s, id);
     assert_eq!((g.pie_legend_in_wedges, g.pie_position, g.pie_sort), (true, vectorcraft_doc::PiePosition::Stacked, vectorcraft_doc::PieSort::All));
     let v = serde_json::to_value(GraphSpec::default()).unwrap();
@@ -7795,10 +7795,10 @@ fn the_legend_across_top_runs_in_rows_above_the_plot() {
     let xs: Vec<f64> = (0..6).map(|i| swatch(&s, i).x1).collect();
     assert!(xs.iter().all(|x| *x <= 400.0), "{xs:?}");
     let dir = vectorcraft_testkit::TempDir::new("graph-top");
-    let path = dir.join("top.vectorcraft");
+    let path = dir.join("top.ka");
     s.execute("graph.setType", &json!({"dropShadow": true})).unwrap();
     s.execute("document.save", &json!({"path": path})).unwrap();
-    s.execute("document.open", &json!({"path": path})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     let g = spec(&s, id);
     assert!(g.legend_across_top && g.drop_shadow);
     let v = serde_json::to_value(GraphSpec::default()).unwrap();
@@ -7917,10 +7917,10 @@ fn filled_lines_are_bands_in_the_series_colour() {
     s.execute("graph.setData", &json!({"id": id.0, "rows": [[2], [3], [2]]})).unwrap();
     assert_eq!(series_parts(&s, id, 0)[0].appearance.fill_paint().color().unwrap().to_hex(), "#ff0000");
     let dir = vectorcraft_testkit::TempDir::new("graph-filled");
-    let path = dir.join("filled.vectorcraft");
+    let path = dir.join("filled.ka");
     s.execute("graph.setType", &json!({"firstRowInFront": true, "firstColumnInFront": true})).unwrap();
     s.execute("document.save", &json!({"path": path})).unwrap();
-    s.execute("document.open", &json!({"path": path})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     let g = spec(&s, id);
     assert!(g.filled_lines && g.first_row_in_front && g.first_column_in_front);
     let v = serde_json::to_value(GraphSpec::default()).unwrap();
@@ -7991,9 +7991,9 @@ fn filled_lines_take_a_line_width() {
     assert_eq!(spec(&s, id).line_width, Some(8.0));
     // Kept through save and open.
     let dir = vectorcraft_testkit::TempDir::new("graph-line-width");
-    let path = dir.join("width.vectorcraft");
+    let path = dir.join("width.ka");
     s.execute("document.save", &json!({"path": path})).unwrap();
-    s.execute("document.open", &json!({"path": path})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     assert_eq!(spec(&s, id).line_width, Some(8.0));
     assert!((height(&s) - 8.0).abs() < 1e-6, "{}", height(&s));
     // The default width is stored as no width, so the file keeps no `lineWidth`.
@@ -8094,9 +8094,9 @@ fn a_graph_labels_anti_aliasing_method_survives_it_being_drawn_again() {
     assert_eq!(spec(&s, id).label_styles.categories_anti_alias, None);
     s.execute("edit.redo", &json!({})).unwrap();
     let dir = vectorcraft_testkit::TempDir::new("graph-label-anti-alias");
-    let path = dir.join("labels.vectorcraft");
+    let path = dir.join("labels.ka");
     s.execute("document.save", &json!({"path": path})).unwrap();
-    s.execute("document.open", &json!({"path": path})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     assert_eq!(spec(&s, id).label_styles.categories_anti_alias, Some(TypeAntiAlias::Strong));
     assert!(serde_json::to_value(GraphSpec::default()).unwrap().get("labelStyles").is_none());
 }
@@ -8138,9 +8138,9 @@ fn formatting_one_label_keeps_that_kind_of_label() {
     assert_eq!(look("0").1, 9.0);
     // Kept through save and open; nothing written when unset.
     let dir = vectorcraft_testkit::TempDir::new("graph-labels");
-    let path = dir.join("labels.vectorcraft");
+    let path = dir.join("labels.ka");
     s.execute("document.save", &json!({"path": path})).unwrap();
-    s.execute("document.open", &json!({"path": path})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     assert_eq!(spec(&s, id).label_styles.categories.as_ref().unwrap().size, 14.0);
     assert!(serde_json::to_value(GraphSpec::default()).unwrap().get("labelStyles").is_none());
 }
@@ -8484,9 +8484,9 @@ fn appearance_rows_on_one_label_are_kept_for_its_kind() {
     assert_ne!(kept.paint.stroke.and_then(|p| p.color()).map(|c| c.to_hex()), Some("#0000ff".into()));
     assert_eq!(kept.paint.stroke_width, Some(1.0));
     s.execute("edit.redo", &json!({})).unwrap();
-    let path = vectorcraft_testkit::temp_dir("graph-label-rows").join("labels.vectorcraft");
+    let path = vectorcraft_testkit::temp_dir("graph-label-rows").join("labels.ka");
     s.execute("document.save", &json!({"path": path})).unwrap();
-    s.execute("document.open", &json!({"path": path})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     let g = spec(&s, id);
     assert_eq!(g.label_styles.categories_rows.unwrap().paint.fill_opacity, Some(0.5));
     assert_eq!(g.label_styles.values_rows.unwrap().paint.stroke_width, Some(2.0));
@@ -10225,9 +10225,9 @@ fn a_black_fill_set_on_a_wedge_legend_label_stays_black_on_dark_wedges() {
         s.execute("graph.setData", &json!({"id": id.0, "rows": [[1, 2]]})).unwrap();
         assert_eq!((legend_fill(&s, "a"), legend_fill(&s, "b")), ("#000000".into(), "#000000".into()), "{cmd}: black on both wedges");
         let dir = vectorcraft_testkit::TempDir::new("graph-wedge-legend");
-        let path = dir.join("pie.vectorcraft");
+        let path = dir.join("pie.ka");
         s.execute("document.save", &json!({"path": path})).unwrap();
-        s.execute("document.open", &json!({"path": path})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
         assert!(spec(&s, id).label_styles.legend_fill_set, "{cmd}: kept through save and open");
         s.execute("select.set", &json!({"ids": [id.0]})).unwrap();
         s.execute("graph.setData", &json!({"id": id.0, "rows": [[2, 1]]})).unwrap();
@@ -10420,9 +10420,9 @@ fn paragraph_formats_are_kept_when_the_graph_is_drawn_again() {
     s.execute("select.set", &json!({"ids": [v.0]})).unwrap();
     s.execute("text.setFormat", &json!({"composer": "singleLine"})).unwrap();
     let dir = vectorcraft_testkit::TempDir::new("graph-label-paras");
-    let path = dir.join("labels.vectorcraft");
+    let path = dir.join("labels.ka");
     s.execute("document.save", &json!({"path": path})).unwrap();
-    s.execute("document.open", &json!({"path": path})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     s.execute("select.set", &json!({"ids": [col.0]})).unwrap();
     s.execute("graph.setData", &json!({"id": col.0, "csv": ",2024,2025\nQ1,3,2\nQ2,5,4\nQ3,-1,6"})).unwrap();
     let paras = label_paras(&s, col);
@@ -10767,7 +10767,7 @@ fn a_graph_opened_from_ai_keeps_its_data_for_editing() {
     let path = dir.join("graph.ai");
     std::fs::write(&path, text).unwrap();
     let mut s = Session::new();
-    s.execute("document.open", &json!({"path": path})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     let mut found = vec![];
     s.doc().unwrap().doc.walk(|n| {
         if n.extras().graph.is_some() {
@@ -10809,7 +10809,7 @@ fn a_graph_opened_from_ai_keeps_its_data_for_editing() {
         let notes = r["warnings"].as_array().cloned().unwrap_or_default();
         assert!(!notes.iter().any(|w| w.as_str().is_some_and(|w| w.starts_with("graphs are written as their art"))), "{name}: {r}");
         let mut again = Session::new();
-        again.execute("document.open", &json!({"path": dir.join(name)})).unwrap();
+        again.execute("document.open", &json!({"postScriptAI": true, "path": dir.join(name)})).unwrap();
         let mut graphs = vec![];
         again.doc().unwrap().doc.walk(|n| graphs.extend(n.extras().graph.as_deref().cloned()));
         assert_eq!(graphs.len(), 1, "{name}");
@@ -10847,7 +10847,7 @@ fn a_drawn_graph_saved_as_ai_opens_as_a_graph_unless_the_save_warns() {
             let notes = r["warnings"].as_array().cloned().unwrap_or_default();
             let warned = notes.iter().any(|w| w.as_str().is_some_and(|w| w.starts_with("graphs are written as their art")));
             let mut again = Session::new();
-            again.execute("document.open", &json!({"path": path})).unwrap();
+            again.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
             let mut graphs = vec![];
             again.doc().unwrap().doc.walk(|n| graphs.extend(n.extras().graph.as_deref().cloned()));
             assert_eq!(graphs.len(), usize::from(!warned), "{ty} {name}: {r}");
@@ -10894,7 +10894,7 @@ fn a_drawn_graph_with_filled_lines_saved_as_ai_opens_with_them() {
             let warned = notes.iter().any(|w| w.as_str().is_some_and(|w| w.starts_with("graphs are written as their art")));
             assert_eq!(warned, !live, "{width:?} {name}: {r}");
             let mut again = Session::new();
-            again.execute("document.open", &json!({"path": path})).unwrap();
+            again.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
             let mut graphs = vec![];
             again.doc().unwrap().doc.walk(|n| graphs.extend(n.extras().graph.as_deref().map(|g| (n.id, g.clone()))));
             assert_eq!(graphs.len(), usize::from(live), "{width:?} {name}");
@@ -10984,7 +10984,7 @@ fn a_drawn_stacked_column_graph_saved_as_ai_opens_as_a_graph_that_takes_new_data
         let notes = r["warnings"].as_array().cloned().unwrap_or_default();
         assert!(!notes.iter().any(|w| w.as_str().is_some_and(|w| w.starts_with("graphs are written as their art"))), "{name}: {r}");
         let mut again = Session::new();
-        again.execute("document.open", &json!({"path": path})).unwrap();
+        again.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
         let mut found = vec![];
         again.doc().unwrap().doc.walk(|n| {
             if n.extras().graph.is_some() {
@@ -11027,7 +11027,7 @@ fn a_graph_opened_from_ai_measures_moves_without_its_labels() {
     let path = dir.join("graph.ai");
     std::fs::write(&path, text).unwrap();
     let mut s = Session::new();
-    s.execute("document.open", &json!({"path": path})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     let (mut graphs, mut labels) = (vec![], vec![]);
     s.doc().unwrap().doc.walk(|n| {
         if n.extras().graph.is_some() {

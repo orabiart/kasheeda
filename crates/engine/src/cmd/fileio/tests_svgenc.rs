@@ -34,7 +34,7 @@ fn each_encoding_reopens_and_serializes_as_text() {
         assert_eq!(r.get("dataBase64").is_some(), encoding != "utf8", "{encoding}");
         for (file, data) in [("t.svg", bytes.clone()), ("t.svgz", vectorcraft_svg::compress_bytes(&bytes))] {
             let mut o = Session::new();
-            o.execute("document.open", &json!({"name": file, "dataBase64": vectorcraft_format::base64_encode(&data)})).unwrap();
+            o.execute("document.open", &json!({"postScriptAI": true, "name": file, "dataBase64": vectorcraft_format::base64_encode(&data)})).unwrap();
             let plain = o.execute("document.inspect", &json!({})).unwrap().to_string();
             assert!(plain.contains("Grüße €"), "{encoding} {file}: {plain}");
         }

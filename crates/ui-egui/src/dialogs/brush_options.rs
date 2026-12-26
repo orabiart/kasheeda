@@ -40,7 +40,7 @@ use craft::ui::runtime::env::{Label, UnitKind};
 use craft::ui::text::NumberField;
 use egui::{Color32, Rect, Stroke, pos2, vec2};
 use serde_json::{Map, Value, json};
-use vectorcraft_brush::{Bristle, Brush, BrushKind, Calligraphic, Variation};
+use vectorcraft_brush::{Bristle, Brush, BrushKind, Calligraphic, NibShape, Variation};
 use vectorcraft_doc::{AppearanceItem, Document, NodeId, NodeKind};
 
 use super::{brush_art_options, form, host};
@@ -249,6 +249,8 @@ fn fields(b: &Brush, def: Value) -> Result<Map<String, Value>, String> {
                 f.insert(variation_key(key), json!(var));
                 f.insert(mode_key(key), json!(mode.id()));
             }
+            f.insert("nib".into(), json!(c.nib.id()));
+            f.insert("dryness".into(), json!(c.dryness));
         }
         BrushKind::Bristle(b) => {
             let v = serde_json::to_value(b).map_err(|e| e.to_string())?;
@@ -487,7 +489,9 @@ fn calligraphic(d: &DialogFields) -> Calligraphic {
     let variation =
         |i: usize| CALLI.get(i).zip(Calligraphic::MAX_VARIATION.get(i)).map_or(0.0, |((key, ..), max)| clamped(d, &variation_key(key), (0.0, *max)));
     let mode = |i: usize| CALLI.get(i).and_then(|(key, ..)| Variation::parse(&string(d, &mode_key(key)))).unwrap_or_default();
-    Calligraphic { angle: value(0), roundness: value(1), size: value(2), variation: [0, 1, 2].map(variation), modes: Some([0, 1, 2].map(mode)) }
+    let nib = NibShape::parse(&string(d, "nib")).unwrap_or(NibShape::Ellipse);
+    let dryness = clamped(d, "dryness", Calligraphic::DRYNESS_RANGE);
+    Calligraphic { angle: value(0), roundness: value(1), size: value(2), variation: [0, 1, 2].map(variation), modes: Some([0, 1, 2].map(mode)), nib, dryness }
 }
 
 /// `brush.options` params from the fields.
@@ -527,7 +531,13 @@ fn calligraphic_rows(doc: Option<Arc<Document>>) -> Vec<Param> {
         let (range, max) = (*Calligraphic::RANGES.get(i)?, *Calligraphic::MAX_VARIATION.get(i)?);
         Some(variation_row(key, tl!(label).into(), suffix, decimals, range, max))
     });
-    std::iter::once(preview_row(doc, "calligraphic")).chain(values).collect()
+    let shapes: Vec<(String, Label)> =
+        [("ellipse", "Elliptical"), ("rect", "Rectangular")].into_iter().map(|(id, label)| (id.to_string(), Label::from(tl!(label)))).collect();
+    std::iter::once(preview_row(doc, "calligraphic"))
+        .chain(values)
+        .chain(std::iter::once(Param::new("nib", tl!("Nib:"), ParamKind::choice(shapes, Some("ellipse".into())))))
+        .chain(std::iter::once(Param::new("dryness", tl!("Dryness:"), ParamKind::number(Some(0.0), Some(100.0), 0.0, 1.0, 0))))
+        .collect()
 }
 
 /// The Bristle rows: Shape, Size in the document's unit, the five sliders, then the stroke preview.

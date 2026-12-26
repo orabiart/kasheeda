@@ -790,7 +790,7 @@ fn a_conic_survives_saving_as_ai_pdf_and_svg() {
         p["format"] = json!(format);
         let r = s.execute("file.saveCopy", &p).unwrap();
         let mut back = session();
-        back.execute("document.open", &json!({"name": format!("t.{format}"), "dataBase64": r["dataBase64"]})).unwrap();
+        back.execute("document.open", &json!({"postScriptAI": true, "name": format!("t.{format}"), "dataBase64": r["dataBase64"]})).unwrap();
         let mut found = None;
         back.doc().unwrap().doc.walk(|n| {
             if let (None, Paint::Gradient(g)) = (&found, n.appearance.fill_paint()) {
@@ -934,7 +934,7 @@ fn a_diamond_survives_saving_as_ai_pdf_and_svg() {
     for format in ["ai", "pdf", "svg"] {
         let r = s.execute("file.saveCopy", &json!({"format": format, "preserveEditing": true})).unwrap();
         let mut back = session();
-        back.execute("document.open", &json!({"name": format!("t.{format}"), "dataBase64": r["dataBase64"]})).unwrap();
+        back.execute("document.open", &json!({"postScriptAI": true, "name": format!("t.{format}"), "dataBase64": r["dataBase64"]})).unwrap();
         let mut found = None;
         back.doc().unwrap().doc.walk(|n| {
             if let (None, Paint::Gradient(g)) = (&found, n.appearance.fill_paint()) {

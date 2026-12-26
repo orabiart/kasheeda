@@ -486,7 +486,7 @@ pub const FORMATS: &[Format] = &[
     Format {
         id: "template",
         label: "Kasheeda Template",
-        extensions: &["vctemplate"],
+        extensions: &["katemp", "kashtemplate", "vctemplate"],
         mime: "application/json",
         read: true,
         write: true,
@@ -565,6 +565,7 @@ pub const FORMATS: &[Format] = &[
 
 /// Every extension `document.open` reads (the "All readable files" filter of open dialogs).
 pub const OPEN_EXTS: &[&str] = &[
+    "ka",
     "vectorcraft",
     "drawcraft",
     "svg",
@@ -601,6 +602,8 @@ pub const OPEN_EXTS: &[&str] = &[
     "pdd",
     "psb",
     "jxl",
+    "katemp",
+    "kashtemplate",
     "vctemplate",
     "dxf",
     "emf",
@@ -667,6 +670,7 @@ const WORD_EXTS: &[&str] = &["docx", "doc"];
 /// Every extension File → Place reads: [`OPEN_EXTS`], [`TEXT_EXTS`], [`RTF_EXTS`],
 /// [`DOCX_EXTS`] and [`DOC_EXTS`].
 pub const PLACE_EXTS: &[&str] = &[
+    "ka",
     "vectorcraft",
     "drawcraft",
     "svg",
@@ -703,6 +707,8 @@ pub const PLACE_EXTS: &[&str] = &[
     "pdd",
     "psb",
     "jxl",
+    "katemp",
+    "kashtemplate",
     "vctemplate",
     "dxf",
     "emf",

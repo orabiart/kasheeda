@@ -6324,7 +6324,7 @@ variable-list-end	{0}, {1}	{0} a {1}
 @msg	the search couldn't start: try again in a moment	hledání nelze spustit: zkuste to za chvíli znovu
 @msg	searching a folder isn't available on the web	prohledávání složky není na webu k dispozici
 @msg	every search thread stopped on an internal error (please report this bug)	všechna vlákna hledání se zastavila na vnitřní chybě (nahlaste prosím tuto chybu)
-@msg	Kasheeda's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	složka Fonts Kasheedau zde není nastavena: nastavuje ji desktopová aplikace a vectorcraft-cli
+@msg	Kasheeda's Fonts folder isn't set here: the desktop app and kasheeda-cli set it	složka Fonts Kasheedau zde není nastavena: nastavuje ji desktopová aplikace a kasheeda-cli
 @msg	choose the font files to add	vyberte soubory písem, které chcete přidat
 @msg	not a file	nejde o soubor
 @msg	not a font file	nejde o soubor písma
@@ -9089,7 +9089,7 @@ breakText	Glyphs	Glyfy
 @msg	EPS options: {e}	Volby EPS: {e}
 @msg	EPS {field} `{s}`: {allowed}	EPS {field} `{s}`: {allowed}
 @msg	Error.prototype.toString was called on a value that is not an object	Error.prototype.toString byla zavolána na hodnotě, která není objekt
-@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or vectorcraft	Exportovat pro obrazovky zapisuje png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai nebo vectorcraft
+@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or kashida	Exportovat pro obrazovky zapisuje png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai nebo vectorcraft
 @msg	Flare click coordinates must be finite numbers	Souřadnice kliknutí pro Odlesk musí být konečná čísla
 @msg	Function.prototype.toString was called on a value that is not a function	Function.prototype.toString byla zavolána na hodnotě, která není funkce
 @msg	HTML Text applies to object slices of type only	Text HTML se týká jen řezů objektů s textem

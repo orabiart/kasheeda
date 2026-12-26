@@ -96,7 +96,7 @@ fn opening_an_svg_links_its_images_from_its_folder() {
     let dir = Folder::new("open");
     let path = write_svg(&dir);
     let mut s = Session::new();
-    let r = s.execute("document.open", &json!({"path": path})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     assert!(r["warnings"].as_array().unwrap().iter().any(|w| w.as_str().unwrap().contains("gone.png")), "{r}");
     let missing = r["missingLinks"].as_array().unwrap();
     assert_eq!(missing.len(), 1, "{r}");

@@ -178,7 +178,7 @@ fn metafiles_open_and_place() {
     let emf = b64(&s.execute("document.export", &json!({"format": "emf"})).unwrap());
     let wmf = b64(&s.execute("document.export", &json!({"format": "wmf"})).unwrap());
     for (name, bytes) in [("pic.emf", &emf), ("pic.wmf", &wmf)] {
-        let r = s.execute("document.open", &json!({"name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap();
+        let r = s.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap();
         assert_eq!(r["format"], &name[4..]);
         assert_eq!(r["warnings"], json!([]));
         let st = s.doc().unwrap();

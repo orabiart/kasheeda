@@ -6115,7 +6115,7 @@ liquify-list-end	{0}, {1}	{0}、{1}
 @msg	the search couldn't start: try again in a moment	検索を開始できませんでした: しばらくしてからもう一度お試しください
 @msg	searching a folder isn't available on the web	Web 版ではフォルダーを検索できません
 @msg	every search thread stopped on an internal error (please report this bug)	すべての検索スレッドが内部エラーで停止しました (このバグを報告してください)
-@msg	Kasheeda's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	この環境では Kasheeda の Fonts フォルダーが設定されていません: デスクトップアプリと vectorcraft-cli が設定します
+@msg	Kasheeda's Fonts folder isn't set here: the desktop app and kasheeda-cli set it	この環境では Kasheeda の Fonts フォルダーが設定されていません: デスクトップアプリと kasheeda-cli が設定します
 @msg	choose the font files to add	追加するフォントファイルを選択してください
 @msg	not a file	ファイルではありません
 @msg	not a font file	フォントファイルではありません
@@ -7820,7 +7820,7 @@ axis	Y Axis	Y 軸
 @msg	EPS flattener: {e}	EPS の分割・統合: {e}
 @msg	EPS options: {e}	EPS オプション: {e}
 @msg	EPS {field} `{s}`: {allowed}	EPS {field} `{s}`: {allowed}
-@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or vectorcraft	「スクリーン用に書き出し」で書き出せるのは png、png8、jpg、webp、gif、tiff、bmp、tga、psd、svg、svgz、pdf、eps、ai、vectorcraft です
+@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or kashida	「スクリーン用に書き出し」で書き出せるのは png、png8、jpg、webp、gif、tiff、bmp、tga、psd、svg、svgz、pdf、eps、ai、vectorcraft です
 @msg	Flare click coordinates must be finite numbers	フレアのクリック座標には有限の数値を指定してください
 @msg	HTML Text applies to object slices of type only	「HTML テキスト」を適用できるのは文字のオブジェクトスライスだけです
 @msg	Identify Objects By is XML ID: the name must be a valid XML ID (start with a letter, underscore or colon; no spaces)	「オブジェクトの識別方法」が XML ID になっています: 名前には有効な XML ID を指定してください (先頭は文字、アンダースコア、コロンのいずれか。スペースは使用できません)

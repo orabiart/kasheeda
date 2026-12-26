@@ -38,6 +38,16 @@ const TERMS: &[(&str, &str, &str, &str)] = &[
     ("ja", "", ":", "："),
 ];
 
+/// Every row of the app's Arabic catalog loads: no unknown escape and no placeholder that differs
+/// from its source. A row the catalog refuses is a message that stays in English for the reader,
+/// which is why the launch log named eleven of them.
+#[test]
+fn the_arabic_catalog_loads_every_row() {
+    let (_, problems) = I18n::new(EMBEDDED, &["ar"]);
+    let arabic: Vec<&String> = problems.iter().filter(|problem| problem.contains("ar/app")).collect();
+    assert!(arabic.is_empty(), "{} row(s) of ar/app are skipped: {arabic:#?}", arabic.len());
+}
+
 /// A language's rows name a concept with the term its glossary gives it, whatever the English
 /// around it says.
 #[test]

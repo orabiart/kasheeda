@@ -23,7 +23,7 @@ use craft::ui::docking::{DockGrid, GroupAt};
 use craft::ui::form::Field;
 use craft::ui::layout_components::{Row, Stack};
 use craft::ui::pickers::{Anchor9, ReferencePointLook, Select};
-use craft::ui::rails::{LastUsed, RailDensity, RailFooter, RailTool, SlotId, ToolRail, ToolSlot};
+use craft::ui::rails::{LastUsed, RailDensity, RailFooter, RailTool, SlotId, ToolRail, ToolRailOutput, ToolSlot};
 use craft::ui::runtime::commands::{self, CommandRef};
 use craft::ui::text::NumberField;
 use egui::{Pos2, Ui, Vec2};
@@ -356,6 +356,8 @@ pub(crate) fn rail_view(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at:
     let panel = owner.panel();
     // The model leaves the app for the pass, which lends the app to the footer.
     let mut model = app.dock_rt.rail_models.remove(&panel).unwrap_or_default();
+    // KASHEEDA: the card the tools stand on is the rail's own drawing (the comp's, in the framework's
+    // `rails::kasheeda`), because anything painted here is covered by the rail's chrome surface.
     let height = show_rail(app, ui, owner, at, &mut model);
     app.dock_rt.rail_models.insert(panel, model);
     height
@@ -451,7 +453,7 @@ fn show_rail(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, m
     let mut rail = ToolRail::new(tl!("Tools"), &model.slots, &current, &model.last_used)
         .opens(opens)
         .tips(&cards)
-        .active_look(ActiveLook::Pressed)
+        .active_look(ActiveLook::SolidAccent)
         .density(rail_density(app, &owner))
         .bar_at_rest();
     if let Some(tool) = &located {
@@ -467,11 +469,12 @@ fn show_rail(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, m
     if tools_panel {
         rail = rail.footer_scrolls();
     }
+    // KASHEEDA: the comp's bottom button names the drawer and how many tools it holds; it spans the
+    // rail's whole width under the grid, so the footer draws it rather than a grid cell.
+    let all_tools_label = (own_bar && !tools_panel)
+        .then(|| format!("{} \u{00b7} {}", tl!("All Tools"), vectorcraft_tools::catalog::all_tools().count()));
     if own_bar {
         rail = rail.tear_off();
-        if !tools_panel {
-            rail = rail.edit_toolbar(tl!("Edit Toolbar"));
-        }
     }
     if editing(app, &owner) {
         rail = rail.editing();
@@ -482,19 +485,39 @@ fn show_rail(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, m
     };
     let measured = matches!(at, GroupAt::Measure(_));
     let mut tools_edit = None;
+    // KASHEEDA: where the footer drew, so a press on its buttons is the buttons' and not the rail's.
+    let mut footer_at = None;
     let footer = |ui: &mut Ui, footer: RailFooter| {
         if tools_panel {
-            bottom_controls(app, ui, footer);
+            // KASHEEDA: the rail ends on the colour, as the comp shows it. The modes and the
+            // search/Edit Toolbar buttons come first, then the fill and stroke the next stroke
+            // takes, which is the last thing in the rail.
+            draw_mode_controls(app, ui, footer);
             tools_edit = search_and_edit_buttons(app, ui, footer);
+            ui.add_space(4.0);
+            color_controls(app, ui);
+            footer_at = Some(ui.min_rect());
         } else if let Some(id) = bar {
             crate::custom_toolbars::add_menu(app, ui, id, footer, measured);
+            if let Some(label) = &all_tools_label {
+                let width = ui.available_width().max(48.0);
+                if crate::kasheeda_rail::all_tools_button(ui, label, width).clicked() {
+                    let name = bar_of(&app.ui, id).map(|bar| bar.name.clone());
+                    app.run("window.editToolbar", json!({ "toolbar": name })).ok();
+                }
+            }
         }
     };
     let rect = match at {
         GroupAt::Measure(width) => return rail.measure_rail(ui, width, footer).y,
         GroupAt::Show(rect) => rect,
     };
+    // KASHEEDA: the comp's rail has no grip bar, so the rail moves by a press on its own empty space:
+    // the space the buttons the grid showed and the footer under them leave.
     let mut out = rail.show_rail(ui, footer);
+    if tools_panel && let Some(drop) = rail_grip(ui, rect, &out, footer_at) {
+        rail_dropped(app, ui, drop, &owner.panel());
+    }
     if tools_panel {
         // The native footer opener follows the same drawer, focus and customization path.
         out.edit_toolbar = tools_edit;
@@ -539,6 +562,28 @@ fn show_rail(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, m
         crate::edit_toolbar::drawer(app, ui, &out, opens);
     }
     rect.height()
+}
+
+/// The Tools rail's own move grip: the press the rail's empty space takes, and nothing a button
+/// under the pointer would have to give up. Returns the drop point when the pointer lets go.
+fn rail_grip(ui: &Ui, rect: egui::Rect, out: &ToolRailOutput<String>, footer: Option<egui::Rect>) -> Option<(Pos2, Pos2)> {
+    crate::kasheeda_rail::set_rail_rect(rect);
+    crate::kasheeda_rail::rail_grab(ui, rect, &out.shown_at, footer)
+}
+
+/// Docks the rail where it was dropped: the window edge the pointer was on, as one column there, so
+/// the canvas keeps the room between them. A press that does not move is a click on the rail's
+/// background and changes nothing.
+fn rail_dropped(app: &mut VectorcraftApp, ui: &Ui, drop: (Pos2, Pos2), panel: &str) {
+    let (from, to) = drop;
+    if (to - from).length() < 4.0 {
+        return;
+    }
+    let edge = crate::kasheeda_rail::drop_edge(ui.ctx().content_rect(), to);
+    let side = if edge == DockEdge::Start { "Start" } else { "End" };
+    // The rail is the whole of its column, so the column moves with it.
+    let params = json!({ "panel": panel, "side": side, "column": true });
+    app.run("window.panel.dock", params).ok();
 }
 
 /// Open a tool's options (`tool.options`, a double-click on its button): the Gradient tool's are
@@ -819,13 +864,9 @@ fn quad_bounds(quad: &[Point; 4]) -> vectorcraft_geom::Rect {
     quad[1..].iter().fold(vectorcraft_geom::Rect::from_points(quad[0], quad[0]), |b, p| b.union_pt(*p))
 }
 
-/// The Fill/Stroke proxy, Color/Gradient/None, the drawing modes and screen mode under the rail's
-/// tools: in two columns the three drawing modes show, in one only the current one, which cycles
-/// them. A row the rail is too narrow for goes on in the next line. The All Tools drawer's Show
-/// section hides any of them. The rail draws the rule that parts them from the tools, and they scroll with the tools
-/// in a short rail.
-fn bottom_controls(app: &mut VectorcraftApp, ui: &mut Ui, footer: RailFooter) {
-    let two = footer.columns > 1;
+/// The Fill/Stroke proxy and the Color/Gradient/None chips: the colour the next stroke takes, and the
+/// last thing in the rail. The All Tools drawer's Show section hides either of them.
+fn color_controls(app: &mut VectorcraftApp, ui: &mut Ui) {
     let show = app.ui.toolbar_show;
     if show.fill_stroke {
         crate::panels::proxy(app, ui);
@@ -859,6 +900,15 @@ fn bottom_controls(app: &mut VectorcraftApp, ui: &mut Ui, footer: RailFooter) {
             None => {}
         }
     }
+}
+
+/// The drawing modes and screen mode under the rail's tools: in two columns the three drawing modes
+/// show, in one only the current one, which cycles them. A row the rail is too narrow for goes on in
+/// the next line. The All Tools drawer's Show section hides any of them. The rail draws the rule that
+/// parts them from the tools, and they scroll with the tools in a short rail.
+fn draw_mode_controls(app: &mut VectorcraftApp, ui: &mut Ui, footer: RailFooter) {
+    let two = footer.columns > 1;
+    let show = app.ui.toolbar_show;
     let modes = [
         (vectorcraft_engine::DrawMode::Normal, "dc-draw-normal", "Draw Normal", "normal"),
         (vectorcraft_engine::DrawMode::Behind, "dc-draw-behind", "Draw Behind", "behind"),

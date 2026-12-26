@@ -2,9 +2,11 @@
 resolver = "3"
 members = ["crates/*", "apps/*", "xtask"]
 default-members = ["crates/*", "apps/vectorcraft", "apps/vectorcraft-cli", "xtask"]
+# The pinned craft-libs, patched in place (vendor/craft-libs is its own workspace).
+exclude = ["vendor/craft-libs"]
 
 [workspace.package]
-version = "0.1.2"
+version = "0.1.3"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.95"
@@ -190,8 +192,12 @@ opt-level = 1
 debug = "line-tables-only"
 
 [profile.release]
-lto = "thin"
-codegen-units = 1
+# KASHEEDA: the shipped build is the small one — size-first code generation, one LTO pass over the
+# whole program, and a panic that aborts instead of unwinding (the app catches nothing).
+opt-level = "s"
+lto = "fat"
+codegen-units = 4
+panic = "abort"
 # The portable build ships without symbols: smaller on disk, same behaviour.
 strip = "symbols"
 
@@ -215,3 +221,76 @@ egui_extras = { git = "https://github.com/storytold/egui.git", rev = "861d60a65c
 egui_kittest = { git = "https://github.com/storytold/egui.git", rev = "861d60a65c50850e995bbb3dcee7c1f3b06815f6" }
 eframe = { git = "https://github.com/storytold/egui.git", rev = "861d60a65c50850e995bbb3dcee7c1f3b06815f6" }
 winit = { git = "https://github.com/storytold/winit.git", rev = "0dfcec0eb62fda5904137a63a6dd0c3d83295f45" }
+
+# The pinned craft-libs, patched in place: every crate the app builds comes from vendor/craft-libs.
+[patch."https://github.com/storytold/craft-libs"]
+craft = { path = "vendor/craft-libs/crates/craft" }
+craft-affinity = { path = "vendor/craft-libs/crates/affinity" }
+craft-atomic = { path = "vendor/craft-libs/crates/atomic" }
+craft-automation = { path = "vendor/craft-libs/crates/automation" }
+craft-behavior = { path = "vendor/craft-libs/crates/behavior" }
+craft-browse = { path = "vendor/craft-libs/crates/browse" }
+craft-cdr = { path = "vendor/craft-libs/crates/cdr" }
+craft-cloud-ui = { path = "vendor/craft-libs/crates/cloud-ui" }
+craft-cms = { path = "vendor/craft-libs/crates/cms" }
+craft-codepage = { path = "vendor/craft-libs/crates/codepage" }
+craft-color-ui = { path = "vendor/craft-libs/crates/color-ui" }
+craft-control = { path = "vendor/craft-libs/crates/control" }
+craft-control-protocol = { path = "vendor/craft-libs/crates/control-protocol" }
+craft-dds = { path = "vendor/craft-libs/crates/dds" }
+craft-dialogs = { path = "vendor/craft-libs/crates/dialogs" }
+craft-doc = { path = "vendor/craft-libs/crates/doc" }
+craft-docpath = { path = "vendor/craft-libs/crates/docpath" }
+craft-draw = { path = "vendor/craft-libs/crates/draw" }
+craft-dxf = { path = "vendor/craft-libs/crates/dxf" }
+craft-ecproj-format = { path = "vendor/craft-libs/crates/ecproj-format" }
+craft-eps = { path = "vendor/craft-libs/crates/eps" }
+craft-font-catalog = { path = "vendor/craft-libs/crates/font-catalog" }
+craft-font-manager = { path = "vendor/craft-libs/crates/font-manager" }
+craft-font-os-windows = { path = "vendor/craft-libs/crates/font-os-windows" }
+craft-font-store = { path = "vendor/craft-libs/crates/font-store" }
+craft-fonts-build = { path = "vendor/craft-libs/crates/fonts-build" }
+craft-gif = { path = "vendor/craft-libs/crates/gif" }
+craft-gzip = { path = "vendor/craft-libs/crates/gzip" }
+craft-host = { path = "vendor/craft-libs/crates/host" }
+craft-i18n = { path = "vendor/craft-libs/crates/i18n" }
+craft-image-codecs = { path = "vendor/craft-libs/crates/image-codecs" }
+craft-imaging = { path = "vendor/craft-libs/crates/imaging" }
+craft-jpeg = { path = "vendor/craft-libs/crates/jpeg" }
+craft-keymap = { path = "vendor/craft-libs/crates/keymap" }
+craft-layers = { path = "vendor/craft-libs/crates/layers" }
+craft-menu = { path = "vendor/craft-libs/crates/menu" }
+craft-metadata = { path = "vendor/craft-libs/crates/metadata" }
+craft-metafile = { path = "vendor/craft-libs/crates/metafile" }
+craft-mime = { path = "vendor/craft-libs/crates/mime" }
+craft-nightly = { path = "vendor/craft-libs/crates/nightly" }
+craft-pages = { path = "vendor/craft-libs/crates/pages" }
+craft-pcraft-format = { path = "vendor/craft-libs/crates/pcraft-format" }
+craft-pdf = { path = "vendor/craft-libs/crates/pdf" }
+craft-platform = { path = "vendor/craft-libs/crates/platform" }
+craft-plotter = { path = "vendor/craft-libs/crates/plotter" }
+craft-print = { path = "vendor/craft-libs/crates/print" }
+craft-proof = { path = "vendor/craft-libs/crates/proof" }
+craft-ps = { path = "vendor/craft-libs/crates/ps" }
+craft-quit = { path = "vendor/craft-libs/crates/quit" }
+craft-settings = { path = "vendor/craft-libs/crates/settings" }
+craft-stream-codecs = { path = "vendor/craft-libs/crates/stream-codecs" }
+craft-svg = { path = "vendor/craft-libs/crates/svg" }
+craft-table = { path = "vendor/craft-libs/crates/table" }
+craft-text = { path = "vendor/craft-libs/crates/text" }
+craft-theme = { path = "vendor/craft-libs/crates/theme" }
+craft-tiff = { path = "vendor/craft-libs/crates/tiff" }
+craft-tracked = { path = "vendor/craft-libs/crates/tracked" }
+craft-ui = { path = "vendor/craft-libs/crates/ui" }
+craft-ui-canvas = { path = "vendor/craft-libs/crates/ui-canvas" }
+craft-ui-contract = { path = "vendor/craft-libs/crates/ui-contract" }
+craft-ui-macros = { path = "vendor/craft-libs/crates/ui-macros" }
+craft-ui-panels = { path = "vendor/craft-libs/crates/ui-panels" }
+craft-ui-patterns = { path = "vendor/craft-libs/crates/ui-patterns" }
+craft-ui-shell = { path = "vendor/craft-libs/crates/ui-shell" }
+craft-ui-widgets = { path = "vendor/craft-libs/crates/ui-widgets" }
+craft-update = { path = "vendor/craft-libs/crates/update" }
+craft-vectorcraft-format = { path = "vendor/craft-libs/crates/vectorcraft-format" }
+craft-wayland = { path = "vendor/craft-libs/crates/wayland" }
+craft-window = { path = "vendor/craft-libs/crates/window" }
+craft-xml = { path = "vendor/craft-libs/crates/xml" }

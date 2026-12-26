@@ -42,7 +42,7 @@ pub(super) fn rich() -> Session {
 }
 
 fn open(s: &mut Session, name: &str, text: &str) -> Value {
-    s.execute("document.open", &json!({"name": name, "dataBase64": vectorcraft_format::base64_encode(text.as_bytes())})).unwrap()
+    s.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": vectorcraft_format::base64_encode(text.as_bytes())})).unwrap()
 }
 
 /// `d` without what opening a file sets anew.

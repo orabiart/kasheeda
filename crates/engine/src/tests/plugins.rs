@@ -5202,7 +5202,7 @@ fn an_unselected_filter_reads_the_document_context_it_asks_for() {
     run(&mut s, "layer.setCurrent", json!({"id": locked}));
     run(&mut s, "swatch.new", json!({"name": "Tone", "color": "#ff0000", "global": true}));
     run(&mut s, "select.none", json!({}));
-    s.doc_mut().unwrap().path = Some("/private/folder/Poster.vectorcraft".into());
+    s.doc_mut().unwrap().path = Some("/private/folder/Poster.ka".into());
     let second = s.doc().unwrap().doc.artboards[1].id;
     s.doc_mut().unwrap().active_artboard = Some(second);
     let id = "test.engine.context";
@@ -5217,7 +5217,7 @@ fn an_unselected_filter_reads_the_document_context_it_asks_for() {
     assert_eq!(given["revision"], json!(st.revision));
     let board = &d.artboards[1];
     let settings = json!({
-        "name": "Poster.vectorcraft", "colorMode": "rgb", "units": d.units.label(), "width": board.rect.width(),
+        "name": "Poster.ka", "colorMode": "rgb", "units": d.units.label(), "width": board.rect.width(),
         "height": board.rect.height(), "bleed": d.setup.bleed, "rasterEffectsPpi": d.raster_ppi(), "activeArtboard": second,
     });
     assert_eq!(given["settings"], settings);

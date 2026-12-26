@@ -495,10 +495,10 @@ fn warped_type_in_a_symbol_reopens_unchanged() {
     let before = render(&s);
     let dir = std::env::temp_dir().join(format!("vectorcraft-1738-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("warped.vectorcraft");
+    let path = dir.join("warped.ka");
     s.execute("document.save", &json!({"path": path})).unwrap();
     let mut o = Session::new();
-    o.execute("document.open", &json!({"path": path})).unwrap();
+    o.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     let _ = std::fs::remove_dir_all(&dir);
     let d = &o.doc().unwrap().doc;
     let mut texts = 0;
@@ -677,10 +677,10 @@ fn a_saved_envelope_of_type_reopens_mapped_from_its_glyphs() {
     let before = render(&s);
     let dir = std::env::temp_dir().join(format!("vectorcraft-envelope-ink-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("type.vectorcraft");
+    let path = dir.join("type.ka");
     s.execute("document.save", &json!({"path": path})).unwrap();
     let mut o = Session::new();
-    o.execute("document.open", &json!({"path": path})).unwrap();
+    o.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     let _ = std::fs::remove_dir_all(&dir);
     assert_box(src_of(&o, e), ink, "reopened");
     let after = render(&o);

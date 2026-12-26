@@ -289,7 +289,7 @@ fn a_library_drop_of_a_swatch_row_held_across_file_revert_adds_nothing() {
     let gradient = json!({"stops": [{"offset": 0, "color": "#ffcc00"}, {"offset": 1, "color": "#cc3300"}]});
     app.run("swatch.new", json!({"name": name, "gradient": gradient})).unwrap();
     let folder = vectorcraft_testkit::TempDir::new("library-swatch-drop-revert");
-    let path = folder.join("drawing.vectorcraft");
+    let path = folder.join("drawing.kashida");
     app.run("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();
     let gradient = json!({"stops": [{"offset": 0, "color": "#00ff00"}, {"offset": 1, "color": "#0000ff"}]});
     app.run("swatch.edit", json!({"name": name, "paint": {"gradient": gradient}})).unwrap();

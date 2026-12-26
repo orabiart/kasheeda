@@ -464,7 +464,7 @@ fn every_pdf_leaves_out_an_image_that_cant_be_decoded() {
     // The .ai file reopens with the image as it was placed, from the image bytes in its editing data.
     let ai = b64(&s.execute("file.saveCopy", &json!({"format": "ai"})).unwrap());
     let placed = s.doc().unwrap().doc.images.clone();
-    s.execute("document.open", &json!({"name": "cut.ai", "dataBase64": vectorcraft_format::base64_encode(&ai)})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "cut.ai", "dataBase64": vectorcraft_format::base64_encode(&ai)})).unwrap();
     let reopened = &s.doc().unwrap().doc;
     assert!(reopened.node(cut).is_some_and(|n| matches!(n.kind, vectorcraft_doc::NodeKind::Image(_))));
     assert_eq!(reopened.images, placed);

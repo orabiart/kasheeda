@@ -1998,13 +1998,13 @@ fn add_document_applies_the_profile_file_and_throws_when_it_cannot_be_read() {
     while !s.documents().is_empty() {
         s.execute("file.close", &json!({})).unwrap();
     }
-    let file = dir.join("Print.vectorcraft").to_string_lossy().to_string();
+    let file = dir.join("Print.ka").to_string_lossy().to_string();
     log(&mut s, "app.documents.addDocument('Print');");
     assert_eq!(s.doc().unwrap().links_from.as_deref(), Some(file.as_str()));
     while !s.documents().is_empty() {
         s.execute("file.close", &json!({})).unwrap();
     }
-    std::fs::write(dir.join("Print.vectorcraft"), b"not a document").unwrap();
+    std::fs::write(dir.join("Print.ka"), b"not a document").unwrap();
     // file.new itself makes the document with the defaults and reports the profile it could not read.
     let r = s.execute("file.new", &json!({"preset": "Letter"})).unwrap();
     assert_eq!(r["profileError"]["profile"], "Print", "{r}");
@@ -2036,7 +2036,7 @@ fn add_document_names_a_color_profile_of_the_profile_file_that_cannot_be_used() 
     while !s.documents().is_empty() {
         s.execute("file.close", &json!({})).unwrap();
     }
-    let file = dir.join("Print.vectorcraft");
+    let file = dir.join("Print.ka");
     let mut v: Value = serde_json::from_slice(&std::fs::read(&file).unwrap()).unwrap();
     let broken = format!("Script profile broken {}", std::process::id());
     v["profiles"] = json!({ &broken: {"mime": "application/vnd.iccprofile", "data": "AAAA"} });
@@ -2150,7 +2150,7 @@ fn objects_read_before_a_revert_are_stale_and_ones_read_after_are_the_loaded_one
     // `pageItems[0]` is the topmost object, the one made last.
     let (mut s, _, b) = doc();
     let dir = vectorcraft_testkit::TempDir::new("dom-revert");
-    let path = dir.join("saved.vectorcraft");
+    let path = dir.join("saved.ka");
     s.execute("document.save", &json!({"path": path.to_string_lossy()})).unwrap();
     for read in ["i.name", "i.name = 'after'", "app.activeDocument.selection = i", "l.name"] {
         let source = format!("var i = app.activeDocument.pageItems[0], l = i.parent; i.name = 'before'; vc.run('file.revert'); {read};");
@@ -2171,7 +2171,7 @@ fn objects_read_before_a_revert_are_stale_and_ones_read_after_are_the_loaded_one
 fn wrappers_go_stale_after_revert() {
     let (mut s, ..) = doc();
     let folder = vectorcraft_testkit::TempDir::new("script-dom-revert");
-    let path = folder.join("saved's art.vectorcraft");
+    let path = folder.join("saved's art.ka");
     s.execute("document.save", &json!({"path": path.to_string_lossy()})).unwrap();
     let held = "var d = app.activeDocument, i = d.pageItems[0], l = i.parent; i.name = 'changed'; vc.run('file.revert');";
     let out = log(&mut s, &format!("{held} vc.log(d.pageItems.length); vc.log(d.pageItems[0] === i); vc.log(d.pageItems[0].parent === l);"));

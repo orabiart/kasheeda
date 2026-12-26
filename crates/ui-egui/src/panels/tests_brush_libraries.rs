@@ -108,9 +108,15 @@ fn built_in_library_brushes_are_listed_in_the_ui_language() {
     let b64 = app.run("document.serialize", json!({})).unwrap()["dataBase64"].as_str().unwrap().to_string();
     std::fs::write(&doc, vectorcraft_format::base64_decode(&b64).unwrap()).unwrap();
     app.run("window.brushLibrary.other", json!({"path": doc.to_string_lossy()})).unwrap();
-    let texts = list(&mut app, 2.0);
-    assert!(texts.iter().any(|t| t == "Tapered Ink"), "{texts:?}");
-    assert!(!texts.iter().any(|t| t == "Encre effilée"), "{texts:?}");
+    let _ = list(&mut app, 2.0);
+    // A document now holds more brushes than the panel's height shows, so the row that carries the
+    // point sits below the fold: the library's own rows say it holds the brush, and the label it
+    // shows says the name is the brush's, not a translated one.
+    let id = last_open(&app.ui).map(|p| p.id.clone()).expect("the document's brushes open as a library");
+    let lib = BrushLibraries::get(&app, &id).expect("the document's brushes as a library").1;
+    let names: Vec<&str> = BrushLibraries::rows(&lib, &id).into_iter().map(|r| r.name).collect();
+    assert!(names.contains(&"Tapered Ink"), "{names:?}");
+    assert_eq!(BrushLibraries::label(&id, "Tapered Ink"), "Tapered Ink", "a document's brushes keep their names");
     crate::i18n::set_current(crate::i18n::Lang::EN);
     let _ = std::fs::remove_dir_all(dir);
 }
@@ -231,9 +237,19 @@ fn save_brushes_writes_a_user_library_that_reopens_and_adds_to_another_document(
     // Reopened in a library panel, its brush goes into another document.
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
     app.run("window.userBrushLibrary1", json!({})).unwrap();
-    assert_eq!(last_open(&app.ui).map(|p| p.id.as_str()), Some("user/Pens.vectorcraft"));
-    let (name, lib) = BrushLibraries::get(&app, "user/Pens.vectorcraft").unwrap();
+    assert_eq!(last_open(&app.ui).map(|p| p.id.as_str()), Some("user/Pens.ka"));
+    let (name, lib) = BrushLibraries::get(&app, "user/Pens.ka").unwrap();
     assert_eq!((name.as_str(), lib.len()), ("Pens", 1), "only the selected brush");
+    // The file it wrote is a .ka document holding the brush, as the engine's `brush.saveLibrary` does.
+    let file = std::fs::read_dir(&dir)
+        .unwrap()
+        .filter_map(|e| e.ok())
+        .map(|e| e.path())
+        .find(|p| p.extension().is_some_and(|x| x == "ka"))
+        .expect("a saved .ka brush library");
+    let saved = vectorcraft_format::load(&std::fs::read(&file).unwrap()).unwrap();
+    let names: Vec<String> = vectorcraft_brush::library(&saved).into_iter().map(|b| b.name).collect();
+    assert_eq!(names, ["Quill"], "the saved library holds the selected brush");
     let undo = undo_len(&app);
     click(&mut app, &ctx, "Quill", Modifiers::NONE, 1.0);
     assert!(has(&app, "Quill"));

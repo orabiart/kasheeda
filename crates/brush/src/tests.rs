@@ -12,6 +12,58 @@ fn line(x0: f64, y0: f64, x1: f64, y1: f64) -> BezPath {
     bp
 }
 
+#[test]
+fn a_rect_nib_keeps_its_width_out_to_the_corner() {
+    let bp = line(0.0, 0.0, 100.0, 0.0);
+    let rect = Calligraphic { angle: 0.0, roundness: 50.0, size: 10.0, nib: NibShape::Rect, ..Calligraphic::default() };
+    let ellipse = Calligraphic { nib: NibShape::Ellipse, ..rect.clone() };
+    // The stroke runs 0..100 with a 5 pt half-nib, so a square tip's corner sits at x = 105, y = ±2.5.
+    let corner = |c: Calligraphic| {
+        let b = Brush { name: "n".into(), kind: BrushKind::Calligraphic(c) };
+        let mut pts = vec![];
+        for n in stroke_pieces(&Document::new(200.0, 100.0), &b, &bp, &stroke(1.0)) {
+            all_points(&n, &mut pts);
+        }
+        pts.iter().any(|p| (p.x - 105.0).abs() < 0.05 && (p.y.abs() - 2.5).abs() < 0.05)
+    };
+    assert!(corner(rect), "a rectangular nib leaves a corner at the end of the stroke");
+    assert!(!corner(ellipse), "an elliptical nib rounds the same corner away");
+}
+
+#[test]
+fn a_dry_pen_leaves_the_stroke_in_streaks() {
+    let bp = line(0.0, 0.0, 100.0, 0.0);
+    let draw = |dryness: f64| {
+        let c = Calligraphic { angle: 0.0, roundness: 50.0, size: 20.0, dryness, ..Calligraphic::default() };
+        let b = Brush { name: "d".into(), kind: BrushKind::Calligraphic(c) };
+        stroke_pieces(&Document::new(200.0, 100.0), &b, &bp, &stroke(1.0))
+    };
+    let solid = draw(0.0);
+    let dry = draw(65.0);
+    // Across the middle of the stroke: a solid nib crosses the line twice, a dry one twice per streak.
+    let crossings = |nodes: &[Node]| {
+        let mut ys: Vec<f64> = Vec::new();
+        for n in nodes {
+            let NodeKind::Path { path, .. } = &n.kind else { continue };
+            for sp in &path.subpaths {
+                let pts: Vec<Point> = sp.anchors.iter().map(|a| a.p).collect();
+                for i in 0..pts.len() {
+                    let (a, b) = (pts[i], pts[(i + 1) % pts.len()]);
+                    if (a.x - 50.0).signum() != (b.x - 50.0).signum() {
+                        ys.push(a.y + (b.y - a.y) * (50.0 - a.x) / (b.x - a.x));
+                    }
+                }
+            }
+        }
+        ys
+    };
+    assert_eq!(crossings(&solid).len(), 2);
+    assert!(crossings(&dry).len() >= 6, "a dry pen crossed the middle {} times", crossings(&dry).len());
+    // The streaks together are no wider than the nib that left them.
+    assert!(bounds(&dry).height() <= bounds(&solid).height() + 0.01, "{} against {}", bounds(&dry).height(), bounds(&solid).height());
+    assert!(bounds(&dry).height() > 0.0);
+}
+
 fn stroke(w: f64) -> StrokeLayer {
     StrokeLayer::new(Paint::solid(Color::rgb(1.0, 0.0, 0.0)), w)
 }
@@ -1951,7 +2003,7 @@ fn pressure_maps_to_size_along_the_stroke() {
 /// Angle and roundness follow the pressure the same way, clamped to their ranges.
 #[test]
 fn pressure_varies_angle_and_roundness() {
-    let c = |modes| Calligraphic { angle: 0.0, roundness: 60.0, size: 10.0, variation: [90.0, 60.0, 0.0], modes: Some(modes) };
+    let c = |modes| Calligraphic { angle: 0.0, roundness: 60.0, size: 10.0, variation: [90.0, 60.0, 0.0], modes: Some(modes), ..Calligraphic::default() };
     let horizontal = line(0.0, 0.0, 100.0, 0.0);
     let draw = |c: Calligraphic, p: f64| {
         let b = Brush { name: "a".into(), kind: BrushKind::Calligraphic(c) };
@@ -2102,7 +2154,7 @@ fn bearing_and_rotation_turn_the_nib() {
 fn pen_modes_without_a_recording_draw_the_value_itself() {
     let horizontal = line(0.0, 0.0, 100.0, 0.0);
     for mode in [Variation::Tilt, Variation::Bearing, Variation::Rotation, Variation::StylusWheel] {
-        let c = Calligraphic { angle: 90.0, roundness: 50.0, size: 10.0, variation: [90.0, 50.0, 6.0], modes: Some([mode; 3]) };
+        let c = Calligraphic { angle: 90.0, roundness: 50.0, size: 10.0, variation: [90.0, 50.0, 6.0], modes: Some([mode; 3]), ..Calligraphic::default() };
         let b = Brush { name: "n".into(), kind: BrushKind::Calligraphic(c) };
         let h = bounds(&stroke_pieces(&Document::new(1.0, 1.0), &b, &horizontal, &stroke(1.0))).height();
         assert!(near(h, 10.0, 0.05), "{mode:?}: {h}");
@@ -2132,7 +2184,7 @@ fn a_mouse_stroke_draws_pen_modes_as_pressure_did() {
     let mouse = stroke(1.0);
     assert!(mouse.pressure.is_none() && mouse.tilt.is_none() && mouse.bearing.is_none() && mouse.rotation.is_none());
     let calli = |mode: Variation| {
-        let c = Calligraphic { angle: 30.0, roundness: 40.0, size: 8.0, variation: [60.0, 30.0, 4.0], modes: Some([mode; 3]) };
+        let c = Calligraphic { angle: 30.0, roundness: 40.0, size: 8.0, variation: [60.0, 30.0, 4.0], modes: Some([mode; 3]), ..Calligraphic::default() };
         stroke_pieces(&doc, &Brush { name: "c".into(), kind: BrushKind::Calligraphic(c) }, &wavy, &mouse)
     };
     let scattered = |mode: Variation| {

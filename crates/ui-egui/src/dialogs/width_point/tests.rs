@@ -863,7 +863,7 @@ fn exercise_reverted_point(prospective: bool) {
     let (mut app, id) = if prospective { creation_app() } else { app() };
     app.services.read = Some(Box::new(|path: &str| std::fs::read(path).map_err(|e| e.to_string())));
     app.services.write = Some(Box::new(|path: &str, bytes: &[u8]| std::fs::write(path, bytes).map_err(|e| e.to_string())));
-    let path = SavedFile(std::env::temp_dir().join(format!("vc-ui-width-point-revert-{}-{prospective}.vectorcraft", std::process::id())));
+    let path = SavedFile(std::env::temp_dir().join(format!("vc-ui-width-point-revert-{}-{prospective}.kashida", std::process::id())));
     app.run("file.saveAs", json!({"path": path.0})).unwrap();
     assert!(path.0.is_file());
     let saved = points(&app, id);

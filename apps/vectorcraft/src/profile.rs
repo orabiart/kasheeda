@@ -33,7 +33,7 @@ static DATA_ROOT: OnceLock<PathBuf> = OnceLock::new();
 /// Makes `root` this process's settings folder and everything under it, once, before anything reads
 /// a path. The desktop calls it from `prepare_launch` with the root it validated; the command line
 /// tool never does, so it keeps resolving the user's own folder.
-// The desktop installs it from `prepare_launch`; `vectorcraft-cli` includes this file and never does.
+// The desktop installs it from `prepare_launch`; `kasheeda-cli` includes this file and never does.
 #[allow(dead_code)]
 pub(crate) fn install_data_root(root: PathBuf) -> Result<(), String> {
     if !root.is_absolute() {
@@ -320,7 +320,7 @@ mod tests {
         let bundled = Path::new("/Apps/VectorCraft.app/Contents/MacOS/vectorcraft");
         assert_eq!(install_dir("macos", bundled, &environment), Some("/Apps".into()));
         // A bare executable (the CLI zip) and other platforms: the executable's own folder.
-        assert_eq!(install_dir("macos", Path::new("/Apps/vectorcraft-cli"), &environment), Some("/Apps".into()));
+        assert_eq!(install_dir("macos", Path::new("/Apps/kasheeda-cli"), &environment), Some("/Apps".into()));
         assert_eq!(install_dir("windows", bundled, &environment), Some("/Apps/VectorCraft.app/Contents/MacOS".into()));
         assert_eq!(install_dir("linux", bundled, &environment), Some("/Apps/VectorCraft.app/Contents/MacOS".into()));
     }
@@ -465,7 +465,7 @@ mod tests {
         if std::env::var_os(CHILD).is_some() {
             return true;
         }
-        // The test's path without the crate's name: the desktop app and `vectorcraft-cli` both build this file.
+        // The test's path without the crate's name: the desktop app and `kasheeda-cli` both build this file.
         let module = module_path!().split_once("::").map_or(module_path!(), |(_, path)| path);
         let path = format!("{module}::{name}");
         let output =

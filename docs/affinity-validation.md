@@ -133,7 +133,7 @@ reporting results: there is no evidence for universal `.af` compatibility.
 The pinned corpus contains 51 documents, including 33 current `.af` files with
 34 artboards. Native model signatures freeze retained geometry, paints, masks,
 images, text runs, fonts, bounds and warnings. Every current board is saved and
-reloaded in `.vectorcraft`, then exported through SVG, PDF and PSD. SVG/PDF
+reloaded in `.kashida`, then exported through SVG, PDF and PSD. SVG/PDF
 dimensions and reimport are checked; a test-only decoder written from the public
 PSD specification compares merged pixels and alpha with Kasheeda's PNG output.
 These export checks establish internal consistency, not independent Affinity fidelity.

@@ -126,6 +126,9 @@ pub enum Cursor {
     /// open end of another path selected at the press, where releasing the mouse button connects the
     /// two. A crosshair with a short line rising to the right.
     PencilContinue,
+    /// The Arabic Pen tool: the canvas draws its nib at the pen's own angle, width and roundness
+    /// under the pointer, so the cut is seen before the stroke lands.
+    ArabicPen,
     /// The Paintbrush tool.
     Paintbrush,
     /// The Paintbrush tool with Alt held: releasing the mouse button with Alt still held closes
@@ -339,6 +342,7 @@ impl Cursor {
         match self {
             Cursor::Lasso
             | Cursor::MagicWand
+            | Cursor::ArabicPen
             | Cursor::Pencil
             | Cursor::Paintbrush
             | Cursor::Smooth

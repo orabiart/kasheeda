@@ -14,7 +14,7 @@ const MANIFEST: &str = r#"{
   "version": "1.0.0",
   "kind": "filter",
   "abi": 1,
-  "author": "VectorCraft contributors",
+  "author": "Kasheeda contributors",
   "description": "Moves the colours of the selected paths towards grey; an example of the plug-in ABI.",
   "params": {
     "amount": {"type": "number", "min": 0, "max": 100, "default": 100}

@@ -259,7 +259,7 @@ fn packbits_zip_and_psb_files_read() {
     let big = psd(2, 4, (3, 1), 8, 3, &[], &[], &layer_count(-1, true), &rle);
     assert_eq!(pixels(&big), [[200, 100, 50, 255]; 3]);
     let mut s = Session::new();
-    let r = s.execute("document.open", &json!({"name": "big.psb", "dataBase64": vectorcraft_format::base64_encode(&big)})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "name": "big.psb", "dataBase64": vectorcraft_format::base64_encode(&big)})).unwrap();
     assert_eq!(r["format"], "psb");
     // Zipped with prediction, 16 bits: each sample is the difference from the one before.
     let deltas: Vec<u8> = [0x1000u16, 0x1000, 0x1000].iter().flat_map(|d| d.to_be_bytes()).collect();
@@ -373,7 +373,7 @@ fn psd_exports_open_and_place_again() {
             assert!(red[0] == red[1] && red[3] == 255, "{what}: {red:?}");
         }
         // Open and Place take it by its content, whatever its name.
-        let r = s.execute("document.open", &json!({"name": "back.bin", "dataBase64": vectorcraft_format::base64_encode(&f)})).unwrap();
+        let r = s.execute("document.open", &json!({"postScriptAI": true, "name": "back.bin", "dataBase64": vectorcraft_format::base64_encode(&f)})).unwrap();
         assert_eq!(r["format"], "psd", "{what}");
         let d = &s.doc().unwrap().doc;
         assert!((d.artboards[0].rect.width() - 60.0).abs() < 1e-6, "{what}");
@@ -391,7 +391,7 @@ fn pdd_files_open_and_place() {
     let f = exported(&mut s, json!({"format": "psd"}));
     for name in ["art.pdd", "ART.PDD"] {
         assert_eq!(readable_format_for_name(name).map(|f| f.id), Some("psd"), "{name}");
-        let r = s.execute("document.open", &json!({"name": name, "dataBase64": vectorcraft_format::base64_encode(&f)})).unwrap();
+        let r = s.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": vectorcraft_format::base64_encode(&f)})).unwrap();
         assert_eq!((&r["format"], &r["warnings"]), (&json!("psd"), &json!([])), "{name}: {r}");
         assert!((s.doc().unwrap().doc.artboards[0].rect.width() - 60.0).abs() < 1e-6, "{name}");
         s.execute("file.new", &json!({"width": 600, "height": 600})).unwrap();
@@ -751,10 +751,10 @@ fn update_links_after_reopening_from_the_preview_replaces_the_files_clipping_pat
         }
         let node = |s: &Session| s.doc().unwrap().doc.node(image).unwrap().clone();
         let corners = node(&s).image_corners().unwrap();
-        let doc_path = dir.join("poster.vectorcraft").to_string_lossy().into_owned();
+        let doc_path = dir.join("poster.ka").to_string_lossy().into_owned();
         s.execute("document.save", &json!({"path": doc_path})).unwrap();
         std::fs::write(&cut, big(&square_resources())).unwrap();
-        s.execute("document.open", &json!({"path": doc_path})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "path": doc_path})).unwrap();
         let d = &s.doc().unwrap().doc;
         let NodeKind::Image(im) = &d.node(image).unwrap().kind else { panic!("an image") };
         assert!(d.images[&im.key].is_proxy(), "the saved preview shows");
@@ -902,7 +902,7 @@ fn unembed_keeps_the_clipping_path_of_an_embedded_psd() {
         let (anchors, even_odd, _) = clip_group(&s.doc().unwrap().doc, placed);
         assert_eq!((anchors, even_odd), (before.0.clone(), true), "{kind}, place");
         // Opening it gives a document of the image in that clip group.
-        s.execute("document.open", &json!({"path": path})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
         let d = &s.doc().unwrap().doc;
         let top = d.layers[0].children().and_then(|c| c.first()).map(|c| c.id).expect("an object");
         let (anchors, even_odd, _) = clip_group(d, top);
@@ -1037,7 +1037,7 @@ fn a_fill_that_starts_with_all_pixels_puts_the_image_around_the_path() {
     let starts: Vec<_> = path.subpaths.iter().map(|s| (s.anchors[0].p.x, s.anchors[0].p.y, s.closed)).collect();
     assert_eq!(starts, [(0.0, 0.0, true), (25.0, 12.5, true)], "the image's edges, then the hole");
     let mut s = Session::new();
-    s.execute("document.open", &json!({"name": "hole.psd", "dataBase64": vectorcraft_format::base64_encode(&f), "layers": false})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "hole.psd", "dataBase64": vectorcraft_format::base64_encode(&f), "layers": false})).unwrap();
     let png = image::load_from_memory(&exported(&mut s, json!({"format": "png"}))).unwrap().to_rgba8();
     assert_eq!((png.get_pixel(2, 2).0, png.get_pixel(50, 25).0[3]), ([255, 0, 0, 255], 0));
 }

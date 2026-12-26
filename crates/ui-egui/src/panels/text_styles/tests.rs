@@ -694,7 +694,7 @@ fn panel_menus_load_the_styles_of_a_picked_document() {
     src.execute("paraStyle.new", &json!({"name": "Centered", "attrs": {"justify": "Center"}})).unwrap();
     let dir = std::env::temp_dir().join(format!("vc-panel-load-styles-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("Styles.vectorcraft");
+    let path = dir.join("Styles.kashida");
     std::fs::write(&path, vectorcraft_format::save(&src.doc().unwrap().doc, false)).unwrap();
     let picked = path.to_string_lossy().to_string();
     let names = |app: &mut VectorcraftApp, kind| styles(app, kind).into_iter().skip(1).map(|s| s.0).collect::<Vec<_>>();

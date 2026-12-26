@@ -11,6 +11,16 @@ use crate::{VectorcraftApp, panels};
 /// Panel `id`'s contents in the room its group gives it; content taller than the group scrolls in
 /// the group's body.
 pub(crate) fn panel_body(app: &mut VectorcraftApp, ui: &mut Ui, id: &str) {
+    // The dock's own dispatch, so Properties and Layers are timed with the rest: they have their
+    // own bodies and never reach `show_icon_panel`.
+    #[cfg(test)]
+    let started = craft::platform::clock::monotonic_ms();
+    panel_body_inner(app, ui, id);
+    #[cfg(test)]
+    crate::test_perf::panel_ms(id, craft::platform::clock::monotonic_ms() - started);
+}
+
+fn panel_body_inner(app: &mut VectorcraftApp, ui: &mut Ui, id: &str) {
     match DockTab::from_id(id) {
         Some(DockTab::Properties) => panels::properties::show(app, ui),
         Some(DockTab::Layers) => panels::layers::show(app, ui),

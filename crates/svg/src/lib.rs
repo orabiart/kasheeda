@@ -610,7 +610,26 @@ pub fn import_within(svg: &str, opts: &ImportOptions, max_nodes: usize) -> Resul
 /// [`import_with`], also returning the object made of each element whose id `ids` lists (the
 /// first object named after it), by element id. Ids with no object are left out.
 pub fn import_finding(svg: &str, opts: &ImportOptions, ids: &std::collections::HashSet<String>) -> Result<(Document, Vec<String>, Found), SvgError> {
+    import_finding_report(svg, opts, ids).map(|(doc, report, found)| (doc, report.warnings, found))
+}
+
+/// What an import made of the file it read: its warnings, and the warnings that name content it
+/// left out of that file or drew differently. A caller that can write the file back asks before
+/// replacing it when `left_out` is not empty: the file holds what the document no longer does.
+#[derive(Clone, Debug, Default)]
+pub struct Report {
+    pub warnings: Vec<String>,
+    pub left_out: Vec<String>,
+}
+
+/// [`import_finding`], also returning what the import left out ([`Report`]).
+pub fn import_finding_report(
+    svg: &str,
+    opts: &ImportOptions,
+    ids: &std::collections::HashSet<String>,
+) -> Result<(Document, Report, Found), SvgError> {
     vectorcraft_doc::depth::with_deep_stack(|| import::import_finding(svg, opts, MAX_NODES, ids))
+        .map(|(doc, warnings, left_out, found)| (doc, Report { warnings, left_out }, found))
 }
 
 /// The object made of each element [`import_finding`] looked for, by element id.

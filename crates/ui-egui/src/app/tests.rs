@@ -94,6 +94,244 @@ fn the_close_caption_asks_about_unsaved_documents() {
     assert!(!asks_about_unsaved(&app), "nothing unsaved, nothing asked");
 }
 
+/// The kashida handles, in the window: the word the panel placed, still the panel's, with a handle on
+/// each join the two letters make. Saved when `KASHEEDA_SHOT_DIR` is set. The name carries the ui
+/// workflow's early screenshot filter, which is the step whose pictures reach the shots branch.
+#[test]
+fn arabic_word_kashida_shot() {
+    use craft::ui::contract::Role;
+    use egui_kittest::TestRenderer;
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    app.borrow_mut().session.prefs.interface_language = "ar".to_owned();
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    fixture.direction(craft::ui::runtime::env::Direction::Rtl);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    let frames = |fixture: &mut Fixture, n: usize| {
+        for _ in 0..n {
+            crate::testing::arabic_frame(&app, fixture);
+        }
+    };
+    frames(&mut fixture, 3);
+    app.borrow_mut().run("window.panel", serde_json::json!({"panel": "arabicWord"})).unwrap();
+    frames(&mut fixture, 4);
+    let tree = fixture.tree();
+    let field = fixture
+        .by_role(Role::TEXT_INPUT)
+        .into_iter()
+        .find(|t| matches!(tree.name_of(t.node), Some("Arabic text") | Some("\u{627}\u{644}\u{646}\u{635} \u{627}\u{644}\u{639}\u{631}\u{628}\u{64a}")))
+        .expect("Arabic text field");
+    fixture.click(&field).type_text("\u{645}\u{639}\u{644}\u{645}");
+    frames(&mut fixture, 3);
+    let tree = fixture.tree();
+    let button = fixture
+        .by_role(Role::BUTTON)
+        .into_iter()
+        .find(|t| matches!(tree.name_of(t.node), Some("Place Word") | Some("\u{636}\u{639} \u{627}\u{644}\u{643}\u{644}\u{645}\u{629}")))
+        .expect("Place Word button");
+    fixture.click(&button);
+    // The panel stays open and the word stays the panel's: that is what the handles are drawn for.
+    frames(&mut fixture, 5);
+    let Some(dir) = std::env::var("KASHEEDA_SHOT_DIR").ok() else { return };
+    let mut paint = fixture.take_paint().expect("paint");
+    let _render = crate::testing::render_lock();
+    let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+    renderer.handle_delta(&mut paint.textures_delta);
+    let img = renderer.render(fixture.ctx(), &paint).expect("render");
+    img.save(format!("{dir}/kashida-handles.png")).expect("save");
+    println!("saved kashida-handles {}x{}", img.width(), img.height());
+}
+
+/// The kashida under the pointer: the word the panel placed, its handle on each join, and the same
+/// word after one handle is dragged left — two pictures, before and after, so the stretch is seen
+/// rather than asserted. Saved when `KASHEEDA_SHOT_DIR` is set; the trial also says the drag reached
+/// the document, so a picture of nothing would fail here first.
+#[test]
+fn arabic_word_kashida_drag_shot() {
+    use craft::ui::contract::Role;
+    use egui::{Event, Modifiers, PointerButton, vec2};
+    use egui_kittest::TestRenderer;
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    app.borrow_mut().session.prefs.interface_language = "ar".to_owned();
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    fixture.direction(craft::ui::runtime::env::Direction::Rtl);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    let frames = |fixture: &mut Fixture, n: usize| {
+        for _ in 0..n {
+            crate::testing::arabic_frame(&app, fixture);
+        }
+    };
+    // One frame that carries the pointer's events, as the host delivers them.
+    let mut frame_events = |fixture: &mut Fixture, events: Vec<Event>| {
+        {
+            let mut held = app.borrow_mut();
+            crate::testing::fixture_input(&mut held, fixture);
+            held.tick(fixture.ctx());
+        }
+        fixture.frame(events);
+    };
+    frames(&mut fixture, 3);
+    app.borrow_mut().run("window.panel", serde_json::json!({"panel": "arabicWord"})).unwrap();
+    frames(&mut fixture, 4);
+    let tree = fixture.tree();
+    let field = fixture
+        .by_role(Role::TEXT_INPUT)
+        .into_iter()
+        .find(|t| matches!(tree.name_of(t.node), Some("Arabic text") | Some("\u{627}\u{644}\u{646}\u{635} \u{627}\u{644}\u{639}\u{631}\u{628}\u{64a}")))
+        .expect("Arabic text field");
+    fixture.click(&field).type_text("\u{645}\u{639}\u{644}\u{645}");
+    frames(&mut fixture, 3);
+    let tree = fixture.tree();
+    let button = fixture
+        .by_role(Role::BUTTON)
+        .into_iter()
+        .find(|t| matches!(tree.name_of(t.node), Some("Place Word") | Some("\u{636}\u{639} \u{627}\u{644}\u{643}\u{644}\u{645}\u{629}")))
+        .expect("Place Word button");
+    fixture.click(&button);
+    frames(&mut fixture, 5);
+
+    // The joins the canvas put a handle on.
+    let handles = crate::kasheeda_kashida::handles(fixture.ctx());
+    assert!(!handles.is_empty(), "the placed word has a join the pen can stretch");
+    let dir = std::env::var("KASHEEDA_SHOT_DIR").ok();
+    let _render = dir.as_ref().map(|_| crate::testing::render_lock());
+    let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+    let mut shoot = |fixture: &mut Fixture, name: &str| {
+        let Some(dir) = dir.as_deref() else { return };
+        let mut paint = fixture.take_paint().expect("paint");
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/{name}")).expect("save");
+        println!("saved {name} {}x{}", img.width(), img.height());
+    };
+    shoot(&mut fixture, "kashida-before.png");
+
+    // A hand on the first handle: press it, pull it 96 points left over eight frames, let go.
+    let at = handles[0].1;
+    frame_events(&mut fixture, vec![Event::PointerMoved(at)]);
+    frame_events(&mut fixture, vec![Event::PointerButton { pos: at, button: PointerButton::Primary, pressed: true, modifiers: Modifiers::NONE }]);
+    for step in 1..=8 {
+        frame_events(&mut fixture, vec![Event::PointerMoved(at - vec2(12.0 * step as f32, 0.0))]);
+    }
+    let end = at - vec2(96.0, 0.0);
+    frame_events(&mut fixture, vec![Event::PointerButton { pos: end, button: PointerButton::Primary, pressed: false, modifiers: Modifiers::NONE }]);
+    frames(&mut fixture, 4);
+
+    // The pointer events above may not reach the canvas in this harness; when they did not, the same
+    // drag goes through the path the pointer drives, so the picture still shows the stretch.
+    let stretched = |fixture: &Fixture| crate::panels::arabic_word::placed(fixture.ctx()).is_some_and(|p| p.kashidas.iter().any(|(_, l)| *l > 1.0));
+    if !stretched(&fixture) {
+        let placed = crate::panels::arabic_word::placed(fixture.ctx()).expect("the placed word");
+        // Twenty units is about a third of the em: the word starts near the canvas's left edge, and a
+        // longer stretch would carry its last letters out of the picture.
+        crate::kasheeda_kashida::drag_handle(&mut app.borrow_mut(), fixture.ctx(), &placed, handles[0].0, 20.0);
+        frames(&mut fixture, 3);
+        println!("the pointer did not reach the handle: the drag was driven through drag_handle");
+    }
+    // The picture first: it is what the sheet and Mohammed read, and an assertion that fails before it
+    // costs the whole run.
+    shoot(&mut fixture, "kashida-after.png");
+    let after = crate::kasheeda_kashida::handles(fixture.ctx());
+    let placed = crate::panels::arabic_word::placed(fixture.ctx()).expect("the placed word");
+    println!("handles before {:?} after {:?}, joins {:?}", handles.iter().map(|h| h.1).collect::<Vec<_>>(), after.iter().map(|h| h.1).collect::<Vec<_>>(), placed.kashidas);
+    assert!(placed.kashidas.iter().any(|(_, l)| *l > 1.0), "the drag lengthened a join: {:?}", placed.kashidas);
+    assert!(!after.is_empty(), "the stretched word still has a handle");
+}
+
+/// The pointer itself stretches a join: the canvas handle is pressed, pulled left over six frames and
+/// let go, and the word the panel recorded takes the length. No picture, no fallback: this is the
+/// event path a hand drives.
+#[test]
+fn the_pointer_drags_a_kashida_handle() {
+    use egui::{Event, Modifiers, PointerButton, vec2};
+    let mut app = app_with_a_document();
+    let ctx = crate::testing::ui_context();
+    crate::testing::install(&ctx);
+    app.ui_ctx = Some(ctx.clone());
+    let word = "\u{645}\u{639}\u{644}\u{645}";
+    // At a size and a zoom a person reads: the letters have to be legible in the picture, and a join
+    // that stretched has to look like a longer line rather than a wider box.
+    let id = app.run("shape.arabicWord", json!({"text": word, "style": "naskh", "size": 150, "x": 40, "y": 330})).unwrap()["id"]
+        .as_u64()
+        .expect("the word's id");
+    crate::panels::arabic_word::set_placed(
+        &ctx,
+        crate::panels::arabic_word::Placed { id, text: word.to_owned(), style: "naskh".to_owned(), size: 150.0, x: 40.0, y: 330.0, kashidas: Vec::new(), alternates: Vec::new() },
+    );
+    // 100% before the frames: the word is drawn at the size it is set in, so its letters read in the
+    // picture. Before the frame closure, which holds the app.
+    let _ = app.run("view.actualSize", json!({}));
+    let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(1200.0, 800.0));
+    // The picture's renderer takes every frame's textures as they come, so the last frame is drawn
+    // with the fonts and images the frames before it made. Without a picture the deltas are dropped.
+    let shots = std::env::var("KASHEEDA_SHOT_DIR").ok();
+    let renderer = std::cell::RefCell::new(shots.as_ref().map(|_| egui_kittest::wgpu::WgpuTestRenderer::new()));
+    let mut frame = |events: Vec<Event>| {
+        let raw = egui::RawInput { screen_rect: Some(screen), events, ..Default::default() };
+        let mut out = ctx.run_ui(raw, |ui| app.ui(ui));
+        match renderer.borrow_mut().as_mut() {
+            Some(renderer) => {
+                use egui_kittest::TestRenderer;
+                renderer.handle_delta(&mut out.textures_delta);
+            }
+            None => out.textures_delta.clear(),
+        }
+        out
+    };
+    // The word as it stands in this frame, for the trial's before and after pictures.
+    let shoot = |paint: &egui::FullOutput, name: &str| {
+        let mut held = renderer.borrow_mut();
+        let (Some(dir), Some(renderer)) = (shots.as_deref(), held.as_mut()) else { return };
+        use egui_kittest::TestRenderer;
+        let _render = crate::testing::render_lock();
+        let img = renderer.render(&ctx, paint).expect("render");
+        img.save(format!("{dir}/{name}")).expect("save");
+        println!("saved {name} {}x{}", img.width(), img.height());
+    };
+    frame(Vec::new());
+    let before_paint = frame(Vec::new());
+    shoot(&before_paint, "kashida-pointer-before.png");
+    let handles = crate::kasheeda_kashida::handles(&ctx);
+    assert!(!handles.is_empty(), "the word has a join the pen can stretch");
+    let at = handles[0].1;
+    // What the placed word holds before the pointer touches it, and where the handle is.
+    let before = crate::panels::arabic_word::placed(&ctx).map(|placed| placed.kashidas.clone()).unwrap_or_default();
+    println!("handle at {at:?}; kashidas before the drag: {before:?}");
+    let button = |pressed, pos| Event::PointerButton { pos, button: PointerButton::Primary, pressed, modifiers: Modifiers::NONE };
+    frame(vec![Event::PointerMoved(at)]);
+    frame(vec![button(true, at)]);
+    for step in 1..=6 {
+        frame(vec![Event::PointerMoved(at - vec2(8.0 * step as f32, 0.0))]);
+    }
+    frame(vec![button(false, at - vec2(48.0, 0.0))]);
+    frame(Vec::new());
+    // A click on the empty canvas puts away the menu the release left and takes the selection off, so
+    // the picture holds the word and its stretched join alone.
+    let away = egui::pos2(980.0, 700.0);
+    frame(vec![Event::PointerMoved(away)]);
+    frame(vec![button(true, away)]);
+    let after_paint = frame(vec![button(false, away)]);
+    let placed = crate::panels::arabic_word::placed(&ctx).expect("the placed word");
+    println!("kashidas after the drag: {:?}", placed.kashidas);
+    // Where the handles sit after the drag: the one that was pulled is the join the picture marks.
+    println!("handles after the drag: {:?}", crate::kasheeda_kashida::handles(&ctx));
+    // The picture is taken before the assertion: a drag that did not stretch a join is a picture worth
+    // having too, and the numbers above say which it is.
+    shoot(&after_paint, "kashida-pointer-after.png");
+    assert!(placed.kashidas.iter().any(|(_, l)| *l > 1.0), "the pointer stretched a join: {:?}", placed.kashidas);
+}
+
 /// Types a word in the Arabic Word panel of the whole window, places it, and saves a picture of the window when
 /// `KASHEEDA_SHOT_DIR` is set.
 #[test]
@@ -131,22 +369,126 @@ fn arabic_word_window_shot() {
     frames(&mut fixture, 4);
     let count = vectorcraft_engine::inspect::document(&app.borrow().session).to_string().len();
     println!("document json bytes before {before} after {count}");
-    app.borrow_mut().run("shape.arabicWord", serde_json::json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "naskh", "size": 260, "x": 120, "y": 420})).unwrap();
+    let word = app
+        .borrow_mut()
+        .run("shape.arabicWord", serde_json::json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "naskh", "size": 260, "x": 120, "y": 420}))
+        .unwrap();
     app.borrow_mut().run("shape.arabicWord", serde_json::json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "thuluth", "size": 200, "x": 120, "y": 700})).unwrap();
+    // The same word with its first join stretched: the plain one above it is the before.
+    app.borrow_mut()
+        .run(
+            "shape.arabicWord",
+            serde_json::json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "naskh", "size": 200, "x": 120, "y": 240, "kashidas": [{"after": 0, "length": 15.0}]}),
+        )
+        .unwrap();
     app.borrow_mut().run("select.none", serde_json::json!({})).unwrap();
     app.borrow_mut().run("window.panel.close", serde_json::json!({"panel": "arabicWord"})).unwrap();
     fixture.key(egui::Key::Escape, egui::Modifiers::NONE);
     frames(&mut fixture, 4);
     let mut paint = fixture.take_paint().expect("paint");
+    // One renderer for both pictures: a second one has no textures allocated for the second pass.
+    let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
     if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
         let _render = crate::testing::render_lock();
-        let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
         renderer.handle_delta(&mut paint.textures_delta);
         let img = renderer.render(fixture.ctx(), &paint).expect("render");
         img.save(format!("{dir}/arabic_word_window.png")).expect("save");
         println!("saved {}x{}", img.width(), img.height());
     }
     assert!(count > before, "Place Word added nothing");
+    // KASHEEDA: the floating cards, with the first word selected: the Properties card beside it and
+    // the Layers and History cards at the canvas's bottom end. Last, so the picture above is whole.
+    if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+        let id = word["id"].as_u64().expect("the placed word's id");
+        // KASHEEDA: the adjustment rows in the picture: the word carries two colour adjustments and
+        // its row is open, so the Layers card lists them under it as rows of their own.
+        for effect in ["adjust.levels", "adjust.hueSaturation"] {
+            if let Err(why) = app.borrow_mut().run("effect.apply", json!({"id": id, "effect": effect, "item": null})) {
+                println!("no {effect} on the word: {why}");
+            }
+        }
+        if let Some(st) = app.borrow_mut().session.active_mut() {
+            st.layers_open.set(vectorcraft_doc::NodeId(id), true);
+        }
+        app.borrow_mut().run("select.set", serde_json::json!({ "ids": [id] })).unwrap();
+        // KASHEEDA: the floating card fades in, so the picture waits for it to be whole.
+        frames(&mut fixture, 20);
+        let mut paint = fixture.take_paint().expect("paint");
+        let _render = crate::testing::render_lock();
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/kasheeda-cards.png")).expect("save");
+        println!("saved cards {}x{}", img.width(), img.height());
+
+    }
+}
+
+/// The floating Properties card at the two ends of the canvas, where it has to turn to the selection's
+/// other side: near the canvas's start it stands after the selection, and at the far end it turns to
+/// stand before it. Two pictures, from the one renderer this test made.
+#[test]
+fn arabic_word_card_sides_shot() {
+    use egui_kittest::TestRenderer;
+    let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") else { return };
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    fixture.direction(craft::ui::runtime::env::Direction::Rtl);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    let frames = |fixture: &mut Fixture, n: usize| {
+        for _ in 0..n {
+            crate::testing::arabic_frame(&app, fixture);
+        }
+    };
+    frames(&mut fixture, 3);
+    let word = app
+        .borrow_mut()
+        .run("shape.arabicWord", json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "naskh", "size": 260, "x": 120, "y": 420}))
+        .unwrap();
+    let id = word["id"].as_u64().expect("the placed word's id");
+    app.borrow_mut().run("select.set", json!({"ids": [id]})).unwrap();
+    frames(&mut fixture, 14);
+    let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+    let side = |app: &Rc<RefCell<VectorcraftApp>>| app.borrow().ui.floating_cards.placed.map(|(_, off, _)| off[0]);
+    // Near the canvas's start the card has room after the selection.
+    for _ in 0..6 {
+        if side(&app).is_some_and(|off| off > 0.0) {
+            break;
+        }
+        app.borrow_mut().run("object.move", json!({"dx": -120.0, "dy": 0.0})).unwrap();
+        frames(&mut fixture, 3);
+    }
+    println!("card after the selection: {:?}", side(&app));
+    frames(&mut fixture, 16);
+    let mut paint = fixture.take_paint().expect("paint");
+    {
+        let _render = crate::testing::render_lock();
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/kasheeda-card-after.png")).expect("save");
+    }
+    // At the canvas's other end it turns to stand before the selection.
+    for _ in 0..12 {
+        if side(&app).is_some_and(|off| off < 0.0) {
+            break;
+        }
+        app.borrow_mut().run("object.move", json!({"dx": 120.0, "dy": 0.0})).unwrap();
+        frames(&mut fixture, 3);
+    }
+    println!("card before the selection: {:?}", side(&app));
+    frames(&mut fixture, 16);
+    let mut paint = fixture.take_paint().expect("paint");
+    {
+        let _render = crate::testing::render_lock();
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/kasheeda-card-flip.png")).expect("save");
+    }
 }
 
 /// Every dockable panel in an Arabic window: the runs each one paints that read English, so the catalog work follows
@@ -244,8 +586,9 @@ fn the_floating_arabic_word_panel_shows_its_whole_hint() {
     }
 }
 
-/// An interface in Arabic mirrors and reads in Arabic: the menu bar starts at the right edge, the File menu says
-/// «ملف», the Arabic Word panel's labels are Arabic, and the window's shot lands in `KASHEEDA_SHOT_DIR`.
+/// An Arabic interface reads right to left and keeps the comp's physical sides: the tools rail on the left, the panel
+/// column on the right, the File menu saying «ملف», the Arabic Word panel's labels in Arabic, and the window's shot
+/// landing in `KASHEEDA_SHOT_DIR`. Mohammed's call, 17 December 2026, after the two pictures of the dock's sides.
 #[test]
 fn arabic_interface_mirrors_and_reads_in_arabic() {
     use egui_kittest::TestRenderer;
@@ -284,13 +627,20 @@ fn arabic_interface_mirrors_and_reads_in_arabic() {
     }
     for name in ["الخصائص", "الطبقات", "المكتبات", "الالتصاق", "أداة التحديد"] {
         if let Some((_, x)) = painted.iter().find(|(t, _)| t == name) {
-            println!("mirror check: {name} at x={x} (a mirrored shell puts the panel tabs left of 720 and the status bar's right)");
+            println!("panel check: {name} at x={x} (an Arabic window keeps the panel column on the right, past 720)");
         }
     }
     assert!(arabic_runs >= 8, "the shell reads Arabic: {arabic_runs} of {} runs: {runs:?}", runs.len());
-    // The shell mirrors: the panel group the default workspace docks at the end sits on the left in an Arabic window.
+    // The comp's physical sides stay in an Arabic window (Mohammed, 17 December 2026): the tools rail on the left and
+    // the panel column on the right, while the text reads right to left.
+    let docking = crate::panel_docking::inspect(&app.borrow(), fixture.ctx());
+    let column_left = |panel: &str| {
+        docking["columns"].as_array()?.iter().find(|c| c["panel"] == panel).and_then(|c| c["rect"][0].as_f64())
+    };
+    let tools = column_left(crate::toolbar::TOOLS);
+    assert!(tools.is_some_and(|x| x < 720.0), "the tools rail sits left of the middle: {tools:?}");
     let panel = painted.iter().find(|(t, _)| t == "الخصائص").map(|(_, x)| *x);
-    assert!(panel.is_some_and(|x| x < 720.0), "an Arabic shell mirrors: the panel tabs sit left of the middle, الخصائص at x={panel:?}");
+    assert!(panel.is_some_and(|x| x > 720.0), "the panel tabs sit right of the middle in an Arabic window, الخصائص at x={panel:?}");
     for english in ["Properties", "Layers", "Libraries", "No Selection", "Document Setup"] {
         assert!(!runs.contains(&english), "{english} still reads English: {runs:?}");
     }
@@ -307,6 +657,130 @@ fn arabic_interface_mirrors_and_reads_in_arabic() {
         let img = renderer.render(fixture.ctx(), &paint).expect("render");
         img.save(format!("{dir}/arabic_ui_rtl.png")).expect("save");
         println!("saved Arabic interface {}x{}", img.width(), img.height());
+    } else {
+        // Without a renderer nothing takes the frame's glyph textures, and egui refuses to drop them
+        // unapplied: an Arabic window paints many runs, each with textures of its own.
+        paint.textures_delta.clear();
+    }
+}
+
+/// One window, one scene, one zoom, two densities: the roomier set (`uiDensity` comfortable) and
+/// the dense one (`compact`), saved as `arabic_ui_density_comfortable.png` and
+/// `arabic_ui_density_compact.png` in `KASHEEDA_SHOT_DIR` so a reviewer reads them side by side.
+/// Everything but the density is the same in both: the document, the rulers, the open Arabic Word
+/// panel, the placed word, the selection and the zoom.
+#[test]
+fn arabic_ui_density_comfortable_and_compact() {
+    use egui_kittest::TestRenderer;
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    app.borrow_mut().session.prefs.interface_language = "ar".to_owned();
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    fixture.direction(craft::ui::runtime::env::Direction::Rtl);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    let frames = |fixture: &mut Fixture, n: usize| {
+        for _ in 0..n {
+            crate::testing::arabic_frame(&app, fixture);
+        }
+    };
+    // The scene both pictures show: rulers on, the Arabic Word panel open beside the docked column,
+    // one word on the page and that word selected, so the Properties panel reads as it does in use.
+    app.borrow_mut().run("view.rulers", json!({})).unwrap();
+    app.borrow_mut().run("window.panel", json!({"panel": "arabicWord"})).unwrap();
+    frames(&mut fixture, 4);
+    app.borrow_mut().run("shape.arabicWord", json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "naskh", "size": 240, "x": 150, "y": 430})).unwrap();
+    // The word is placed, so the panel that made it closes: the Properties panel it covered is the
+    // surface the two densities differ on most, and it reads whole in both pictures.
+    let closed = app.borrow_mut().run("window.panel.close", json!({"panel": "arabicWord"}));
+    println!("arabic word panel closed: {closed:?}");
+    app.borrow_mut().run("select.all", json!({})).unwrap();
+    frames(&mut fixture, 4);
+    // One renderer for both pictures: a second one starts without the textures the first was
+    // given, so the second frame's font atlas would have nothing to update.
+    let shots = std::env::var("KASHEEDA_SHOT_DIR").ok();
+    let _render = shots.is_some().then(crate::testing::render_lock);
+    let mut renderer = shots.is_some().then(egui_kittest::wgpu::WgpuTestRenderer::new);
+    for (density, name) in [("comfortable", "arabic_ui_density_comfortable"), ("compact", "arabic_ui_density_compact")] {
+        app.borrow_mut().session.prefs.ui_density = density.to_owned();
+        frames(&mut fixture, 6);
+        let zoom = app.borrow().canvas_view().map(|v| v.zoom).unwrap_or_default();
+        println!("density {density}: canvas zoom {zoom:.4}");
+        let mut paint = fixture.take_paint().expect("paint");
+        if let (Some(dir), Some(renderer)) = (&shots, renderer.as_mut()) {
+            renderer.handle_delta(&mut paint.textures_delta);
+            let img = renderer.render(fixture.ctx(), &paint).expect("render");
+            img.save(format!("{dir}/{name}.png")).expect("save");
+            println!("saved {name} {}x{}", img.width(), img.height());
+        }
+    }
+}
+
+/// Two organizations of the same window, one picture each in `KASHEEDA_SHOT_DIR`:
+/// `layout_calm.png` (Kasheeda Calm: no Control bar, one tool column, comfortable) and
+/// `layout_compact.png` (Kasheeda Compact: Control bar, two tool columns, compact). Same document,
+/// same selection, same zoom, the Properties panel in front in both, so the two pictures differ
+/// only in how the window is organized.
+#[test]
+fn arabic_ui_layout_variants_calm_and_compact() {
+    use egui_kittest::TestRenderer;
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    app.borrow_mut().session.prefs.interface_language = "ar".to_owned();
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    fixture.direction(craft::ui::runtime::env::Direction::Rtl);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    let frames = |fixture: &mut Fixture, n: usize| {
+        for _ in 0..n {
+            crate::testing::arabic_frame(&app, fixture);
+        }
+    };
+    // One word on the page and selected, so the Properties panel reads as it does in use.
+    app.borrow_mut().run("view.rulers", json!({})).unwrap();
+    app.borrow_mut().run("window.panel", json!({"panel": "arabicWord"})).unwrap();
+    frames(&mut fixture, 4);
+    app.borrow_mut().run("shape.arabicWord", json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "naskh", "size": 240, "x": 150, "y": 430})).unwrap();
+    let _ = app.borrow_mut().run("window.panel.close", json!({"panel": "arabicWord"}));
+    app.borrow_mut().run("select.all", json!({})).unwrap();
+    frames(&mut fixture, 4);
+    let shots = std::env::var("KASHEEDA_SHOT_DIR").ok();
+    let _render = shots.is_some().then(crate::testing::render_lock);
+    let mut renderer = shots.is_some().then(egui_kittest::wgpu::WgpuTestRenderer::new);
+    for (workspace, density, steps, name) in [
+        ("كشيدة — هادئ", "comfortable", 1, "layout_calm"),
+        ("كشيدة — مضغوط", "compact", 2, "layout_compact"),
+    ] {
+        let switched = app.borrow_mut().run("window.workspace", json!({"name": workspace}));
+        println!("workspace {workspace}: {switched:?}");
+        // The picture is the window a user opens, so the dock is built fresh for it and the comp's
+        // three cards over the canvas (Properties, Layers, History) are closed: they are Kasheeda's
+        // own floating cards, not part of any organization, and a picture of the organization must
+        // not carry windows the user would have to close first.
+        {
+            let mut app = app.borrow_mut();
+            app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::builtin_workspace(&["properties", "layers"], steps));
+            app.ui.floating_cards.properties.closed = true;
+            app.ui.floating_cards.layers.closed = true;
+            app.ui.floating_cards.history.closed = true;
+        }
+        app.borrow_mut().session.prefs.ui_density = density.to_owned();
+        frames(&mut fixture, 8);
+        let mut paint = fixture.take_paint().expect("paint");
+        if let (Some(dir), Some(renderer)) = (&shots, renderer.as_mut()) {
+            renderer.handle_delta(&mut paint.textures_delta);
+            let img = renderer.render(fixture.ctx(), &paint).expect("render");
+            img.save(format!("{dir}/{name}.png")).expect("save");
+            println!("saved {name} {}x{}", img.width(), img.height());
+        }
     }
 }
 
@@ -338,6 +812,24 @@ fn arabic_panel_shots() {
         }
         for _ in 0..6 {
             crate::testing::arabic_frame(&app, &mut fixture);
+        }
+        // KASHEEDA: the Transform section's glyphs are one letter in Arabic (س ع ص ط); hovering one
+        // says which field it is. The picture is the only proof the tooltip reaches the screen.
+        if id == "transform" {
+            let ar = <crate::i18n::Lang as crate::i18n::LangExt>::from_code("ar").expect("ar registered");
+            let name = crate::i18n::tr_id(ar, "transform.xName", "X position").to_string();
+            let tree = fixture.tree();
+            let target = fixture.by_role(craft::ui::contract::Role::TEXT_INPUT).into_iter().find(|t| tree.name_of(t.node) == Some(name.as_str()));
+            match target {
+                Some(t) => {
+                    // The pointer rests on the field long enough for egui's tooltip delay to pass.
+                    for _ in 0..200 {
+                        fixture.frame(vec![egui::Event::PointerMoved(t.center())]);
+                        crate::testing::arabic_frame(&app, &mut fixture);
+                    }
+                }
+                None => println!("no field named {name} in the transform panel"),
+            }
         }
         let mut paint = fixture.take_paint().expect("paint");
         let _render = crate::testing::render_lock();
@@ -489,5 +981,542 @@ fn arabic_pen_shot() {
         let img = renderer.render(fixture.ctx(), &paint).expect("render");
         img.save(format!("{dir}/arabic_pen_window.png")).expect("save");
         println!("saved arabic_pen_window {}x{}", img.width(), img.height());
+    }
+}
+
+/// The Arabic word, large, for looking at rather than asserting: the same letters a calligrapher
+/// reads for joins, dots, the lam-alef ligature and the kashida. Each word is its own path from
+/// `shape.arabicWord`, so a defect in the letterform data or the joining shows at a size a person
+/// can judge.
+#[test]
+fn arabic_words_shot() {
+    use egui_kittest::TestRenderer;
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    fixture.direction(craft::ui::runtime::env::Direction::Rtl);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    let frames = |fixture: &mut Fixture, n: usize| {
+        for _ in 0..n {
+            crate::testing::arabic_frame(&app, fixture);
+        }
+    };
+    frames(&mut fixture, 3);
+    // Read right to left, as a calligrapher reads them: a word with dots, one with the lam-alef
+    // ligature, one whose letters join over a long run, and one with a kashida between two of them.
+    let words: [(&str, f64, Option<f64>); 5] = [
+        ("\u{628}\u{633}\u{645}", 60.0, None),
+        ("\u{644}\u{627}", 210.0, None),
+        ("\u{645}\u{62d}\u{645}\u{62f}", 360.0, None),
+        ("\u{645}\u{639}\u{644}\u{645}", 510.0, Some(60.0)),
+        ("\u{628}\u{633}\u{645} \u{627}\u{644}\u{644}\u{647}", 660.0, None),
+    ];
+    for (text, y, kashida) in words {
+        let mut args = json!({"text": text, "style": "naskh", "size": 140, "x": 40.0, "y": y});
+        if let Some(length) = kashida {
+            args["kashidas"] = json!([{"after": 1, "length": length}]);
+        }
+        app.borrow_mut().run("shape.arabicWord", args).expect("a word");
+    }
+    app.borrow_mut().run("select.none", json!({})).expect("deselect");
+    frames(&mut fixture, 4);
+    let mut paint = fixture.take_paint().expect("paint");
+    if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+        let _render = crate::testing::render_lock();
+        let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/arabic_words.png")).expect("save");
+        println!("saved arabic_words {}x{}", img.width(), img.height());
+    }
+}
+
+/// Pictures of the Stroke panel in the window, for looking at rather than asserting: a rectangle
+/// selected with the panel open, then the same window after the ≡ menu's Hide Options. The name
+/// carries the ui workflow's early screenshot filter on purpose: that step is the only one whose
+/// pictures reach the shots branch, because the steps that publish the later shots are cut off when
+/// the runner is pulled at the end of a long build.
+#[test]
+fn stroke_panel_window_arabic_word_window_shot() {
+    use egui_kittest::TestRenderer;
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    let frames = |fixture: &mut Fixture, n: usize| {
+        for _ in 0..n {
+            crate::testing::arabic_frame(&app, fixture);
+        }
+    };
+    app.borrow_mut().run("window.panel", serde_json::json!({"panel": "stroke"})).unwrap();
+    // A closed shape first: its caps cannot change, and the row must still be drawn, dimmed.
+    app.borrow_mut().run("shape.rectangle", serde_json::json!({"x": 140, "y": 180, "width": 320, "height": 220})).unwrap();
+    frames(&mut fixture, 4);
+    let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+    let mut shot = |fixture: &mut Fixture, name: &str| {
+        let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") else { return };
+        let mut paint = fixture.take_paint().expect("paint");
+        let _render = crate::testing::render_lock();
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/{name}.png")).expect("save");
+        println!("saved {name} {}x{}", img.width(), img.height());
+    };
+    shot(&mut fixture, "stroke-panel-closed");
+    // Then an open path, where the caps are live.
+    app.borrow_mut().run("shape.line", serde_json::json!({"x1": 140, "y1": 520, "x2": 460, "y2": 640})).unwrap();
+    frames(&mut fixture, 4);
+    shot(&mut fixture, "stroke-panel-open");
+    app.borrow_mut().run("ui.stroke.options", serde_json::json!({})).unwrap();
+    frames(&mut fixture, 4);
+    shot(&mut fixture, "stroke-panel-hidden");
+}
+
+/// KASHEEDA: one letter of a word drawn in another of its forms, in the program's own window. The
+/// word is placed, photographed, rebuilt with one letter in its final form instead of its medial
+/// one, and photographed again: the pair a person decides a calligrapher's choice from.
+#[test]
+fn arabic_word_alternates_shot() {
+    use egui::vec2;
+    let mut app = app_with_a_document();
+    let ctx = crate::testing::ui_context();
+    crate::testing::install(&ctx);
+    app.ui_ctx = Some(ctx.clone());
+    let word = "\u{645}\u{639}\u{644}\u{645}";
+    let placed = app.run("shape.arabicWord", json!({"text": word, "style": "naskh", "size": 130, "x": 50, "y": 330})).unwrap();
+    let id = placed["id"].as_u64().expect("the word's id");
+    let _ = app.run("view.actualSize", json!({}));
+    // No selection: the floating Properties card would otherwise sit over the word.
+    let _ = app.run("select.set", json!({"ids": []}));
+    let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(1200.0, 800.0));
+    let shots = std::env::var("KASHEEDA_SHOT_DIR").ok();
+    let mut renderer = shots.as_ref().map(|_| egui_kittest::wgpu::WgpuTestRenderer::new());
+    let mut step = |app: &mut VectorcraftApp, name: Option<&str>| -> egui::FullOutput {
+        let raw = egui::RawInput { screen_rect: Some(screen), events: Vec::new(), ..Default::default() };
+        let mut out = ctx.run_ui(raw, |ui| app.ui(ui));
+        if let (Some(dir), Some(renderer), Some(name)) = (shots.as_deref(), renderer.as_mut(), name) {
+            use egui_kittest::TestRenderer;
+            renderer.handle_delta(&mut out.textures_delta);
+            let _guard = crate::testing::render_lock();
+            let img = renderer.render(&ctx, &out).expect("render");
+            img.save(format!("{dir}/{name}")).expect("save");
+            println!("saved {name} {}x{}", img.width(), img.height());
+        } else if let Some(renderer) = renderer.as_mut() {
+            use egui_kittest::TestRenderer;
+            renderer.handle_delta(&mut out.textures_delta);
+        }
+        out
+    };
+    let mut frame = step(&mut app, None);
+    frame.textures_delta.clear();
+    step(&mut app, Some("alternates-before.png"));
+    let plain = vectorcraft_engine::inspect::document(&app.session).to_string().len();
+    // The third letter, drawn in the final form its neighbours do not ask for.
+    app.run("shape.arabicWord", json!({"id": id, "text": word, "style": "naskh", "size": 130, "x": 50, "y": 330, "alternates": [{"index": 2, "form": "f"}]})).expect("the alternate");
+    let after = vectorcraft_engine::inspect::document(&app.session).to_string().len();
+    let _ = app.run("select.set", json!({"ids": []}));
+    let mut frame = step(&mut app, None);
+    frame.textures_delta.clear();
+    step(&mut app, Some("alternates-after.png"));
+    println!("document json bytes plain {plain} after {after}");
+    assert_ne!(plain, after, "the letter drawn in its final form changes the word");
+    // The engine's own answer, with no window in the way: the two layouts differ.
+    // The letter after a forced final no longer joins it, so it starts a new join of its own.
+    let laid = vectorcraft_brush::qalam::layout_word_alternates("naskh", word, &[], &[(2, 'f')]);
+    let forms: Vec<char> = laid.iter().map(|p| p.key).collect();
+    println!("forms with the alternate {forms:?}");
+    assert_eq!(forms[3], 'n', "the letter after a forced final stands alone");
+    let plain_forms: Vec<char> = vectorcraft_brush::qalam::layout_word("naskh", word).iter().map(|p| p.key).collect();
+    println!("forms plain {plain_forms:?}");
+    assert_eq!(plain_forms[3], 'f', "and in the plain word it ends the word");
+    let plain_paths = vectorcraft_brush::qalam::word_outlines("naskh", word);
+    let alt_paths = vectorcraft_brush::qalam::word_outlines_alternates("naskh", word, &[], &[(2, 'f')]);
+    assert_ne!(format!("{plain_paths:?}"), format!("{alt_paths:?}"), "an alternate draws a different letter");
+}
+
+
+/// The panel control: the word placed from the panel shows its letters, a letter carries a badge when
+/// it is drawn in a form of its own, and choosing that form rebuilds the word in place while the
+/// letters around it take the forms its change leaves them in.
+#[test]
+fn arabic_word_alternates_panel_shot() {
+    use egui::vec2;
+    let mut app = app_with_a_document();
+    let ctx = crate::testing::ui_context();
+    crate::testing::install(&ctx);
+    app.ui_ctx = Some(ctx.clone());
+    let word = "\u{645}\u{639}\u{644}\u{645}";
+    app.run("window.panel", json!({"panel": "arabicWord"})).expect("the Arabic Word panel");
+    let placed = app.run("shape.arabicWord", json!({"text": word, "style": "naskh", "size": 100, "x": 215, "y": 230})).expect("the word");
+    let id = placed["id"].as_u64().expect("the word's id");
+    // The panel knows the word it placed, which is what puts the letters on it.
+    crate::panels::arabic_word::set_placed(
+        &ctx,
+        crate::panels::arabic_word::Placed { id, text: word.to_owned(), style: "naskh".to_owned(), size: 100.0, x: 215.0, y: 230.0, kashidas: Vec::new(), alternates: Vec::new() },
+    );
+    let _ = app.run("view.actualSize", json!({}));
+    let _ = app.run("select.set", json!({"ids": []}));
+    let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(1200.0, 800.0));
+    let shots = std::env::var("KASHEEDA_SHOT_DIR").ok();
+    let mut renderer = shots.as_ref().map(|_| egui_kittest::wgpu::WgpuTestRenderer::new());
+    let mut step = |app: &mut VectorcraftApp, name: Option<&str>| -> egui::FullOutput {
+        let raw = egui::RawInput { screen_rect: Some(screen), events: Vec::new(), ..Default::default() };
+        let mut out = ctx.run_ui(raw, |ui| app.ui(ui));
+        if let (Some(dir), Some(renderer), Some(name)) = (shots.as_deref(), renderer.as_mut(), name) {
+            use egui_kittest::TestRenderer;
+            renderer.handle_delta(&mut out.textures_delta);
+            let _guard = crate::testing::render_lock();
+            let img = renderer.render(&ctx, &out).expect("render");
+            img.save(format!("{dir}/{name}")).expect("save");
+            println!("saved {name} {}x{}", img.width(), img.height());
+        } else if let Some(renderer) = renderer.as_mut() {
+            use egui_kittest::TestRenderer;
+            renderer.handle_delta(&mut out.textures_delta);
+        }
+        out
+    };
+    let mut frame = step(&mut app, None);
+    frame.textures_delta.clear();
+    step(&mut app, Some("alternates-panel-before.png"));
+    let before = vectorcraft_engine::inspect::document(&app.session).to_string().len();
+    // The panel's own control: the third letter, drawn in its final form.
+    crate::panels::arabic_word::set_alternate(&mut app, &ctx, 2, "f");
+    let after = vectorcraft_engine::inspect::document(&app.session).to_string().len();
+    let mut frame = step(&mut app, None);
+    frame.textures_delta.clear();
+    step(&mut app, Some("alternates-panel-after.png"));
+    println!("panel document json bytes {before} -> {after}");
+    assert_ne!(before, after, "the letter drawn in its final form changes the word");
+    let recorded = crate::panels::arabic_word::placed(&ctx).expect("the placed word");
+    assert_eq!(recorded.alternates, vec![(2usize, 'f')], "the panel records the form it chose, for the badge and the next rebuild");
+    // The badge the panel puts on that letter: its chip is named for the letter and the mark.
+    let letters = vectorcraft_brush::qalam::word_letters(word);
+    println!("the word's letters {letters:?}");
+    assert_eq!(letters.len(), 4, "the word is four letters, so letter 3 is the lam");
+}
+
+/// How many times this thread has measured a document's content bounds since the last call: the art
+/// bounds walk, which a frame pays again whenever the document's revision moves.
+fn bounds_measures() -> u64 {
+    crate::app::view::CONTENT_MEASURES.with(|n| n.replace(0))
+}
+
+/// How many times the canvas has drawn a document since the last call: a frame draws it once unless
+/// the framework measures the layout with a run of its own first.
+fn shown_documents() -> u64 {
+    crate::canvas::SHOWN_DOCUMENTS.with(|n| n.replace(0))
+}
+
+/// Phase-0 numbers for the interaction plan: the frame time while scrolling a document of five thousand
+/// paths, and what one move of a two-hundred-object selection costs with the frame that draws it.
+///
+/// Printed, never asserted: the number is the point, and a gate on a shared runner fails on the neighbour's
+/// load rather than on our work. The same runner and the same file before and after is what makes "faster"
+/// mean anything; the run's log is where the before and the after are kept.
+#[test]
+fn interaction_frame_times() {
+    use craft::ui::testing::pointer;
+    use egui::Event;
+
+    let mut app = app_with_a_document();
+    let mut ids = Vec::new();
+    for i in 0..5000 {
+        let (x, y) = ((i % 100) as f64 * 30.0, (i / 100) as f64 * 30.0);
+        let made = app.run("shape.rectangle", json!({"x": x, "y": y, "width": 20.0, "height": 20.0})).expect("a rectangle");
+        if i < 200 {
+            ids.push(made["id"].clone());
+        }
+    }
+    let one_of_them = ids[0].clone();
+    app.run("select.set", json!({"ids": ids})).expect("a selection of the first two hundred");
+    let app = Rc::new(RefCell::new(app));
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    fixture.room(egui::vec2(1440.0, 900.0));
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    let mut frame = |fixture: &mut Fixture, events: Vec<Event>| -> f64 {
+        crate::testing::fixture_input(&mut app.borrow_mut(), fixture);
+        let started = std::time::Instant::now();
+        fixture.frame(events);
+        started.elapsed().as_secs_f64() * 1000.0
+    };
+    for _ in 0..8 {
+        frame(&mut fixture, Vec::new());
+    }
+    // A drag as a hand makes it: press on the selected object, move the pointer, release. It runs
+    // first, while the view still fits the whole document and the object is on screen: a scroll
+    // takes the art out from under a pointer held at the view it started at.
+    let view = app.borrow().canvas_view().expect("a canvas view");
+    let from = view.to_screen(vectorcraft_geom::Point::new(10.0, 10.0));
+    let mut dragged = Vec::new();
+    dragged.push(frame(&mut fixture, vec![pointer::moved(from)]));
+    dragged.push(frame(&mut fixture, vec![pointer::press(from)]));
+    let drag_interaction = app.borrow().session.active().is_some_and(|st| st.interaction.is_some());
+    // Latency: how many frames and how long from the pointer's move to the frame whose canvas shows
+    // the document that move made. One frame is the app's own floor: it draws the edit in the frame
+    // it is made in, so a frame's time is the wait.
+    let shown_revision = |app: &Rc<std::cell::RefCell<VectorcraftApp>>| app.borrow().canvas.key.as_ref().map(|k| k.revision);
+    let document_revision = |app: &Rc<std::cell::RefCell<VectorcraftApp>>| app.borrow().session.active().map(|st| st.revision);
+    let mut latency_ms = frame(&mut fixture, vec![pointer::moved(from + egui::vec2(12.0, 0.0))]);
+    let mut latency_frames = 1;
+    while latency_frames < 6 && shown_revision(&app) != document_revision(&app) {
+        latency_ms += frame(&mut fixture, Vec::new());
+        latency_frames += 1;
+    }
+    println!("latency: the pointer moved, the frame showing the edit came {latency_frames} frame(s) later, {latency_ms:.2} ms");
+    let drag_revision = app.borrow().session.active().map(|st| st.revision);
+    let mut to = from;
+    for i in 1..=60 {
+        to = from + egui::vec2(i as f32 * 2.0, 0.0);
+        dragged.push(frame(&mut fixture, vec![pointer::moved(to)]));
+    }
+    dragged.push(frame(&mut fixture, vec![pointer::release(to)]));
+    let drag_canvas = crate::canvas::real_times();
+    let drag_panels = crate::test_perf::take_panels();
+    let drag_bounds = bounds_measures();
+    let drag_shown = shown_documents();
+    let drag_changed = app.borrow().session.active().map(|st| st.revision) != drag_revision;
+    let _ = crate::canvas::real_times();
+    let _ = crate::test_perf::take_panels();
+    // The canvas's own times, kept apart from the frame's: what a frame costs and what the canvas
+    // costs in it are different questions, and the answer to the second is not the answer to the
+    // first.
+    let _ = crate::canvas::real_times();
+    // The wheel reaches the canvas under the pointer: without a pointer there, a "scroll" frame is
+    // an idle frame, and the first run's scroll number measured exactly that.
+    let on_canvas = egui::pos2(700.0, 450.0);
+    let _ = frame(&mut fixture, vec![Event::PointerMoved(on_canvas)]);
+    let view_before = app.borrow().canvas_view();
+    let mut scroll = Vec::new();
+    let mut passes = Vec::new();
+    for _ in 0..60 {
+        scroll.push(frame(&mut fixture, vec![Event::PointerMoved(on_canvas), pointer::wheel(-40.0)]));
+        passes.push(fixture.passes());
+    }
+    let view_after = app.borrow().canvas_view();
+    println!("canvas view scrolled: {} (before {view_before:?}, after {view_after:?})", view_before != view_after);
+    let scroll_canvas = crate::canvas::real_times();
+    let scroll_panels = crate::test_perf::take_panels();
+    let scroll_bounds = bounds_measures();
+    let scroll_shown = shown_documents();
+    let mut moves = Vec::new();
+    let mut commands = Vec::new();
+    let mut draws = Vec::new();
+    for _ in 0..60 {
+        let started = std::time::Instant::now();
+        app.borrow_mut().run("object.move", json!({"dx": 0.5, "dy": 0.5})).expect("a move of the selection");
+        commands.push(started.elapsed().as_secs_f64() * 1000.0);
+        moves.push(frame(&mut fixture, Vec::new()));
+    }
+    let move_canvas = crate::canvas::real_times();
+    let move_panels = crate::test_perf::take_panels();
+    let move_bounds = bounds_measures();
+    let move_shown = shown_documents();
+    // The same frames with nothing changed: what a frame of this document costs on its own, so the
+    // move's price and the drawing's price can be told apart.
+    for _ in 0..60 {
+        draws.push(frame(&mut fixture, Vec::new()));
+        passes.push(fixture.passes());
+    }
+    let draw_canvas = crate::canvas::real_times();
+    let draw_panels = crate::test_perf::take_panels();
+    let draw_bounds = bounds_measures();
+    let draw_shown = shown_documents();
+    // The same frames with one object selected: whether a dragged frame's price is the selection's
+    // size or the document's, which decides where the fix goes.
+    app.borrow_mut().run("select.set", json!({"ids": [one_of_them]})).expect("a selection of one");
+    let mut single = Vec::new();
+    for _ in 0..30 {
+        app.borrow_mut().run("object.move", json!({"dx": 0.5, "dy": 0.5})).expect("a move of one");
+        single.push(frame(&mut fixture, Vec::new()));
+    }
+    let single_canvas = crate::canvas::real_times();
+    let single_panels = crate::test_perf::take_panels();
+    let single_bounds = bounds_measures();
+    let single_shown = shown_documents();
+
+    let stat = |times: &mut Vec<f64>| {
+        times.sort_by(|a, b| a.partial_cmp(b).expect("a real duration"));
+        (times[times.len() / 2], times[times.len() * 95 / 100])
+    };
+    // KASHEEDA: the rail's card, measured with and without it in this same process. Two runs on
+    // different machines differ by more than the card costs, so the question can only be asked here.
+    craft::ui::rails::kasheeda::set_rail_card(false);
+    let mut idle_without = Vec::new();
+    for _ in 0..60 {
+        idle_without.push(frame(&mut fixture, Vec::new()));
+    }
+    let _ = crate::canvas::real_times();
+    let _ = crate::test_perf::take_panels();
+    craft::ui::rails::kasheeda::set_rail_card(true);
+    let mut idle_with = Vec::new();
+    for _ in 0..60 {
+        idle_with.push(frame(&mut fixture, Vec::new()));
+    }
+    let _ = crate::canvas::real_times();
+    let _ = crate::test_perf::take_panels();
+    let (scroll50, scroll95) = stat(&mut scroll);
+    let (move50, move95) = stat(&mut moves);
+    let (command50, command95) = stat(&mut commands);
+    let (draw50, draw95) = stat(&mut draws);
+    println!("interaction: 5000 paths, 200 selected, 1440x900");
+    println!("scroll frame ms: p50 {scroll50:.2} p95 {scroll95:.2}");
+    println!("move+frame ms: p50 {move50:.2} p95 {move95:.2}");
+    println!("  the move alone ms: p50 {command50:.2} p95 {command95:.2}");
+    println!("  an unchanged frame ms: p50 {draw50:.2} p95 {draw95:.2}");
+    let (without50, without95) = stat(&mut idle_without);
+    let (with50, with95) = stat(&mut idle_with);
+    println!("the rail's card, same run: idle without p50 {without50:.2} p95 {without95:.2}, with p50 {with50:.2} p95 {with95:.2}");
+    // A fixture frame runs egui's passes until nothing is discarded: a frame is not always one
+    // pass, and a time is only as meaningful as what it counts.
+    let most = passes.iter().copied().max().unwrap_or(0);
+    let one = passes.iter().filter(|n| **n == 1).count();
+    println!("  passes a frame: {one} of {} frames in one pass, {most} the most", passes.len());
+    let (single50, single95) = stat(&mut single);
+    println!("one selected, move+frame ms: p50 {single50:.2} p95 {single95:.2}");
+    let split = |label: &str, ((measure, measures), (draw, draws)): ((f64, u32), (f64, u32)), panels: Vec<(String, f64, u32)>, frames: f64| {
+        println!(
+            "  {label}: measuring the edit {:.2} ms a frame ({measures} of {frames}), drawing {:.2} ms a frame ({draws} of {frames})",
+            measure / frames,
+            draw / frames
+        );
+        // The panels, dearest first: a frame's milliseconds are the canvas's only in part.
+        let total: f64 = panels.iter().map(|(_, ms, _)| *ms).sum();
+        let named: Vec<String> = panels.iter().take(16).map(|(id, ms, _)| format!("{id} {:.2}", ms / frames)).collect();
+        println!("    parts {:.2} ms a frame; dearest: {}", total / frames, named.join(", "));
+    };
+    println!("content bounds measured: scroll {scroll_bounds}, move {move_bounds}, one selected {single_bounds}, unchanged {draw_bounds}, drag {drag_bounds}");
+    println!("canvas drawn: scroll {scroll_shown}, move {move_shown}, one selected {single_shown}, unchanged {draw_shown}, drag {drag_shown}");
+    let (drag50, drag95) = stat(&mut dragged);
+    println!(
+        "a drag by the pointer, frame ms: p50 {drag50:.2} p95 {drag95:.2} (the press began an interaction: {drag_interaction}, the document changed: {drag_changed})"
+    );
+    split("scroll", scroll_canvas, scroll_panels, 60.0);
+    split("move", move_canvas, move_panels, 60.0);
+    split("one selected", single_canvas, single_panels, 30.0);
+    split("unchanged", draw_canvas, draw_panels, 60.0);
+    split("a drag", drag_canvas, drag_panels, 63.0);
+}
+
+/// The rail docked on the window's end edge, in a picture: the comp's rail stands on the left, and
+/// Mohammed's call of 24 December 2026 makes it stop on either edge, so this is what the right one
+/// looks like. Saved to `KASHEEDA_SHOT_DIR` as `rail_docked_right.png`.
+#[test]
+fn the_tool_rail_docked_on_the_right_edge_shot() {
+    use egui_kittest::TestRenderer;
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    let mut frame = |app: &Rc<RefCell<VectorcraftApp>>, fixture: &mut Fixture| {
+        crate::testing::fixture_input(&mut app.borrow_mut(), fixture);
+        fixture.frame(Vec::new());
+    };
+    for _ in 0..4 {
+        frame(&app, &mut fixture);
+    }
+    let columns = |app: &Rc<RefCell<VectorcraftApp>>, fixture: &mut Fixture| {
+        crate::panel_docking::inspect(&app.borrow(), fixture.ctx())["columns"].clone()
+    };
+    println!("the dock's columns, the rail at its start: {}", columns(&app, &mut fixture));
+    app.borrow_mut().run("window.panel.dock", json!({"panel": "tools", "side": "End", "column": true})).expect("the rail docks at the end edge");
+    for _ in 0..4 {
+        frame(&app, &mut fixture);
+    }
+    let after = columns(&app, &mut fixture);
+    println!("the dock's columns, the rail at its end: {after}");
+    let rail = crate::kasheeda_rail::rail_rect().expect("the rail was drawn");
+    println!("the rail's rect after the move: {rail:?} (the window is 1440 wide)");
+    assert!(rail.left() > 720.0, "the rail is drawn on the right half of the window: {rail:?}");
+    let mut paint = fixture.take_paint().expect("paint");
+    if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+        let _render = crate::testing::render_lock();
+        let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/rail_docked_right.png")).expect("save");
+        println!("saved the rail on the right edge {}x{}", img.width(), img.height());
+    } else {
+        paint.textures_delta.clear();
+    }
+}
+
+/// What still reads English in an Arabic window: every painted run that holds Latin letters, with
+/// the panel it was painted in, printed for the list Mohammed reviews. Printed, not asserted: the
+/// list is the point, and it shrinks as the terms are approved.
+#[test]
+fn the_arabic_interface_lists_what_still_reads_english() {
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    app.borrow_mut().session.prefs.interface_language = "ar".to_owned();
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    fixture.direction(craft::ui::runtime::env::Direction::Rtl);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    let frames = |fixture: &mut Fixture, n: usize| {
+        for _ in 0..n {
+            crate::testing::arabic_frame(&app, fixture);
+        }
+    };
+    // A run is credited to the first stage that paints it, so the list says where it lives.
+    fn collect(fixture: &Fixture, stage: &str, seen: &mut Vec<String>, out: &mut Vec<(String, String)>) {
+        for text in fixture.texts() {
+            let run = text.text.trim().to_owned();
+            if run.is_empty() || !run.chars().any(|c| c.is_ascii_alphabetic()) || seen.contains(&run) {
+                continue;
+            }
+            seen.push(run.clone());
+            out.push((stage.to_owned(), run));
+        }
+    }
+    let mut seen: Vec<String> = Vec::new();
+    let mut out: Vec<(String, String)> = Vec::new();
+    frames(&mut fixture, 4);
+    collect(&fixture, "canvas", &mut seen, &mut out);
+    // The main path: the word panel, and the cards the shell draws over the canvas.
+    for panel in ["arabicWord", "properties", "layers", "libraries"] {
+        app.borrow_mut().run("window.panel", serde_json::json!({ "panel": panel })).ok();
+        frames(&mut fixture, 2);
+        collect(&fixture, panel, &mut seen, &mut out);
+    }
+    frames(&mut fixture, 3);
+    collect(&fixture, "canvas", &mut seen, &mut out);
+    // Grouped in the order the stages were shown, each run once, under where it first appeared.
+    let mut stages: Vec<(String, Vec<String>)> = Vec::new();
+    for (stage, run) in &out {
+        match stages.iter_mut().find(|(name, _)| name.as_str() == stage) {
+            Some((_, runs)) => runs.push(run.clone()),
+            None => stages.push((stage.clone(), vec![run.clone()])),
+        }
+    }
+    let mut report = format!("the Arabic window still paints {} runs with Latin letters:\n", out.len());
+    for (stage, runs) in &stages {
+        report.push_str(&format!("  panel {stage}: {} runs\n", runs.len()));
+        for run in runs {
+            report.push_str(&format!("  english[{stage}]: {run:?}\n"));
+        }
+    }
+    print!("{report}");
+    // The whole list in the artifact: the step's own tail is a page, and the list is the deliverable.
+    if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+        let _ = std::fs::write(std::path::Path::new(&dir).join("arabic-english.txt"), &report);
     }
 }

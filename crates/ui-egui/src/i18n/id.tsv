@@ -6390,7 +6390,7 @@ imageTrace	Outline	Kontur
 @msg	the search couldn't start: try again in a moment	pencarian tidak dapat dimulai: coba lagi sebentar lagi
 @msg	searching a folder isn't available on the web	mencari di folder tidak tersedia di web
 @msg	every search thread stopped on an internal error (please report this bug)	semua utas pencarian berhenti karena kesalahan internal (mohon laporkan bug ini)
-@msg	Kasheeda's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	folder Fonts Kasheeda tidak diatur di sini: aplikasi desktop dan vectorcraft-cli yang mengaturnya
+@msg	Kasheeda's Fonts folder isn't set here: the desktop app and kasheeda-cli set it	folder Fonts Kasheeda tidak diatur di sini: aplikasi desktop dan kasheeda-cli yang mengaturnya
 @msg	choose the font files to add	pilih berkas font yang akan ditambahkan
 @msg	not a file	bukan berkas
 @msg	not a font file	bukan berkas font

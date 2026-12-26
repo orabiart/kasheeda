@@ -36,6 +36,9 @@ pub(super) struct Found {
     /// The text importer reads styles from this SVG before tracking IDs are added.
     pub(super) text_source: Option<String>,
     pub(super) warnings: Vec<String>,
+    /// The warnings that name content the import left out: the engine refuses to write over the
+    /// file it read without the person's word when this is not empty ([`crate::Report`]).
+    pub(super) left_out: Vec<String>,
 }
 
 /// Changes to the SVG text: `(range, replacement)`, an empty range inserting.
@@ -235,7 +238,7 @@ pub(super) fn prepass<'s>(
     }
     if foreign_attrs {
         for e in elements().filter(|e| OBJECT_ELEMENTS.contains(&e.tag_name().name())) {
-            let kept = foreign(e, &mut found.warnings);
+            let kept = foreign(e, &mut found.warnings, &mut found.left_out);
             if !kept.is_empty() {
                 found.foreign.insert(edits.id(svg, e), kept);
             }
@@ -255,7 +258,7 @@ pub(super) fn prepass<'s>(
         }
     }
     if markers.contains("script") {
-        found.scripts = linked_scripts(xml, &mut found.warnings);
+        found.scripts = linked_scripts(xml, &mut found.warnings, &mut found.left_out);
     }
     found.sublayers = elements().filter(|g| marked_layer(*g)).filter_map(|g| g.attribute("id")).map(str::to_string).collect();
     let symbols: HashSet<&str> = elements().filter(|n| n.tag_name().name() == "symbol").filter_map(|n| n.attribute("id")).collect();
@@ -413,7 +416,7 @@ fn has_foreign_attributes(xml: &roxmltree::Document) -> bool {
 /// The attributes of element `e` in other applications' namespaces, in order, with the prefix the
 /// file gives each namespace: `plotter:pen="2"`. Those past [`MAX_FOREIGN`], and values longer
 /// than [`MAX_FOREIGN_VALUE`], are left out with a warning.
-fn foreign(e: XNode, warnings: &mut Vec<String>) -> Vec<ForeignAttribute> {
+fn foreign(e: XNode, warnings: &mut Vec<String>, losses: &mut Vec<String>) -> Vec<ForeignAttribute> {
     let mut kept = vec![];
     let mut left_out = false;
     for a in e.attributes() {
@@ -433,8 +436,9 @@ fn foreign(e: XNode, warnings: &mut Vec<String>) -> Vec<ForeignAttribute> {
             MAX_FOREIGN_VALUE / 1024
         );
         if !warnings.contains(&w) {
-            warnings.push(w);
+            warnings.push(w.clone());
         }
+        losses.push(w);
     }
     kept
 }
@@ -454,7 +458,7 @@ fn user_events(e: XNode) -> Vec<(String, String)> {
 /// The JavaScript files the `<script>` elements link to, in order and each once, at most
 /// [`MAX_SVG_SCRIPTS`] (the file is untrusted): the links are kept as text, and the files are never
 /// read or run. Inline scripts and the links past the limit are left out with a warning.
-fn linked_scripts(xml: &roxmltree::Document, warnings: &mut Vec<String>) -> Vec<String> {
+fn linked_scripts(xml: &roxmltree::Document, warnings: &mut Vec<String>, left_out: &mut Vec<String>) -> Vec<String> {
     let mut out: Vec<String> = vec![];
     let mut over = false;
     for s in xml.descendants().filter(|n| n.is_element() && n.tag_name().name() == "script") {
@@ -465,14 +469,17 @@ fn linked_scripts(xml: &roxmltree::Document, warnings: &mut Vec<String>) -> Vec<
             None if s.text().is_some_and(|t| !t.trim().is_empty()) => {
                 let w = "inline scripts were left out: only linked JavaScript files are kept".to_string();
                 if !warnings.contains(&w) {
-                    warnings.push(w);
+                    warnings.push(w.clone());
                 }
+                left_out.push(w);
             }
             None => {}
         }
     }
     if over {
-        warnings.push(format!("more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept"));
+        let w = format!("more than {MAX_SVG_SCRIPTS} JavaScript files are linked: only the first {MAX_SVG_SCRIPTS} were kept");
+        warnings.push(w.clone());
+        left_out.push(w);
     }
     out
 }

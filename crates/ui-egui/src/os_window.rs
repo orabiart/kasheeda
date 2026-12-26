@@ -8,7 +8,7 @@
 //! gets the stable identity and this crate's own version.
 
 /// Matches the `.desktop` file and hicolor icon name, so Wayland docks pick up the icon.
-pub const APP_ID: &str = "ai.storyteller.vectorcraft";
+pub const APP_ID: &str = "ai.storyteller.kasheeda";
 
 /// The craft-settings app id, which the runtime keys a theme's `[apps.<id>]` pins on: neither the
 /// window id nor the channel, so it stays the same in both, and a user's theme keeps applying.
@@ -16,10 +16,10 @@ pub const SETTINGS_APP_ID: &str = "kasheeda";
 
 /// The package, macOS bundle and Linux archive identity of a nightly-v1 build; the window and the
 /// Windows AUMID end in `.nightly-v1` instead (see [`NIGHTLY_APP_ID`]), so the two stay apart.
-pub const NIGHTLY_PACKAGE_ID: &str = "ai.storyteller.vectorcraft.nightly";
+pub const NIGHTLY_PACKAGE_ID: &str = "ai.storyteller.kasheeda.nightly";
 
 /// The window, Dock and Wayland id of a nightly-v1 build.
-pub const NIGHTLY_APP_ID: &str = "ai.storyteller.vectorcraft.nightly-v1";
+pub const NIGHTLY_APP_ID: &str = "ai.storyteller.kasheeda.nightly-v1";
 
 /// Stable's name; `nightly`'s differs so the two are told apart in the Dock, the taskbar and menus.
 pub const APP_NAME: &str = "Kasheeda";

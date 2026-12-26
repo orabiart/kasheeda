@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # App-owned GUI-only Nightly for Apple silicon, compile step only (no signing material):
 #
-#   $DIST/vectorcraft-<version>-macos-aarch64-nightly.zip   VectorCraft Nightly.app, unsigned
+#   $DIST/kasheeda-<version>-macos-aarch64-nightly.zip   Kasheeda Nightly.app, unsigned
 #
 # Usage: packaging/macos/nightly.sh --arch aarch64
 #
@@ -30,15 +30,15 @@ nightly_refuse_signing_env
 nightly_init macos "$ARCH" aarch64-apple-darwin
 # Keep in sync with LSMinimumSystemVersion in Info.plist.in (as package.sh).
 export MACOSX_DEPLOYMENT_TARGET=11.0
-OUTPUT="$DIST/vectorcraft-$VERSION-macos-aarch64-nightly.zip"
+OUTPUT="$DIST/kasheeda-$VERSION-macos-aarch64-nightly.zip"
 [[ ! -e "$OUTPUT" && ! -L "$OUTPUT" ]] || nightly_die 'refusing to replace an existing nightly archive'
 nightly_compile_gui
 
 APP="$NIGHTLY_WORK/stage/$MAC_NIGHTLY_APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/docs"
-cp "$NIGHTLY_GUI" "$APP/Contents/MacOS/VectorCraft"
-chmod 755 "$APP/Contents/MacOS/VectorCraft"
-cp "$ROOT/assets/app-icon/vectorcraft-nightly.icns" "$APP/Contents/Resources/vectorcraft-nightly.icns"
+cp "$NIGHTLY_GUI" "$APP/Contents/MacOS/Kasheeda"
+chmod 755 "$APP/Contents/MacOS/Kasheeda"
+cp "$ROOT/assets/app-icon/kasheeda-nightly.icns" "$APP/Contents/Resources/kasheeda-nightly.icns"
 # Launcher admits notices under Resources/docs, not beside the icon.
 nightly_copy_notices "$APP/Contents/Resources/docs"
 # The private mktemp cwd is the helper authority root: stage the template inside it.

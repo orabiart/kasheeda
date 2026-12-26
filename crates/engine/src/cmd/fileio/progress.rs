@@ -71,6 +71,17 @@ impl Progress {
     pub fn cancelled(&self) -> bool {
         self.token.is_cancelled()
     }
+
+    /// The sink that reports steps to this progress, for a scope the caller runs itself
+    /// ([`cancel::scope`]): a read that shows its own cancel button and its own deadline.
+    pub fn sink(self: &Arc<Self>) -> cancel::ProgressSink {
+        let to = Arc::clone(self);
+        std::rc::Rc::new(move |done, total, what| {
+            to.share.store(what == vectorcraft_plugins::host::PROGRESS_STEP, Ordering::Relaxed);
+            to.total.store(total, Ordering::Relaxed);
+            to.done.store(done, Ordering::Relaxed);
+        })
+    }
 }
 
 /// Run `f` with `progress`'s token in effect on this thread and the steps reported to it.

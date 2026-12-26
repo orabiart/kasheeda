@@ -3,7 +3,7 @@ use super::slots::{
     Content, MAX_PAIRS, OUTLINE_REACH, PAGE_TYPE_LEFT_OUT, PAGE_TYPE_UNCHECKED, SlotInfo, assign, covered, drawn_box, extent, join_pieces, letters,
     same_type, word_pieces, words,
 };
-use super::{Affine, Arc, Node, NodeId, NodeKind, Point, Rect, Story, TextKind};
+use super::{Affine, Arc, Node, NodeId, NodeKind, Notes, Point, Rect, Story, TextKind};
 
 /// A slot's type made from the file's text document, and roughly where it lies on the document.
 pub(super) type Made = (Box<Node>, Option<Rect>);
@@ -142,7 +142,7 @@ pub(super) fn made_only(
     stories: &[Option<Arc<Story>>],
     made: Vec<Option<Made>>,
     pages: [&[Vec<Arc<Node>>]; 2],
-    warn: &mut Vec<String>,
+    warn: &mut Notes,
 ) -> Vec<Content> {
     let [shown, hidden] = pages;
     // Every text object that shows has made type: each is matched with the page's type where it draws.
@@ -183,7 +183,7 @@ pub(super) fn made_only(
     };
     match see_page_type(&mut content, untaken) {
         Some(0) => {}
-        Some(_) => warn.push(PAGE_TYPE_LEFT_OUT.into()),
+        Some(_) => warn.loss(PAGE_TYPE_LEFT_OUT.into()),
         None => note_unchecked(warn),
     }
     drop_look_slots(infos, &mut content);
@@ -339,9 +339,9 @@ fn has_made_words(object: &[Arc<Node>], content: &[Content], spelled: &[String],
 }
 
 /// Note once in `warn` that some of the page's type wasn't checked against the text objects.
-fn note_unchecked(warn: &mut Vec<String>) {
+fn note_unchecked(warn: &mut Notes) {
     if !warn.iter().any(|w| w == PAGE_TYPE_UNCHECKED) {
-        warn.push(PAGE_TYPE_UNCHECKED.into());
+        warn.loss(PAGE_TYPE_UNCHECKED.into());
     }
 }
 
@@ -481,7 +481,7 @@ pub(super) fn plan(
     template: Option<(f64, f64)>,
     to_doc: Affine,
     pages: [&[Vec<Arc<Node>>]; 2],
-    warn: &mut Vec<String>,
+    warn: &mut Notes,
 ) -> Vec<Content> {
     let [shown, hidden] = pages;
     let lines: Vec<Option<Vec<(String, Point)>>> = stories
@@ -621,14 +621,11 @@ pub(super) fn plan(
             }
         }
         if !spare.is_empty() {
-            warn.push(
-                if left_out {
-                    PAGE_TYPE_LEFT_OUT
-                } else {
-                    "some of the page's type has no text object of its own in the layers, so it is with another's"
-                }
-                .into(),
-            );
+            if left_out {
+                warn.loss(PAGE_TYPE_LEFT_OUT.into());
+            } else {
+                warn.push("some of the page's type has no text object of its own in the layers, so it is with another's".into());
+            }
         }
     } else {
         for (slot, parts) in loose.iter().zip(assign(&spare, loose.len())) {

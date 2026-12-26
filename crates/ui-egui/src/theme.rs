@@ -1,6 +1,6 @@
 //! The user's interface choices (brightness, accent, colour scheme) and how they select the root theme.
 
-use craft::theme::{AppSizes, ColorToken, ModeChoice, Rgba, ThemeDef, ThemeId};
+use craft::theme::{AppSizes, ColorToken, ModeChoice, Rgba, Size, ThemeDef, ThemeId};
 use egui::{FontFamily, FontId};
 use serde::{Deserialize, Serialize};
 use std::sync::{Arc, LazyLock};
@@ -109,6 +109,14 @@ impl Scheme {
     }
 }
 
+/// User Interface › Interface Density: how much room the interface gives its rows, targets, labels
+/// and gaps. `comfortable` takes the framework's roomier set with Kasheeda's own metrics over it
+/// ([`SIZES`]); anything else reads as `compact`, the reference app's dense set, which is what the
+/// interface shipped with.
+pub fn density(prefs: &Prefs) -> Size {
+    if prefs.ui_density.trim().eq_ignore_ascii_case("comfortable") { Size::Comfortable } else { Size::Compact }
+}
+
 /// A built-in theme's id; the ids are constants, so the fallback never shows.
 fn theme_id(id: &str) -> ThemeId {
     ThemeId::parse(id).unwrap_or_else(|_| ThemeId::suite_default())
@@ -176,22 +184,22 @@ pub fn kasheeda_theme(id: &ThemeId) -> Option<Arc<ThemeDef>> {
         (ColorToken::SurfacePage, 0xFFFFFF),
         // Ink: near-black grey for body text, two greys below it that still carry their 4.5:1.
         (ColorToken::TextNormal, 0x2B2B2B),
-        (ColorToken::TextMuted, 0x585858),
-        (ColorToken::TextFaint, 0x6B6B6B),
-        (ColorToken::TextDisabled, 0xA0A0A0),
+        (ColorToken::TextMuted, 0x4E4E4E),
+        (ColorToken::TextFaint, 0x5E5E5E),
+        (ColorToken::TextDisabled, 0x969696),
         // Borders and dividers: one quiet hairline grey, no warm cast.
         (ColorToken::LineBorder, 0xE0E0E0),
-        (ColorToken::LineDivider, 0xEAEAEA),
-        (ColorToken::LineControlEdge, 0xD0D0D0),
-        (ColorToken::LineOutline, 0xBDBDBD),
+        (ColorToken::LineDivider, 0xEDEDED),
+        (ColorToken::LineControlEdge, 0xD9D9D9),
+        (ColorToken::LineOutline, 0xC7C7C7),
         // The one colour in the interface: Kasheeda's orange, for what is on, chosen or focused,
         // and its wash behind a selected row.
         (ColorToken::AccentSolid, 0xFF5C33),
         // The brand orange stays as it is, so what sits on it is dark: #1A0A06 on FF5C33 reads at
         // 6.3:1, where white reads at 3.0:1 and would be large-text only.
         (ColorToken::TextOnAccent, 0x1A0A06),
-        (ColorToken::StateHover, 0xF0F0F0),
-        (ColorToken::StatePressed, 0xE6E6E6),
+        (ColorToken::StateHover, 0xECECEC),
+        (ColorToken::StatePressed, 0xE0E0E0),
         (ColorToken::StateSelected, 0xFFE4DA),
         (ColorToken::TextOnSelected, 0x2B2B2B),
     ] {
@@ -223,7 +231,45 @@ const SIZES: &[u8] = br#"{
         "size.page.link": 24
     },
     "comfortable": {
-        "size.icon.lg": 26
+        "size.icon.lg": 26,
+        "stroke.icon": 0.058,
+        "size.rail.width": 46,
+        "size.rail.button": 34,
+        "size.bar.column": 16,
+        "size.bar.tab": 34,
+        "size.bar.tab_large": 42,
+        "size.bar.status": 30,
+        "size.panel_header": 36,
+        "size.dock.column": 320,
+        "size.control.md": 30,
+        "size.button": 28,
+        "size.row.menu": 32,
+        "size.length.field.md": 180,
+        "size.length.field.sm": 160,
+        "size.length.number.md": 80,
+        "size.length.number.sm": 66,
+        "size.length.short": 104,
+        "size.plot.width": 250,
+        "size.plot.height": 160,
+        "size.dialog.button": 76,
+        "size.dialog.button_height": 30,
+        "size.hit.target": 10,
+        "size.hit.slop": 4,
+        "space.pad.regular": 12,
+        "space.gap.row": 6,
+        "space.gap.stack": 8,
+        "space.gap.section": 16,
+        "radius.control": 6,
+        "radius.surface": 8,
+        "radius.window": 10,
+        "typography.body.size": 13,
+        "typography.body.line_height": 19,
+        "typography.body_strong.size": 13,
+        "typography.body_strong.line_height": 19,
+        "typography.label.size": 12.5,
+        "typography.label.line_height": 18,
+        "typography.caption.size": 11.5,
+        "typography.caption.line_height": 16
     },
     "compact": {
         "size.control.md": 26,
@@ -244,6 +290,7 @@ const SIZES: &[u8] = br#"{
         "size.dialog.button": 72,
         "size.dialog.button_height": 28,
         "size.row.menu": 29,
+        "stroke.icon": 0.065,
         "space.pad.dialog": 22,
         "typography.body.size": 12,
         "typography.body.line_height": 17,
@@ -368,5 +415,134 @@ mod tests {
                 assert!(!key.starts_with("size.page.gap.") && key != "size.page.margin", "{set} sets {key}");
             }
         }
+    }
+}
+
+// The user's own themes: a `Themes` folder next to the preferences holding `.katheme` files, and the
+// preference that names the one in use. A theme is a device setting — `.katheme` is how it moves to
+// another machine, never the document.
+
+/// Where the user's theme files are, set by the app at startup (`Themes` beside the preferences).
+static THEMES_DIR: std::sync::OnceLock<Option<std::path::PathBuf>> = std::sync::OnceLock::new();
+
+/// The last theme read, with the stem and modification time it was read at.
+static USER_THEME: std::sync::Mutex<Option<(String, Option<std::time::SystemTime>, Arc<ThemeDef>)>> = std::sync::Mutex::new(None);
+
+/// Point the theme reader at `dir`, the `Themes` folder beside the preferences.
+pub fn set_themes_dir(dir: Option<std::path::PathBuf>) {
+    let _ = THEMES_DIR.set(dir);
+}
+
+/// The folder the user's themes live in, when the app gave one.
+pub fn themes_dir() -> Option<&'static std::path::Path> {
+    THEMES_DIR.get().and_then(|dir| dir.as_deref())
+}
+
+/// The theme the preferences name, read from `Themes/<ui_theme>.katheme`; `None` for the built-in
+/// look, a name with no file, or a file that does not validate. A broken file never changes the
+/// interface silently: it leaves the built-in look, which is what `None` gives.
+pub fn user_theme(prefs: &Prefs) -> Option<Arc<ThemeDef>> {
+    let stem = prefs.ui_theme.trim().to_owned();
+    if stem.is_empty() || stem.contains(['/', '\\']) {
+        return None;
+    }
+    let dir = themes_dir()?;
+    let path = dir.join(format!("{stem}.katheme"));
+    let modified = std::fs::metadata(&path).ok().and_then(|m| m.modified().ok());
+    if let Ok(cached) = USER_THEME.lock()
+        && let Some((cached_stem, cached_at, def)) = cached.as_ref()
+        && *cached_stem == stem
+        && *cached_at == modified
+    {
+        return Some(Arc::clone(def));
+    }
+    let bytes = std::fs::read(&path).ok()?;
+    let file = craft::theme::format::parse(&bytes).ok()?;
+    let def = Arc::new(file.theme);
+    if let Ok(mut cached) = USER_THEME.lock() {
+        *cached = Some((stem, modified, Arc::clone(&def)));
+    }
+    Some(def)
+}
+
+/// Writes the three themes the appearance page starts from into the `Themes` folder, once: the cool
+/// light this app ships (the default), a warm light, and the suite's neutral one. A file that is
+/// already there is left as the user may have changed it.
+pub fn write_theme_presets() {
+    let Some(dir) = themes_dir() else { return };
+    if std::fs::create_dir_all(dir).is_err() {
+        return;
+    }
+    let modern = theme_id("craft.vectorcraft-modern");
+    let base: ThemeDef = match kasheeda_theme(&modern) {
+        Some(def) => (*def).clone(),
+        None => match craft::theme::builtins().iter().find(|t| t.id == modern) {
+            Some(built_in) => built_in.clone(),
+            None => return,
+        },
+    };
+    let mut presets = vec![("kasheeda-cool".to_owned(), "كشيدة فاتح بارد".to_owned(), base.clone())];
+    // The dark preset carries the theme's own dark seeds in its light mode, so choosing it keeps the
+    // interface dark whatever Interface Brightness says.
+    let mut dark = base.clone();
+    let Ok(dark_id) = craft::theme::ThemeId::parse_user("kasheeda.dark") else { return };
+    dark.id = dark_id;
+    dark.name = "كشيدة غامق".to_owned();
+    dark.seeds = base.seeds_for(craft::theme::Mode::Dark);
+    presets.push(("kasheeda-dark".to_owned(), "كشيدة غامق".to_owned(), dark));
+    let mut warm = base;
+    let Ok(warm_id) = craft::theme::ThemeId::parse_user("kasheeda.warm") else { return };
+    warm.id = warm_id;
+    warm.name = "كشيدة دافئ".to_owned();
+    warm.seeds.neutral = warm_neutral();
+    presets.push(("kasheeda-warm".to_owned(), "كشيدة دافئ".to_owned(), warm));
+    for (stem, _, def) in presets {
+        let path = dir.join(format!("{stem}.katheme"));
+        if path.exists() {
+            continue;
+        }
+        let Ok(file) = craft::theme::format::to_file(&def) else { continue };
+        let Ok(text) = craft::theme::format::write(&file) else { continue };
+        let _ = std::fs::write(path, text);
+    }
+}
+
+/// A warm grey seed: the same lightness as the cool one, a few degrees toward orange.
+fn warm_neutral() -> Rgba {
+    Rgba::rgb(0x8f, 0x86, 0x7d)
+}
+
+#[cfg(test)]
+mod user_theme_tests {
+    use super::*;
+
+    /// The `Themes` folder beside the preferences: the three presets are written once, the chosen
+    /// theme loads, and a missing or broken file leaves the built-in look rather than half a theme.
+    #[test]
+    fn the_users_theme_loads_from_the_themes_folder() {
+        let dir = std::env::temp_dir().join(format!("kasheeda-themes-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        set_themes_dir(Some(dir.clone()));
+        write_theme_presets();
+        let mut names: Vec<String> = std::fs::read_dir(&dir).unwrap().map(|e| e.unwrap().file_name().to_string_lossy().into_owned()).collect();
+        names.sort();
+        assert_eq!(names, ["kasheeda-cool.katheme", "kasheeda-dark.katheme", "kasheeda-warm.katheme"]);
+        let mut prefs = Prefs::default();
+        assert!(user_theme(&prefs).is_none(), "no theme chosen is the built-in look");
+        prefs.ui_theme = "kasheeda-cool".to_owned();
+        let cool = user_theme(&prefs).expect("the chosen theme loads");
+        assert!(cool.name.contains("كشيدة"), "{}", cool.name);
+        prefs.ui_theme = "kasheeda-warm".to_owned();
+        let warm = user_theme(&prefs).expect("the warm theme loads");
+        assert_ne!(warm.seeds.neutral, cool.seeds.neutral, "the warm preset is a different grey");
+        prefs.ui_theme = "missing".to_owned();
+        assert!(user_theme(&prefs).is_none(), "a name with no file is the built-in look");
+        std::fs::write(dir.join("broken.katheme"), b"{ this is not a theme").unwrap();
+        prefs.ui_theme = "broken".to_owned();
+        assert!(user_theme(&prefs).is_none(), "a broken file is the built-in look");
+        prefs.ui_theme = "../escape".to_owned();
+        assert!(user_theme(&prefs).is_none(), "a theme name is a file stem, never a path");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

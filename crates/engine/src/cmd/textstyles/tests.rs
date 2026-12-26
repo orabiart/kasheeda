@@ -846,7 +846,7 @@ fn styles_load_from_another_document_in_one_step() {
         let data = styles_file(&file, &file);
         let before = s.doc().unwrap().doc.clone();
         let undo = s.doc().unwrap().history.undo.len();
-        let r = s.execute(&format!("{p}.load"), &json!({"dataBase64": data, "name": "Other.vectorcraft"})).unwrap();
+        let r = s.execute(&format!("{p}.load"), &json!({"dataBase64": data, "name": "Other.ka"})).unwrap();
         assert_eq!(r, json!({"added": ["Accent 3", "Fresh"], "existing": ["Body"], "skipped": ["Bad", " "]}), "{p}");
         assert_eq!(listed(&mut s, p), [normal, "Body", "Accent", "Accent 2", "Accent 3", "Fresh"], "{p}");
         let d = s.doc().unwrap().doc.clone();
@@ -860,7 +860,7 @@ fn styles_load_from_another_document_in_one_step() {
         assert_eq!(d.node(NodeId(id)), before.node(NodeId(id)), "{p}");
         assert_eq!(s.doc().unwrap().history.undo.len(), undo + 1, "{p}");
         // Loading the same file again adds nothing and makes no undo step.
-        let again = s.execute(&format!("{p}.load"), &json!({"dataBase64": data, "name": "Other.vectorcraft"})).unwrap();
+        let again = s.execute(&format!("{p}.load"), &json!({"dataBase64": data, "name": "Other.ka"})).unwrap();
         assert_eq!(again["added"], json!([]), "{p}");
         assert_eq!(again["existing"], json!(["Body", "Accent 3", "Fresh"]), "{p}");
         assert_eq!(s.doc().unwrap().history.undo.len(), undo + 1, "{p}");
@@ -878,11 +878,11 @@ fn load_all_styles_loads_both_kinds_in_one_step() {
     let data = styles_file(&[("Lead", json!({"size": 30.0}))], &[("Centered", json!({"justify": "Center"}))]);
     let dir = std::env::temp_dir().join(format!("vc-load-styles-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("Other.vectorcraft");
+    let path = dir.join("Other.ka");
     std::fs::write(&path, vectorcraft_format::base64_decode(&data).unwrap()).unwrap();
     let before = s.doc().unwrap().doc.clone();
     let undo = s.doc().unwrap().history.undo.len();
-    for bad in [json!({}), json!({"data": "not a document", "name": "x.vectorcraft"}), json!({"dataBase64": "!"})] {
+    for bad in [json!({}), json!({"data": "not a document", "name": "x.ka"}), json!({"dataBase64": "!"})] {
         assert!(s.execute("textStyle.loadAll", &bad).is_err(), "{bad}");
     }
     let r = s.execute("textStyle.loadAll", &json!({"path": path.to_string_lossy()})).unwrap();
@@ -902,7 +902,7 @@ fn loading_refuses_a_file_larger_than_64_mb() {
     let (mut s, _) = session_with_text("Title");
     let dir = std::env::temp_dir().join(format!("vc-load-styles-big-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("Big.vectorcraft");
+    let path = dir.join("Big.ka");
     std::fs::File::create(&path).unwrap().set_len(MAX_LOAD_BYTES as u64 + 1).unwrap();
     let before = s.doc().unwrap().doc.clone();
     let r = s.execute("charStyle.load", &json!({"path": path.to_string_lossy()}));
@@ -936,7 +936,7 @@ fn loaded_styles_out_of_range_are_skipped() {
         ("Fine", json!({"size": 12.0, "h_scale": 50.0})),
     ];
     let data = styles_file(&file, &[]);
-    let r = s.execute("charStyle.load", &json!({"dataBase64": data, "name": "Other.vectorcraft"})).unwrap();
+    let r = s.execute("charStyle.load", &json!({"dataBase64": data, "name": "Other.ka"})).unwrap();
     let skipped = ["Huge", "Flat", "Shifted", "Thick", "Gapped", "Spun", "Tracked", "Kerned", "Before", "Mitered"];
     assert_eq!(r, json!({"added": ["Fine"], "existing": [], "skipped": skipped}));
     assert_eq!(listed(&mut s, "charStyle"), [NORMAL_CHAR, "Fine"]);
@@ -963,7 +963,7 @@ fn loaded_styles_bring_the_patterns_and_swatches_they_paint_with() {
     src.execute("charStyle.new", &json!({"name": "Inked", "id": id})).unwrap();
     let data = vectorcraft_format::base64_encode(&vectorcraft_format::save(&src.doc().unwrap().doc, false));
     let (mut s, id) = painted(30.0, "#ff0000");
-    let r = s.execute("charStyle.load", &json!({"dataBase64": data, "name": "Other.vectorcraft"})).unwrap();
+    let r = s.execute("charStyle.load", &json!({"dataBase64": data, "name": "Other.ka"})).unwrap();
     assert_eq!(r["added"], json!(["Patterned", "Inked"]));
     let d = s.doc().unwrap().doc.clone();
     let fill = |name: &str| super::style_attrs(&d, false, name).unwrap()["fill"].to_string();
@@ -999,7 +999,7 @@ fn reloaded_patterns_follow_the_renamed_styles_their_type_uses() {
         let data = vectorcraft_format::base64_encode(&vectorcraft_format::save(&src.doc().unwrap().doc, false));
         let (mut s, _) = session_with_text("X");
         s.execute("charStyle.new", &json!({"name": "Accent", "attrs": {"kerning": 10}})).unwrap();
-        let load = json!({"dataBase64": data, "name": "Other.vectorcraft"});
+        let load = json!({"dataBase64": data, "name": "Other.ka"});
         s.execute("charStyle.load", &load).unwrap();
         let counts = |s: &Session| {
             let d = &s.doc().unwrap().doc;
@@ -1037,7 +1037,7 @@ fn a_style_and_the_pattern_that_uses_it_load_together() {
     let (mut s, _) = session_with_text("X");
     let square = s.execute("shape.rectangle", &json!({"x": 200, "y": 200, "width": 30, "height": 30})).unwrap()["id"].clone();
     s.execute("object.pattern.make", &json!({"name": "Dots", "edit": false, "ids": [square]})).unwrap();
-    let load = json!({"dataBase64": data, "name": "Other.vectorcraft"});
+    let load = json!({"dataBase64": data, "name": "Other.ka"});
     s.execute("charStyle.load", &load).unwrap();
     assert!(s.doc().unwrap().doc.pattern("Dots 2").is_some());
     assert!(fill(&s, "Accent").contains("\"Dots 2\""), "{}", fill(&s, "Accent"));
@@ -1072,7 +1072,7 @@ fn a_style_in_a_loop_is_not_matched_to_a_style_that_paints_with_another_pattern(
     s.execute("object.pattern.make", &json!({"name": "Dots", "edit": false, "ids": [square]})).unwrap();
     let doc = std::sync::Arc::make_mut(&mut s.doc_mut().unwrap().doc);
     doc.char_styles.push(TextStyleDef { name: "Accent".into(), attrs: painted });
-    let load = json!({"dataBase64": data, "name": "Other.vectorcraft"});
+    let load = json!({"dataBase64": data, "name": "Other.ka"});
     let r = s.execute("charStyle.load", &load).unwrap();
     assert_eq!(r["added"], json!(["Accent 2"]), "{r}");
     let d = s.doc().unwrap().doc.clone();
@@ -1116,7 +1116,7 @@ fn reloaded_brushes_follow_the_renamed_styles_their_art_uses() {
     let data = vectorcraft_format::base64_encode(&vectorcraft_format::save(&src.doc().unwrap().doc, false));
     let (mut s, _) = session_with_text("X");
     s.execute("charStyle.new", &json!({"name": "Accent", "attrs": {"kerning": 10}})).unwrap();
-    let load = json!({"dataBase64": data, "name": "Other.vectorcraft"});
+    let load = json!({"dataBase64": data, "name": "Other.ka"});
     let r = s.execute("charStyle.load", &load).unwrap();
     assert!(r["added"].as_array().unwrap().contains(&json!("Accent 2")), "{r}");
     let d = s.doc().unwrap().doc.clone();
@@ -1154,7 +1154,7 @@ fn loaded_style_keeps_the_name_used_by_pattern_type() {
     text.runs[0].style.style_name = Some(" Accent ".into());
     let data = vectorcraft_format::base64_encode(&vectorcraft_format::save(&source, false));
     let (mut dst, _) = session_with_text("X");
-    let load = json!({"dataBase64": data, "name": "Other.vectorcraft"});
+    let load = json!({"dataBase64": data, "name": "Other.ka"});
     dst.execute("charStyle.load", &load).unwrap();
     let doc = &dst.doc().unwrap().doc;
     assert!(doc.char_styles.iter().any(|s| s.name == " Accent "));
@@ -1176,7 +1176,7 @@ fn loaded_pattern_type_keeps_its_paragraph_style() {
     let data = vectorcraft_format::base64_encode(&vectorcraft_format::save(&src.doc().unwrap().doc, false));
     let (mut s, _) = session_with_text("X");
     s.execute("paraStyle.new", &json!({"name": "Centered", "attrs": {"justify": "Right"}})).unwrap();
-    let load = json!({"dataBase64": data, "name": "Other.vectorcraft"});
+    let load = json!({"dataBase64": data, "name": "Other.ka"});
     let r = s.execute("charStyle.load", &load).unwrap();
     assert_eq!(r, json!({"added": ["Tiled"], "existing": [], "skipped": []}));
     let d = s.doc().unwrap().doc.clone();
@@ -1927,7 +1927,7 @@ fn loading_skips_paragraph_styles_out_of_range() {
     let data = styles_file(&[], &file);
     for cmd in ["paraStyle.load", "textStyle.loadAll"] {
         let (mut s, _) = session_with_text("Title");
-        let r = s.execute(cmd, &json!({"dataBase64": data, "name": "Other.vectorcraft"})).unwrap();
+        let r = s.execute(cmd, &json!({"dataBase64": data, "name": "Other.ka"})).unwrap();
         let r = if cmd == "textStyle.loadAll" { r["paraStyles"].clone() } else { r };
         assert_eq!(r, json!({"added": ["Good"], "existing": [], "skipped": ["Indent", "Space", "Hyphens", "Spacing", "Leader"]}), "{cmd}");
         let good = super::style_attrs(&s.doc().unwrap().doc, true, "Good").unwrap();

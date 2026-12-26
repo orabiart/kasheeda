@@ -1111,7 +1111,7 @@ liquify-list-end	{0}, {1}	{0} og {1}
 @msg	EPS options: {e}	EPS-indstillinger: {e}
 @msg	EPS {field} `{s}`: {allowed}	EPS {field} `{s}`: {allowed}
 @msg	Error.prototype.toString was called on a value that is not an object	Error.prototype.toString blev kaldt på en værdi, der ikke er et objekt
-@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or vectorcraft	Eksportér til skærme skriver png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai eller vectorcraft
+@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or kashida	Eksportér til skærme skriver png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai eller vectorcraft
 @msg	Flare click coordinates must be finite numbers	Flare-klikkets koordinater skal være endelige tal
 @msg	Function.prototype.toString was called on a value that is not a function	Function.prototype.toString blev kaldt på en værdi, der ikke er en funktion
 @msg	GIF encoding failed: the palette image is malformed	GIF-kodning mislykkedes: paletbilledet er misdannet
@@ -8556,7 +8556,7 @@ imageTrace	Outline	Kontur
 @msg	the search couldn't start: try again in a moment	søgningen kunne ikke starte: prøv igen om et øjeblik
 @msg	searching a folder isn't available on the web	mappesøgning er ikke tilgængelig i webversionen
 @msg	every search thread stopped on an internal error (please report this bug)	alle søgetråde stoppede ved en intern fejl (rapportér venligst denne programfejl)
-@msg	Kasheeda's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	Kasheedas Fonts-mappe er ikke angivet her: skrivebordsprogrammet og vectorcraft-cli angiver den
+@msg	Kasheeda's Fonts folder isn't set here: the desktop app and kasheeda-cli set it	Kasheedas Fonts-mappe er ikke angivet her: skrivebordsprogrammet og kasheeda-cli angiver den
 @msg	choose the font files to add	vælg de skrifttypefiler, der skal tilføjes
 @msg	not a file	ikke en fil
 @msg	not a font file	ikke en skrifttypefil

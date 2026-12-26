@@ -13,7 +13,7 @@ fn b64(v: &Value) -> Vec<u8> {
 }
 
 fn open(s: &mut Session, name: &str, bytes: &[u8]) -> Result<Value> {
-    s.execute("document.open", &json!({"name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)}))
+    s.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)}))
 }
 
 /// `bytes` with `from` replaced by `to` (the same length: the preview header's offsets stay).
@@ -213,7 +213,7 @@ fn legacy_ai_layer_names_open_in_the_encoding_picked() {
                %%BeginProlog\n%%IncludeResource: procset Adobe_IllustratorA_AI3 1.0 0\n%%EndProlog\n%%BeginSetup\nAdobe_IllustratorA_AI3 /initialize get exec\n%%EndSetup\n\
                %AI5_BeginLayer\n1 1 1 1 0 0 2 0 0 0 Lb\n(\\267\\271\\300\\314\\276\\356 1) Ln\n0 0 0 1 K\n0 i 1 w\n10 10 m\n90 90 L\nS\nLB\n%AI5_EndLayer--\n%%PageTrailer\n%%Trailer\n%%EOF\n";
     let open_as = |s: &mut Session, encoding: Option<&str>| {
-        let mut p = json!({"name": "korean.ai", "dataBase64": vectorcraft_format::base64_encode(ai)});
+        let mut p = json!({"name": "korean.ai", "dataBase64": vectorcraft_format::base64_encode(ai), "postScriptAI": true});
         if let Some(e) = encoding {
             p["legacyNameEncoding"] = json!(e);
         }
@@ -305,7 +305,7 @@ fn a_legacy_ai_program_opens_on_its_artboard_and_an_eps_on_its_page() {
         %%EndComments\n%%BeginProlog\n/m {moveto} def /L {lineto} def /f {closepath fill} def /k {setcmykcolor} def\n\
         %%EndProlog\n%%BeginSetup\n%%EndSetup\n0 0 0 1 k\n10 10 m\n30 10 L\n30 30 L\n10 30 L\nf\n%%PageTrailer\nshowpage\n%%Trailer\n%%EOF\n";
     for (name, size) in [("old.ai", (612.0, 792.0)), ("old.ait", (612.0, 792.0)), ("old.eps", (20.0, 20.0))] {
-        let r = load(name, program).unwrap_or_else(|e| panic!("{name}: {e}"));
+        let r = load_with(name, program, &LoadOptions { postscript_ai: true, ..Default::default() }).unwrap_or_else(|e| panic!("{name}: {e}"));
         assert_eq!(r.doc.artboards[0].rect.size(), vectorcraft_geom::Size::new(size.0, size.1), "{name}: {:?}", r.warnings);
     }
 }

@@ -427,6 +427,9 @@ pub(crate) enum PsError {
     Quit,
     /// A limit was reached (operations, nesting, memory): the file is abandoned.
     Limit(&'static str),
+    /// KASHEEDA: the host stopped the import (Cancel, or its deadline), so the file is abandoned
+    /// rather than falling back to its preview.
+    Cancelled,
 }
 
 pub(crate) type Res<T = ()> = Result<T, PsError>;

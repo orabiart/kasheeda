@@ -1365,7 +1365,7 @@ fn a_ready_placed_bitmap() {
     src.execute("shape.rectangle", &json!({"x": 0, "y": 0, "width": 60, "height": 30})).unwrap();
     let dir = std::env::temp_dir().join(format!("vectorcraft-placed-redraw-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("card.vectorcraft");
+    let path = dir.join("card.kashida");
     std::fs::write(&path, vectorcraft_format::save_file(&src.active().unwrap().doc)).unwrap();
     let path = path.to_string_lossy().into_owned();
     let ids: Vec<u64> = [[60, 50], [140, 50]]
@@ -2948,7 +2948,7 @@ fn a_bitmap_for_another_documents_file() {
     src.execute("shape.ellipse", &json!({"x": 0, "y": 0, "width": 70, "height": 40})).unwrap();
     let dir = std::env::temp_dir().join(format!("vectorcraft-placed-pan-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("badge.vectorcraft");
+    let path = dir.join("badge.kashida");
     std::fs::write(&path, vectorcraft_format::save_file(&src.active().unwrap().doc)).unwrap();
     other.session.execute("file.new", &json!({"width": 400, "height": 300})).unwrap();
     other.session.execute("file.place", &json!({"path": path.to_string_lossy(), "at": [100, 100]})).unwrap();
@@ -3002,7 +3002,7 @@ fn a_documents_placed_key_moves_only_for_bitmaps_of_its_own_files() {
     src.execute("shape.rectangle", &json!({"x": 0, "y": 0, "width": 60, "height": 30})).unwrap();
     let dir = std::env::temp_dir().join(format!("vectorcraft-placed-key-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("card.vectorcraft");
+    let path = dir.join("card.kashida");
     std::fs::write(&path, vectorcraft_format::save_file(&src.active().unwrap().doc)).unwrap();
     session.execute("file.new", &json!({"width": 400, "height": 300})).unwrap();
     let r = session.execute("file.place", &json!({"path": path.to_string_lossy(), "at": [60, 50]})).unwrap();
@@ -3092,7 +3092,7 @@ fn a_frame_drawn_again_at_a_new_placed_value_draws_where_the_bitmaps_since_the_l
     src.execute("shape.rectangle", &json!({"x": 0, "y": 0, "width": 60, "height": 30})).unwrap();
     let dir = std::env::temp_dir().join(format!("vectorcraft-placed-changes-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("card.vectorcraft");
+    let path = dir.join("card.kashida");
     std::fs::write(&path, vectorcraft_format::save_file(&src.active().unwrap().doc)).unwrap();
     session.execute("file.new", &json!({"width": 400, "height": 300})).unwrap();
     let r = session.execute("file.place", &json!({"path": path.to_string_lossy(), "at": [60, 50]})).unwrap();
@@ -6858,6 +6858,41 @@ fn the_canvas_measures_the_document_once_per_revision() {
         }
     }
     assert_eq!(measures() - before, 1, "the new document is measured once, and the first keeps its measure");
+}
+
+/// A drag moves the art every frame and its bounds with it: the canvas keeps the measure it has
+/// for the length of the interaction and measures once when the interaction ends, rather than
+/// walking the whole document on every frame of the drag.
+#[test]
+fn a_drag_measures_the_art_once_and_not_every_frame() {
+    use craft::ui::testing::pointer;
+    let measures = || crate::app::view::CONTENT_MEASURES.with(std::cell::Cell::get);
+    let mut app = VectorcraftApp::new(Session::new(), Default::default());
+    app.session.execute("file.new", &json!({"width": 400, "height": 300})).unwrap();
+    let id = app.session.execute("shape.rectangle", &json!({"x": 100, "y": 100, "width": 80, "height": 60})).unwrap()["id"].clone();
+    app.session.execute("select.set", &json!({"ids": [id]})).unwrap();
+    let ctx = crate::testing::ui_context();
+    for _ in 0..3 {
+        app_step(&mut app, &ctx, vec![]);
+    }
+    let view = app.canvas_view().expect("a view");
+    let from = view.to_screen(vectorcraft_geom::Point::new(140.0, 130.0));
+    app_step(&mut app, &ctx, vec![pointer::moved(from)]);
+    app_step(&mut app, &ctx, vec![pointer::press(from)]);
+    let before = measures();
+    let revision = app.session.active().unwrap().revision;
+    let mut to = from;
+    for i in 1..=12 {
+        to = from + egui::vec2(i as f32 * 4.0, 0.0);
+        app_step(&mut app, &ctx, vec![pointer::moved(to)]);
+    }
+    assert_ne!(app.session.active().unwrap().revision, revision, "the drag changed the document");
+    assert_eq!(measures() - before, 0, "the drag measures the art once, when it ends");
+    app_step(&mut app, &ctx, vec![pointer::release(to)]);
+    for _ in 0..3 {
+        app_step(&mut app, &ctx, vec![]);
+    }
+    assert_eq!(measures() - before, 1, "and once it has ended");
 }
 
 /// While the wheel pans the view under a resting pointer, the canvas keeps the tool's last cursor instead of asking the

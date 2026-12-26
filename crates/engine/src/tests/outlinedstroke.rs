@@ -44,7 +44,10 @@ fn an_outlined_stroke_goes_back_to_its_stroke() {
     assert_eq!(path.subpaths.len(), 1, "one line, not the outline's loop");
     assert_eq!(path.subpaths[0].anchors.len(), 2, "the two ends the line had");
     assert!(!path.subpaths[0].closed, "the line is open again");
-    match n.appearance.items.as_slice() {
+    // The line's look is the stroke it had and the empty fill that says it is not filled.
+    let strokes: Vec<&AppearanceItem> =
+        n.appearance.items.iter().filter(|i| !matches!(i, AppearanceItem::Fill(f) if !f.visible || f.paint.is_none())).collect();
+    match strokes.as_slice() {
         [AppearanceItem::Stroke(st)] => assert!((st.width - 4.0).abs() < 0.001, "its weight comes back: {}", st.width),
         other => panic!("a stroke again: {other:?}"),
     }

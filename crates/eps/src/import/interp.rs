@@ -255,7 +255,16 @@ impl<'a> Interp<'a> {
 
     /// Run the program to its end, its first `showpage` or `quit`.
     pub fn run(&mut self) -> Res {
+        // KASHEEDA: a program that runs long answers Cancel and reports how far it has read.
+        let mut steps: u64 = 0;
         loop {
+            steps += 1;
+            if steps % 4096 == 0 {
+                if vectorcraft_doc::cancel::check().is_err() {
+                    return Err(PsError::Cancelled);
+                }
+                vectorcraft_doc::cancel::progress(steps, 0, "postscript");
+            }
             let Some(o) = self.lex.next()? else { return Ok(()) };
             let o = self.scanned(o, self.lex.immediate)?;
             // A group begins before its `u` runs (`Some(true)`) and ends after its `U`

@@ -453,7 +453,15 @@ fn is_vectorcraft_file(app: &VectorcraftApp, file: &Value) -> bool {
         return false;
     }
     let Some(path) = file.get("path").and_then(Value::as_str) else { return false };
-    let native = ["vectorcraft", vectorcraft_format::LEGACY_EXTENSION, "vctemplate"];
+    let native = [
+        vectorcraft_format::EXTENSION,
+        vectorcraft_format::FORMER_EXTENSION_LONG,
+        "vectorcraft",
+        vectorcraft_format::LEGACY_EXTENSION,
+        "katemp",
+        "kashtemplate",
+        "vctemplate",
+    ];
     // The file's start, and the file's length when that is all of it.
     let bytes = || match (&app.services.read_head, &app.services.read) {
         (Some(read_head), _) => read_head(path, DCS_HEAD_BYTES + 1).ok().map(|mut b| {

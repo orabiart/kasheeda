@@ -120,7 +120,7 @@ pub struct PdfOptions {
     pub created: Option<i64>,
     /// Modification date as Unix seconds (UTC); `None` = the creation date.
     pub modified: Option<i64>,
-    /// The native document (`.vectorcraft` bytes) Preserve Editing embeds.
+    /// The native document (`.kashida` bytes) Preserve Editing embeds.
     pub native: Option<Vec<u8>>,
     /// The editing copy of the art for every page's `PieceInfo`, as a `.ai` file carries it.
     pub private_data: Option<PrivateData>,
@@ -213,6 +213,9 @@ settings::choice! {
 pub struct ImportReport {
     pub document: Document,
     pub warnings: Vec<String>,
+    /// The notes that say the file has something the document doesn't: writing the document over
+    /// the file would lose it for good.
+    pub left_out: Vec<String>,
     /// The native document the PDF carries (written with Preserve Editing), if any.
     pub native: Option<Editing>,
     /// Every page shows only text, over an editor's private data: that data, where it reads,

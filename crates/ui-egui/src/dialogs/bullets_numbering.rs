@@ -951,6 +951,10 @@ mod tests {
         let before = state(&panel);
         assert_eq!(before.0, "left");
         panel.click_role("Alignment:", Role::COMBO_BOX);
+        // Whether the press opened the list: the field shows the one alignment the paragraphs have, so the
+        // other entry is named only while the list is open. An Escape that closes the dialog can only be
+        // explained by a list that never opened.
+        assert!(panel.shows("Right"), "the press opens the alignment list and names its other entry; the frame names {:?}", panel.names());
         panel.key(Key::ArrowDown, Modifiers::NONE);
         panel.frame();
         assert_eq!(state(&panel), before, "a highlighted alignment changes no field and leaves the type as it was");

@@ -141,7 +141,7 @@ pub fn keep_grant_keys_in_memory() {
 
 /// Keep the key in the system's key store: Keychain on macOS, Credential Manager on Windows, the
 /// Secret Service on Linux and the BSDs, as the generic secret `hmac-sha256-v1` of the service
-/// `org.storytold.vectorcraft.plugin-grants`.
+/// `org.storytold.ka.plugin-grants`.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn use_os_grant_keys() {
     set_grant_key_store(Some(Arc::new(OsGrantKeys::default())));
@@ -286,7 +286,7 @@ impl Default for OsGrantKeys {
 
 #[cfg(not(target_arch = "wasm32"))]
 impl OsGrantKeys {
-    const SERVICE: &str = "org.storytold.vectorcraft.plugin-grants";
+    const SERVICE: &str = "org.storytold.ka.plugin-grants";
     const ACCOUNT: &str = "hmac-sha256-v1";
 
     /// The system's key store: the connection made before, else a new one.
@@ -343,7 +343,7 @@ impl OsGrantKeys {
 /// Secret Service on Linux and the BSDs. The same stores, made the same way, that `keyring` 4.2
 /// uses, so entries it kept are read.
 #[cfg(not(target_arch = "wasm32"))]
-fn connect() -> Result<Arc<keyring_core::CredentialStore>, keyring_core::Error> {
+pub(crate) fn connect() -> Result<Arc<keyring_core::CredentialStore>, keyring_core::Error> {
     #[cfg(target_os = "macos")]
     {
         let store: Arc<keyring_core::CredentialStore> = apple_native_keyring_store::keychain::Store::new()?;

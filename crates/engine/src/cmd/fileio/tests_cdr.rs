@@ -581,7 +581,7 @@ fn a_drawing_the_open_left_things_out_of_is_not_written_over_unasked() {
     let original = synth::sample_file(1300, true);
     std::fs::write(&src, &original).unwrap();
     let mut s = Session::new();
-    let opened = s.execute("document.open", &json!({ "path": src.to_string_lossy() })).unwrap();
+    let opened = s.execute("document.open", &json!({ "postScriptAI": true, "path": src.to_string_lossy() })).unwrap();
     assert!(opened["warnings"].to_string().contains("text, bitmaps"), "{opened}");
     let e = s.execute("document.export", &json!({ "path": src.to_string_lossy(), "format": "svg" })).unwrap_err().to_string();
     assert!(e.contains("acknowledgeLoss"), "{e}");

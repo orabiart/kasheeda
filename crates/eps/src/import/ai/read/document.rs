@@ -1488,7 +1488,7 @@ impl<'a> Reader<'a> {
             text_looks: self.text_looks.into_iter().map(|(group, slot)| (slot, group)).collect(),
             bindings,
             bindings_skipped,
-            warnings,
+            warnings: warnings.into(),
         })
     }
 }

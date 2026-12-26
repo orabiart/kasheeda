@@ -482,7 +482,7 @@ fn a_document_with_two_text_variables_on_one_type_object_opens_unchanged() {
     let saved = s.execute("document.export", &json!({"format": "vectorcraft"})).unwrap()["dataBase64"].clone();
 
     let mut o = Session::new();
-    o.execute("document.open", &json!({"name": "two.vectorcraft", "dataBase64": saved})).unwrap();
+    o.execute("document.open", &json!({"postScriptAI": true, "name": "two.ka", "dataBase64": saved})).unwrap();
     let held: Vec<String> = o.doc().unwrap().doc.variables.bindings[&t].iter().cloned().collect();
     assert_eq!(held, ["Price", "Title"]);
     let v = o.execute("dataset.select", &json!({"name": "D"})).unwrap();
@@ -3535,7 +3535,7 @@ fn svg_export(s: &mut Session, svg: Value) -> (String, Vec<Value>) {
 /// A new session with `svg` opened as `name` → (the session, the open's warnings).
 fn svg_opened(svg: &str, name: &str) -> (Session, Vec<Value>) {
     let mut o = Session::new();
-    let r = o.execute("document.open", &json!({"name": name, "dataBase64": vectorcraft_format::base64_encode(svg.as_bytes())})).unwrap();
+    let r = o.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": vectorcraft_format::base64_encode(svg.as_bytes())})).unwrap();
     let warnings = r["warnings"].as_array().cloned().unwrap_or_default();
     (o, warnings)
 }

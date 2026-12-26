@@ -1,8 +1,8 @@
 //! Brush libraries (Window → Brush Libraries, the Brushes panel's library button): read-only sets
 //! of brushes the library panel shows. A library is a document holding the brushes with the
 //! resources their art uses (patterns, symbols, swatches, graphic styles, images); saved, it is a
-//! native `.vectorcraft` file, which File › Open also opens. The built-in libraries are generated
-//! here ([`BUILTIN`]); User Defined ones are the `.vectorcraft` files in the user library folder
+//! native `.kashida` file, which File › Open also opens. The built-in libraries are generated
+//! here ([`BUILTIN`]); User Defined ones are the `.kashida` files in the user library folder
 //! ([`Libraries`]), and Other Library… loads the brushes of any document Kasheeda opens.
 //! `brush.addFromLibrary` copies brushes into the document; `brush.saveLibrary` writes the
 //! document's.
@@ -37,7 +37,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Brush Libraries",
             [],
             None,
-            "{} → {libraries: [{id, name, category: \"builtIn\"|\"user\" (User Defined: the .vectorcraft files in the user library folder, rescanned now)|\"loaded\" (brush.loadLibrary), count, path?}], userFolder} every brush library the library panel opens, in menu order",
+            "{} → {libraries: [{id, name, category: \"builtIn\"|\"user\" (User Defined: the .ka files in the user library folder, rescanned now)|\"loaded\" (brush.loadLibrary), count, path?}], userFolder} every brush library the library panel opens, in menu order",
             always,
             list
         ),
@@ -64,7 +64,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Save Brush Library…",
             ["Window", "Brushes"],
             None,
-            "{path?, names?: [brush names] (default: all), name?: library name (default: the document's), user?: false (save into the user library folder, listed under User Defined)} save the document's brushes, with the resources their art uses, as a brush library: a .vectorcraft document holding only them → {path, count, library?: id when saved to the user folder}; without path or user → {dataBase64: the file's bytes, count}",
+            "{path?, names?: [brush names] (default: all), name?: library name (default: the document's), user?: false (save into the user library folder, listed under User Defined)} save the document's brushes, with the resources their art uses, as a brush library: a .ka document holding only them → {path, count, library?: id when saved to the user folder}; without path or user → {dataBase64: the file's bytes, count}",
             has_doc,
             save
         ),
@@ -446,6 +446,7 @@ fn ink_and_wash() -> BrushLibrary {
             size: 5.0,
             variation: [0.0, 0.0, 2.5],
             modes: Some([Variation::Fixed, Variation::Fixed, Variation::Pressure]),
+            ..Default::default()
         }),
     };
     let soft = {
@@ -494,6 +495,7 @@ fn calligraphic_nibs() -> BrushLibrary {
             size: 5.0,
             variation: [0.0, 0.0, 4.0],
             modes: Some([Variation::Fixed, Variation::Fixed, Variation::Pressure]),
+            ..Default::default()
         }),
     };
     let brushes = vec![
@@ -539,6 +541,7 @@ fn pressure_sensitive() -> BrushLibrary {
             size,
             variation: [0.0, 0.0, variation],
             modes: Some([Variation::Fixed, Variation::Fixed, Variation::Pressure]),
+            ..Default::default()
         }),
     };
     built(

@@ -6,6 +6,7 @@ use vectorcraft_geom::curvature::{self, NoCircle};
 use vectorcraft_geom::{Affine, Anchor, AnchorKind, FillRule, PathData, Point, Rect, SubPath, shapes};
 
 use super::newart::NewArt;
+use super::overprint::edit_counted;
 use super::{
     CommandSpec, NodeId, Result, Session, bad, bool_or, check_numbers, check_switches, cmd, color_value, f64_or, f64_req, finite_numbers, has_doc,
     index_opt, number_or, object_param, str_param, switch_or, text_param,
@@ -91,7 +92,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Arabic Word",
             [],
             None,
-            "{text: Arabic word or line, style?: \"naskh\"|\"thuluth\" (default naskh), size?=100 (pt, the height of an alef is about 0.76 of it), x?=0 (left edge), y?=100 (baseline)} → {id}: the word joined on one baseline from the Qalam letterforms, as one filled path in the current fill (black when none)",
+            "{text: Arabic word or line, style?: \"naskh\"|\"thuluth\" (default naskh), size?=100 (pt, the height of an alef is about 0.76 of it), x?=0 (left edge), y?=100 (baseline), kashidas?: [{after, length}] (each stretches the join after the letter at index `after`, `length` in the letterforms' units where the em is about 50; a join the two letters do not make is left as it is), alternates?: [{index, form}] (draw the letter at `index` in the form `form` gives it - n isolated, i initial, m medial, f final - instead of the one its neighbours ask for: a calligrapher's choice over one letter; a form the letterform data has none of falls back the way the asked form does), id?: number (rebuild that path as this word instead of adding one: its look, its layer and its selection stay, as one undo step)} → {id}: the word joined on one baseline from the Qalam letterforms, as one filled path in the current fill (black when none)",
             has_doc,
             arabic_word
         ),
@@ -669,9 +670,11 @@ fn arabic_word(s: &mut Session, p: &Value) -> Result<Value> {
     if !(size.is_finite() && size > 0.0 && size <= 10000.0 && x.is_finite() && y.is_finite()) {
         return Err(bad("shape.arabicWord", "`size` must be a number above 0 and at most 10000; `x` and `y` must be finite"));
     }
+    let kashidas = kashidas_param(p)?;
+    let alternates = alternates_param(p)?;
     let to_page = Affine::new([size / 50.0, 0.0, 0.0, size / 50.0, x, y]);
     let mut all = kurbo::BezPath::new();
-    for mut outline in vectorcraft_brush::qalam::word_outlines(style, text) {
+    for mut outline in vectorcraft_brush::qalam::word_outlines_alternates(style, text, &kashidas, &alternates) {
         outline.apply_affine(to_page);
         all.extend(outline.elements().iter().copied());
     }
@@ -679,8 +682,70 @@ fn arabic_word(s: &mut Session, p: &Value) -> Result<Value> {
         return Err(bad("shape.arabicWord", "no letters of `text` are in the letterform data"));
     }
     let path = PathData::from_bezpath(&all);
+    // KASHEEDA: with `id`, the word is rebuilt where it stands instead of added: the node keeps its
+    // place in the layers, its look and the selection, so a dragged join can re-lay the word out live
+    // and the whole drag is one undo step.
+    if let Some(id) = p.get("id").and_then(Value::as_u64).map(NodeId) {
+        let changed = edit_counted(s, "Arabic Word", |d| match d.node_mut(id).map(|n| &mut n.kind) {
+            Some(NodeKind::Path { path: current, .. }) => {
+                *current = path.clone();
+                Ok(1)
+            }
+            _ => Ok(0),
+        })?;
+        if changed == 0 {
+            return Err(bad("shape.arabicWord", "`id` is not a path in this document"));
+        }
+        return Ok(json!({ "id": id.0 }));
+    }
     let look = s.new_art_look(vectorcraft_color::Paint::solid(vectorcraft_color::Color::BLACK), vectorcraft_color::Paint::None, 0.0);
     add_look(s, "Arabic Word", path_kind(path, None), look, None)
+}
+
+/// The `kashidas` of `shape.arabicWord`: `[{after, length}]`, where `after` is the index of the letter
+/// the kashida follows and `length` its length in the letterforms' units (about 50 to the em).
+fn kashidas_param(p: &Value) -> Result<Vec<vectorcraft_brush::qalam::Kashida>> {
+    let Some(v) = p.get("kashidas").filter(|v| !v.is_null()) else { return Ok(Vec::new()) };
+    let arr = v.as_array().ok_or_else(|| bad("shape.arabicWord", "`kashidas` must be an array of {after, length}"))?;
+    let mut out = Vec::with_capacity(arr.len());
+    for item in arr {
+        let after = item.get("after").and_then(Value::as_u64).ok_or_else(|| bad("shape.arabicWord", "each kashida needs an integer `after`"))?;
+        let length = item.get("length").and_then(Value::as_f64).ok_or_else(|| bad("shape.arabicWord", "each kashida needs a number `length`"))?;
+        if !(length.is_finite() && (0.0..=2000.0).contains(&length)) {
+            return Err(bad("shape.arabicWord", "a kashida's `length` must be from 0 to 2000 of the letterforms' units"));
+        }
+        out.push(vectorcraft_brush::qalam::Kashida { after: after as usize, length });
+    }
+    Ok(out)
+}
+
+/// The `alternates` of `shape.arabicWord`: `[{index, form}]`, where `index` is the letter's place in
+/// the word (counting the letters the letterforms have, with lam-alef one letter and a space one
+/// place of its own) and `form` is the
+/// shape it is drawn in: n isolated, i initial, m medial, f final.
+fn alternates_param(p: &Value) -> Result<Vec<(usize, char)>> {
+    let Some(v) = p.get("alternates").filter(|v| !v.is_null()) else { return Ok(Vec::new()) };
+    let arr = v.as_array().ok_or_else(|| bad("shape.arabicWord", "`alternates` must be an array of {index, form}"))?;
+    let mut out: Vec<(usize, char)> = Vec::with_capacity(arr.len());
+    for item in arr {
+        let index = item.get("index").and_then(Value::as_u64).ok_or_else(|| bad("shape.arabicWord", "each alternate needs an integer `index`"))? as usize;
+        let form = item
+            .get("form")
+            .and_then(Value::as_str)
+            .and_then(|f| {
+                let mut chars = f.chars();
+                match (chars.next(), chars.next()) {
+                    (Some(c), None) if "nimf".contains(c) => Some(c),
+                    _ => None,
+                }
+            })
+            .ok_or_else(|| bad("shape.arabicWord", "each alternate's `form` must be \"n\", \"i\", \"m\" or \"f\""))?;
+        if out.iter().any(|(at, _)| *at == index) {
+            return Err(bad("shape.arabicWord", "two alternates name the same letter"));
+        }
+        out.push((index, form));
+    }
+    Ok(out)
 }
 
 fn line(s: &mut Session, p: &Value) -> Result<Value> {

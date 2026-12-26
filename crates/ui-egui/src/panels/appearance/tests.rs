@@ -667,7 +667,7 @@ fn an_appearance_row_held_across_file_revert_is_not_dropped_on_the_footer() {
     app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
     let id = app.session.active().unwrap().selection.objects[0];
     let folder = vectorcraft_testkit::TempDir::new("appearance-rows-revert");
-    let path = folder.join("drawing.vectorcraft");
+    let path = folder.join("drawing.kashida");
     app.run("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();
     app.run("paint.setFill", json!({"color": "#ff0000"})).unwrap();
     let items = |panel: &Panel| node(&panel.app()).appearance.items.len();
@@ -697,7 +697,7 @@ fn an_appearance_row_held_across_file_revert_is_not_dropped_on_the_footer() {
 /// stand in one column.
 #[test]
 fn the_narrowest_group_shows_the_stroke_and_fill_labels_whole() {
-    use crate::panel_docking::PANEL_MIN_WIDTH;
+    use crate::panel_docking::APPEARANCE_MIN_WIDTH;
     use crate::tests::panel_harness::{Place, floated};
     let one = |shown: &crate::tests::panel_harness::Shown, name: &str, width: f32| {
         let rects = shown.rects(name);
@@ -711,12 +711,12 @@ fn the_narrowest_group_shows_the_stroke_and_fill_labels_whole() {
         assert!((stroke_well - fill_well).abs() < 0.5, "the swatches stand at {stroke_well} and {fill_well} pt at {width} pt");
         let weight = one(&shown, "Weight", width);
         assert!(shown.body.contains_rect(weight), "the weight field {weight:?} stands inside the panel {:?} at {width} pt", shown.body);
-        ([stroke, fill], format!("stroke swatch at {stroke_well} pt, weight {weight:?}"))
+        ([stroke, fill], format!("body {:?}, stroke swatch at {stroke_well} pt, weight {weight:?}, nodes {:?}", shown.body, shown.nodes))
     };
     let (wide, _) = links(400.0);
-    let (narrow, row) = links(PANEL_MIN_WIDTH);
+    let (narrow, row) = links(APPEARANCE_MIN_WIDTH);
     for (at, name) in ["Stroke:", "Fill:"].iter().enumerate() {
-        assert!(narrow[at] >= wide[at] - 0.5, "{name:?} is {} pt wide at {PANEL_MIN_WIDTH} pt and {} pt at 400 pt ({row})", narrow[at], wide[at]);
+        assert!(narrow[at] >= wide[at] - 0.5, "{name:?} is {} pt wide at {APPEARANCE_MIN_WIDTH} pt and {} pt at 400 pt ({row})", narrow[at], wide[at]);
     }
 }
 

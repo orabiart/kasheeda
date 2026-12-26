@@ -199,13 +199,13 @@ fn grid_prefs_apply_to_opened_files_without_a_grid() {
     let (editable, plain) = (pdf(true), pdf(false));
     s.execute("prefs.set", &json!({"values": {"gridlineEvery": 36, "gridSubdivisions": 4}})).unwrap();
     let mut open = |name: &str, bytes: &[u8]| {
-        let r = s.execute("document.open", &json!({"name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap();
+        let r = s.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap();
         let g = &s.doc().unwrap().doc.grid;
         (g.spacing, g.subdivisions, r["restored"].as_bool().unwrap())
     };
     assert_eq!(open("drawing.svg", GRIDLESS_SVG.as_bytes()), (36.0, 4, false));
     assert_eq!(open("plain.pdf", &plain), (36.0, 4, false));
-    assert_eq!(open("saved.vectorcraft", &native), (18.0, 3, false));
+    assert_eq!(open("saved.ka", &native), (18.0, 3, false));
     assert_eq!(open("editable.pdf", &editable), (18.0, 3, true));
 }
 
@@ -216,7 +216,7 @@ fn grid_prefs_apply_to_reverted_files_without_a_grid() {
     let dir = std::env::temp_dir().join(format!("vc-grid-revert-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = |name: &str| dir.join(name).to_string_lossy().to_string();
-    let (svg, native) = (path("drawing.svg"), path("saved.vectorcraft"));
+    let (svg, native) = (path("drawing.svg"), path("saved.ka"));
     std::fs::write(&svg, GRIDLESS_SVG).unwrap();
     let mut s = Session::new();
     s.execute("file.new", &json!({"width": 400, "height": 400})).unwrap();
@@ -224,7 +224,7 @@ fn grid_prefs_apply_to_reverted_files_without_a_grid() {
     s.execute("document.save", &json!({"path": native})).unwrap();
     // The preference changes while the file is open, which sets the open documents' grid.
     let mut reverted = |file: &str, every: f64| {
-        s.execute("document.open", &json!({"path": file})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "path": file})).unwrap();
         s.execute("prefs.set", &json!({"values": {"gridlineEvery": every, "gridSubdivisions": 4}})).unwrap();
         s.execute("shape.rectangle", &json!({"x": 20, "y": 20, "width": 10, "height": 10})).unwrap();
         s.execute("file.revert", &json!({})).unwrap();
@@ -303,7 +303,7 @@ fn lock_guides_by_default_is_off_and_older_preferences_leave_guides_unlocked() {
 /// › Lock Guides then unlocks them for the session and leaves the preference on.
 #[test]
 fn saved_lock_guides_by_default_locks_a_new_session_and_the_documents_it_opens() {
-    let file = std::env::temp_dir().join(format!("vc-lock-guides-{}.vectorcraft", std::process::id()));
+    let file = std::env::temp_dir().join(format!("vc-lock-guides-{}.ka", std::process::id()));
     let file = file.to_string_lossy().to_string();
     let mut unlocked = new_doc();
     assert!(!unlocked.guides_locked(), "a session without the preference");
@@ -320,7 +320,7 @@ fn saved_lock_guides_by_default_locks_a_new_session_and_the_documents_it_opens()
     let mut s = Session::new();
     s.apply_prefs(serde_json::from_value(saved).unwrap());
     assert!(s.guides_locked());
-    s.execute("document.open", &json!({"path": file})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": file})).unwrap();
     let _ = std::fs::remove_file(&file);
     assert!(s.guides_locked(), "opening a document keeps the lock");
     assert!(matches!(s.execute("guide.select", &json!({"indexes": [0]})), Err(EngineError::Disabled(..))));
@@ -2804,7 +2804,7 @@ fn low_res_proxy_eps_preference_does_not_swap_full_resolution_pixels() {
     s.execute("file.new", &json!({"width": 400, "height": 300})).unwrap();
     assert!(!s.prefs.low_res_proxy_eps);
     let id = place(&mut s, &pic);
-    let doc_path = dir.file("doc.vectorcraft");
+    let doc_path = dir.file("doc.ka");
     save(&mut s, &doc_path);
     s.execute("links.update", &json!({})).unwrap();
     let key = {

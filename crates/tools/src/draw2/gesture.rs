@@ -83,6 +83,10 @@ const BAND_WORK_PER_CALL: usize = 20_000;
 /// a fit's cost grows as its Fidelity shrinks (at 0.01 pt a long pen stroke lagged, #4565), and
 /// a preview within half a pixel of the stroke looks the same. The release fits it at its Fidelity.
 const PREVIEW_FIDELITY_PX: f64 = 0.5;
+
+/// How far `[` and `]` turn the Arabic Pen's nib, degrees: small enough to tune a stroke by hand,
+/// large enough that a few presses reach the next angle a letter needs.
+const NIB_TURN_STEP: f64 = 5.0;
 /// The Smooth tool's Fidelity (screen pixels) until Smooth Tool Options sets another.
 const SMOOTH_FIDELITY: f64 = 2.5;
 /// The Smooth tool's Smoothness (percent) until Smooth Tool Options sets another: the strength
@@ -121,6 +125,9 @@ pub struct GestureTool {
     /// The reed pen the Arabic Pen tool draws with (`path.arabicPen`): its size, its two angles,
     /// its roundness and its two tapers, as Tool Options sets them.
     pen: vectorcraft_brush::ArabicPen,
+    /// Where the hand turned the pen in the stroke being drawn: the index of the point it was over
+    /// and the nib's angle there, degrees. Sent as `nibTurns`, the angle the stroke keeps.
+    nib_turns: Vec<(usize, f64)>,
     points: Vec<Point>,
     /// The pen pressure of each of `points` (the Paintbrush, the Blob Brush with Size on Pressure,
     /// and the Eraser with any of its variations on Pressure).
@@ -892,6 +899,7 @@ impl GestureTool {
         Self {
             id,
             pen: vectorcraft_brush::ArabicPen::default(),
+            nib_turns: vec![],
             previewed: 0,
             points: vec![],
             pressures: vec![],
@@ -1225,6 +1233,7 @@ impl GestureTool {
     /// Forget the stroke.
     fn clear(&mut self) {
         self.moved = false;
+        self.nib_turns.clear();
         self.points.clear();
         self.pressures.clear();
         self.poses.clear();
@@ -1568,6 +1577,47 @@ impl GestureTool {
         self.draws_path() && !self.smoothing && self.redraw.is_none() && self.ends_near_start(cx, end) && self.connects_at(cx, end).is_none()
     }
 
+    /// Turn the nib by `delta` degrees: at the point the stroke has reached while it is being
+    /// drawn, so the stroke keeps the turn where the hand made it, and the pen's own angles when
+    /// nothing is being drawn, so the next stroke starts turned.
+    fn turn_the_pen(&mut self, delta: f64) {
+        let turn = |a: f64| {
+            let a = (a + delta) % 360.0;
+            if a > 180.0 {
+                a - 360.0
+            } else if a < -180.0 {
+                a + 360.0
+            } else {
+                a
+            }
+        };
+        if !self.active || self.points.is_empty() {
+            self.pen.angle_start = turn(self.pen.angle_start);
+            self.pen.angle_end = turn(self.pen.angle_end);
+            return;
+        }
+        let at = self.points.len() - 1;
+        let from = self.nib_turns.iter().rposition(|&(i, _)| i == at);
+        let angle = match from {
+            Some(i) => turn(self.nib_turns[i].1),
+            None => {
+                let last = self.nib_turns.last().map_or(self.pen.angle_start, |&(_, a)| a);
+                turn(last)
+            }
+        };
+        match from {
+            Some(i) => self.nib_turns[i].1 = angle,
+            None => self.nib_turns.push((at, angle)),
+        }
+    }
+
+    /// [`Self::nib_turns`] as `path.arabicPen` reads them: `[[t, angle], …]`, `t` the point's place
+    /// on the stroke (0 at the first point, 1 at the last), rising as the points are.
+    fn nib_turns_json(&self) -> Value {
+        let last = self.points.len().saturating_sub(1).max(1) as f64;
+        Value::Array(self.nib_turns.iter().map(|&(at, angle)| json!([at as f64 / last, angle])).collect())
+    }
+
     /// The command the stroke's points go to: `path.freehand` for the Pencil and the Paintbrush,
     /// `path.arabicPen` for the Arabic Pen, whose pen draws the stroke as one filled path.
     fn stroke_cmd(&self) -> &'static str {
@@ -1588,6 +1638,8 @@ impl GestureTool {
         });
         if self.id == "arabicPen" {
             v["size"] = json!(self.pen.size);
+            v["nibAngle"] = json!(self.pen.angle_start);
+            v["nibTurns"] = json!(self.nib_turns_json());
             v["angleStart"] = json!(self.pen.angle_start);
             v["angleEnd"] = json!(self.pen.angle_end);
             v["roundness"] = json!(self.pen.roundness);
@@ -1770,6 +1822,24 @@ impl Tool for GestureTool {
                 if !self.active {
                     return vec![];
                 }
+                // The Arabic Pen's Ctrl+drag turns the nib where the stroke has reached: the pointer
+                // runs round that point and the nib takes the direction it points, so the hand turns
+                // the pen without lifting it. The stroke takes no point meanwhile.
+                if self.id == "arabicPen" && ev.mods.ctrl {
+                    if let Some(at) = self.points.last().copied() {
+                        let d = p - at;
+                        if d.length() > cx.tol(1.0) {
+                            // The page's y runs down while the pen's angles run counter-clockwise.
+                            let angle = -(d.y.atan2(d.x).to_degrees());
+                            let at = self.points.len() - 1;
+                            match self.nib_turns.iter().rposition(|&(i, _)| i == at) {
+                                Some(i) => self.nib_turns[i].1 = angle,
+                                None => self.nib_turns.push((at, angle)),
+                            }
+                        }
+                    }
+                    return vec![];
+                }
                 if (!self.began && !self.straight && self.id == "pencil" && self.alt_smooth && ev.mods.alt) || self.blob_alt_smooths(ev.mods) {
                     self.smoothing = true;
                 }
@@ -1916,7 +1986,7 @@ impl Tool for GestureTool {
     }
     /// `[` and `]` are the Blob Brush's and the Eraser's: their size (#1661).
     fn claims_key(&self, _cx: &ToolContext, key: ToolKey) -> bool {
-        matches!(key, ToolKey::BracketLeft | ToolKey::BracketRight) && matches!(self.id, "blobBrush" | "eraser")
+        matches!(key, ToolKey::BracketLeft | ToolKey::BracketRight) && matches!(self.id, "blobBrush" | "eraser" | "arabicPen")
     }
     fn key(&mut self, _cx: &ToolContext, key: ToolKey, _m: Mods) -> Vec<Action> {
         match key {
@@ -1940,6 +2010,14 @@ impl Tool for GestureTool {
             }
             ToolKey::BracketRight if matches!(self.id, "blobBrush" | "eraser") => {
                 self.size = (self.size + 1.0).min(1000.0);
+                vec![]
+            }
+            ToolKey::BracketLeft if self.id == "arabicPen" => {
+                self.turn_the_pen(-NIB_TURN_STEP);
+                vec![]
+            }
+            ToolKey::BracketRight if self.id == "arabicPen" => {
+                self.turn_the_pen(NIB_TURN_STEP);
                 vec![]
             }
             _ => vec![],
@@ -2098,6 +2176,7 @@ impl Tool for GestureTool {
             return if self.id == "paintbrush" { Cursor::PaintbrushClose } else { Cursor::PencilClose };
         }
         match self.id {
+            "arabicPen" => Cursor::ArabicPen,
             "paintbrush" => Cursor::Paintbrush,
             "blobBrush" => Cursor::BlobBrush,
             "eraser" => Cursor::Eraser,
@@ -2141,6 +2220,8 @@ impl Tool for GestureTool {
                 json!({
                     "fidelity": self.fidelity,
                     "size": self.pen.size,
+                    "nibAngle": self.pen.angle_start,
+                    "nibTurns": self.nib_turns_json(),
                     "angleStart": self.pen.angle_start,
                     "angleEnd": self.pen.angle_end,
                     "roundness": self.pen.roundness,

@@ -55,7 +55,7 @@ fn main() -> Result<(), String> {
         .set("ProductName", if nightly { "Kasheeda Nightly" } else { "Kasheeda" })
         .set("FileDescription", if nightly { "Kasheeda Nightly vector illustration editor" } else { "Kasheeda vector illustration editor" })
         .set("CompanyName", "Learning Machines LLC")
-        .set("LegalCopyright", "Copyright (c) the VectorCraft authors. MIT OR Apache-2.0.")
+        .set("LegalCopyright", "Copyright (c) the Kasheeda authors. MIT OR Apache-2.0.")
         .set("OriginalFilename", "kasheeda.exe")
         .set("InternalName", "kasheeda");
     if nightly {

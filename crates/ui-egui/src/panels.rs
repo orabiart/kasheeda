@@ -173,8 +173,7 @@ fn corner_kind_row(app: &mut VectorcraftApp, ui: &mut Ui, n: &Node) {
 }
 
 /// A select of the corner kinds named `name`, showing `current` (blank for None), as wide as its
-/// widest kind, so it fits beside a corner's radius field. Returns the kind chosen, not one only
-/// highlighted in the open list.
+/// widest kind. Returns the kind chosen, not one only highlighted in the open list.
 fn corner_select(ui: &mut Ui, name: &'static str, current: Option<CornerKind>, entries: &[Entry<CornerKind>]) -> Option<CornerKind> {
     Select::new(name, Bind::given(current.map_or(Mixed::Mixed, Mixed::Same)), entries).sizing(Sizing::Content).show(ui).events.committed().copied()
 }
@@ -221,10 +220,9 @@ fn rectangle_corners() -> [(usize, &'static str, &'static str); 4] {
     ]
 }
 
-/// One Corner Radius field and one Corner select per corner of a live rectangle, each pair on its
-/// own row after the corner's label, the labels in one column at its start; in a panel too narrow
-/// for that, each select wraps under its field. A value typed or a kind picked is set on that
-/// corner alone, of each selected live rectangle ([`set_rectangle_corners`]).
+/// One Corner Radius field and one Corner select per corner of a live rectangle, the field over its
+/// select under the corner's label, the labels in one column at its start. A value typed or a kind
+/// picked is set on that corner alone, of each selected live rectangle ([`set_rectangle_corners`]).
 fn corner_fields(app: &mut VectorcraftApp, ui: &mut Ui, n: &Node) {
     let Some(lc) = LiveCorners::of(n) else { return };
     let lengths = general_lengths(app);
@@ -242,7 +240,10 @@ fn corner_fields(app: &mut VectorcraftApp, ui: &mut Ui, n: &Node) {
             FieldGroup::new(tl!("Corners")).labels(LabelScheme::Inline).show(ui, |ui, _| {
                 for (k, label, corner) in rectangle_corners() {
                     Field::new(label).show(ui, |ui, _| {
-                        Row::new().wrap(true).show(ui, |ui, _| {
+                        // The field and the select stand one over the other: a row that wrapped the select under
+                        // the field left it drawn over the next corner's field, where a press reached that field
+                        // and its arrow keys stepped the wrong corner's radius.
+                        Stack::new().show(ui, |ui, _| {
                             radii.push((k, NumberField::length(label, Bind::given(Some(corner_length(&lc, k))), lengths).show(ui).edit));
                             if let Some(kind) = corner_select(ui, corner, Some(lc.kind(k)), &entries) {
                                 kinds.push((k, kind));
@@ -1390,6 +1391,8 @@ mod tests_panel_spacing;
 mod tests_script_console;
 #[cfg(test)]
 mod tests_stroke;
+#[cfg(test)]
+mod tests_stroke_shot;
 #[cfg(test)]
 mod tests_strokedepth;
 #[cfg(test)]

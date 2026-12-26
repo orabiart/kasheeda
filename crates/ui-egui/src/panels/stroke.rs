@@ -404,6 +404,25 @@ fn rows(app: &mut VectorcraftApp, ui: &mut Ui) {
     if let Some(out) = weight_row(app, ui, tl!("Weight"), SideLabel::new().scrub(true), weight) {
         apply_weight(app, &out, WeightTarget::Shown);
     }
+    // `[` and `]` step the weight by a point while the pointer is over the panel and nothing is being
+    // typed: the keys that size a brush on the canvas size a stroke's weight here, one edit each.
+    if let Some(current) = weight
+        && ui.rect_contains_pointer(ui.max_rect())
+        && !ui.ctx().egui_wants_keyboard_input()
+    {
+        let step = ui.input(|i| {
+            if i.key_pressed(egui::Key::CloseBracket) {
+                1.0
+            } else if i.key_pressed(egui::Key::OpenBracket) {
+                -1.0
+            } else {
+                0.0
+            }
+        });
+        if step != 0.0 {
+            live_run(app, tl!("Stroke Weight"), "stroke.set", json!({"weight": (current + step).max(0.0)}), Live::Released);
+        }
+    }
     if app.ui.stroke_panel.hide_options {
         return;
     }

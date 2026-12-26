@@ -165,7 +165,7 @@ fn a_plain_capped_read_refuses_a_link_and_reads_a_plain_file() {
     let root = fresh_dir("plain-read");
     let target = root.join("target.bin");
     std::fs::write(&target, b"outside").unwrap();
-    let link = root.join("profile.vectorcraft");
+    let link = root.join("profile.ka");
     std::os::unix::fs::symlink(&target, &link).unwrap();
     assert_eq!(read_capped_plain(&link, 100), Err(NOT_PLAIN.to_string()));
     let folder = root.join("folder");

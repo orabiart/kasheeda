@@ -18,7 +18,7 @@ const PLOT: &[u8] = b"IN;SP2;PW0;PA0,0;PD1016,0,1016,1016,0,1016,0,0;PU;SP1;PD10
 #[test]
 fn document_open_reads_a_plot_file() {
     let mut s = Session::new();
-    let r = s.execute("document.open", &json!({"name": "part.plt", "dataBase64": b64(PLOT)})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "name": "part.plt", "dataBase64": b64(PLOT)})).unwrap();
     assert_eq!((r["format"].as_str(), r["title"].as_str()), (Some("hpgl"), Some("part.plt")), "{r}");
     let st = s.doc().unwrap();
     let board = st.doc.artboards[0].rect;
@@ -35,7 +35,7 @@ fn document_open_reads_a_plot_file() {
 
     // A plot file opens by its content in any of its names, and under a name no format reads.
     for name in ["drawing.prn", "PART.HPGL", "part.hgl", "part.hpg"] {
-        let r = Session::new().execute("document.open", &json!({"name": name, "dataBase64": b64(PLOT)})).unwrap();
+        let r = Session::new().execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": b64(PLOT)})).unwrap();
         assert_eq!(r["format"].as_str(), Some("hpgl"), "{name}: {r}");
     }
 }
@@ -62,7 +62,7 @@ fn files_that_are_not_hpgl_are_refused() {
     s.execute("file.new", &json!({"width": 100, "height": 50})).unwrap();
     let before = s.doc().unwrap().doc.artboards[0].rect.size();
     let script = b"set terminal png\nplot sin(x)\n";
-    let e = s.execute("document.open", &json!({"name": "graph.plt", "dataBase64": b64(script)})).expect_err("refused");
+    let e = s.execute("document.open", &json!({"postScriptAI": true, "name": "graph.plt", "dataBase64": b64(script)})).expect_err("refused");
     assert!(e.to_string().contains("not an HP-GL file"), "{e}");
     assert_eq!(s.doc().unwrap().doc.artboards[0].rect.size(), before);
     assert!(s.execute("file.place", &json!({"name": "graph.plt", "dataBase64": b64(script)})).is_err());
@@ -85,7 +85,7 @@ fn files_that_are_not_hpgl_are_refused() {
 #[test]
 fn a_plot_file_by_its_name_may_start_with_any_instruction() {
     let plot = b"SI0.2,0.3;SP1;PA0,0;PD1016,0;";
-    let r = Session::new().execute("document.open", &json!({"name": "part.plt", "dataBase64": b64(plot)})).unwrap();
+    let r = Session::new().execute("document.open", &json!({"postScriptAI": true, "name": "part.plt", "dataBase64": b64(plot)})).unwrap();
     assert_eq!(r["format"].as_str(), Some("hpgl"), "{r}");
     assert!(detect("drawing.prn", plot).is_none_or(|f| f.id != "hpgl"));
 }
@@ -145,7 +145,7 @@ fn export_writes_a_plot_of_one_artboard_or_each() {
     // The bounds of the art: both squares, the second pen red, read back as two paths.
     let art = bytes(&s.execute("document.export", &json!({"format": "hpgl", "useArtboards": false, "hpglVersion": "hpgl2"})).unwrap());
     assert!(art.starts_with(b"IN;NP4;PC1,0,0,0;PC2,255,0,0;"), "{:?}", String::from_utf8_lossy(&art));
-    let back = Session::new().execute("document.open", &json!({"name": "art.plt", "dataBase64": b64(&art)})).unwrap();
+    let back = Session::new().execute("document.open", &json!({"postScriptAI": true, "name": "art.plt", "dataBase64": b64(&art)})).unwrap();
     assert_eq!(back["format"], "hpgl", "{back}");
     // One file holds one artboard.
     assert!(s.execute("document.export", &json!({"format": "hpgl", "artboards": [0, 1]})).is_err());
@@ -158,7 +158,7 @@ fn a_plot_reads_back_as_its_art() {
     let mut s = two_boards();
     let plot = bytes(&s.execute("document.export", &json!({"format": "hpgl", "useArtboards": false})).unwrap());
     let mut back = Session::new();
-    back.execute("document.open", &json!({"name": "art.plt", "dataBase64": b64(&plot)})).unwrap();
+    back.execute("document.open", &json!({"postScriptAI": true, "name": "art.plt", "dataBase64": b64(&plot)})).unwrap();
     let doc = &back.doc().unwrap().doc;
     let mut paths = 0;
     doc.walk(|n| paths += usize::from(matches!(n.kind, NodeKind::Path { .. })));
@@ -610,7 +610,7 @@ fn automatic_pens_list_the_plotted_art_s_colors_in_pen_order() {
 fn a_placed_document_s_pens_are_those_of_its_file_s_art() {
     use crate::tests_links::{Folder, open, save, session, write};
     let dir = Folder::new("hpgl-placed");
-    let src = dir.file("logo.vectorcraft");
+    let src = dir.file("logo.ka");
     let mut d = vectorcraft_doc::Document::new(100.0, 50.0);
     let layer = d.layers[0].id;
     let id = d.alloc_id();
@@ -621,7 +621,7 @@ fn a_placed_document_s_pens_are_those_of_its_file_s_art() {
     write(&src, &vectorcraft_format::save_file(&d));
     let mut s = session();
     s.execute("file.place", &json!({"path": src, "at": [200, 150]})).unwrap();
-    let poster = dir.file("poster.vectorcraft");
+    let poster = dir.file("poster.ka");
     save(&mut s, &poster);
     open(&mut s, &poster);
     let doc = &s.doc().unwrap().doc;

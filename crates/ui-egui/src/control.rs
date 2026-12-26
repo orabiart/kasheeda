@@ -1606,6 +1606,8 @@ fn dispatch(app: &mut VectorcraftApp, ctx: &egui::Context, method: &str, p: &Val
                 wrap(app.run("file.open", open))
             }
         },
+        // KASHEEDA: the button of a refusal that offers to read a `.ai`'s PostScript anyway.
+        "file.openPostScriptAI" => wrap(app.run("file.open", json!({"path": s("path"), "params": {"postScriptAI": true}}))),
         "app.save" | "app.export" => {
             let mut p = if p.is_object() { p.clone() } else { json!({}) };
             // `wait: true`: the file is written before the reply, whatever Background Save and

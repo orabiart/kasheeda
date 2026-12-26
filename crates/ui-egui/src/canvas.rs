@@ -52,6 +52,8 @@ use home::home;
 pub use panes::{Layout as TileLayout, Panes};
 pub(crate) use panes::{consolidate, pane, tile, tiled_area};
 pub(crate) use raster::{KeptFrame, color_image, color_image_owned, render_job};
+#[cfg(test)]
+pub(crate) use raster::real_times;
 pub(crate) use rulers::{general_lengths, stroke_lengths};
 pub use selection::HoverObjectKey;
 pub(crate) use task_bar::{TASK_BAR_ACTIONS, TASK_BAR_CHIPS, has_colors, is_task_bar_action, read_hidden_task_bar_actions};
@@ -97,6 +99,31 @@ pub(crate) fn canvas_id(win: Win) -> egui::Id {
 }
 
 /// Paint the current window's document canvas, or the Home screen, or an empty window.
+#[cfg(test)]
+thread_local! {
+    /// How many times this thread has drawn a document's canvas: a frame draws it once, unless the
+    /// framework measures the layout with a run of its own first.
+    pub(crate) static SHOWN_DOCUMENTS: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+}
+
+/// The time `e` takes, named for [`crate::test_perf`]'s totals in unit tests; `e` alone otherwise.
+#[cfg(test)]
+macro_rules! timed {
+    ($name:expr, $e:expr) => {{
+        let started = craft::platform::clock::monotonic_ms();
+        let value = $e;
+        crate::test_perf::panel_ms($name, craft::platform::clock::monotonic_ms() - started);
+        value
+    }};
+}
+
+#[cfg(not(test))]
+macro_rules! timed {
+    ($name:expr, $e:expr) => {
+        $e
+    };
+}
+
 pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
     // A press in the frame that ends a stale pick is the pick's, not the restored tool's, whichever of the frame's
     // passes the tool host gives it in.
@@ -160,10 +187,18 @@ struct Body {
 /// Window `win`'s document in the framework canvas, filling the rest of `ui`. True when the canvas
 /// background got a press this pass, which asks for a pane's window to become the current one.
 pub(crate) fn show_document(app: &mut VectorcraftApp, ui: &mut Ui, win: Win, kind: BodyKind) -> bool {
+    #[cfg(test)]
+    SHOWN_DOCUMENTS.with(|n| n.set(n.get() + 1));
+    #[cfg(test)]
+    let setup_from = craft::platform::clock::monotonic_ms();
     let area = ui.available_rect_before_wrap();
+    // KASHEEDA: Escape closes the floating card the pointer last pressed, and reaches nothing else.
+    if kind == BodyKind::Live {
+        crate::kasheeda_floating::escape(app, ui.ctx());
+    }
     let presenting = app.ui.screen_mode == 3;
     let scaling = app.ui_scaling();
-    let target = view_target(app, win);
+    let target = timed!("\u{ab}view target\u{bb}", view_target(app, win));
     // A measuring run applies no view request: the view, its request and its fit wait for the pass
     // that shows the canvas.
     let measuring = craft::ui::runtime::measure::active(ui.ctx());
@@ -205,14 +240,14 @@ pub(crate) fn show_document(app: &mut VectorcraftApp, ui: &mut Ui, win: Win, kin
         }
         queued.clear();
     }
-    let (x, y, zero) = rulers::texts(app, win);
+    let (x, y, zero) = timed!("\u{ab}rulers texts\u{bb}", rulers::texts(app, win));
     let strips = if app.ui.view.rulers && !presenting {
         Some(rulers::strips(zero, kind))
     } else {
         rulers::hidden(app);
         None
     };
-    let pasteboard = app.session.documents().get(win.0).map(|st| artboards::pasteboard_color(app, st, app.outline_view()));
+    let pasteboard = app.session.documents().get(win.0).map(|st| timed!("\u{ab}pasteboard\u{bb}", artboards::pasteboard_color(app, st, app.outline_view())));
     let layers = move || bounds;
     let host_caps_lock = craft::ui::runtime::lock_keys::caps_lock(ui.ctx());
     app.follow_caps_lock(host_caps_lock);
@@ -240,7 +275,11 @@ pub(crate) fn show_document(app: &mut VectorcraftApp, ui: &mut Ui, win: Win, kin
         Some(ViewMove::Jump) => canvas.jumped(),
         None => canvas,
     };
+    #[cfg(test)]
+    crate::test_perf::panel_ms("\u{ab}canvas setup\u{bb}", craft::platform::clock::monotonic_ms() - setup_from);
     let mut body = Body::default();
+    #[cfg(test)]
+    let canvas_started = craft::platform::clock::monotonic_ms();
     let shown = canvas.show(ui, |ui, env| {
         if let Some(mut space) = canvas_space(&env.env) {
             let mut pass = tool_pass(&env.env);
@@ -279,13 +318,17 @@ pub(crate) fn show_document(app: &mut VectorcraftApp, ui: &mut Ui, win: Win, kin
         }
     });
     let output = shown.output;
+    #[cfg(test)]
+    let after_from = craft::platform::clock::monotonic_ms();
+    #[cfg(test)]
+    crate::test_perf::panel_ms("\u{ab}canvas widget\u{bb}", after_from - canvas_started);
     if measuring {
         return false;
     }
     if kind == BodyKind::Live
         && let Some(out) = &output.rulers
     {
-        rulers::apply(app, ui, out);
+        timed!("\u{ab}rulers apply\u{bb}", rulers::apply(app, ui, out));
     }
     let pressed = matches!(output.press.phase, PressPhase::Down { .. });
     let Body { reply, context_at, context_key, edited, arc_view } = body;
@@ -315,8 +358,12 @@ pub(crate) fn show_document(app: &mut VectorcraftApp, ui: &mut Ui, win: Win, kin
     if kind == BodyKind::Pane || presenting {
         return pressed;
     }
+    // KASHEEDA: the comp's floating cards over the canvas, and the kashida handles on the Arabic
+    // word the panel last placed.
+    timed!("\u{ab}floating cards\u{bb}", crate::kasheeda_floating::show(app, ui, &view_now, area));
+    timed!("\u{ab}kashida handles\u{bb}", crate::kasheeda_kashida::show(app, ui, &view_now, area));
     if let Some(space) = output.space.as_ref() {
-        context_menu::show(app, ui, space, &output.response, request);
+        timed!("\u{ab}context menu\u{bb}", context_menu::show(app, ui, space, &output.response, request));
     }
     if let Some(tap) = output.multi_tap
         && app.session.prefs.touch_gestures
@@ -324,6 +371,8 @@ pub(crate) fn show_document(app: &mut VectorcraftApp, ui: &mut Ui, win: Win, kin
     {
         crate::menus::invoke(app, cmd, json!({}));
     }
+    #[cfg(test)]
+    crate::test_perf::panel_ms("\u{ab}canvas after\u{bb}", craft::platform::clock::monotonic_ms() - after_from);
     pressed
 }
 
@@ -342,20 +391,20 @@ fn show_body(
     let presenting = app.ui.screen_mode == 3;
     let background = space.background();
     let mut out = Body {
-        context_at: artboards::show(app, ui, space, win, kind).map(|p| space.view.to_screen(p)),
+        context_at: timed!("\u{ab}artboards\u{bb}", artboards::show(app, ui, space, win, kind)).map(|p| space.view.to_screen(p)),
         context_key: background.context.is_none() && background.context_key,
         ..Body::default()
     };
-    grids(app, ui, space, win);
+    timed!("\u{ab}grids\u{bb}", grids(app, ui, space, win));
     if live {
-        find_shown_tool(app, ui.ctx(), space);
+        timed!("\u{ab}shown tool\u{bb}", find_shown_tool(app, ui.ctx(), space));
     }
     marks::show(app, ui, space, win, kind);
     if !presenting {
         crate::panels::tabs::stop_guide(app, ui, space);
         crate::dialogs::simplify_slider::show(app, ui, &space.view);
     }
-    guides::show(app, ui, space, win, kind);
+    timed!("\u{ab}guides\u{bb}", guides::show(app, ui, space, win, kind));
     // The hollow Live Corners, the selection's marks, and the bounding box, Live Corners and shape widgets paint here
     // in that order, under the 3D handles and the bars. All of them are display only and are drawn after the tool host
     // has taken this frame's pointer event, from the document as the event leaves it.
@@ -363,29 +412,29 @@ fn show_body(
     let marks = PaintSlot::reserve(ui.painter());
     let shown_widgets = PaintSlot::reserve(ui.painter());
     if !presenting && !revolve_editing(app) {
-        crate::panels::three_d::handles::show(app, ui, space);
+        timed!("\u{ab}3d handles\u{bb}", crate::panels::three_d::handles::show(app, ui, space));
     }
     if live {
         if !presenting {
-            crate::dialogs::revolve_gizmo::show(app, ui, space);
+            timed!("\u{ab}revolve\u{bb}", crate::dialogs::revolve_gizmo::show(app, ui, space));
         }
-        selection_widgets::show(app, ui, space, win, kind);
-        out.edited = compass(app, ui, space).or_else(|| scroll_bars(app, ui, space));
+        timed!("\u{ab}selection widgets\u{bb}", selection_widgets::show(app, ui, space, win, kind));
+        out.edited = timed!("\u{ab}compass\u{bb}", compass(app, ui, space)).or_else(|| timed!("\u{ab}scroll bars\u{bb}", scroll_bars(app, ui, space)));
         if app.ui.screen_mode < 3 {
             let strip = crate::dialogs::simplify_slider::showing(app) || crate::dialogs::smooth_slider::showing(app);
             // The bars give way to a drag, not to a click.
             let dragging = in_gesture(app, ui.ctx()) && ui.input(|i| i.pointer.is_decidedly_dragging());
-            let task_bar = (app.ui.task_bar && !revolve_editing(app) && !strip && !dragging).then(|| task_bar::task_bar(app, ui, space)).flatten();
+            let task_bar = (app.ui.task_bar && !revolve_editing(app) && !strip && !dragging).then(|| timed!("\u{ab}task bar\u{bb}", task_bar::task_bar(app, ui, space))).flatten();
             PaintSlot::reserve(ui.painter()).extend(ui.ctx(), bar_shapes);
-            contour_bar::contour_bar(app, ui, space);
+            timed!("\u{ab}contour bar\u{bb}", contour_bar::contour_bar(app, ui, space));
             // After the task bar, which the row of character alternates keeps clear of.
-            alternates_bar::alternates_bar(app, ui, space, task_bar);
-            crate::free_transform::show(app, ui, space);
-            crate::dialogs::dimension::floating(app, ui, space.view.rect);
+            timed!("\u{ab}alternates\u{bb}", alternates_bar::alternates_bar(app, ui, space, task_bar));
+            timed!("\u{ab}free transform\u{bb}", crate::free_transform::show(app, ui, space));
+            timed!("\u{ab}dimension\u{bb}", crate::dialogs::dimension::floating(app, ui, space.view.rect));
         }
         let editing = app.session.tool_wants_text();
-        let editor = crate::type_editing::show(app, ui);
-        out.reply = pass.map(|pass| tool_adapter::run(app, ui, pass));
+        let editor = timed!("\u{ab}type editor\u{bb}", crate::type_editing::show(app, ui));
+        out.reply = pass.map(|pass| timed!("\u{ab}tool host\u{bb}", tool_adapter::run(app, ui, pass)));
         if let Some(editor) = editor
             && pass.is_some_and(|pass| matches!(pass.press.phase, PressPhase::Release { .. } | PressPhase::Cancel { .. }))
         {
@@ -397,11 +446,11 @@ fn show_body(
             crate::type_editing::show(app, ui);
         }
     }
-    paint_into(ui, hollow, |ui| widgets::show_hollow_corners(app, ui, space, kind));
-    paint_into(ui, marks, |ui| selection::show(app, ui, space, win, kind));
-    paint_into(ui, shown_widgets, |ui| widgets::show(app, ui, space, win, kind));
-    drops::show(app, ui, win, kind);
-    raster::picture(app, ui, space, win, kind);
+    paint_into(ui, hollow, |ui| timed!("\u{ab}hollow corners\u{bb}", widgets::show_hollow_corners(app, ui, space, kind)));
+    paint_into(ui, marks, |ui| timed!("\u{ab}marks\u{bb}", selection::show(app, ui, space, win, kind)));
+    paint_into(ui, shown_widgets, |ui| timed!("\u{ab}widgets\u{bb}", widgets::show(app, ui, space, win, kind)));
+    timed!("\u{ab}drops\u{bb}", drops::show(app, ui, win, kind));
+    timed!("\u{ab}picture\u{bb}", raster::picture(app, ui, space, win, kind));
     out
 }
 

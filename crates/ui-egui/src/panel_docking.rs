@@ -43,6 +43,22 @@ use crate::toolbar::Owner;
 pub(crate) const CANVAS: &str = "canvas";
 /// The narrowest a panel other than the canvas is drawn, docked or floating.
 pub(crate) const PANEL_MIN_WIDTH: f32 = 220.0;
+/// The least width of a panel whose rows need more than [`PANEL_MIN_WIDTH`]: the Appearance panel's fill and
+/// stroke rows hold a label, a swatch and a weight field on one line (at 220 the label is cut to 8 pt), and the
+/// Gradient panel's type row holds five segments in one control that does not wrap.
+pub(crate) const APPEARANCE_MIN_WIDTH: f32 = 264.0;
+/// The Gradient panel's least width: its type row holds five segments in one control that does not wrap, 258 pt
+/// with the row's pads, and at 264 the last segment ran 18 pt past the panel.
+pub(crate) const GRADIENT_MIN_WIDTH: f32 = 288.0;
+
+/// The least width of the panel named `panel`: the Appearance and Gradient panels' rows need more than the rest.
+fn least_width(panel: &str) -> f32 {
+    match panel {
+        "appearance" => APPEARANCE_MIN_WIDTH,
+        "gradient" => GRADIENT_MIN_WIDTH,
+        _ => PANEL_MIN_WIDTH,
+    }
+}
 
 // PLAN: the sheet deletes HEADLESS_AREA, but a command run before the dock first drew (headless, or before the first frame) still needs an area to float into.
 /// The area a command floats into before the dock area ever drew.
@@ -151,11 +167,20 @@ fn rail_owner_among(toolbars: impl Iterator<Item = u32>, id: &str) -> Option<Own
         .find(|owner| owner.panel() == id)
 }
 
-/// The workspace a fresh window starts with: the Tools rail one column wide at the start edge, the
+/// The workspace a fresh window starts with: the Tools rail two columns wide at the start edge, the
 /// canvas, and at the end edge the Properties · Layers · Libraries column and the icon column.
 /// Each of `fronts` comes to the front of the group that holds it.
 pub(crate) fn default_workspace(fronts: &[&str]) -> Workspace<String> {
-    builtin_workspace(fronts, 1)
+    // KASHEEDA: Libraries fronts the panel column. The comp keeps Properties as the card beside the
+    // selection and Layers and History as cards over the canvas ([`crate::kasheeda_floating`]), so a
+    // dock tab showing either drew the same panel body a second time in every frame: Properties cost
+    // 5.87 of an idle frame in the harness, and Layers 14.19. Libraries is the one of the three the
+    // comp does not draw as a card. The other two stay in the column, one click away.
+    let mut fronts = fronts.to_vec();
+    if !fronts.iter().any(|f| DockTab::ALL.iter().any(|t| t.info().0 == *f)) {
+        fronts.push("libraries");
+    }
+    builtin_workspace(&fronts, 2)
 }
 
 /// [`default_workspace`] with the Tools panel laying its tools out in `tools_steps` columns, as a
@@ -1124,6 +1149,9 @@ pub(crate) fn floating_size(panel: &str) -> egui::Vec2 {
         // Tall enough to show every control above its Advanced section, and that section's heading.
         "imageTrace" => egui::vec2(260.0, 420.0),
         crate::addons::packaging::preview::ID => egui::vec2(520.0, 440.0),
+        // Tall enough to show the letters of the word it placed and the forms they can take, last in
+        // it, so the control is in sight instead of behind a scroll.
+        crate::panels::arabic_word::ID => egui::vec2(260.0, 470.0),
         _ => egui::vec2(260.0, 360.0),
     }
 }
@@ -1242,7 +1270,7 @@ impl PanelSpecs<String> for Specs {
         // A toolbar's column is as wide as its grid's steps; every other panel is at least PANEL_MIN_WIDTH wide.
         let spec = match self.grids.iter().find(|(rail, _)| rail == panel) {
             Some((_, grid)) => spec.grid(*grid),
-            None => spec.limits(SizeLimits::at_least(egui::vec2(PANEL_MIN_WIDTH, 0.0))),
+            None => spec.limits(SizeLimits::at_least(egui::vec2(least_width(panel), 0.0))),
         };
         let icon = crate::state::rail_panel(panel).map(|p| p.2).or_else(|| crate::panels::library_panel::parse(panel).map(|_| "library"));
         match icon {
@@ -1359,6 +1387,14 @@ pub(crate) fn continue_move(app: &mut VectorcraftApp, panel: &str, grab: egui::V
 /// Presentation Mode hides every panel and rail; the canvas stays. `keeps_tools`: the shell around the dock hides the
 /// panels and keeps the tools (Shift+Tab), as its `ShellCx` says; [`chrome_state`] is for code outside its pass.
 pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut egui::Ui, keeps_tools: bool) {
+    #[cfg(test)]
+    let started = craft::platform::clock::monotonic_ms();
+    show_inner(app, ui, keeps_tools);
+    #[cfg(test)]
+    crate::test_perf::panel_ms("\u{ab}dock\u{bb}", craft::platform::clock::monotonic_ms() - started);
+}
+
+fn show_inner(app: &mut VectorcraftApp, ui: &mut egui::Ui, keeps_tools: bool) {
     let ctx = ui.ctx().clone();
     if let Some(panel) = app.dock_rt.raise.take() {
         raise(app, &ctx, &panel);
@@ -1405,7 +1441,16 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut egui::Ui, keeps_tools: boo
         if let Some((panel, grab)) = hand_over {
             area = area.continue_move((panel, grab));
         }
-        if auto_collapse { area.auto_collapse().show(ui) } else { area.show(ui) }
+        // KASHEEDA: the dock keeps the comp's physical sides in Arabic too: the tools rail on the left,
+        // the panels on the right, while the interface's text stays right to left.
+        let show = |ui: &mut egui::Ui| {
+            if auto_collapse {
+                area.auto_collapse().show(ui)
+            } else {
+                area.show(ui)
+            }
+        };
+        craft::ui::runtime::env::with_env(ui, |overrides| overrides.flow = Some(craft::ui::runtime::env::Direction::Ltr), show)
     };
     app.dock_rt.specs = specs;
     app.dock_rt.rails = rails;

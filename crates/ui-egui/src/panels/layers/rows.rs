@@ -2,8 +2,8 @@ use std::collections::HashSet;
 
 use craft::behavior::{EditEvent, SelectionChange};
 use craft::keymap::{CommandRef, Mods};
-use craft::layers::ui::panel::{ActivateOn, LayerColumn, LayerDrop, LayerMove, LayerPosition, LayerSelect, LayerToggle, LayersEvent};
-use craft::layers::ui::tree::{LayerRowKey, LayerTree};
+use craft::layers::ui::panel::{ActivateOn, LayerColumn, LayerDrop, LayerMove, LayerPosition, LayerSelect, LayerToggle, LayersEvent, SubRowMove};
+use craft::layers::ui::tree::{LayerRowKey, LayerTree, SubRowGroup};
 use craft::ui::contract::{DropPayload, OpenChange, ReorderMove};
 use vectorcraft_engine::DocState;
 use vectorcraft_tools::intertwine::{in_intertwine, refused_member};
@@ -305,14 +305,26 @@ fn commands(app: &VectorcraftApp, st: &DocState, event: LayersEvent<RowId>) -> V
         LayersEvent::UndoShowOnly(_) if !isolated(st) => vec![("edit.undo".into(), json!({}))],
         LayersEvent::CellClick { row: LayerRowKey::Layer(row), column, mods, .. } => cell_click(st, &row, column, mods).into_iter().collect(),
         LayersEvent::Drop(EditEvent::Set { after: LayerDrop::Layers(mv), .. }) => drop_command(&DocLayers::new(app, st), &mv).into_iter().collect(),
+        // KASHEEDA: an adjustment row dropped at another place among its object's rows moves it there.
+        LayersEvent::Drop(EditEvent::Set { after: LayerDrop::SubRows(mv), .. }) if mv.group == SubRowGroup::Effects => {
+            adjustment_move_command(st, &mv).into_iter().collect()
+        }
         LayersEvent::HostDrop { payload, target: RowId::Node(target), position, copy, .. } => {
             art_drop(st, &payload, target, position, copy).into_iter().collect()
         }
         LayersEvent::Rename { layer: RowId::Node(id), text, .. } => vec![("layer.setProps".into(), json!({"ids": [id.0], "name": text}))],
+        // KASHEEDA: a double click on an adjustment row opens that adjustment's editor.
+        LayersEvent::Activate { row: LayerRowKey::Effects(RowId::Node(id), Some(shown)), on: ActivateOn::Row, .. } => {
+            let Some(st) = app.session.active() else { return Vec::new() };
+            let Some(n) = st.doc.node(id) else { return Vec::new() };
+            let Some(index) = adjustment_index(n, shown) else { return Vec::new() };
+            let Some(e) = n.appearance.effects.get(index) else { return Vec::new() };
+            vec![("effect.dialog".into(), json!({"effect": e.id, "index": index, "item": null}))]
+        }
         LayersEvent::Activate { row: LayerRowKey::Layer(RowId::Node(id)), on: ActivateOn::Row | ActivateOn::Thumbnail(_), .. } => {
             vec![("ui.layerOptions".into(), json!({"ids": [id.0]}))]
         }
-        LayersEvent::Delete(rows) => delete_command(&rows).into_iter().collect(),
+        LayersEvent::Delete(rows) => delete_commands(st, &rows),
         LayersEvent::Menu { command, .. } => CommandRef::parse_key(&command).map(|c| (c.id, c.params)).into_iter().collect(),
         _ => vec![],
     }
@@ -411,6 +423,11 @@ fn cell_click(st: &DocState, row: &RowId, column: LayerColumn, mods: Mods) -> Op
 /// A sweep down the eye or lock column: live while it runs, one undo step at its release, taken
 /// back by Escape. A ruler guide's row sets its guide alone.
 fn apply_toggle(app: &mut VectorcraftApp, toggle: &LayerToggle<RowId>) {
+    // KASHEEDA: an adjustment row's eye, or the Effects header's, which turns them all.
+    if toggle.rows.iter().any(|key| matches!(key, LayerRowKey::Effects(..))) {
+        apply_adjustment_toggle(app, toggle);
+        return;
+    }
     let Some(st) = app.session.active() else { return };
     let ids: Vec<u64> = toggle
         .rows
@@ -426,6 +443,58 @@ fn apply_toggle(app: &mut VectorcraftApp, toggle: &LayerToggle<RowId>) {
     };
     apply_event(app, &toggle.edit, &EditPath::Preview, &mut |app: &mut VectorcraftApp, on: &bool, phase: Live| {
         crate::panels::live_run(app, label, "layer.setProps", json!({"ids": ids, prop: on}), phase);
+    });
+}
+
+/// The index in `n`'s effect list of the adjustment the panel shows at `shown`: its sub-rows are
+/// top first, the stack bottom first, and only adjustments have rows.
+fn adjustment_index(n: &Node, shown: usize) -> Option<usize> {
+    n.appearance
+        .effects
+        .iter()
+        .enumerate()
+        .filter(|(_, e)| vectorcraft_effects::is_adjustment(&e.id))
+        .map(|(i, _)| i)
+        .rev()
+        .nth(shown)
+}
+
+/// The adjustments to show or hide for one toggle: each listed object and the effects its rows
+/// name, or every adjustment it has when the header row was clicked.
+fn adjustments_named(st: &DocState, toggle: &LayerToggle<RowId>) -> Vec<(u64, Vec<usize>)> {
+    let mut work: Vec<(u64, Vec<usize>)> = Vec::new();
+    for key in &toggle.rows {
+        let LayerRowKey::Effects(row, shown) = key else { continue };
+        let Some(n) = row_node(st, row) else { continue };
+        let indices: Vec<usize> = match shown {
+            Some(i) => adjustment_index(n, *i).into_iter().collect(),
+            None => n
+                .appearance
+                .effects
+                .iter()
+                .enumerate()
+                .filter(|(_, e)| vectorcraft_effects::is_adjustment(&e.id))
+                .map(|(i, _)| i)
+                .collect(),
+        };
+        work.push((n.id.0, indices));
+    }
+    work
+}
+
+/// An adjustment row's eye: that effect's own visibility, one undo step for the sweep.
+fn apply_adjustment_toggle(app: &mut VectorcraftApp, toggle: &LayerToggle<RowId>) {
+    let Some(st) = app.session.active() else { return };
+    let work = adjustments_named(st, toggle);
+    if work.is_empty() {
+        return;
+    }
+    apply_event(app, &toggle.edit, &EditPath::Preview, &mut |app: &mut VectorcraftApp, on: &bool, phase: Live| {
+        for (id, indices) in &work {
+            for i in indices {
+                crate::panels::live_run(app, "Visibility", "effect.setParams", json!({"ids": [id], "index": i, "visible": on}), phase);
+            }
+        }
     });
 }
 
@@ -491,6 +560,70 @@ fn drop_command(tree: &DocLayers<'_>, mv: &LayerMove<RowId>) -> Option<(String, 
     }
     let ids: Vec<u64> = mv.layers.iter().filter_map(|r| if let RowId::Node(id) = r { Some(id.0) } else { None }).collect();
     (ids.len() == mv.layers.len()).then(|| ("layer.move".into(), json!({"ids": ids, "target": target.0, "place": place(position), "copy": mv.copy})))
+}
+
+/// Delete or Backspace in the rows: the layer, group and object rows (`ui.layerDelete`, which asks
+/// first when a layer among them holds art), else the ruler guides, else an object's adjustment
+/// rows, each one its own effect.
+fn delete_commands(st: &DocState, rows: &[LayerRowKey<RowId>]) -> Vec<(String, Value)> {
+    if let Some(cmd) = delete_command(rows) {
+        return vec![cmd];
+    }
+    // KASHEEDA: an adjustment row deletes that adjustment, as its row in the Appearance panel does;
+    // rows of one object go in one undo step.
+    let mut per_node: Vec<(u64, Vec<usize>)> = Vec::new();
+    for key in rows {
+        let LayerRowKey::Effects(RowId::Node(id), Some(shown)) = key else { continue };
+        let Some(n) = st.doc.node(*id) else { continue };
+        let Some(index) = adjustment_index(n, *shown) else { continue };
+        match per_node.iter_mut().find(|(node, _)| *node == id.0) {
+            Some((_, set)) => set.push(index),
+            None => per_node.push((id.0, vec![index])),
+        }
+    }
+    per_node
+        .into_iter()
+        .map(|(id, mut indices)| {
+            indices.sort_unstable();
+            ("effect.remove".into(), json!({"ids": [id], "indices": indices, "item": null}))
+        })
+        .collect()
+}
+
+/// KASHEEDA: an adjustment row dropped at another place among its object's rows moves that effect
+/// in the object's stack (`effect.move`). The rows are top first, the stack bottom first, and only
+/// adjustments have rows.
+fn adjustment_move_command(st: &DocState, mv: &SubRowMove<RowId>) -> Option<(String, Value)> {
+    let RowId::Node(id) = mv.layer else { return None };
+    let n = st.doc.node(id)?;
+    let mut adjustments: Vec<usize> = n
+        .appearance
+        .effects
+        .iter()
+        .enumerate()
+        .filter(|(_, e)| vectorcraft_effects::is_adjustment(&e.id))
+        .map(|(i, _)| i)
+        .collect();
+    if mv.from >= adjustments.len() {
+        return None;
+    }
+    // The row's place in the stack: the last row shown is the stack's first effect.
+    let moved = adjustments.remove(adjustments.len() - 1 - mv.from);
+    let gap = mv.to.min(adjustments.len());
+    if !mv.copy && gap == mv.from {
+        return None;
+    }
+    // `to` is the moved effect's place in the list once it is taken out, so the effects below it
+    // have already left their places.
+    let below = |i: usize| i - usize::from(moved < i);
+    let to = if gap < adjustments.len() {
+        below(adjustments[adjustments.len() - 1 - gap]) + 1
+    } else {
+        adjustments.first().map_or(0, |lowest| below(*lowest))
+    };
+    // `ids` names the object: without it the command takes the selection, which the rows' highlight
+    // is not.
+    Some(("effect.move".into(), json!({"ids": [id.0], "from": moved, "fromItem": null, "to": to, "toItem": null, "copy": mv.copy})))
 }
 
 /// The selected art carried by a row's selection square, dropped on `target`: the selection's top

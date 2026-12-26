@@ -376,7 +376,7 @@ fn apply_to_refuses_bad_arguments_with_nothing_changed() {
 fn style_objects_made_before_file_revert_go_stale_even_when_the_style_is_back() {
     let (mut s, _) = doc_with("Hello");
     s.execute("charStyle.new", &json!({"name": "B", "attrs": {"size": 30}})).unwrap();
-    let path = std::env::temp_dir().join(format!("vc-styles-revert-{}.vectorcraft", std::process::id()));
+    let path = std::env::temp_dir().join(format!("vc-styles-revert-{}.ka", std::process::id()));
     s.execute("document.save", &json!({"path": path.to_string_lossy()})).unwrap();
     let out = log(
         &mut s,
@@ -421,7 +421,7 @@ fn a_script_loads_styles_only_from_a_file_it_may_read() {
     let (mut s, _) = doc_with("Hello");
     let dir = std::env::temp_dir().join(format!("vc-script-styles-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("Other.vectorcraft");
+    let path = dir.join("Other.ka");
     let mut other = Session::new();
     other.execute("file.new", &json!({"width": 100, "height": 100})).unwrap();
     other.execute("charStyle.new", &json!({"name": "Loaded", "attrs": {"size": 30}})).unwrap();

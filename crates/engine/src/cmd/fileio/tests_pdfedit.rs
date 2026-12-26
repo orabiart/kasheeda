@@ -12,7 +12,7 @@ fn b64(v: &Value) -> Vec<u8> {
 }
 
 fn open(s: &mut Session, name: &str, bytes: &[u8]) -> Value {
-    s.execute("document.open", &json!({"name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap()
+    s.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": vectorcraft_format::base64_encode(bytes)})).unwrap()
 }
 
 /// The path of `name` in the test's folder `dir`.
@@ -42,7 +42,7 @@ fn a_pdf_saved_with_preserve_editing_reopens_as_the_same_document() {
     assert_eq!(comparable(&s.doc().unwrap().doc), before, "the document came back exactly");
     assert_eq!(s.doc().unwrap().path, None, "a PDF is not saved over");
     // Picking pages imports them as artwork.
-    let r = s.execute("document.open", &json!({"name": "rich.pdf", "dataBase64": vectorcraft_format::base64_encode(&pdf), "pages": "1"})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "name": "rich.pdf", "dataBase64": vectorcraft_format::base64_encode(&pdf), "pages": "1"})).unwrap();
     assert_eq!(r["restored"], false, "{r}");
     // Off: the pages import as artwork.
     let plain = b64(&s.execute("document.exportPdf", &json!({"preserveEditing": false})).unwrap());
@@ -62,7 +62,7 @@ fn opening_a_preserve_editing_pdf_without_editing_data_imports_its_pages() {
         .execute(
             "document.open",
             &json!({
-                "name": "rich.pdf",
+                "postScriptAI": true, "name": "rich.pdf",
                 "dataBase64": exported["dataBase64"],
                 "cropTo": "media",
                 "editingData": false,
@@ -84,7 +84,7 @@ fn pages_changed_elsewhere_open_as_artwork_with_a_warning() {
     assert_eq!((&r["warnings"][0], &r["restored"]), (&json!(load::EDITING_STALE), &json!(false)), "{r}");
     assert!(s.doc().unwrap().doc.symbols.is_empty(), "plain import: no symbols");
     // Editing data that isn't a native document can't be read.
-    let damaged = patched(&pdf, b"{\"format\":\"vectorcraft\"", b"{\"format\":\"vectorcrafX\"");
+    let damaged = patched(&pdf, b"{\"format\":\"ka\"", b"{\"format\":\"kx\"");
     let r = open(&mut s, "damaged.pdf", &damaged);
     assert_eq!(r["warnings"][0], load::EDITING_DAMAGED, "{r}");
 }
@@ -146,7 +146,7 @@ fn ai_files_are_pdfs_that_save_and_reopen_editable() {
     assert!(vectorcraft_pdf::editing(&bytes).is_some_and(|e| e.intact), "always carries the document");
     assert_eq!(s.doc().unwrap().path.as_deref(), Some(path.as_str()), "the document takes the path");
     // Reopening restores it and keeps the path: Save writes .ai again.
-    let r = s.execute("document.open", &json!({"path": path})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     assert_eq!((&r["format"], &r["restored"]), (&json!("ai"), &json!(true)), "{r}");
     assert_eq!(comparable(&s.doc().unwrap().doc), before);
     assert_eq!(s.doc().unwrap().path.as_deref(), Some(path.as_str()));
@@ -161,7 +161,7 @@ fn ai_files_are_pdfs_that_save_and_reopen_editable() {
     let plain = b64(&s.execute("document.exportPdf", &json!({"preserveEditing": false})).unwrap());
     let plain_path = tmp(&scratch, "plain.ai");
     std::fs::write(&plain_path, plain).unwrap();
-    let r = s.execute("document.open", &json!({"path": plain_path})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "path": plain_path})).unwrap();
     assert_eq!(r["restored"], false);
     assert_eq!(s.doc().unwrap().path, None);
 }
@@ -179,7 +179,7 @@ fn exports_write_ai_as_save_as_does() {
     let bytes = std::fs::read(&path).unwrap();
     assert!(bytes.starts_with(b"%PDF") && vectorcraft_pdf::editing(&bytes).is_some_and(|e| e.intact), "PDF-compatible, carrying the document");
     assert_eq!(s.doc().unwrap().path, None, "an export doesn't give the document a path");
-    let r = s.execute("document.open", &json!({"path": path})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     assert_eq!((&r["format"], &r["restored"]), (&json!("ai"), &json!(true)), "{r}");
     assert_eq!(comparable(&s.doc().unwrap().doc), before);
     // Its options as Save As takes them; no path gives the bytes.
@@ -204,7 +204,7 @@ fn an_ai_with_an_artboard_past_14400_pt_reopens_at_its_size() {
     assert_eq!(open(&mut s, "big.ai", &ai)["restored"], true);
     assert_eq!(size(&s), (20_000.0, 10_000.0));
     // Picking its page opens the PDF part.
-    let r = s.execute("document.open", &json!({"name": "big.ai", "dataBase64": vectorcraft_format::base64_encode(&ai), "pages": "1"})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "name": "big.ai", "dataBase64": vectorcraft_format::base64_encode(&ai), "pages": "1"})).unwrap();
     assert_eq!(r["restored"], false, "{r}");
     assert_eq!(size(&s), (20_000.0, 10_000.0));
 }
@@ -279,11 +279,11 @@ fn save_as_template_names_its_file_after_the_template_format() {
     let scratch = vectorcraft_testkit::TempDir::new("pdfedit");
     let mut s = rich();
     for (name, format, saved) in [
-        ("card.png", None, "card.vctemplate"),
-        ("card.vectorcraft", None, "card.vctemplate"),
-        ("card.ait", Some("template"), "card.vctemplate"),
+        ("card.png", None, "card.katemp"),
+        ("card.ka", None, "card.katemp"),
+        ("card.ait", Some("template"), "card.katemp"),
         ("card.pdf", Some("ait"), "card.ait"),
-        ("card v1.2", None, "card v1.2.vctemplate"),
+        ("card v1.2", None, "card v1.2.katemp"),
     ] {
         let (typed, want) = (tmp(&scratch, &format!("named/{name}")), tmp(&scratch, &format!("named/{saved}")));
         let _ = std::fs::create_dir_all(std::path::Path::new(&typed).parent().unwrap());
@@ -369,7 +369,7 @@ fn standards_and_screens_leave_the_editing_data_out() {
 fn save_dialogs_offer_every_format_save_writes() {
     let labels = |name: &str| save_filters(name).into_iter().map(|(l, _)| l).collect::<Vec<_>>();
     assert_eq!(labels("a.ai")[0], "PDF-compatible .ai");
-    assert_eq!(labels("a.vectorcraft").len(), SAVE_FORMATS.len());
+    assert_eq!(labels("a.ka").len(), SAVE_FORMATS.len());
     assert_eq!(labels("a.svg")[0], "SVG");
     assert!(labels("a.png").is_empty() && labels("noext").is_empty(), "exports pick their own name");
     assert_eq!(save_format(Some("ai"), None).unwrap().id, "ai");
@@ -724,7 +724,7 @@ fn transparency_clipping_and_opacity_masks_come_back_from_the_editing_copy() {
     }
     // Version 7 has no transparency; it keeps the compound path and the clipping group.
     let r = s.execute("document.export", &json!({"format": "ai", "aiVersion": 7})).unwrap();
-    let legacy = load::load_with("art.ai", &b64(&r), &LoadOptions::default()).unwrap();
+    let legacy = load::load_with("art.ai", &b64(&r), &LoadOptions { postscript_ai: true, ..Default::default() }).unwrap();
     let kinds = see_through_outline(&legacy.doc);
     assert!(kinds.iter().any(|l| l.contains(" compound ")) && kinds.iter().any(|l| l.contains("group clip=true")), "{kinds:#?}");
 }
@@ -1084,7 +1084,7 @@ fn gradients_and_patterns_come_back_from_the_editing_copy() {
         assert_eq!(paint_outline(&editing_copy(&std::fs::read(f).unwrap())), want, "{f}");
     }
     let r = s.execute("document.export", &json!({"format": "ai", "aiVersion": 7})).unwrap();
-    let legacy = load::load_with("art.ai", &b64(&r), &LoadOptions::default()).unwrap();
+    let legacy = load::load_with("art.ai", &b64(&r), &LoadOptions { postscript_ai: true, ..Default::default() }).unwrap();
     // Each gradient the art paints with, by its kind and its stops' places, and its stops' colors
     // within 5% (version 7 writes a gradient stroke as its filled outline, so the objects differ),
     // except a spot color's tint, which version 7 writes through its CMYK equivalent: 70% of that

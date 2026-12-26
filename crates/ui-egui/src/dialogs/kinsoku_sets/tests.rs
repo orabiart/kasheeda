@@ -297,7 +297,7 @@ fn ok_sets_the_document_the_dialog_opened_on() {
 fn old_ok_keeps_restored_kinsoku_rules_and_the_current_tab() {
     let mut app = app();
     app.run("type.kinsokuSets.set", json!({"sets": [{"name": "Custom", "cannotStart": "ゝ"}]})).unwrap();
-    let file = std::env::temp_dir().join(format!("vectorcraft-kinsoku-revert-{}.vectorcraft", std::process::id()));
+    let file = std::env::temp_dir().join(format!("vectorcraft-kinsoku-revert-{}.kashida", std::process::id()));
     app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|err| err.to_string())));
     app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|err| err.to_string())));
     app.run("file.saveAs", json!({"path": file.to_string_lossy()})).unwrap();

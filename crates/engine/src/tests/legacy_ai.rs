@@ -48,7 +48,7 @@ fn each_artboard_is_a_file_that_opens_with_its_layers() {
     for (f, objects) in [(files[0], 1), (files[1], 1), (files[2], 1)] {
         let bytes = std::fs::read(f).unwrap();
         assert!(bytes.starts_with(b"%!PS-Adobe-3.0\n"), "{f}");
-        s.execute("document.open", &json!({"path": f})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "path": f})).unwrap();
         let d = &s.doc().unwrap().doc;
         assert_eq!(d.artboards.len(), 1, "{f}");
         assert_eq!(layer_names(d), ["Layer 1", "Top"], "{f}");
@@ -56,7 +56,7 @@ fn each_artboard_is_a_file_that_opens_with_its_layers() {
         assert_eq!(count, objects, "{f}");
     }
     // Artboard A's file: the group of two rectangles in Layer 1, nothing on Top.
-    s.execute("document.open", &json!({"path": files[0]})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": files[0]})).unwrap();
     let d = &s.doc().unwrap().doc;
     let group = &d.layers[0].children().unwrap()[0];
     assert!(matches!(&group.kind, vectorcraft_doc::NodeKind::Group { children, clip: false } if children.len() == 2), "{:?}", group.kind);
@@ -136,7 +136,7 @@ fn transparency_and_appearances_are_written_as_plain_art_and_type_as_text() {
     let text = String::from_utf8(bytes.clone()).unwrap();
     // No transparency operators: version 7 has none.
     assert!(!text.contains(" Xy\n"), "{text}");
-    s.execute("document.open", &json!({"name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
     let d = &s.doc().unwrap().doc;
     assert!(d.layers.iter().all(|l| l.children().is_some_and(|c| !c.is_empty())));
     let mut opaque = true;
@@ -162,7 +162,7 @@ fn type_can_be_written_as_outlines() {
     s.execute("file.new", &json!({"width": 200, "height": 100})).unwrap();
     s.execute("text.create", &json!({"x": 20, "y": 50, "text": "Café", "size": 24})).unwrap();
     let r = s.execute("file.saveCopy", &json!({"format": "ai", "aiVersion": "7", "outlineText": true})).unwrap();
-    s.execute("document.open", &json!({"name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
     let d = &s.doc().unwrap().doc;
     assert!(texts(d).is_empty());
     let mut paths = 0;
@@ -182,7 +182,7 @@ fn hidden_objects_go_to_a_hidden_layer_or_are_left_out_or_shown() {
     s.execute("object.hide", &json!({})).unwrap();
     let saved = |s: &mut Session, hidden: Value| {
         let r = s.execute("file.saveCopy", &json!({"format": "ai", "aiVersion": "7", "hiddenObjects": hidden})).unwrap();
-        s.execute("document.open", &json!({"name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
         let d = s.doc().unwrap().doc.clone();
         s.execute("file.close", &json!({})).unwrap();
         (d, warnings(&r))
@@ -211,7 +211,7 @@ fn art_under_transparent_art_stays_in_its_own_layer() {
     s.execute("shape.rectangle", &json!({"x": 20, "y": 20, "width": 40, "height": 40})).unwrap();
     s.execute("transparency.set", &json!({"opacity": 50, "blend": "multiply"})).unwrap();
     let r = s.execute("file.saveCopy", &json!({"format": "ai", "aiVersion": "7"})).unwrap();
-    s.execute("document.open", &json!({"name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
     let d = &s.doc().unwrap().doc;
     assert_eq!(layer_names(d), ["Layer 1", "Shade"]);
     assert!(d.layers.iter().all(|l| l.children().is_some_and(|c| c.len() == 1)), "{:?}", d.layers);
@@ -235,14 +235,14 @@ const RADIAL_AND_LINEAR: &str = r##"<svg xmlns="http://www.w3.org/2000/svg" widt
 fn a_radial_gradient_is_written_with_its_highlight() {
     let mut s = Session::new();
     let svg = vectorcraft_format::base64_encode(RADIAL_AND_LINEAR.as_bytes());
-    s.execute("document.open", &json!({"name": "t_radial.svg", "dataBase64": svg})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "t_radial.svg", "dataBase64": svg})).unwrap();
     let r = s.execute("file.saveCopy", &json!({"format": "ai", "aiVersion": "7"})).unwrap();
     let text = String::from_utf8(vectorcraft_format::base64_decode(r["dataBase64"].as_str().unwrap()).unwrap()).unwrap();
     assert!(text.contains("\n%AI5_BeginGradient: (Gradient)\n(Gradient) 1 2 Bd\n[\n"), "{text}");
     assert!(text.contains("\nBb\n0 0 0 0 Bh\n1 (Gradient) 100 100 0 80 1 0 0 1 0 0 Bg\nf\n0 BB\n"), "{text}");
     assert!(text.contains("\nBb\n1 (Gradient 2) 220 180 0 160 1 0 0 1 0 0 Bg\nf\n0 BB\n"), "{text}");
     assert_eq!(text.matches(" Bh\n").count(), 1, "{text}");
-    s.execute("document.open", &json!({"name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
     let d = &s.doc().unwrap().doc;
     let mut found = vec![];
     d.walk(|n| {
@@ -277,7 +277,7 @@ fn a_radial_gradient_is_written_with_its_highlight() {
 fn a_radial_gradient_lists_its_stops_from_the_first() {
     let mut s = Session::new();
     let svg = vectorcraft_format::base64_encode(RADIAL_AND_LINEAR.as_bytes());
-    s.execute("document.open", &json!({"name": "t_radial.svg", "dataBase64": svg})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "t_radial.svg", "dataBase64": svg})).unwrap();
     let r = s.execute("file.saveCopy", &json!({"format": "ai", "aiVersion": "7"})).unwrap();
     let text = String::from_utf8(vectorcraft_format::base64_decode(r["dataBase64"].as_str().unwrap()).unwrap()).unwrap();
     // Each `%_Bs` line of a definition as its RGB color (0-255) and ramp point.
@@ -376,7 +376,7 @@ fn a_transparent_image_is_flattened_with_the_art_under_it_which_stays() {
     let r = s.execute("file.saveCopy", &json!({"format": "ai", "aiVersion": "7"})).unwrap();
     assert!(warnings(&r).iter().any(|w| w.contains("flattened with the art under them")), "{r}");
     assert!(!warnings(&r).iter().any(|w| w.contains("transparent image pixels are written over white")), "{r}");
-    s.execute("document.open", &json!({"name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
     let d = &s.doc().unwrap().doc;
     // The square is still there, under an opaque image clipped to the transparent one's place;
     // the opaque image stays as it was.
@@ -392,7 +392,7 @@ fn a_transparent_image_is_flattened_with_the_art_under_it_which_stays() {
     assert_eq!(colour_at(d, 80.0, 30.0), [255, 255, 255], "nothing beyond the image");
     // Run as a PostScript program (the file's prolog draws it), it prints the same: two images
     // and the square, on a page that is the art's box (10 pt in from the artboard's top left).
-    s.execute("document.open", &json!({"name": "t.ai", "dataBase64": r["dataBase64"], "editingData": false})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "t.ai", "dataBase64": r["dataBase64"], "editingData": false})).unwrap();
     let page = &s.doc().unwrap().doc;
     assert_eq!(images(page).0, 2);
     let printed = [colour_at(page, 30.0, 20.0), colour_at(page, 50.0, 20.0)];
@@ -419,7 +419,7 @@ fn a_long_transparent_image_is_flattened_whole() {
     assert!(before.iter().all(|c| c[0] < 200), "the image darkens the red: {before:?}");
     let r = s.execute("file.saveCopy", &json!({"format": "ai", "aiVersion": "7"})).unwrap();
     assert!(warnings(&r).iter().any(|w| w.contains("flattened with the art under them")), "{r}");
-    s.execute("document.open", &json!({"name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
     let d = &s.doc().unwrap().doc;
     let after = [colour_at(d, 15.0, 100.0), colour_at(d, 15.0, 4400.0)];
     for (a, b) in before.iter().zip(&after) {
@@ -485,7 +485,7 @@ fn a_flattened_images_clip_follows_its_edge_smoothly() {
     let p = json!({"name": "disk.png", "dataBase64": vectorcraft_format::base64_encode(&disk(64, 25.0)), "at": [100, 50]});
     s.execute("file.place", &p).unwrap();
     let r = s.execute("file.saveCopy", &json!({"format": "ai", "aiVersion": "7"})).unwrap();
-    s.execute("document.open", &json!({"name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
     let d = &s.doc().unwrap().doc;
     let mut clips = vec![];
     d.walk(|n| {
@@ -579,7 +579,7 @@ fn transparent_images_can_be_left_out_and_opacity_makes_one_transparent() {
     s.execute("transparency.set", &json!({"opacity": 50})).unwrap(); // the blue image
     let r = s.execute("file.saveCopy", &json!({"format": "ai", "aiVersion": "7", "transparentImages": "omit"})).unwrap();
     assert!(warnings(&r).iter().any(|w| w.contains("left out")), "{r}");
-    s.execute("document.open", &json!({"name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
     let d = &s.doc().unwrap().doc;
     assert_eq!(images(d), (0, 0));
     assert_eq!(colour_at(d, 40.0, 30.0), [255, 0, 0]);
@@ -666,7 +666,7 @@ fn a_colorized_black_and_white_image_is_written_as_an_image_mask() {
         let r = s.execute("file.saveCopy", &json!({"format": "ai", "aiVersion": "7", "transparentImages": mode})).unwrap();
         assert!(!warnings(&r).iter().any(|w| w.contains("transparent images") || w.contains("flattened")), "{mode}: {r}");
         let mut t = Session::new();
-        t.execute("document.open", &json!({"name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
+        t.execute("document.open", &json!({"postScriptAI": true, "name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
         let d = &t.doc().unwrap().doc;
         let after = colorized(d);
         assert_eq!(after.len(), 1, "{mode}: {after:?}");
@@ -739,7 +739,7 @@ fn a_colorized_image_of_black_and_clear_pixels_is_written_as_an_image_mask() {
         let r = s.execute("file.saveCopy", &json!({"format": "ai", "aiVersion": "7", "transparentImages": mode})).unwrap();
         assert!(!warnings(&r).iter().any(|w| w.contains("transparent images") || w.contains("flattened")), "{mode}: {r}");
         let mut t = Session::new();
-        t.execute("document.open", &json!({"name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
+        t.execute("document.open", &json!({"postScriptAI": true, "name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
         let after = colorized(&t.doc().unwrap().doc);
         assert_eq!(after.len(), 1, "{mode}: {after:?}");
         assert_eq!(after[0].0, before[0].0, "{mode}");
@@ -776,7 +776,7 @@ const SEE_THROUGH_IMAGE: &str = r##"<svg xmlns="http://www.w3.org/2000/svg" xmln
 fn a_clipped_or_flattened_image_is_written_as_the_specification_shows_it() {
     for (svg, layer, paths) in [(CLIPPED_IMAGE, "clipped-image", 2), (SEE_THROUGH_IMAGE, "alpha-image", 1)] {
         let mut s = Session::new();
-        s.execute("document.open", &json!({"name": "t.svg", "dataBase64": vectorcraft_format::base64_encode(svg.as_bytes())})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "name": "t.svg", "dataBase64": vectorcraft_format::base64_encode(svg.as_bytes())})).unwrap();
         let r = s.execute("file.saveCopy", &json!({"format": "ai", "aiVersion": "7"})).unwrap();
         let bytes = vectorcraft_format::base64_decode(r["dataBase64"].as_str().unwrap()).unwrap();
         let text = String::from_utf8(bytes).unwrap();
@@ -794,7 +794,7 @@ fn a_clipped_or_flattened_image_is_written_as_the_specification_shows_it() {
         let square = "%AI5_BeginLayer\n1 1 1 1 0 0 1 255 79 79 Lb\n(above) Ln\n0 A\n0.9686 0.5804 0.1137 Xa\n0 O\n0 XR\n\
                       220 180 m\n380 180 L\n380 20 L\n220 20 L\n220 180 L\nf\nLB\n%AI5_EndLayer--\n%%PageTrailer\n";
         assert!(text.contains(square), "{text}");
-        s.execute("document.open", &json!({"name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
         let d = &s.doc().unwrap().doc;
         assert_eq!(layer_names(d), [layer, "above"]);
         assert_eq!(images(d), (1, 1), "{layer}");
@@ -911,7 +911,7 @@ fn pattern_over_blue(tile: &[u8], opacity: f32) -> Session {
         r##"<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="200" viewBox="0 0 200 200"><defs><pattern id="p" patternUnits="userSpaceOnUse" width="32" height="32"><image width="32" height="32" xlink:href="{href}"/></pattern></defs><g><rect x="40" y="40" width="128" height="128" fill="#0000ff"/><rect x="40" y="40" width="128" height="128" fill="url(#p)" opacity="{opacity}"/></g></svg>"##
     );
     let mut s = Session::new();
-    s.execute("document.open", &json!({"name": "p.svg", "dataBase64": vectorcraft_format::base64_encode(svg.as_bytes())})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "p.svg", "dataBase64": vectorcraft_format::base64_encode(svg.as_bytes())})).unwrap();
     s
 }
 
@@ -1002,7 +1002,7 @@ fn colorized_grayscale_image_pattern_keeps_its_colors_in_legacy_ai() {
     assert_eq!(before[1], [0, 0, 255], "{before:?}");
     let r = s.execute("file.saveCopy", &json!({"format": "ai", "aiVersion": "7", "transparentImages": "flatten"})).unwrap();
     let saved_warnings = warnings(&r);
-    s.execute("document.open", &json!({"name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
     let after: Vec<[u8; 3]> = points.iter().map(|&(x, y)| colour_at(&s.doc().unwrap().doc, x, y)).collect();
     for (a, b) in before.iter().zip(&after) {
         assert!(a.iter().zip(b).all(|(a, b)| a.abs_diff(*b) <= 3), "before {before:?} after {after:?}");
@@ -1024,7 +1024,7 @@ fn a_transparent_image_pattern_is_flattened_with_the_art_under_it() {
         let p = json!({"format": "ai", "aiVersion": "7", "transparentImages": "flatten", "hiddenObjects": "layer"});
         let r = s.execute("file.saveCopy", &p).unwrap();
         assert!(warnings(&r).iter().any(|w| w.contains("flattened with the art under them")), "{what}: {:?}", warnings(&r));
-        let r = s.execute("document.open", &json!({"name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
+        let r = s.execute("document.open", &json!({"postScriptAI": true, "name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
         assert!(!r.to_string().contains("left out"), "{what}: {:?}", warnings(&r));
         let d = &s.doc().unwrap().doc;
         let after: Vec<[u8; 3]> = points.iter().map(|&(x, y)| colour_at(d, x, y)).collect();
@@ -1046,7 +1046,7 @@ fn an_opaque_image_pattern_is_written_as_its_tiles() {
     let w = warnings(&r);
     assert!(w.iter().any(|w| w.contains("pattern fills are written as their tiles")), "{w:?}");
     assert!(!w.iter().any(|w| w.contains("flattened with the art under them")), "{w:?}");
-    s.execute("document.open", &json!({"name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
     let after: Vec<[u8; 3]> = points.iter().map(|&(x, y)| colour_at(&s.doc().unwrap().doc, x, y)).collect();
     for (a, b) in before.iter().zip(&after) {
         assert!(a.iter().zip(b).all(|(a, b)| a.abs_diff(*b) <= 3), "before {before:?} after {after:?}");
@@ -1062,7 +1062,7 @@ fn two_pattern_fills() -> Session {
         r##"<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="200" viewBox="0 0 200 200"><defs><pattern id="p" patternUnits="userSpaceOnUse" width="32" height="32"><image width="32" height="32" xlink:href="data:image/png;base64,{see_through}"/></pattern><pattern id="q" patternUnits="userSpaceOnUse" width="32" height="32"><image width="32" height="32" xlink:href="data:image/png;base64,{opaque}"/></pattern></defs><rect x="40" y="40" width="128" height="128" fill="url(#q)"/><rect x="40" y="40" width="128" height="128" fill="url(#p)"/></svg>"##
     );
     let mut s = Session::new();
-    s.execute("document.open", &json!({"name": "p.svg", "dataBase64": vectorcraft_format::base64_encode(svg.as_bytes())})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "p.svg", "dataBase64": vectorcraft_format::base64_encode(svg.as_bytes())})).unwrap();
     // Move the opaque pattern fill under the see-through one, on the second rectangle.
     let d = std::sync::Arc::make_mut(&mut s.doc_mut().unwrap().doc);
     let ids: Vec<NodeId> = d.layers[0].children().unwrap().iter().map(|n| n.id).collect();
@@ -1089,7 +1089,7 @@ fn only_the_transparent_image_pattern_fill_of_a_shape_is_flattened() {
     let w = warnings(&r);
     assert!(w.iter().any(|w| w.contains("flattened with the art under them")), "{w:?}");
     assert!(w.iter().any(|w| w.contains("pattern fills are written as their tiles")), "{w:?}");
-    s.execute("document.open", &json!({"name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
     let after: Vec<[u8; 3]> = points.iter().map(|&(x, y)| colour_at(&s.doc().unwrap().doc, x, y)).collect();
     for (a, b) in before.iter().zip(&after) {
         assert!(a.iter().zip(b).all(|(a, b)| a.abs_diff(*b) <= 3), "before {before:?} after {after:?}");
@@ -1106,7 +1106,7 @@ fn omit_keeps_a_transparent_image_pattern() {
     let w = warnings(&r);
     assert!(w.iter().any(|w| w.contains("pattern fills are written as their tiles")), "{w:?}");
     assert!(!w.iter().any(|w| w.contains("are left out")), "{w:?}");
-    s.execute("document.open", &json!({"name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
     assert!(images(&s.doc().unwrap().doc).0 > 0);
 }
 
@@ -1221,7 +1221,7 @@ fn eps_level3_writes_see_through_pattern_tile_images() {
     let mut s = pattern_over_blue(&checker([0, 200, 0, 255], [255, 255, 255, 0]), 1.0);
     let before = [colour_at(&s.doc().unwrap().doc, 72.0, 72.0), colour_at(&s.doc().unwrap().doc, 88.0, 72.0)];
     let r = s.execute("document.exportEps", &json!({"previewFormat": "none", "useArtboards": true, "level": 3})).unwrap();
-    s.execute("document.open", &json!({"name": "p.eps", "dataBase64": r["dataBase64"], "editingData": false})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "p.eps", "dataBase64": r["dataBase64"], "editingData": false})).unwrap();
     let page = &s.doc().unwrap().doc;
     let after = [colour_at(page, 72.0, 72.0), colour_at(page, 88.0, 72.0)];
     for (a, b) in before.iter().zip(after) {
@@ -1234,7 +1234,7 @@ fn eps_writes_colorized_pattern_tile_images_in_their_colors() {
     let mut s = colorized_pattern_over_blue();
     let before = [colour_at(&s.doc().unwrap().doc, 72.0, 72.0), colour_at(&s.doc().unwrap().doc, 88.0, 72.0)];
     let r = s.execute("document.exportEps", &json!({"previewFormat": "none", "useArtboards": true, "level": 3})).unwrap();
-    s.execute("document.open", &json!({"name": "p.eps", "dataBase64": r["dataBase64"], "editingData": false})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "p.eps", "dataBase64": r["dataBase64"], "editingData": false})).unwrap();
     let after = [colour_at(&s.doc().unwrap().doc, 72.0, 72.0), colour_at(&s.doc().unwrap().doc, 88.0, 72.0)];
     for (a, b) in before.iter().zip(after) {
         assert!(a.iter().zip(b).all(|(a, b)| a.abs_diff(b) <= 4), "before {before:?} after {after:?}");
@@ -1271,7 +1271,7 @@ fn eps_flattens_colorized_image_in_a_see_through_pattern_tile_group_and_warns() 
     let before = [colour_at(&s.doc().unwrap().doc, 72.0, 72.0), colour_at(&s.doc().unwrap().doc, 88.0, 72.0)];
     let r = s.execute("document.exportEps", &json!({"previewFormat": "none", "useArtboards": true, "level": 3})).unwrap();
     assert!(warnings(&r).iter().any(|w| w.contains("transparency is flattened")), "{:?}", warnings(&r));
-    s.execute("document.open", &json!({"name": "p.eps", "dataBase64": r["dataBase64"], "editingData": false})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "p.eps", "dataBase64": r["dataBase64"], "editingData": false})).unwrap();
     let after = [colour_at(&s.doc().unwrap().doc, 72.0, 72.0), colour_at(&s.doc().unwrap().doc, 88.0, 72.0)];
     for (a, b) in before.iter().zip(after) {
         assert!(a.iter().zip(b).all(|(a, b)| a.abs_diff(b) <= 4), "before {before:?} after {after:?}");
@@ -1297,7 +1297,7 @@ fn eps_pattern_does_not_flatten_a_separate_see_through_image() {
         let r =
             s.execute("document.exportEps", &json!({"previewFormat": "none", "useArtboards": true, "level": 3, "flattenerPreset": "high"})).unwrap();
         let image_warning = warnings(&r).iter().any(|w| w.contains("partly transparent"));
-        s.execute("document.open", &json!({"name": "p.eps", "dataBase64": r["dataBase64"], "editingData": false})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "name": "p.eps", "dataBase64": r["dataBase64"], "editingData": false})).unwrap();
         output.push((colour_at(&s.doc().unwrap().doc, 20.0, 20.0), image_warning));
     }
     assert_eq!(output[0], output[1], "EPS layer image changed when a see-through pattern tile was present: {output:?}");

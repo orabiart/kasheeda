@@ -263,7 +263,7 @@ fn properties_edits_both_extensions_preserves_main_text_and_roundtrips_editable_
     // The native save and open keep the recipe editable.
     let saved = d.run("document.save", json!({"format": "vectorcraft", "preview": false}));
     let data = saved["dataBase64"].as_str().expect("an untitled native save returns bytes");
-    d.run("document.open", json!({"name": "dimension.vectorcraft", "dataBase64": data}));
+    d.run("document.open", json!({"name": "dimension.kashida", "dataBase64": data}));
     assert_eq!(recipe(&d.app.borrow(), id), edited);
     select_properties(&mut d, id);
     d.type_number("Extension Line Weight", "0.6");

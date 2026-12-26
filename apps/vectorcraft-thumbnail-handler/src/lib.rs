@@ -1,4 +1,4 @@
-//! Windows: the thumbnail handler that Explorer and the file dialogs run for `.vectorcraft`,
+//! Windows: the thumbnail handler that Explorer and the file dialogs run for `.kashida`,
 //! `.drawcraft` and `.vctemplate` files. It is a COM server DLL whose class implements
 //! `IThumbnailProvider` and `IInitializeWithStream`
 //! (<https://learn.microsoft.com/windows/win32/shell/thumbnail-providers>,
@@ -6,12 +6,12 @@
 //!
 //! Explorer gives the handler the file's bytes as a stream. The handler writes them to a new file
 //! in `%USERPROFILE%\AppData\LocalLow\Kasheeda\Thumbnails` (falling back to the temp folder),
-//! runs `vectorcraft-cli thumbnail --size N IN OUT` from the DLL's folder on
+//! runs `kasheeda-cli thumbnail --size N IN OUT` from the DLL's folder on
 //! it, and returns the PNG that command writes (the first artboard, else the art, drawn by
 //! `vectorcraft_render::encode::first_artboard`) as a 32-bit DIB section with alpha. A file larger
-//! than 256 MiB, a document that can't be opened or shows nothing, and a `vectorcraft-cli` run
+//! than 256 MiB, a document that can't be opened or shows nothing, and a `kasheeda-cli` run
 //! longer than [`DEADLINE`] give Explorer an error, and Explorer shows the file's icon. Rendering
-//! runs in the `vectorcraft-cli` process, so a file that makes it fail or hang ends that process.
+//! runs in the `kasheeda-cli` process, so a file that makes it fail or hang ends that process.
 //! The handler is not given the file's path (`IInitializeWithStream` is the only initialization
 //! an isolated handler gets), so a linked image found only relative to the document's folder
 //! shows the preview saved with it.
@@ -41,24 +41,24 @@ pub const CLSID_VALUE: u128 = 0x1971_f5da_d761_4655_ab25_6b38_25bd_1748;
 /// `IThumbnailProvider` (<https://learn.microsoft.com/windows/win32/shell/thumbnail-providers>).
 pub const THUMBNAIL_SHELL_EX: &str = "{e357fccd-a995-4576-b01f-234630154e96}";
 /// The extensions the handler is registered for: documents, documents under their former
-/// extension, and templates (the globs of `packaging/linux/ai.storyteller.vectorcraft.mime.xml`).
-pub const EXTENSIONS: &[&str] = &[".vectorcraft", ".drawcraft", ".vctemplate"];
+/// extension, and templates (the globs of `packaging/linux/ai.storyteller.kasheeda.mime.xml`).
+pub const EXTENSIONS: &[&str] = &[".ka", ".katemp", ".kashida", ".kashtemplate", ".vectorcraft", ".drawcraft", ".vctemplate"];
 /// The description in the class key.
 pub const DESCRIPTION: &str = "Kasheeda document thumbnail handler";
-/// The largest file the handler reads, in bytes, the limit `vectorcraft-cli thumbnail` applies.
+/// The largest file the handler reads, in bytes, the limit `kasheeda-cli thumbnail` applies.
 pub const MAX_FILE: u64 = 256 << 20;
-/// The largest `--size` `vectorcraft-cli thumbnail` takes. Explorer asks for sizes up to 1024.
+/// The largest `--size` `kasheeda-cli thumbnail` takes. Explorer asks for sizes up to 1024.
 pub const MAX_SIDE: u32 = 1024;
 /// The largest PNG the handler reads back, in bytes: an uncompressed 1024 by 1024 RGBA picture
 /// with room for the chunks around it.
 pub const MAX_PNG: u64 = 8 << 20;
-/// How long the handler waits for `vectorcraft-cli` before it ends the process: the command's
+/// How long the handler waits for `kasheeda-cli` before it ends the process: the command's
 /// own 20-second limit and 5 seconds to start.
 pub const DEADLINE: Duration = Duration::from_secs(25);
-/// How often the handler checks whether `vectorcraft-cli` has exited.
+/// How often the handler checks whether `kasheeda-cli` has exited.
 const POLL: Duration = Duration::from_millis(10);
 /// The program the handler runs, in the DLL's folder.
-pub const CLI: &str = "vectorcraft-cli.exe";
+pub const CLI: &str = "kasheeda-cli.exe";
 
 /// A picture in the layout Explorer takes: rows from top to bottom, 4 bytes per pixel in blue,
 /// green, red and alpha order, with the colors premultiplied by alpha.
@@ -149,7 +149,7 @@ pub fn request_size(cx: u32) -> Option<u32> {
     (cx > 0).then(|| cx.min(MAX_SIDE))
 }
 
-/// The arguments of `vectorcraft-cli` that write the thumbnail of `input` to `output`, `size`
+/// The arguments of `kasheeda-cli` that write the thumbnail of `input` to `output`, `size`
 /// pixels on its longer side.
 pub fn arguments(size: u32, input: &Path, output: &Path) -> Vec<OsString> {
     vec!["thumbnail".into(), "--size".into(), size.to_string().into(), input.into(), output.into()]
@@ -164,7 +164,7 @@ impl Drop for TempFile {
     }
 }
 
-/// Writes `bytes` to a new file `vectorcraft-thumbnail-<pid>-<n>.vectorcraft` in `dir`, with the
+/// Writes `bytes` to a new file `vectorcraft-thumbnail-<pid>-<n>.kashida` in `dir`, with the
 /// first `n` whose name no file has.
 fn write_input(dir: &Path, bytes: &[u8]) -> io::Result<TempFile> {
     use std::io::Write;
@@ -225,7 +225,7 @@ fn no_console_window(command: &mut Command) {
 #[cfg(not(windows))]
 fn no_console_window(_: &mut Command) {}
 
-/// The 8-bit RGBA PNG `png` (what `vectorcraft-cli thumbnail` writes, with straight alpha) as a
+/// The 8-bit RGBA PNG `png` (what `kasheeda-cli thumbnail` writes, with straight alpha) as a
 /// [`Picture`]. An error
 /// when it can't be decoded, has another pixel format, or is empty or larger than `max_side`
 /// pixels on a side.

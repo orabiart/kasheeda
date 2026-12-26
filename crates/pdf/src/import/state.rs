@@ -147,6 +147,8 @@ pub(super) struct Builder<'p> {
     /// Mask keys of CMYK images whose mask turned out to hide nothing.
     pub(super) opaque: HashSet<u128>,
     pub(super) warnings: Vec<String>,
+    /// The notes that say the file has something the document doesn't ([`crate::ImportReport::left_out`]).
+    pub(super) left_out: Vec<String>,
     /// Fonts by cache key → base font name and whether the file carries its glyphs (from
     /// [`scan_page`]).
     pub(super) fonts: FontNames,

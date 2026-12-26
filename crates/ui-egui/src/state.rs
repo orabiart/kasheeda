@@ -524,6 +524,8 @@ pub struct UiState {
     /// back when it shows again ([`crate::toolbar::strips_follow`]).
     #[serde(default)]
     pub strips_hidden_with: std::collections::BTreeMap<String, Vec<String>>,
+    /// KASHEEDA: the comp's floating cards (phase 2).
+    pub floating_cards: FloatingCards,
     /// The saved workspaces, the current one and the changes made in each since it was saved.
     pub workspaces: crate::workspaces::Workspaces,
     /// The panel fields of files from before the shared dock: read once to build
@@ -1392,6 +1394,67 @@ pub struct FloatingPanels {
     pub docked: Option<u32>,
 }
 
+/// KASHEEDA: one of the comp's floating cards (phase 2).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum Card {
+    Properties,
+    Layers,
+    History,
+}
+
+/// KASHEEDA: where a floating card stands: closed, folded to its title, and the corner the user
+/// dragged it to (none until then, so a fresh card keeps its home corner as the canvas resizes).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CardState {
+    pub closed: bool,
+    pub collapsed: bool,
+    /// KASHEEDA: the Properties card pinned where the user put it: it stays there, selection or
+    /// none, instead of standing beside whatever is selected.
+    pub pinned: bool,
+    pub pos: Option<[f32; 2]>,
+    /// Where it last drew, (left, top, right, bottom) in screen points: run only.
+    #[serde(skip)]
+    pub rect: Option<[f32; 4]>,
+}
+
+/// KASHEEDA: the comp's floating cards (phase 2) — Properties beside the selection, Layers and
+/// History at the canvas's bottom end — and the one Escape closes.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct FloatingCards {
+    pub properties: CardState,
+    pub layers: CardState,
+    pub history: CardState,
+    #[serde(skip)]
+    pub active: Option<Card>,
+    /// KASHEEDA: the selection box the Properties card was placed for, the corner it chose off that
+    /// box, and the height it was placed at: run only, so the card keeps its side while the view
+    /// moves instead of choosing again every frame.
+    #[serde(skip)]
+    pub placed: Option<([f32; 4], [f32; 2], f32)>,
+}
+
+impl FloatingCards {
+    /// Card `card`'s state.
+    pub fn state(&self, card: Card) -> &CardState {
+        match card {
+            Card::Properties => &self.properties,
+            Card::Layers => &self.layers,
+            Card::History => &self.history,
+        }
+    }
+
+    /// Card `card`'s state, to change.
+    pub fn state_mut(&mut self, card: Card) -> &mut CardState {
+        match card {
+            Card::Properties => &mut self.properties,
+            Card::Layers => &mut self.layers,
+            Card::History => &mut self.history,
+        }
+    }
+}
+
 /// Drop a floating position of the Control bar that isn't a number (a hand-edited preferences
 /// file or workspace).
 pub fn sanitize_toolbar_pos(toolbar_pos: &mut Option<[f32; 2]>) {
@@ -1465,10 +1528,13 @@ impl Default for UiState {
         Self {
             legacy_language: None,
             legacy_window: None,
-            brightness: Brightness::MediumDark,
+            // KASHEEDA: a first start opens the light interface Mohammed chose. It used to open the
+            // suite's medium dark one, and a machine with no saved settings came up dark.
+            brightness: Brightness::Light,
             dock_workspace: std::sync::Arc::new(crate::panel_docking::default_workspace(&[])),
             tools_last_used: Default::default(),
             strips_hidden_with: Default::default(),
+            floating_cards: FloatingCards::default(),
             workspaces: Default::default(),
             legacy: LegacyDock::default(),
             open_panel: None,

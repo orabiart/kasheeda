@@ -58,13 +58,13 @@ fn check_sample(s: &Session) {
 #[test]
 fn an_illustrator_eps_opens_with_its_layers() {
     let mut s = Session::new();
-    let r = open(&mut s, "art.eps", &ai::eps(&ai::sample_data(), ai::page_ps()), json!({})).unwrap();
+    let r = open(&mut s, "art.eps", &ai::eps(&ai::sample_data(), ai::page_ps()), json!({"postScriptAI": true})).unwrap();
     assert_eq!((&r["format"], &r["warnings"]), (&json!("eps"), &json!([])), "{r}");
     check_sample(&s);
     // Saved as EPS and opened again, it comes back the same.
     let eps = s.execute("document.exportEps", &json!({})).unwrap();
     let bytes = vectorcraft_format::base64_decode(eps["dataBase64"].as_str().unwrap()).unwrap();
-    let r = open(&mut s, "again.eps", &bytes, json!({})).unwrap();
+    let r = open(&mut s, "again.eps", &bytes, json!({"postScriptAI": true})).unwrap();
     assert_eq!(r["restored"], json!(true), "{r}");
     check_sample(&s);
 }
@@ -73,12 +73,12 @@ fn an_illustrator_eps_opens_with_its_layers() {
 fn an_illustrator_ai_file_opens_from_its_editing_data() {
     let mut s = Session::new();
     let file = ai::ai(&compressed(&ai::sample_data()), ai::page_pdf());
-    let r = open(&mut s, "art.ai", &file, json!({})).unwrap();
+    let r = open(&mut s, "art.ai", &file, json!({"postScriptAI": true})).unwrap();
     assert_eq!(r["format"], json!("ai"), "{r}");
     assert!(r["warnings"].as_array().unwrap().iter().all(|w| !w.as_str().unwrap().contains("weren't read")), "{r}");
     check_sample(&s);
     // Pages picked: the PDF's.
-    open(&mut s, "art.ai", &file, json!({"pages": "1"})).unwrap();
+    open(&mut s, "art.ai", &file, json!({"pages": "1", "postScriptAI": true})).unwrap();
     assert_ne!(names(&s.doc().unwrap().doc.layers), ["Art", "Hidden"]);
 }
 
@@ -104,7 +104,7 @@ fn ai_private_data_cut_anywhere_opens_with_its_layers() {
     let private = compressed(&ai::sample_data());
     for size in [7, 1000] {
         let mut s = Session::new();
-        let r = open(&mut s, "art.ai", &deflated_streams(&private, size, ""), json!({})).unwrap();
+        let r = open(&mut s, "art.ai", &deflated_streams(&private, size, ""), json!({"postScriptAI": true})).unwrap();
         assert!(r["warnings"].as_array().unwrap().iter().all(|w| !w.as_str().unwrap().contains("weren't read")), "{r}");
         check_sample(&s);
     }
@@ -130,7 +130,7 @@ fn ai_private_data_past_256_mib_opens_with_its_layers() {
         let file = deflated_streams(&program, 64 << 20, content);
         assert!(file.len() < 4 << 20, "the filler deflates");
         let mut s = Session::new();
-        let r = open(&mut s, "art.ai", &file, json!({})).unwrap();
+        let r = open(&mut s, "art.ai", &file, json!({"postScriptAI": true})).unwrap();
         assert!(r["warnings"].as_array().unwrap().iter().all(|w| !w.as_str().unwrap().contains("weren't read")), "{content}: {r}");
         check_sample(&s);
     }
@@ -167,7 +167,7 @@ fn an_ai_file_opens_with_its_artboard_options_raster_settings_and_author() {
     };
     let data = before(before(ai::sample_data(), b"%%EndComments", "%%For: (Ann Lee) (Studio)\n"), b"%AI5_BeginLayer", document);
     let mut s = Session::new();
-    let r = open(&mut s, "art.ai", &ai::ai(&data, ai::page_pdf()), json!({})).unwrap();
+    let r = open(&mut s, "art.ai", &ai::ai(&data, ai::page_pdf()), json!({"postScriptAI": true})).unwrap();
     check_sample(&s);
     let d = &s.doc().unwrap().doc;
     assert!(r["warnings"].as_array().unwrap().iter().all(|w| !w.as_str().unwrap().contains("weren't read")), "{r}");
@@ -195,7 +195,7 @@ fn an_ai_file_opens_with_its_active_artboard() {
     let at = data.windows(15).position(|w| w == b"%AI5_BeginLayer").unwrap();
     let data = [&data[..at], document.as_bytes(), &data[at..]].concat();
     let mut s = Session::new();
-    let r = open(&mut s, "art.ai", &ai::ai(&compressed(&data), PLACEHOLDER), json!({})).unwrap();
+    let r = open(&mut s, "art.ai", &ai::ai(&compressed(&data), PLACEHOLDER), json!({"postScriptAI": true})).unwrap();
     let d = &s.doc().unwrap().doc;
     let names: Vec<&str> = d.artboards.iter().map(|a| a.name.as_str()).collect();
     assert_eq!(names, ["One", "Two"], "{r}");
@@ -224,7 +224,7 @@ fn a_restored_ai_file_opens_on_the_artboard_active_when_saved() {
             s.doc_mut().unwrap().active_artboard = active;
             let saved = s.execute(cmd, &json!({"format": format})).unwrap();
             let bytes = vectorcraft_format::base64_decode(saved["dataBase64"].as_str().unwrap()).unwrap();
-            let r = open(&mut s, &format!("again.{format}"), &bytes, json!({})).unwrap();
+            let r = open(&mut s, &format!("again.{format}"), &bytes, json!({"postScriptAI": true})).unwrap();
             assert_eq!(r["restored"], json!(true), "{r}");
             let d = &s.doc().unwrap().doc;
             assert_eq!(d.artboards.iter().map(|a| a.id).collect::<Vec<_>>(), [first.id, 7, 9]);
@@ -236,7 +236,7 @@ fn a_restored_ai_file_opens_on_the_artboard_active_when_saved() {
     s.doc_mut().unwrap().active_artboard = Some(7);
     let saved = s.execute("document.save", &json!({"format": "ai", "options": {"pdfCompatible": false}})).unwrap();
     let bytes = vectorcraft_format::base64_decode(saved["dataBase64"].as_str().unwrap()).unwrap();
-    let r = open(&mut s, "again.ai", &bytes, json!({})).unwrap();
+    let r = open(&mut s, "again.ai", &bytes, json!({"postScriptAI": true})).unwrap();
     assert_eq!(r["restored"], json!(true), "{r}");
     assert_eq!(s.doc().unwrap().doc.opened_artboard, Some(7), "{r}");
     // Without the editing copy, the file reopens on the first artboard.
@@ -244,7 +244,7 @@ fn a_restored_ai_file_opens_on_the_artboard_active_when_saved() {
     s.doc_mut().unwrap().active_artboard = Some(7);
     let saved = s.execute("document.save", &json!({"format": "ai", "options": {"editingData": false}})).unwrap();
     let bytes = vectorcraft_format::base64_decode(saved["dataBase64"].as_str().unwrap()).unwrap();
-    let r = open(&mut s, "again.ai", &bytes, json!({})).unwrap();
+    let r = open(&mut s, "again.ai", &bytes, json!({"postScriptAI": true})).unwrap();
     assert_eq!(r["restored"], json!(true), "{r}");
     assert_eq!(s.doc().unwrap().doc.opened_artboard, None, "{r}");
 }
@@ -311,7 +311,7 @@ fn an_ai_unread_group_keeps_its_layers_and_live_neighbor() {
     let data = ai::editing_data(200.0, 100.0, &(ai::layer("Live", &live) + &ai::layer("Mixed", &unread)));
     let page = "0 0 1 0 k 10 10 4 4 re f 1 0 0 0 k 50 10 4 4 re f";
     let mut session = Session::new();
-    let result = open(&mut session, "unread.ai", &ai::ai(&compressed(data.as_bytes()), page), json!({})).unwrap();
+    let result = open(&mut session, "unread.ai", &ai::ai(&compressed(data.as_bytes()), page), json!({"postScriptAI": true})).unwrap();
     let doc = &session.doc().unwrap().doc;
     assert_eq!(names(&doc.layers), ["Live", "Mixed"], "{result}");
     assert!(matches!(doc.layers[0].children().unwrap()[0].kind, NodeKind::Path { .. }), "{result}");
@@ -333,7 +333,7 @@ fn a_differing_object_keeps_the_layers_with_a_note() {
     let data = ai::editing_data(200.0, 100.0, &(ai::layer("Back", &square("0 0 1 0", 20.0)) + &ai::layer("Front", &front)));
     let page = "0 0 1 0 k 20 40 16 16 re f 1 0 0 0 k 90 40 16 16 re f 0 0 1 0 k 160 40 16 16 re f";
     let mut session = Session::new();
-    let result = open(&mut session, "differs.ai", &ai::ai(&compressed(data.as_bytes()), page), json!({})).unwrap();
+    let result = open(&mut session, "differs.ai", &ai::ai(&compressed(data.as_bytes()), page), json!({"postScriptAI": true})).unwrap();
     let doc = &session.doc().unwrap().doc;
     assert_eq!(names(&doc.layers), ["Back", "Front"], "{result}");
     let front = doc.layers[1].children().unwrap();
@@ -356,7 +356,7 @@ fn a_differing_object_keeps_the_layers_with_a_note() {
     std::fs::write(&path, &file).unwrap();
     let path = path.to_string_lossy().to_string();
     let mut s = Session::new();
-    s.execute("document.open", &json!({"path": path})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
     let e = s.execute("document.export", &json!({"path": path})).unwrap_err().to_string();
     assert!(e.contains("left things out") && e.contains("objects that drew differently"), "{e}");
     assert_eq!(std::fs::read(&path).unwrap(), file);
@@ -378,7 +378,7 @@ fn an_ai_file_opens_with_the_swatches_of_its_palette() {
     let art = format!("0 0 0 0 0 0 0 ([Registration]) 0 1 XZ\n0.06 0.98 1 0 (Red ink) 0 x\n{}f\n", ai::rect(10.0, 50.0, 40.0, 90.0));
     let data = ai::editing_data(200.0, 100.0, &format!("{INKS_PALETTE}{}", ai::layer("Art", &art)));
     let mut s = Session::new();
-    let r = open(&mut s, "inks.ai", &ai::ai(&compressed(data.as_bytes()), "1 0 0 rg 10 50 30 40 re f"), json!({})).unwrap();
+    let r = open(&mut s, "inks.ai", &ai::ai(&compressed(data.as_bytes()), "1 0 0 rg 10 50 30 40 re f"), json!({"postScriptAI": true})).unwrap();
     assert_eq!(r["format"], json!("ai"), "{r}");
     let doc = &s.doc().unwrap().doc;
     assert_eq!(names(&doc.layers), ["Art"], "opened from the editing data: {r}");
@@ -419,7 +419,7 @@ fn an_ai_file_opens_with_the_graphic_styles_of_its_style_list() {
     let art = format!("0 Ae\nu\n0 0 0 0 1 0 0 Xa\n{}f\nU\n%_{hidden}f\n1 (Red) XW\n", ai::rect(10.0, 50.0, 40.0, 90.0));
     let data = ai::editing_data(200.0, 100.0, &format!("{styles}{}", ai::layer("Art", &art)));
     let mut s = Session::new();
-    let r = open(&mut s, "styles.ai", &ai::ai(&compressed(data.as_bytes()), "1 0 0 rg 10 50 30 40 re f"), json!({})).unwrap();
+    let r = open(&mut s, "styles.ai", &ai::ai(&compressed(data.as_bytes()), "1 0 0 rg 10 50 30 40 re f"), json!({"postScriptAI": true})).unwrap();
     let doc = &s.doc().unwrap().doc;
     assert_eq!(names(&doc.layers), ["Art"], "opened from the editing data: {r}");
     let styles: Vec<(&str, u32)> = doc.graphic_styles.iter().map(|g| (g.name.as_str(), g.id)).collect();
@@ -434,7 +434,7 @@ fn an_ai_file_opens_with_the_graphic_styles_of_its_style_list() {
 fn an_ai_file_without_layers_opens_with_the_swatches_of_its_palette() {
     let data = ai::editing_data(200.0, 100.0, INKS_PALETTE);
     let mut s = Session::new();
-    let r = open(&mut s, "inks.ai", &ai::ai(&compressed(data.as_bytes()), "1 0 0 rg 10 50 30 40 re f"), json!({})).unwrap();
+    let r = open(&mut s, "inks.ai", &ai::ai(&compressed(data.as_bytes()), "1 0 0 rg 10 50 30 40 re f"), json!({"postScriptAI": true})).unwrap();
     assert_eq!(r["format"], json!("ai"), "{r}");
     let doc = &s.doc().unwrap().doc;
     let swatches: Vec<&str> = doc.swatches.iter().map(|s| s.name.as_str()).collect();
@@ -461,7 +461,7 @@ fn a_swatch_library_in_a_ai_file_without_layers_loads_its_palette() {
     let swatches: Vec<&str> = lib["swatches"].as_array().unwrap().iter().map(|w| w["name"].as_str().unwrap()).collect();
     assert_eq!(swatches, ["Sky", "White", "Pink ink", "Red ink", "Yellow ink"], "{lib}");
     assert_eq!(lib["groups"][0]["name"], json!("Inks"), "{lib}");
-    let doc = s.execute("document.open", &json!({"name": "inks.ai", "dataBase64": p["dataBase64"]}));
+    let doc = s.execute("document.open", &json!({"postScriptAI": true, "name": "inks.ai", "dataBase64": p["dataBase64"]}));
     assert!(doc.is_ok(), "{doc:?}");
     let sky = s.doc().unwrap().doc.swatch("Sky").map(|w| w.paint.clone());
     assert!(matches!(sky, Some(vectorcraft_color::Paint::Gradient(_))), "{sky:?}");
@@ -621,7 +621,7 @@ fn a_graphic_style_library_in_a_ai_file_without_layers_loads_its_styles() {
     let stroke = look.stroke().unwrap();
     assert_eq!((stroke.paint.color(), stroke.width), (Some(vectorcraft_color::Color::cmyk(0.0, 1.0, 1.0, 0.0)), 2.0), "{look:?}");
     assert_eq!(doc.graphic_style("Red outline").map(|g| &g.appearance), Some(&**look));
-    let r = open(&mut s, "fills.ai", &file, json!({})).unwrap();
+    let r = open(&mut s, "fills.ai", &file, json!({"postScriptAI": true})).unwrap();
     let doc = &s.doc().unwrap().doc;
     let styles: Vec<(&str, u32)> = doc.graphic_styles.iter().map(|g| (g.name.as_str(), g.id)).collect();
     assert_eq!(styles, [("Red", 1), ("Green", 2), ("Blue", 3), ("Red outline", 4)], "{r}");
@@ -658,7 +658,7 @@ fn graphic_styles_in_a_ai_library_that_paint_with_a_named_gradient_load_with_it(
     let names: Vec<&str> = lib["styles"].as_array().unwrap().iter().map(|g| g["name"].as_str().unwrap()).collect();
     assert_eq!(names, ["Sky band", "Sky fill", "Sky outline"], "{lib}");
     // The file's gradient, as the document opened from it has its swatch.
-    open(&mut s, "skies.ai", &file, json!({})).unwrap();
+    open(&mut s, "skies.ai", &file, json!({"postScriptAI": true})).unwrap();
     let sky = match s.doc().unwrap().doc.swatch("Sky").map(|w| w.paint.clone()) {
         Some(vectorcraft_color::Paint::Gradient(g)) => g.gradient,
         other => panic!("{other:?}"),
@@ -712,7 +712,7 @@ fn a_symbol_library_in_a_ai_file_without_layers_loads_its_symbols() {
     let lib = s.execute("symbol.library", &json!({"library": r["library"]})).unwrap();
     let names: Vec<&str> = lib["symbols"].as_array().unwrap().iter().map(|g| g["name"].as_str().unwrap()).collect();
     assert_eq!(names, ["Star", "Leaf", "Arrow"], "{lib}");
-    let r = open(&mut s, "shapes.ai", &file, json!({})).unwrap();
+    let r = open(&mut s, "shapes.ai", &file, json!({"postScriptAI": true})).unwrap();
     let doc = &s.doc().unwrap().doc;
     let names: Vec<&str> = doc.symbols.iter().map(|g| g.name.as_str()).collect();
     assert_eq!(names, ["Star", "Leaf", "Arrow"], "{r}");
@@ -728,7 +728,7 @@ fn a_one_bit_rgb_image_opens_from_the_editing_data_in_its_colors() {
     let page = "q 180 0 0 60 10 30 cm BI /W 3 /H 1 /CS /RGB /BPC 1 /F /AHx ID 8880> EI Q";
     let file = ai::ai(&compressed(data.as_bytes()), page);
     let mut s = Session::new();
-    let r = open(&mut s, "bits.ai", &file, json!({})).unwrap();
+    let r = open(&mut s, "bits.ai", &file, json!({"postScriptAI": true})).unwrap();
     let doc = &s.doc().unwrap().doc;
     assert_eq!(names(&doc.layers), ["Art"], "{r}");
     let mut found = vec![];
@@ -764,7 +764,7 @@ fn a_zero_width_stroke_in_the_editing_data_draws_a_hairline() {
         let data = ai::editing_data(200.0, 100.0, &ai::layer("Art", art));
         let file = ai::ai(&compressed(data.as_bytes()), "");
         let mut s = Session::new();
-        let r = open(&mut s, "zero.ai", &file, json!({})).unwrap();
+        let r = open(&mut s, "zero.ai", &file, json!({"postScriptAI": true})).unwrap();
         assert_eq!(names(&s.doc().unwrap().doc.layers), ["Art"], "{r}");
         let v = s.execute("document.export", &json!({"format": "png", "background": "transparent"})).unwrap();
         let png = vectorcraft_format::base64_decode(v["dataBase64"].as_str().unwrap()).unwrap();
@@ -880,7 +880,7 @@ fn a_copied_ai_file_pastes_from_its_editing_data() {
 fn a_pdf_saved_with_the_editing_data_opens_from_it() {
     let mut s = Session::new();
     let file = ai::pdf(&compressed(&ai::sample_data()), ai::page_pdf());
-    let r = open(&mut s, "art.pdf", &file, json!({})).unwrap();
+    let r = open(&mut s, "art.pdf", &file, json!({"postScriptAI": true})).unwrap();
     assert_eq!((&r["format"], &r["warnings"]), (&json!("pdf"), &json!([])), "{r}");
     check_sample(&s);
     // Without it: the PDF part.
@@ -897,7 +897,7 @@ fn a_pdfs_art_past_the_page_opens_whole_from_its_editing_data() {
     let data = ai::editing_data(200.0, 100.0, &ai::layer("Art", &format!("0 g\n{}f\n", ai::rect(150.0, 20.0, 250.0, 80.0))));
     let file = ai::pdf(data.as_bytes(), "0 g 150 20 100 60 re f");
     let mut s = Session::new();
-    let r = open(&mut s, "past.pdf", &file, json!({})).unwrap();
+    let r = open(&mut s, "past.pdf", &file, json!({"postScriptAI": true})).unwrap();
     assert_eq!(r["warnings"], json!([]), "{r}");
     let doc = &s.doc().unwrap().doc;
     assert_eq!(names(&doc.layers), ["Art"]);
@@ -920,7 +920,7 @@ fn a_file_whose_editing_data_cant_be_decompressed_is_not_written_over_unasked() 
         std::fs::write(&path, &file).unwrap();
         let path = path.to_string_lossy().to_string();
         let mut s = Session::new();
-        let r = s.execute("document.open", &json!({"path": path})).unwrap();
+        let r = s.execute("document.open", &json!({"postScriptAI": true, "path": path})).unwrap();
         assert!(r["warnings"].to_string().contains("layers weren't read from its editing data (its zlib compression is damaged)"), "{name}: {r}");
         let e = s.execute("document.export", &json!({"path": path})).unwrap_err().to_string();
         assert!(e.contains("left things out") && e.contains("layers weren't read"), "{name}: {e}");
@@ -939,9 +939,9 @@ fn editing_data_that_cant_be_read_keeps_the_pdf_parts_notes() {
     let damaged = b"%AI12_CompressedData not zlib";
     let unread = "the file's layers weren't read from its editing data (its zlib compression is damaged): they come from its PDF part";
     let mut s = Session::new();
-    let r = open(&mut s, "damaged.ai", &ai::ai(damaged, ai::page_pdf()), json!({})).unwrap();
+    let r = open(&mut s, "damaged.ai", &ai::ai(damaged, ai::page_pdf()), json!({"postScriptAI": true})).unwrap();
     assert_eq!(r["warnings"], json!([vectorcraft_pdf::OFF_ARTBOARD_NOTE, unread]), "{r}");
-    let r = open(&mut s, "damaged.pdf", &ai::pdf(damaged, "0 g 150 20 100 60 re f"), json!({})).unwrap();
+    let r = open(&mut s, "damaged.pdf", &ai::pdf(damaged, "0 g 150 20 100 60 re f"), json!({"postScriptAI": true})).unwrap();
     assert_eq!(r["warnings"], json!([vectorcraft_pdf::PAST_PAGE_NOTE, unread]), "{r}");
 }
 
@@ -968,20 +968,20 @@ fn a_file_whose_pdf_part_cant_be_read_opens_from_its_editing_data() {
     for (name, file) in refused_files(&compressed(&ai::sample_data()), ai::page_pdf()) {
         let e = open(&mut s, name, &file, json!({"editingData": false})).unwrap_err().to_string();
         assert!(e.contains("a page's content in it (object 4) has decode parameters that can't be applied"), "{name}: {e}");
-        let r = open(&mut s, name, &file, json!({})).unwrap();
+        let r = open(&mut s, name, &file, json!({"postScriptAI": true})).unwrap();
         assert_eq!(r["format"], json!(&name[4..]), "{name}: {r}");
         assert_eq!(r["warnings"], json!([unread_pdf_part(&e)]), "{name}: {r}");
         check_sample(&s);
         assert!(load(name, &file).unwrap().editing_data, "{name}");
-        for p in [json!({"pages": "1"}), json!({"layers": false})] {
+        for p in [json!({"pages": "1", "postScriptAI": true}), json!({"layers": false})] {
             assert_eq!(open(&mut s, name, &file, p.clone()).unwrap_err().to_string(), e, "{name}: {p}");
         }
     }
     for (name, file) in refused_files(b"%AI12_CompressedData not zlib", ai::page_pdf()) {
         let plain = open(&mut s, name, &file, json!({"editingData": false})).unwrap_err().to_string();
         let both = format!("{plain}; its editing data couldn't be read either (its zlib compression is damaged)");
-        assert_eq!(open(&mut s, name, &file, json!({})).unwrap_err().to_string(), both, "{name}");
-        for p in [json!({"pages": "1"}), json!({"layers": false})] {
+        assert_eq!(open(&mut s, name, &file, json!({"postScriptAI": true})).unwrap_err().to_string(), both, "{name}");
+        for p in [json!({"pages": "1", "postScriptAI": true}), json!({"layers": false})] {
             assert_eq!(open(&mut s, name, &file, p.clone()).unwrap_err().to_string(), plain, "{name}: {p}");
         }
     }
@@ -994,7 +994,7 @@ fn the_error_says_why_the_editing_data_couldnt_be_read() {
     let mut s = Session::new();
     let file = ai::ai_with_private_streams(&compressed(&ai::sample_data()), ai::page_pdf(), REFUSED_CONTENT, "/Filter /Bogus ");
     let plain = open(&mut s, "art.ai", &file, json!({"editingData": false})).unwrap_err().to_string();
-    let e = open(&mut s, "art.ai", &file, json!({})).unwrap_err().to_string();
+    let e = open(&mut s, "art.ai", &file, json!({"postScriptAI": true})).unwrap_err().to_string();
     assert_eq!(e, format!("{plain}; its editing data couldn't be read either (it is stored in a form that isn't read)"));
 }
 
@@ -1007,7 +1007,7 @@ fn a_file_whose_pdf_part_cant_be_read_opens_at_its_size_in_points() {
     let file = ai::ai_with_entries_and_content(&compressed(data.as_bytes()), "1 0 0 rg 20 20 40 30 re f", "/UserUnit 10", REFUSED_CONTENT);
     let near = |r: vectorcraft_geom::Rect, want: [f64; 4]| [r.x0, r.y0, r.x1, r.y1].iter().zip(want).all(|(a, b)| (a - b).abs() < 0.01);
     let mut s = Session::new();
-    let r = open(&mut s, "large.ai", &file, json!({})).unwrap();
+    let r = open(&mut s, "large.ai", &file, json!({"postScriptAI": true})).unwrap();
     assert!(r["warnings"][0].as_str().unwrap().starts_with("the PDF part couldn't be read ("), "{r}");
     let doc = &s.doc().unwrap().doc;
     assert!(near(doc.artboards[0].rect, [0.0, 0.0, 2000.0, 1000.0]), "{:?}", doc.artboards[0].rect);
@@ -1015,19 +1015,19 @@ fn a_file_whose_pdf_part_cant_be_read_opens_at_its_size_in_points() {
     assert!(near(art, [200.0, 500.0, 600.0, 800.0]), "{art:?}");
     // On a page turned a quarter, the same.
     let file = ai::ai_with_entries_and_content(&compressed(data.as_bytes()), "", "/UserUnit 10 /Rotate 90", REFUSED_CONTENT);
-    open(&mut s, "turned.ai", &file, json!({})).unwrap();
+    open(&mut s, "turned.ai", &file, json!({"postScriptAI": true})).unwrap();
     assert!(near(s.doc().unwrap().doc.artboards[0].rect, [0.0, 0.0, 2000.0, 1000.0]), "{:?}", s.doc().unwrap().doc.artboards[0].rect);
     // A page cropped to the art: its box has the art's size in those units.
     let art = format!("0 1 1 0 1 0 0 Xa\n{}f\n", ai::rect(20.0, 20.0, 60.0, 50.0));
     let cropped = ai::editing_data_in([20.0, 20.0, 60.0, 50.0], [0.0, 0.0, 200.0, 100.0], &ai::layer("Art", &art));
     let file = ai::ai_with_entries_and_content(&compressed(cropped.as_bytes()), "", "/UserUnit 10 /TrimBox [20 20 60 50]", REFUSED_CONTENT);
-    open(&mut s, "cropped.ai", &file, json!({})).unwrap();
+    open(&mut s, "cropped.ai", &file, json!({"postScriptAI": true})).unwrap();
     let doc = &s.doc().unwrap().doc;
     assert!(near(doc.artboards[0].rect, [0.0, 0.0, 2000.0, 1000.0]), "{:?}", doc.artboards[0].rect);
     assert!(near(doc.art_bounds().unwrap(), [200.0, 500.0, 600.0, 800.0]), "{:?}", doc.art_bounds());
     // Saved in points, it opens as it is.
     let file = ai::ai_with_entries_and_content(&compressed(data.as_bytes()), "", "", REFUSED_CONTENT);
-    open(&mut s, "points.ai", &file, json!({})).unwrap();
+    open(&mut s, "points.ai", &file, json!({"postScriptAI": true})).unwrap();
     assert!(near(s.doc().unwrap().doc.artboards[0].rect, [0.0, 0.0, 200.0, 100.0]));
 }
 
@@ -1037,7 +1037,7 @@ fn a_file_whose_pdf_part_cant_be_read_opens_at_its_size_in_points() {
 fn a_file_whose_pdf_part_cant_be_read_outlines_its_type_when_asked() {
     let [(name, file), _] = refused_files(&typed_data(), "");
     let mut s = Session::new();
-    let r = open(&mut s, name, &file, json!({})).unwrap();
+    let r = open(&mut s, name, &file, json!({"postScriptAI": true})).unwrap();
     assert_eq!(texts_and_paths(&s).0, 1, "by default the editing data's type is type: {r}");
     let r = open(&mut s, name, &file, json!({"textAs": "outlines"})).unwrap();
     let (texts, paths) = texts_and_paths(&s);
@@ -1053,7 +1053,7 @@ fn a_file_whose_pdf_part_cant_be_read_notes_an_image_left_out() {
     let [(name, file), _] = refused_files(&compressed(data.as_bytes()), ai::page_pdf());
     let mut s = Session::new();
     let e = open(&mut s, name, &file, json!({"editingData": false})).unwrap_err().to_string();
-    let r = open(&mut s, name, &file, json!({})).unwrap();
+    let r = open(&mut s, name, &file, json!({"postScriptAI": true})).unwrap();
     assert_eq!(r["warnings"], json!([unread_pdf_part(&e), "an image whose data is cut short was left out"]), "{r}");
 }
 
@@ -1148,10 +1148,10 @@ fn a_copied_ai_file_whose_editing_data_cant_be_read_pastes_its_page() {
 fn what_the_reader_doesnt_read_opens_as_before_with_a_warning() {
     let symbols = ai::editing_data(200.0, 100.0, &ai::layer("Art", "/SymbolInstance :\n(Dot) /SymbolRef ,\n;\n"));
     let mut s = Session::new();
-    let r = open(&mut s, "symbols.eps", &ai::eps(symbols.as_bytes(), ai::page_ps()), json!({})).unwrap();
+    let r = open(&mut s, "symbols.eps", &ai::eps(symbols.as_bytes(), ai::page_ps()), json!({"postScriptAI": true})).unwrap();
     assert!(r["warnings"].to_string().contains("layers weren't read") && r["warnings"].to_string().contains("symbols"), "{r}");
     assert_eq!(names(&s.doc().unwrap().doc.layers), ["Layer 1"]);
-    let r = open(&mut s, "symbols.ai", &ai::ai(&compressed(symbols.as_bytes()), ai::page_pdf()), json!({})).unwrap();
+    let r = open(&mut s, "symbols.ai", &ai::ai(&compressed(symbols.as_bytes()), ai::page_pdf()), json!({"postScriptAI": true})).unwrap();
     assert!(r["warnings"].to_string().contains("symbols") && r["warnings"].to_string().contains("PDF part"), "{r}");
 }
 
@@ -1194,7 +1194,7 @@ fn an_ai_file_opens_its_variable_library() {
     let mut s = Session::new();
     let layered = ai::editing_data(200.0, 100.0, &format!("{library}{}", ai::layer("Art", &square)));
     let file = ai::ai(&compressed(layered.as_bytes()), "1 0 0 rg 10 50 30 40 re f");
-    let r = open(&mut s, "variables.ai", &file, json!({})).unwrap();
+    let r = open(&mut s, "variables.ai", &file, json!({"postScriptAI": true})).unwrap();
     assert_eq!(names(&s.doc().unwrap().doc.layers), ["Art"], "{r}");
     // The library's text and image variables are bound to objects the file doesn't have.
     assert_eq!(notes(&r), [skipped(2)], "{r}");
@@ -1210,7 +1210,7 @@ fn an_ai_file_opens_its_variable_library() {
     // Its layers can't be read (a symbol): it comes in as its PDF part, with the library and none
     // of its bindings.
     let symbols = ai::editing_data(200.0, 100.0, &format!("{library}{}", ai::layer("Art", "/SymbolInstance :\n(Dot) /SymbolRef ,\n;\n")));
-    let r = open(&mut s, "symbols.ai", &ai::ai(&compressed(symbols.as_bytes()), ai::page_pdf()), json!({})).unwrap();
+    let r = open(&mut s, "symbols.ai", &ai::ai(&compressed(symbols.as_bytes()), ai::page_pdf()), json!({"postScriptAI": true})).unwrap();
     assert!(r["warnings"].to_string().contains("PDF part"), "{r}");
     assert_eq!(notes(&r), [skipped(3)], "{r}");
     check(&mut s, 0);
@@ -1218,7 +1218,7 @@ fn an_ai_file_opens_its_variable_library() {
     let graph = ai::xml_element("v_graph", &[], &[ai::xml_text(ai::XmlValue::Str("a,b"))]);
     let partly = ai::variable_library_data(&ai::sample_variable_sets("none", &[graph]));
     let layered = ai::editing_data(200.0, 100.0, &format!("{partly}{}", ai::layer("Art", &square)));
-    let r = open(&mut s, "graph.ai", &ai::ai(&compressed(layered.as_bytes()), "1 0 0 rg 10 50 30 40 re f"), json!({})).unwrap();
+    let r = open(&mut s, "graph.ai", &ai::ai(&compressed(layered.as_bytes()), "1 0 0 rg 10 50 30 40 re f"), json!({"postScriptAI": true})).unwrap();
     assert_eq!(
         notes(&r),
         [json!("the file's variable library was partly read (entries skipped: 1): the Variables panel lists the rest"), skipped(2)],
@@ -1226,7 +1226,7 @@ fn an_ai_file_opens_its_variable_library() {
     );
     // Without a library, no note and no variables.
     let plain = ai::editing_data(200.0, 100.0, &ai::layer("Art", &square));
-    let r = open(&mut s, "plain.ai", &ai::ai(&compressed(plain.as_bytes()), "1 0 0 rg 10 50 30 40 re f"), json!({})).unwrap();
+    let r = open(&mut s, "plain.ai", &ai::ai(&compressed(plain.as_bytes()), "1 0 0 rg 10 50 30 40 re f"), json!({"postScriptAI": true})).unwrap();
     assert!(notes(&r).is_empty(), "{r}");
     assert_eq!(s.execute("variable.list", &json!({})).unwrap()["variables"], json!([]));
 }
@@ -1248,7 +1248,7 @@ fn an_ai_file_opens_its_objects_on_path_group_live() {
     );
     let data = ai::editing_data(200.0, 100.0, &format!("{record}{}", ai::layer("Art", &group)));
     let mut s = Session::new();
-    let r = open(&mut s, "on-path.ai", &ai::ai(&compressed(data.as_bytes()), "1 0 0 rg 5 45 10 10 re f 185 45 10 10 re f"), json!({})).unwrap();
+    let r = open(&mut s, "on-path.ai", &ai::ai(&compressed(data.as_bytes()), "1 0 0 rg 5 45 10 10 re f 185 45 10 10 re f"), json!({"postScriptAI": true})).unwrap();
     assert_eq!(r["format"], json!("ai"), "{r}");
     let doc = &s.doc().unwrap().doc;
     let g = &doc.layers[0].children().unwrap()[0];
@@ -1264,14 +1264,14 @@ const PLACEHOLDER: &str = "BT /F1 12 Tf 10 50 Td (Saved without its PDF part) Tj
 #[test]
 fn an_ai_file_saved_without_its_pdf_part_opens_from_its_editing_data() {
     let mut s = Session::new();
-    let r = open(&mut s, "art.ai", &ai::ai(&compressed(&ai::sample_data()), PLACEHOLDER), json!({})).unwrap();
+    let r = open(&mut s, "art.ai", &ai::ai(&compressed(&ai::sample_data()), PLACEHOLDER), json!({"postScriptAI": true})).unwrap();
     assert_eq!(r["format"], json!("ai"), "{r}");
     check_sample(&s);
     // Its editing data damaged: it says so (the placeholder isn't the art).
-    let e = open(&mut s, "damaged.ai", &ai::ai(b"%AI12_CompressedData not zlib", PLACEHOLDER), json!({})).unwrap_err().to_string();
+    let e = open(&mut s, "damaged.ai", &ai::ai(b"%AI12_CompressedData not zlib", PLACEHOLDER), json!({"postScriptAI": true})).unwrap_err().to_string();
     assert!(e.contains("without PDF compatibility") && e.contains("zlib"), "{e}");
     // Without editing data, the placeholder still isn't opened as the art.
-    let e = open(&mut s, "plain.ai", &ai::ai(b"", PLACEHOLDER), json!({})).unwrap_err().to_string();
+    let e = open(&mut s, "plain.ai", &ai::ai(b"", PLACEHOLDER), json!({"postScriptAI": true})).unwrap_err().to_string();
     assert!(e.contains("placeholder"), "{e}");
 }
 
@@ -1284,7 +1284,7 @@ fn an_ai_file_saved_without_its_pdf_part_opens_with_pages_naming_every_page() {
         check_sample(&s);
     }
     // Without editing data, the placeholder still isn't opened as the art.
-    let e = open(&mut Session::new(), "plain.ai", &ai::ai(b"", PLACEHOLDER), json!({"pages": "1"})).unwrap_err().to_string();
+    let e = open(&mut Session::new(), "plain.ai", &ai::ai(b"", PLACEHOLDER), json!({"pages": "1", "postScriptAI": true})).unwrap_err().to_string();
     assert!(e.contains("placeholder"), "{e}");
 }
 
@@ -1387,10 +1387,10 @@ fn link_pages_refuses_an_ai_file_saved_without_its_pdf_part() {
     };
     let (plain, compatible) = (file("plain.ai", PLACEHOLDER), file("compatible.ai", "0 g 10 10 40 40 re f"));
     let mut s = Session::new();
-    let e = s.execute("document.open", &json!({"path": plain, "linkPages": true})).unwrap_err().to_string();
+    let e = s.execute("document.open", &json!({"postScriptAI": true, "path": plain, "linkPages": true})).unwrap_err().to_string();
     assert!(e.contains("isn't a PDF or a PDF-compatible .ai file"), "{e}");
     assert!(s.documents().is_empty(), "nothing opened");
-    s.execute("document.open", &json!({"path": compatible, "linkPages": true})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": compatible, "linkPages": true})).unwrap();
     assert!(s.doc().unwrap().doc.has_placed());
     let _ = std::fs::remove_dir_all(&d);
 }
@@ -1406,7 +1406,7 @@ fn link_pages_open_an_ai_file_on_its_trim_box_with_its_bleed() {
     std::fs::write(&path, ai::ai_with(&compressed(&ai::sample_data()), "0 g 10 10 40 40 re f", boxes)).unwrap();
     let path = path.to_string_lossy().to_string();
     let mut s = Session::new();
-    s.execute("document.open", &json!({"path": path, "linkPages": true})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path, "linkPages": true})).unwrap();
     let doc = &s.doc().unwrap().doc;
     let board = doc.artboards[0].rect;
     assert_eq!((board.width(), board.height()), (180.0, 80.0), "the trim box");
@@ -1441,7 +1441,7 @@ fn link_pages_on_their_trim_boxes_keep_the_bleed_between_the_artboards() {
     std::fs::write(&path, pdf_with(&[first, second], &["<< /Length 4 >>\nstream\ndata\nendstream"], None)).unwrap();
     let path = path.to_string_lossy().to_string();
     let mut s = Session::new();
-    s.execute("document.open", &json!({"path": path, "linkPages": true})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path, "linkPages": true})).unwrap();
     let doc = &s.doc().unwrap().doc;
     assert_eq!(doc.setup.bleed, [60.0, 60.0, 72.0, 60.0], "top, bottom, left, right");
     // The first page's bleed ends at 160; the second's starts 36 pt later, 80 pt left of its trim box.
@@ -1476,7 +1476,7 @@ fn an_ai_file_whose_pdf_part_is_only_text_opens_from_it_when_its_editing_data_ca
     let unreadable = b"%AI24_ZStandard_Data\0\0\0\0\0\0\0\0";
     for boxed in ["/ArtBox [0 0 200 100]", "/TrimBox [0 0 200 100]", "/BleedBox [0 0 200 100]"] {
         let mut s = Session::new();
-        let r = open(&mut s, "text.ai", &ai::ai_with(unreadable, TEXT_ART, boxed), json!({})).unwrap();
+        let r = open(&mut s, "text.ai", &ai::ai_with(unreadable, TEXT_ART, boxed), json!({"postScriptAI": true})).unwrap();
         // Then a note on the font, where the machine lacks it.
         assert_eq!(r["warnings"][0], json!(vectorcraft_pdf::OFF_ARTBOARD_NOTE), "{boxed}: {r}");
         assert_eq!(text_and_others(&s), (1, 0), "{boxed}");
@@ -1486,7 +1486,7 @@ fn an_ai_file_whose_pdf_part_is_only_text_opens_from_it_when_its_editing_data_ca
     }
     // The same page without a box is the notice: the file still says why it can't open.
     let mut s = Session::new();
-    let e = open(&mut s, "text.ai", &ai::ai(unreadable, TEXT_ART), json!({})).unwrap_err().to_string();
+    let e = open(&mut s, "text.ai", &ai::ai(unreadable, TEXT_ART), json!({"postScriptAI": true})).unwrap_err().to_string();
     assert!(e.contains("without PDF compatibility") && e.contains("can't be read"), "{e}");
     let e = open(&mut s, "text.ai", &ai::ai(unreadable, TEXT_ART), json!({"editingData": false})).unwrap_err().to_string();
     assert!(e.contains("placeholder"), "{e}");
@@ -1501,7 +1501,7 @@ fn an_ai_file_whose_pdf_part_is_only_text_opens_from_it_when_its_editing_data_ca
 #[test]
 fn an_ai_file_whose_pdf_part_is_only_text_still_opens_from_editing_data_that_reads() {
     let mut s = Session::new();
-    open(&mut s, "art.ai", &ai::ai_with(&compressed(&ai::sample_data()), TEXT_ART, "/ArtBox [0 0 200 100]"), json!({})).unwrap();
+    open(&mut s, "art.ai", &ai::ai_with(&compressed(&ai::sample_data()), TEXT_ART, "/ArtBox [0 0 200 100]"), json!({"postScriptAI": true})).unwrap();
     check_sample(&s);
 }
 
@@ -1514,7 +1514,7 @@ fn an_ai_file_whose_pdf_part_is_cropped_to_its_art_opens_from_its_layers() {
     let data = ai::editing_data_in([100.0, 50.0, 300.0, 150.0], [0.0, 0.0, 400.0, 200.0], &art);
     let page = "1 0 0 rg 0 0 80 100 re f 120 0 80 100 re f";
     let mut s = Session::new();
-    let r = open(&mut s, "cropped.ai", &ai::ai(&compressed(data.as_bytes()), page), json!({})).unwrap();
+    let r = open(&mut s, "cropped.ai", &ai::ai(&compressed(data.as_bytes()), page), json!({"postScriptAI": true})).unwrap();
     assert!(!r["warnings"].to_string().contains("weren't read"), "{r}");
     let doc = &s.doc().unwrap().doc;
     assert_eq!(names(&doc.layers), ["Art"]);
@@ -1532,7 +1532,7 @@ fn an_ai_file_whose_pdf_part_draws_nothing_opens_from_its_editing_data() {
     // with or without the boxes that say where its art is: its editing data is the art.
     for boxed in ["", "/ArtBox [0 0 200 100] /TrimBox [0 0 200 100]"] {
         let mut s = Session::new();
-        let r = open(&mut s, "blank.ai", &ai::ai_with(&compressed(&ai::sample_data()), "", boxed), json!({})).unwrap();
+        let r = open(&mut s, "blank.ai", &ai::ai_with(&compressed(&ai::sample_data()), "", boxed), json!({"postScriptAI": true})).unwrap();
         assert_eq!(r["warnings"], json!([]), "{boxed:?}: {r}");
         check_sample(&s);
         // The PDF part alone, as asked: its empty page.
@@ -1542,7 +1542,7 @@ fn an_ai_file_whose_pdf_part_draws_nothing_opens_from_its_editing_data() {
     }
     // Editing data that can't be read leaves the empty page, as before.
     let mut s = Session::new();
-    open(&mut s, "blank.ai", &ai::ai(b"%AI24_ZStandard_Data\0\0\0\0\0\0\0\0", ""), json!({})).unwrap();
+    open(&mut s, "blank.ai", &ai::ai(b"%AI24_ZStandard_Data\0\0\0\0\0\0\0\0", ""), json!({"postScriptAI": true})).unwrap();
     assert_ne!(names(&s.doc().unwrap().doc.layers), ["Art", "Hidden"]);
 }
 
@@ -1553,7 +1553,7 @@ fn an_ai_file_whose_pdf_part_draws_nothing_opens_from_its_editing_data() {
 fn a_page_whose_content_was_skipped_is_not_taken_for_an_empty_one() {
     let broken = "q 100 0 0 50 0 0 cm BI /W 2 /H 2 /CS /RGB /BPC 8 /F /DCT ID notajpeg EI Q";
     let mut s = Session::new();
-    let r = open(&mut s, "broken.ai", &ai::ai(&compressed(&ai::sample_data()), broken), json!({})).unwrap();
+    let r = open(&mut s, "broken.ai", &ai::ai(&compressed(&ai::sample_data()), broken), json!({"postScriptAI": true})).unwrap();
     let warnings = r["warnings"].to_string();
     assert_ne!(r["warnings"], json!([]), "the skipped image is told: {r}");
     assert!(!warnings.contains("saved without PDF compatibility"), "{r}");
@@ -1597,7 +1597,7 @@ fn texts_and_paths(s: &Session) -> (usize, usize) {
 fn an_empty_page_with_type_as_outlines_outlines_the_editing_datas_type() {
     let file = ai::ai(&typed_data(), "");
     let mut s = Session::new();
-    let r = open(&mut s, "typed.ai", &file, json!({})).unwrap();
+    let r = open(&mut s, "typed.ai", &file, json!({"postScriptAI": true})).unwrap();
     assert_eq!(texts_and_paths(&s).0, 1, "by default the editing data's type is type: {r}");
     let r = open(&mut s, "typed.ai", &file, json!({"textAs": "outlines"})).unwrap();
     let (texts, paths) = texts_and_paths(&s);
@@ -1631,7 +1631,7 @@ fn an_ai_story_without_runs_takes_the_normal_styles() {
         lines.join("\n")
     );
     let mut s = Session::new();
-    let r = open(&mut s, "plain.ai", &ai::ai(&compressed(data.as_bytes()), ""), json!({})).unwrap();
+    let r = open(&mut s, "plain.ai", &ai::ai(&compressed(data.as_bytes()), ""), json!({"postScriptAI": true})).unwrap();
     let mut texts = vec![];
     s.doc().unwrap().doc.walk(|c| {
         if let NodeKind::Text(t) = &c.kind {
@@ -1652,7 +1652,7 @@ fn an_ai_story_without_runs_takes_the_normal_styles() {
 fn a_file_saved_without_its_pdf_part_with_type_as_outlines_outlines_its_type() {
     let file = ai::ai(&typed_data(), PLACEHOLDER);
     let mut s = Session::new();
-    let r = open(&mut s, "typed.ai", &file, json!({})).unwrap();
+    let r = open(&mut s, "typed.ai", &file, json!({"postScriptAI": true})).unwrap();
     assert_eq!(texts_and_paths(&s).0, 1, "by default the editing data's type is type: {r}");
     let r = open(&mut s, "typed.ai", &file, json!({"textAs": "outlines"})).unwrap();
     let (texts, paths) = texts_and_paths(&s);
@@ -1775,7 +1775,7 @@ fn a_cmyk_image_keeps_its_inks_from_the_editing_data_as_from_the_pdf_part() {
         found
     };
     let mut s = Session::new();
-    let r = open(&mut s, "cmyk.ai", &file, json!({})).unwrap();
+    let r = open(&mut s, "cmyk.ai", &file, json!({"postScriptAI": true})).unwrap();
     assert_eq!(names(&s.doc().unwrap().doc.layers), ["Art"], "{r}");
     assert_eq!(opened(&s), [Some(inks.to_vec())], "from the editing data");
     let r = open(&mut s, "cmyk.ai", &file, json!({"editingData": false})).unwrap();
@@ -1790,7 +1790,7 @@ fn fit_to_artwork_bounds_leaves_out_the_hidden_art_and_guides_the_editing_data_h
         format!("0 g\n{}f\n1 Xw\n{}f\n0 Xw\n-500 20 m\n700 20 L\n(N) *\n", ai::rect(10.0, 10.0, 50.0, 50.0), ai::rect(150.0, 60.0, 190.0, 95.0));
     let data = ai::editing_data(200.0, 100.0, &ai::layer("Art", &art));
     let mut s = Session::new();
-    let r = open(&mut s, "fit.eps", &ai::eps(data.as_bytes(), "0 setgray 10 10 40 40 rectfill\n"), json!({})).unwrap();
+    let r = open(&mut s, "fit.eps", &ai::eps(data.as_bytes(), "0 setgray 10 10 40 40 rectfill\n"), json!({"postScriptAI": true})).unwrap();
     let layer = &s.doc().unwrap().doc.layers[0];
     let kids = layer.children().unwrap();
     assert_eq!(kids.len(), 3, "{r}");
@@ -1807,7 +1807,7 @@ fn type_asked_for_as_outlines_opens_a_file_whose_type_shows_from_its_pdf_part() 
     let file = ai::ai(&compressed(data.as_bytes()), "0 g 10 10 40 40 re f BT /F1 12 Tf 100 50 Td (Hi) Tj ET");
     let mut s = Session::new();
     // As type, the page's type goes into the text object of the layers.
-    let r = open(&mut s, "type.ai", &file, json!({})).unwrap();
+    let r = open(&mut s, "type.ai", &file, json!({"postScriptAI": true})).unwrap();
     assert_eq!(names(&s.doc().unwrap().doc.layers), ["Art"], "{r}");
     // As outlines, only the PDF part has them.
     let r = open(&mut s, "type.ai", &file, json!({"textAs": "outlines"})).unwrap();
@@ -1897,7 +1897,7 @@ fn outlines_notes(r: &Value) -> Vec<String> {
 
 /// The notes the PDF part of [`half_outlined_ai`] reads with: its glyph of U+FFFD, kept as outlines.
 fn pdf_part_outlines_notes() -> [String; 2] {
-    [format!("text in Vector Craft Test Unnamed {}", vectorcraft_pdf::UNNAMED_CHARACTERS_NOTE), vectorcraft_pdf::OUTLINED_TEXT_NOTE.into()]
+    [format!("text in Kasheeda Test Unnamed {}", vectorcraft_pdf::UNNAMED_CHARACTERS_NOTE), vectorcraft_pdf::OUTLINED_TEXT_NOTE.into()]
 }
 
 /// The note on text objects that hold the page's type without some of its characters, for `n` of
@@ -1990,7 +1990,7 @@ fn wrapped_type_in_units_of_ten_points_flows_round_the_wrap_at_its_size_in_point
 fn wrap_threaded_area_after_open() {
     let second = |wrap: bool| {
         let mut s = Session::new();
-        let r = open(&mut s, "thread.ai", &wrapped_thread_ai(wrap), json!({})).unwrap();
+        let r = open(&mut s, "thread.ai", &wrapped_thread_ai(wrap), json!({"postScriptAI": true})).unwrap();
         let doc = &s.doc().unwrap().doc;
         assert_eq!(doc.text_threads.len(), 1, "{r}");
         let text = |id: NodeId| match &doc.node(id).unwrap().kind {
@@ -2011,7 +2011,7 @@ fn wrap_threaded_area_after_open() {
 fn type_from_the_text_document_opens_without_the_pdf_parts_note_on_outlines() {
     let file = half_outlined_ai(Some("first draft"), 0, &half_outlined_line(65.0, "rst draft", 0));
     let mut s = Session::new();
-    let r = open(&mut s, "draft.ai", &file, json!({})).unwrap();
+    let r = open(&mut s, "draft.ai", &file, json!({"postScriptAI": true})).unwrap();
     assert_eq!(names(&s.doc().unwrap().doc.layers), ["Art"], "{r}");
     assert_eq!(texts(&s), ["first draft"], "{r}");
     assert_eq!(outlines_notes(&r), Vec::<String>::new(), "{r}");
@@ -2020,7 +2020,7 @@ fn type_from_the_text_document_opens_without_the_pdf_parts_note_on_outlines() {
     assert_eq!(outlines_notes(&r), pdf_part_outlines_notes(), "{r}");
     // A second text object that takes the page's type, away from the glyph: no note on it.
     let page = half_outlined_line(65.0, "rst draft", 0) + "BT /F1 10 Tf 14 30 Td (notes) Tj ET";
-    let r = open(&mut s, "notes.ai", &half_outlined_ai(Some("first draft"), 1, &page), json!({})).unwrap();
+    let r = open(&mut s, "notes.ai", &half_outlined_ai(Some("first draft"), 1, &page), json!({"postScriptAI": true})).unwrap();
     assert_eq!(texts(&s), ["first draft", "notes"], "{r}");
     assert_eq!(outlines_notes(&r), Vec::<String>::new(), "{r}");
     assert!(!r["warnings"].as_array().unwrap().contains(&without_outlines_note(1)), "{r}");
@@ -2043,7 +2043,7 @@ fn type_all_from_the_text_document_opens_without_importing_the_pdf_part() {
     assert_eq!(vectorcraft_pdf::imports_of(&differs), before, "{:?}", loaded.warnings);
     assert!(loaded.editing_data, "{:?}", loaded.warnings);
     assert!(!loaded.warnings.iter().any(|w| w.contains("differently")), "{:?}", loaded.warnings);
-    let r = open(&mut s, "draft.ai", &differs, json!({})).unwrap();
+    let r = open(&mut s, "draft.ai", &differs, json!({"postScriptAI": true})).unwrap();
     assert_eq!(names(&s.doc().unwrap().doc.layers), ["Art"], "{r}");
     assert_eq!(texts(&s), ["first draft"], "{r}");
     assert_eq!(s.doc().unwrap().doc.layers[0].children().unwrap().len(), 2, "the square and the type, without the page's red square: {r}");
@@ -2103,21 +2103,21 @@ fn type_all_from_the_text_document_opens_without_importing_the_pdf_part() {
 #[test]
 fn type_from_the_page_opens_with_a_note_on_the_characters_it_has_only_as_outlines() {
     let mut s = Session::new();
-    let r = open(&mut s, "draft.ai", &half_outlined_ai(None, 0, &half_outlined_line(65.0, "rst draft", 0)), json!({})).unwrap();
+    let r = open(&mut s, "draft.ai", &half_outlined_ai(None, 0, &half_outlined_line(65.0, "rst draft", 0)), json!({"postScriptAI": true})).unwrap();
     assert_eq!(names(&s.doc().unwrap().doc.layers), ["Art"], "{r}");
     assert_eq!(texts(&s), ["rst draft"], "{r}");
     assert!(!vectorcraft_pdf::holds_outlines(&s.doc().unwrap().doc), "{r}");
     assert_eq!(outlines_notes(&r), Vec::<String>::new(), "{r}");
     assert!(r["warnings"].as_array().unwrap().contains(&without_outlines_note(1)), "{r}");
     // Stroked: the glyph comes in with the type.
-    let r = open(&mut s, "draft.ai", &half_outlined_ai(None, 0, &half_outlined_line(65.0, "rst draft", 1)), json!({})).unwrap();
+    let r = open(&mut s, "draft.ai", &half_outlined_ai(None, 0, &half_outlined_line(65.0, "rst draft", 1)), json!({"postScriptAI": true})).unwrap();
     assert_eq!(names(&s.doc().unwrap().doc.layers), ["Art"], "{r}");
     assert!(vectorcraft_pdf::holds_outlines(&s.doc().unwrap().doc), "{r}");
     assert_eq!(outlines_notes(&r), pdf_part_outlines_notes(), "{r}");
     assert!(!r["warnings"].to_string().contains("without the characters"), "{r}");
     // A stroked line whose glyph comes in, and a filled one whose glyph doesn't.
     let page = half_outlined_line(65.0, "rst draft", 1) + &half_outlined_line(30.0, "nd more", 0);
-    let r = open(&mut s, "both.ai", &half_outlined_ai(None, 1, &page), json!({})).unwrap();
+    let r = open(&mut s, "both.ai", &half_outlined_ai(None, 1, &page), json!({"postScriptAI": true})).unwrap();
     assert_eq!(texts(&s), ["rst draft", "nd more"], "{r}");
     assert_eq!(outlines_notes(&r), pdf_part_outlines_notes(), "{r}");
     assert!(r["warnings"].as_array().unwrap().contains(&without_outlines_note(1)), "{r}");
@@ -2191,7 +2191,7 @@ fn bled_file_opens_on_its_artboard(name: &str, key: &str) {
         assert!(doc.setup.bleed_rect(ab).inflate(0.01, 0.01).contains_rect(art), "{name} {params}: {art:?}");
     }
     assert_eq!(names(&s.doc().unwrap().doc.layers), ["Page 1"], "{name}: editingData: false reads the PDF part");
-    open(&mut s, name, &file, json!({})).unwrap();
+    open(&mut s, name, &file, json!({"postScriptAI": true})).unwrap();
     assert_eq!(names(&s.doc().unwrap().doc.layers), ["Art"], "{name}: the editing data's layers are read");
 }
 
@@ -2218,19 +2218,19 @@ fn open_rows(s: &Session) -> (Vec<String>, Vec<String>) {
 fn an_illustrator_ai_file_opens_with_its_layers_closed() {
     let mut s = Session::new();
     for file in [ai::ai(&compressed(&ai::sample_data()), ai::page_pdf()), ai::eps(&ai::sample_data(), ai::page_ps())] {
-        let r = open(&mut s, "art.ai", &file, json!({})).unwrap();
+        let r = open(&mut s, "art.ai", &file, json!({"postScriptAI": true})).unwrap();
         assert_eq!((&r["format"], &r["restored"]), (&json!("ai"), &json!(false)), "{r}");
         let (rows, open) = open_rows(&s);
         assert!(rows.contains(&"Art".into()) && rows.contains(&"Pair".into()) && rows.contains(&"Sub".into()), "{rows:?}");
         assert_eq!(open, Vec::<String>::new(), "{r}");
     }
     // The same art as an EPS: its top-level layers open.
-    open(&mut s, "art.eps", &ai::eps(&ai::sample_data(), ai::page_ps()), json!({})).unwrap();
+    open(&mut s, "art.eps", &ai::eps(&ai::sample_data(), ai::page_ps()), json!({"postScriptAI": true})).unwrap();
     assert_eq!(open_rows(&s).1, ["Art", "Hidden"]);
     // Saved as .ai by Kasheeda, it opens with the rows it was saved with.
     let saved = s.execute("document.save", &json!({"format": "ai"})).unwrap();
     let bytes = vectorcraft_format::base64_decode(saved["dataBase64"].as_str().unwrap()).unwrap();
-    let r = open(&mut s, "again.ai", &bytes, json!({})).unwrap();
+    let r = open(&mut s, "again.ai", &bytes, json!({"postScriptAI": true})).unwrap();
     assert_eq!(r["restored"], json!(true), "{r}");
     assert_eq!(open_rows(&s).1, ["Art", "Hidden"]);
 }
@@ -2325,7 +2325,7 @@ fn install_width_copies(family: &str, name: &str) -> impl Fn(char) -> f64 + use<
 fn type_in_the_copy_its_pdf_part_sets_comes_back_in_it_from_a_save() {
     let (db, width) = (vectorcraft_text::FontDb::global(), install_width_copies("Pagewrt Ink", "PagewrtInk-Regular"));
     let mut s = Session::new();
-    let r = open(&mut s, "copies.ai", &type_in_copy_ai("PagewrtInk-Regular", true, 200.0, &width), json!({})).unwrap();
+    let r = open(&mut s, "copies.ai", &type_in_copy_ai("PagewrtInk-Regular", true, 200.0, &width), json!({"postScriptAI": true})).unwrap();
     let saved = s.execute("file.saveCopy", &json!({"format": "ai"})).unwrap();
     let bytes = vectorcraft_format::base64_decode(saved["dataBase64"].as_str().unwrap()).unwrap();
     let versions = |doc: &vectorcraft_doc::Document| -> Vec<String> {

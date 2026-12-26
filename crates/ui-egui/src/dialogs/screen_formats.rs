@@ -12,7 +12,7 @@ use std::cell::Cell;
 use std::rc::Rc;
 use std::sync::LazyLock;
 
-use craft::behavior::{ColumnWidth, IconId};
+use craft::behavior::{ColumnWidth, EditEvent, IconId};
 use craft::egui::{Response, Ui};
 use craft::host::PickRequest;
 use craft::ui::buttons::{Button, IconButton};
@@ -161,7 +161,17 @@ pub(crate) fn save_preset_row(ui: &mut Ui, fields: &mut Map<String, Value>) -> O
     let (mut pick, mut cancel) = (None, false);
     Row::new().show(ui, |ui, _| {
         Text::new(tl!("Name:")).shade(Shade::Muted).show(ui);
-        TextField::new(tl!("Name:"), Bind::bound(&mut typed)).id_salt("efs-save-preset").show(ui);
+        let out = TextField::new(tl!("Name:"), Bind::bound(&mut typed)).id_salt("efs-save-preset").show(ui);
+        // The name Save reads is the text the field shows, so a name typed and then clicked straight on Save
+        // enables it without the field losing focus first.
+        if let Some(shown) = out.value_text.clone() {
+            typed = shown;
+        }
+        for event in out.events.iter() {
+            if let EditEvent::Update { value, .. } = event {
+                typed = value.clone();
+            }
+        }
         let name = typed.trim();
         if Button::new(tl!("Save")).enabled(!name.is_empty()).show(ui).clicked() {
             pick = Some(PresetPick::Save(name.to_string()));
@@ -693,6 +703,14 @@ mod tests {
         set(&panel, "__savePreset", json!(""));
         panel.click_role("Name:", Role::TEXT_INPUT);
         panel.type_text("Fleet");
+        // Which of the two holds the typed name, the field or the dialog's map, tells whether the typing
+        // missed the field or the row stopped reading it.
+        println!(
+            "after typing Fleet: the Name: field shows {:?}, the dialog holds __savePreset {:?}, Save is {}",
+            panel.value_role("Name:", Role::TEXT_INPUT),
+            fields(&panel).get("__savePreset"),
+            if panel.enabled("Save") { "enabled" } else { "disabled" }
+        );
         assert!(panel.enabled("Save"), "typing a name enables Save before the field loses focus");
         panel.click("Save");
         panel.frame();

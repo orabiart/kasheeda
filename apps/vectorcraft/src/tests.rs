@@ -165,11 +165,13 @@ fn the_macos_bundle_opens_every_readable_format() {
 }
 
 /// The MIME types a Linux desktop gives each extension in `OPEN_EXTS` but `UNASSOCIATED_EXTS`
-/// (one row per type): shared-mime-info's, or one that `ai.storyteller.vectorcraft.mime.xml`
+/// (one row per type): shared-mime-info's, or one that `ai.storyteller.kasheeda.mime.xml`
 /// declares.
 const LINUX_TYPES: &[(&str, &str)] = &[
-    ("vectorcraft", "application/x-vectorcraft"),
-    ("drawcraft", "application/x-vectorcraft"),
+    ("ka", "application/x-kashida"),
+    ("kashida", "application/x-kashida"),
+    ("vectorcraft", "application/x-kashida"),
+    ("drawcraft", "application/x-kashida"),
     ("svg", "image/svg+xml"),
     ("svgz", "image/svg+xml-compressed"),
     ("pdf", "application/pdf"),
@@ -183,7 +185,8 @@ const LINUX_TYPES: &[(&str, &str)] = &[
     ("tif", "image/tiff"),
     ("tiff", "image/tiff"),
     ("bmp", "image/bmp"),
-    ("vctemplate", "application/x-vectorcraft-template"),
+    ("katemp", "application/x-kashida-template"),
+    ("kashtemplate", "application/x-kashida-template"),
     ("dxf", "image/vnd.dxf"),
     ("emf", "image/emf"),
     ("wmf", "image/wmf"),
@@ -225,8 +228,8 @@ const LINUX_BY_CONTENT: &[(&str, &str)] = &[(
 /// have.
 #[test]
 fn the_linux_desktop_entry_opens_every_readable_format() {
-    let desktop = include_str!("../../../packaging/linux/ai.storyteller.vectorcraft.desktop");
-    let mime = include_str!("../../../packaging/linux/ai.storyteller.vectorcraft.mime.xml");
+    let desktop = include_str!("../../../packaging/linux/ai.storyteller.kasheeda.desktop");
+    let mime = include_str!("../../../packaging/linux/ai.storyteller.kasheeda.mime.xml");
     let listed: Vec<&str> =
         desktop.lines().find_map(|l| l.strip_prefix("MimeType=")).unwrap_or_default().split(';').filter(|t| !t.is_empty()).collect();
     // Each type the MIME package declares, with the extensions of its globs and its `<magic>`

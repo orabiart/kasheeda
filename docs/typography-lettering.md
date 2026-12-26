@@ -75,8 +75,8 @@ a ligature, which becomes a single glyph outline.
 
 ## Saving and exporting your artwork
 
-- **Keep the project:** use **File → Save** to save `lettering-outlines.vectorcraft`. Retain
-  `lettering-editable.vectorcraft` separately for future wording or font changes. A native file keeps
+- **Keep the project:** use **File → Save** to save `lettering-outlines.kashida`. Retain
+  `lettering-editable.kashida` separately for future wording or font changes. A native file keeps
   editable text only where you have left text objects unconverted.
 - **Export vector artwork:** choose **File → Export → Export As…**, select **SVG** or **PDF**, and
   continue through the export options. The outlined letters are vector shapes in the output, not
@@ -109,6 +109,6 @@ lettering artwork, but exporting that artwork is only one part of making a font.
 - **I cannot install my modified letters as a font.** They are drawing objects. SVG/PDF export
   does not add the structure required by an installable font; see [Can Kasheeda create a font
   file?](#can-vectorcraft-create-a-font-file).
-- **How do I keep text editable?** Save the text in a native `.vectorcraft` file before outlining,
+- **How do I keep text editable?** Save the text in a native `.kashida` file before outlining,
   then use a different file name for the outlined version. Saving paths in the native format does
   not turn them back into text.

@@ -725,11 +725,11 @@ fn shape_builder_applies_a_merge_before_what_comes_next() {
             assert_eq!(s.doc().unwrap().selection.objects.len(), 41);
         }),
         ("a save", |s, _, dir| {
-            s.execute("file.saveAs", &json!({"path": dir.join("a.vectorcraft").to_string_lossy()})).unwrap();
+            s.execute("file.saveAs", &json!({"path": dir.join("a.ka").to_string_lossy()})).unwrap();
             assert!(!s.doc().unwrap().is_dirty(), "the file holds the merge");
         }),
         ("a save outside a command", |s, _, dir| {
-            let p = json!({"path": dir.join("b.vectorcraft").to_string_lossy()});
+            let p = json!({"path": dir.join("b.ka").to_string_lossy()});
             let plan = cmd::fileio::save_plan(s, cmd::fileio::SaveMode::SaveAs, &p).unwrap();
             assert_eq!(layer_children(s), 40, "planning a save leaves the document");
             let job = cmd::fileio::save_job(s, plan).unwrap();
@@ -1237,7 +1237,7 @@ fn shape_builder_cuts_gradient_shapes_from_a_pdf_along_their_outlines() {
     };
     let bytes = pdf(&[page], None);
     let mut s = Session::new();
-    s.execute("document.open", &json!({"name": "diamonds.pdf", "dataBase64": vectorcraft_format::base64_encode(&bytes)})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "diamonds.pdf", "dataBase64": vectorcraft_format::base64_encode(&bytes)})).unwrap();
     s.execute("select.all", &json!({})).unwrap();
     let r = s.execute("shapeBuilder.merge", &json!({"points": [[250, 100]]})).unwrap();
     let mut pieces: Vec<(f64, Rect, Paint)> =

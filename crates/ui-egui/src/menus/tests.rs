@@ -661,6 +661,29 @@ fn undo_and_redo_name_the_step_as_the_history_panel_does() {
     assert_eq!(shown(&mut app, "edit.redo"), "Redo Feather");
 }
 
+/// The Help menu reads in Arabic, and lists this app only: the suite's community links, the second
+/// GitHub row that opened the same repository, and the Safe Mode entry are gone.
+#[test]
+fn the_help_menu_reads_in_arabic_and_lists_this_app_only() {
+    let ar = crate::i18n::Lang::from_code("ar").expect("ar registered");
+    crate::i18n::set_current(ar);
+    let mut app = app_with_a_rectangle();
+    let shown = |app: &mut VectorcraftApp, id: &'static str| shown_label(app, id);
+    for (id, arabic) in [
+        ("help.commandPalette", "بحث في الأوامر…"),
+        ("help.discover", "مساعدة كشيدة…"),
+        ("help.copyTroubleshootingInfo", "نسخ معلومات استكشاف الأخطاء"),
+        ("help.github", "كشيدة على GitHub"),
+        ("help.about", "عن كشيدة"),
+    ] {
+        assert_eq!(shown(&mut app, id).as_deref(), Some(arabic), "{id} in Arabic");
+    }
+    for gone in ["help.discord", "help.website", "help.appPage", "help.safeMode"] {
+        assert!(shown(&mut app, gone).is_none(), "{gone} is no longer a Help row");
+    }
+    crate::i18n::set_current(crate::i18n::Lang::EN);
+}
+
 /// Type › Optical Margin Alignment runs `type.opticalMarginAlignment`, needs a selection, and
 /// is checked while the selected type has it on. Its check, and Type Orientation's, read the
 /// type inside a selected group too.
@@ -1409,12 +1432,12 @@ fn recent_files_track_opens_and_saves() {
         },
     );
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
-    let (a, b) = (dir.join("a.vectorcraft"), dir.join("b.vectorcraft"));
+    let (a, b) = (dir.join("a.kashida"), dir.join("b.kashida"));
     for p in [&a, &b, &a] {
         app.run("file.saveAs", json!({"path": p.to_string_lossy()})).unwrap();
     }
     assert_eq!(app.ui.recent_files, [a.to_string_lossy(), b.to_string_lossy()]);
-    assert_eq!(dynamic_label(&app, "file.openRecent2", ""), "b.vectorcraft");
+    assert_eq!(dynamic_label(&app, "file.openRecent2", ""), "b.kashida");
     assert!(enabled(&app, "file.openRecent2") && !enabled(&app, "file.openRecent3"));
     app.run("file.openRecent2", json!({})).unwrap();
     assert_eq!(app.session.documents().len(), 2);

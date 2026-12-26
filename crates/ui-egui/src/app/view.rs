@@ -479,6 +479,46 @@ impl VectorcraftApp {
         b
     }
 
+    /// The boxes of the document's top-level objects other than the selected ones: what the
+    /// floating Properties card keeps off, measured once per revision as the canvas reads it every
+    /// frame. A document with more than 64 top-level objects gives none: a traced photo's art is
+    /// one object, and a card may stand beside art that dense.
+    pub fn neighbour_bounds(&mut self) -> Vec<vectorcraft_geom::Rect> {
+        let Some(st) = self.session.active() else { return Vec::new() };
+        let key = (st.uid, st.revision);
+        if let Some((k, boxes)) = &self.canvas.neighbour_bounds
+            && *k == key
+        {
+            return boxes.clone();
+        }
+        // A drag moves the art under the tool every frame, so the key misses every frame and every
+        // child would be measured again: while a tool is in an interaction the boxes wait for the
+        // frame that ends it, which measures them where the drag leaves the art.
+        if self.canvas.key.as_ref().is_some_and(|k| k.interacting)
+            && let Some((k, boxes)) = &self.canvas.neighbour_bounds
+            && k.0 == key.0
+        {
+            return boxes.clone();
+        }
+        #[cfg(test)]
+        NEIGHBOUR_MEASURES.with(|n| n.set(n.get() + 1));
+        let mut boxes = Vec::new();
+        if let Some(children) = st.doc.children(None)
+            && children.len() <= 64
+        {
+            for node in children {
+                if !node.visible || st.selection.objects.contains(&node.id) {
+                    continue;
+                }
+                if let Some(b) = st.doc.bounds_of(&[node.id], true) {
+                    boxes.push(b);
+                }
+            }
+        }
+        self.canvas.neighbour_bounds = Some((key, boxes.clone()));
+        boxes
+    }
+
     /// The art and the artboards together, the span of the canvas's scroll bars: measured once
     /// per revision, as the canvas reads it every frame.
     pub fn content_bounds(&mut self) -> Option<vectorcraft_geom::Rect> {
@@ -495,6 +535,15 @@ impl VectorcraftApp {
         if let Some((_, b)) = self.canvas.content_bounds.iter().find(|(k, _)| *k == key) {
             return *b;
         }
+        // While a tool is in an interaction the art moves under it every frame, and its bounds with
+        // it: the walk waits for the frame that ends the interaction, which measures the art where
+        // the interaction leaves it. The bounds size the view and its scroll bars, and that frame
+        // sizes them again; a drag's own frames read the size the drag started with.
+        if self.canvas.key.as_ref().is_some_and(|k| k.interacting)
+            && let Some((_, b)) = self.canvas.content_bounds.iter().rev().find(|((uid, _), _)| *uid == st.uid)
+        {
+            return *b;
+        }
         #[cfg(test)]
         CONTENT_MEASURES.with(|n| n.set(n.get() + 1));
         let boards = st.doc.artboards.iter().map(|a| a.rect).reduce(|r, a| r.union(a));
@@ -504,6 +553,13 @@ impl VectorcraftApp {
         self.canvas.content_bounds.push((key, b));
         b
     }
+}
+
+#[cfg(test)]
+thread_local! {
+    /// How many times this thread measured the objects beside the selection
+    /// ([`VectorcraftApp::neighbour_bounds`]).
+    pub(crate) static NEIGHBOUR_MEASURES: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
 }
 
 #[cfg(test)]

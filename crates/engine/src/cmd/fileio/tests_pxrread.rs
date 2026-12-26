@@ -243,7 +243,7 @@ fn pxr_files_open_place_and_paste() {
     assert_eq!(detect("picture.dat", &f).map(|f| f.id), Some("pxr"), "by its magic number");
 
     let mut s = Session::new();
-    let r = s.execute("document.open", &json!({"name": "art.pxr", "dataBase64": b64(&f)})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "name": "art.pxr", "dataBase64": b64(&f)})).unwrap();
     assert_eq!((&r["format"], &r["warnings"]), (&json!("pxr"), &json!([])), "{r}");
     let size = s.doc().unwrap().doc.artboards[0].rect.size();
     s.execute("file.new", &json!({"width": 100, "height": 100})).unwrap();
@@ -320,7 +320,7 @@ fn pxr_files_open_place_and_paste() {
     }
     .unwrap();
     let mut t = Session::new();
-    t.execute("document.open", &json!({"name": "same.png", "dataBase64": b64(&png)})).unwrap();
+    t.execute("document.open", &json!({"postScriptAI": true, "name": "same.png", "dataBase64": b64(&png)})).unwrap();
     assert_eq!(t.doc().unwrap().doc.artboards[0].rect.size(), size);
 
     // Copied in a file manager, a Pixar file pastes as a bitmap.
@@ -360,7 +360,7 @@ fn damaged_files_are_refused_with_a_message() {
     let mut s = Session::new();
     s.execute("file.new", &json!({"width": 100, "height": 50})).unwrap();
     let before = s.doc().unwrap().doc.artboards[0].rect.size();
-    let e = s.execute("document.open", &json!({"name": "a.pxr", "dataBase64": vectorcraft_format::base64_encode(&rgb[..516])}));
+    let e = s.execute("document.open", &json!({"postScriptAI": true, "name": "a.pxr", "dataBase64": vectorcraft_format::base64_encode(&rgb[..516])}));
     assert!(e.expect_err("refused").to_string().contains(short));
     assert_eq!(s.doc().unwrap().doc.artboards[0].rect.size(), before);
 

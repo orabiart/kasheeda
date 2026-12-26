@@ -152,7 +152,7 @@ fn restore_main_window(window: &winit::window::Window, store: &Store, legacy: Op
 /// The window, Dock, taskbar and app-switcher icon: Kasheeda's own mark on its orange tile
 /// (`assets/app-icon/kasheeda-256.png`, drawn from the icon Mohammed drew). macOS keeps the version
 /// with Apple's transparent margin. The app ID matches
-/// `packaging/linux/ai.storyteller.vectorcraft.desktop` so Wayland docks find the launcher icon.
+/// `packaging/linux/ai.storyteller.kasheeda.desktop` so Wayland docks find the launcher icon.
 fn app_icon() -> egui::IconData {
     #[cfg(target_os = "macos")]
     let png: &[u8] = include_bytes!("../../../assets/app-icon/vectorcraft-macos-512.png");
@@ -260,7 +260,7 @@ struct App {
     last_frame_began: Option<std::time::Instant>,
 }
 
-/// `vectorcraft --help`. Headless work (convert, run, MCP) is `vectorcraft-cli`'s.
+/// `vectorcraft --help`. Headless work (convert, run, MCP) is `kasheeda-cli`'s.
 const USAGE: &str = "\
 Usage: vectorcraft [options] [files…]
 
@@ -298,8 +298,8 @@ Options:
 
 Any other argument starting with '-' is an error.
 
-Without a window (converting, scripting, the MCP server), use vectorcraft-cli:
-  vectorcraft-cli --help
+Without a window (converting, scripting, the MCP server), use kasheeda-cli:
+  kasheeda-cli --help
 ";
 
 /// The command line's options other than the automation roots and the control port.
@@ -574,6 +574,9 @@ fn finish_pending_update(nightly: bool) {
 }
 
 fn main() -> std::process::ExitCode {
+    // KASHEEDA: the phase-0 startup measurement starts here (KASHEEDA_STARTUP_TIMING=1 says so).
+    vectorcraft_ui_egui::startup_timing::start();
+    vectorcraft_ui_egui::startup_timing::reached_main();
     // The launch profile first: a nightly build self-isolates or uses the Launcher's profile here,
     // before the update helper, the logger, fonts or any saved state, and `--version` is answered
     // here too.
@@ -907,11 +910,26 @@ fn main() -> std::process::ExitCode {
                 // would install this program's own updater over the nightly build.
                 app.set_startup_update_check(!nightly);
                 load_prefs(&mut app, &settings);
+                // KASHEEDA: the user's own themes, in a Themes folder beside the preferences. The
+                // three the appearance page starts from are written once; a theme is a device
+                // setting, and `.katheme` is how it moves to another machine.
+                vectorcraft_ui_egui::theme::set_themes_dir(prefs_dir::prefs_dir().map(|d| d.join("Themes")));
+                vectorcraft_ui_egui::theme::write_theme_presets();
+                // KASHEEDA: the interface's language, resolved before the startup document. A new
+                // document's name and its first layer's name are the language's own ("بدون عنوان-١",
+                // "طبقة 1"), and until the first frame the session reads the preference as "auto",
+                // which the engine takes for English.
+                app.session.ui_language = Some(vectorcraft_ui_egui::i18n::LangExt::code(app.ui_language()).to_string());
+                // KASHEEDA: the picture of the floating cards is taken from this program running, so
+                // CI starts it on a page with a selected word (KASHEEDA_CARDS_DEMO=1).
+                if std::env::var_os("KASHEEDA_CARDS_DEMO").is_some() {
+                    cards_demo(&mut app);
+                }
                 safe_mode::after_start(&mut app, stopped);
                 // Loads started later (a preference change, the end of Safe Mode) are waited for,
                 // after the launch's own.
                 app.session.load_plugins_in_background(false);
-                // The saved PDF presets live in their own folder (also read by vectorcraft-cli),
+                // The saved PDF presets live in their own folder (also read by kasheeda-cli),
                 // which takes over from the copy the preferences file used to hold.
                 prefs_dir::attach_pdf_preset_store(&mut app.session);
                 // The custom dictionary's words, kept in their own file next to the preferences.
@@ -1115,6 +1133,21 @@ fn main() -> std::process::ExitCode {
             log::error!("Kasheeda stopped: {e}");
             std::process::ExitCode::FAILURE
         }
+    }
+}
+
+/// KASHEEDA: the document the floating-cards picture is taken of: a page with a word of Arabic
+/// type selected, so the Properties card stands beside it and the Layers and History cards sit at
+/// the canvas's bottom end. A selection is all the cards need, so a page whose type could not be
+/// made still shows them with a shape.
+fn cards_demo(app: &mut VectorcraftApp) {
+    let _ = app.run("file.new", serde_json::json!({ "width": 560, "height": 400 }));
+    let word = app.run("text.create", serde_json::json!({ "x": 90, "y": 150, "text": "كشيدة", "size": 110 }));
+    let id = word.ok().and_then(|v| v["id"].as_u64()).or_else(|| {
+        app.run("shape.rectangle", serde_json::json!({ "x": 90, "y": 150, "width": 300, "height": 120 })).ok().and_then(|v| v["id"].as_u64())
+    });
+    if let Some(id) = id {
+        let _ = app.run("select.set", serde_json::json!({ "ids": [id] }));
     }
 }
 

@@ -1,6 +1,6 @@
 //! Windows: the font files in DirectWrite's system font collection and those of the fonts GDI has
 //! loaded, scanned with the font folders (`vectorcraft_text::set_platform_font_files`). The desktop
-//! app and `vectorcraft-cli` (exports, MCP) both install it; the CLI shares this file.
+//! app and `kasheeda-cli` (exports, MCP) both install it; the CLI shares this file.
 //!
 //! Font services such as Adobe Fonts load their fonts with GDI at run time, from files in their
 //! own folders, without installing them: the font folders and the registry don't list them. Since

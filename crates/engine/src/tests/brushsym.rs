@@ -996,7 +996,7 @@ fn a_repeated_brush_name_is_numbered_when_the_document_opens() {
     s.execute("brush.apply", &json!({"name": "Nib", "ids": [a.0]})).unwrap();
     let saved = s.execute("document.serialize", &json!({})).unwrap()["dataBase64"].clone();
     let mut o = Session::new();
-    o.execute("document.open", &json!({"name": "a.vectorcraft", "dataBase64": saved})).unwrap();
+    o.execute("document.open", &json!({"postScriptAI": true, "name": "a.ka", "dataBase64": saved})).unwrap();
     let names = |o: &mut Session| -> Vec<String> {
         let list = o.execute("brush.list", &json!({})).unwrap();
         list["brushes"].as_array().unwrap().iter().map(|b| b["name"].as_str().unwrap().to_string()).collect()
@@ -1027,7 +1027,13 @@ fn brush_move_reorders_brushes_within_their_type() {
     };
     let undo = |s: &Session| s.doc().unwrap().history.undo.len();
     let before = names(&mut s, "");
-    assert_eq!(names(&mut s, "calligraphic"), ["3 pt. Round", "6 pt. Flat", "10 pt. Oval"]);
+    // The three built-ins come first, and the catalogue the document opens with follows them: how
+    // many brushes a document starts with is the library's business, not this test's.
+    let calligraphic = names(&mut s, "calligraphic");
+    assert_eq!(calligraphic[..3], ["3 pt. Round", "6 pt. Flat", "10 pt. Oval"]);
+    let expect = |first: [&str; 3]| -> Vec<String> {
+        first.iter().map(|n| (*n).to_string()).chain(calligraphic[3..].iter().cloned()).collect()
+    };
     let steps = undo(&s);
     // To index 0 of the calligraphic brushes: before the first; the other types stay where they are.
     let r = s.execute("brush.move", &json!({"name": "10 pt. Oval", "to": 0})).unwrap();
@@ -1037,10 +1043,10 @@ fn brush_move_reorders_brushes_within_their_type() {
     assert_eq!(undo(&s), steps + 1);
     // Several go in the order given, as one step.
     s.execute("brush.move", &json!({"names": ["6 pt. Flat", "3 pt. Round"], "to": 0, "type": "calligraphic"})).unwrap();
-    assert_eq!(names(&mut s, "calligraphic"), ["6 pt. Flat", "3 pt. Round", "10 pt. Oval"]);
+    assert_eq!(names(&mut s, "calligraphic"), expect(["6 pt. Flat", "3 pt. Round", "10 pt. Oval"]));
     assert_eq!(undo(&s), steps + 2);
     s.execute("edit.undo", &json!({})).unwrap();
-    assert_eq!(names(&mut s, "calligraphic"), ["10 pt. Oval", "3 pt. Round", "6 pt. Flat"]);
+    assert_eq!(names(&mut s, "calligraphic"), expect(["10 pt. Oval", "3 pt. Round", "6 pt. Flat"]));
     s.execute("edit.undo", &json!({})).unwrap();
     assert_eq!(names(&mut s, ""), before);
     // Into the scatter brushes, with a scatter brush, or with a `to` that isn't a whole number: an
@@ -1063,10 +1069,15 @@ fn brush_move_reorders_brushes_within_their_type() {
     // brushes of other types.
     s.execute("brush.new", &json!({"type": "calligraphic", "name": "Quill"})).unwrap();
     s.execute("brush.move", &json!({"name": "3 pt. Round"})).unwrap();
-    assert_eq!(names(&mut s, "calligraphic"), ["6 pt. Flat", "10 pt. Oval", "Quill", "3 pt. Round"]);
+    // The library's other calligraphic brushes keep their places between these two.
+    let c = names(&mut s, "calligraphic");
+    assert_eq!(c[..2], ["6 pt. Flat", "10 pt. Oval"]);
+    assert_eq!(c[c.len() - 2..], ["Quill", "3 pt. Round"]);
     assert_eq!(names(&mut s, "").last().map(String::as_str), Some("3 pt. Round"));
     s.execute("brush.move", &json!({"name": "6 pt. Flat", "to": 99})).unwrap();
-    assert_eq!(names(&mut s, "calligraphic"), ["10 pt. Oval", "Quill", "3 pt. Round", "6 pt. Flat"]);
+    let c = names(&mut s, "calligraphic");
+    assert_eq!(c.first().map(String::as_str), Some("10 pt. Oval"));
+    assert_eq!(c[c.len() - 3..], ["Quill", "3 pt. Round", "6 pt. Flat"]);
     s.execute("brush.move", &json!({"name": "Leaves", "to": 1})).unwrap();
     assert_eq!(names(&mut s, "scatter"), ["Dots", "Leaves", "Confetti"]);
 }

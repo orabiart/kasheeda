@@ -96,21 +96,21 @@ fn a_50k_path_save_returns_at_once_and_the_file_appears_later() {
     let gate = Gate::default();
     let (mut app, files) = app(gate.clone());
     app.session.add_document(paths(50_000), None);
-    let r = app.run("file.save", json!({"path": "/docs/big.vectorcraft"})).unwrap();
-    assert_eq!((r["background"].as_bool(), r["path"].as_str()), (Some(true), Some("/docs/big.vectorcraft")));
+    let r = app.run("file.save", json!({"path": "/docs/big.kashida"})).unwrap();
+    assert_eq!((r["background"].as_bool(), r["path"].as_str()), (Some(true), Some("/docs/big.kashida")));
     assert!(written(&files).is_empty(), "nothing written yet");
     assert_eq!(app.background.jobs.len(), 1);
-    assert!(app.ui.status.starts_with("Saving big.vectorcraft"));
+    assert!(app.ui.status.starts_with("Saving big.kashida"));
     // The file is the document's once it is written (and its dates are stamped then, #1721: until
     // then this document, never edited, is as it was).
     assert!(!app.session.doc().unwrap().is_dirty() && app.session.doc().unwrap().path.is_none());
     gate.open();
     background::wait_all(&mut app);
-    assert_eq!(written(&files), ["/docs/big.vectorcraft"]);
+    assert_eq!(written(&files), ["/docs/big.kashida"]);
     let st = app.session.doc().unwrap();
     assert!(!st.is_dirty());
-    assert_eq!(st.path.as_deref(), Some("/docs/big.vectorcraft"));
-    assert_eq!(app.ui.status, "Saved /docs/big.vectorcraft");
+    assert_eq!(st.path.as_deref(), Some("/docs/big.kashida"));
+    assert_eq!(app.ui.status, "Saved /docs/big.kashida");
     let bytes = files.lock().unwrap()[0].1.clone();
     assert_eq!(vectorcraft_format::load(&bytes).unwrap().node_count(), 50_001);
 }
@@ -121,7 +121,7 @@ fn the_dirty_state_follows_the_snapshot() {
     let (mut app, files) = app(gate.clone());
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
     app.run("shape.rectangle", json!({"x": 0, "y": 0, "width": 10, "height": 10})).unwrap();
-    app.run("file.save", json!({"path": "/docs/a.vectorcraft"})).unwrap();
+    app.run("file.save", json!({"path": "/docs/a.kashida"})).unwrap();
     // Edited while the file is written: still modified afterwards.
     app.run("shape.rectangle", json!({"x": 20, "y": 0, "width": 10, "height": 10})).unwrap();
     gate.open();
@@ -148,7 +148,7 @@ fn exports_run_in_the_background_and_the_preference_turns_both_off() {
     // Preferences off: at once, through the ordinary writer (which this app refuses).
     app.session.execute("prefs.set", &json!({"values": {"backgroundSave": false, "backgroundExport": false}})).unwrap();
     assert!(io::export(&mut app, Some("svg"), Some("/out/b.svg".into()), &json!({})).is_err());
-    assert!(app.run("file.save", json!({"path": "/docs/x.vectorcraft"})).is_err());
+    assert!(app.run("file.save", json!({"path": "/docs/x.kashida"})).is_err());
     assert!(app.background.jobs.is_empty());
 }
 
@@ -192,11 +192,11 @@ fn a_background_save_names_its_format_and_unused_options_at_once() {
     assert_eq!(warnings[1], "`compress` was not used: SVG files don't read it", "{r}");
     gate.open();
     background::wait_all(&mut app);
-    let r = app.run("file.save", json!({"path": "/out/b.vectorcraft", "compress": true})).unwrap();
+    let r = app.run("file.save", json!({"path": "/out/b.kashida", "compress": true})).unwrap();
     assert_eq!((r["background"].as_bool(), r["format"].as_str()), (Some(true), Some("vectorcraft")), "{r}");
     assert_eq!(r["warnings"], json!([]), "{r}");
     background::wait_all(&mut app);
-    assert_eq!(written(&files), ["/out/a.svg", "/out/b.vectorcraft"]);
+    assert_eq!(written(&files), ["/out/a.svg", "/out/b.kashida"]);
 }
 
 #[test]
@@ -251,7 +251,7 @@ fn a_canceled_save_writes_nothing_and_keeps_the_document_modified() {
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
     let first = app.session.active().unwrap().uid;
     // The first save holds the worker at the gate, past its last check: it still writes.
-    app.run("file.save", json!({"path": "/docs/first.vectorcraft"})).unwrap();
+    app.run("file.save", json!({"path": "/docs/first.kashida"})).unwrap();
     writing.wait();
     assert!(!crate::menus::enabled(&app, "file.cancelExport"), "a save is not an export");
     io::export(&mut app, Some("svg"), Some("/out/c.svg".into()), &json!({})).unwrap();
@@ -267,16 +267,16 @@ fn a_canceled_save_writes_nothing_and_keeps_the_document_modified() {
     assert!(!crate::menus::enabled(&app, "file.cancelSave"));
     gate.open();
     background::wait_all(&mut app);
-    assert_eq!(written(&files), ["/docs/first.vectorcraft", "/out/c.svg"]);
+    assert_eq!(written(&files), ["/docs/first.kashida", "/out/c.svg"]);
     fn doc(app: &VectorcraftApp, uid: u64) -> &vectorcraft_engine::DocState {
         app.session.documents().iter().find(|d| d.uid == uid).unwrap()
     }
     let st = doc(&app, first);
-    assert_eq!(st.path.as_deref(), Some("/docs/first.vectorcraft"), "written before the Cancel took effect");
+    assert_eq!(st.path.as_deref(), Some("/docs/first.kashida"), "written before the Cancel took effect");
     let st = doc(&app, second);
     assert!(st.is_dirty() && st.path.is_none(), "the canceled save left the document as it was");
     assert_eq!(st.format, "vectorcraft");
-    assert!(io::recent_files(&app).iter().any(|p| p == "/docs/first.vectorcraft"));
+    assert!(io::recent_files(&app).iter().any(|p| p == "/docs/first.kashida"));
     assert!(!io::recent_files(&app).iter().any(|p| p == "/docs/second.svg"));
     assert!(app.told.0.is_empty(), "no error is shown");
     // The export's line came after the Cancel: the canceled save leaves it.
@@ -304,18 +304,18 @@ fn a_line_set_after_cancel_save_stays() {
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
     let first = app.session.active().unwrap().uid;
     // The first save holds the worker at the gate, past its last check: it still writes.
-    app.run("file.save", json!({"path": "/docs/first.vectorcraft"})).unwrap();
+    app.run("file.save", json!({"path": "/docs/first.kashida"})).unwrap();
     writing.wait();
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
-    app.run("file.save", json!({"path": "/docs/second.vectorcraft"})).unwrap();
+    app.run("file.save", json!({"path": "/docs/second.kashida"})).unwrap();
     assert_eq!(app.run("file.cancelSave", json!({})).unwrap()["cancelled"], 2);
     assert_eq!(app.ui.status, io::SAVE_CANCELED);
     app.status("Another command's line");
     gate.open();
     background::wait_all(&mut app);
-    assert_eq!(written(&files), ["/docs/first.vectorcraft"]);
+    assert_eq!(written(&files), ["/docs/first.kashida"]);
     let st = app.session.documents().iter().find(|d| d.uid == first).unwrap();
-    assert_eq!(st.path.as_deref(), Some("/docs/first.vectorcraft"), "the first save still finished");
+    assert_eq!(st.path.as_deref(), Some("/docs/first.kashida"), "the first save still finished");
     assert_eq!(app.ui.status, "Another command's line");
 }
 
@@ -341,7 +341,7 @@ fn a_cancel_after_a_streamed_save_is_filled_cancels_it() {
     threaded(&mut app);
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
     app.run("shape.rectangle", json!({"x": 0, "y": 0, "width": 10, "height": 10})).unwrap();
-    let r = app.run("file.save", json!({"path": "/docs/streamed.vectorcraft"})).unwrap();
+    let r = app.run("file.save", json!({"path": "/docs/streamed.kashida"})).unwrap();
     assert_eq!(r["background"], true, "{r}");
     filled.wait();
     assert_eq!(app.run("file.cancelSave", json!({})).unwrap()["cancelled"], 1);
@@ -358,14 +358,14 @@ fn quitting_waits_for_background_saves() {
     let gate = Gate::default();
     let (mut app, files) = app(gate.clone());
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
-    app.run("file.save", json!({"path": "/docs/q.vectorcraft"})).unwrap();
+    app.run("file.save", json!({"path": "/docs/q.kashida"})).unwrap();
     let waited = gate.open_on_wait();
     // Without waiting, the document would still count as modified and Quit would ask about it.
     let r: Value = app.run("app.quit", json!({})).unwrap();
     assert!(waited.get(), "Quit waited for the save");
     assert!(r.is_null(), "{r}");
     assert_eq!(app.ui.status, "quit");
-    assert_eq!(written(&files), ["/docs/q.vectorcraft"]);
+    assert_eq!(written(&files), ["/docs/q.kashida"]);
 }
 
 /// The status bar's texts in one headless frame.
@@ -381,7 +381,7 @@ fn the_status_bar_shows_progress() {
     let gate = Gate::default();
     let (mut app, _) = app(gate.clone());
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
-    app.run("file.save", json!({"path": "/docs/p.vectorcraft"})).unwrap();
+    app.run("file.save", json!({"path": "/docs/p.kashida"})).unwrap();
     io::export(&mut app, Some("svg"), Some("/out/p.svg".into()), &json!({})).unwrap();
     let busy = status_bar_texts(&mut app);
     assert!(busy.iter().any(|t| t == "Saving p.vectorcraft… (+1)"), "{busy:?}");
@@ -411,7 +411,7 @@ fn a_background_save_keeps_a_newer_status_on_success() {
     let gate = Gate::default();
     let (mut app, files) = app(gate.clone());
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
-    app.run("file.save", json!({"path": "/docs/n.vectorcraft"})).unwrap();
+    app.run("file.save", json!({"path": "/docs/n.kashida"})).unwrap();
     assert_eq!(app.ui.status, "Saving n.vectorcraft…");
     io::show_with_notes(&mut app, "Newer".into(), vec!["a note".into()]);
     gate.open();
@@ -419,11 +419,11 @@ fn a_background_save_keeps_a_newer_status_on_success() {
     assert_eq!(app.ui.status, "Newer");
     assert_eq!(app.ui.status_notes, Some(("Newer".to_string(), vec!["a note".to_string()])));
     // The save itself completes all the same.
-    assert_eq!(written(&files), ["/docs/n.vectorcraft"]);
+    assert_eq!(written(&files), ["/docs/n.kashida"]);
     let st = app.session.doc().unwrap();
     assert!(!st.is_dirty());
-    assert_eq!(st.path.as_deref(), Some("/docs/n.vectorcraft"));
-    assert_eq!(app.ui.recent_files.first().map(String::as_str), Some("/docs/n.vectorcraft"));
+    assert_eq!(st.path.as_deref(), Some("/docs/n.kashida"));
+    assert_eq!(app.ui.recent_files.first().map(String::as_str), Some("/docs/n.kashida"));
 }
 
 #[test]
@@ -432,7 +432,7 @@ fn a_background_save_keeps_a_newer_status_on_failure() {
     let mut app = failing(gate.clone(), "disk full");
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
     app.run("shape.rectangle", json!({"x": 0, "y": 0, "width": 10, "height": 10})).unwrap();
-    app.run("file.save", json!({"path": "/docs/f.vectorcraft"})).unwrap();
+    app.run("file.save", json!({"path": "/docs/f.kashida"})).unwrap();
     app.status("Newer");
     gate.open();
     background::wait_all(&mut app);
@@ -451,14 +451,14 @@ fn a_background_save_reports_when_its_progress_line_is_current() {
     let gate = Gate::default();
     let (mut good, _) = app(gate.clone());
     good.run("file.new", json!({"width": 100, "height": 100})).unwrap();
-    good.run("file.save", json!({"path": "/docs/c.vectorcraft"})).unwrap();
+    good.run("file.save", json!({"path": "/docs/c.kashida"})).unwrap();
     gate.open();
     background::wait_all(&mut good);
-    assert_eq!(good.ui.status, "Saved /docs/c.vectorcraft");
+    assert_eq!(good.ui.status, "Saved /docs/c.kashida");
     let gate = Gate::default();
     let mut bad = failing(gate.clone(), "disk full");
     bad.run("file.new", json!({"width": 100, "height": 100})).unwrap();
-    bad.run("file.save", json!({"path": "/docs/f.vectorcraft"})).unwrap();
+    bad.run("file.save", json!({"path": "/docs/f.kashida"})).unwrap();
     gate.open();
     background::wait_all(&mut bad);
     assert!(bad.ui.status.starts_with("Saving f.vectorcraft failed: ") && bad.ui.status.contains("disk full"), "{}", bad.ui.status);
@@ -467,7 +467,7 @@ fn a_background_save_reports_when_its_progress_line_is_current() {
         let gate = Gate::default();
         let mut app = if ok { app(gate.clone()).0 } else { failing(gate.clone(), "disk full") };
         app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
-        app.run("file.save", json!({"path": "/docs/s.vectorcraft"})).unwrap();
+        app.run("file.save", json!({"path": "/docs/s.kashida"})).unwrap();
         app.status("Other");
         app.status("Saving s.vectorcraft…");
         gate.open();
@@ -566,27 +566,27 @@ fn request(app: &mut VectorcraftApp, tx: &std::sync::mpsc::Sender<ControlRequest
 fn control_saves_and_exports_with_wait_reply_once_written() {
     let gate = Gate::default();
     let (mut app, tx, files) = controlled(gate.clone(), None);
-    let r = request(&mut app, &tx, "app.save", json!({"path": "/docs/w.vectorcraft", "wait": true}));
+    let r = request(&mut app, &tx, "app.save", json!({"path": "/docs/w.kashida", "wait": true}));
     assert_eq!(r["ok"], true, "{r}");
-    assert!(r["result"].get("background").is_none() && r["result"]["path"] == "/docs/w.vectorcraft", "{r}");
-    assert_eq!(written(&files), ["/docs/w.vectorcraft"], "written before the reply");
+    assert!(r["result"].get("background").is_none() && r["result"]["path"] == "/docs/w.kashida", "{r}");
+    assert_eq!(written(&files), ["/docs/w.kashida"], "written before the reply");
     let st = app.session.doc().unwrap();
-    assert!(!st.is_dirty() && st.path.as_deref() == Some("/docs/w.vectorcraft"));
-    assert_eq!(app.ui.status, "Saved /docs/w.vectorcraft");
+    assert!(!st.is_dirty() && st.path.as_deref() == Some("/docs/w.kashida"));
+    assert_eq!(app.ui.status, "Saved /docs/w.kashida");
     let r = request(&mut app, &tx, "app.export", json!({"path": "/out/w.svg", "wait": true}));
     assert_eq!(r["ok"], true, "{r}");
     assert!(r["result"].get("background").is_none() && r["result"]["path"] == "/out/w.svg", "{r}");
-    assert_eq!(written(&files), ["/docs/w.vectorcraft", "/out/w.svg"]);
+    assert_eq!(written(&files), ["/docs/w.kashida", "/out/w.svg"]);
     assert!(app.background.jobs.is_empty());
 
-    for (method, path) in [("app.save", "/docs/later.vectorcraft"), ("app.export", "/out/later.svg")] {
+    for (method, path) in [("app.save", "/docs/later.kashida"), ("app.export", "/out/later.svg")] {
         let r = request(&mut app, &tx, method, json!({"path": path, "wait": false}));
         assert_eq!(r["result"]["background"], true, "{method}: {r}");
     }
     assert_eq!(written(&files).len(), 2, "the gate holds the worker");
     gate.open();
     background::wait_all(&mut app);
-    assert_eq!(written(&files), ["/docs/w.vectorcraft", "/out/w.svg", "/docs/later.vectorcraft", "/out/later.svg"]);
+    assert_eq!(written(&files), ["/docs/w.kashida", "/out/w.svg", "/docs/later.kashida", "/out/later.svg"]);
 }
 
 /// An export with `wait: true` to the file a background export is still writing replies after both
@@ -628,11 +628,11 @@ fn a_panic_while_waiting_leaves_background_saves_on() {
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
     let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| background::in_foreground(&mut app, |_| panic!("an encoder bug"))));
     assert!(r.is_err());
-    let r = app.run("file.save", json!({"path": "/docs/after.vectorcraft"})).unwrap();
+    let r = app.run("file.save", json!({"path": "/docs/after.kashida"})).unwrap();
     assert_eq!(r["background"], true, "{r}");
     gate.open();
     background::wait_all(&mut app);
-    assert_eq!(written(&files), ["/docs/after.vectorcraft"]);
+    assert_eq!(written(&files), ["/docs/after.kashida"]);
 }
 
 /// A save or export with `wait: true` that fails replies with the error.
@@ -641,14 +641,14 @@ fn control_saves_and_exports_with_wait_reply_with_the_error() {
     let gate = Gate::default();
     gate.open();
     let (mut app, tx, files) = controlled(gate, Some("disk full"));
-    for (method, path) in [("app.save", "/docs/f.vectorcraft"), ("app.export", "/out/f.svg")] {
+    for (method, path) in [("app.save", "/docs/f.kashida"), ("app.export", "/out/f.svg")] {
         let r = request(&mut app, &tx, method, json!({"path": path, "wait": true}));
         assert_eq!(r["ok"], false, "{method}: {r}");
         assert!(r["error"].as_str().unwrap().contains("disk full"), "{method}: {r}");
     }
     assert!(app.session.doc().unwrap().path.is_none(), "the document keeps no file");
     // Without it the reply comes first, and the failure only reaches the status bar.
-    let r = request(&mut app, &tx, "app.save", json!({"path": "/docs/f.vectorcraft"}));
+    let r = request(&mut app, &tx, "app.save", json!({"path": "/docs/f.kashida"}));
     assert_eq!(r["result"]["background"], true, "{r}");
     background::wait_all(&mut app);
     assert!(written(&files).is_empty());
@@ -658,7 +658,7 @@ fn control_saves_and_exports_with_wait_reply_with_the_error() {
 fn bad_options_fail_before_going_to_the_background() {
     let (mut app, files) = app(Gate::default());
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
-    for bad in [json!({"path": "/docs/v.vectorcraft", "version": 9}), json!({"path": "/docs/v.vectorcraft", "version": 1, "compress": true})] {
+    for bad in [json!({"path": "/docs/v.kashida", "version": 9}), json!({"path": "/docs/v.kashida", "version": 1, "compress": true})] {
         assert!(app.run("file.save", bad.clone()).is_err(), "{bad}");
     }
     assert!(app.background.jobs.is_empty() && written(&files).is_empty());

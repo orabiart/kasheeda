@@ -836,7 +836,7 @@ fn relink_with_copy_refuses_a_dcs_file_with_plate_files() {
     let docs = dir.join("docs");
     std::fs::create_dir_all(&docs).unwrap();
     let mut s = session();
-    s.execute("document.save", &json!({ "path": docs.join("doc.vectorcraft").to_string_lossy() })).unwrap();
+    s.execute("document.save", &json!({ "path": docs.join("doc.ka").to_string_lossy() })).unwrap();
     let png = dir.join("plain.png");
     image::RgbImage::from_pixel(2, 2, image::Rgb([9, 9, 9])).save(&png).unwrap();
     let r = s.execute("file.place", &json!({ "path": png.to_string_lossy() })).unwrap();
@@ -854,14 +854,14 @@ fn relink_with_copy_refuses_a_dcs_file_with_plate_files() {
 fn a_saved_document_reads_the_plates_again_and_prints_the_spot_ink() {
     let dir = temp_dir("saved");
     let path = write(&dir, "pic.eps", &two_plates());
-    let saved = dir.join("doc.vectorcraft").to_string_lossy().into_owned();
+    let saved = dir.join("doc.ka").to_string_lossy().into_owned();
     let mut s = session();
     s.execute("file.place", &json!({ "path": path })).unwrap();
     let unused = s.execute("swatch.unused", &json!({})).unwrap();
     assert!(!unused["names"].as_array().unwrap().iter().any(|n| n == "PANTONE 185 C"), "the plate's swatch is in use: {unused}");
     s.execute("document.save", &json!({ "path": saved })).unwrap();
     let mut s = Session::new();
-    s.execute("document.open", &json!({ "path": saved })).unwrap();
+    s.execute("document.open", &json!({ "postScriptAI": true, "path": saved })).unwrap();
     let list = s.execute("links.list", &json!({})).unwrap();
     assert_eq!(list["links"][0]["format"], "DCS");
     assert_eq!(list["links"][0]["status"], "ok");
@@ -886,13 +886,13 @@ fn a_saved_document_reads_the_plates_again_with_the_low_resolution_eps_proxy() {
     };
     let file = single_file(&[("Cyan", wide(0)), ("PANTONE 185 C", wide(128))], "%%CMYKCustomColor: 0 .91 .76 0 (PANTONE 185 C)\n");
     let path = write(&dir, "pic.eps", &file);
-    let saved = dir.join("doc.vectorcraft").to_string_lossy().into_owned();
+    let saved = dir.join("doc.ka").to_string_lossy().into_owned();
     let mut s = session();
     s.execute("file.place", &json!({ "path": path })).unwrap();
     s.execute("document.save", &json!({ "path": saved })).unwrap();
     let mut s = Session::new();
     s.execute("prefs.set", &json!({"key": "lowResProxyEps", "value": true})).unwrap();
-    s.execute("document.open", &json!({ "path": saved })).unwrap();
+    s.execute("document.open", &json!({ "postScriptAI": true, "path": saved })).unwrap();
     let list = s.execute("links.list", &json!({})).unwrap();
     assert_eq!(list["links"][0]["format"], "DCS", "{list}");
     let id = NodeId(list["links"][0]["id"].as_u64().unwrap());

@@ -55,7 +55,7 @@ fn jxl_images_open_and_place_with_their_pixels_and_alpha() {
     assert!(is_jxl(&bare) && is_jxl(&boxed) && !is_jxl(b"\xff\xd8\xff"));
     for (name, bytes) in [("bare.jxl", &bare), ("boxed.jxl", &boxed), ("named-wrong.png", &boxed)] {
         let mut s = Session::new();
-        let r = s.execute("document.open", &json!({"name": name, "dataBase64": b64(bytes)})).unwrap_or_else(|e| panic!("{name}: {e}"));
+        let r = s.execute("document.open", &json!({"postScriptAI": true, "name": name, "dataBase64": b64(bytes)})).unwrap_or_else(|e| panic!("{name}: {e}"));
         assert_eq!(r["format"], "jxl", "{name}: told by its content");
         let ab = s.doc().unwrap().doc.artboards[0].rect;
         assert_eq!((ab.width(), ab.height()), (3.0, 2.0), "{name}: 72 ppi, one point a pixel");
@@ -106,7 +106,7 @@ fn container_exif_resolution_sizes_open_and_place() {
     assert_eq!(super::ppi::resolution(&f), Some((144.0, 72.0)));
     assert_eq!(super::ppi::resolution(&bare), None);
     let mut s = Session::new();
-    s.execute("document.open", &json!({"name": "resolved.jxl", "dataBase64": b64(&f)})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "resolved.jxl", "dataBase64": b64(&f)})).unwrap();
     let rect = s.doc().unwrap().doc.artboards[0].rect;
     assert_eq!((rect.width(), rect.height()), (1.5, 2.0));
     s.execute("file.new", &json!({"width": 100, "height": 100})).unwrap();
@@ -152,7 +152,7 @@ fn sixteen_bit_samples_become_eight_bits() {
     let gray: Vec<u8> = [0xffffu16, 0x8080, 0x0000, 0x4040].iter().flat_map(|v| v.to_ne_bytes()).collect();
     let f = container(&jxl(2, 2, ColorSpace::Luma, BitDepth::Sixteen, &gray));
     let mut s = Session::new();
-    s.execute("document.open", &json!({"name": "gray.jxl", "dataBase64": b64(&f)})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "gray.jxl", "dataBase64": b64(&f)})).unwrap();
     assert_eq!(stored_pixels(&s), [[255, 255, 255, 255], [128, 128, 128, 255], [0, 0, 0, 255], [64, 64, 64, 255]]);
 }
 
@@ -181,7 +181,7 @@ fn an_image_too_large_is_refused_from_its_header() {
     let huge = header_only(100_000, 100_000);
     assert_eq!(decode(&huge, MAX_RASTER_ALLOC).unwrap_err(), "an image of 100000 × 100000 pixels is too large to draw");
     let mut s = Session::new();
-    let e = s.execute("document.open", &json!({"name": "huge.jxl", "dataBase64": b64(&huge)})).unwrap_err().to_string();
+    let e = s.execute("document.open", &json!({"postScriptAI": true, "name": "huge.jxl", "dataBase64": b64(&huge)})).unwrap_err().to_string();
     assert!(e.contains("too large to draw"), "{e}");
     // The allowance counts RGBA bytes: 3 × 2 pixels take 24.
     assert!(decode(&rgba8(), 23).unwrap_err().contains("too large"));

@@ -167,7 +167,7 @@ async fn run(host: Host, canvas: web_sys::HtmlCanvasElement, moving: Option<Movi
                         app
                     }
                     None => {
-                        // `window.vectorcraft`: the page's control channel (crate::api).
+                        // `window.kashida`: the page's control channel (crate::api).
                         let (control_tx, control_rx) = std::sync::mpsc::channel();
                         crate::api::connect(Some(control_tx), host.inbox.page.clone(), ctx.clone());
                         if let Err(e) = crate::api::install() {

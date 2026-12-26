@@ -222,7 +222,7 @@ fn reopening_an_open_file_focuses_its_tab() {
     let d = std::env::temp_dir().join(format!("vc-home-reopen-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&d);
     std::fs::create_dir_all(&d).unwrap();
-    let path = d.join("doc.vectorcraft").to_string_lossy().to_string();
+    let path = d.join("doc.kashida").to_string_lossy().to_string();
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
     app.run("shape.rectangle", json!({"x": 1, "y": 2, "width": 10, "height": 10})).unwrap();
     app.run("file.saveAs", json!({"path": path})).unwrap();
@@ -247,19 +247,19 @@ fn reopening_an_open_file_focuses_its_tab() {
     app.run("file.close", json!({})).unwrap();
     back(&mut app);
     // File › Open with a path (an open dialog's answer, `app.open`), and a path spelled differently.
-    let other = d.join(".").join("doc.vectorcraft").to_string_lossy().to_string();
+    let other = d.join(".").join("doc.kashida").to_string_lossy().to_string();
     assert_eq!(app.run("file.open", json!({"path": other})).unwrap()["activated"], true);
     assert_eq!(focused(&app, "file.open"), uid);
     app.run("document.activate", json!({"index": 1})).unwrap();
     app.run("file.close", json!({})).unwrap();
     back(&mut app);
     // A drop.
-    crate::place::drop_files(&mut app, vec![(crate::place::DropTarget::Open, ("doc.vectorcraft".into(), Some(path.clone()), vec![]))]);
+    crate::place::drop_files(&mut app, vec![(crate::place::DropTarget::Open, ("doc.kashida".into(), Some(path.clone()), vec![]))]);
     assert_eq!(focused(&app, "drop"), uid);
     let _ = std::fs::remove_dir_all(d);
 }
 
-/// An app with `doc.vectorcraft` saved in a fresh folder `name`, open in the first tab, and an
+/// An app with `doc.kashida` saved in a fresh folder `name`, open in the first tab, and an
 /// untitled document active in the second → (app, folder, document path).
 fn saved_and_another(name: &str) -> (VectorcraftApp, std::path::PathBuf, String) {
     let services = crate::Services {
@@ -271,7 +271,7 @@ fn saved_and_another(name: &str) -> (VectorcraftApp, std::path::PathBuf, String)
     let d = std::env::temp_dir().join(format!("vc-reopen-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&d);
     std::fs::create_dir_all(&d).unwrap();
-    let path = d.join("doc.vectorcraft").to_string_lossy().to_string();
+    let path = d.join("doc.kashida").to_string_lossy().to_string();
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
     app.run("file.saveAs", json!({"path": path})).unwrap();
     app.run("file.new", json!({})).unwrap();
@@ -348,7 +348,7 @@ fn a_queued_reopen_keeps_the_roots_it_was_asked_in() {
     let (inside, outside) = (d.join("inside"), d.join("outside"));
     std::fs::create_dir_all(&inside).unwrap();
     std::fs::create_dir_all(&outside).unwrap();
-    let path = inside.join("doc.vectorcraft").to_string_lossy().to_string();
+    let path = inside.join("doc.kashida").to_string_lossy().to_string();
     app.run("document.activate", json!({"index": 0})).unwrap();
     app.run("file.saveAs", json!({"path": path})).unwrap();
     app.run("document.activate", json!({"index": 1})).unwrap();
@@ -358,7 +358,7 @@ fn a_queued_reopen_keeps_the_roots_it_was_asked_in() {
     assert_eq!(file_access::confine(roots.as_ref(), || crate::io::open_reporting(&mut app, &path)).unwrap(), serde_json::Value::Null);
     // Closed, and its file swapped for a link to one outside the roots.
     app.session.execute("file.close", &json!({"index": 0})).unwrap();
-    let away = outside.join("doc.vectorcraft");
+    let away = outside.join("doc.kashida");
     std::fs::rename(&path, &away).unwrap();
     std::os::unix::fs::symlink(&away, &path).unwrap();
     close_prompt(&mut app, &ctx);

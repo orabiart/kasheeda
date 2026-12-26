@@ -7,7 +7,9 @@ use std::path::{Path, PathBuf};
 
 use vectorcraft_doc::{Document, ImageObject, LinkInfo, Node, NodeKind};
 use vectorcraft_geom::Rect;
-use vectorcraft_svg::{ImportOptions, MAX_NESTED_SVG_IMAGES, MAX_NESTED_SVG_READS, SvgError, import_with, import_with_report, import_within};
+use vectorcraft_svg::{
+    ImportOptions, MAX_NESTED_SVG_IMAGES, MAX_NESTED_SVG_READS, SvgError, import_finding_report, import_with, import_with_report, import_within,
+};
 use vectorcraft_testkit::raster::{Image, assert_similar, render_artboard};
 
 fn svg(body: &str) -> String {
@@ -1072,4 +1074,23 @@ fn entities_repeated_in_element_content_are_refused_and_namespace_entities_impor
     let ns = r#"<?xml version="1.0"?><!DOCTYPE svg [<!ENTITY ns_svg "http://www.w3.org/2000/svg">]><svg xmlns="&ns_svg;" width="10" height="10"><rect width="5" height="5"/></svg>"#;
     let (d, _) = import_with(ns, &ImportOptions::default()).unwrap();
     assert_eq!(art(&d).len(), 1, "the rectangle");
+}
+
+/// What the import leaves out of a file is marked apart from its other warnings: an inline script
+/// and flowed text with no region are losses the file still holds, a plain approximation is not.
+#[test]
+fn what_the_import_leaves_out_is_reported_apart_from_its_warnings() {
+    let lossy = svg(
+        r#"<rect width="5" height="5"/><flowRoot xml:space="preserve"><flowPara>Flowed</flowPara></flowRoot><script type="text/javascript">alert("x")</script>"#,
+    );
+    let (_, report, _) = import_finding_report(&lossy, &ImportOptions::default(), &std::collections::HashSet::new()).unwrap();
+    assert!(report.left_out.iter().any(|n| n.contains("flowed text (flowRoot)")), "{:?}", report.left_out);
+    assert!(report.left_out.iter().any(|n| n.contains("inline scripts")), "{:?}", report.left_out);
+    // The same notes stay warnings, so the panel still lists them.
+    for note in &report.left_out {
+        assert!(report.warnings.contains(note), "{note} is a warning too: {:?}", report.warnings);
+    }
+    // A file nothing was left out of reports no losses.
+    let (_, plain, _) = import_finding_report(&svg(""), &ImportOptions::default(), &std::collections::HashSet::new()).unwrap();
+    assert!(plain.left_out.is_empty(), "{:?}", plain.left_out);
 }

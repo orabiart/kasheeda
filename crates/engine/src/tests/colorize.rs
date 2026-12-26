@@ -739,7 +739,7 @@ fn overprint_fill_makes_a_colorized_images_color_overprint() {
     // A legacy .ai file writes the image mask with its fill overprint, which opens again.
     let r = s.execute("file.saveCopy", &json!({"format": "ai", "aiVersion": "7"})).unwrap();
     let mut t = Session::new();
-    t.execute("document.open", &json!({"name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
+    t.execute("document.open", &json!({"postScriptAI": true, "name": "t.ai", "dataBase64": r["dataBase64"]})).unwrap();
     let mut opened = vec![];
     t.doc().unwrap().doc.walk(|n| {
         if matches!(n.kind, NodeKind::Image(_)) {

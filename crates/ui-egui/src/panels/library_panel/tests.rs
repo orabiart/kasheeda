@@ -361,9 +361,9 @@ fn other_library_opens_browser_pick_contents_for_each_panel_kind() {
     let palette = b"GIMP Palette\nName: Browser Palette\n#\n255   0   0\tBrowser Red\n";
     let loaded = [
         browser_library::<SwatchLibraries>("Browser Palette.gpl", palette, "Browser Red"),
-        browser_library::<BrushLibraries>("Browser Studio.vectorcraft", &document, "Studio Brush"),
-        browser_library::<SymbolLibraries>("Browser Studio.vectorcraft", &document, "Studio Symbol"),
-        browser_library::<GraphicStyleLibraries>("Browser Studio.vectorcraft", &document, "Studio Style"),
+        browser_library::<BrushLibraries>("Browser Studio.kashida", &document, "Studio Brush"),
+        browser_library::<SymbolLibraries>("Browser Studio.kashida", &document, "Studio Symbol"),
+        browser_library::<GraphicStyleLibraries>("Browser Studio.kashida", &document, "Studio Style"),
     ];
     assert_eq!(loaded.map(|name| name.unwrap_or_default()), ["Browser Palette", "Browser Studio", "Browser Studio", "Browser Studio"]);
 }

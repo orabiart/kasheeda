@@ -5890,7 +5890,7 @@ variable-list-end	{0}, {1}	{0} och {1}
 @msg	the search couldn't start: try again in a moment	sökningen kunde inte starta: försök igen om en stund
 @msg	searching a folder isn't available on the web	sökning i en mapp är inte tillgänglig på webben
 @msg	every search thread stopped on an internal error (please report this bug)	alla söktrådar stoppades av ett internt fel (rapportera gärna felet)
-@msg	Kasheeda's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	Kasheedas mapp Fonts anges inte här: den anges av skrivbordsappen och vectorcraft-cli
+@msg	Kasheeda's Fonts folder isn't set here: the desktop app and kasheeda-cli set it	Kasheedas mapp Fonts anges inte här: den anges av skrivbordsappen och kasheeda-cli
 @msg	choose the font files to add	välj de typsnittsfiler som ska läggas till
 @msg	not a file	inte en fil
 @msg	not a font file	inte en typsnittsfil
@@ -9376,7 +9376,7 @@ digits	Hindi	Hindi
 @msg	expected {{"dataBase64": "…"}}	förväntade {{"dataBase64": "…"}}
 @msg	expected {{"objects": [...]}}	förväntade {{"objects": [...]}}
 @msg	export `{name}`: {e}	export av `{name}`: {e}
-@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or vectorcraft	Exportera för skärmar skriver png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai eller vectorcraft
+@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or kashida	Exportera för skärmar skriver png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai eller vectorcraft
 @msg	export presets file is larger than {MAX_PRESET_FILE_BYTES} bytes	filen med exportförinställningar är större än {MAX_PRESET_FILE_BYTES} byte
 @msg	exportText must be editable or appearance	exportText måste vara editable eller appearance
 @msg	exportType must be movieClip or graphic, not `{s}`	exportType måste vara movieClip eller graphic, inte `{s}`

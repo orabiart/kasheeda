@@ -5768,7 +5768,7 @@ liquify-list-end	{0}, {1}	{0}和{1}
 @msg	the search couldn't start: try again in a moment	无法开始搜索：请稍后重试
 @msg	searching a folder isn't available on the web	网页版无法搜索文件夹
 @msg	every search thread stopped on an internal error (please report this bug)	所有搜索线程均因内部错误而停止 (请报告此错误)
-@msg	Kasheeda's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	此处未设置 Kasheeda 的字体文件夹：桌面应用和 vectorcraft-cli 会设置该文件夹
+@msg	Kasheeda's Fonts folder isn't set here: the desktop app and kasheeda-cli set it	此处未设置 Kasheeda 的字体文件夹：桌面应用和 kasheeda-cli 会设置该文件夹
 @msg	choose the font files to add	请选择要添加的字体文件
 @msg	not a file	不是文件
 @msg	not a font file	不是字体文件
@@ -9248,7 +9248,7 @@ breakText	Glyphs	字形
 @msg	EPS flattener: {e}	EPS 拼合器：{e}
 @msg	EPS options: {e}	EPS 选项：{e}
 @msg	EPS {field} `{s}`: {allowed}	EPS {field} `{s}`：{allowed}
-@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or vectorcraft	导出为屏幕所用格式可写出 png、png8、jpg、webp、gif、tiff、bmp、tga、psd、svg、svgz、pdf、eps、ai 或 vectorcraft
+@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or kashida	导出为屏幕所用格式可写出 png、png8、jpg、webp、gif、tiff、bmp、tga、psd、svg、svgz、pdf、eps、ai 或 vectorcraft
 @msg	Flare click coordinates must be finite numbers	光晕的单击坐标必须是有限的数字
 @msg	HTML Text applies to object slices of type only	HTML 文本只适用于文字对象的切片
 @msg	Identify Objects By is XML ID: the name must be a valid XML ID (start with a letter, underscore or colon; no spaces)	对象识别方式为 XML ID：名称必须是有效的 XML ID (以字母、下划线或冒号开头；不含空格)

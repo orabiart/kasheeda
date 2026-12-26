@@ -18,7 +18,7 @@ const LAYERS: usize = 4;
 const GROUPS_PER_LAYER: usize = 250;
 const RECTS_PER_GROUP: usize = 100;
 
-/// The `.vectorcraft` file of the document: 100,000 rectangles in groups of 100 on four layers,
+/// The `.kashida` file of the document: 100,000 rectangles in groups of 100 on four layers,
 /// and the ruler guides in its saved list, spread over the layers.
 fn file() -> Vec<u8> {
     let mut b = DocBuilder::new(2000.0, 2000.0);

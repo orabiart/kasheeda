@@ -6,6 +6,7 @@
 #![forbid(unsafe_code)]
 
 pub mod appearance;
+pub mod arabic_pen;
 pub mod assets;
 pub mod blend;
 pub mod cancel;

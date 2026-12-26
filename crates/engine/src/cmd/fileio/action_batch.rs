@@ -409,7 +409,7 @@ fn process_one_file(
     ext: &str,
     stem_for: impl FnOnce(&vectorcraft_doc::Document) -> String,
 ) -> Result<Value> {
-    s.execute("document.open", &json!({"path": path}))?;
+    s.execute("document.open", &json!({"postScriptAI": true, "path": path}))?;
     let stem = stem_for(&s.doc()?.doc);
     let rewritten = rewrite_paths(run.steps, run.override_save, run.override_export, run.dest_folder, &stem, ext);
     let batch = play_steps(s, run, places, rewritten)?;
@@ -1006,7 +1006,7 @@ mod tests {
     fn batch_override_export_names_files_with_the_format_s_extension() {
         let src = tmp("ext-src");
         write_svg(&src, "a.svg", "#f00");
-        let cases = [(".svg", "a.svg"), ("SVG", "a.svg"), ("svg", "a.svg"), ("png8", "a.png"), ("template", "a.vctemplate"), (".JPEG", "a.jpeg")];
+        let cases = [(".svg", "a.svg"), ("SVG", "a.svg"), ("svg", "a.svg"), ("png8", "a.png"), ("template", "a.katemp"), (".JPEG", "a.jpeg")];
         for (i, (format, want)) in cases.into_iter().enumerate() {
             let dest = tmp(&format!("ext-out-{i}"));
             let mut s = Session::new();
@@ -1297,7 +1297,7 @@ mod tests {
     }
 
     /// With the destination folder the same as the source folder, a save's artboard files do not
-    /// replace another source file: `a.vectorcraft` would also write `a-Artboard-1.vectorcraft`, so
+    /// replace another source file: `a.kashida` would also write `a-Artboard-1.kashida`, so
     /// it is saved as `a-2`.
     #[test]
     fn batch_does_not_save_artboard_files_over_another_source_file() {
@@ -1323,7 +1323,7 @@ mod tests {
             ["a-2-Artboard-1.vectorcraft", "a-2.vectorcraft", "a-Artboard-1-Artboard-1.vectorcraft", "a-Artboard-1.vectorcraft", "a.vectorcraft"],
             "{r}"
         );
-        s.execute("document.open", &json!({"path": src.join("a-Artboard-1.vectorcraft").to_string_lossy()})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "path": src.join("a-Artboard-1.vectorcraft").to_string_lossy()})).unwrap();
         assert_eq!(s.doc().unwrap().doc.artboards[0].rect.width(), 30.0, "{r}");
     }
 
@@ -1479,7 +1479,7 @@ mod tests {
             std::fs::create_dir_all(f).unwrap();
         }
         let mut s = with_data_sets(&["Alpha", "Beta"]);
-        let own = outside.join("doc.vectorcraft").to_string_lossy().into_owned();
+        let own = outside.join("doc.ka").to_string_lossy().into_owned();
         s.execute("document.save", &json!({"path": own})).unwrap();
         let roots = AutomationRoots::new(&[inside.as_path()], &[inside.as_path()]).unwrap();
         let root = crate::cmd::findfiles::plain(std::fs::canonicalize(&inside).unwrap()).display().to_string();
@@ -1491,7 +1491,7 @@ mod tests {
             for row in r["processed"].as_array().unwrap() {
                 let e = row["error"].as_str().unwrap_or_default();
                 let want =
-                    format!("action step 1 (`document.save`) failed: automation path rejected: outside the write root {root}: doc.vectorcraft");
+                    format!("action step 1 (`document.save`) failed: automation path rejected: outside the write root {root}: doc.ka");
                 assert_eq!(e, want, "{r}");
             }
             assert!(!r.to_string().contains(&hidden), "{r}");

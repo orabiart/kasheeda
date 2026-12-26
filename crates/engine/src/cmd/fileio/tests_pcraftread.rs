@@ -276,10 +276,10 @@ fn pcraft_files_open_and_place_linked_and_updates_read_them_again() {
     let red = Bundle::new(vec![plain([255, 0, 0, 255], 1.0)]).bytes();
     let blue = Bundle::new(vec![plain([0, 0, 255, 255], 1.0)]).bytes();
     let mut s = Session::new();
-    let r = s.execute("document.open", &json!({"name": "art.pcraft", "dataBase64": b64(&red)})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "name": "art.pcraft", "dataBase64": b64(&red)})).unwrap();
     assert_eq!((&r["format"], &r["warnings"]), (&json!("pcraft"), &json!([])), "{r}");
     let multiply = Bundle::new(vec![layer(true, "Multiply", 1.0, &raster(&rgba8([0; 4])), "")]).bytes();
-    let r = s.execute("document.open", &json!({"name": "art.pcraft", "dataBase64": b64(&multiply)})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "name": "art.pcraft", "dataBase64": b64(&multiply)})).unwrap();
     assert!(r["warnings"].as_array().unwrap().iter().any(|w| w.as_str().unwrap().contains("preview")), "Open says so too: {r}");
 
     let dir = vectorcraft_testkit::TempDir::new("pcraft-link");
@@ -310,7 +310,7 @@ fn pcraft_files_open_and_place_linked_and_updates_read_them_again() {
     let mut b = Bundle::new(vec![layer(true, "Multiply", 1.0, &raster(&rgba8([0; 4])), "")]);
     b.preview = Some(Some(damaged));
     let damaged = b.bytes();
-    let e = s.execute("document.open", &json!({"name": "art.pcraft", "dataBase64": b64(&damaged)})).unwrap_err();
+    let e = s.execute("document.open", &json!({"postScriptAI": true, "name": "art.pcraft", "dataBase64": b64(&damaged)})).unwrap_err();
     assert!(e.to_string().contains("pixels can't be read"), "{e}");
     std::fs::write(&path, damaged).unwrap();
     let r = s.execute("links.update", &json!({"ids": [id]})).unwrap();

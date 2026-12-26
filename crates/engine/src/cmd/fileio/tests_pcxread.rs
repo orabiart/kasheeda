@@ -164,7 +164,7 @@ fn pcx_files_open_place_and_paste_at_their_resolution() {
     assert_eq!(ppi::resolution(&pcx(5, 8, 3, 0, (2, 1), 2, 0, &[], &[])), None, "no resolution");
 
     let mut s = Session::new();
-    let r = s.execute("document.open", &json!({"name": "art.pcx", "dataBase64": b64(&f)})).unwrap();
+    let r = s.execute("document.open", &json!({"postScriptAI": true, "name": "art.pcx", "dataBase64": b64(&f)})).unwrap();
     assert_eq!((&r["format"], &r["warnings"]), (&json!("pcx"), &json!([])), "{r}");
     assert_eq!(s.doc().unwrap().doc.artboards[0].rect.size(), vectorcraft_geom::Size::new(1.0, 0.5), "2 × 1 px at 144 ppi");
     s.execute("file.new", &json!({"width": 100, "height": 100})).unwrap();
@@ -209,7 +209,7 @@ fn damaged_and_unsupported_files_are_refused_with_a_message() {
     assert_eq!(message(&cut_palette), "the PCX file is cut short", "a palette cut short");
     assert_eq!(message(&[&gray[..], &[0x0c]].concat()), "the PCX file is cut short", "a marker alone");
     let mut s = Session::new();
-    let e = s.execute("document.open", &json!({"name": "a.pcx", "dataBase64": vectorcraft_format::base64_encode(&gray[..131])}));
+    let e = s.execute("document.open", &json!({"postScriptAI": true, "name": "a.pcx", "dataBase64": vectorcraft_format::base64_encode(&gray[..131])}));
     assert!(e.expect_err("refused").to_string().contains("the PCX file is cut short"));
 
     // Planes and depths the manual doesn't define.

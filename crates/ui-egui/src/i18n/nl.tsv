@@ -6429,7 +6429,7 @@ imageTrace	Outline	Contour
 @msg	the search couldn't start: try again in a moment	de zoekopdracht kon niet starten: probeer het over een ogenblik opnieuw
 @msg	searching a folder isn't available on the web	een map doorzoeken is niet beschikbaar op het web
 @msg	every search thread stopped on an internal error (please report this bug)	elke zoekthread is gestopt door een interne fout (meld deze bug)
-@msg	Kasheeda's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	de map Lettertypen van Kasheeda is hier niet ingesteld: de desktopapp en vectorcraft-cli stellen die in
+@msg	Kasheeda's Fonts folder isn't set here: the desktop app and kasheeda-cli set it	de map Lettertypen van Kasheeda is hier niet ingesteld: de desktopapp en kasheeda-cli stellen die in
 @msg	choose the font files to add	kies de lettertypebestanden die je wilt toevoegen
 @msg	not a file	geen bestand
 @msg	not a font file	geen lettertypebestand
@@ -6586,7 +6586,7 @@ imageTrace	Outline	Contour
 @msg	EPS options: {e}	EPS-opties: {e}
 @msg	EPS {field} `{s}`: {allowed}	EPS {field} `{s}`: {allowed}
 @msg	Error.prototype.toString was called on a value that is not an object	Error.prototype.toString is aangeroepen op een waarde die geen object is
-@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or vectorcraft	Exporteren voor schermen schrijft png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai of vectorcraft
+@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or kashida	Exporteren voor schermen schrijft png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai of vectorcraft
 @msg	Flare click coordinates must be finite numbers	De klikcoördinaten van de flare moeten eindige getallen zijn
 @msg	Function.prototype.toString was called on a value that is not a function	Function.prototype.toString is aangeroepen op een waarde die geen functie is
 @msg	HTML Text applies to object slices of type only	HTML-tekst geldt alleen voor objectslices van tekst

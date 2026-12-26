@@ -1581,7 +1581,7 @@ fn busy_image_at_two_points_a_pixel() -> (Session, NodeId, image::RgbaImage) {
     let mut png = Vec::new();
     px.write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).unwrap();
     let mut s = Session::new();
-    s.execute("document.open", &json!({"name": "art.png", "dataBase64": vectorcraft_format::base64_encode(&png)})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "art.png", "dataBase64": vectorcraft_format::base64_encode(&png)})).unwrap();
     s.execute("select.all", &json!({})).unwrap();
     let img = selected(&s)[0];
     s.execute("object.scale", &json!({"sx": 200, "origin": [0, 0]})).unwrap();
@@ -1637,7 +1637,7 @@ fn crop_image_resampling_keeps_hidden_colors_out_of_the_edges() {
     let mut png = Vec::new();
     px.write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).unwrap();
     let mut s = Session::new();
-    s.execute("document.open", &json!({"name": "edge.png", "dataBase64": vectorcraft_format::base64_encode(&png)})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "edge.png", "dataBase64": vectorcraft_format::base64_encode(&png)})).unwrap();
     s.execute("select.all", &json!({})).unwrap();
     let img = selected(&s)[0];
     s.execute("object.scale", &json!({"sx": 200, "origin": [0, 0]})).unwrap();
@@ -1659,7 +1659,7 @@ fn crop_image_resampling_keeps_the_color_of_nearly_transparent_pixels() {
     let mut png = Vec::new();
     px.write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).unwrap();
     let mut s = Session::new();
-    s.execute("document.open", &json!({"name": "faint.png", "dataBase64": vectorcraft_format::base64_encode(&png)})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "faint.png", "dataBase64": vectorcraft_format::base64_encode(&png)})).unwrap();
     s.execute("select.all", &json!({})).unwrap();
     let img = selected(&s)[0];
     s.execute("object.scale", &json!({"sx": 200, "origin": [0, 0]})).unwrap();
@@ -1681,7 +1681,7 @@ fn crop_image_between_pixels_keeps_the_content_at_its_place() {
     let mut png = Vec::new();
     px.write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).unwrap();
     let mut s = Session::new();
-    s.execute("document.open", &json!({"name": "edge.png", "dataBase64": vectorcraft_format::base64_encode(&png)})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "edge.png", "dataBase64": vectorcraft_format::base64_encode(&png)})).unwrap();
     s.execute("select.all", &json!({})).unwrap();
     let img = selected(&s)[0];
     s.execute("object.scale", &json!({"sx": 200, "origin": [0, 0]})).unwrap();
@@ -6001,7 +6001,7 @@ fn opening_in_cmyk_can_put_rgb_greys_on_the_black_plate() {
     let svg = s.execute("document.serialize", &json!({"format": "svg"})).unwrap()["text"].as_str().unwrap().to_string();
     let data = vectorcraft_format::base64_encode(svg.as_bytes());
     let mut o = Session::new();
-    o.execute("document.open", &json!({"name": "greys.svg", "dataBase64": data, "colorMode": "cmyk", "grays": "black"})).unwrap();
+    o.execute("document.open", &json!({"postScriptAI": true, "name": "greys.svg", "dataBase64": data, "colorMode": "cmyk", "grays": "black"})).unwrap();
     let d = &o.doc().unwrap().doc;
     assert_eq!(d.color_mode, ColorMode::Cmyk);
     let mut fills = vec![];
@@ -6014,7 +6014,7 @@ fn opening_in_cmyk_can_put_rgb_greys_on_the_black_plate() {
         assert!((k - want).abs() < 0.005, "K {k}, want {want}");
     }
     assert!(matches!(fills[4], Color::Cmyk { m, y, .. } if m > 0.8 && y > 0.8), "red separates as usual: {:?}", fills[4]);
-    let e = Session::new().execute("document.open", &json!({"name": "greys.svg", "dataBase64": data, "grays": "k"})).unwrap_err().to_string();
+    let e = Session::new().execute("document.open", &json!({"postScriptAI": true, "name": "greys.svg", "dataBase64": data, "grays": "k"})).unwrap_err().to_string();
     assert!(e.contains("grays"), "{e}");
 }
 
@@ -6071,7 +6071,7 @@ fn crop_image_trim_cuts_to_the_opaque_pixels_as_they_are() {
     let mut png = Vec::new();
     px.write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).unwrap();
     let mut s = Session::new();
-    s.execute("document.open", &json!({"name": "art.png", "dataBase64": vectorcraft_format::base64_encode(&png)})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "art.png", "dataBase64": vectorcraft_format::base64_encode(&png)})).unwrap();
     s.execute("select.all", &json!({})).unwrap();
     let img = selected(&s)[0];
     s.execute("object.scale", &json!({"sx": 200, "origin": [0, 0]})).unwrap();
@@ -6098,7 +6098,7 @@ fn crop_image_trim_checks_the_rgba_size_before_decoding() {
     let trim = |w: u32, h: u32| {
         let png = crate::tests_linkspanel::png_header(w, h);
         let mut s = Session::new();
-        s.execute("document.open", &json!({"name": "wall.png", "dataBase64": vectorcraft_format::base64_encode(&png)})).unwrap();
+        s.execute("document.open", &json!({"postScriptAI": true, "name": "wall.png", "dataBase64": vectorcraft_format::base64_encode(&png)})).unwrap();
         s.execute("select.all", &json!({})).unwrap();
         s.execute("object.cropImage", &json!({"trim": true})).unwrap_err().to_string()
     };
@@ -6131,7 +6131,7 @@ fn crop_image_trim_leaves_a_cmyk_image_alone() {
     let inks = vectorcraft_doc::cmyk::Inks::new(4, 2, [255, 0, 0, 0].repeat(8)).unwrap();
     let tiff = vectorcraft_doc::ImageBlob::cmyk_tiff(&inks).unwrap();
     let mut s = Session::new();
-    s.execute("document.open", &json!({"name": "inks.tif", "dataBase64": vectorcraft_format::base64_encode(&tiff.bytes)})).unwrap();
+    s.execute("document.open", &json!({"postScriptAI": true, "name": "inks.tif", "dataBase64": vectorcraft_format::base64_encode(&tiff.bytes)})).unwrap();
     s.execute("select.all", &json!({})).unwrap();
     let r = s.execute("object.cropImage", &json!({"trim": true})).unwrap();
     assert_eq!((r["trimmed"].as_bool(), r["width"].as_u64(), r["height"].as_u64()), (Some(false), Some(4), Some(2)), "{r}");
