@@ -785,6 +785,7 @@ fn built_in_tree(english_names: bool, listed: &Listed) -> Vec<(&'static str, Vec
                 panel("Links", crate::panels::links::ID),
                 panel("Arabic Text Fixer", crate::panels::arabic_fixer::ID),
                 panel("Arabic Word", crate::panels::arabic_word::ID),
+                panel("Logo Grid", crate::addons::logogrid::ID),
                 panel("Magic Wand", "magicWand"),
                 panel("Navigator", "navigator"),
                 panel("Pathfinder", "pathfinder"),

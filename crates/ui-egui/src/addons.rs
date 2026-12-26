@@ -10,6 +10,7 @@ pub(crate) mod dialogs;
 pub mod document;
 pub mod enclosing_lasso;
 pub mod image;
+pub mod logogrid;
 pub mod packaging;
 pub mod pathtools;
 pub mod pen;
@@ -38,6 +39,8 @@ pub(crate) struct Panels {
     pub inspector: pathtools::Inspector,
     /// The Unit Converter panel's values.
     pub units: units::Converter,
+    /// The Logo Grid panel's presets and grids.
+    pub logogrid: logogrid::Form,
 }
 
 /// The add-ons' submenus, then a separator: the head of Object › Plug-ins.
@@ -53,6 +56,7 @@ pub fn plugin_menu() -> Vec<Node> {
         sub("Document Tools", document::menu()),
         sub("Enclosing Lasso", enclosing_lasso::menu()),
         sub("Image Tools", image::menu()),
+        sub("Logo Grid", logogrid::menu()),
         sub("Packaging Tools", packaging::menu()),
         sub("Path Precision Tools", pathtools::menu()),
         sub("Polygonal Lasso", polygonal_lasso::menu()),
