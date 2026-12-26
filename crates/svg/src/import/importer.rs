@@ -885,6 +885,7 @@ mod tests {
         let mut im = Importer {
             doc: Document::new(100.0, 100.0),
             warnings: vec![],
+            left_out: vec![],
             mask_flags: HashMap::new(),
             links: HashMap::new(),
             slots: TextSlots::default(),
