@@ -41,7 +41,7 @@ class NightlyMetadata(unittest.TestCase):
         for key in POLICY.ASSOCIATIONS:
             self.assertNotIn(key, rendered)
         self.assertNotEqual(rendered["CFBundleIdentifier"], stable["CFBundleIdentifier"])
-        self.assertEqual(rendered["CFBundleIdentifier"], "ai.storyteller.kasheeda.nightly")
+        self.assertEqual(rendered["CFBundleIdentifier"], "io.github.orabiart.kasheeda.nightly")
         self.assertEqual(rendered["CFBundleExecutable"], "Kasheeda")
         self.assertEqual(rendered["CFBundleIconFile"], "kasheeda-nightly")
         self.assertEqual(rendered["KasheedaVersion"], VERSION)

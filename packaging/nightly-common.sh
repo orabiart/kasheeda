@@ -36,8 +36,8 @@ nightly_init() {
 nightly_compile_gui() {
   # Signing material never reaches compilation (the Windows -CheckBuildEnvironment rule).
   nightly_refuse_signing_env
-  (cd "$ROOT" && VECTORCRAFT_OVERRIDE_VERSION="$VERSION" cargo build --release --locked -p vectorcraft --target "$NIGHTLY_RUST_TARGET")
-  NIGHTLY_GUI="$CARGO_TARGET_DIR/$NIGHTLY_RUST_TARGET/release/vectorcraft"
+  (cd "$ROOT" && VECTORCRAFT_OVERRIDE_VERSION="$VERSION" cargo build --release --locked -p kasheeda --target "$NIGHTLY_RUST_TARGET")
+  NIGHTLY_GUI="$CARGO_TARGET_DIR/$NIGHTLY_RUST_TARGET/release/kasheeda"
   [[ -f "$NIGHTLY_GUI" && ! -L "$NIGHTLY_GUI" ]] || nightly_die 'the owned GUI build did not produce a regular executable'
   [[ "$(git -C "$ROOT" rev-parse HEAD)" == "$VECTORCRAFT_BUILD_SHA" && -z "$(git -C "$ROOT" status --porcelain)" ]] || nightly_die 'source changed during the build'
 }
@@ -46,8 +46,8 @@ nightly_build_gui() {
   nightly_compile_gui
   local actual
   actual="$("$NIGHTLY_GUI" --version)" || nightly_die 'side-effect-free nightly version verification failed'
-  # Exactly what the flavor prints for a nightly build (apps/vectorcraft: build_flavor::version):
-  # a stable build prints "vectorcraft <cargo version>", which is never the prepared identity.
+  # Exactly what the flavor prints for a nightly build (apps/kasheeda: build_flavor::version):
+  # a stable build prints "kasheeda <cargo version>", which is never the prepared identity.
   [[ "$actual" == "VectorCraft $VERSION (nightly-v1)" ]] || nightly_die "the built version/flavor is not the prepared identity (got: $actual)"
   [[ "$(git -C "$ROOT" rev-parse HEAD)" == "$VECTORCRAFT_BUILD_SHA" && -z "$(git -C "$ROOT" status --porcelain)" ]] || nightly_die 'source changed during the version query'
 }

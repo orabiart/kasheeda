@@ -43,7 +43,7 @@
   <key>CFBundleExecutable</key>
   <string>Kasheeda</string>
   <key>CFBundleIdentifier</key>
-  <string>ai.storyteller.kasheeda</string>
+  <string>io.github.orabiart.kasheeda</string>
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
   <key>CFBundlePackageType</key>
@@ -84,7 +84,7 @@
   <array>
     <dict>
       <key>CFBundleTypeName</key><string>Kasheeda Document</string>
-      <key>LSItemContentTypes</key><array><string>ai.storyteller.kasheeda.document</string></array>
+      <key>LSItemContentTypes</key><array><string>io.github.orabiart.kasheeda.document</string></array>
       <key>CFBundleTypeRole</key><string>Editor</string>
       <key>LSHandlerRank</key><string>Owner</string>
     </dict>
@@ -153,7 +153,7 @@
   <array>
     <dict>
       <key>UTTypeIdentifier</key>
-      <string>ai.storyteller.kasheeda.document</string>
+      <string>io.github.orabiart.kasheeda.document</string>
       <key>UTTypeDescription</key>
       <string>Kasheeda Document</string>
       <key>UTTypeConformsTo</key>
