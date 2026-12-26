@@ -90,6 +90,15 @@ pub fn specs() -> Vec<CommandSpec> {
             remove_kashida
         ),
         cmd!(
+            "text.setKashida",
+            "Kashida",
+            [],
+            None,
+            "{id, at: byte (a join text.kashidaJoints lists, its start or any byte of its tatweels), count: 0..64} make the join hold exactly `count` tatweels (U+0640), adding them or taking them away as needed, as one undo step, what a kashida handle drag commits: 0 takes them all away. Nothing is recorded when the join holds that many already → {id, at (the join's start), count, end: byte (after its last tatweel)}",
+            has_doc,
+            set_kashida
+        ),
+        cmd!(
             query "text.glyphAlternates",
             "Glyphs",
             [],
@@ -1743,6 +1752,68 @@ fn remove_kashida(s: &mut Session, p: &Value) -> Result<Value> {
         Ok(())
     })?;
     Ok(json!({"id": id.0, "at": at, "removed": count, "end": end}))
+}
+
+/// The `count` param of `text.setKashida`: whole tatweels, 0 to 64.
+fn kashida_total(p: &Value, c: &str) -> Result<usize> {
+    match p.get("count") {
+        None => Err(bad(c, "missing `count` (the tatweels the join holds, 0 for none)")),
+        Some(v) => v
+            .as_u64()
+            .filter(|n| *n <= 64)
+            .map(|n| n as usize)
+            .ok_or_else(|| bad(c, format!("`count` must be a whole number of tatweels from 0 to 64, not {v}"))),
+    }
+}
+
+fn set_kashida(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "text.setKashida";
+    let id = object_param(p, "id", C)?.ok_or_else(|| bad(C, "missing `id`"))?;
+    let t = text_ref(s, id)?;
+    let plain = t.plain_text();
+    let at = offset_or(p, "at", 0, C)?;
+    if at > plain.len() {
+        return Err(bad(C, format!("`at` {at} is past the end of the text, {} bytes long", plain.len())));
+    }
+    let count = kashida_total(p, C)?;
+    let joints = kashida_joints(&t, vectorcraft_text::FontDb::global(), 0, plain.len());
+    let Some(joint) = joints.iter().find(|j| j.holds(at)) else {
+        return Err(bad(
+            C,
+            format!("no kashida at byte {at} of the text: a kashida goes between a letter that joins the letter after it and a letter that joins the letter before it"),
+        ));
+    };
+    let (start, end) = (joint.start, joint.end);
+    if count == joint.count {
+        return Ok(json!({"id": id.0, "at": start, "count": count, "end": end}));
+    }
+    if count > joint.count {
+        let add = count - joint.count;
+        let style = char_style_at(&t, end).ok_or_else(|| bad(C, "the text holds no character after the join"))?;
+        let tatweels = TATWEEL.to_string().repeat(add);
+        let new_end = end + tatweels.len();
+        let run = TextRun::new(tatweels, style);
+        s.edit("Kashida", |d, _| {
+            let t = text_mut(d, id).ok_or(EngineError::NoNode(id))?;
+            t.splice_paras(end, end, "");
+            edit::replace_range_styled(&mut t.runs, end, end, &[run]);
+            t.ruby_after_replace(end, end, new_end - end);
+            refresh_bounds(t);
+            Ok(())
+        })?;
+        return Ok(json!({"id": id.0, "at": start, "count": count, "end": new_end}));
+    }
+    let take = joint.count - count;
+    let from = end - take * TATWEEL.len_utf8();
+    s.edit("Kashida", |d, _| {
+        let t = text_mut(d, id).ok_or(EngineError::NoNode(id))?;
+        t.splice_paras(from, end, "");
+        edit::replace_range(&mut t.runs, from, end, "");
+        t.ruby_after_replace(from, end, 0);
+        refresh_bounds(t);
+        Ok(())
+    })?;
+    Ok(json!({"id": id.0, "at": start, "count": count, "end": from}))
 }
 
 fn glyph_alternates(s: &mut Session, p: &Value) -> Result<Value> {
