@@ -5,10 +5,10 @@ GenericName=Vector Graphics Editor
 Comment=Draw and edit vector illustrations, SVG and PDF
 Exec=kasheeda %F
 TryExec=kasheeda
-Icon=ai.storyteller.kasheeda
+Icon=io.github.orabiart.kasheeda
 Terminal=false
 StartupNotify=true
-StartupWMClass=ai.storyteller.kasheeda
+StartupWMClass=io.github.orabiart.kasheeda
 Categories=Graphics;2DGraphics;VectorGraphics;
 Keywords=vector;illustration;svg;pdf;drawing;bezier;
 # MimeType lists the formats File › Open reads that Info.plist.in declares for macOS. The type of .ai

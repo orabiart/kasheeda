@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 LAUNCHER = HERE / "nightly-launch.sh"
 # The plain tar's entrypoint is craft-common-actions' template rendered for this app; these are its bytes.
 TAR_LAUNCHER = HERE / "nightly-tar-launch.sh"
-TAR_PROFILE = "ai.storyteller.kasheeda.nightly"
+TAR_PROFILE = "io.github.orabiart.kasheeda.nightly"
 TAR_LAUNCHER_SHA256 = "bf00f60a1644c1fd0ce440f4c992cd009f812e539c729a4b63638b1b8aed0c01"
 
 RECORDER = """#!/bin/sh

@@ -169,7 +169,7 @@ function New-InstallerArt([string] $IconPng, [string] $BannerOut, [string] $Dial
 }
 $Banner = Join-Path $Stage 'installer-banner.bmp'
 $Dialog = Join-Path $Stage 'installer-dialog.bmp'
-New-InstallerArt (Join-Path $Root 'assets\app-icon\hicolor\256x256\apps\ai.storyteller.kasheeda.png') $Banner $Dialog
+New-InstallerArt (Join-Path $Root 'assets\app-icon\hicolor\256x256\apps\io.github.orabiart.kasheeda.png') $Banner $Dialog
 
 $Msi = Join-Path $Dist "kasheeda-$Version-windows-$Arch.msi"
 Invoke-Native 'wix build' {

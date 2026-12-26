@@ -6,7 +6,7 @@ dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)
 readonly dir
 target="$dir/kasheeda-bin"
 readonly target
-profile_root="${XDG_DATA_HOME:-$HOME/.local/share}/ai.storyteller.kasheeda.nightly"
+profile_root="${XDG_DATA_HOME:-$HOME/.local/share}/io.github.orabiart.kasheeda.nightly"
 readonly profile_root
 case "${1-}" in
   # The ArtCraft Launcher passes its own profile and per-install root; the app validates the pair.

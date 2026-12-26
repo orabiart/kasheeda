@@ -5,7 +5,7 @@
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
   <mime-type type="application/x-kashida">
     <comment>Kasheeda document</comment>
-    <icon name="ai.storyteller.kasheeda"/>
+    <icon name="io.github.orabiart.kasheeda"/>
     <glob pattern="*.ka"/>
     <glob pattern="*.kashida"/>
     <glob pattern="*.vectorcraft"/>

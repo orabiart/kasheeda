@@ -19,7 +19,7 @@ function Get-NightlyArchiveSpec([string] $Version, [string] $Arch) {
     UnsignedArchive = "kasheeda-$Version-windows-x86_64-nightly.unsigned.zip"
     Executables = @('kasheeda.exe')
     Channel = 'nightly-v1'
-    AppId = 'ai.storyteller.kasheeda.nightly-v1'
+    AppId = 'io.github.orabiart.kasheeda.nightly-v1'
   }
 }
 
