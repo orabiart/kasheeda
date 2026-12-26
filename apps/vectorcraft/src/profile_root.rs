@@ -131,8 +131,8 @@ mod tests {
         assert_eq!(spec.app_id, "vectorcraft");
         assert_eq!(spec.display_name, "Kasheeda");
         assert_eq!(spec.stable_dir_names, &STABLE_DIR_NAMES);
-        assert_eq!(spec.stable_package_id, "ai.storyteller.kasheeda");
-        assert_eq!(spec.nightly_package_id, "ai.storyteller.kasheeda.nightly");
+        assert_eq!(spec.stable_package_id, "io.github.orabiart.kasheeda");
+        assert_eq!(spec.nightly_package_id, "io.github.orabiart.kasheeda.nightly");
         assert_eq!(spec.profile_root_env, None);
         assert_eq!(spec.forbidden_env_vars, &FORBIDDEN_ENV_VARS);
         assert_eq!(spec.portable_markers, &PORTABLE_MARKERS);
@@ -160,15 +160,15 @@ mod tests {
         }
         #[cfg(all(unix, not(target_os = "macos")))]
         {
-            assert!(roots.contains(&home.join(".var/app/ai.storyteller.vectorcraft")));
+            assert!(roots.contains(&home.join(".var/app/io.github.orabiart.kasheeda")));
             assert!(roots.contains(&PathBuf::from("/usr/bin/vectorcraft")));
             assert!(roots.contains(&PathBuf::from("/usr/local/bin/vectorcraft")));
             assert!(roots.contains(&PathBuf::from("/opt/vectorcraft")));
         }
         #[cfg(target_os = "macos")]
         {
-            assert!(roots.contains(&home.join("Library/Preferences/ai.storyteller.vectorcraft.plist")));
-            assert!(roots.contains(&home.join("Library/Saved Application State/ai.storyteller.vectorcraft.savedState")));
+            assert!(roots.contains(&home.join("Library/Preferences/io.github.orabiart.kasheeda.plist")));
+            assert!(roots.contains(&home.join("Library/Saved Application State/io.github.orabiart.kasheeda.savedState")));
             assert!(roots.contains(&home.join("Applications/VectorCraft.app")));
             assert!(roots.contains(&PathBuf::from("/Applications/VectorCraft.app")));
         }

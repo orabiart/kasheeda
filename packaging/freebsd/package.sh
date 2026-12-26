@@ -16,7 +16,7 @@ set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 LINUX="$ROOT/packaging/linux"
-APP_ID=ai.storyteller.kasheeda
+APP_ID=io.github.orabiart.kasheeda
 
 SKIP_BUILD=0
 while [[ $# -gt 0 ]]; do

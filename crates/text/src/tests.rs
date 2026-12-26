@@ -5,6 +5,7 @@ use vectorcraft_geom::PathData;
 
 mod aki;
 mod alternates;
+mod arabic_fonts;
 mod axes;
 mod bidi;
 mod bitmaps;

@@ -52,12 +52,10 @@ craft-print = { workspace = true, optional = true }
 craft-proof = { workspace = true, optional = true }
 craft-quit = { workspace = true, optional = true }
 craft-settings = { workspace = true, optional = true }
-craft-review = { workspace = true, optional = true }
 craft-table = { workspace = true, optional = true }
 craft-text = { workspace = true, optional = true }
 craft-timeline = { workspace = true, optional = true }
 craft-theme-editor = { workspace = true, optional = true }
-craft-theme-store = { workspace = true, optional = true }
 craft-update = { workspace = true, optional = true }
 craft-vectorcraft-format = { workspace = true, optional = true }
 craft-web-api = { workspace = true, optional = true }
@@ -256,10 +254,8 @@ ui = [
     "craft-pages?/ui",
     "craft-print?/ui",
     "craft-quit?/ui",
-    "craft-review?/ui",
     "craft-table?/ui",
     "craft-text?/ui",
-    "craft-theme-store?/ui",
     "craft-timeline?/ui",
     "craft-update?/ui",
     "craft-window?/ui",
@@ -278,11 +274,9 @@ screen-testing = [
     "craft-menu?/screen-testing",
     "craft-pages?/screen-testing",
     "craft-print?/screen-testing",
-    "craft-review?/screen-testing",
     "craft-table?/screen-testing",
     "craft-text?/screen-testing",
     "craft-theme-editor?/screen-testing",
-    "craft-theme-store?/screen-testing",
     "craft-timeline?/screen-testing",
     "craft-update?/screen-testing",
 ]
@@ -300,11 +294,9 @@ suite = [
     "craft-menu?/suite",
     "craft-pages?/suite",
     "craft-print?/suite",
-    "craft-review?/suite",
     "craft-table?/suite",
     "craft-text?/suite",
     "craft-theme-editor?/suite",
-    "craft-theme-store?/suite",
     "craft-timeline?/suite",
     "craft-update?/suite",
 ]
@@ -846,7 +838,6 @@ raw-raf = ["raw", "craft-raw/raf"]
 raw-rw2 = ["raw", "craft-raw/rw2"]
 raw-srw = ["raw", "craft-raw/srw"]
 
-review = ["dep:craft-review", "keymap", "pages"]
 
 rtf = ["dep:craft-rtf"]
 rtf-doc = ["rtf", "craft-rtf/doc"]
@@ -988,7 +979,6 @@ tga = ["dep:craft-tga"]
 
 theme-editor = ["dep:craft-theme-editor"]
 
-theme-store = ["dep:craft-theme-store"]
 
 tiff = ["dep:craft-tiff"]
 tiff-plain-rgba16 = ["tiff", "craft-tiff/plain-rgba16"]

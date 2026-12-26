@@ -1230,3 +1230,28 @@ fn mark_text_reader_round_trip_dots() {
     let Some(t) = mark_text("شنطة") else { return };
     assert_eq!(texts(&import_as(&pdf(&doc(vec![t]), false).bytes, TextAs::Text)), ["شنطة"]);
 }
+
+/// A tatweel written into the text, which is what `text.insertKashida` puts there, is a character of
+/// the type: exported as real text it comes back as one, unlike the kashidas Insert Kashidas draws
+/// between letters (which stand for no character and are written as paths). Skipped without a font
+/// that covers Arabic and the tatweel.
+#[test]
+fn a_tatweel_in_the_text_comes_back_as_a_character() {
+    let db = FontDb::global();
+    let Some(face) = ["Noto Sans Arabic", "Arial", "Geeza Pro"]
+        .into_iter()
+        .filter_map(|f| db.face(f, "Regular"))
+        .find(|f| f.covers('ب') && f.covers('د') && f.covers('\u{0640}'))
+    else {
+        return;
+    };
+    let text = "كتـب ورد";
+    let t = TextObject::point(Point::new(20.0, 60.0), text, CharStyle { font_family: face.family.clone(), ..style(20.0) });
+    let back = texts(&import_as(&pdf(&doc(vec![t]), false).bytes, TextAs::Text));
+    let all = back.concat();
+    assert!(all.contains('\u{0640}'), "{}: the tatweel comes back: {back:?}", face.family);
+    let count = |s: &str, c: char| s.chars().filter(|&x| x == c).count();
+    for c in text.chars().filter(|c| c.is_alphabetic()) {
+        assert!(count(&all, c) >= count(text, c), "{c}: {back:?}");
+    }
+}
