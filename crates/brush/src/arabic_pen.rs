@@ -15,7 +15,7 @@ use vectorcraft_geom::{BezPath, PathData, SubPath};
 
 use crate::calli::{Nib, TaggedContour, sweep_tagged};
 use crate::track::tracks;
-use crate::{filled, tolerance};
+use crate::{NibShape, filled, tolerance};
 
 /// How the pen behaves along one stroke. Angles in degrees (counter-clockwise on the page),
 /// sizes in document units, tapers as a fraction of the stroke's length.
@@ -38,11 +38,30 @@ pub struct ArabicPen {
     /// Width at the very start of the entry as a fraction of `size`, 0.02..=1. A reed pen lands
     /// with its full cut, so the entry starts blunt (about 0.6) instead of pinching to a hair.
     pub entry_floor: f64,
+    /// The nib's cut: an ellipse, or a rectangle for a reed cut flat, which keeps its width out to
+    /// the corner instead of narrowing to the ends. A pen written before there was a shape is
+    /// elliptical.
+    pub nib_shape: NibShape,
+    /// How dry the pen runs, 0..=100: the nib's width is cut into ribs with gaps that open as the
+    /// pen runs drier, so the stroke leaves streaks. 0 is a wet pen, and a pen written before there
+    /// was a dryness is wet.
+    pub dryness: f64,
 }
 
 impl Default for ArabicPen {
     fn default() -> Self {
-        ArabicPen { angle_start: 60.0, angle_end: 45.0, size: 12.0, roundness: 0.15, entry_taper: 0.08, exit_taper: 0.25, hairline: 0.12, entry_floor: 0.6 }
+        ArabicPen {
+            angle_start: 60.0,
+            angle_end: 45.0,
+            size: 12.0,
+            roundness: 0.15,
+            entry_taper: 0.08,
+            exit_taper: 0.25,
+            hairline: 0.12,
+            entry_floor: 0.6,
+            nib_shape: NibShape::Ellipse,
+            dryness: 0.0,
+        }
     }
 }
 
@@ -79,7 +98,20 @@ impl ArabicPen {
     /// turns, the width from the pen's own size and tapers. No turns is the plain two-angle pen.
     fn nib_turned(&self, turns: &[NibTurn], f: f64, weight: f64) -> Nib {
         let angle = if turns.is_empty() { self.angle_at(f) } else { angle_with_turns(self, turns, f) };
-        Nib::new(angle, self.roundness.clamp(0.01, 1.0), self.size.max(0.05) * weight * self.width_scale(f))
+        Nib::new(angle, self.roundness.clamp(0.01, 1.0), self.size.max(0.05) * weight * self.width_scale(f)).shaped(self.nib_shape)
+    }
+
+    /// The nib's ribs when the pen runs dry: each rib's place across the nib's short axis (−1 at one
+    /// edge, 1 at the other) and its share of the nib's width, in the order they sit. Empty for a wet
+    /// pen. A drier pen is cut into more ribs with a wider gap between them, the way the calligraphic
+    /// brush's dryness breaks its nib into streaks.
+    pub fn ribs(&self) -> Vec<(f64, f64)> {
+        let dry = (self.dryness / 100.0).clamp(0.0, 1.0);
+        if dry <= 0.0 {
+            return Vec::new();
+        }
+        let k = (3.0 + dry * 9.0).round().max(2.0) as usize;
+        (0..k).map(|i| ((i as f64 + 0.5) / k as f64 * 2.0 - 1.0, (1.0 - dry * 0.85) / k as f64)).collect()
     }
 }
 
@@ -118,10 +150,11 @@ pub struct ArabicPenPreset {
     pub pen: ArabicPen,
 }
 
-/// The built-in presets: Naskh, Thuluth, Ruqaa, Kufi and a fine pen for dots and ornament.
+/// The built-in presets: Naskh, Thuluth, Ruqaa, Kufi, Farsi, Diwani, Maghrebi and the rectangular
+/// naskh, a dry copy of each of the seven, and a fine pen for dots and ornament.
 pub fn arabic_pen_presets() -> Vec<ArabicPenPreset> {
     let base = ArabicPen::default();
-    vec![
+    let mut list = vec![
         ArabicPenPreset { id: "naskh", name_ar: "نسخ", name_en: "Naskh", pen: ArabicPen { angle_start: 65.0, angle_end: 55.0, size: 10.0, roundness: 0.14, ..base } },
         ArabicPenPreset {
             id: "thuluth",
@@ -139,15 +172,43 @@ pub fn arabic_pen_presets() -> Vec<ArabicPenPreset> {
             id: "kufi",
             name_ar: "كوفي",
             name_en: "Kufi",
-            pen: ArabicPen { angle_start: 0.0, angle_end: 0.0, size: 14.0, roundness: 0.12, entry_taper: 0.0, exit_taper: 0.0, hairline: 1.0, entry_floor: 1.0 },
+            pen: ArabicPen { angle_start: 0.0, angle_end: 0.0, size: 14.0, roundness: 0.12, entry_taper: 0.0, exit_taper: 0.0, hairline: 1.0, entry_floor: 1.0, ..base },
         },
         ArabicPenPreset {
             id: "dot",
             name_ar: "نقطة",
             name_en: "Dot",
-            pen: ArabicPen { angle_start: 0.0, angle_end: 0.0, size: 7.0, roundness: 1.0, entry_taper: 0.0, exit_taper: 0.0, hairline: 1.0, entry_floor: 1.0 },
+            pen: ArabicPen { angle_start: 0.0, angle_end: 0.0, size: 7.0, roundness: 1.0, entry_taper: 0.0, exit_taper: 0.0, hairline: 1.0, entry_floor: 1.0, ..base },
         },
-    ]
+        // The Arabic pens our five did not have, at the numbers Line Vector's catalogue gives them
+        // (size, roundness, nib angle). Each is held at one angle, as that catalogue's pens are.
+        ArabicPenPreset { id: "farsi", name_ar: "فارسي", name_en: "Farsi", pen: ArabicPen { angle_start: 50.0, angle_end: 50.0, size: 13.0, roundness: 0.15, ..base } },
+        ArabicPenPreset { id: "diwani", name_ar: "ديواني", name_en: "Diwani", pen: ArabicPen { angle_start: 90.0, angle_end: 90.0, size: 13.0, roundness: 0.18, ..base } },
+        ArabicPenPreset { id: "maghribi", name_ar: "مغربي", name_en: "Maghrebi", pen: ArabicPen { angle_start: 20.0, angle_end: 20.0, size: 8.0, roundness: 0.7, ..base } },
+        ArabicPenPreset {
+            id: "naskh-rect",
+            name_ar: "نسخ مستطيل",
+            name_en: "Rectangular Naskh",
+            pen: ArabicPen { angle_start: 80.0, angle_end: 80.0, size: 11.0, roundness: 0.16, nib_shape: NibShape::Rect, ..base },
+        },
+    ];
+    // A dry copy of each pen: the same nib run at Line Vector's 0.65 dryness, so a dry pen draws the
+    // shape its wet pen draws with the nib's width broken into streaks.
+    let wet: Vec<ArabicPenPreset> = list.clone();
+    for (from, id, name_ar, name_en) in [
+        ("naskh", "naskh-dry", "نسخ جاف", "Dry Naskh"),
+        ("thuluth", "thuluth-dry", "ثلث جاف", "Dry Thuluth"),
+        ("ruqaa", "ruqaa-dry", "رقعة جاف", "Dry Ruqaa"),
+        ("kufi", "kufi-dry", "كوفي جاف", "Dry Kufi"),
+        ("farsi", "farsi-dry", "فارسي جاف", "Dry Farsi"),
+        ("diwani", "diwani-dry", "ديواني جاف", "Dry Diwani"),
+        ("maghribi", "maghribi-dry", "مغربي جاف", "Dry Maghrebi"),
+    ] {
+        if let Some(p) = wet.iter().find(|p| p.id == from) {
+            list.push(ArabicPenPreset { id, name_ar, name_en, pen: ArabicPen { dryness: 65.0, ..p.pen } });
+        }
+    }
+    list
 }
 
 /// The calligraphic outline of `bp` drawn with `pen`, as one filled node in the stroke's paint.
@@ -171,7 +232,21 @@ pub fn arabic_pen_tagged(pen: &ArabicPen, bp: &BezPath, weight: f64, stroke: &St
 pub fn arabic_pen_tagged_turned(pen: &ArabicPen, turns: &[NibTurn], bp: &BezPath, weight: f64, stroke: &StrokeLayer) -> Vec<TaggedContour> {
     let size = pen.size.max(0.05) * weight;
     let nib = |f: f64| pen.nib_turned(turns, f, weight);
-    tracks(bp, tolerance(size)).iter().flat_map(|t| sweep_tagged(t, &nib, Some((t.len() / 1024.0).max(0.25)))).collect()
+    let ribs = pen.ribs();
+    let mut out = Vec::new();
+    for t in tracks(bp, tolerance(size)).iter() {
+        let step = Some((t.len() / 1024.0).max(0.25));
+        if ribs.is_empty() {
+            out.extend(sweep_tagged(t, &nib, step));
+        } else {
+            // A dry pen leaves the nib's width down in streaks: each rib is swept as its own stroke,
+            // keeping its place across the nib along the whole stroke, so the streaks run with it.
+            for &(place, share) in &ribs {
+                out.extend(sweep_tagged(t, &|f: f64| nib(f).rib(place, share), step));
+            }
+        }
+    }
+    out
 }
 
 #[cfg(test)]
@@ -334,7 +409,7 @@ mod tests {
         let mut sweep = BezPath::new();
         sweep.move_to((30.0, 300.0));
         sweep.curve_to((150.0, 220.0), (300.0, 380.0), (560.0, 280.0));
-        put(&ArabicPen { angle_start: 70.0, angle_end: 25.0, size: 22.0, roundness: 0.2, entry_taper: 0.2, exit_taper: 0.4, hairline: 0.05, entry_floor: 0.6 }, &sweep);
+        put(&ArabicPen { angle_start: 70.0, angle_end: 25.0, size: 22.0, roundness: 0.2, entry_taper: 0.2, exit_taper: 0.4, hairline: 0.05, entry_floor: 0.6, ..Default::default() }, &sweep);
         svg.push_str("</svg>");
         println!("SVGBEGIN{svg}SVGEND");
     }
@@ -342,13 +417,61 @@ mod tests {
     #[test]
     fn presets_are_valid_and_distinct() {
         let ps = arabic_pen_presets();
-        assert_eq!(ps.len(), 5);
+        // Seven letterform pens, the rectangular naskh, a dry copy of each of the seven, and the dot.
+        assert_eq!(ps.len(), 16);
         for p in &ps {
             assert!(!p.name_ar.is_empty() && !p.id.is_empty());
             assert!(p.pen.size > 0.0 && p.pen.roundness > 0.0 && p.pen.roundness <= 1.0);
+            assert!((0.0..=100.0).contains(&p.pen.dryness), "{}: dryness {}", p.id, p.pen.dryness);
         }
         let ids: std::collections::HashSet<_> = ps.iter().map(|p| p.id).collect();
         assert_eq!(ids.len(), ps.len());
+        // The pens Line Vector's catalogue has and ours did not.
+        for id in ["farsi", "diwani", "maghribi", "naskh-rect"] {
+            assert!(ids.contains(id), "{id} is a preset");
+        }
+        // A dry copy of each of the seven, at the catalogue's 0.65.
+        for id in ["naskh", "thuluth", "ruqaa", "kufi", "farsi", "diwani", "maghribi"] {
+            let dry = ps.iter().find(|p| p.id == format!("{id}-dry")).unwrap_or_else(|| panic!("{id}-dry is a preset"));
+            assert!((dry.pen.dryness - 65.0).abs() < 1e-9, "{id}-dry runs at 0.65");
+            let wet = ps.iter().find(|p| p.id == id).unwrap();
+            assert_eq!(dry.pen.size, wet.pen.size, "{id}-dry keeps its pen's size");
+            assert_eq!(dry.pen.roundness, wet.pen.roundness, "{id}-dry keeps its pen's roundness");
+            assert_eq!(dry.pen.nib_shape, wet.pen.nib_shape, "{id}-dry keeps its pen's nib");
+            assert_eq!(wet.pen.dryness, 0.0, "{id} is wet");
+        }
+        // The rectangular naskh is the one pen cut flat, and the dot is round.
+        let rect = ps.iter().find(|p| p.id == "naskh-rect").unwrap();
+        assert_eq!(rect.pen.nib_shape, NibShape::Rect);
+        assert_eq!(ps.iter().filter(|p| p.pen.nib_shape == NibShape::Rect).count(), 1);
+        assert_eq!(ps.iter().find(|p| p.id == "dot").unwrap().pen.roundness, 1.0);
+    }
+
+    /// A nib cut flat keeps its width out to the corner, so it reaches further than the same pen cut
+    /// round between the nib's axes; along them the two cut the same. A dry pen draws streaks: its
+    /// nib is cut into ribs, each swept on its own, where the wet pen's stroke is one contour.
+    #[test]
+    fn a_flat_nib_reaches_further_and_a_dry_pen_draws_streaks() {
+        use crate::calli::Nib;
+        use vectorcraft_geom::Vec2;
+        let round = Nib::new(0.0, 0.2, 20.0);
+        let flat = round.shaped(NibShape::Rect);
+        let d = Vec2::new(std::f64::consts::FRAC_1_SQRT_2, std::f64::consts::FRAC_1_SQRT_2);
+        assert!(flat.support(d).dot(d) > round.support(d).dot(d), "a rectangle's corner reaches past the ellipse");
+        let along = Vec2::new(1.0, 0.0);
+        assert!((flat.support(along).dot(along) - round.support(along).dot(along)).abs() < 1e-9);
+        let wet = ArabicPen { angle_start: 90.0, angle_end: 90.0, size: 20.0, roundness: 0.2, entry_taper: 0.0, exit_taper: 0.0, ..Default::default() };
+        let dry = ArabicPen { dryness: 65.0, ..wet };
+        assert_eq!(wet.ribs().len(), 0, "a wet pen has no ribs");
+        assert!(dry.ribs().len() >= 3, "a dry pen's nib is cut into ribs");
+        assert_eq!(arabic_pen_tagged(&wet, &line(200.0), 1.0, &stroke()).len(), 1);
+        assert_eq!(arabic_pen_tagged(&dry, &line(200.0), 1.0, &stroke()).len(), dry.ribs().len());
+        // The ribs keep their places across the nib, from one edge to the other, and their shares
+        // add up to less than the whole width: the gaps are what makes the stroke dry.
+        let ribs = dry.ribs();
+        assert!(ribs.first().unwrap().0 < -0.5 && ribs.last().unwrap().0 > 0.5);
+        let share: f64 = ribs.iter().map(|&(_, s)| s).sum();
+        assert!(share > 0.0 && share < 1.0, "{share}");
     }
 
     fn path_d(nodes: &[Node], dx: f64, dy: f64) -> String {

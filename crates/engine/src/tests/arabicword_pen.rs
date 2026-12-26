@@ -88,3 +88,60 @@ fn bad_input_is_an_error() {
     assert!(s.execute("path.arabicPen", &json!({"points": [[10, 10]], "fidelity": 1e9})).is_err(), "fidelity past the range");
     assert!(s.execute("path.arabicPen", &json!({"points": [[f64::INFINITY, 10]]})).is_err(), "a point off the page");
 }
+
+/// The pen's nib can be cut flat and run dry (`nibShape`, `dryness`): the two the pens our five did
+/// not have need, a rectangular naskh and a dry copy of each pen.
+#[test]
+fn a_flat_nib_and_a_dry_pen_reach_the_stroke() {
+    // A nib cut flat keeps its width out to the corner, so drawn between its axes it reaches
+    // further across the stroke than the same pen cut round.
+    let height = |nib: &str| {
+        let mut s = session();
+        let p = json!({"points": [[40, 150], [260, 150]], "angleStart": 45, "angleEnd": 45, "size": 24, "nibShape": nib});
+        let r = s.execute("path.arabicPen", &p).unwrap();
+        bounds(&s, &r).height()
+    };
+    assert!(height("rect") > height("ellipse"), "a flat nib reaches past the round one");
+    // A dry pen cuts its nib into ribs, each swept on its own, so the stroke is drawn as streaks.
+    let pieces = |dryness: f64| {
+        let mut s = session();
+        let p = json!({"points": [[40, 150], [260, 150]], "size": 24, "dryness": dryness});
+        let r = s.execute("path.arabicPen", &p).unwrap();
+        let id = NodeId(r["id"].as_u64().unwrap());
+        s.doc().unwrap().doc.node(id).unwrap().path_data().unwrap().subpaths.len()
+    };
+    assert_eq!(pieces(0.0), 1, "a wet pen draws one shape");
+    assert!(pieces(65.0) > 1, "a dry pen draws streaks");
+    assert!(s.execute("path.arabicPen", &json!({"points": [[40, 150], [260, 150]], "nibShape": "round"})).is_err(), "a nib shape that is not ellipse or rect");
+    assert!(s.execute("path.arabicPen", &json!({"points": [[40, 150], [260, 150]], "dryness": 120})).is_err(), "dryness past 100");
+}
+
+/// A stroke drawn too thin or too thick is put right after the hand has lifted: the pen it kept is
+/// changed and the stroke swept again from the spine it was drawn along.
+#[test]
+fn the_pen_can_be_restroked_thicker_after_the_stroke_is_drawn() {
+    let mut s = session();
+    let p = json!({"points": [[40, 150], [260, 150]], "angleStart": 0, "angleEnd": 0, "size": 10});
+    let r = s.execute("path.arabicPen", &p).unwrap();
+    let id = NodeId(r["id"].as_u64().unwrap());
+    let before = bounds(&s, &r).height();
+    let kept = |s: &Session, id: NodeId| s.doc().unwrap().doc.node(id).unwrap().extras().arabic_pen.as_ref().unwrap().pen.size;
+    assert_eq!(kept(&s, id), 10.0, "the stroke keeps the pen it was drawn with");
+    s.execute("select.all", &json!({})).unwrap();
+    let out = s.execute("path.arabicPen.restroke", &json!({"size": 20})).unwrap();
+    assert_eq!(out["restroked"], json!(1));
+    let id = s.doc().unwrap().selection.objects[0];
+    assert_eq!(kept(&s, id), 20.0, "the stroke keeps the pen it was restroked with");
+    let after = s.doc().unwrap().doc.bounds_of(&[id], false).unwrap().height();
+    assert!((after / before - 2.0).abs() < 0.1, "twice the pen, twice the stroke: {before} {after}");
+    // The spine is the one it was drawn along, so the stroke stays where it was drawn.
+    let b = s.doc().unwrap().doc.bounds_of(&[id], false).unwrap();
+    assert!(b.x0 > 30.0 && b.x1 < 270.0, "the stroke stays where it was drawn: {b:?}");
+    // A call that names nothing to change, a value outside its range, and a selection with no pen
+    // stroke in it are errors.
+    assert!(s.execute("path.arabicPen.restroke", &json!({})).is_err(), "nothing to change");
+    assert!(s.execute("path.arabicPen.restroke", &json!({"size": 0})).is_err(), "a size of 0");
+    s.execute("shape.rectangle", &json!({"x": 10, "y": 10, "width": 20, "height": 20})).unwrap();
+    s.execute("select.all", &json!({})).unwrap();
+    assert!(s.execute("path.arabicPen.restroke", &json!({"size": 12})).is_err(), "no pen stroke in the selection");
+}

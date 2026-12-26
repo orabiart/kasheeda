@@ -38,6 +38,14 @@ pub struct NibPen {
     /// Width at the very start of the entry as a fraction of `size`.
     #[serde(default)]
     pub entry_floor: f64,
+    /// Whether the nib is cut flat (a rectangle) instead of round (an ellipse). A stroke written
+    /// before the shape was kept has a round nib.
+    #[serde(default)]
+    pub nib_rect: bool,
+    /// How dry the pen runs, 0..=100: the nib's width cut into ribs with gaps between them. A
+    /// stroke written before the dryness was kept was drawn wet.
+    #[serde(default)]
+    pub dryness: f64,
     /// Where the hand turned the pen: `(t, angle)` with `t` from 0 at the spine's start to 1 at its
     /// end, rising. Empty for a stroke written with the pen held at one angle.
     #[serde(default)]
@@ -70,6 +78,8 @@ mod tests {
             exit_taper: 0.25,
             hairline: 0.12,
             entry_floor: 0.6,
+            nib_rect: true,
+            dryness: 65.0,
             turns: vec![(0.5, 15.0)],
         };
         let text = serde_json::to_string(&pen).unwrap();
@@ -78,6 +88,8 @@ mod tests {
         // fewer of them still reads, with the pen's defaults where it says nothing.
         let lean: NibPen = serde_json::from_str(r#"{"size": 8.0, "roundness": 0.2}"#).unwrap();
         assert_eq!((lean.angle_start, lean.turns.len()), (0.0, 0));
+        // A pen that kept neither a shape nor a dryness is the round, wet nib it always was.
+        assert!(!lean.nib_rect && lean.dryness == 0.0);
         let old: Option<ArabicPenStroke> = serde_json::from_str("null").unwrap();
         assert!(old.is_none());
     }
