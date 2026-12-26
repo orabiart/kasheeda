@@ -2,6 +2,7 @@
 
 pub mod actionset;
 mod addons;
+pub mod arabicfix;
 mod apiref;
 pub(crate) mod appearance;
 pub mod arrowheads;
@@ -304,6 +305,7 @@ pub fn command_specs() -> &'static [CommandSpec] {
     SPECS.get_or_init(|| {
         let mut v = Vec::new();
         v.extend(edit::specs());
+        v.extend(arabicfix::specs());
         v.extend(clipboard::specs());
         v.extend(recolor::specs());
         v.extend(fileio::specs());
