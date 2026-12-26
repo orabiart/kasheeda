@@ -63,6 +63,33 @@ pub fn specs() -> Vec<CommandSpec> {
             set_glyph_alternate
         ),
         cmd!(
+            query "text.kashidaJoints",
+            "Kashida",
+            [],
+            None,
+            "{id, start?: byte, end?: byte (default: all text)} the joins of the type where a kashida may be inserted, in text order: a kashida is a tatweel (U+0640) in the text, between a letter that joins the letter after it and a letter that joins the letter before it (across the marks that go with the first), in the face that draws the letter after it, with both characters' Kashidas on → {id, joints: [{start: byte (the first tatweel of the join, or where one goes when it holds none), end: byte (after its last tatweel), count: tatweels already there}]} (empty where the letters do not join, such as a font without Arabic shaping, and where the face has no tatweel glyph)",
+            has_doc,
+            kashida_joints_cmd
+        ),
+        cmd!(
+            "text.insertKashida",
+            "Kashida",
+            [],
+            None,
+            "{id, at: byte, count?: 1..64 (1)} insert tatweels (U+0640) into the text at a join text.kashidaJoints lists, as one undo step, what dragging a kashida handle on the canvas does: the tatweels take the style of the letter after the join, so they are drawn in its face, and the type lays out again. An error when `at` is not a join (the characters do not join there, or their Kashidas is off) or when the face that draws the letter after it has no tatweel glyph → {id, at, count, end: byte (after the last tatweel inserted)}",
+            has_doc,
+            insert_kashida
+        ),
+        cmd!(
+            "text.removeKashida",
+            "Kashida",
+            [],
+            None,
+            "{id, at: byte, count?: 1..64 (1)} take tatweels (U+0640) out of the text at a join text.kashidaJoints lists, as one undo step, what dragging a kashida handle back does: the last `count` tatweels of the join that end at or before `at` go, and the type lays out again → {id, at, removed, end: byte (after the join's last tatweel left)}",
+            has_doc,
+            remove_kashida
+        ),
+        cmd!(
             query "text.glyphAlternates",
             "Glyphs",
             [],
@@ -1548,6 +1575,174 @@ fn set_glyph_alternate(s: &mut Session, p: &Value) -> Result<Value> {
         Ok(())
     })?;
     Ok(json!({"id": id.0, "start": bytes.start, "end": bytes.end, "gid": drawn}))
+}
+
+/// The tatweel a kashida is made of.
+const TATWEEL: char = '\u{0640}';
+
+/// A join of a type object where a kashida may go: `start` is the first tatweel of the join (or
+/// where one goes when it holds none) and `end` the byte after its last tatweel.
+#[derive(Clone, Copy, Debug)]
+struct Joint {
+    start: usize,
+    end: usize,
+    count: usize,
+}
+
+impl Joint {
+    /// Is `at` a byte of the join's run of tatweels (or where a tatweel goes when it holds none)?
+    fn holds(&self, at: usize) -> bool {
+        self.start <= at && at <= self.end && (at - self.start) % TATWEEL.len_utf8() == 0
+    }
+}
+
+/// The stored character style at byte `byte` of `t` (the last run's where `byte` is past the text).
+fn char_style_at(t: &TextObject, byte: usize) -> Option<CharStyle> {
+    let mut at = 0;
+    for r in &t.runs {
+        let start = at;
+        at += r.text.len();
+        if (start..at).contains(&byte) {
+            return Some(r.style.clone());
+        }
+    }
+    t.runs.last().map(|r| r.style.clone())
+}
+
+/// The face that draws the character at byte `byte` of `t`, as `lay` draws it, else the face its
+/// style names.
+fn face_at(
+    db: &vectorcraft_text::FontDb,
+    t: &TextObject,
+    lay: &vectorcraft_text::TextLayout,
+    byte: usize,
+) -> Option<std::sync::Arc<vectorcraft_text::FontFace>> {
+    if let Some(g) = lay.glyphs.iter().find(|g| g.byte <= byte && byte < g.byte + g.len.max(1))
+        && let Some(face) = db.face_by_id(g.font_id)
+    {
+        return Some(face);
+    }
+    let st = char_style_at(t, byte)?;
+    db.face(&st.font_family, &st.font_style)
+}
+
+/// The joins of `t` in bytes `a..b` where a kashida may go, in text order: a letter that joins the
+/// letter after it, a letter that joins the letter before it, both with Kashidas on, in a face that
+/// has a tatweel glyph. A run of tatweels already in the text is one join, however long.
+fn kashida_joints(t: &TextObject, db: &vectorcraft_text::FontDb, a: usize, b: usize) -> Vec<Joint> {
+    let plain = t.plain_text();
+    let len = plain.len();
+    let lay = vectorcraft_text::layout(db, t);
+    let mut out: Vec<Joint> = Vec::new();
+    let mut prev: Option<usize> = None;
+    let mut at = a.min(len);
+    while at < len.min(b) {
+        let next = vectorcraft_text::edit::next_cluster(&plain, at).max(at + 1).min(len);
+        let joins = at > 0
+            && vectorcraft_text::gap_at(&plain, at)
+            && prev.is_none_or(|p| char_style_at(t, p).is_none_or(|s| s.kashidas))
+            && char_style_at(t, at).is_none_or(|s| s.kashidas)
+            && face_at(db, t, &lay, at).is_some_and(|f| f.glyph_for(TATWEEL) != 0);
+        if joins {
+            let tatweel = plain.get(at..).is_some_and(|s| s.starts_with(TATWEEL));
+            match out.last_mut() {
+                Some(j) if j.count > 0 && j.end == at => {
+                    if tatweel {
+                        j.end = next;
+                        j.count += 1;
+                    }
+                }
+                _ => out.push(Joint { start: at, end: if tatweel { next } else { at }, count: usize::from(tatweel) }),
+            }
+        }
+        prev = Some(at);
+        at = next;
+    }
+    out
+}
+
+/// The `count` param of the kashida commands: whole tatweels, 1 to 64.
+fn kashida_count(p: &Value, c: &str) -> Result<usize> {
+    match p.get("count") {
+        None | Some(Value::Null) => Ok(1),
+        Some(v) => v
+            .as_u64()
+            .filter(|n| (1..=64).contains(n))
+            .map(|n| n as usize)
+            .ok_or_else(|| bad(c, format!("`count` must be a whole number of tatweels from 1 to 64, not {v}"))),
+    }
+}
+
+fn kashida_joints_cmd(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "text.kashidaJoints";
+    let id = object_param(p, "id", C)?.ok_or_else(|| bad(C, "missing `id`"))?;
+    let t = text_ref(s, id)?;
+    let len = t.plain_text().len();
+    let (a, b) = range_of(p, len, C)?;
+    let joints = kashida_joints(&t, vectorcraft_text::FontDb::global(), a, b);
+    let list: Vec<Value> = joints.iter().map(|j| json!({"start": j.start, "end": j.end, "count": j.count})).collect();
+    Ok(json!({"id": id.0, "joints": list}))
+}
+
+fn insert_kashida(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "text.insertKashida";
+    let id = object_param(p, "id", C)?.ok_or_else(|| bad(C, "missing `id`"))?;
+    let t = text_ref(s, id)?;
+    let plain = t.plain_text();
+    let at = offset_or(p, "at", 0, C)?;
+    if at > plain.len() {
+        return Err(bad(C, format!("`at` {at} is past the end of the text, {} bytes long", plain.len())));
+    }
+    let count = kashida_count(p, C)?;
+    let joints = kashida_joints(&t, vectorcraft_text::FontDb::global(), 0, plain.len());
+    let Some(joint) = joints.iter().find(|j| j.holds(at)) else {
+        return Err(bad(
+            C,
+            format!("no kashida at byte {at} of the text: a kashida goes between a letter that joins the letter after it and a letter that joins the letter before it"),
+        ));
+    };
+    // The tatweels take the style of the letter after the join, so they are drawn in its face.
+    let after = joint.end;
+    let style = char_style_at(&t, after).ok_or_else(|| bad(C, "the text holds no character after the join"))?;
+    let tatweels = TATWEEL.to_string().repeat(count);
+    let end = after + tatweels.len();
+    let run = TextRun::new(tatweels, style);
+    s.edit("Kashida", |d, _| {
+        let t = text_mut(d, id).ok_or(EngineError::NoNode(id))?;
+        t.splice_paras(after, after, "");
+        edit::replace_range_styled(&mut t.runs, after, after, &[run]);
+        t.ruby_after_replace(after, after, end - after);
+        refresh_bounds(t);
+        Ok(())
+    })?;
+    Ok(json!({"id": id.0, "at": after, "count": count, "end": end}))
+}
+
+fn remove_kashida(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "text.removeKashida";
+    let id = object_param(p, "id", C)?.ok_or_else(|| bad(C, "missing `id`"))?;
+    let t = text_ref(s, id)?;
+    let plain = t.plain_text();
+    let at = offset_or(p, "at", 0, C)?;
+    if at > plain.len() {
+        return Err(bad(C, format!("`at` {at} is past the end of the text, {} bytes long", plain.len())));
+    }
+    let count = kashida_count(p, C)?;
+    let joints = kashida_joints(&t, vectorcraft_text::FontDb::global(), 0, plain.len());
+    let Some(joint) = joints.iter().find(|j| j.holds(at) && j.count > 0) else {
+        return Err(bad(C, format!("no kashida at byte {at} of the text to take away")));
+    };
+    let count = count.min(joint.count);
+    let end = joint.end - count * TATWEEL.len_utf8();
+    s.edit("Kashida", |d, _| {
+        let t = text_mut(d, id).ok_or(EngineError::NoNode(id))?;
+        t.splice_paras(end, joint.end, "");
+        edit::replace_range(&mut t.runs, end, joint.end, "");
+        t.ruby_after_replace(end, joint.end, 0);
+        refresh_bounds(t);
+        Ok(())
+    })?;
+    Ok(json!({"id": id.0, "at": at, "removed": count, "end": end}))
 }
 
 fn glyph_alternates(s: &mut Session, p: &Value) -> Result<Value> {

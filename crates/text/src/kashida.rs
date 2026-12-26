@@ -102,6 +102,95 @@ pub(crate) fn tatweel(g: &SGlyph) -> Option<(u32, f64)> {
 /// The most tatweels one Stylistic kashida is drawn with.
 pub(crate) const MAX_TATWEELS: f64 = 64.0;
 
+/// Does a letter whose character is `c` join the letter after it in the text (a dual-joining letter,
+/// or one that joins both sides without a form of its own, the tatweel and the zero width joiner)?
+pub fn joins_after(c: char) -> bool {
+    matches!(joining(c), Joining::Dual | Joining::Causing)
+}
+
+/// Does a letter whose character is `c` join the letter before it in the text?
+pub fn joins_before(c: char) -> bool {
+    matches!(joining(c), Joining::Dual | Joining::Right | Joining::Causing)
+}
+
+/// May a kashida go at byte `at` of `text`, by the characters alone: the text before it ends with a
+/// letter (or with the marks that go with one) that joins the letter after it, and the text at it
+/// starts with a letter that joins the letter before it. The caller owns the cluster boundaries:
+/// `at` must start a cluster, so that no mark is cut off its letter.
+pub fn gap_at(text: &str, at: usize) -> bool {
+    if at == 0 || at >= text.len() || !text.is_char_boundary(at) {
+        return false;
+    }
+    let before = text.get(..at).and_then(|s| s.chars().rev().find(|&c| joining(c) != Joining::Transparent));
+    let after = text.get(at..).and_then(|s| s.chars().next());
+    before.is_some_and(joins_after) && after.is_some_and(joins_before)
+}
+
+/// The glyph index that starts each cluster of the glyphs `sg` (a paragraph's glyphs in logical
+/// order) within `line`, in text order.
+fn clusters(sg: &[SGlyph], line: Range<usize>) -> Vec<usize> {
+    let mut out = Vec::new();
+    let mut j = line.start;
+    while j < line.end {
+        let Some(g) = sg.get(j) else { break };
+        out.push(j);
+        j = (j + 1..line.end).find(|&e| sg.get(e).is_none_or(|n| n.byte != g.byte)).unwrap_or(line.end);
+    }
+    out
+}
+
+/// The words of the glyphs `sg` in `line`, as ranges of glyph indices: a word ends at a space, an
+/// inline graphic, a warichu block (set as one piece at the length its lines set), or a character
+/// other than a letter and the marks that go with one (punctuation, digits, symbols).
+fn words(text: &str, sg: &[SGlyph], line: Range<usize>) -> Vec<Range<usize>> {
+    let mut out = Vec::new();
+    let mut start: Option<usize> = None;
+    for j in clusters(sg, line.clone()) {
+        let Some(g) = sg.get(j) else { continue };
+        let first = text.get(g.byte..g.byte + g.len).and_then(|s| s.chars().next());
+        let not_a_letter = first.is_some_and(|c| !c.is_alphabetic() && joining(c) != Joining::Transparent);
+        if g.is_space() || g.inline.is_some() || g.wari.is_some() || not_a_letter {
+            if let Some(s) = start.take() {
+                out.push(s..j);
+            }
+        } else if start.is_none() {
+            start = Some(j);
+        }
+    }
+    if let Some(s) = start {
+        out.push(s..line.end);
+    }
+    out
+}
+
+/// The clusters of `sg` in `line` that follow a join a kashida may go in, as glyph indices, in text
+/// order: two letters that really join in the layout, `allows` permitting the kashida on both sides
+/// of the join, and the face of the letter after the join having a tatweel glyph.
+fn joint_clusters(text: &str, sg: &[SGlyph], line: Range<usize>, allows: &impl Fn(usize) -> bool) -> Vec<usize> {
+    let mut out = Vec::new();
+    let mut prev: Option<usize> = None;
+    for j in clusters(sg, line) {
+        let Some(g) = sg.get(j) else { continue };
+        let first = text.get(g.byte..g.byte + g.len).and_then(|s| s.chars().next());
+        let not_a_letter = first.is_some_and(|c| !c.is_alphabetic() && joining(c) != Joining::Transparent);
+        if g.is_space() || g.inline.is_some() || g.wari.is_some() || not_a_letter {
+            prev = None;
+            continue;
+        }
+        if let Some(p) = prev
+            && let Some(a) = sg.get(p)
+            && joined(text, a, g)
+            && allows(a.byte)
+            && allows(g.byte)
+            && tatweel(g).is_some()
+        {
+            out.push(j);
+        }
+        prev = Some(j);
+    }
+    out
+}
+
 /// The kashidas of the glyphs `line` (indices into `sg`, a paragraph's glyphs in logical order;
 /// `text` is the plain text) of a justified line with `room` points to fill: for each Arabic
 /// word with joined letters, at its last pair of them, the byte offset of the cluster after the kashida and
@@ -115,29 +204,17 @@ pub(crate) fn plan(text: &str, sg: &[SGlyph], line: Range<usize>, kind: Kashida,
     if kind == Kashida::None || !room.is_finite() || room <= 0.0 {
         return vec![];
     }
-    // The first glyph of the cluster after each word's last joint.
-    let mut picks: Vec<usize> = Vec::new();
-    let mut word: Option<usize> = None;
-    let mut prev: Option<usize> = None;
-    let mut j = line.start;
-    while j < line.end {
-        let Some(g) = sg.get(j) else { break };
-        let end = (j + 1..line.end).find(|&e| sg.get(e).is_none_or(|n| n.byte != g.byte)).unwrap_or(line.end);
-        let first = text.get(g.byte..g.byte + g.len).and_then(|s| s.chars().next());
-        let not_a_letter = first.is_some_and(|c| !c.is_alphabetic() && joining(c) != Joining::Transparent);
-        // A warichu block is set as one piece at the length its lines set: it ends a word too.
-        if g.is_space() || g.inline.is_some() || g.wari.is_some() || not_a_letter {
-            picks.extend(word.take());
-            prev = None;
-        } else {
-            if prev.and_then(|p| sg.get(p)).is_some_and(|a| joined(text, a, g) && allows(a.byte) && allows(g.byte)) && tatweel(g).is_some() {
-                word = Some(j);
-            }
-            prev = Some(j);
-        }
-        j = end;
+    let joints = joint_clusters(text, sg, line.clone(), &allows);
+    if joints.is_empty() {
+        return vec![];
     }
-    picks.extend(word);
+    // The last joint of each word: one kashida in a word.
+    let mut picks: Vec<usize> = Vec::new();
+    for word in words(text, sg, line) {
+        if let Some(&k) = joints.iter().rev().find(|k| word.contains(k)) {
+            picks.push(k);
+        }
+    }
     if picks.is_empty() {
         return vec![];
     }
@@ -165,6 +242,42 @@ mod tests {
     /// marks and the format characters the file does not list are skipped, the number signs and
     /// the end of ayah it lists join neither side, and the tatweel and the zero width joiner join
     /// both sides.
+    /// A kashida goes only between a letter that joins the one after it and a letter that joins the
+    /// one before it, across the marks that go with the first letter and no other character.
+    #[test]
+    fn a_kashida_goes_between_two_letters_that_join() {
+        let word = "كتب";
+        // Between ب and ت, and between ت and ك: both pairs join.
+        assert!(gap_at(word, 2) && gap_at(word, 4), "the joins of كتب");
+        // Not before the first letter, not after the last one, not in the middle of a character.
+        assert!(!gap_at(word, 0) && !gap_at(word, word.len()) && !gap_at(word, 1));
+        // A mark goes with its letter: the kashida goes after it, not between it and its letter.
+        let marked = "بَـت";
+        assert!(!gap_at(marked, 2), "no kashida between ب and its fatha");
+        assert!(gap_at(marked, 4), "a kashida after the fatha");
+        // A space, a digit and a full stop end the joining.
+        for text in ["ب ت", "ب1", "ب.", "ب\u{060C}"] {
+            assert!(!gap_at(text, 2), "{text:?}");
+        }
+        // Alef, dal and waw join the letter before them but not the one after.
+        assert!(gap_at("با", 2) && !gap_at("اب", 2), "alef");
+        assert!(gap_at("بد", 2) && !gap_at("دب", 2), "dal");
+        // A tatweel joins both sides, so a join already stretched takes more.
+        assert!(gap_at("بـت", 2) && gap_at("بـت", 4), "either side of a tatweel");
+        // Latin letters and an empty text have no joins.
+        assert!(!gap_at("ab", 1) && !gap_at("", 0) && !gap_at("ب", 1));
+    }
+
+    /// The joining classes a caller asks about without shaping anything.
+    #[test]
+    fn joining_answers_by_letter() {
+        assert!(joins_after('ب') && joins_before('ب'));
+        assert!(joins_after('ا') && !joins_before('ا'), "alef joins only the letter before it");
+        assert!(!joins_after('د') && joins_before('د'));
+        assert!(joins_after('\u{0640}') && joins_before('\u{0640}'), "the tatweel joins both sides");
+        assert!(!joins_after(' ') && !joins_before(' ') && !joins_after('a'));
+    }
+
     #[test]
     fn arabic_letters_join_as_arabic_shaping_lists_them() {
         assert_eq!(joining('ب'), Joining::Dual);
