@@ -362,6 +362,7 @@ pub(crate) fn show_document(app: &mut VectorcraftApp, ui: &mut Ui, win: Win, kin
     // word the panel last placed.
     timed!("\u{ab}floating cards\u{bb}", crate::kasheeda_floating::show(app, ui, &view_now, area));
     timed!("\u{ab}kashida handles\u{bb}", crate::kasheeda_kashida::show(app, ui, &view_now, area));
+    timed!("\u{ab}kashida handles on type\u{bb}", crate::kashida_text::show(app, ui, &view_now, area));
     if let Some(space) = output.space.as_ref() {
         timed!("\u{ab}context menu\u{bb}", context_menu::show(app, ui, space, &output.response, request));
     }
