@@ -1144,9 +1144,9 @@ mod tests {
             let found = ranked(&built, query);
             assert!(found.iter().any(|id| id == "ui.layerDelete") && !found.iter().any(|id| id == "layer.delete"), "{query}: {found:?}");
         }
-        let zh = Lang::from_code("zh-hant").unwrap();
-        let want = ["Window", "Layers", "Delete Selection"].map(|s| crate::i18n::tr(zh, s)).join(" › ");
-        assert_eq!(name_of(&names(zh), "ui.layerDelete"), want);
+        let ar = Lang::from_code("ar").unwrap();
+        let want = ["Window", "Layers", "Delete Selection"].map(|s| crate::i18n::tr(ar, s)).join(" › ");
+        assert_eq!(name_of(&names(ar), "ui.layerDelete"), want);
     }
 
     /// Every result a search for Delete Selection gives asks before deleting a layer that holds art:
@@ -1650,10 +1650,10 @@ mod tests {
             assert!(substring_rule(&entries, query).contains(&id), "{query}");
         }
         assert!(!substring_rule(&entries, "open continue in background").contains(&id));
-        let zh = Lang::from_code("zh-hant").unwrap();
-        let export = crate::i18n::tr(zh, "Export");
-        assert_eq!(name_of(&self::names(zh), &id), format!("{export} › {}", crate::i18n::tr(zh, "Continue in Background")));
-        let zh_entries = super::entries(&app_on(Session::new()), zh);
+        let ar = Lang::from_code("ar").unwrap();
+        let export = crate::i18n::tr(ar, "Export");
+        assert_eq!(name_of(&self::names(ar), &id), format!("{export} › {}", crate::i18n::tr(ar, "Continue in Background")));
+        let zh_entries = super::entries(&app_on(Session::new()), ar);
         assert!(substring_rule(&zh_entries, &format!("{export} continue in background")).contains(&id));
     }
 
@@ -1727,12 +1727,12 @@ mod tests {
         };
         install(one, "{}");
         install(two, r#"{"wiggle":{"type":"bool"}}"#);
-        let zh = Lang::from_code("zh-hant").unwrap();
-        let built = names(zh);
+        let ar = Lang::from_code("ar").unwrap();
+        let built = names(ar);
         let of = |key: &str| built.iter().filter(|(id, _)| id == key).map(|(_, name)| name.clone()).collect::<Vec<_>>();
         assert_eq!((of(&key_one).len(), of(&key_two).len()), (1, 1));
         assert!(built.iter().all(|(id, _)| id != "plugin.dialog"), "no result without a filter's id");
-        let path = format!("{} › {}", crate::i18n::tr(zh, "Object"), crate::i18n::tr(zh, "Plug-ins"));
+        let path = format!("{} › {}", crate::i18n::tr(ar, "Object"), crate::i18n::tr(ar, "Plug-ins"));
         assert_eq!(of(&key_two)[0], format!("{path} › Group…"));
         assert_eq!(of(&key_one)[0], format!("{path} › Group"));
         assert_eq!(name_of(&names(Lang::EN), &key_two), "Object › Plug-ins › Group…", "found by its English name");
@@ -1938,8 +1938,8 @@ mod tests {
             assert!(substring_rule(&built.entries, query).iter().all(|id| shown.contains(id)), "{query}");
         }
         assert_eq!(name_of(&names(Lang::EN), "panel:layers"), "Window › Show Panel › Layers");
-        let zh = Lang::from_code("zh-hant").unwrap();
-        assert_eq!(name_of(&names(zh), "panel:layers"), ["Window", "Show Panel", "Layers"].map(|s| crate::i18n::tr(zh, s)).join(" › "));
+        let ar = Lang::from_code("ar").unwrap();
+        assert_eq!(name_of(&names(ar), "panel:layers"), ["Window", "Show Panel", "Layers"].map(|s| crate::i18n::tr(ar, s)).join(" › "));
         for id in ["swatches", crate::panels::asset_export::ID] {
             let mut app = app_on(Session::new());
             assert!(!crate::panel_docking::showing(&app.ui, id), "{id}");
@@ -2023,9 +2023,9 @@ mod tests {
             let manifest = format!(r#"{{"id":"{id}","name":"Same Name","version":"1","kind":"filter","params":{{"wiggle":{{"type":"bool"}}}}}}"#);
             vectorcraft_plugins::registry::install_bytes(&wat::parse_str(tpl::returning(&manifest, r#"{"objects":[]}"#)).unwrap()).unwrap();
         }
-        let zh = Lang::from_code("zh-hant").unwrap();
-        let built = names(zh);
-        let path = format!("{} › {}", crate::i18n::tr(zh, "Object"), crate::i18n::tr(zh, "Plug-ins"));
+        let ar = Lang::from_code("ar").unwrap();
+        let built = names(ar);
+        let path = format!("{} › {}", crate::i18n::tr(ar, "Object"), crate::i18n::tr(ar, "Plug-ins"));
         for id in [one, two] {
             let key = format!("plugin:{id}");
             let shown: Vec<&str> = built.iter().filter(|(i, _)| *i == key).map(|(_, name)| name.as_str()).collect();
@@ -2525,11 +2525,11 @@ mod tests {
         assert_eq!(blurs, ["effect:blur.gaussian", "effect:blur.radial", "effect:blur.smart"]);
         assert!(ranked(&c, "zzzz").is_empty());
         // English names are searched in every language.
-        crate::i18n::set_current(Lang::from_code("zh-hant").unwrap());
-        let zh = built_for(&app_on_current(Session::new()));
+        crate::i18n::set_current(Lang::from_code("ar").unwrap());
+        let ar = built_for(&app_on_current(Session::new()));
         crate::i18n::set_current(Lang::EN);
         for q in ["save", "rect"] {
-            assert_eq!(ranked(&zh, q).first(), ranked(&c, q).first(), "{q}");
+            assert_eq!(ranked(&ar, q).first(), ranked(&c, q).first(), "{q}");
         }
     }
 
@@ -2540,11 +2540,12 @@ mod tests {
         app
     }
 
-    /// Each result's English name, shown label (in English, German and Chinese, Traditional) and id
-    /// find it, first unless another result has that name; its id always lists it first.
+    /// Each result's English name, shown label (in English and in Arabic, the one catalog this build
+    /// carries) and id find it, first unless another result has that name; its id always lists it
+    /// first.
     #[test]
     fn every_result_is_found_first_by_its_name_and_its_id() {
-        for code in ["en", "de", "zh-hant"] {
+        for code in ["en", "ar"] {
             crate::i18n::set_current(Lang::from_code(code).unwrap());
             let c = built_for(&app_on_current(Session::new()));
             let plain = |n: &str| n.trim_end_matches('…').to_lowercase();

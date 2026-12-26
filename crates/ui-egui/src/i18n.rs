@@ -44,7 +44,47 @@ pub use craft::i18n::Lang;
 // they are 20.8 MB of the program's read-only data and about 6 MB of the download, and he works in
 // Arabic. English is the source language and has no catalog of its own; a catalog that comes back
 // is one line here and its `.tsv` beside it.
+//
+// [`SHIPPED`] is that set, and it is what the binary carries. A test build carries every catalog
+// still in the tree instead ([`EMBEDDED`] under `cfg(test)`), because the tests below check
+// translation itself — a glossary's terms, a plural rule, a right-to-left interface, an id's own
+// row — and they need real catalogs to check it against. None of those catalogs reaches the
+// binary, so the size the drop won is the size it keeps.
+const SHIPPED: &Embedded = &[("ar", "", include_str!("i18n/ar.tsv"))];
+
+#[cfg(not(test))]
+static EMBEDDED: &Embedded = SHIPPED;
+
+#[cfg(test)]
 static EMBEDDED: &Embedded = &[
+    ("hi", "", include_str!("i18n/hi.tsv")),
+    ("gu", "", include_str!("i18n/gu.tsv")),
+    ("el", "", include_str!("i18n/el.tsv")),
+    ("ja", "", include_str!("i18n/ja.tsv")),
+    ("ko", "", include_str!("i18n/ko.tsv")),
+    ("vi", "", include_str!("i18n/vi.tsv")),
+    ("cs", "", include_str!("i18n/cs.tsv")),
+    ("bs", "", include_str!("i18n/bs.tsv")),
+    ("de", "", include_str!("i18n/de.tsv")),
+    ("es", "", include_str!("i18n/es.tsv")),
+    ("fr", "", include_str!("i18n/fr.tsv")),
+    ("it", "", include_str!("i18n/it.tsv")),
+    ("ka", "", include_str!("i18n/ka.tsv")),
+    ("ru", "", include_str!("i18n/ru.tsv")),
+    ("uk", "", include_str!("i18n/uk.tsv")),
+    ("bg", "", include_str!("i18n/bg.tsv")),
+    ("hu", "", include_str!("i18n/hu.tsv")),
+    ("pl", "", include_str!("i18n/pl.tsv")),
+    ("sv", "", include_str!("i18n/sv.tsv")),
+    ("pt-br", "", include_str!("i18n/pt-br.tsv")),
+    ("zh-hant", "", include_str!("i18n/zh-hant.tsv")),
+    ("zh-hans", "", include_str!("i18n/zh-hans.tsv")),
+    ("nl", "", include_str!("i18n/nl.tsv")),
+    ("da", "", include_str!("i18n/da.tsv")),
+    ("id", "", include_str!("i18n/id.tsv")),
+    ("fi", "", include_str!("i18n/fi.tsv")),
+    ("tr", "", include_str!("i18n/tr.tsv")),
+    ("ca", "", include_str!("i18n/ca.tsv")),
     ("ar", "", include_str!("i18n/ar.tsv")),
 ];
 
@@ -587,5 +627,20 @@ mod picker_order_tests {
         assert_eq!(name_sort_key("Čeština"), "cestina");
         assert_eq!(name_sort_key("Türkçe"), "turkce");
         assert_eq!(name_sort_key("Łącza"), "lacza");
+    }
+
+    /// What the binary carries, as against what a test build carries: Arabic alone, and English
+    /// beside it as the source language. This is the 20 Dec decision, and it is the one test that
+    /// reads [`SHIPPED`] rather than the test build's [`EMBEDDED`].
+    #[test]
+    fn the_shipped_build_carries_arabic_and_english_only() {
+        let codes: Vec<&str> = SHIPPED.iter().map(|c| c.0).collect();
+        assert_eq!(codes, ["ar"], "one catalog ships, and it is Arabic's");
+        let (shipped, problems) = I18n::new(SHIPPED, &["ar"]);
+        assert!(problems.is_empty(), "{problems:?}");
+        assert_eq!(shipped.languages().into_iter().map(|l| shipped.code(l)).collect::<Vec<_>>(), ["en", "ar"], "the shipped build offers English and Arabic and nothing else");
+        for dropped in ["de", "fr", "ja", "zh-hant", "pt-br"] {
+            assert!(shipped.from_code(dropped).is_none(), "{dropped} is not in what ships");
+        }
     }
 }

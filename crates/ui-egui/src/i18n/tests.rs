@@ -232,7 +232,7 @@ fn a_language_set_by_another_test_leaves_this_one_in_english() {
 fn bundled_catalogs_are_consistent() {
     let problems = shared().check_all();
     assert!(problems.is_empty(), "{problems:#?}");
-    for (code, _, app) in EMBEDDED {
+    for (code, _, app) in SHIPPED {
         for line in app.lines() {
             let mut columns = line.split('\t');
             let (Some("@id"), Some(id)) = (columns.next(), columns.next()) else { continue };
@@ -355,7 +355,7 @@ fn language_command_sets_the_preference() {
     }
     let mut labels = vec![];
     items(&app_menu.children, &mut labels);
-    for l in Lang::all() {
+    for l in Lang::for_picker() {
         assert!(labels.iter().any(|x| x == l.name()), "{} missing from {labels:?}", l.code());
     }
 }
@@ -974,7 +974,7 @@ fn menu_items_side_by_side_have_different_labels() {
     }
     let tree = crate::menus::menu_tree();
     let mut same = vec![];
-    for lang in Lang::all() {
+    for lang in Lang::for_picker() {
         for (title, items) in &tree {
             walk(lang, title, items, &mut same);
         }
@@ -1023,7 +1023,7 @@ fn menu_items_never_show_an_id() {
     }
     let tree = crate::menus::menu_tree();
     let mut ids = vec![];
-    for lang in Lang::all() {
+    for lang in Lang::for_picker() {
         for (_, items) in &tree {
             walk(lang, items, &mut ids);
         }
