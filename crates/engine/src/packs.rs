@@ -38,7 +38,9 @@ impl Cancel {
         self.0.store(true, std::sync::atomic::Ordering::Relaxed);
     }
 
-    pub fn cancelled(&self) -> bool {
+    /// Named as `craft_font_store::Cancel::is_cancelled` is, so the pack code and its tests build
+    /// whichever of the two this is.
+    pub fn is_cancelled(&self) -> bool {
         self.0.load(std::sync::atomic::Ordering::Relaxed)
     }
 }
