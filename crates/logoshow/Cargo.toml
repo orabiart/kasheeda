@@ -1,0 +1,11 @@
+[package]
+name = "vectorcraft-logoshow"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Kasheeda logo show: the construction sheet drawn around a logo"
+
+[lints]
+workspace = true
+
+[dependencies]
