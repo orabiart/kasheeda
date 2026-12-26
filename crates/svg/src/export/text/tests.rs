@@ -346,3 +346,27 @@ fn svg_type_layout_timing() {
         median(bucketed.clone())
     );
 }
+
+/// A tatweel written into the text, which is what `text.insertKashida` puts there, is a character of
+/// the type: live type is written as `<text>`, so a reader copies the tatweel with its letters, where
+/// a kashida Insert Kashidas draws between them (which stands for no character) is written as paths.
+#[test]
+fn a_tatweel_in_the_text_is_written_as_text() {
+    use vectorcraft_text::test_fonts::{ArabicFont, arabic_font};
+
+    let kind = ArabicFont::PresentationForms;
+    FontDb::global().add_font(arabic_font(kind).expect("the test font builds"));
+    let st = CharStyle { font_family: kind.family().into(), size: 24.0, fill: Paint::solid(vectorcraft_color::Color::BLACK), ..style() };
+    let t = TextObject::point(Point::new(20.0, 40.0), "كتـب", st);
+    let mut d = Document::new(300.0, 200.0);
+    let l = d.layers[0].id;
+    let n = Node::new(d.alloc_id(), NodeKind::Text(Box::new(t)));
+    d.insert(Some(l), usize::MAX, n).unwrap();
+    let svg = crate::export(&d, &crate::ExportOptions::default());
+    let head = &svg[..svg.len().min(600)];
+    assert!(svg.contains("<text"), "live type is written as text: {head}");
+    assert!(svg.contains('\u{0640}'), "the tatweel is a character of the type, so it is written: {head}");
+    // Outlines carry no character at all: the ink is there and the text is not.
+    let outlined = crate::export(&d, &crate::ExportOptions { outline_text: true, ..crate::ExportOptions::default() });
+    assert!(!outlined.contains('\u{0640}'), "text exported as outlines holds no characters");
+}
