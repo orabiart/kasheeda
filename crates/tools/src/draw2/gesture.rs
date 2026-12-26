@@ -1645,6 +1645,8 @@ impl GestureTool {
             v["roundness"] = json!(self.pen.roundness);
             v["entryTaper"] = json!(self.pen.entry_taper);
             v["exitTaper"] = json!(self.pen.exit_taper);
+            v["nibShape"] = json!(self.pen.nib_shape.id());
+            v["dryness"] = json!(self.pen.dryness);
             return v;
         }
         if let Some((id, start)) = self.extend {
@@ -1984,9 +1986,15 @@ impl Tool for GestureTool {
     fn overlays_pending(&self) -> bool {
         self.area_pending.get() || self.band_pending.get()
     }
-    /// `[` and `]` are the Blob Brush's and the Eraser's: their size (#1661).
+    /// `[` and `]` are the Blob Brush's and the Eraser's: their size (#1661). They and the arrows
+    /// turn the Arabic Pen's nib: `[`/`]` always, and the arrows while a stroke is being drawn, so
+    /// the nib can be rolled without the hand leaving its place on the stroke.
     fn claims_key(&self, _cx: &ToolContext, key: ToolKey) -> bool {
-        matches!(key, ToolKey::BracketLeft | ToolKey::BracketRight) && matches!(self.id, "blobBrush" | "eraser" | "arabicPen")
+        match key {
+            ToolKey::BracketLeft | ToolKey::BracketRight => matches!(self.id, "blobBrush" | "eraser" | "arabicPen"),
+            ToolKey::Up | ToolKey::Down | ToolKey::Left | ToolKey::Right => self.id == "arabicPen" && self.active,
+            _ => false,
+        }
     }
     fn key(&mut self, _cx: &ToolContext, key: ToolKey, _m: Mods) -> Vec<Action> {
         match key {
@@ -2018,6 +2026,16 @@ impl Tool for GestureTool {
             }
             ToolKey::BracketRight if self.id == "arabicPen" => {
                 self.turn_the_pen(NIB_TURN_STEP);
+                vec![]
+            }
+            // While the stroke is being drawn the arrows roll the nib too: right and up turn it one
+            // way, left and down the other, in the same steps as `[` and `]`.
+            ToolKey::Right | ToolKey::Up if self.id == "arabicPen" && self.active => {
+                self.turn_the_pen(NIB_TURN_STEP);
+                vec![]
+            }
+            ToolKey::Left | ToolKey::Down if self.id == "arabicPen" && self.active => {
+                self.turn_the_pen(-NIB_TURN_STEP);
                 vec![]
             }
             _ => vec![],
@@ -2226,7 +2244,9 @@ impl Tool for GestureTool {
                     "angleEnd": self.pen.angle_end,
                     "roundness": self.pen.roundness,
                     "entryTaper": self.pen.entry_taper,
-                    "exitTaper": self.pen.exit_taper
+                    "exitTaper": self.pen.exit_taper,
+                    "nibShape": self.pen.nib_shape.id(),
+                    "dryness": self.pen.dryness
                 })
             }
             "smooth" => json!({"fidelity": self.fidelity, "smoothness": self.smoothness}),
@@ -2266,6 +2286,14 @@ impl Tool for GestureTool {
             "roundness" if self.id == "arabicPen" => self.pen.roundness = v.as_f64().unwrap_or(self.pen.roundness).clamp(0.01, 1.0),
             "entryTaper" if self.id == "arabicPen" => self.pen.entry_taper = v.as_f64().unwrap_or(self.pen.entry_taper).clamp(0.0, 0.5),
             "exitTaper" if self.id == "arabicPen" => self.pen.exit_taper = v.as_f64().unwrap_or(self.pen.exit_taper).clamp(0.0, 0.5),
+            // The nib's cut and how dry the pen runs: the two the Arabic pens our five did not have
+            // need (a rectangular naskh, and a dry copy of each pen).
+            "nibShape" if self.id == "arabicPen" => {
+                if let Some(shape) = v.as_str().and_then(vectorcraft_brush::NibShape::parse) {
+                    self.pen.nib_shape = shape;
+                }
+            }
+            "dryness" if self.id == "arabicPen" => self.pen.dryness = v.as_f64().unwrap_or(self.pen.dryness).clamp(0.0, 100.0),
             "fidelity" => self.fidelity = v.as_f64().unwrap_or(self.fidelity).clamp(super::min_fidelity(self.id), 100.0),
             "size" => self.size = v.as_f64().unwrap_or(self.size).clamp(0.1, 1000.0),
             // The Blob Brush's Size is Fixed, Pressure or Stylus Wheel; the Eraser's Angle,
