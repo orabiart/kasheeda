@@ -1867,8 +1867,8 @@ fn a_heavy_filter_plugin_runs_from_its_shortcut_as_from_its_menu_item() {
 /// item. A filter plug-in's name stays as the plug-in gives it, even when it reads like a command.
 #[test]
 fn a_filter_plugin_row_translates_its_path_and_not_its_name() {
-    let zh = <crate::i18n::Lang as crate::i18n::LangExt>::from_code("zh-hant").unwrap();
-    crate::i18n::set_current(zh);
+    let ar = <crate::i18n::Lang as crate::i18n::LangExt>::from_code("ar").unwrap();
+    crate::i18n::set_current(ar);
     let entry = |key: &str| crate::shortcut_editor::Entry {
         key: key.into(),
         label: "Group".into(),
@@ -1877,12 +1877,12 @@ fn a_filter_plugin_row_translates_its_path_and_not_its_name() {
         shows_key: false,
         english: None,
     };
-    let path = format!("{} › {}", crate::i18n::tr(zh, "Object"), crate::i18n::tr(zh, "Plug-ins"));
+    let path = format!("{} › {}", crate::i18n::tr(ar, "Object"), crate::i18n::tr(ar, "Plug-ins"));
     let (filter, command) = (crate::shortcut_editor::shown_name(&entry("plugin:a.b")), crate::shortcut_editor::shown_name(&entry("object.group")));
     crate::i18n::set_current(crate::i18n::Lang::EN);
     assert_ne!(path, "Object › Plug-ins");
     assert_eq!(filter, format!("{path} › Group"));
-    assert_eq!(command, format!("{path} › {}", crate::i18n::tr(zh, "Group")));
+    assert_eq!(command, format!("{path} › {}", crate::i18n::tr(ar, "Group")));
 }
 
 /// A UI command whose params are all optional and that no item of the menu bar runs can be given a
