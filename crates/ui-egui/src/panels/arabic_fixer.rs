@@ -192,6 +192,8 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
         return;
     }
 
+    let mut preview = false;
+    let mut apply = false;
     // The two runs come first: a panel this tall would otherwise hide them below its switches.
     // Their names are the panel's own ("the fix"), so the tool options bar's Apply, which draws
     // the same word, can never be taken for them.
@@ -206,8 +208,6 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
         Entry::new(1usize, tl!("Arabic-Indic digits").to_owned()),
         Entry::new(2usize, tl!("Western digits").to_owned()),
     ];
-    let mut preview = false;
-    let mut apply = false;
     FieldGroup::new(tl!("Scope").to_owned()).show(ui, |ui, _| {
         Field::new(tl!("Fix:").to_owned()).show(ui, |ui, _| {
             if let Some(pick) = Select::new(tl!("Fix:").to_owned(), Bind::given(form.scope), &scopes).show(ui).events.committed().copied() {
