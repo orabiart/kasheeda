@@ -331,6 +331,7 @@ pub const ICON_PANELS: &[(&str, &str, &str)] = &[
     ("separations", "Separations Preview", "printer"),
     ("imageTrace", "Image Trace", "image"),
     ("magicWand", "Magic Wand", "wand-sparkles"),
+    (crate::panels::arabic_fixer::ID, "Arabic Text Fixer", "type"),
     (crate::panels::arabic_word::ID, "Arabic Word", "type"),
     (crate::panels::flattener_preview::ID, "Flattener Preview", "eye"),
     ("attributes", "Attributes", "settings"),
@@ -369,7 +370,7 @@ pub const ICON_PANEL_GROUPS: &[&[&str]] = &[
     &["appearance", "graphicStyles"],
     &["artboards"],
     &["transform", "align", "pathfinder"],
-    &["character", "paragraph", "glyphs"],
+    &["character", "paragraph", "glyphs", crate::panels::arabic_fixer::ID],
     &["history", "actions", "info", "navigator"],
     &["variables"],
 ];

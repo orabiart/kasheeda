@@ -783,6 +783,7 @@ fn built_in_tree(english_names: bool, listed: &Listed) -> Vec<(&'static str, Vec
                 cp("Learn", "window.learn", json!({})),
                 panel("Libraries", "libraries"),
                 panel("Links", crate::panels::links::ID),
+                panel("Arabic Text Fixer", crate::panels::arabic_fixer::ID),
                 panel("Arabic Word", crate::panels::arabic_word::ID),
                 panel("Magic Wand", "magicWand"),
                 panel("Navigator", "navigator"),
