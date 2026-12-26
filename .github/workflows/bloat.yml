@@ -1,0 +1,26 @@
+name: bloat
+on: workflow_dispatch
+jobs:
+  bloat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      CARGO_PROFILE_RELEASE_DEBUG: 0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: System libraries
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev libxcb1-dev libgtk-3-dev libssl-dev pkg-config
+      - name: Install cargo-bloat
+        run: cargo install cargo-bloat --locked
+      - name: Per-crate sizes
+        run: cargo bloat --release --crates -n 60 > bloat-crates.txt 2>&1; tail -80 bloat-crates.txt
+      - name: Per-function sizes
+        run: cargo bloat --release -n 60 > bloat-fns.txt 2>&1; tail -70 bloat-fns.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bloat
+          path: |
+            bloat-crates.txt
+            bloat-fns.txt
