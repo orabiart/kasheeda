@@ -110,8 +110,7 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
                 // reads right to left, so away is left. One tatweel of travel is one tatweel.
                 let now = ui.ctx().input(|i| i.pointer.latest_pos()).unwrap_or(drag.from);
                 let travel = (now.x - drag.from.x) as f64 / zoom;
-                let per = if drag.per_tatweel.is_finite() && drag.per_tatweel > 0.0 { drag.per_tatweel } else { return };
-                let count = (drag.start as f64 - travel / per).round().clamp(0.0, MAX_TATWEELS) as usize;
+                let count = drag_count(drag.start, travel, drag.per_tatweel);
                 let phase = if resp.drag_stopped() { Live::Released } else { Live::Dragging };
                 live_run(app, "Kashida", "text.setKashida", json!({ "id": id.0, "at": at, "count": count }), phase);
             }
@@ -120,6 +119,24 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
             painter.circle_stroke(drawn.screen, if hot { HANDLE * 0.62 } else { HANDLE * 0.5 }, Stroke::new(1.5, ink));
         }
     }
+}
+
+/// The tatweels join `start` holds after a drag that moved the hand `travel` document points away
+/// from it, one tatweel taking `per` points: away from the letters after the join lengthens it and
+/// back shortens it, within what `text.setKashida` takes. A face whose tatweel takes no room leaves
+/// the join as it was rather than adding characters that do nothing.
+fn drag_count(start: usize, travel: f64, per: f64) -> usize {
+    if !(per.is_finite() && per > 0.0) || !travel.is_finite() {
+        return start;
+    }
+    (start as f64 - travel / per).round().clamp(0.0, MAX_TATWEELS) as usize
+}
+
+/// The document-space points of the handles of type `t`: one per join, at the caret that starts it.
+#[cfg(test)]
+pub(crate) fn handle_points(t: &TextObject, joins: &[usize]) -> Vec<(usize, vectorcraft_geom::Point)> {
+    let lay = vectorcraft_text::layout(FontDb::global(), t);
+    joins.iter().map(|&at| (at, t.xf * vectorcraft_text::caret_position(&lay, at).0)).collect()
 }
 
 /// The tatweels join `at` of type `id` holds now, as `text.kashidaJoints` reports it.
@@ -151,4 +168,58 @@ fn tatweel_advance(t: &TextObject) -> f64 {
 fn screen_point(view: &CanvasView, p: vectorcraft_geom::Point) -> egui::Pos2 {
     let r = vectorcraft_geom::Rect::new(p.x, p.y, p.x, p.y);
     Rect::from_points(&view.quad(r)).center()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use vectorcraft_doc::CharStyle;
+    use vectorcraft_text::test_fonts::{ArabicFont, arabic_font};
+
+    fn style(kind: ArabicFont) -> CharStyle {
+        CharStyle { font_family: kind.family().into(), size: 100.0, ..CharStyle::default() }
+    }
+
+    /// A face whose letters join and carry a tatweel: the one a kashida handle is drawn for.
+    fn joining_face() -> ArabicFont {
+        let kind = ArabicFont::PresentationForms;
+        FontDb::global().add_font(arabic_font(kind).expect("the test font builds"));
+        kind
+    }
+
+    /// A face whose letters do not join: a kashida there has nothing to lengthen, so the canvas
+    /// draws no handle.
+    #[test]
+    fn a_type_whose_letters_do_not_join_has_no_handle() {
+        let kind = ArabicFont::NoForms;
+        FontDb::global().add_font(arabic_font(kind).expect("the test font builds"));
+        let t = TextObject::point(vectorcraft_geom::Point::ZERO, "بت", style(kind));
+        assert!(handle_points(&t, &[]).is_empty(), "no join, no handle");
+    }
+
+    /// A handle sits at the caret that starts its join, not at the letter's own edge: the join in the
+    /// middle of a word is marked where the two letters meet.
+    #[test]
+    fn a_handle_sits_where_its_join_starts() {
+        let kind = joining_face();
+        let t = TextObject::point(vectorcraft_geom::Point::ZERO, "بت", style(kind));
+        let lay = vectorcraft_text::layout(FontDb::global(), &t);
+        let points = handle_points(&t, &[2]);
+        assert_eq!(points.len(), 1, "one join, one handle");
+        assert_eq!(points[0].0, 2, "the join's byte");
+        assert_eq!(points[0].1, t.xf * vectorcraft_text::caret_position(&lay, 2).0, "at the join's caret");
+    }
+
+    /// A drag counts tatweels by the face's own advance: away from the letters after the join adds
+    /// one per advance travelled, back takes them away, and a tatweel that takes no room changes
+    /// nothing.
+    #[test]
+    fn a_drag_counts_tatweels_by_their_advance() {
+        assert_eq!(drag_count(0, -20.0, 10.0), 2, "two tatweels pulled away");
+        assert_eq!(drag_count(3, 10.0, 10.0), 2, "one tatweel pushed back");
+        assert_eq!(drag_count(2, 0.0, 10.0), 2, "no travel, no change");
+        assert_eq!(drag_count(2, 10_000.0, 10.0), 0, "no fewer than none");
+        assert_eq!(drag_count(0, -10_000.0, 10.0), MAX_TATWEELS as usize, "no more than the command takes");
+        assert_eq!(drag_count(2, -20.0, 0.0), 2, "a tatweel that takes no room changes nothing");
+    }
 }

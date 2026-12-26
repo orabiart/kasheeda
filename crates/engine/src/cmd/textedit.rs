@@ -1682,6 +1682,22 @@ fn kashida_count(p: &Value, c: &str) -> Result<usize> {
     }
 }
 
+/// Why no kashida goes at byte `at` of `t`: the characters there do not join, the face that draws
+/// the letter after them has no tatweel glyph, or the characters' Kashidas is off.
+fn no_kashida_reason(t: &TextObject, db: &vectorcraft_text::FontDb, at: usize) -> String {
+    let plain = t.plain_text();
+    if !vectorcraft_text::gap_at(&plain, at) {
+        return format!("no kashida at byte {at} of the text: the characters there do not join (a kashida goes between a letter that joins the letter after it and a letter that joins the letter before it)");
+    }
+    let lay = vectorcraft_text::layout(db, t);
+    match face_at(db, t, &lay, at) {
+        Some(face) if face.glyph_for(TATWEEL) == 0 => {
+            format!("the font {} {} has no tatweel glyph (U+0640): it does not support kashidas", face.family, face.style)
+        }
+        _ => format!("no kashida at byte {at} of the text: the characters' Kashidas is off (Character panel)"),
+    }
+}
+
 fn kashida_joints_cmd(s: &mut Session, p: &Value) -> Result<Value> {
     const C: &str = "text.kashidaJoints";
     let id = object_param(p, "id", C)?.ok_or_else(|| bad(C, "missing `id`"))?;
@@ -1705,10 +1721,7 @@ fn insert_kashida(s: &mut Session, p: &Value) -> Result<Value> {
     let count = kashida_count(p, C)?;
     let joints = kashida_joints(&t, vectorcraft_text::FontDb::global(), 0, plain.len());
     let Some(joint) = joints.iter().find(|j| j.holds(at)) else {
-        return Err(bad(
-            C,
-            format!("no kashida at byte {at} of the text: a kashida goes between a letter that joins the letter after it and a letter that joins the letter before it"),
-        ));
+        return Err(bad(C, no_kashida_reason(&t, vectorcraft_text::FontDb::global(), at)));
     };
     // The tatweels take the style of the letter after the join, so they are drawn in its face.
     let after = joint.end;
@@ -1739,7 +1752,7 @@ fn remove_kashida(s: &mut Session, p: &Value) -> Result<Value> {
     let count = kashida_count(p, C)?;
     let joints = kashida_joints(&t, vectorcraft_text::FontDb::global(), 0, plain.len());
     let Some(joint) = joints.iter().find(|j| j.holds(at) && j.count > 0) else {
-        return Err(bad(C, format!("no kashida at byte {at} of the text to take away")));
+        return Err(bad(C, format!("no kashida at byte {at} of the text to take away: the join there holds none")));
     };
     let count = count.min(joint.count);
     let end = joint.end - count * TATWEEL.len_utf8();
@@ -1778,10 +1791,7 @@ fn set_kashida(s: &mut Session, p: &Value) -> Result<Value> {
     let count = kashida_total(p, C)?;
     let joints = kashida_joints(&t, vectorcraft_text::FontDb::global(), 0, plain.len());
     let Some(joint) = joints.iter().find(|j| j.holds(at)) else {
-        return Err(bad(
-            C,
-            format!("no kashida at byte {at} of the text: a kashida goes between a letter that joins the letter after it and a letter that joins the letter before it"),
-        ));
+        return Err(bad(C, no_kashida_reason(&t, vectorcraft_text::FontDb::global(), at)));
     };
     let (start, end) = (joint.start, joint.end);
     if count == joint.count {
