@@ -57,6 +57,7 @@ mod prefs_dir;
 mod presentation;
 mod printing;
 mod process_identity;
+mod profile_migration;
 mod profile_root;
 #[cfg(not(any(target_os = "macos", windows)))]
 mod quit_windows;
@@ -574,6 +575,9 @@ fn finish_pending_update(nightly: bool) {
 }
 
 fn main() -> std::process::ExitCode {
+    // A profile the old application id left behind is copied to the new one before anything reads
+    // it. Best effort: a profile that cannot be copied never stops the launch.
+    profile_migration::adopt_legacy_roots();
     // KASHEEDA: the phase-0 startup measurement starts here (KASHEEDA_STARTUP_TIMING=1 says so).
     vectorcraft_ui_egui::startup_timing::start();
     vectorcraft_ui_egui::startup_timing::reached_main();
