@@ -1,5 +1,5 @@
 use super::anchors::{convert_anchor, curvature, curvature_edit, remove_anchor, remove_anchors, reshape_segment};
-use super::arabicpen::{arabic_pen, arabic_pen_turn};
+use super::arabicpen::{arabic_pen, arabic_pen_restroke, arabic_pen_turn};
 use super::cut::{erase_region, erase_segments, knife, split};
 use super::freehand::{blob, freehand};
 use super::quickpen::{quick_pen, quick_pen_length};
@@ -22,7 +22,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Arabic Pen",
             [],
             None,
-            "{points: [[x,y]…], fidelity?: pt (1.5), closed?, fit?: bool (true), preset?: \"naskh\"|\"thuluth\"|\"ruqaa\"|\"kufi\"|\"dot\" (the starting pen; default the plain reed pen), size?: pt (the nib's width in the body of the stroke), angleStart?, nibAngle?: degrees on the page (the nib's angle where the stroke starts), angleEnd?: degrees on the page (the nib's angle where the stroke ends), nibTurns?: [[t, angle]…] (at most 32; where the hand turned the pen while writing, t from 0 at the start to 1 at the end, rising, and the nib's angle there, which the stroke follows between the turns and the two ends), roundness?: 0.01..=1 (the nib's minor over major axis; a reed pen is flat, about 0.15), entryTaper?, exitTaper?: 0..=0.5 (the share of the stroke's length the terminals thin over), hairline?: 0.02..=1 (the width kept at the very end of the exit), entryFloor?: 0.02..=1 (the width at the very start: a reed pen lands with its full cut)} draw a freehand stroke with the Arabic reed pen → {id}: one filled path in the current fill, the nib's angle following the stroke and its width thinning at the terminals, so the stroke reads as calligraphy. A preset name that is not one of the five, a value outside its range, an angle that is not finite, a nib turn whose t is outside 0 to 1 or that falls before the one before it, more than 32 nib turns, a fidelity outside the Pencil's range, and a stroke too short for the pen are errors, and nothing is drawn",
+            "{points: [[x,y]…], fidelity?: pt (1.5), closed?, fit?: bool (true), preset?: \"naskh\"|\"thuluth\"|\"ruqaa\"|\"kufi\"|\"farsi\"|\"diwani\"|\"maghribi\"|\"naskh-rect\"|\"dot\" and a dry copy of each pen (\"naskh-dry\" and so on: the same nib run dry) (the starting pen; default the plain reed pen), size?: pt (the nib's width in the body of the stroke), angleStart?, nibAngle?: degrees on the page (the nib's angle where the stroke starts), angleEnd?: degrees on the page (the nib's angle where the stroke ends), nibTurns?: [[t, angle]…] (at most 32; where the hand turned the pen while writing, t from 0 at the start to 1 at the end, rising, and the nib's angle there, which the stroke follows between the turns and the two ends), roundness?: 0.01..=1 (the nib's minor over major axis; a reed pen is flat, about 0.15), entryTaper?, exitTaper?: 0..=0.5 (the share of the stroke's length the terminals thin over), hairline?: 0.02..=1 (the width kept at the very end of the exit), entryFloor?: 0.02..=1 (the width at the very start: a reed pen lands with its full cut), nibShape?: \"ellipse\" (default)|\"rect\" (a reed cut flat: it keeps its width out to the corner instead of narrowing to the ends), dryness?: 0..=100 (how dry the pen runs: the nib's width is cut into ribs with gaps between them, so the stroke leaves streaks; 0 is a wet pen)} draw a freehand stroke with the Arabic reed pen → {id}: one filled path in the current fill, the nib's angle following the stroke and its width thinning at the terminals, so the stroke reads as calligraphy. A preset name that is not one of them, a nib shape that is not ellipse or rect, a value outside its range, an angle that is not finite, a nib turn whose t is outside 0 to 1 or that falls before the one before it, more than 32 nib turns, a fidelity outside the Pencil's range, and a stroke too short for the pen are errors, and nothing is drawn",
             has_doc,
             arabic_pen
         ),
@@ -34,6 +34,15 @@ pub fn specs() -> Vec<CommandSpec> {
             "{t?: 0..=1 (0.5; where on the stroke the nib turns, 0 at its start and 1 at its end), angle?: degrees on the page (the nib's angle there), angleStart?, angleEnd?: degrees on the page (the pen's own angles, changed for the whole stroke)} turn the nib of the selected Arabic pen stroke and sweep the stroke again from the spine it kept → {turned: n}. The turn is kept with the stroke, so it can be turned again; a selection with no Arabic pen stroke in it, a stroke drawn before the pen kept its spine, a t outside 0 to 1 and an angle that is not finite are errors, and nothing changes",
             has_doc,
             arabic_pen_turn
+        ),
+        cmd!(
+            "path.arabicPen.restroke",
+            "Restroke the Pen",
+            [],
+            None,
+            "{size?: pt (the nib's width: the stroke's thickness), roundness?: 0.01..=1, entryTaper?, exitTaper?: 0..=0.5, hairline?, entryFloor?: 0.02..=1, dryness?: 0..=100, nibShape?: \"ellipse\"|\"rect\"} change the pen the selected Arabic pen strokes were swept with and sweep each stroke again from the spine it kept → {restroked: n}: the stroke's thickness and the rest of its nib put right after it was drawn, the spine left where it was drawn, in one undo step. The nib's angles and the turns the hand made are the stroke's own and stay as they are (path.arabicPen.turn changes those). A call that names none of the values, a value outside its range, a nib shape that is not ellipse or rect, and a selection with no Arabic pen stroke in it are errors, and nothing changes",
+            has_doc,
+            arabic_pen_restroke
         ),
         cmd!(
             "path.curvature",

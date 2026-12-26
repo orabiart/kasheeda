@@ -3,7 +3,7 @@
 //! its length and wide across it), it turns as the stroke goes on, and it thins at the terminals,
 //! so the stroke reads as calligraphy rather than as a uniform ribbon.
 
-use vectorcraft_brush::{ArabicPen, NibTurn, TaggedContour, arabic_pen_presets, arabic_pen_tagged_turned};
+use vectorcraft_brush::{ArabicPen, NibShape, NibTurn, TaggedContour, arabic_pen_presets, arabic_pen_tagged_turned};
 use vectorcraft_doc::arabic_pen::{ArabicPenStroke, NibPen};
 use vectorcraft_doc::{NodeId, NodeKind, StrokeLayer};
 use vectorcraft_geom::{PathData, SubPath};
@@ -21,11 +21,17 @@ use crate::cmd::create::insert_look;
 fn pen_param(p: &Value, c: &str) -> Result<ArabicPen> {
     let mut pen = match str_param(p, "preset") {
         None => ArabicPen::default(),
-        Some(name) => arabic_pen_presets()
-            .into_iter()
-            .find(|preset| preset.id.eq_ignore_ascii_case(name))
-            .map(|preset| preset.pen)
-            .ok_or_else(|| bad(c, format!("`preset` must be one of naskh, thuluth, ruqaa, kufi, dot, not `{name}`")))?,
+        Some(name) => {
+            let presets = arabic_pen_presets();
+            presets
+                .iter()
+                .find(|preset| preset.id.eq_ignore_ascii_case(name))
+                .map(|preset| preset.pen)
+                .ok_or_else(|| {
+                    let known: Vec<&str> = presets.iter().map(|preset| preset.id).collect();
+                    bad(c, format!("`preset` must be one of {}, not `{name}`", known.join(", ")))
+                })?
+        }
     };
     // A value given as null is left out, as every command here reads a left-out key.
     let number = |key: &str| match p.get(key) {
@@ -59,7 +65,19 @@ fn pen_param(p: &Value, c: &str) -> Result<ArabicPen> {
     within("exitTaper", 0.0, 0.5, &mut pen.exit_taper)?;
     within("hairline", 0.02, 1.0, &mut pen.hairline)?;
     within("entryFloor", 0.02, 1.0, &mut pen.entry_floor)?;
+    within("dryness", 0.0, 100.0, &mut pen.dryness)?;
+    if let Some(shape) = nib_shape_param(p, c)? {
+        pen.nib_shape = shape;
+    }
     Ok(pen)
+}
+
+/// The nib shape `nibShape` names: `"ellipse"` (the default) or `"rect"`, a reed cut flat. A
+/// shape that is not one of the two is an error rather than a fallback.
+fn nib_shape_param(p: &Value, c: &str) -> Result<Option<NibShape>> {
+    let Some(v) = p.get("nibShape").filter(|v| !v.is_null()) else { return Ok(None) };
+    let id = v.as_str().ok_or_else(|| bad(c, "`nibShape` must be `ellipse` or `rect`"))?;
+    NibShape::parse(id).map(Some).ok_or_else(|| bad(c, format!("`nibShape` must be `ellipse` or `rect`, not `{id}`")))
 }
 
 /// The pen and its turns as the document keeps them with the stroke.
@@ -73,6 +91,8 @@ fn nib_pen(pen: &ArabicPen, turns: &[NibTurn]) -> NibPen {
         exit_taper: pen.exit_taper,
         hairline: pen.hairline,
         entry_floor: pen.entry_floor,
+        nib_rect: pen.nib_shape == NibShape::Rect,
+        dryness: pen.dryness,
         turns: turns.to_vec(),
     }
 }
@@ -239,6 +259,99 @@ pub(crate) fn arabic_pen_turn(s: &mut Session, p: &Value) -> Result<Value> {
     Ok(json!({ "turned": turned }))
 }
 
+/// `path.arabicPen.restroke`: change the pen the selected Arabic pen strokes were swept with —
+/// their thickness (`size`) and the rest of the nib's numbers, its shape and how dry it runs — and
+/// sweep each stroke again from the spine it kept. This is how a stroke drawn too thin or too thick
+/// is put right after the hand has lifted: the spine stays where it was drawn and the outline is
+/// drawn again around it, in one undo step. The nib's angles and its turns are the stroke's own and
+/// are left as they are (`path.arabicPen.turn` changes those).
+pub(crate) fn arabic_pen_restroke(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "path.arabicPen.restroke";
+    let roots = super::super::edit::selected_roots(s)?;
+    // A value given as null is left out, as every command here reads a left-out key; a value given
+    // outside its range is an error rather than a clamp, as in `path.arabicPen`.
+    let number = |key: &str, lo: f64, hi: f64| -> Result<Option<f64>> {
+        match p.get(key) {
+            None | Some(Value::Null) => Ok(None),
+            Some(_) => {
+                let v = number_or(p, key, 0.0, C)?;
+                if !(lo..=hi).contains(&v) {
+                    return Err(bad(C, format!("`{key}` must be from {lo} to {hi}, not {v}")));
+                }
+                Ok(Some(v))
+            }
+        }
+    };
+    let size = number("size", 0.05, 10000.0)?;
+    let roundness = number("roundness", 0.01, 1.0)?;
+    let entry_taper = number("entryTaper", 0.0, 0.5)?;
+    let exit_taper = number("exitTaper", 0.0, 0.5)?;
+    let hairline = number("hairline", 0.02, 1.0)?;
+    let entry_floor = number("entryFloor", 0.02, 1.0)?;
+    let dryness = number("dryness", 0.0, 100.0)?;
+    let shape = nib_shape_param(p, C)?;
+    if size.is_none() && roundness.is_none() && entry_taper.is_none() && exit_taper.is_none() && hairline.is_none() && entry_floor.is_none() && dryness.is_none() && shape.is_none() {
+        return Err(bad(C, "give `size`, `roundness`, `entryTaper`, `exitTaper`, `hairline`, `entryFloor`, `dryness` or `nibShape` to change"));
+    }
+    let mut restroked = 0;
+    s.edit("Restroke the Pen", |d, sel| {
+        let mut new_sel = vec![];
+        for root in &roots {
+            let (id, n) = super::super::pathops::replace_leaves(d, *root, |_, l| {
+                let record = l.extras().arabic_pen.clone()?;
+                let mut node = l.clone();
+                let NodeKind::Path { path: outline, .. } = &mut node.kind else { return None };
+                let mut pen = record.pen.clone();
+                if let Some(v) = size {
+                    pen.size = v;
+                }
+                if let Some(v) = roundness {
+                    pen.roundness = v;
+                }
+                if let Some(v) = entry_taper {
+                    pen.entry_taper = v;
+                }
+                if let Some(v) = exit_taper {
+                    pen.exit_taper = v;
+                }
+                if let Some(v) = hairline {
+                    pen.hairline = v;
+                }
+                if let Some(v) = entry_floor {
+                    pen.entry_floor = v;
+                }
+                if let Some(v) = dryness {
+                    pen.dryness = v;
+                }
+                if let Some(s) = shape {
+                    pen.nib_rect = s == NibShape::Rect;
+                }
+                let brush_pen = arabic_pen_of(&pen);
+                let bp = record.spine.to_bezpath();
+                let stroke = StrokeLayer::new(Paint::None, 1.0);
+                let subs: Vec<SubPath> =
+                    arabic_pen_tagged_turned(&brush_pen, &pen.turns, &bp, 1.0, &stroke).into_iter().map(TaggedContour::into_subpath).collect();
+                if subs.is_empty() {
+                    return None;
+                }
+                *outline = PathData::new(subs);
+                node.extras_mut().arabic_pen = Some(Box::new(ArabicPenStroke { spine: record.spine.clone(), pen }));
+                restroked += 1;
+                Some(node)
+            })?;
+            if n > 0 {
+                new_sel.push(id);
+            }
+        }
+        sel.set(new_sel.iter().copied());
+        Ok(new_sel)
+    })?;
+    if restroked == 0 {
+        return Err(bad(C, "no Arabic pen stroke selected: the selected object was not drawn with the reed pen, or was drawn before the pen kept its spine"));
+    }
+    Ok(json!({ "restroked": restroked }))
+}
+
 /// The brush crate's pen for a kept record.
 fn arabic_pen_of(pen: &NibPen) -> ArabicPen {
     ArabicPen {
@@ -250,5 +363,7 @@ fn arabic_pen_of(pen: &NibPen) -> ArabicPen {
         exit_taper: pen.exit_taper,
         hairline: pen.hairline,
         entry_floor: pen.entry_floor,
+        nib_shape: if pen.nib_rect { NibShape::Rect } else { NibShape::Ellipse },
+        dryness: pen.dryness,
     }
 }
