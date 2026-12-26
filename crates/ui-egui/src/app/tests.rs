@@ -761,10 +761,17 @@ fn arabic_ui_layout_variants_calm_and_compact() {
     ] {
         let switched = app.borrow_mut().run("window.workspace", json!({"name": workspace}));
         println!("workspace {workspace}: {switched:?}");
-        // The picture is the window a user opens, so the dock is built fresh for it: the test
-        // fixture leaves Properties, Layers and History floating over the page, and a picture of the
-        // organization must not carry windows the user would have to move out of the way.
-        app.borrow_mut().ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::builtin_workspace(&["properties", "layers"], steps));
+        // The picture is the window a user opens, so the dock is built fresh for it and the comp's
+        // three cards over the canvas (Properties, Layers, History) are closed: they are Kasheeda's
+        // own floating cards, not part of any organization, and a picture of the organization must
+        // not carry windows the user would have to close first.
+        {
+            let mut app = app.borrow_mut();
+            app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::builtin_workspace(&["properties", "layers"], steps));
+            app.ui.floating_cards.properties.closed = true;
+            app.ui.floating_cards.layers.closed = true;
+            app.ui.floating_cards.history.closed = true;
+        }
         app.borrow_mut().session.prefs.ui_density = density.to_owned();
         frames(&mut fixture, 8);
         let mut paint = fixture.take_paint().expect("paint");
