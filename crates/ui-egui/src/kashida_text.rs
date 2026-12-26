@@ -49,7 +49,7 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
     }
     // The selected type objects, and their joins, gathered before anything is drawn: `run` takes the
     // session, so the selection is read once and let go of.
-    let targets: Vec<(NodeId, TextObject, Vec<usize>)> = {
+    let mut targets: Vec<(NodeId, TextObject, Vec<usize>)> = {
         let Some(st) = app.session.active() else { return };
         let mut found = Vec::new();
         for id in st.selection.objects.iter().copied() {
