@@ -10404,3 +10404,11 @@ swatch	[Registration]	[تسجيل]
 @id	transform.link	الحفاظ على نسبة الأبعاد
 @id	transform.relativePosition	الموضع النسبي لنقطة المرجع
 Theme	الثيم
+@id	text.kashidaJoints	وصلات الكشيدة
+@id	text.insertKashida	إدراج كشيدة
+@id	text.removeKashida	إزالة كشيدة
+@id	text.setKashida	طول الكشيدة
+@msg	no kashida at byte {at} of the text: the characters there do not join (a kashida goes between a letter that joins the letter after it and a letter that joins the letter before it)	لا كشيدة عند البايت {at}: الحرفان هناك غير متصلين (الكشيدة تكون بين حرف يوصل ما بعده وحرف يوصل ما قبله)
+@msg	the font {family} {style} has no tatweel glyph (U+0640): it does not support kashidas	الخط {family} {style} لا يحتوي على علامة التطويل (U+0640): لا يدعم الكشيدة
+@msg	no kashida at byte {at} of the text: the characters' Kashidas is off (Character panel)	لا كشيدة عند البايت {at}: خيار «كشيدة» مغلق لهذين الحرفين (لوحة المحرف)
+@msg	no kashida at byte {at} of the text to take away: the join there holds none	لا كشيدة عند البايت {at} لإزالتها: الوصلة هناك لا تحتوي على تطويل
