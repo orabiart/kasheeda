@@ -10403,4 +10403,6 @@ swatch	[Registration]	[تسجيل]
 @id	transform.referencePointName	نقطة المرجع
 @id	transform.link	الحفاظ على نسبة الأبعاد
 @id	transform.relativePosition	الموضع النسبي لنقطة المرجع
-Theme	الثيم
+	Theme	الثيم
+	Corrections file:	ملف التصحيحات:
+	A file of your own corrections	ملف فيه تصحيحاتك
