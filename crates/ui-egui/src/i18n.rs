@@ -578,12 +578,19 @@ pub fn name_sort_key(name: &str) -> String {
 mod picker_order_tests {
     use super::*;
 
+    /// The picker offers the two languages the product ships in, and the build carries the one
+    /// catalog behind them: English is the source language and has none. A language whose catalog
+    /// was dropped on 20 Dec resolves to nothing, so nothing can draw an interface that calls
+    /// itself German and reads English.
     #[test]
-    fn the_picker_offers_english_then_arabic_and_the_rest_stay_loadable() {
+    fn the_picker_offers_english_then_arabic_and_no_dropped_catalog_resolves() {
         let order = Lang::for_picker();
         assert_eq!(order.first().map(|l| l.code()), Some(Lang::EN.code()), "English first");
         assert_eq!(order.iter().map(|l| l.code()).collect::<Vec<_>>(), vec![Lang::EN.code(), "ar"], "the product ships in two languages");
-        assert!(Lang::all().count() > order.len(), "every other catalog is still embedded and still resolves");
+        assert_eq!(Lang::all().map(|l| l.code()).collect::<Vec<_>>(), vec![Lang::EN.code(), "ar"], "the build carries those two and no other");
+        for dropped in ["de", "fr", "ja", "zh-hant", "pt-br"] {
+            assert!(Lang::from_code(dropped).is_none(), "{dropped} was dropped and does not resolve");
+        }
         assert_eq!(name_sort_key("Čeština"), "cestina");
         assert_eq!(name_sort_key("Türkçe"), "turkce");
         assert_eq!(name_sort_key("Łącza"), "lacza");
