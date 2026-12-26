@@ -81,9 +81,11 @@ impl Default for Form {
 impl Form {
     /// The command's parameters for one run.
     fn params(&self, apply: bool) -> Value {
+        // json! has no rule for a method chain after an array, so the digit rule is chosen first.
+        let digits = ["keep", "arabic", "western"].get(self.digits).copied().unwrap_or("keep");
         json!({
             "scope": if self.scope == 1 { "document" } else { "selection" },
-            "digits": ["keep", "arabic", "western"].get(self.digits).copied().unwrap_or("keep"),
+            "digits": digits,
             "fixesFile": self.fixes_file,
             "apply": apply,
             "punctuation": self.punctuation,
