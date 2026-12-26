@@ -130,7 +130,11 @@ jobs:
       # The Arabic catalog's own test, on the runner that stays: the Linux runner has been taken
       # away mid-build of ui-egui, and this step is where the answer comes from. One test: every
       # row of ar.tsv loads and the catalog raises no warning.
+      # KASHEEDA: five minutes, then the job goes on. On 26 Dec this step held the job for over two
+      # hours twice (ede622d, c460d89) and the steps after it — the whole UI suite — never ran; a
+      # step that hangs must not cost the rest of the run.
       - name: The Arabic catalog loads every row
+        timeout-minutes: 5
         shell: bash
         run: |
           set -o pipefail
