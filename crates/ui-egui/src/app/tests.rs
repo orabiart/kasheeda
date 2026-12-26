@@ -1520,3 +1520,30 @@ fn the_arabic_interface_lists_what_still_reads_english() {
         let _ = std::fs::write(std::path::Path::new(&dir).join("arabic-english.txt"), &report);
     }
 }
+
+/// A hand on a kashida handle over type: the drag writes tatweels (U+0640) into the text itself, so
+/// the type's own string carries them, which is what a copy and an export need — the word-shape
+/// handles stretch a drawn shape and leave no character behind.
+#[test]
+fn a_kashida_drag_writes_tatweels_into_the_text() {
+    use vectorcraft_doc::{NodeId, NodeKind};
+    use vectorcraft_text::FontDb;
+    use vectorcraft_text::test_fonts::{ArabicFont, arabic_font};
+
+    let kind = ArabicFont::PresentationForms;
+    FontDb::global().add_font(arabic_font(kind).expect("the test font builds"));
+    let mut app = app_with_a_document();
+    let id = app
+        .run("text.create", json!({"x": 40, "y": 100, "text": "بت", "size": 60, "font": kind.family()}))
+        .unwrap()["id"]
+        .as_u64()
+        .expect("the new type's id");
+    let id = NodeId(id);
+    // The join the command lists is the only one a handle sits on, and the drag sets its tatweels.
+    let joints = app.run("text.kashidaJoints", json!({"id": id.0})).unwrap();
+    let at = joints["joints"][0]["start"].as_u64().expect("the word has a join") as usize;
+    crate::kashida_text::drag_handle(&mut app, id, at, 3);
+    let st = app.session.active().expect("a document");
+    let NodeKind::Text(t) = &st.doc.node(id).expect("the type").kind else { panic!("the object is type") };
+    assert_eq!(t.plain_text(), "بـــت", "three tatweels in the text itself");
+}

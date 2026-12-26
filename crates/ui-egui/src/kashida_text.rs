@@ -132,6 +132,16 @@ fn drag_count(start: usize, travel: f64, per: f64) -> usize {
     (start as f64 - travel / per).round().clamp(0.0, MAX_TATWEELS) as usize
 }
 
+/// KASHEEDA (test): drag the handle on join `at` to `count` tatweels through the path a hand drives
+/// — the live preview on the interaction snapshot, then the commit — for a trial that cannot hand a
+/// pointer to the canvas.
+#[cfg(test)]
+pub(crate) fn drag_handle(app: &mut VectorcraftApp, id: NodeId, at: usize, count: usize) {
+    let params = json!({ "id": id.0, "at": at, "count": count });
+    live_run(app, "Kashida", "text.setKashida", params.clone(), Live::Dragging);
+    live_run(app, "Kashida", "text.setKashida", params, Live::Released);
+}
+
 /// The document-space points of the handles of type `t`: one per join, at the caret that starts it.
 #[cfg(test)]
 pub(crate) fn handle_points(t: &TextObject, joins: &[usize]) -> Vec<(usize, vectorcraft_geom::Point)> {
