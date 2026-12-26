@@ -470,7 +470,8 @@ jobs:
           mkdir -p shots
           # The audit test's list is the deliverable: the whole of it also goes to
           # shots/arabic-english.txt, so the artifact carries it whatever this tail holds.
-          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib --no-fail-fast -- arabic --nocapture --test-threads=4 2>&1 | tail -300 | tee shots/fast-arabic.log
+          # No tail: a failing test's name and its assertion are what the log is for, and a tail cut them off twice.
+          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib --no-fail-fast -- arabic --nocapture --test-threads=4 2>&1 | tee shots/fast-arabic.log
       - name: The kashida
         shell: bash
         run: |
@@ -504,7 +505,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p shots
-          KASHEEDA_SHOT_DIR=$PWD/shots timeout 900 cargo test -p vectorcraft-ui-egui --lib stroke_panel_arabic_word_window_shot -- --nocapture 2>&1 | tail -60 | tee shots/fast-words.log
+          KASHEEDA_SHOT_DIR=$PWD/shots timeout 900 cargo test -p vectorcraft-ui-egui --lib stroke_panel_arabic_word_window_shot -- --nocapture 2>&1 | tee shots/fast-words.log
       # The rail docks on either edge: the picture of the right one is what a person looks at, since
       # the left one is the comp's and already known.
       - name: The rail on the right edge, in a picture
