@@ -676,10 +676,20 @@ pub fn open_options(app: &mut VectorcraftApp, tool: &str) -> Result<serde_json::
     }
 }
 
-/// The Arabic Pen's six parameters in the Control bar, so the pen can be tuned while drawing:
-/// its size, the nib's angle where a stroke starts and where it ends (the pen turns between them),
-/// its roundness, and how much of the stroke's length each terminal thins over. Each change is
-/// `tool.setOption`, which the next stroke draws with.
+/// The size the selected Arabic pen stroke was swept with, when one is selected: what the Control
+/// bar's thickness field shows and edits.
+fn selected_pen_size(app: &VectorcraftApp) -> Option<f64> {
+    let st = app.session.active()?;
+    let id = *st.selection.objects.first()?;
+    Some(st.doc.node(id)?.extras().arabic_pen.as_ref()?.pen.size)
+}
+
+/// The Arabic Pen's own parameters in the Control bar, so the pen can be tuned while drawing: the
+/// pen it starts from, its size, the nib's angle where a stroke starts and where it ends (the pen
+/// turns between them), its roundness, and how much of the stroke's length each terminal thins
+/// over. A pen from the list writes all six in at once, and the thickness of the stroke already
+/// selected is changed where it lies. Each change is `tool.setOption`, which the next stroke draws
+/// with, or `path.arabicPen.restroke`, which sweeps the selected stroke again.
 fn arabic_pen_options(app: &mut VectorcraftApp, ui: &mut Ui) {
     /// (option key, label, lowest, highest, step) in the order the bar shows them.
     const FIELDS: [(&str, &str, f64, f64, f64); 6] = [
@@ -701,8 +711,58 @@ fn arabic_pen_options(app: &mut VectorcraftApp, ui: &mut Ui) {
             set.push((key, v));
         }
     }
+    // The pen those numbers name, when they are one of the presets. Picking a pen writes its
+    // numbers in, so the bar says which pen the next stroke starts with: نسخ، ثلث،
+    // ديواني، مغربي، نسخ مستطيل، ونسخة جاف من كل قلم.
+    let presets = vectorcraft_brush::arabic_pen_presets();
+    let same = |a: Option<f64>, b: f64| a.is_some_and(|a| (a - b).abs() < 1e-9);
+    let current = presets
+        .iter()
+        .find(|p| {
+            same(opts["size"].as_f64(), p.pen.size)
+                && same(opts["angleStart"].as_f64(), p.pen.angle_start)
+                && same(opts["angleEnd"].as_f64(), p.pen.angle_end)
+                && same(opts["roundness"].as_f64(), p.pen.roundness)
+                && same(opts["entryTaper"].as_f64(), p.pen.entry_taper)
+                && same(opts["exitTaper"].as_f64(), p.pen.exit_taper)
+        })
+        .map(|p| p.id);
+    let entries: Vec<Entry<&'static str>> = presets.iter().map(|p| Entry::new(p.id, p.name_ar)).collect();
+    let mut shape: Option<&'static str> = None;
+    let picked =
+        Select::new(tl!("Pen:"), Bind::given(current.map_or(Mixed::Mixed, Mixed::Same)), &entries).show(ui).events.committed().copied();
+    if let Some(id) = picked
+        && let Some(p) = presets.iter().find(|p| p.id == id)
+    {
+        for (key, value) in [
+            ("size", p.pen.size),
+            ("angleStart", p.pen.angle_start),
+            ("angleEnd", p.pen.angle_end),
+            ("roundness", p.pen.roundness),
+            ("entryTaper", p.pen.entry_taper),
+            ("exitTaper", p.pen.exit_taper),
+        ] {
+            set.push((key, value));
+        }
+        // A pen cut flat, and how dry it runs, are the two a preset carries beyond the six numbers.
+        shape = Some(p.pen.nib_shape.id());
+        set.push(("dryness", p.pen.dryness));
+    }
     for (key, value) in set {
         app.run("tool.setOption", json!({ "key": key, "value": value })).ok();
+    }
+    if let Some(shape) = shape {
+        app.run("tool.setOption", json!({ "key": "nibShape", "value": shape })).ok();
+    }
+    // The selected stroke's thickness: the pen's size is kept with the stroke, so a stroke drawn too
+    // thin or too thick is swept again from its own spine where it lies (`path.arabicPen.restroke`).
+    if let Some(size) = selected_pen_size(app) {
+        let shown = NumberField::new(tl!("Stroke Thickness:"), Bind::given(Some(size))).id_salt("penThickness").range(0.05..=200.0).show(ui);
+        if let Some(v) = shown.value().copied().flatten()
+            && (v - size).abs() > 1e-9
+        {
+            app.run("path.arabicPen.restroke", json!({ "size": v })).ok();
+        }
     }
 }
 
