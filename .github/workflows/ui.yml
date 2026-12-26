@@ -223,8 +223,8 @@ jobs:
           # run had no dialogs log and the check below had nothing to read. Four at a time keeps the
           # runner's memory in bounds.
           set +e
-          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib app:: --no-fail-fast -- --nocapture --test-threads=4 2>&1 | tail -400 | tee shot-app.log
-          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib dialogs:: --no-fail-fast -- --nocapture --test-threads=4 2>&1 | tail -4000 | tee shot-dialogs.log
+          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib app:: --no-fail-fast -- --nocapture --test-threads=2 2>&1 | tail -400 | tee shot-app.log
+          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib dialogs:: --no-fail-fast -- --nocapture --test-threads=2 2>&1 | tail -4000 | tee shot-dialogs.log
       # The pictures the steps above wrote, saved before the long steps that follow: a runner taken
       # away at the end of the job used to take every picture of the run with it.
       - name: Save the shots so far
@@ -471,13 +471,13 @@ jobs:
           # The audit test's list is the deliverable: the whole of it also goes to
           # shots/arabic-english.txt, so the artifact carries it whatever this tail holds.
           # No tail: a failing test's name and its assertion are what the log is for, and a tail cut them off twice.
-          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib --no-fail-fast -- arabic --nocapture --test-threads=4 2>&1 | tee shots/fast-arabic.log
+          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib --no-fail-fast -- arabic --nocapture --test-threads=2 2>&1 | tee shots/fast-arabic.log
       - name: The kashida
         shell: bash
         run: |
           set -o pipefail
           mkdir -p shots
-          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib --no-fail-fast -- kashida --nocapture --test-threads=4 2>&1 | tail -60 | tee shots/fast-kashida.log
+          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib --no-fail-fast -- kashida --nocapture --test-threads=2 2>&1 | tail -60 | tee shots/fast-kashida.log
       # The dots have one owner and one test over all twenty-eight letters, in the brush crate: that
       # crate's step above is where they are checked, in seconds.
       # One at a time: these tests drive the same window and the same globals, and a failure that
