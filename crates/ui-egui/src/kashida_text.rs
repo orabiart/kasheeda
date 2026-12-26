@@ -63,10 +63,8 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
         return;
     }
     // The joins the command lists are the only ones a handle may sit on.
-    for (id, _, joints) in targets.iter_mut() {
-        let Ok(value) = app.run("text.kashidaJoints", json!({ "id": id.0 })) else { continue };
-        let Some(list) = value.get("joints").and_then(|v| v.as_array()) else { continue };
-        joints.extend(list.iter().filter_map(|j| j.get("start").and_then(|s| s.as_u64())).map(|s| s as usize));
+    for (id, _, joins) in targets.iter_mut() {
+        *joins = joints(app, *id);
     }
     let ink = ui.visuals().text_color();
     let edge = ui.visuals().extreme_bg_color;
@@ -119,6 +117,29 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
             painter.circle_stroke(drawn.screen, if hot { HANDLE * 0.62 } else { HANDLE * 0.5 }, Stroke::new(1.5, ink));
         }
     }
+}
+
+/// The joins of type `id` where a kashida may go, from the document's cache: `text.kashidaJoints`
+/// lays the whole type out, which is too slow to run on every frame of a canvas pass. Kept for
+/// (document uid, revision, object), so it is read again when any of the three changes.
+fn joints(app: &mut VectorcraftApp, id: NodeId) -> Vec<usize> {
+    let key = {
+        let Some(st) = app.session.active() else { return Vec::new() };
+        (st.uid, st.revision, id)
+    };
+    if let Some((cached, joins)) = &app.canvas.kashida_joints
+        && *cached == key
+    {
+        return joins.clone();
+    }
+    let Ok(value) = app.run("text.kashidaJoints", json!({ "id": id.0 })) else { return Vec::new() };
+    let joins: Vec<usize> = value
+        .get("joints")
+        .and_then(|v| v.as_array())
+        .map(|list| list.iter().filter_map(|j| j.get("start").and_then(|s| s.as_u64())).map(|s| s as usize).collect())
+        .unwrap_or_default();
+    app.canvas.kashida_joints = Some((key, joins.clone()));
+    joins
 }
 
 /// The tatweels join `start` holds after a drag that moved the hand `travel` document points away

@@ -183,6 +183,10 @@ pub struct CanvasCache {
     /// The selected characters' outlines on the page for the alternates row: (document uid,
     /// revision, text object, range) to the quads and whether they are cut.
     pub character_quads: Option<CharacterQuadsCache>,
+    /// The joins of the selected type where a kashida may go, for (document uid, revision, text
+    /// object): `text.kashidaJoints` lays the whole type out, too slow for every frame of a canvas
+    /// pass.
+    pub kashida_joints: Option<KashidaJointsCache>,
     /// The Tabs panel's guide line, for (document uid, text object, paragraph, revision): layout is
     /// too slow to run on every frame of a stop's drag.
     pub tabs_guide_axis: Option<TabsGuideAxisCache>,
@@ -325,6 +329,10 @@ pub type GlyphFormFacesCache = ((u64, u64, u64, Option<(NodeId, usize, usize)>, 
 /// [`CanvasCache::character_quads`]: the quads and whether they are cut, for (document uid,
 /// revision, text object, range).
 pub type CharacterQuadsCache = ((u64, u64, NodeId, usize, usize), (Vec<[Point; 4]>, bool));
+
+/// [`CanvasCache::kashida_joints`]: the joins' start bytes, for (document uid, revision, text
+/// object).
+pub type KashidaJointsCache = ((u64, u64, NodeId), Vec<usize>);
 
 /// [`CanvasCache::tabs_guide_axis`]: the guide line, for (document uid, text object, paragraph,
 /// revision).

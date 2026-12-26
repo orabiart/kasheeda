@@ -2581,22 +2581,29 @@ pub fn arabic_font(kind: ArabicFont) -> Option<Vec<u8>> {
         ('\u{FEAA}', 'D'),
     ];
     let letters = [('\u{0628}', 'b'), ('\u{062A}', 't'), ('\u{062F}', 'd')];
-    // A combining acute takes no room of its own: a tatweel mapped onto it advances nothing.
-    let tatweel = match kind {
+    // The tatweel's glyph: the hyphen's, or for the zero-advance kind a glyph the base font's own
+    // `hmtx` gives no advance (read from the table, not assumed), so the test knows the tatweel takes
+    // no room by the font's own numbers.
+    let tatweel: Option<(char, write_fonts::types::GlyphId)> = match kind {
         ArabicFont::NoTatweel => None,
-        ArabicFont::ZeroTatweel => Some(('\u{0640}', '\u{0301}')),
-        ArabicFont::PresentationForms | ArabicFont::NoForms => Some(('\u{0640}', '-')),
+        ArabicFont::ZeroTatweel => {
+            let count = u32::from(font.maxp().ok()?.num_glyphs());
+            let hmtx = font.hmtx().ok()?;
+            let zero = (1..count).find(|g| hmtx.advance(skrifa::GlyphId::new(*g)).is_some_and(|a| a == 0))?;
+            Some(('\u{0640}', write_fonts::types::GlyphId::new(zero)))
+        }
+        ArabicFont::PresentationForms | ArabicFont::NoForms => Some(('\u{0640}', write_fonts::types::GlyphId::new(charmap.map('-')?.to_u32()))),
     };
     let has_forms = matches!(kind, ArabicFont::PresentationForms | ArabicFont::NoTatweel | ArabicFont::ZeroTatweel);
     let pairs: Vec<(char, char)> = letters
         .into_iter()
         .chain(if has_forms { forms.to_vec() } else { vec![] })
-        .chain(tatweel)
         .collect();
-    let mappings: Vec<(char, write_fonts::types::GlyphId)> = pairs
+    let mut mappings: Vec<(char, write_fonts::types::GlyphId)> = pairs
         .into_iter()
         .filter_map(|(c, source)| Some((c, write_fonts::types::GlyphId::new(charmap.map(source)?.to_u32()))))
         .collect();
+    mappings.extend(tatweel);
     let cmap = Cmap::from_mappings(mappings).ok()?;
     let family = kind.family();
     let full = format!("{family} Regular");

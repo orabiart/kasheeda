@@ -1534,14 +1534,16 @@ fn a_kashida_drag_writes_tatweels_into_the_text() {
     FontDb::global().add_font(arabic_font(kind).expect("the test font builds"));
     let mut app = app_with_a_document();
     let id = app
-        .run("text.create", json!({"x": 40, "y": 100, "text": "بت", "size": 60, "font": kind.family()}))
-        .unwrap()["id"]
+        .run("text.create", json!({"x": 40, "y": 100, "text": "بت", "size": 60}))
+        .expect("a type object to stretch")["id"]
         .as_u64()
         .expect("the new type's id");
     let id = NodeId(id);
+    app.run("text.setRangeStyle", json!({"id": id.0, "font": kind.family(), "style": "Regular"}))
+        .expect("the test face is in the font database");
     // The join the command lists is the only one a handle sits on, and the drag sets its tatweels.
-    let joints = app.run("text.kashidaJoints", json!({"id": id.0})).unwrap();
-    let at = joints["joints"][0]["start"].as_u64().expect("the word has a join") as usize;
+    let joints = app.run("text.kashidaJoints", json!({"id": id.0})).expect("the joins of the type");
+    let at = joints["joints"][0]["start"].as_u64().expect("the two letters join") as usize;
     crate::kashida_text::drag_handle(&mut app, id, at, 3);
     let st = app.session.active().expect("a document");
     let NodeKind::Text(t) = &st.doc.node(id).expect("the type").kind else { panic!("the object is type") };

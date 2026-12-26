@@ -190,6 +190,7 @@ impl VectorcraftApp {
                 glyphs_found: None,
                 glyph_form_faces: None,
                 character_quads: None,
+                kashida_joints: None,
                 tabs_guide_axis: None,
                 appearance_summary: None,
                 transparency_state: None,
