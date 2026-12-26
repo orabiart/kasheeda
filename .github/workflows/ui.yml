@@ -522,7 +522,11 @@ jobs:
           # The audit test's list is the deliverable: the whole of it also goes to
           # shots/arabic-english.txt, so the artifact carries it whatever this tail holds.
           # No tail: a failing test's name and its assertion are what the log is for, and a tail cut them off twice.
-          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib --no-fail-fast -- arabic --nocapture --test-threads=2 2>&1 | tee shots/fast-arabic.log
+          # One at a time: these trials each build a drawing context and a wgpu renderer, and four of
+          # them at once took the runner to SIGSEGV (signal 11) in the middle of the suite, with no
+          # failing test named. They gain nothing from running together.
+          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p vectorcraft-ui-egui --lib --no-fail-fast -- arabic --nocapture --test-threads=1 2>&1 | tee shots/fast-arabic.log
+          free -m; (dmesg 2>/dev/null | tail -20 || true) | tee -a shots/fast-arabic.log
       - name: The kashida
         shell: bash
         run: |
