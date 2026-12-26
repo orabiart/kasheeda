@@ -29,7 +29,8 @@ pub(crate) fn listed(subs: &[Substitution], default: u32) -> Vec<GlyphAlternate>
     let mut out: Vec<GlyphAlternate> = vec![];
     for substitution in subs {
         for &gid in &substitution.glyphs {
-            let wanted = gid != default || substitution.feature == *b"aalt";
+            // Glyph 0 is `.notdef`: a table that points at it names no glyph at all.
+            let wanted = gid != 0 && (gid != default || substitution.feature == *b"aalt");
             if wanted && out.len() < MAX_ALTERNATES && !out.iter().any(|a| a.gid == gid) {
                 out.push(GlyphAlternate { gid, feature: substitution.feature });
             }
