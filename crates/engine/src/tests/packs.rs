@@ -75,6 +75,7 @@ fn installed_locales(s: &mut Session) -> Vec<String> {
 }
 
 #[test]
+#[cfg(feature = "font-store")]
 fn a_pack_in_the_font_store_checks_its_language_until_it_is_removed() {
     let _turn = packs_lock();
     let root = folder("store");

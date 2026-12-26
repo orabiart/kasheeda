@@ -5,15 +5,6 @@
 //! shortcuts, the command palette ([`palette`], Help › Search Commands…) and the control channel ([`control`]).
 #![forbid(unsafe_code)]
 
-/// Kasheeda as craft-update knows it, with its 128 px icon and accent colour: the update prompt
-/// shows both, and an AppImage's menu entry gets the icon.
-#[cfg(not(target_arch = "wasm32"))]
-pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {
-    icon_png: Some(include_bytes!("../../../assets/app-icon/kasheeda-128.png")),
-    accent: Some([0xff, 0x5c, 0x33]),
-    ..craft::update::suite::VECTORCRAFT
-};
-
 /// Translate a UI string literal into the language the UI is drawn in (see [`i18n`]).
 #[macro_export]
 macro_rules! tl {
@@ -100,7 +91,6 @@ pub mod troubleshooting;
 mod type_editing;
 mod ui_fonts;
 pub mod unsaved;
-pub mod updates_ui;
 pub mod workspaces;
 
 #[cfg(test)]
@@ -197,8 +187,6 @@ pub struct VectorcraftApp {
     /// The current context (set by [`Self::adopt_context`]): the dialogs, the overlays and the
     /// window host are read through it.
     ui_ctx: Option<egui::Context>,
-    #[cfg(not(target_arch = "wasm32"))]
-    pub(crate) updates_rt: updates_ui::Runtime,
     /// The status bar's frame rate ([`frame_rate`]).
     frame_rate: frame_rate::FrameRate,
     /// Hover position in document coordinates.

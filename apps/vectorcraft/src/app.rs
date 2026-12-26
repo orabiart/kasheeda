@@ -93,9 +93,6 @@ impl eframe::App for App {
         let log_dir = super::prefs::log_dir().filter(|_| super::prefs::prefs_enabled());
         super::hang_watch::closing(log_dir.as_deref(), &super::hang_watch::CLOSING, &BEACON);
         file_access::unconfined(|| flush(&self.app, &self.settings));
-        // A ready update installs once the process has exited. The macOS exit below skips
-        // dropping the app, so the helper is started here.
-        self.app.start_pending_update();
         // Every quit reaches this hook, including a macOS Cmd+Q, which ends the process inside
         // AppKit's terminate before `run_native` returns: the nightly session record is finished
         // here, and the return path after the event loop is then a no-op.
