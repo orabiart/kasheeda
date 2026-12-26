@@ -1,5 +1,7 @@
 name: bloat
-on: workflow_dispatch
+on:
+  push:
+    branches: [kasheeda/bloat-report]
 jobs:
   bloat:
     runs-on: ubuntu-latest
