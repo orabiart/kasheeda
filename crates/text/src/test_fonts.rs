@@ -2525,3 +2525,139 @@ pub fn svg_font(family: &str, documents: &[(u16, u16, &str)]) -> Option<Vec<u8>>
     }
     Some(builder.build())
 }
+
+/// The Arabic faces tests build in code ([`arabic_font`]): the states a real Arabic font can be in,
+/// from the one whose letters join to the ones that cannot.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ArabicFont {
+    /// The letters' presentation forms and a tatweel, and no `GSUB`: HarfBuzz's own fallback shaping
+    /// joins them, so the letters join without an OpenType table.
+    PresentationForms,
+    /// The letters alone, no presentation forms and a tatweel: nothing joins, and a tatweel has no
+    /// join to lengthen.
+    NoForms,
+    /// The presentation forms and no tatweel glyph: the letters join and a kashida has no character
+    /// to be drawn with.
+    NoTatweel,
+    /// The presentation forms and a tatweel whose glyph takes no room (a combining mark's advance):
+    /// a kashida that adds nothing to the line.
+    ZeroTatweel,
+}
+
+impl ArabicFont {
+    /// The family of [`arabic_font`] of this kind.
+    pub fn family(self) -> &'static str {
+        match self {
+            Self::PresentationForms => "Arabformtest Sans",
+            Self::NoForms => "Arabnotest Sans",
+            Self::NoTatweel => "Arabnotatweeltest Sans",
+            Self::ZeroTatweel => "Arabzerotatweeltest Sans",
+        }
+    }
+}
+
+/// The bundled Source Sans 3 Regular, its `cmap` replaced by one that maps Arabic characters onto
+/// its Latin glyphs, as [`ArabicFont`] describes, and the rest of its tables kept. The letters ب, ت
+/// and د are mapped, their presentation forms (isolated, final, initial and medial) in the kinds
+/// that have them, and the tatweel. `None` when it can't be built.
+pub fn arabic_font(kind: ArabicFont) -> Option<Vec<u8>> {
+    use write_fonts::tables::cmap::Cmap;
+
+    const BASE: &[u8] = include_bytes!("../../../assets/fonts/SourceSans3-Regular.ttf");
+    let font = skrifa::FontRef::new(BASE).ok()?;
+    let charmap = font.charmap();
+    // Each Arabic character and the Latin glyph of the base font that stands for it: a form of a
+    // letter is a glyph of its own, so a layout that joins and one that doesn't draw differently.
+    let forms = [
+        ('\u{FE8F}', 'b'),
+        ('\u{FE90}', 'B'),
+        ('\u{FE91}', 'h'),
+        ('\u{FE92}', 'H'),
+        ('\u{FE95}', 't'),
+        ('\u{FE96}', 'T'),
+        ('\u{FE97}', 'y'),
+        ('\u{FE98}', 'Y'),
+        ('\u{FEA9}', 'd'),
+        ('\u{FEAA}', 'D'),
+    ];
+    let letters = [('\u{0628}', 'b'), ('\u{062A}', 't'), ('\u{062F}', 'd')];
+    // A combining acute takes no room of its own: a tatweel mapped onto it advances nothing.
+    let tatweel = match kind {
+        ArabicFont::NoTatweel => None,
+        ArabicFont::ZeroTatweel => Some(('\u{0640}', '\u{0301}')),
+        ArabicFont::PresentationForms | ArabicFont::NoForms => Some(('\u{0640}', '-')),
+    };
+    let has_forms = matches!(kind, ArabicFont::PresentationForms | ArabicFont::NoTatweel | ArabicFont::ZeroTatweel);
+    let pairs: Vec<(char, char)> = letters
+        .into_iter()
+        .chain(if has_forms { forms.to_vec() } else { vec![] })
+        .chain(tatweel)
+        .collect();
+    let mappings: Vec<(char, write_fonts::types::GlyphId)> = pairs
+        .into_iter()
+        .filter_map(|(c, source)| Some((c, write_fonts::types::GlyphId::new(charmap.map(source)?.to_u32()))))
+        .collect();
+    let cmap = Cmap::from_mappings(mappings).ok()?;
+    let family = kind.family();
+    let full = format!("{family} Regular");
+    let postscript = format!("{}-Regular", family.replace(' ', ""));
+    let name = name_table(&[(1, family), (2, "Regular"), (4, &full), (5, "Version 1.000"), (6, &postscript)])?;
+    let mut builder = FontBuilder::new();
+    builder.add_table(&cmap).ok()?;
+    builder.add_raw(Tag::new(b"name"), name);
+    for r in font.table_directory.table_records() {
+        let tag = Tag::new(&r.tag().to_be_bytes());
+        if !builder.contains(tag) {
+            builder.add_raw(tag, font.table_data(r.tag())?.as_bytes());
+        }
+    }
+    Some(builder.build())
+}
+
+/// The family of [`broken_alternates_font`].
+pub const BROKEN_ALTERNATES_FAMILY: &str = "Brocktest Sans";
+
+/// The bundled Source Sans 3 Regular, its `cmap` kept, with a `GSUB` table whose substitutions point
+/// where a real font's broken table does: `aalt` lists glyph 0, a glyph id past the face's glyph
+/// count, and `b` for `a`; `salt` gives `a` a glyph id past the count; `ss01` gives `a` itself.
+/// Family [`BROKEN_ALTERNATES_FAMILY`]. `None` when it can't be built.
+pub fn broken_alternates_font() -> Option<Vec<u8>> {
+    use write_fonts::tables::gsub::{
+        AlternateSet, AlternateSubstFormat1, Gsub, SingleSubst, SingleSubstFormat2, SubstitutionLookup, SubstitutionLookupList,
+    };
+    use write_fonts::tables::layout::{CoverageFormat1, Feature, FeatureList, FeatureRecord, LangSys, Lookup, Script, ScriptList, ScriptRecord};
+    use write_fonts::types::GlyphId16;
+
+    const BASE: &[u8] = include_bytes!("../../../assets/fonts/SourceSans3-Regular.ttf");
+    let font = skrifa::FontRef::new(BASE).ok()?;
+    let charmap = font.charmap();
+    let count = u32::from(font.maxp().ok()?.num_glyphs());
+    let past = u16::try_from(count + 7).ok()?;
+    let family = BROKEN_ALTERNATES_FAMILY;
+    let full = format!("{family} Regular");
+    let name = name_table(&[(1, family), (2, "Regular"), (4, &full), (5, "Version 1.000"), (6, "BrocktestSans-Regular")])?;
+    let mut builder = FontBuilder::new();
+    builder.add_raw(Tag::new(b"name"), name);
+    let a = GlyphId16::new(u16::try_from(charmap.map('a')?.to_u32()).ok()?);
+    let b = GlyphId16::new(u16::try_from(charmap.map('b')?.to_u32()).ok()?);
+    let cover = || CoverageFormat1::new(vec![a]);
+    let single = |to: GlyphId16| SubstitutionLookup::Single(Lookup::new(Default::default(), vec![SingleSubst::from(SingleSubstFormat2::new(cover().into(), vec![to]))]));
+    let alternates = SubstitutionLookup::Alternate(Lookup::new(
+        Default::default(),
+        vec![AlternateSubstFormat1::new(cover().into(), vec![AlternateSet::new(vec![GlyphId16::new(0), GlyphId16::new(past), b])])],
+    ));
+    // Lookups: 0 aalt, 1 salt, 2 ss01.
+    let lookups = SubstitutionLookupList::new(vec![alternates, single(GlyphId16::new(past)), single(a)]);
+    let tags: [&[u8; 4]; 3] = [b"aalt", b"salt", b"ss01"];
+    let records: Vec<FeatureRecord> = tags.iter().zip(0u16..).map(|(t, i)| FeatureRecord::new(Tag::new(t), Feature::new(None, vec![i]))).collect();
+    let indices = (0..records.len() as u16).collect();
+    let scripts = ScriptList::new(vec![ScriptRecord::new(Tag::new(b"DFLT"), Script::new(Some(LangSys::new(indices)), vec![]))]);
+    builder.add_table(&Gsub::new(scripts, FeatureList::new(records), lookups)).ok()?;
+    for r in font.table_directory.table_records() {
+        let tag = Tag::new(&r.tag().to_be_bytes());
+        if !builder.contains(tag) {
+            builder.add_raw(tag, font.table_data(r.tag())?.as_bytes());
+        }
+    }
+    Some(builder.build())
+}
