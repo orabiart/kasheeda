@@ -81,9 +81,12 @@ impl Default for Form {
 impl Form {
     /// The command's parameters for one run.
     fn params(&self, apply: bool) -> Value {
+        // Bound before the macro: `json!` reads a `[...]` after a key as an array literal and has no rule for a
+        // method call chained onto it.
+        let digits = ["keep", "arabic", "western"].get(self.digits).copied().unwrap_or("keep");
         json!({
             "scope": if self.scope == 1 { "document" } else { "selection" },
-            "digits": ["keep", "arabic", "western"].get(self.digits).copied().unwrap_or("keep"),
+            "digits": digits,
             "fixesFile": self.fixes_file,
             "apply": apply,
             "punctuation": self.punctuation,
