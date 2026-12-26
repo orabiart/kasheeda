@@ -77,6 +77,11 @@ impl Harness {
             .map(|b| pos2(((b.x0 + b.x1) / 2.0) as f32, ((b.y0 + b.y1) / 2.0) as f32))
     }
 
+    /// The accesskit node of the text field named `label` in the last frame.
+    fn text_field_node(&self, label: &str) -> Option<egui::accesskit::NodeId> {
+        self.nodes.iter().find(|(_, n)| n.role() == egui::accesskit::Role::TextInput && n.label() == Some(label)).map(|(id, _)| *id)
+    }
+
     fn tab(&self, panel: &str) -> Option<Rect> {
         self.named(panel, egui::accesskit::Role::Tab)
     }
@@ -696,22 +701,27 @@ fn ui_docking_reports_the_layout_and_the_dock_state() {
     h.frame(vec![]);
     let tab = h.tab("layers").unwrap();
     h.click(tab.center());
-    // A press on a tab leaves the keys where they were (the dock's TabStrip::keeps_focus); a click in the panel's
+    // A press on a tab leaves the keys where they were (the dock's TabStrip::keeps_focus); a press in the panel's
     // search field gives the panel the keys.
+    let field = h.text_field_node("Search layers").expect("the Layers panel's search field");
     h.click(h.text_field("Search layers").expect("the Layers panel's search field"));
-    // The click gives the panel the keys on the pass that follows it: a loaded runner sometimes reads the state a
-    // frame early and sees no focus at all, which failed this trial at random with `focused: null`. Wait for the
-    // focus to land (bounded, so a real regression still fails) instead of reading one fixed frame.
-    let mut report = inspect(&h.app, &h.ctx);
     for _ in 0..12 {
-        if report["focused"] == json!("layers") {
+        if h.focus == Some(field) {
             break;
         }
         h.frame(vec![]);
-        report = inspect(&h.app, &h.ctx);
     }
+    let report = inspect(&h.app, &h.ctx);
     assert_eq!(report["layout"], serde_json::to_value(h.layout()).unwrap());
-    assert_eq!(report["focused"], json!("layers"), "the Layers panel takes the keys after a click in its search field");
+    assert_eq!(
+        report["focused"],
+        json!("layers"),
+        "the Layers panel reports the keys after a press in its search field; the press landed on the field: {}, accesskit focus: {:?}, the field's node: {:?}, egui's focus: {:?}",
+        h.focus == Some(field),
+        h.focus,
+        Some(field),
+        h.ctx.memory(|m| m.focused())
+    );
     for key in ["flyout", "hidden", "columns", "windows", "peek", "panelsShown"] {
         assert!(report.get(key).is_some(), "{key} in the report");
     }
