@@ -7,6 +7,7 @@ use std::rc::Rc;
 
 use craft::ui::contract::Role;
 use craft::ui::testing::Fixture;
+use egui_kittest::TestRenderer as _;
 use serde_json::json;
 use vectorcraft_engine::Session;
 
