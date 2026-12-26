@@ -1,7 +1,7 @@
 #!/bin/sh
-# The launcher every VectorCraft Nightly format starts: the same file in the plain tar (`vectorcraft`),
-# the deb/rpm (`/usr/bin/vectorcraft-nightly`), the AppImage (`AppRun`), the Arch handoff
-# (`bin/vectorcraft`) and the Flatpak (`/app/bin/vectorcraft`). It starts the GUI beside it
+# The launcher every VectorCraft Nightly format starts: the same file in the plain tar (`kasheeda`),
+# the deb/rpm (`/usr/bin/kasheeda-nightly`), the AppImage (`AppRun`), the Arch handoff
+# (`bin/kasheeda`) and the Flatpak (`/app/bin/kasheeda`). It starts the GUI beside it
 # (`<app>-bin`, the standard Nightly layout) in the nightly-v1 channel's own profile.
 #
 # An invocation that carries the Launcher's protocol, or a bare version or help query, goes straight
@@ -17,11 +17,11 @@ esac
 
 real_bin=
 for candidate in \
-  "$here/vectorcraft-bin" \
-  "$here/usr/bin/vectorcraft-bin" \
-  "$here/.vectorcraft-nightly/vectorcraft-bin" \
-  "$here/../lib/vectorcraft-nightly/vectorcraft-bin" \
-  "$here/../libexec/vectorcraft-bin"; do
+  "$here/kasheeda-bin" \
+  "$here/usr/bin/kasheeda-bin" \
+  "$here/.kasheeda-nightly/kasheeda-bin" \
+  "$here/../lib/kasheeda-nightly/kasheeda-bin" \
+  "$here/../libexec/kasheeda-bin"; do
   if [ -x "$candidate" ] && [ ! -d "$candidate" ]; then
     real_bin="$candidate"
     break
@@ -36,7 +36,7 @@ case "${1:-}" in
   # These branches need no profile root, so they answer even where HOME is unset.
   --version | -V | --help | -h | --launch-profile) exec "$real_bin" "$@" ;;
 esac
-profile_root="${XDG_DATA_HOME:-${HOME:?HOME is required}/.local/share}/vectorcraft-nightly"
+profile_root="${XDG_DATA_HOME:-${HOME:?HOME is required}/.local/share}/kasheeda-nightly"
 if [ "${1:-}" = "--" ]; then
   # The caller supplied the file delimiter already: never send two.
   shift

@@ -14,13 +14,13 @@ section: graphics
 priority: optional
 maintainer: ${VECTORCRAFT_MAINTAINER}
 vendor: Learning Machines LLC
-homepage: https://getartcraft.com/apps/vectorcraft
+homepage: https://github.com/orabiart/kasheeda
 license: MIT OR Apache-2.0
 description: |-
   Open-source, native vector illustration app.
   Pen, shape and brush tools, artboards, type, gradients, symbols and live
   effects; opens and saves SVG and PDF.
-  Includes vectorcraft-cli, a headless converter and command runner.
+  Includes kasheeda-cli, a headless converter and command runner.
 
 # The binaries link only glibc and libgcc_s directly. Windowing (X11/Wayland, xkbcommon) and the
 # GPU (Vulkan, EGL/GL) are loaded at runtime, so they are dependencies/recommendations here

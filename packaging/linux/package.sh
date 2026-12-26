@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Build and package VectorCraft for Linux (<arch> is x86_64 or aarch64, or riscv64 when cross-compiling):
 #
-#   $DIST/vectorcraft-<version>-linux-<arch>.AppImage  any distro with glibc >= the build host's
-#   $DIST/vectorcraft-<version>-linux-<arch>.AppImage.zsync  delta updates (needs zsyncmake)
-#   $DIST/vectorcraft-<version>-linux-<arch>.deb       Debian, Ubuntu, Mint, Pop!_OS, ...
-#   $DIST/vectorcraft-<version>-linux-<arch>.rpm       Fedora, openSUSE, RHEL, ...
-#   $DIST/vectorcraft-<version>-linux-<arch>.tar.gz    plain FHS-style tree (bin/, share/)
+#   $DIST/kasheeda-<version>-linux-<arch>.AppImage  any distro with glibc >= the build host's
+#   $DIST/kasheeda-<version>-linux-<arch>.AppImage.zsync  delta updates (needs zsyncmake)
+#   $DIST/kasheeda-<version>-linux-<arch>.deb       Debian, Ubuntu, Mint, Pop!_OS, ...
+#   $DIST/kasheeda-<version>-linux-<arch>.rpm       Fedora, openSUSE, RHEL, ...
+#   $DIST/kasheeda-<version>-linux-<arch>.tar.gz    plain FHS-style tree (bin/, share/)
 #
 # Usage: packaging/linux/package.sh [--skip-build] [--formats "appimage deb rpm tar"] [--arch-tar-dir DIRECTORY]
 #
@@ -47,7 +47,7 @@ case "$ARCH" in
   aarch64 | arm64) ARCH=aarch64; DEB_ARCH=arm64 ;;
   *) echo "unsupported architecture $ARCH" >&2; exit 2 ;;
 esac
-export VECTORCRAFT_MAINTAINER="${VECTORCRAFT_MAINTAINER:-VectorCraft maintainers <vectorcraft@storyteller.ai>}"
+export VECTORCRAFT_MAINTAINER="${VECTORCRAFT_MAINTAINER:-Kasheeda maintainers <orabiartstudio@gmail.com>}"
 IS_NIGHTLY=0
 if [[ "${VECTORCRAFT_BUILD_CHANNEL:-}" == nightly-v1 || "$VERSION" == *-nightly* ]]; then
   IS_NIGHTLY=1
@@ -55,9 +55,9 @@ if [[ "${VECTORCRAFT_BUILD_CHANNEL:-}" == nightly-v1 || "$VERSION" == *-nightly*
   export VECTORCRAFT_OVERRIDE_VERSION="$VERSION"
 fi
 if [[ "$IS_NIGHTLY" = 1 && "$VERSION" != *-nightly* ]]; then
-  BASENAME="vectorcraft-$VERSION-nightly-linux-$ARCH"
+  BASENAME="kasheeda-$VERSION-nightly-linux-$ARCH"
 else
-  BASENAME="vectorcraft-$VERSION-linux-$ARCH"
+  BASENAME="kasheeda-$VERSION-linux-$ARCH"
 fi
 
 if [[ -n "$ARCH_TAR_DIR" && "$IS_NIGHTLY" != 1 ]]; then
@@ -69,9 +69,9 @@ echo "==> VectorCraft $VERSION for Linux $ARCH ($FORMATS, channel=${VECTORCRAFT_
 
 if [[ "$SKIP_BUILD" = 0 ]]; then
   if [[ -n "${CROSS_TARGET:-}" ]]; then
-    (cd "$ROOT" && cargo build --release --locked -p vectorcraft -p vectorcraft-cli --target "$CROSS_TARGET")
+    (cd "$ROOT" && cargo build --release --locked -p kasheeda -p kasheeda-cli --target "$CROSS_TARGET")
   else
-    (cd "$ROOT" && cargo build --release --locked -p vectorcraft -p vectorcraft-cli)
+    (cd "$ROOT" && cargo build --release --locked -p kasheeda -p kasheeda-cli)
   fi
 fi
 BIN="$CARGO_TARGET_DIR/${CROSS_TARGET:+$CROSS_TARGET/}release"
@@ -80,14 +80,14 @@ STAGE="$WORK/root"
 rm -rf "$WORK"
 
 # ---- stage an FHS tree (shared by every format) -------------------------------------------------
-install -Dm755 "$BIN/vectorcraft" "$STAGE/usr/bin/vectorcraft"
-install -Dm755 "$BIN/vectorcraft-cli" "$STAGE/usr/bin/vectorcraft-cli"
-"${CROSS_COMPILE:-}strip" "$STAGE/usr/bin/vectorcraft" "$STAGE/usr/bin/vectorcraft-cli" 2>/dev/null || true
+install -Dm755 "$BIN/kasheeda" "$STAGE/usr/bin/kasheeda"
+install -Dm755 "$BIN/kasheeda-cli" "$STAGE/usr/bin/kasheeda-cli"
+"${CROSS_COMPILE:-}strip" "$STAGE/usr/bin/kasheeda" "$STAGE/usr/bin/kasheeda-cli" 2>/dev/null || true
 if [[ "$IS_NIGHTLY" = 1 ]]; then
   # The standard Nightly layout, for every format this tree feeds (tar, deb/rpm, AppImage, Flatpak):
   # `<app>` is the launcher and `<app>-bin` the GUI it starts in the channel's own profile.
-  mv "$STAGE/usr/bin/vectorcraft" "$STAGE/usr/bin/vectorcraft-bin"
-  install -Dm755 "$HERE/nightly-launch.sh" "$STAGE/usr/bin/vectorcraft"
+  mv "$STAGE/usr/bin/kasheeda" "$STAGE/usr/bin/kasheeda-bin"
+  install -Dm755 "$HERE/nightly-launch.sh" "$STAGE/usr/bin/kasheeda"
 fi
 install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
 if [[ "$IS_NIGHTLY" = 1 ]]; then
@@ -102,8 +102,8 @@ sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$VECTORCRAFT_BUILD_DATE/g" \
   "$HERE/$APP_ID.metainfo.xml.in" >"$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
 mkdir -p "$STAGE/usr/share/icons"
 cp -R "$ROOT/assets/app-icon/hicolor" "$STAGE/usr/share/icons/"
-mkdir -p "$STAGE/usr/share/doc/vectorcraft"
-copy_docs "$STAGE/usr/share/doc/vectorcraft"
+mkdir -p "$STAGE/usr/share/doc/kasheeda"
+copy_docs "$STAGE/usr/share/doc/kasheeda"
 
 if command -v desktop-file-validate >/dev/null; then
   desktop-file-validate "$STAGE/usr/share/applications/$APP_ID.desktop"
@@ -140,39 +140,39 @@ if has deb || has rpm; then
   export VERSION
   export NFPM_ARCH="$DEB_ARCH"
   NFPM_STAGE="$STAGE"
-  export NFPM_NAME="vectorcraft"
-  export NFPM_BIN="vectorcraft"
-  export NFPM_CLI="vectorcraft-cli"
+  export NFPM_NAME="kasheeda"
+  export NFPM_BIN="kasheeda"
+  export NFPM_CLI="kasheeda-cli"
   if [[ "$IS_NIGHTLY" = 1 ]]; then
     NIGHTLY_DESK_ID="$APP_ID.nightly-v1"
-    export NFPM_NAME="vectorcraft-nightly"
-    export NFPM_BIN="vectorcraft-nightly"
-    export NFPM_CLI="vectorcraft-nightly-cli"
+    export NFPM_NAME="kasheeda-nightly"
+    export NFPM_BIN="kasheeda-nightly"
+    export NFPM_CLI="kasheeda-nightly-cli"
     NFPM_STAGE="$WORK/nfpm-root"
     rm -rf "$NFPM_STAGE"
     cp -R "$STAGE" "$NFPM_STAGE"
-    install -Dm755 "$NFPM_STAGE/usr/bin/vectorcraft-bin" "$NFPM_STAGE/usr/lib/vectorcraft-nightly/vectorcraft-bin"
+    install -Dm755 "$NFPM_STAGE/usr/bin/kasheeda-bin" "$NFPM_STAGE/usr/lib/kasheeda-nightly/kasheeda-bin"
     # The nightly is started the Launcher's way, with its own profile root: the same launcher every
-    # other format uses, which finds the GUI at ../lib/vectorcraft-nightly/vectorcraft-bin.
+    # other format uses, which finds the GUI at ../lib/kasheeda-nightly/kasheeda-bin.
     install -Dm755 "$HERE/nightly-launch.sh" "$NFPM_STAGE/usr/bin/$NFPM_BIN"
-    rm -f "$NFPM_STAGE/usr/bin/vectorcraft" "$NFPM_STAGE/usr/bin/vectorcraft-bin"
+    rm -f "$NFPM_STAGE/usr/bin/kasheeda" "$NFPM_STAGE/usr/bin/kasheeda-bin"
     # The CLI is a separate program that keeps the environment override: it follows the same folder.
-    install -Dm755 "$NFPM_STAGE/usr/bin/vectorcraft-cli" "$NFPM_STAGE/usr/lib/vectorcraft-nightly/vectorcraft-cli"
+    install -Dm755 "$NFPM_STAGE/usr/bin/kasheeda-cli" "$NFPM_STAGE/usr/lib/kasheeda-nightly/kasheeda-cli"
     cat >"$NFPM_STAGE/usr/bin/$NFPM_CLI" <<'CLI_WRAPPER'
 #!/bin/sh
 set -eu
 if [ -z "${VECTORCRAFT_CONFIG_DIR+x}" ]; then
   profile_base="${XDG_DATA_HOME:-${HOME:?HOME is required}/.local/share}"
-  export VECTORCRAFT_CONFIG_DIR="$profile_base/vectorcraft-nightly"
+  export VECTORCRAFT_CONFIG_DIR="$profile_base/kasheeda-nightly"
 fi
-exec /usr/lib/vectorcraft-nightly/vectorcraft-cli "$@"
+exec /usr/lib/kasheeda-nightly/kasheeda-cli "$@"
 CLI_WRAPPER
     chmod 755 "$NFPM_STAGE/usr/bin/$NFPM_CLI"
-    mv "$NFPM_STAGE/usr/share/doc/vectorcraft" "$NFPM_STAGE/usr/share/doc/$NFPM_NAME"
-    sed -e "s#^Exec=vectorcraft\([[:space:]]\|$\)#Exec=$NFPM_BIN\1#" \
-        -e "s|^TryExec=vectorcraft$|TryExec=$NFPM_BIN|" \
+    mv "$NFPM_STAGE/usr/share/doc/kasheeda" "$NFPM_STAGE/usr/share/doc/$NFPM_NAME"
+    sed -e "s#^Exec=kasheeda\([[:space:]]\|$\)#Exec=$NFPM_BIN\1#" \
+        -e "s|^TryExec=kasheeda$|TryExec=$NFPM_BIN|" \
         -e "s|^Icon=$APP_ID$|Icon=$NIGHTLY_DESK_ID|" \
-        -e "s|^Name=VectorCraft$|Name=VectorCraft Nightly|" \
+        -e "s|^Name=Kasheeda$|Name=Kasheeda Nightly|" \
         -e '/^MimeType=/d' \
         "$NFPM_STAGE/usr/share/applications/$APP_ID.desktop" >"$NFPM_STAGE/usr/share/applications/$NIGHTLY_DESK_ID.desktop"
     rm -f "$NFPM_STAGE/usr/share/applications/$APP_ID.desktop"
@@ -180,19 +180,19 @@ CLI_WRAPPER
         -e "s|<name>VectorCraft</name>|<name>VectorCraft Nightly</name>|g" \
         -e "s|<launchable type=\"desktop-id\">$APP_ID.desktop</launchable>|<launchable type=\"desktop-id\">$NIGHTLY_DESK_ID.desktop</launchable>|g" \
         -e "s|<icon type=\"stock\">$APP_ID</icon>|<icon type=\"stock\">$NIGHTLY_DESK_ID</icon>|g" \
-        -e "s|<binary>vectorcraft</binary>|<binary>$NFPM_BIN</binary>|g" \
+        -e "s|<binary>kasheeda</binary>|<binary>$NFPM_BIN</binary>|g" \
         "$NFPM_STAGE/usr/share/metainfo/$APP_ID.metainfo.xml" >"$NFPM_STAGE/usr/share/metainfo/$NIGHTLY_DESK_ID.metainfo.xml"
     rm -f "$NFPM_STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
     rm -rf "$NFPM_STAGE/usr/share/mime"
     rm -rf "$NFPM_STAGE/usr/share/thumbnailers"
     rm -rf "$NFPM_STAGE/usr/share/icons/hicolor"
-    NIGHTLY_ICON="$ROOT/assets/app-icon/vectorcraft-nightly.png"
+    NIGHTLY_ICON="$ROOT/assets/app-icon/kasheeda-nightly.png"
     [[ -f "$NIGHTLY_ICON" ]] || NIGHTLY_ICON="$ROOT/assets/app-icon/hicolor/256x256/apps/$APP_ID.png"
     install -Dm644 "$NIGHTLY_ICON" \
       "$NFPM_STAGE/usr/share/icons/hicolor/256x256/apps/$NIGHTLY_DESK_ID.png"
     # No stable command name stays in the tree: an installed nightly must not replace or conflict
-    # with the stable package's own /usr/bin/vectorcraft-cli.
-    rm -f "$NFPM_STAGE/usr/bin/vectorcraft-cli"
+    # with the stable package's own /usr/bin/kasheeda-cli.
+    rm -f "$NFPM_STAGE/usr/bin/kasheeda-cli"
   fi
   # nfpm expands env vars in fields like `version` and `arch`, but not in `contents[].src`.
   DROP_LIB_TREE=
@@ -229,23 +229,23 @@ if has appimage; then
   if [[ "$IS_NIGHTLY" = 1 ]]; then
     APPIMAGE_ID="$APP_ID.nightly-v1"
     # A script, not a symlink: the same launcher every other format uses, which finds the GUI at
-    # usr/bin/vectorcraft-bin inside this AppDir.
+    # usr/bin/kasheeda-bin inside this AppDir.
     install -Dm755 "$HERE/nightly-launch.sh" "$APPDIR/AppRun"
     sed -e "s|^Icon=$APP_ID$|Icon=$APPIMAGE_ID|" \
-        -e "s|^Name=VectorCraft$|Name=VectorCraft Nightly|" \
+        -e "s|^Name=Kasheeda$|Name=Kasheeda Nightly|" \
         -e '/^MimeType=/d' \
         "$APPDIR/usr/share/applications/$APP_ID.desktop" >"$APPDIR/usr/share/applications/$APPIMAGE_ID.desktop"
     rm -f "$APPDIR/usr/share/applications/$APP_ID.desktop"
     cp "$APPDIR/usr/share/applications/$APPIMAGE_ID.desktop" "$APPDIR/$APPIMAGE_ID.desktop"
     rm -rf "$APPDIR/usr/share/icons/hicolor"
-    NIGHTLY_ICON="$ROOT/assets/app-icon/vectorcraft-nightly.png"
+    NIGHTLY_ICON="$ROOT/assets/app-icon/kasheeda-nightly.png"
     [[ -f "$NIGHTLY_ICON" ]] || NIGHTLY_ICON="$ROOT/assets/app-icon/hicolor/256x256/apps/$APP_ID.png"
     install -Dm644 "$NIGHTLY_ICON" \
       "$APPDIR/usr/share/icons/hicolor/256x256/apps/$APPIMAGE_ID.png"
     cp "$NIGHTLY_ICON" "$APPDIR/$APPIMAGE_ID.png"
     ln -s "$APPIMAGE_ID.png" "$APPDIR/.DirIcon"
   else
-    ln -s usr/bin/vectorcraft "$APPDIR/AppRun"
+    ln -s usr/bin/kasheeda "$APPDIR/AppRun"
     cp "$HERE/$APP_ID.desktop" "$APPDIR/$APP_ID.desktop"
     cp "$ROOT/assets/app-icon/hicolor/256x256/apps/$APP_ID.png" "$APPDIR/$APP_ID.png"
     ln -s "$APP_ID.png" "$APPDIR/.DirIcon"
@@ -289,15 +289,15 @@ if has appimage; then
   # fetch only the blocks that changed in a newer release, through the .zsync published next to
   # each AppImage on GitHub Releases. `latest` is the newest published release that is not a
   # pre-release. A fork's builds point at its own releases through GITHUB_REPOSITORY.
-  REPO="${GITHUB_REPOSITORY:-storytold/vectorcraft}"
+  REPO="${GITHUB_REPOSITORY:-storytold/kasheeda}"
   UPDATE_ARGS=()
   if [[ "$IS_NIGHTLY" = 0 ]]; then
-    UPDATE_INFO="gh-releases-zsync|${REPO%%/*}|${REPO#*/}|latest|vectorcraft-*-linux-$ARCH.AppImage.zsync"
+    UPDATE_INFO="gh-releases-zsync|${REPO%%/*}|${REPO#*/}|latest|kasheeda-*-linux-$ARCH.AppImage.zsync"
     UPDATE_ARGS=(-u "$UPDATE_INFO")
   else
     # Nightly releases are GitHub pre-releases (`latest` only selects stable releases), so point
     # zsync update metadata at pre-release tags matching `-nightly` rather than stable `latest`.
-    UPDATE_INFO="gh-releases-zsync|${REPO%%/*}|${REPO#*/}|latest-pre|vectorcraft-*-nightly*-linux-$ARCH.AppImage.zsync"
+    UPDATE_INFO="gh-releases-zsync|${REPO%%/*}|${REPO#*/}|latest-pre|kasheeda-*-nightly*-linux-$ARCH.AppImage.zsync"
     UPDATE_ARGS=(-u "$UPDATE_INFO")
   fi
   # Extract-and-run: works without FUSE (containers, CI). The output embeds the static runtime,
@@ -314,9 +314,9 @@ if has appimage; then
 fi
 
 if [[ -z "${CROSS_TARGET:-}" ]]; then
-  "$STAGE/usr/bin/vectorcraft-cli" --version
+  "$STAGE/usr/bin/kasheeda-cli" --version
 elif [[ -n "${EMULATOR:-}" ]]; then
-  "$EMULATOR" "$STAGE/usr/bin/vectorcraft-cli" --version
+  "$EMULATOR" "$STAGE/usr/bin/kasheeda-cli" --version
 fi
 echo "==> done"
 ls -lh "$DIST"

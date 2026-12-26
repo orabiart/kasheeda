@@ -1,10 +1,10 @@
 [Desktop Entry]
 Type=Application
-Name=VectorCraft
+Name=Kasheeda
 GenericName=Vector Graphics Editor
 Comment=Draw and edit vector illustrations, SVG and PDF
-Exec=vectorcraft %F
-TryExec=vectorcraft
+Exec=kasheeda %F
+TryExec=kasheeda
 Icon=ai.storyteller.kasheeda
 Terminal=false
 StartupNotify=true

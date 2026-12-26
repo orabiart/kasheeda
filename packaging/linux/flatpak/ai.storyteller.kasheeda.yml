@@ -15,7 +15,7 @@ runtime-version: '25.08'
 sdk: org.freedesktop.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
-command: vectorcraft
+command: kasheeda
 finish-args:
   # The shared updater inspects and updates this installation via flatpak-spawn --host.
   - --talk-name=org.freedesktop.Flatpak
@@ -91,16 +91,16 @@ modules:
           - '  esac'
           - 'fi'
           - 'exec "/app/libexec/cups/${0##*/}" "$@"'
-  - name: vectorcraft
+  - name: kasheeda
     buildsystem: simple
     build-options:
       env:
-        CARGO_HOME: /run/build/vectorcraft/cargo
+        CARGO_HOME: /run/build/kasheeda/cargo
         CARGO_NET_OFFLINE: 'true'
     build-commands:
-      - cargo --offline build --release --locked -p vectorcraft
-      - install -Dm755 target/release/vectorcraft /app/bin/vectorcraft
-      - install -Dm644 NOTICE /app/share/doc/vectorcraft/NOTICE
+      - cargo --offline build --release --locked -p kasheeda
+      - install -Dm755 target/release/kasheeda /app/bin/kasheeda
+      - install -Dm644 NOTICE /app/share/doc/kasheeda/NOTICE
       - install -Dm644 packaging/linux/ai.storyteller.kasheeda.desktop /app/share/applications/ai.storyteller.kasheeda.desktop
       - install -Dm644 packaging/linux/ai.storyteller.kasheeda.mime.xml /app/share/mime/packages/ai.storyteller.kasheeda.xml
       - mkdir -p /app/share/icons && cp -R assets/app-icon/hicolor /app/share/icons/

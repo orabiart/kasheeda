@@ -11,10 +11,10 @@ stage="$work/$basename"
 
 mkdir -p "$work"
 cp -R "$source_tree" "$stage"
-mkdir "$stage/bin/.vectorcraft-nightly"
-# The GUI goes into the hidden folder; `bin/vectorcraft` below is the launcher that starts it.
-mv "$stage/bin/vectorcraft-bin" "$stage/bin/.vectorcraft-nightly/vectorcraft-bin"
-cp "$here/nightly-launch.sh" "$stage/bin/vectorcraft"
-chmod 755 "$stage/bin/vectorcraft"
+mkdir "$stage/bin/.kasheeda-nightly"
+# The GUI goes into the hidden folder; `bin/kasheeda` below is the launcher that starts it.
+mv "$stage/bin/kasheeda-bin" "$stage/bin/.kasheeda-nightly/kasheeda-bin"
+cp "$here/nightly-launch.sh" "$stage/bin/kasheeda"
+chmod 755 "$stage/bin/kasheeda"
 tar -C "$work" -czf "$destination/$basename.tar.gz" "$basename"
 echo "wrote $destination/$basename.tar.gz"

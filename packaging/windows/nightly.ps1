@@ -15,11 +15,11 @@ function Get-NightlyArchiveSpec([string] $Version, [string] $Arch) {
   if ($Arch -ne 'x64') { throw 'nightly-v1 supports only Windows x86_64' }
   if (-not $Version -or $Version -cnotmatch '^\d+\.\d+\.\d+-nightly\.\d{8}\.\d+\.\d+\.g[0-9a-f]{12}\z') { throw 'invalid nightly artifact version' }
   return @{
-    Archive = "vectorcraft-$Version-windows-x86_64-nightly.zip"
-    UnsignedArchive = "vectorcraft-$Version-windows-x86_64-nightly.unsigned.zip"
+    Archive = "kasheeda-$Version-windows-x86_64-nightly.zip"
+    UnsignedArchive = "kasheeda-$Version-windows-x86_64-nightly.unsigned.zip"
     Executables = @('kasheeda.exe')
     Channel = 'nightly-v1'
-    AppId = 'ai.storyteller.vectorcraft.nightly-v1'
+    AppId = 'ai.storyteller.kasheeda.nightly-v1'
   }
 }
 
