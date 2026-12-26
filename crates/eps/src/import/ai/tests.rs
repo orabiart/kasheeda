@@ -10564,7 +10564,7 @@ fn blend_file_apart(spine: &str, ids: [Option<&str>; 2], record: &str, from: [f6
 }
 
 /// The blend read from `body`: the first object of the layer.
-fn read_blend(body: &str) -> (Arc<Node>, Vec<String>) {
+fn read_blend(body: &str) -> (Arc<Node>, crate::import::Notes) {
     let s = read_ok(&layer(body));
     let first = art(&s.doc).into_iter().next().expect("an object");
     (first, s.warnings)

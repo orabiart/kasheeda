@@ -2882,7 +2882,7 @@ fn an_ai_file_whose_editing_data_cant_be_decompressed_says_so() {
         let (d, w, read) = crate::layered_ai(private, pdf.clone(), vec!["a note".into()], false, false, 1.0);
         assert!(!read);
         assert_eq!(names(&d), names(&pdf));
-        assert_eq!(w, ["a note".to_string(), format!("the file's layers weren't read from its editing data ({why}): they come from its PDF part")]);
+        assert_eq!(w.shown, ["a note".to_string(), format!("the file's layers weren't read from its editing data ({why}): they come from its PDF part")]);
         assert!(crate::is_loss(&w[1]), "{w:?}");
     }
 }
@@ -2981,7 +2981,7 @@ fn a_large_canvas_eps_keeps_its_symbols_at_the_pages_size() {
 /// ([`stroked_box_symbol`]) and an instance of it at twice its size about (50, 50), its header
 /// carrying `creator` when given, read with its PDF part, on a page whose PDF part can't be read,
 /// and without a page.
-fn large_canvas_ai_box_reads(creator: Option<&str>) -> Vec<(&'static str, Document, Vec<String>)> {
+fn large_canvas_ai_box_reads(creator: Option<&str>) -> Vec<(&'static str, Document, crate::import::Notes)> {
     let instance = "/SymbolInstance :\n(Box) /SymbolRef ,\n2 0 0 -2 50 50 /RTransformMatrix\n;\n9 () XW";
     let layers = format!("{}{}{}", stroked_box_symbol(), layer("Art", true, &square(10, 10)), layer("Box", false, instance));
     let mut art = native_large_canvas(100.0, 10.0, &layers);
