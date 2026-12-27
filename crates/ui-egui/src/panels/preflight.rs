@@ -208,7 +208,7 @@ fn heading_row<'r>(check: &Value, pending: &'r Pending) -> ListRow<'r> {
     }
     if kind == "fonts" && count > 0 {
         row = row.below(Button::new(tl!("Find Font…").to_owned()), move |out| {
-            if out.clicks == 1 {
+            if out.clicked() {
                 pending.borrow_mut().push(("type.findFont", json!({})));
             }
         });
@@ -236,7 +236,7 @@ fn finding_row<'r>(key: u64, finding: &Value, words: &FindingsWords, pending: &'
     let row = Finding::new(key, Severity::Warning, finding["name"].as_str().unwrap_or_default()).detail(detail).row(words).row_menu();
     match link_action(finding) {
         Some((label, command, id)) => row.below(Button::new(label.to_owned()), move |out| {
-            if out.clicks == 1 {
+            if out.clicked() {
                 pending.borrow_mut().push((command, json!({ "ids": [id] })));
             }
         }),
@@ -270,7 +270,7 @@ fn options(app: &mut VectorcraftApp, ui: &mut Ui) -> bool {
                 .and_then(|v| *v);
         });
         active_only = Checkbox::new(Bind::given(current.active_only)).label(tl!("Active Artboard Only").to_owned()).show(ui).events.landed().copied();
-        force = Button::new(tl!("Recheck").to_owned()).show(ui).clicks == 1;
+        force = Button::new(tl!("Recheck").to_owned()).show(ui).clicked();
     });
     let options = &mut app.ui.preflight_panel.options;
     if let Some(i) = output {

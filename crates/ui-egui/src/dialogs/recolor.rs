@@ -2361,20 +2361,20 @@ fn assign_tab(
     let sel = selection(d);
     Row::new().show(ui, |ui, _| {
         // New Row is available only with art.
-        if IconButton::new(IconId::new("plus")).label(tl!("New Row")).enabled(art).show(ui).clicks == 1 {
+        if IconButton::new(IconId::new("plus")).label(tl!("New Row")).enabled(art).show(ui).clicked() {
             let at = new_row(rows, &sel);
             d.fields.insert("__sel".into(), json!([at]));
             // The slider edit was kept for a row index that now names another row.
             d.fields.remove(COMPS);
             changed = true;
         }
-        if IconButton::new(IconId::new("combine")).label(tl!("Merge colors into one row")).enabled(sel.len() > 1).show(ui).clicks == 1 {
+        if IconButton::new(IconId::new("combine")).label(tl!("Merge colors into one row")).enabled(sel.len() > 1).show(ui).clicked() {
             merge(rows, &sel);
             d.fields.insert("__sel".into(), json!([sel.iter().min()]));
             changed = true;
         }
         let can_split = sel.iter().any(|i| rows.get(*i).is_some_and(|r| r["from"].as_array().is_some_and(|a| a.len() > 1)));
-        if IconButton::new(IconId::new("ungroup")).label(tl!("Separate colors into rows")).enabled(can_split).show(ui).clicks == 1 {
+        if IconButton::new(IconId::new("ungroup")).label(tl!("Separate colors into rows")).enabled(can_split).show(ui).clicked() {
             separate(rows, &sel);
             d.fields.insert("__sel".into(), json!([]));
             changed = true;
@@ -2387,7 +2387,7 @@ fn assign_tab(
             }
         }
         toggle_field(ui, d, FIND, tl!("Find the selected colors in the artwork"), "search", art);
-        if IconButton::new(IconId::new("rotate-ccw")).label(tl!("Reset the rows to the artwork's colors")).show(ui).clicks == 1 {
+        if IconButton::new(IconId::new("rotate-ccw")).label(tl!("Reset the rows to the artwork's colors")).show(ui).clicked() {
             clear_channel(d);
             d.fields.remove(REDUCED);
             d.fields.remove(COMPS);
@@ -2421,7 +2421,7 @@ fn assign_tab(
         {
             d.fields.insert("limitTo".into(), json!(k));
         }
-        if IconButton::new(IconId::new("folder-open")).label(tl!("Other Library…")).show(ui).clicks == 1 {
+        if IconButton::new(IconId::new("folder-open")).label(tl!("Other Library…")).show(ui).clicked() {
             filed.library = true;
         }
     });
