@@ -17,7 +17,9 @@ on:
         default: ""
   push:
     branches: [main]
-    paths: ["crates/ui-egui/**", "crates/engine/**", ".github/workflows/ui.yml"]
+    # Every crate, not the two the first paths named: a new crate (crates/logoshow went in with no
+    # run at all) and a change in any other crate reach main otherwise unbuilt.
+    paths: ["crates/**", ".github/workflows/ui.yml"]
 # One run per branch, and a newer one replaces the older: a branch asked twice is the second
 # question, not two builds racing for the same small machine. Nine full runs at once is what killed
 # runners mid-build and left no log behind.
