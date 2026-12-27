@@ -200,10 +200,32 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
     // `|=`, not `=`: the panel's body runs more than once in a frame — a measuring pass lays the
     // buttons out at a corner with no size, where they report no click — so the pass that saw the
     // click must not be undone by the one after it.
+    let mut diag = String::new();
     FieldGroup::new(String::new()).show(ui, |ui, _| {
-        preview |= Button::new(tl!("Preview the fix").to_owned()).show(ui).clicks == 1;
-        apply |= Button::new(tl!("Apply the fix").to_owned()).show(ui).clicks == 1;
+        let p = Button::new(tl!("Preview the fix").to_owned()).show(ui);
+        let a = Button::new(tl!("Apply the fix").to_owned()).show(ui);
+        let ctx = ui.ctx();
+        let at = ctx.input(|i| i.pointer.latest_pos());
+        diag.push_str(&format!(
+            "\nDIAG2 pass={} measuring={} down={} ptr={:?} layer_at={:?} | preview rect={:?} hovered={} held={} clicks={} | apply rect={:?} hovered={} held={} clicks={}",
+            ctx.cumulative_pass_nr(),
+            craft::ui::runtime::measure::active(ctx),
+            ctx.input(|i| i.pointer.any_down()),
+            at,
+            at.and_then(|p| ctx.layer_id_at(p)),
+            p.response.rect,
+            p.response.hovered(),
+            p.held,
+            p.clicks,
+            a.response.rect,
+            a.response.hovered(),
+            a.held,
+            a.clicks,
+        ));
+        preview |= p.clicks == 1;
+        apply |= a.clicks == 1;
     });
+    eprintln!("{diag}");
 
     let scopes = [Entry::new(0usize, tl!("Selection").to_owned()), Entry::new(1usize, tl!("Whole document").to_owned())];
     let digits = [
