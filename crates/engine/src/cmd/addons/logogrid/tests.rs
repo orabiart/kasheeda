@@ -202,7 +202,11 @@ fn drawing_with_nothing_selected_is_refused() {
     // A new shape is selected as it is drawn, so the selection has to be let go of first.
     s.execute("select.none", &json!({})).unwrap();
     match s.execute(DRAW, &json!({})) {
-        Err(EngineError::BadParams { cmd, .. }) => assert_eq!(cmd, DRAW),
+        // The command is refused by its own gate, not by its parameters.
+        Err(EngineError::Disabled(cmd, why)) => {
+            assert_eq!(cmd, DRAW);
+            assert!(why.contains("nothing selected"), "{why}");
+        }
         other => panic!("{other:?}"),
     }
 }
