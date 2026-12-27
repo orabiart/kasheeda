@@ -5,14 +5,14 @@ use serde_json::json;
 use vectorcraft_doc::{NodeId, NodeKind};
 use vectorcraft_testkit::fixtures::{self, exec, id_of};
 
-fn text_of(s: &vectorcraft_engine::Session, id: NodeId) -> String {
+fn text_of(s: &crate::Session, id: NodeId) -> String {
     match s.doc().unwrap().doc.node(id).map(|n| &n.kind) {
         Some(NodeKind::Text(t)) => t.runs.iter().map(|r| r.text.as_str()).collect(),
         _ => panic!("not text"),
     }
 }
 
-fn sizes(s: &vectorcraft_engine::Session, id: NodeId) -> Vec<(String, f64)> {
+fn sizes(s: &crate::Session, id: NodeId) -> Vec<(String, f64)> {
     match s.doc().unwrap().doc.node(id).map(|n| &n.kind) {
         Some(NodeKind::Text(t)) => t.runs.iter().map(|r| (r.text.clone(), r.style.size)).collect(),
         _ => panic!("not text"),

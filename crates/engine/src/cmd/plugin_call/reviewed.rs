@@ -672,6 +672,7 @@ pub(super) const ALLOWED: &[&str] = &[
     "text.discardEmpty",
     "text.editRange",
     "text.fitHeadline",
+    "text.fixArabic",
     "text.fonts",
     "text.getRange",
     "text.glyphAlternates",
