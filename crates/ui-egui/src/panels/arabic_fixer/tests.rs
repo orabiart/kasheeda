@@ -91,11 +91,14 @@ fn arabic_fixer_panel_previews_then_applies() {
     assert_eq!(texts(&app.borrow()), before, "a preview changes nothing");
     shoot(&mut fixture, "arabic-fixer-preview.png");
 
-    let apply = button(&fixture, ["Apply the fix", "طبّق الإصلاح"]);
+    // The report the preview added grows the panel; the button is pressed on the piece of it still
+    // on screen, as a person would press what they can see.
+    let found = button(&fixture, ["Apply the fix", "طبّق الإصلاح"]);
+    let apply = fixture.visible(&found).unwrap_or_else(|| panic!("the Apply button is off screen: {:?} in {:?}", found.rect, fixture.shown()));
     fixture.click(&apply);
     frames(&mut fixture, 4);
     let report = super::last_report(fixture.ctx()).expect("a report after Apply");
-    assert_eq!(report["applied"], true, "the run the panel shows is the applying one: {report}");
+    assert_eq!(report["applied"], true, "the run the panel shows is the applying one (pressed {:?} of {:?}): {report}", apply.rect, found.rect);
     let after = texts(&app.borrow());
     assert_ne!(after, before, "Apply changes the text");
     // The panel's defaults: the doubled space and the space before the comma go; the word list's
