@@ -197,35 +197,14 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
     // The two runs come first: a panel this tall would otherwise hide them below its switches.
     // Their names are the panel's own ("the fix"), so the tool options bar's Apply, which draws
     // the same word, can never be taken for them.
-    // `|=`, not `=`: the panel's body runs more than once in a frame — a measuring pass lays the
-    // buttons out at a corner with no size, where they report no click — so the pass that saw the
-    // click must not be undone by the one after it.
-    let mut diag = String::new();
+    // `clicked()`, not `clicks == 1`: a press counts the presses before it, so Apply pressed right
+    // after Preview is the second click of a pair and `clicks` is 2. The button was still pressed.
+    // `|=`: the body runs more than once in a frame — a measuring run lays the buttons out at a
+    // corner with no size, where they report no click — so the run that saw the click stands.
     FieldGroup::new(String::new()).show(ui, |ui, _| {
-        let p = Button::new(tl!("Preview the fix").to_owned()).show(ui);
-        let a = Button::new(tl!("Apply the fix").to_owned()).show(ui);
-        let ctx = ui.ctx();
-        let at = ctx.input(|i| i.pointer.latest_pos());
-        diag.push_str(&format!(
-            "\nDIAG2 pass={} measuring={} down={} ptr={:?} layer_at={:?} | preview rect={:?} hovered={} held={} clicks={} | apply rect={:?} hovered={} held={} clicks={}",
-            ctx.cumulative_pass_nr(),
-            craft::ui::runtime::measure::active(ctx),
-            ctx.input(|i| i.pointer.any_down()),
-            at,
-            at.and_then(|p| ctx.layer_id_at(p)),
-            p.response.rect,
-            p.response.hovered(),
-            p.held,
-            p.clicks,
-            a.response.rect,
-            a.response.hovered(),
-            a.held,
-            a.clicks,
-        ));
-        preview |= p.clicks == 1;
-        apply |= a.clicks == 1;
+        preview |= Button::new(tl!("Preview the fix").to_owned()).show(ui).clicked();
+        apply |= Button::new(tl!("Apply the fix").to_owned()).show(ui).clicked();
     });
-    eprintln!("{diag}");
 
     let scopes = [Entry::new(0usize, tl!("Selection").to_owned()), Entry::new(1usize, tl!("Whole document").to_owned())];
     let digits = [
