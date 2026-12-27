@@ -10408,6 +10408,34 @@ Theme	الثيم
 	Stroke Thickness:	سُمك الحد:
 	Preview the fix	عاين الإصلاح
 	Apply the fix	طبّق الإصلاح
+	Logo Grid	شبكة الشعار
+	Logo Grid…	شبكة الشعار…
+	Clear Logo Grid	امسح شبكة الشعار
+	Scan Logo Geometry	افحص هندسة الشعار
+	Grids	الشبكات
+	Bounds and centre lines	الحدود وخطوط الوسط
+	Clear space	المساحة الفاصلة
+	Modular grid	شبكة التقسيم
+	Anchor alignment	محاذاة نقاط الارتساء
+	Straight edge extensions	امتداد الحدود المستقيمة
+	Symmetry axis	محور التماثل
+	Measurements	القياسات
+	Clear space %	المساحة الفاصلة ٪
+	Line margin %	هامش الخطوط ٪
+	Line weight	سُمك الخطوط
+	Presentation	العرض التقديمي
+	Geometry	هندسي
+	Arabic logo	شعار عربي
+	Square Kufic	كوفي مربع
+	Quality check	فحص الجودة
+	Everything	الكل
+	Grey	رمادي
+	Replace the last grid	استبدل آخر شبكة
+	Draw Grid	ارسم الشبكة
+	Clear Grid	امسح الشبكة
+	Select a logo, then Draw Grid.	حدّد الشعار، وبعدها اضغط «ارسم الشبكة».
+	Open a document to draw a logo grid.	افتح مستندًا لرسم شبكة الشعار.
+	none	لا شيء
 @id	text.kashidaJoints	وصلات الكشيدة
 @id	text.insertKashida	إدراج كشيدة
 @id	text.removeKashida	إزالة كشيدة

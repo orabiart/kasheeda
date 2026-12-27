@@ -205,8 +205,8 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
     });
 
     let themes =
-        [Entry::new("color".to_owned(), tl!("Colour")), Entry::new("mono".to_owned(), tl!("Grey")), Entry::new("white".to_owned(), tl!("White"))];
-    let theme = Select::new(tl!("Colours"), Bind::given(Mixed::Same(form.theme.clone())), &themes).show(ui);
+        [Entry::new("color".to_owned(), tl!("Color")), Entry::new("mono".to_owned(), tl!("Grey")), Entry::new("white".to_owned(), tl!("White"))];
+    let theme = Select::new(tl!("Colors"), Bind::given(Mixed::Same(form.theme.clone())), &themes).show(ui);
     if let Some(theme) = theme.events.committed() {
         form.theme = theme.clone();
     }
