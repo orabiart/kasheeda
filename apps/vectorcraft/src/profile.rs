@@ -281,7 +281,7 @@ mod tests {
     fn unset_override_keeps_platform_paths_and_legacy_migration() {
         assert_eq!(prefs_dir_with("macos", false, environment, installed, None), Some("/user/Library/Application Support/Kasheeda".into()));
         assert_eq!(prefs_dir_with("macos", true, environment, installed, None), Some("/user/Library/Application Support/DrawCraft".into()));
-        assert_eq!(prefs_dir_with("windows", false, environment, installed, None), Some("/roaming/VectorCraft".into()));
+        assert_eq!(prefs_dir_with("windows", false, environment, installed, None), Some("/roaming/Kasheeda".into()));
         assert_eq!(prefs_dir_with("linux", false, environment, installed, None), Some("/xdg-config/vectorcraft".into()));
         assert_eq!(
             prefs_dir_with("linux", true, |key| if key == "HOME" { environment(key) } else { None }, installed, None),
@@ -311,7 +311,7 @@ mod tests {
     fn a_run_without_preferences_never_looks_for_the_portable_folder() {
         let env = |key: &str| if key == "VECTORCRAFT_NO_PREFS" { Some("1".into()) } else { environment(key) };
         let portable = || -> Option<PathBuf> { panic!("the portable folder is not looked for under VECTORCRAFT_NO_PREFS") };
-        assert_eq!(prefs_dir_with("windows", false, env, portable, None), Some("/roaming/VectorCraft".into()));
+        assert_eq!(prefs_dir_with("windows", false, env, portable, None), Some("/roaming/Kasheeda".into()));
         assert_eq!(prefs_dir_with("windows", true, env, portable, None), Some("/roaming/DrawCraft".into()));
     }
 

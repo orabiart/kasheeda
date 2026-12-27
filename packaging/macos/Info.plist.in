@@ -90,7 +90,7 @@
     </dict>
     <dict>
       <key>CFBundleTypeName</key><string>Kasheeda Template</string>
-      <key>CFBundleTypeExtensions</key><array><string>vctemplate</string></array>
+      <key>CFBundleTypeExtensions</key><array><string>katemp</string><string>kashtemplate</string><string>vctemplate</string></array>
       <key>CFBundleTypeRole</key><string>Editor</string>
       <key>LSHandlerRank</key><string>Owner</string>
     </dict>
@@ -166,7 +166,7 @@
       <key>UTTypeTagSpecification</key>
       <dict>
         <key>public.filename-extension</key>
-        <array><string>kasheeda</string><string>drawcraft</string></array>
+        <array><string>ka</string><string>kashida</string><string>vectorcraft</string><string>drawcraft</string></array>
         <key>public.mime-type</key>
         <array><string>application/x-kasheeda</string></array>
       </dict>

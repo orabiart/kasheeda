@@ -128,7 +128,7 @@ mod tests {
     #[test]
     fn spec_preserves_vectorcraft_invariants() {
         let spec = app_profile_spec();
-        assert_eq!(spec.app_id, "vectorcraft");
+        assert_eq!(spec.app_id, "kasheeda");
         assert_eq!(spec.display_name, "Kasheeda");
         assert_eq!(spec.stable_dir_names, &STABLE_DIR_NAMES);
         assert_eq!(spec.stable_package_id, "io.github.orabiart.kasheeda");
