@@ -37,13 +37,15 @@ jobs:
         with:
           cache-on-failure: true
       # The same compile the light job makes, for a path that touches no library: the workspace
-      # without the app, then the app with its tests.
-      - name: The app compiles, with its tests
+      # without the app, then the app itself. Not `--tests`: the app's integration test reads
+      # `CARGO_BIN_EXE_vectorcraft`, which only `cargo test` sets (ui.yml leaves it out for the
+      # same reason), so `cargo check --tests` would fail on the test target rather than the app.
+      - name: The app compiles
         shell: bash
         run: |
           set -o pipefail
           cargo check --workspace --lib --bins --exclude kasheeda --exclude xtask -j 2 2>&1 | tail -400
-          cargo check -p kasheeda --bins --tests -j 2 2>&1 | tail -200
+          cargo check -p kasheeda --bins -j 2 2>&1 | tail -200
       - name: The app's own tests
         shell: bash
         run: |
