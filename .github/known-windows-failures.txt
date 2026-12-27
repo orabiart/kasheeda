@@ -1,0 +1,37 @@
+# The tests that fail on the Windows runner, with what each one says. The full suite runs only in
+# windows-thin, whose test step does not fail the job, so a run cannot compare these the way it
+# compares the Linux list. Take a line out when its test is fixed.
+#
+# Measured once, in run 52054058411 (27 Dec, branch diag/win-suite-stack, commit f0187f6), with
+# RUST_MIN_STACK=8388608 and --test-threads=1. The suite reached
+# tests::panel_scroll::every_panel_in_a_short_dock_group_scrolls_to_its_last_control and aborted
+# there, and the abort is not a stack overflow:
+#
+#   test tests::panel_scroll::every_panel_in_a_short_dock_group_scrolls_to_its_last_control ... memory allocation of 16777216 bytes failed
+#   process didn't exit successfully: ... (exit code: 0xc0000409, STATUS_STACK_BUFFER_OVERRUN)
+#
+# A 16 MiB allocation that fails is the runner out of memory, and the C runtime reports the failure
+# as 0xc0000409. That test is where the crash is.
+#
+# The tests below had already failed by then. None of them is on the Linux list.
+#
+# nativeoptions: the save-as options name the file ".ka" where the test expects ".kashida", and the
+# two native save-as trials fail on the same difference.
+tests::nativeoptions::the_web_save_as_dialog_shows_the_native_options
+tests::nativeoptions::save_as_native_asks_for_its_options_and_writes_every_artboard
+tests::nativeoptions::save_as_asks_before_replacing_an_artboard_file_that_is_there
+# The rest: named by the run, cause not established.
+tests::background::a_background_save_keeps_a_newer_status_on_failure
+tests::background::a_background_save_keeps_a_newer_status_on_success
+tests::background::a_background_save_names_its_format_and_unused_options_at_once
+tests::background::a_background_save_reports_when_its_progress_line_is_current
+tests::background::a_panic_while_waiting_leaves_background_saves_on
+tests::background::the_status_bar_shows_progress
+tests::contextmenu::right_click_still_selects_the_object_under_the_pointer
+tests::contextmenu::shift_f10_with_nothing_selected_opens_the_menu_at_the_view_centre
+tests::document_drag::a_drop_back_in_the_source_uses_the_release_position_and_alt
+tests::document_drag::dragging_artwork_over_another_views_tab_switches_to_that_view
+tests::document_drag::hovering_back_to_a_source_whose_type_is_measured_again_resumes_move
+tests::document_drag::hovering_back_to_source_resumes_move_instead_of_copying
+tests::home::home_open_while_a_file_dialog_is_open_says_so
+tests::panel_harness::tests::a_control_below_the_window_is_out_of_view_and_cannot_be_clicked_or_pressed
