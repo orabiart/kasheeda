@@ -566,6 +566,7 @@ pub const FORMATS: &[Format] = &[
 /// Every extension `document.open` reads (the "All readable files" filter of open dialogs).
 pub const OPEN_EXTS: &[&str] = &[
     "ka",
+    "kashida",
     "vectorcraft",
     "drawcraft",
     "svg",
@@ -739,7 +740,12 @@ pub const PLACE_EXTS: &[&str] = &[
 /// The extensions File › Open and Place read PNG, BMP and Photoshop files by: the format's own,
 /// then the other names its files have (`.pns`, `.dib` and `.rle`, `.pdd`). Exports write only
 /// the format's own extension.
-const READ_ALIASES: &[(&str, &[&str])] = &[("png", &["png", "pns"]), ("bmp", &["bmp", "dib", "rle"]), ("psd", &["psd", "pdd"])];
+const READ_ALIASES: &[(&str, &[&str])] = &[
+    ("vectorcraft", &["ka", "kashida", "vectorcraft", "drawcraft"]),
+    ("png", &["png", "pns"]),
+    ("bmp", &["bmp", "dib", "rle"]),
+    ("psd", &["psd", "pdd"]),
+];
 
 /// The extensions File › Open and Place read format `f` by: its own, and for PNG, BMP and PSD
 /// those of [`READ_ALIASES`].

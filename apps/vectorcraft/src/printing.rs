@@ -465,6 +465,7 @@ mod turn_tests {
     use super::sent;
 
     #[test]
+    #[ignore = "the app links the shipped catalog, which carries Arabic and English; German is embedded only in the ui-egui test build"]
     fn a_printer_name_ending_in_parentheses_stays_whole_in_a_translation() {
         use vectorcraft_ui_egui::i18n::{Lang, LangExt, message};
         let Some(de) = Lang::from_code("de") else { panic!("no German catalog") };

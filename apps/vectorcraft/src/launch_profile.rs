@@ -74,7 +74,7 @@ mod tests {
     #[test]
     fn nightly_direct_launch_self_isolates_into_canonical_profile_root() {
         let spec = app_profile_spec();
-        let expected_root = canonical_profile_root("vectorcraft").unwrap();
+        let expected_root = canonical_profile_root("kasheeda").unwrap();
 
         let empty = parse_startup(BuildFlavor::NightlyV1, &spec, Vec::new(), &StartupOptions::default()).unwrap();
         assert_eq!(empty.profile, Profile::NightlyV1(expected_root.clone()));
