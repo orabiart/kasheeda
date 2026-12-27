@@ -198,8 +198,11 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
     // Their names are the panel's own ("the fix"), so the tool options bar's Apply, which draws
     // the same word, can never be taken for them.
     FieldGroup::new(String::new()).show(ui, |ui, _| {
-        preview = Button::new(tl!("Preview the fix").to_owned()).show(ui).clicks == 1;
-        apply = Button::new(tl!("Apply the fix").to_owned()).show(ui).clicks == 1;
+        let p = Button::new(tl!("Preview the fix").to_owned()).show(ui);
+        let a = Button::new(tl!("Apply the fix").to_owned()).show(ui);
+        eprintln!("DIAG fixer: preview clicks={} rect={:?} | apply clicks={} rect={:?} | pointer={:?}", p.clicks, p.rect, a.clicks, a.rect, ui.ctx().pointer_latest_pos());
+        preview = p.clicks == 1;
+        apply = a.clicks == 1;
     });
 
     let scopes = [Entry::new(0usize, tl!("Selection").to_owned()), Entry::new(1usize, tl!("Whole document").to_owned())];
