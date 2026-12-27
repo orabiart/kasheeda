@@ -31,6 +31,7 @@ pub mod learn;
 pub mod libraries;
 pub mod library_panel;
 pub mod links;
+pub mod arabic_fixer;
 pub mod arabic_word;
 pub mod magic_wand;
 pub(crate) mod memo;
@@ -468,6 +469,7 @@ pub fn show_icon_panel(app: &mut VectorcraftApp, ui: &mut Ui, id: &str) {
         "charStyles" => text_styles::show(app, ui, text_styles::Kind::Char),
         "paraStyles" => text_styles::show(app, ui, text_styles::Kind::Para),
         "magicWand" => magic_wand::show(app, ui),
+        arabic_fixer::ID => arabic_fixer::show(app, ui),
         arabic_word::ID => arabic_word::show(app, ui),
         "tabs" => tabs::show(app, ui),
         flattener_preview::ID => flattener_preview::show(app, ui),

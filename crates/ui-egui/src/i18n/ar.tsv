@@ -10406,6 +10406,8 @@ swatch	[Registration]	[تسجيل]
 Theme	الثيم
 	Pen:	القلم:
 	Stroke Thickness:	سُمك الحد:
+	Preview the fix	عاين الإصلاح
+	Apply the fix	طبّق الإصلاح
 @id	text.kashidaJoints	وصلات الكشيدة
 @id	text.insertKashida	إدراج كشيدة
 @id	text.removeKashida	إزالة كشيدة
