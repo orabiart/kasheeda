@@ -241,3 +241,5 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
 
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod tests_shot;
