@@ -185,8 +185,8 @@
 	Arabic Word	كلمة عربية
 	Arabic text	النص العربي
 	Type an Arabic word	اكتب كلمة عربية
-	Naskh	نسخ
-	Thuluth	ثلث
+	Naskh	خط النسخ
+	Thuluth	خط الثلث
 	Size:	الحجم:
 	Place Word	ضع الكلمة
 	Type a word, choose a pen, then Place Word.	اكتب كلمة، اختر القلم، ثم اضغط «ضع الكلمة».
@@ -273,7 +273,7 @@
 	Convert to RGB	تحويل إلى RGB
 	Convert to Shape	تحويل إلى شكل
 	Convert to Text	تحويل إلى نص
-	Copy Troubleshooting Info	نسخ معلومات استكشاف الأخطاء
+	Copy Troubleshooting Info	انسخ معلومات استكشاف الأخطاء
 	Create	إنشاء
 	Create Gradient Mesh…	إنشاء شبكة تدرج…
 	Create Object Mosaic…	إنشاء فسيفساء الكائن…
