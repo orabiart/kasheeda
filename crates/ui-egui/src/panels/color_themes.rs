@@ -565,7 +565,7 @@ fn create_controls(app: &mut VectorcraftApp, ui: &mut Ui, d: &mut Draft) {
             set_active_color(app, d);
         }
         let current = active_paint(app).color();
-        if IconButton::new(icon("pipette")).label(tl!("Set the selected color to the current color")).enabled(current.is_some()).show(ui).clicks == 1
+        if IconButton::new(icon("pipette")).label(tl!("Set the selected color to the current color")).enabled(current.is_some()).show(ui).clicked()
             && let Some(c) = current
         {
             d.set_selected(c);

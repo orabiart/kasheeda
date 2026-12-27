@@ -357,9 +357,9 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
     let mut back = false;
     let mut locate = None;
     Row::new().show(ui, |ui, _| {
-        home = Button::new(tl!("Home").to_string()).show(ui).clicks == 1;
+        home = Button::new(tl!("Home").to_string()).show(ui).clicked();
         if app.ui.discover.selected.is_some() {
-            back = Button::new(tl!("Back").to_string()).show(ui).clicks == 1;
+            back = Button::new(tl!("Back").to_string()).show(ui).clicked();
         }
     });
     if let Some(hit) = app.ui.discover.selected.and_then(|i| app.ui.discover.results.get(i)) {
