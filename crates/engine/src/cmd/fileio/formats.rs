@@ -672,6 +672,7 @@ const WORD_EXTS: &[&str] = &["docx", "doc"];
 /// [`DOCX_EXTS`] and [`DOC_EXTS`].
 pub const PLACE_EXTS: &[&str] = &[
     "ka",
+    "kashida",
     "vectorcraft",
     "drawcraft",
     "svg",
