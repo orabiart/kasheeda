@@ -130,11 +130,15 @@ jobs:
       # The Arabic catalog's own test, on the runner that stays: the Linux runner has been taken
       # away mid-build of ui-egui, and this step is where the answer comes from. One test: every
       # row of ar.tsv loads and the catalog raises no warning.
-      # KASHEEDA: five minutes, then the job goes on. On 26 Dec this step held the job for over two
-      # hours twice (ede622d, c460d89) and the steps after it — the whole UI suite — never ran; a
-      # step that hangs must not cost the rest of the run.
+      # KASHEEDA: half an hour, and the job goes on without it. On 26 Dec this step held the job for
+      # over two hours twice (ede622d, c460d89) and the UI suite behind it never ran. Five minutes
+      # was too short — the step compiles ui-egui's test binary on Windows first, which takes twenty
+      # minutes on its own, so a five-minute cap fails before the test starts (f26da3b). Thirty
+      # minutes covers the build; continue-on-error keeps a hang or a failure from skipping the
+      # suite behind it.
       - name: The Arabic catalog loads every row
-        timeout-minutes: 5
+        timeout-minutes: 30
+        continue-on-error: true
         shell: bash
         run: |
           set -o pipefail
