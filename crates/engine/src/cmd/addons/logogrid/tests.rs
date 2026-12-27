@@ -199,6 +199,8 @@ fn bad_params_are_refused_and_the_document_stays() {
 fn drawing_with_nothing_selected_is_refused() {
     let mut s = session();
     rect(&mut s, 100.0, 100.0, 200.0, 200.0);
+    // A new shape is selected as it is drawn, so the selection has to be let go of first.
+    s.execute("select.none", &json!({})).unwrap();
     match s.execute(DRAW, &json!({})) {
         Err(EngineError::BadParams { cmd, .. }) => assert_eq!(cmd, DRAW),
         other => panic!("{other:?}"),
