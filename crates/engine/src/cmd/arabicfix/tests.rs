@@ -1,18 +1,36 @@
 //! `text.fixArabic`: preview changes nothing, apply changes the letters and keeps the styles
 //! around them, locked type is passed over, and the document scope reaches every frame.
 
-use serde_json::json;
+use serde_json::{Value, json};
 use vectorcraft_doc::{NodeId, NodeKind};
-use vectorcraft_testkit::fixtures::{self, exec, id_of};
 
-fn text_of(s: &crate::Session, id: NodeId) -> String {
+use crate::Session;
+
+/// A session with one new 400 × 300 document, at the fixtures' created date so its dates compare.
+fn session() -> Session {
+    let mut s = Session::new();
+    s.execute("file.new", &json!({"width": 400, "height": 300, "created": 1_767_225_600})).unwrap();
+    s
+}
+
+/// `id` run on `s`, with its parameters in the panic when it fails.
+fn exec(s: &mut Session, id: &str, params: Value) -> Value {
+    s.execute(id, &params).unwrap_or_else(|e| panic!("`{id}` {params} failed: {e}"))
+}
+
+/// The id of the object a command created.
+fn id_of(v: &Value) -> NodeId {
+    NodeId(v["id"].as_u64().unwrap_or_else(|| panic!("no id in {v}")))
+}
+
+fn text_of(s: &Session, id: NodeId) -> String {
     match s.doc().unwrap().doc.node(id).map(|n| &n.kind) {
         Some(NodeKind::Text(t)) => t.runs.iter().map(|r| r.text.as_str()).collect(),
         _ => panic!("not text"),
     }
 }
 
-fn sizes(s: &crate::Session, id: NodeId) -> Vec<(String, f64)> {
+fn sizes(s: &Session, id: NodeId) -> Vec<(String, f64)> {
     match s.doc().unwrap().doc.node(id).map(|n| &n.kind) {
         Some(NodeKind::Text(t)) => t.runs.iter().map(|r| (r.text.clone(), r.style.size)).collect(),
         _ => panic!("not text"),
@@ -21,7 +39,7 @@ fn sizes(s: &crate::Session, id: NodeId) -> Vec<(String, f64)> {
 
 #[test]
 fn a_preview_reports_what_would_change_and_leaves_the_text_alone() {
-    let mut s = fixtures::session_with(400.0, 300.0);
+    let mut s = session();
     let id = id_of(&exec(&mut s, "text.create", json!({"x": 20, "y": 100, "text": "مدرسه  جميله ,جدا", "size": 20})));
     let before = text_of(&s, id);
     let report = exec(&mut s, "text.fixArabic", json!({"ids": [id.0], "tamarbuta": true}));
@@ -34,7 +52,7 @@ fn a_preview_reports_what_would_change_and_leaves_the_text_alone() {
 
 #[test]
 fn apply_changes_the_letters() {
-    let mut s = fixtures::session_with(400.0, 300.0);
+    let mut s = session();
     let id = id_of(&exec(&mut s, "text.create", json!({"x": 20, "y": 100, "text": "مدرسه شركه", "size": 20})));
     exec(&mut s, "text.fixArabic", json!({"ids": [id.0], "apply": true, "tamarbuta": true}));
     assert_eq!(text_of(&s, id), "مدرسة شركة");
@@ -42,7 +60,7 @@ fn apply_changes_the_letters() {
 
 #[test]
 fn apply_keeps_the_size_of_the_words_it_changes() {
-    let mut s = fixtures::session_with(400.0, 300.0);
+    let mut s = session();
     let id = id_of(&exec(&mut s, "text.create", json!({"x": 20, "y": 100, "text": "مدرسه شركه", "size": 20})));
     // The second word at 40 pt: "مدرسه " is 11 bytes, "شركه" 8 more.
     exec(&mut s, "text.setStyle", json!({"id": id.0, "start": 11, "end": 19, "size": 40}));
@@ -55,7 +73,7 @@ fn apply_keeps_the_size_of_the_words_it_changes() {
 
 #[test]
 fn locked_type_is_passed_over_and_counted() {
-    let mut s = fixtures::session_with(400.0, 300.0);
+    let mut s = session();
     let id = id_of(&exec(&mut s, "text.create", json!({"x": 20, "y": 100, "text": "مدرسه", "size": 20})));
     exec(&mut s, "select.all", json!({}));
     exec(&mut s, "object.lock", json!({}));
@@ -67,7 +85,7 @@ fn locked_type_is_passed_over_and_counted() {
 
 #[test]
 fn the_document_scope_reaches_every_frame() {
-    let mut s = fixtures::session_with(400.0, 300.0);
+    let mut s = session();
     let a = id_of(&exec(&mut s, "text.create", json!({"x": 20, "y": 100, "text": "مدرسه", "size": 20})));
     let b = id_of(&exec(&mut s, "text.create", json!({"x": 20, "y": 200, "text": "شركه", "size": 20})));
     exec(&mut s, "select.none", json!({}));
@@ -79,7 +97,7 @@ fn the_document_scope_reaches_every_frame() {
 
 #[test]
 fn a_text_with_nothing_to_fix_is_left_out_of_the_report() {
-    let mut s = fixtures::session_with(400.0, 300.0);
+    let mut s = session();
     let id = id_of(&exec(&mut s, "text.create", json!({"x": 20, "y": 100, "text": "نص سليم", "size": 20})));
     let report = exec(&mut s, "text.fixArabic", json!({"ids": [id.0], "apply": true}));
     assert_eq!(report["changed"], 0);
@@ -89,7 +107,7 @@ fn a_text_with_nothing_to_fix_is_left_out_of_the_report() {
 
 #[test]
 fn the_switches_are_read_one_by_one_and_a_bad_digit_mode_is_refused() {
-    let mut s = fixtures::session_with(400.0, 300.0);
+    let mut s = session();
     let id = id_of(&exec(&mut s, "text.create", json!({"x": 20, "y": 100, "text": "مدرسه 2026", "size": 20})));
     let report = exec(&mut s, "text.fixArabic", json!({"ids": [id.0], "tamarbuta": false, "digits": "arabic"}));
     assert_eq!(report["changed"], 1);
