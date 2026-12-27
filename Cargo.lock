@@ -1252,12 +1252,10 @@ dependencies = [
  "craft-platform",
  "craft-print",
  "craft-quit",
- "craft-review",
  "craft-settings",
  "craft-table",
  "craft-text",
  "craft-theme",
- "craft-theme-store",
  "craft-timeline",
  "craft-tracked",
  "craft-ui",
@@ -1925,24 +1923,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "craft-review"
-version = "0.1.0"
-dependencies = [
- "base64 0.23.1",
- "craft-behavior",
- "craft-host",
- "craft-i18n",
- "craft-keymap",
- "craft-pages",
- "craft-theme",
- "craft-ui",
- "egui",
- "image",
- "kurbo 0.13.1",
- "serde",
-]
-
-[[package]]
 name = "craft-settings"
 version = "0.1.0"
 dependencies = [
@@ -2035,20 +2015,6 @@ dependencies = [
  "serde",
  "serde_json",
  "smallvec",
-]
-
-[[package]]
-name = "craft-theme-store"
-version = "0.1.0"
-dependencies = [
- "craft-atomic",
- "craft-behavior",
- "craft-theme",
- "craft-ui",
- "dirs",
- "egui",
- "serde",
- "serde_json",
 ]
 
 [[package]]
@@ -8791,6 +8757,10 @@ dependencies = [
  "proptest",
  "unicode-properties",
 ]
+
+[[package]]
+name = "vectorcraft-logoshow"
+version = "0.1.3"
 
 [[package]]
 name = "vectorcraft-mcp"
