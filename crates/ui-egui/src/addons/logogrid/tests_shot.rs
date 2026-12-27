@@ -23,10 +23,10 @@ fn app_with_a_logo() -> VectorcraftApp {
     app
 }
 
-/// The grid layers in the document, top level.
+/// The grid layers in the document, top level: the name the engine's draw gives its layer.
 fn grid_layers(app: &VectorcraftApp) -> usize {
     let Ok(st) = app.session.doc() else { return 0 };
-    st.doc.layers.iter().filter(|l| l.name.as_deref() == Some(super::LAYER)).count()
+    st.doc.layers.iter().filter(|l| l.name.as_deref() == Some("شبكة الشعار")).count()
 }
 
 #[test]
