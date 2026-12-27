@@ -22,7 +22,9 @@ impl Scan {
         let mut scan = Self::default();
         for id in ids {
             // A grid an earlier draw left is not artwork: its lines are not anchors to align to.
-            if d.layer_containing(*id).and_then(|l| d.node(l)).is_some_and(|l| is_grid(l.name.as_deref())) {
+            // The lines sit on the grid layer's own sublayers, so the whole ancestry is read and
+            // not only the nearest layer.
+            if in_grid(d, *id) {
                 continue;
             }
             scan.walk(d, *id);
@@ -66,4 +68,10 @@ impl Scan {
 /// Whether `name` is one of the grid layers.
 fn is_grid(name: Option<&str>) -> bool {
     name == Some(LAYER) || name == Some(LEGACY_LAYER)
+}
+
+/// Whether `id` or any layer above it is a grid layer.
+fn in_grid(d: &Document, id: NodeId) -> bool {
+    d.ancestry(id)
+        .is_some_and(|a| a.iter().any(|i| d.node(*i).is_some_and(|n| is_grid(n.name.as_deref()))))
 }
