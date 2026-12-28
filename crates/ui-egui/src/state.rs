@@ -644,9 +644,12 @@ pub struct UiState {
     /// it: a card standing on the bar takes the clicks meant for the bar's actions. Not saved.
     #[serde(skip)]
     pub task_bar_rect: Option<[f32; 4]>,
-    /// Whether the Contextual Task Bar's Shape Properties popover is open. Not saved.
+    /// Whether the Contextual Task Bar's Shape Properties popover is open, and the shape it was
+    /// opened for: picking another shape closes it. Not saved.
     #[serde(skip)]
     pub shape_props_open: bool,
+    #[serde(skip)]
+    pub shape_props_for: Option<u64>,
     /// The Contextual Task Bar's actions (`canvas::TASK_BAR_ACTIONS`) that More Options › Bar
     /// Actions has off (`window.taskBar.actions`); none: the bar shows every action it offers.
     #[serde(deserialize_with = "crate::canvas::read_hidden_task_bar_actions")]
@@ -1580,6 +1583,7 @@ impl Default for UiState {
             task_bar_place: Default::default(),
             task_bar_rect: None,
             shape_props_open: false,
+            shape_props_for: None,
             task_bar_hidden_actions: Default::default(),
             quick_pen_bar: true,
             quick_pen_bar_place: Default::default(),

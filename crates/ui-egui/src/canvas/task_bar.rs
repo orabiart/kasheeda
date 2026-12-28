@@ -519,6 +519,11 @@ pub(super) fn task_bar(app: &mut VectorcraftApp, ui: &mut Ui, space: &CanvasSpac
                             let props = IconButton::new(IconSpec::svg(IconId::new("shapes"))).label(tl!("Shape Properties")).show(ui);
                             // The open state is the app's, written by the opener: a kept binding was never
                             // written, so the button answered a click and nothing showed.
+                            // Another shape closes it: the popover belongs to the one it was opened for.
+                            if app.ui.shape_props_for != Some(shape.id.0) {
+                                app.ui.shape_props_for = Some(shape.id.0);
+                                app.ui.shape_props_open = false;
+                            }
                             // The button's own click opens it: the overlay's opener fired nowhere in the
                             // bar, so the click is read here and the app holds the open state.
                             if props.clicks > 0 {
@@ -532,6 +537,7 @@ pub(super) fn task_bar(app: &mut VectorcraftApp, ui: &mut Ui, space: &CanvasSpac
                         } else {
                             // No live shape to show: the popover would have nothing to say.
                             app.ui.shape_props_open = false;
+                            app.ui.shape_props_for = None;
                             // The Lock button is off in isolation mode, as Object › Lock › Selection is.
                             let lock = IconButton::new(IconSpec::svg(IconId::new("lock")))
                                 .label(tl!("Lock (⌘2)"))
