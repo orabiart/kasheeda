@@ -519,6 +519,11 @@ pub(super) fn task_bar(app: &mut VectorcraftApp, ui: &mut Ui, space: &CanvasSpac
                             let props = IconButton::new(IconSpec::svg(IconId::new("shapes"))).label(tl!("Shape Properties")).show(ui);
                             // The open state is the app's, written by the opener: a kept binding was never
                             // written, so the button answered a click and nothing showed.
+                            // The button's own click opens it: the overlay's opener fired nowhere in the
+                            // bar, so the click is read here and the app holds the open state.
+                            if props.clicks > 0 {
+                                app.ui.shape_props_open = !app.ui.shape_props_open;
+                            }
                             let mut open = app.ui.shape_props_open;
                             Popover::new(tl!("Shape Properties"), Bind::bound(&mut open))
                                 .opened_by(&props.response)
