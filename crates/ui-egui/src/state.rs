@@ -640,6 +640,10 @@ pub struct UiState {
     /// saved: the bar starts under the selection at every launch.
     #[serde(skip)]
     pub task_bar_place: crate::canvas::bar_place::KeyedPlace,
+    /// Where the Contextual Task Bar was drawn in the last pass, for the floating cards to keep off
+    /// it: a card standing on the bar takes the clicks meant for the bar's actions. Not saved.
+    #[serde(skip)]
+    pub task_bar_rect: Option<[f32; 4]>,
     /// The Contextual Task Bar's actions (`canvas::TASK_BAR_ACTIONS`) that More Options › Bar
     /// Actions has off (`window.taskBar.actions`); none: the bar shows every action it offers.
     #[serde(deserialize_with = "crate::canvas::read_hidden_task_bar_actions")]
@@ -1571,6 +1575,7 @@ impl Default for UiState {
             toolbar_advanced: false,
             task_bar: true,
             task_bar_place: Default::default(),
+            task_bar_rect: None,
             task_bar_hidden_actions: Default::default(),
             quick_pen_bar: true,
             quick_pen_bar_place: Default::default(),

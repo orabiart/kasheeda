@@ -426,6 +426,9 @@ fn show_body(
             // The bars give way to a drag, not to a click.
             let dragging = in_gesture(app, ui.ctx()) && ui.input(|i| i.pointer.is_decidedly_dragging());
             let task_bar = (app.ui.task_bar && !revolve_editing(app) && !strip && !dragging).then(|| timed!("\u{ab}task bar\u{bb}", task_bar::task_bar(app, ui, space))).flatten();
+            // Where the bar is, for the floating cards: a card that stands on it takes the clicks
+            // of its actions, and the bar's own buttons stop answering.
+            app.ui.task_bar_rect = task_bar.map(|r| [r.min.x, r.min.y, r.max.x, r.max.y]);
             PaintSlot::reserve(ui.painter()).extend(ui.ctx(), bar_shapes);
             timed!("\u{ab}contour bar\u{bb}", contour_bar::contour_bar(app, ui, space));
             // After the task bar, which the row of character alternates keeps clear of.
