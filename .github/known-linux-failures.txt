@@ -1,3 +1,8 @@
+# Linux debt, 28 December 2026: 170 trials fail on the Linux runners and nowhere else.
+#   9 were on this list before, 161 were found when the gate started reading every step.
+#   Every run's summary says the total, how many did not fail, and how many are new;
+#   a new name fails the job.
+
 # The tests that fail on the Linux runners and nowhere else, with what each one says. The run
 # compares the two suites' failures against this list, so a run says "no new failures" instead of
 # "eight", and a real regression cannot hide among them. Take a line out when its test is fixed.
@@ -32,217 +37,374 @@ i18n::tests::menu_items_side_by_side_have_different_labels
 
 # ---------------------------------------------------------------------------
 # LINUX DEBT, registered 28 December 2026 from run 52198587551 on df1e764.
-# 161 names in this section, 114 of them from the library suite and 47 from the
+# 161 names in this section, 161 of them from the library suite and 0 from the
 # integration files. They failed on the Linux runner and were compared with nothing:
 # the gate before the long steps read only the panels and dialogs logs, and the steps
 # after it are continue-on-error, so their failures were counted by nobody. The gate
 # "Every failure, against the list" reads every log now, and every name here is a debt
 # this repository owes, not a verdict that the trial is right.
 #
-# A name goes in only with the module or file it belongs to written above it, and the
-# date it was registered. Fix a trial and take its line out: the run then reports it as
-# fixed rather than known.
-#
-# THE LIBRARY (114)
+# Each name has the message it failed with on the line above it, and the module or file
+# it belongs to as its heading. Fix a trial and take its line out: the next run reports
+# it as fixed rather than known.
+
+# THE LIBRARY (161)
 #   canvas::tests (17)
+# each frame of the drag renders FAILED
 canvas::tests::a_drag_on_the_canvas_draws_raster_effects_at_a_lower_resolution
+# left != right: None: the grabbed centre at 75 left: false right: true FAILED
 canvas::tests::a_move_stops_snapping_to_guides_hidden_during_it
+# left != right: the drag moves the rectangle left: [Rect { x0: 140.00000185517194, y0: 120.00000092758597, x1: 200.000...
 canvas::tests::a_selection_move_rebuilds_the_menus_for_its_press_and_release_only
+# the tool gives the cursor over a still view FAILED
 canvas::tests::a_wheel_pan_under_a_resting_pointer_keeps_the_tool_cursor
+# left != right: sent to the worker: true left: false right: true FAILED
 canvas::tests::an_interaction_stays_on_the_worker_that_drew_the_frame_shown
+# left == right, they should differ: ~ places the rings anew left: [Rect { x0: 120.60164882206863, y0: 94.2661203199785...
 canvas::tests::backtick_places_a_flares_rings_anew_with_the_pointer_held_still
+# left == right, they should differ: left: 2 right: 2 FAILED
 canvas::tests::retyping_all_of_a_copied_type_after_backspace_keeps_its_style
+# left == right, they should differ: left: 2 right: 2 FAILED
 canvas::tests::retyping_all_of_a_copied_type_through_an_ime_keeps_its_style
+# 1.8 → 1.8: zoomed to the moved marquee (10.285714530944825), not 8.000000381469727 FAILED
 canvas::tests::space_moves_a_text_edit_zoom_marquee_after_cmd_is_let_go
+# unwrap on Disabled("effect.refreshDeferred", "no plug-in effect is deferred") FAILED
 canvas::tests::the_first_view_reports_the_plug_in_effects_it_deferred
+# left != right: the last move sizes the rectangle left: Rect { x0: 99.9999953620702, y0: 100.0000046379298, x1: 159.99...
 canvas::tests::the_move_of_a_releasing_frame_counts_for_the_tool_drag
+# left != right: left: "Cut Path" right: "Join" FAILED
 canvas::tests::the_task_bar_connects_cuts_and_converts_direct_selected_anchors
+# the selected member is locked in isolation mode FAILED
 canvas::tests::the_task_bar_lock_button_locks_selected_art_in_isolation_mode
+# is_open::<crate::dialogs::recolor::RecolorDialog>(&app) FAILED
 canvas::tests::the_task_bar_recolors_coloured_art
+# left == right, they should differ: the trace was expanded left: Some("Image Trace") right: Some("Image Trace") FAILED
 canvas::tests::the_task_bar_traces_an_image_then_expands_the_trace
+# left != right: selection mode, nothing undone or drawn left: ("rectangle", 1) right: ("selection", 1) FAILED
 canvas::tests::two_finger_tap_in_touch_switches_selection_and_drawing_modes
+# Dropped TexturesDelta with 17 unapplied deltas. Deltas need to be handled. If you want to drop this intentionally cal...
 canvas::tests::web_partial_redraws_skip_unchanged_view_sensitive_art
 #   tests::recovery (12)
+# left != right: left: "Saved recovery data for Untitled-1" right: "Saving recovery data for Untitled-1 failed: the sto...
 tests::recovery::a_copy_that_fails_in_a_host_store_names_the_document
+# unwrap on Os { code: 2, kind: NotFound, message: "No such file or directory" } FAILED
 tests::recovery::a_copy_that_fails_in_the_background_names_the_folder_and_what_to_do
+# unwrap on Os { code: 2, kind: NotFound, message: "No such file or directory" } FAILED
 tests::recovery::a_copy_that_fails_later_keeps_a_newer_status
+# left != right: left: 0 right: 1 FAILED
 tests::recovery::a_copy_that_finishes_later_keeps_a_newer_status_and_its_notes
+# left != right: left: 0 right: 2 FAILED
 tests::recovery::a_copy_that_finishes_leaves_the_line_of_a_copy_started_after_it
+# left != right: left: 2 right: 1 FAILED
 tests::recovery::a_failed_restore_keeps_the_notes_of_the_documents_restored_before_it
+# left != right: left: 0 right: 1 FAILED
 tests::recovery::a_resumed_tab_writes_again_the_copies_another_tab_discarded
+# left != right: left: 0 right: 1 FAILED
 tests::recovery::a_second_app_never_asks_about_a_running_apps_copies
+# left != right: left: 0 right: 1 FAILED
 tests::recovery::copies_are_written_in_the_background_and_go_on_save
+# left != right: left: 0 right: 1 FAILED
 tests::recovery::discard_at_launch_deletes_the_copies_and_cancel_keeps_them
+# left != right: left: 0 right: 1 FAILED
 tests::recovery::quitting_with_nothing_unsaved_leaves_no_copies
+# left != right: left: 0 right: 1 FAILED
 tests::recovery::the_timer_writes_modified_documents_every_interval
 #   tests::taskbar (10)
+# Rectangle Properties: FAILED
 tests::taskbar::a_basic_shape_shows_its_properties_in_place_of_lock
+# More lists Bar Actions FAILED
 tests::taskbar::more_options_bar_actions_turns_an_action_off_and_on
+# rectangle: Rectangle Properties: FAILED
 tests::taskbar::shape_tools_show_edit_path_paint_and_properties_after_drawing
+# left != right: all four corners, radii kept left: ([Round, Round, Round, Round], [10.0, 10.0, 10.0, 10.0]) right: ([C...
 tests::taskbar::the_shape_properties_popup_changes_a_rectangle_corner_type
+# the popup and its dropdown FAILED
 tests::taskbar::the_shape_properties_popup_keeps_its_corner_dropdown
+# rig.has_text("Rectangle Properties:") FAILED
 tests::taskbar::the_task_bar_follows_the_active_document
+# left != right: the Stroke proxy is in front left: true right: false FAILED
 tests::taskbar::the_task_bar_shows_a_stroke_chip_beside_fill
+# left != right: left: [("!", 20.0)] right: [("Hello!", 30.0)] FAILED
 tests::taskbar::the_task_bars_font_size_at_a_caret_sets_what_is_typed_next
+# left != right: left: [("\nllo", 20.0)] right: [("He", 30.0), ("llo", 20.0)] FAILED
 tests::taskbar::the_task_bars_font_size_sets_what_the_character_panel_would
+# the Fill is active FAILED
 tests::taskbar::the_type_tools_fill_chip_activates_the_fill
 #   doc_windows::tests (7)
+# the Selection tool moves the art FAILED
 doc_windows::tests::a_drag_released_on_a_floating_windows_title_bar_or_after_escape_changes_nothing
+# the Selection tool moves the art FAILED
 doc_windows::tests::a_floating_window_drop_lands_where_the_button_went_up
+# the Selection tool moves the art FAILED
 doc_windows::tests::a_release_in_the_first_frame_over_a_floating_window_still_copies_the_art
+# the Selection tool moves the art FAILED
 doc_windows::tests::a_selection_drag_into_a_floating_view_of_its_document_moves_the_art
+# the Selection tool moves the art FAILED
 doc_windows::tests::a_selection_drag_released_in_another_documents_floating_window_copies_the_art_there
+# the Selection tool moves the art FAILED
 doc_windows::tests::a_tab_transfer_whose_source_changed_drops_nothing_in_a_floating_window
+# the Selection tool moves the art FAILED
 doc_windows::tests::a_tab_transfer_whose_target_is_no_longer_current_drops_nothing_in_a_floating_window
 #   chrome::tests (5)
+# StatusText { text: "Saving test.kashida… · 1 more file waiting", at: [662.9 12.0], bounds: [[662.9 12.0] - [914.9 28....
 chrome::tests::background_activity_keeps_the_status_message_origin
+# a wide bar shows every control: [false, true, true] FAILED
 chrome::tests::the_app_bar_gives_up_its_right_hand_controls_in_order
+# Discord shows FAILED
 chrome::tests::the_app_bar_keeps_its_right_hand_controls_an_item_gap_apart
+# no "-45°" in ["-30°", "45°", "Selection", "Last Artboard", "First Artboard", "Previous Artboard", "15°", "Next Artboa...
 chrome::tests::the_status_bar_rotation_box_shows_the_view_angle
+# no "-45°" in ["-30°", "45°", "Selection", "Last Artboard", "First Artboard", "Snap to Point", "Previous Artboard", "1...
 chrome::tests::the_status_bar_rotation_picker_requires_a_document_view
 #   tests::background (5)
+# left != right: left: "Can't save “f.kashida”." right: "Can't save “f.vectorcraft”." FAILED
 tests::background::a_background_save_keeps_a_newer_status_on_failure
+# left != right: left: "Saving n.kashida…" right: "Saving n.vectorcraft…" FAILED
 tests::background::a_background_save_keeps_a_newer_status_on_success
+# left != right: {"background":true,"format":"svg","path":"/out/b.kashida","status":"Saving b.kashida…","warnings":["SV...
 tests::background::a_background_save_names_its_format_and_unused_options_at_once
+# Saving f.kashida failed: disk full FAILED
 tests::background::a_background_save_reports_when_its_progress_line_is_current
+# ["—", "", "0°", "1 Artboard 1", "Selection", "Saving p.kashida… · 1 more file waiting", "render 0.0 ms", "ui 0.0 ms",...
 tests::background::the_status_bar_shows_progress
 #   tests::place (5)
+# left != right: a.kashida left: Place(DropAt { doc: 4309, reverts: 0, at: (200.0, 150.0), embed: false }) right: Open...
 tests::place::a_drop_without_a_position_opens_documents_and_places_pictures
+# index out of bounds: the len is 0 but the index is 0 FAILED
 tests::place::a_dropped_png_is_placed_where_it_was_dropped
+# index out of bounds: the len is 0 but the index is 0 FAILED
 tests::place::a_mixed_canvas_drop_places_the_artwork_and_opens_the_palette
+# left != right: an image is placed, not opened left: 3 right: 2 FAILED
 tests::place::an_svg_drop_without_a_path_is_detected_from_its_bytes
+# Couldn't open not-art.xyz: can't open `/tmp/vectorcraft-ui-place-unreadable-22566-66/not-art.xyz`: not a format Kashe...
 tests::place::unsupported_and_unreadable_drops_leave_the_document_open
 #   tests::document_drag (4)
+# left != right: Alt at the release copies the original left: 1 right: 2 FAILED
 tests::document_drag::a_drop_back_in_the_source_uses_the_release_position_and_alt
+# Rect { x0: 50.0, y0: 50.0, x1: 150.0, y1: 150.0 } FAILED
 tests::document_drag::dragging_artwork_over_another_views_tab_switches_to_that_view
+# left != right: left: 3 right: 4 FAILED
 tests::document_drag::hovering_back_to_a_source_whose_type_is_measured_again_resumes_move
+# left != right: left: 1 right: 2 FAILED
 tests::document_drag::hovering_back_to_source_resumes_move_instead_of_copying
 #   toolbar::tests (4)
+# one line: [[[16.0 1079.6] - [24.3 1087.9]], [[27.3 1079.6] - [35.7 1087.9]], [[16.0 1090.9] - [24.3 1099.3]]] FAILED
 toolbar::tests::the_color_chips_share_a_line_at_ui_scale_2
+# left != right: left: Bool(false) right: Bool(true) FAILED
 toolbar::tests::the_columns_command_toggles_or_sets_the_toolbar_columns
+# one line: [[[16.0 1079.6] - [24.3 1087.9]], [[27.3 1079.6] - [35.7 1087.9]], [[16.0 1090.9] - [24.3 1099.3]]] FAILED
 toolbar::tests::the_controls_under_the_tools_share_a_line_under_a_rule
+# double true: Draw Inside (Shift+D) [[70.0 546.0] - [94.0 570.0]] in [[8.0 74.0] - [85.0 734.3]] FAILED
 toolbar::tests::the_paint_and_drawing_mode_buttons_fit_the_toolbar_width
 #   canvas::tests_edge_scroll (3)
+# the pencil drew a new path FAILED
 canvas::tests_edge_scroll::a_freehand_stroke_at_the_edge_keeps_the_artwork_stationary
+# the view scrolls right: (100.0, 100.0) then (100.0, 100.0) FAILED
 canvas::tests_edge_scroll::a_move_held_near_the_right_edge_scrolls_the_view_and_carries_the_art
+# the preview follows the pointer: 150 vs 175.5 FAILED
 canvas::tests_edge_scroll::a_rectangle_drag_held_near_the_bottom_edge_keeps_growing
 #   tests::nativeoptions (3)
+# left != right: left: None right: Some(["/tmp/doc-B.kashida"]) FAILED
 tests::nativeoptions::save_as_asks_before_replacing_an_artboard_file_that_is_there
+# left != right: left: ["/tmp/doc.kashida.ka", "/tmp/doc.kashida-B.ka", "/tmp/doc.kashida-C.ka"] right: ["/tmp/doc.kash...
 tests::nativeoptions::save_as_native_asks_for_its_options_and_writes_every_artboard
+# left != right: left: ["Untitled-1.ka", "Untitled-1-Artboard-1.ka", "Untitled-1-B.ka", "Untitled-1-C.ka"] right: ["Unt...
 tests::nativeoptions::the_web_save_as_dialog_shows_the_native_options
 #   tests::quickpenbar (3)
+# the drag moved it by [30.0 40.0]: [295.7 301.7] to [295.7 301.7] FAILED
 tests::quickpenbar::the_toolbar_drags_pins_and_resets
+# flipped below the chord FAILED
 tests::quickpenbar::the_toolbar_follows_the_drawing_and_flips_the_last_arc
+# the press reached the tool FAILED
 tests::quickpenbar::the_toolbar_hides_while_a_press_drags_on_the_canvas
 #   canvas::drops (2)
+# no "Held" in ["قلم رقعة جاف", "Collapse Layer 1", "<Path>", "Target Layer 1", "<Path>", "3 pt. Round", "قلم ثلث جاف",...
 canvas::drops::tests::a_style_brush_or_symbol_held_across_file_revert_is_not_dropped_on_the_canvas
+# left != right: the fill remains linked to its swatch left: Solid { color: Rgb { r: 0.0, g: 1.0, b: 0.0 }, swatch: Non...
 canvas::drops::tests::linked_swatch_drops_stay_in_their_source_document
 #   edit_toolbar::tests (2)
+# no `Edit Toolbar` inside [[96.0 120.0] - [138.0 239.0]] FAILED
 edit_toolbar::tests::a_new_toolbar_fills_from_the_drawer_beside_it
+# no `Edit Toolbar` inside [[600.0 900.0] - [642.0 1019.0]] FAILED
 edit_toolbar::tests::the_drawer_moves_between_new_toolbars
 #   opening::tests (2)
+# left != right: left: "Opening Poster.kashida…" right: "Opening Poster.vectorcraft…" FAILED
 opening::tests::a_file_read_off_the_ui_thread_opens_as_one_read_at_once
+# Opening Big.vectorcraft… in Opening Big.kashida… Reading the file… Continue in Background Cancel FAILED
 opening::tests::a_file_that_takes_a_while_to_open_shows_a_progress_window
 #   shortcut_editor::tests (2)
+# [ "path.arabicPen.turn [Single]: invalid parameters for `path.arabicPen.turn`: give `angle` with `t`, or `angleStart`...
 shortcut_editor::tests::listed_commands_run_from_a_key_without_a_missing_param
+# 2 names: [ ( "ar", "أداة القياس", [ "tool:measure", "tool:dimension",
 shortcut_editor::tests::no_two_entries_have_the_same_name_in_any_language
 #   tests::automation (2)
+# No nodes found matching the query: By { label: "OK", } On node: Node {
 tests::automation::a_person_cannot_approve_an_install_question_automation_asked
+# No nodes found matching the query: By { label: "OK", } On node: Node {
 tests::automation::automation_cannot_approve_replacing_a_plugin
 #   tests::contextmenu (2)
+# left != right: left: [NodeId(2)] right: [NodeId(3)] FAILED
 tests::contextmenu::right_click_still_selects_the_object_under_the_pointer
+# the menu is open FAILED
 tests::contextmenu::shift_f10_with_nothing_selected_opens_the_menu_at_the_view_centre
 #   tests::picks (2)
+# left != right: Saved /art/b.kashida.ka left: ["/art/b.kashida.ka"] right: ["/art/b.kashida"] FAILED
 tests::picks::save_changes_answered_by_a_save_dialog_keeps_the_front_document
+# left != right: Saved /art/a.kashida.ka left: ["/art/a.kashida.ka"] right: ["/art/a.kashida"] FAILED
 tests::picks::save_changes_answers_for_its_own_document
 #   tests::saveext (2)
+# the panel offers the picked type FAILED
 tests::saveext::a_document_in_another_format_saves_as_the_type_picked
+# the panel offers the picked type FAILED
 tests::saveext::the_file_type_picked_in_the_save_dialog_decides_the_format
 #   tests::script_window (2)
+# no pear row FAILED
 tests::script_window::a_click_on_a_list_box_row_gives_the_list_the_keyboard_focus
+# no ListItem Some("apple") FAILED
 tests::script_window::an_arrow_key_and_a_click_in_a_list_box_give_the_script_the_change
 #   tests::scrub (2)
+# called `Option::unwrap()` on a `None` value FAILED
 tests::scrub::a_scrub_inside_an_open_undo_group_joins_its_step
+# the W label is shown FAILED
 tests::scrub::scrubbing_an_artboards_w_is_one_undo_step
 #   tests::selectall (2)
+# no field shows "37 pt" in [Some("FFFFFF"), Some("164.5%"), Some("0°"), Some("255"), Some("1 Artboard 1"), None, None,...
 tests::selectall::the_clipboard_keys_in_a_focused_field_edit_its_text
+# the field has the keyboard back FAILED
 tests::selectall::the_in_window_edit_menu_acts_on_the_field_it_was_opened_from
 #   brand::tests (1)
+# the two tiles differ at their centre note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace FA...
 brand::tests::the_dark_tile_is_the_marks_dark_variant
 #   canvas::panes (1)
+# the Selection tool moves the art FAILED
 canvas::panes::tests::art_held_over_another_pane_shows_a_copy_and_drags_back_the_other_way
 #   graphics::tests (1)
+# left != right: left: 0 right: 1 FAILED
 graphics::tests::losing_the_graphics_keeps_recovery_copies_at_once
 #   icons::tests (1)
+# tools that share an icon: [("dc-k-brush", ["paintbrush", "arabicPen"])] FAILED
 icons::tests::every_tool_has_an_icon_no_other_tool_uses
 #   io::tests_read_only_save (1)
+# left != right: left: Some("Poster.ka") right: Some("Poster.vectorcraft") FAILED
 io::tests_read_only_save::readonly_typed_save_checks_sidecars_before_writing_and_after_retry
 #   menus::tests (1)
+# left != right: help.copyTroubleshootingInfo in Arabic left: Some("انسخ معلومات استكشاف الأخطاء") right: Some("نسخ معل...
 menus::tests::the_help_menu_reads_in_arabic_and_lists_this_app_only
 #   panel_docking::native_tests (1)
+# left != right: learn: the move is one undo step left: 1 right: 2 FAILED
 panel_docking::native_tests::a_window_menu_panel_stays_shown_while_art_is_selected_and_moved
 #   shortcuts::held_tool (1)
+# the Hand pans FAILED
 shortcuts::held_tool::tests::a_view_tool_drag_counts_as_using_the_held_tool
 #   shortcuts::tests (1)
+# Cmd+Shift+B is bold, not the bounding box: FAILED
 shortcuts::tests::typing_chords_run_type_commands_not_object_commands
 #   tests::home (1)
+# no "Open" in [] FAILED
 tests::home::home_open_while_a_file_dialog_is_open_says_so
 #   tests::panel_scroll (1)
+# panels whose last control the wheel cannot reach: ["arabicFixer: \"Preview first. Apply is one undo step.\"", "arabic...
 tests::panel_scroll::every_panel_in_a_short_dock_group_scrolls_to_its_last_control
 #   theme::tests (1)
+# the theme resolves with no failed pair: [ContrastCheck { fg: AccentSolid, bg: SurfacePanel, ratio: 2.945463822898904,...
 theme::tests::the_kasheeda_light_theme_eases_the_eye_and_keeps_its_contrast
 #   theme::user_theme_tests (1)
+# Modern FAILED
 theme::user_theme_tests::the_users_theme_loads_from_the_themes_folder
-#   workspaces::tests (1)
+#   workspaces::tests (48)
+# left != right: Essentials starts with one column left: (Some(2), Some(true)) right: (Some(1), Some(false)) FAILED
 workspaces::tests::painting_shows_tools_in_two_columns_and_essentials_keeps_its_own
-#
-# THE INTEGRATION FILES (47), named by their trial and the file they run in
-#   (bare name) (47)
+# missing accessible Image Trace control: Ignore Color
 a_consumed_stale_sampler_press_does_not_complete_a_double_click
+# missing accessible Image Trace control: Ignore Color note: run with `RUST_BACKTRACE=1` environment variable to displa...
 a_stale_sampler_and_canvas_press_in_one_frame_do_not_reselect_the_source
+# missing accessible Image Trace control: Eyedropper: click the source image to sample the ignored color
 actual_canvas_keeps_its_displayed_view_while_the_original_pixels_are_sampled
+# missing accessible Image Trace control: Ignore Color
 cancelling_a_borrowed_sampler_clears_the_restored_eyedropper
+# No glyph for "ا" (U+0627) in Proportional. Installed fonts: ["Inter-Regular", "Ubuntu-Light", "egui-icons"]. Install...
 color_panel_slider_preserves_native_channels_and_undo
+# missing accessible Image Trace control: Ignore Color
 colored_placed_image_and_live_trace_keep_preview_off_drafts_until_trace
+# actual Tools widgets were measured: ToolbarGeometry { tools: [], cells: [], row_pitch: None, column_pitch: None, pane...
 compact_tools_advanced_and_edited_layouts_keep_their_tool_sets
+# actual Tools widgets were measured: ToolbarGeometry { tools: [], cells: [], row_pitch: None, column_pitch: None, pane...
 compact_tools_do_not_resize_named_toolbars_or_torn_off_strips
+# actual Tools widgets were measured: ToolbarGeometry { tools: [], cells: [], row_pitch: None, column_pitch: None, pane...
 compact_tools_toggle_roundtrip_and_columns_keep_the_selected_tool
+# actual Tools widgets were measured: ToolbarGeometry { tools: [], cells: [], row_pitch: None, column_pitch: None, pane...
 compact_tools_workspace_roundtrip_restores_density_and_legacy_defaults
+# chrome::window_title(&app).ends_with("(Safe Mode)") note: run with `RUST_BACKTRACE=1` environment variable to display...
 disable_and_continue_loads_every_plug_in_but_the_one_that_was_loading
+# the actual Color Space row is present note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 empty_link_info_values_do_not_offer_copy
+# missing accessible Image Trace control: Ignore Color
 escape_and_explicit_tool_choice_do_not_sample_or_paint
+# left != right: the actual readout advertises its copy action left: Some("نسخ") right: Some("Copy")
 info_readout_copy_requires_the_press_and_release_inside_its_bounds
+# missing Brush Options control: OK note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 key_color_ok_saves_the_sampled_brush_key_and_reopened_cancel_preserves_it
+# left != right: none: the selected image has one visible Name copy target left: 0 right: 1
 link_info_stays_visible_while_a_long_image_list_scrolls
+# missing accessible Image Trace control: Ignore Color
 outside_and_transparent_misses_stay_armed_until_an_opaque_source_pixel_is_picked
+# left != right: one actual nonmodal confirmation is painted left: 0 right: 1
 panel_readout_document_value_copies_once_with_feedback_and_cancels_pending_art
+# left != right: the existing label selection owns Copy and Cut left: [" "] right: ["234 pt"]
 panel_readout_existing_label_keyboard_and_art_copy_remain_independent
+# left != right: one actual nonmodal confirmation is painted left: 0 right: 1
 panel_readout_info_names_and_truncated_link_metadata_copy_full_displayed_text
+# left != right: left: 0 right: 1
 panel_readout_primary_gestures_and_accessible_copy_follow_framework_policy
+# sRGB IEC61966-2.1: Red shows []
 picker_rgb_fields_show_working_values
+# missing accessible Image Trace control: Ignore Color
 preview_traces_once_and_undo_redo_restore_the_results
+# the Dimension section is in Properties note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 properties_apply_all_copies_full_style_to_editable_dimensions_and_undoes_as_one_edit
+# the Dimension section is in Properties
 properties_edits_both_extensions_preserves_main_text_and_roundtrips_editable_recipe
+# the Dimension section is in Properties
 properties_set_default_is_inherited_by_an_options_free_new_dimension
+# missing accessible Image Trace control: Ignore Color
 review_4629359086_owned_sampler_up_preserves_trackpad_zoom
+# left != right: the actual readout advertises its copy action left: Some("نسخ") right: Some("Copy")
 review_4714788866_readout_copy_requires_an_inside_primary_press
+# missing accessible Image Trace control: Ignore Color
 review_596866_coalesced_fresh_release_qualifies_its_own_click
+# missing accessible Image Trace control: Ignore Color
 review_596866_owned_up_then_new_down_in_one_frame_keeps_the_next_click_single
+# missing accessible Image Trace control: Ignore Color
 review_596866_preview_retraces_the_retained_sampler_binding
+# missing accessible Image Trace control: Ignore Color
 review_596866_second_corrected_release_uses_its_release_position
+# missing accessible Image Trace control: Ignore Color
 review_596866_successful_pick_preserves_a_hidden_perspective_grid
+# missing accessible Image Trace control: Ignore Color
 review_597048_a_later_drag_release_does_not_replace_a_qualified_double_click
+# missing accessible Image Trace control: Ignore Color
 review_597048_escape_returns_to_a_hidden_grid_without_fresh_activation
+# missing accessible Image Trace control: Ignore Color
 review_597048_sampler_uses_down_pixel_before_a_later_move
+# missing accessible Image Trace control: Ignore Color
 review_597048_two_ordinary_clicks_in_one_frame_survive_sampler_correction
+# missing accessible Image Trace control: Ignore Color
 review_followup_consumed_prefix_keeps_two_fresh_clicks_single_then_double
+# missing accessible Image Trace control: Ignore Color
 review_followup_preset_off_cancels_sampler_but_enhanced_on_keeps_it
+# missing accessible Image Trace control: Ignore Color
 review_followup_release_position_survives_a_later_hover_move
+# missing accessible Image Trace control: Ignore Color
 review_followup_sampler_cancelled_mid_hold_keeps_release_owned
+# missing accessible Image Trace control: Ignore Color
 review_followup_valid_sampler_down_completes_without_lending_its_release
+# missing accessible Image Trace control: Ignore Color
 samples_original_trace_pixels_without_painting
+# the Dimension section is in Properties
 selected_dimension_properties_exposes_extension_weight_and_color
+# missing accessible Image Trace control: Ignore Color
 stale_target_click_is_consumed_before_the_restored_tool_can_select_or_paint
+# at 1x the File menu opens at [[1623.0 42.0] - [1863.0 933.0]], not under its title at [[1834.3 4.0] - [1871.0 34.0]]...
 the_file_menu_opens_under_its_title_on_a_monitor_beside_a_portrait_one
+# chrome::window_title(&app).ends_with("(Safe Mode)")
 the_safe_mode_flag_asks_nothing_and_loads_nothing
-
