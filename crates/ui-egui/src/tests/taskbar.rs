@@ -1289,9 +1289,11 @@ fn a_basic_shape_shows_its_properties_in_place_of_lock() {
     for (shape, heading) in shapes {
         select(&mut app, &[shape]);
         on_canvas(&mut app, |rig| {
-            assert!(!rig.has_text(heading), "{heading}: the popup starts closed");
+            // An ellipse's heading is always drawn (its rows would be ambiguous without one), so the
+            // Properties card already paints it: the popup is the second one, not the first.
+            let card = rig.count_text(heading);
             rig.click("Shape Properties");
-            assert!(rig.has_text(heading), "{heading}");
+            assert_eq!(rig.count_text(heading), card + 1, "{heading}: the popup adds its own heading");
         });
         assert!(!locked(&app, shape), "the button doesn't lock the shape");
     }
