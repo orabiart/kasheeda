@@ -54,12 +54,52 @@ use crate::DocState;
 /// for complex documents, they get no recovery copy.
 pub const COMPLEX_OBJECTS: usize = 20_000;
 
-/// The extension of a copy's document entry.
-const DOC_EXT: &str = ".ka";
+/// The extension of a copy's document entry: the document's own extension.
+const DOC_EXT: &str = ".kashida";
+/// The extension copies were written with while documents were `.ka`. A copy that old is still
+/// offered, read and removed; none is written with it.
+const FORMER_DOC_EXT: &str = ".ka";
 /// The extension of a copy's details entry.
 const META_EXT: &str = ".json";
 /// The extension of an image entry (see [`blob_name`]).
 const BLOB_EXT: &str = ".blob";
+/// A copy's `file` from a store entry's name: `None` for its details, its images and the rest.
+fn copy_file(name: &str) -> Option<&str> {
+    name.strip_suffix(DOC_EXT).or_else(|| name.strip_suffix(FORMER_DOC_EXT))
+}
+
+/// The entry a copy's document is written to now, and the one it was written to before.
+fn copy_names(file: &str) -> [String; 2] {
+    [format!("{file}{DOC_EXT}"), format!("{file}{FORMER_DOC_EXT}")]
+}
+
+/// A copy's document bytes, from the entry it is written to or the one it was written to before.
+fn read_document(store: &dyn RecoveryStore, file: &str) -> std::result::Result<Vec<u8>, String> {
+    match store.read(&format!("{file}{DOC_EXT}")) {
+        Ok(bytes) => Ok(bytes),
+        Err(e) => store.read(&format!("{file}{FORMER_DOC_EXT}")).map_err(|_| e),
+    }
+}
+
+/// Remove a copy's document entry, whichever of its two names it has. Best effort: a copy that
+/// can't be removed is offered again after the next launch, which loses nothing.
+fn remove_document(store: &dyn RecoveryStore, file: &str) {
+    for name in copy_names(file) {
+        let _ = store.remove(&name);
+    }
+}
+
+/// Remove a copy's document entry, whichever name it has, and say whether one was removed.
+fn remove_document_checked(store: &dyn RecoveryStore, file: &str) -> std::result::Result<(), String> {
+    match store.remove(&format!("{file}{DOC_EXT}")) {
+        Ok(()) => {
+            let _ = store.remove(&format!("{file}{FORMER_DOC_EXT}"));
+            Ok(())
+        }
+        Err(e) => store.remove(&format!("{file}{FORMER_DOC_EXT}")).map_err(|_| e),
+    }
+}
+
 /// The heartbeat entry of an area in a store without locks: when its app last said it runs (Unix
 /// seconds, as text).
 const BEAT: &str = "heartbeat";
@@ -728,7 +768,7 @@ fn drop_left_done(s: &mut Session) {
 /// this session's, and a later heartbeat removes it.
 fn drop_left(s: &mut Session, uid: u64) {
     let Some((store, file)) = s.recovery.left.get(&uid) else { return };
-    let doc = store.remove(&format!("{file}{DOC_EXT}"));
+    let doc = remove_document_checked(store, file);
     let meta = store.remove(&format!("{file}{META_EXT}"));
     if doc.is_ok() && meta.is_ok() {
         s.recovery.left.remove(&uid);
@@ -773,7 +813,7 @@ pub fn repair(s: &mut Session) -> Vec<u64> {
     let Some(names) = s.recovery.own.as_ref().and_then(|o| o.store.list().ok()) else { return vec![] };
     let mut lost = vec![];
     for st in &mut s.docs {
-        if st.recovery.as_ref().is_some_and(|c| !names.iter().any(|n| n.strip_suffix(DOC_EXT) == Some(c.file.as_str()))) {
+        if st.recovery.as_ref().is_some_and(|c| !names.iter().any(|n| copy_file(n) == Some(c.file.as_str()))) {
             st.recovery = None;
             lost.push(st.uid);
         }
@@ -1097,14 +1137,14 @@ impl RecoveryJob {
                 // The copy left there before, unless this one was written over it. Best effort,
                 // as in `remove_copy`.
                 if let Some((store, file)) = before.filter(|(old, f)| old.location() != self.store.location() || *f != self.file) {
-                    let _ = store.remove(&format!("{file}{DOC_EXT}"));
+                    remove_document(store.as_ref(), &file);
                     let _ = store.remove(&format!("{file}{META_EXT}"));
                 }
                 mark_left(s);
             }
             // Best effort, as in `remove_copy`.
             _ => {
-                let _ = self.store.remove(&format!("{}{DOC_EXT}", self.file));
+                remove_document(self.store.as_ref(), &self.file);
                 let _ = self.store.remove(&format!("{}{META_EXT}", self.file));
                 drop_left(s, self.uid);
             }
@@ -1145,7 +1185,7 @@ fn safe_stem(title: &str) -> String {
 /// The copies among store entries `names`, each once, as `(area, "<area>/<name>")`.
 fn copies_in(names: &[String]) -> Vec<(String, String)> {
     let mut v: Vec<(String, String)> =
-        names.iter().filter_map(|n| n.strip_suffix(DOC_EXT)).filter_map(|f| f.split_once('/').map(|(a, _)| (a.to_string(), f.to_string()))).collect();
+        names.iter().filter_map(|n| copy_file(n)).filter_map(|f| f.split_once('/').map(|(a, _)| (a.to_string(), f.to_string()))).collect();
     v.sort();
     v.dedup();
     v
@@ -1233,7 +1273,7 @@ pub fn jobs(s: &mut Session, store: &Arc<dyn RecoveryStore>) -> Result<(Vec<Reco
 /// offered again after the next launch, which loses nothing.
 fn remove_copy(s: &Session, file: &str) {
     if let Some(own) = &s.recovery.own {
-        let _ = own.store.remove(&format!("{file}{DOC_EXT}"));
+        remove_document(own.store.as_ref(), file);
         let _ = own.store.remove(&format!("{file}{META_EXT}"));
     }
 }
@@ -1394,7 +1434,7 @@ fn holder(s: &Session, store: &dyn RecoveryStore, area: &str) -> Owner {
 fn tidy(store: &dyn RecoveryStore, area: &str, hold: Vec<Hold>) {
     let names = store.list().unwrap_or_default();
     let mine: Vec<&String> = names.iter().filter(|n| n.split_once('/').is_some_and(|(a, _)| a == area)).collect();
-    if mine.iter().any(|n| n.ends_with(DOC_EXT)) {
+    if mine.iter().any(|n| copy_file(n).is_some()) {
         return;
     }
     for n in mine {
@@ -1483,7 +1523,7 @@ fn targets(s: &mut Session, store: &dyn RecoveryStore, cmd: &str, p: &Value) -> 
 /// Open copy `file` as a new document: "<name> [Recovered]", modified, with its original path
 /// (for Save As) and format. The copy moves into this session's area (another crash keeps it).
 fn restore_one(s: &mut Session, store: &Arc<dyn RecoveryStore>, file: &str) -> Result<Value> {
-    let bytes = store.read(&format!("{file}{DOC_EXT}")).map_err(EngineError::Other)?;
+    let bytes = read_document(store.as_ref(), file).map_err(EngineError::Other)?;
     // A details entry that is missing or can't be parsed does not say whether a script's command
     // changed the document: the copy restores as one a script opened, and the details written for
     // it say so.
@@ -1541,7 +1581,7 @@ fn restore_one(s: &mut Session, store: &Arc<dyn RecoveryStore>, file: &str) -> R
         store.write(&format!("{mine}{DOC_EXT}"), &bytes).map_err(EngineError::Other)?;
     }
     // The copy's images in its old area go with the area, once no copy is left there.
-    store.remove(&format!("{file}{DOC_EXT}")).map_err(EngineError::Other)?;
+    remove_document_checked(store.as_ref(), file).map_err(EngineError::Other)?;
     store.remove(&format!("{file}{META_EXT}")).map_err(EngineError::Other)?;
     if doc.title.is_empty() {
         doc.title = if meta.title.is_empty() { stem.to_string() } else { meta.title.clone() };
@@ -1600,7 +1640,7 @@ fn discard(s: &mut Session, p: &Value) -> Result<Value> {
     let mut discarded = vec![];
     for (area, files, hold) in targets(s, store.as_ref(), C, p)? {
         for f in files {
-            store.remove(&format!("{f}{DOC_EXT}")).map_err(EngineError::Other)?;
+            remove_document_checked(store.as_ref(), f).map_err(EngineError::Other)?;
             store.remove(&format!("{f}{META_EXT}")).map_err(EngineError::Other)?;
             discarded.push(f);
         }
