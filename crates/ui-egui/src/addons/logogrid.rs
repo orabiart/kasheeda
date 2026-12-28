@@ -268,7 +268,6 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
         app.status(e);
     }
 }
-}
 
 #[cfg(test)]
 mod tests;
