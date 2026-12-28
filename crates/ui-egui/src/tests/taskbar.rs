@@ -66,6 +66,31 @@ impl Rig {
         self.settle();
     }
 
+    /// Clicks the control named `name` that stands inside the Contextual Task Bar's own rect. The
+    /// floating cards name the same rows ("Stroke", "Fill"), and a trial of the bar's chip must press
+    /// the bar's.
+    fn click_in_bar(&mut self, name: &str) {
+        let bar = {
+            let app = self.app();
+            app.ui.task_bar_rect.map(|b| Rect::from_min_max(egui::pos2(b[0], b[1]), egui::pos2(b[2], b[3])))
+        };
+        let bar = bar.unwrap_or_else(|| panic!("no bar rect to press {name:?} in"));
+        self.settle();
+        let tree = self.fx.tree();
+        let found = self
+            .fx
+            .by_role(craft::ui::contract::Role::BUTTON)
+            .into_iter()
+            .find(|t| tree.name_of(t.node) == Some(name) && bar.contains(t.rect.center()));
+        match found {
+            Some(target) => {
+                self.fx.click(&target);
+                self.settle();
+            }
+            None => self.click(name),
+        }
+    }
+
     /// The runs of text the latest frame painted, with their rects.
     fn texts(&mut self) -> Vec<(String, Rect)> {
         self.settle().texts().iter().map(|t| (t.text.clone(), t.rect)).collect()
@@ -1743,7 +1768,7 @@ fn the_task_bar_shows_a_stroke_chip_beside_fill() {
         app.run("window.panel.close", json!({"panel": "swatches"})).unwrap();
         assert!(!crate::panel_docking::showing(&app.ui, "swatches"));
         app.session.fill_active = !fill_active;
-        click(&mut app, chip);
+        on_canvas(&mut app, |rig| rig.click_in_bar(chip));
         assert_eq!(app.session.fill_active, fill_active, "the {chip} proxy is in front");
         assert!(crate::panel_docking::showing(&app.ui, "swatches"), "{chip} shows Swatches");
     }
