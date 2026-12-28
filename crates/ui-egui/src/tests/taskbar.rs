@@ -66,6 +66,32 @@ impl Rig {
         self.settle();
     }
 
+    /// Clicks the control named `name` that stands inside the Contextual Task Bar's own rect. The
+    /// floating cards name the same rows ("Stroke", "Fill"), and a trial of the bar's chip must press
+    /// the bar's.
+    fn click_in_bar(&mut self, name: &str) {
+        self.settle();
+        let bar = {
+            let app = self.app();
+            app.ui.task_bar_rect.map(|b| Rect::from_min_max(egui::pos2(b[0], b[1]), egui::pos2(b[2], b[3])))
+        };
+        let bar = bar.unwrap_or_else(|| panic!("no bar rect to press {name:?} in"));
+        self.settle();
+        let tree = self.fx.tree();
+        let found = self
+            .fx
+            .by_role(craft::ui::contract::Role::BUTTON)
+            .into_iter()
+            .find(|t| tree.name_of(t.node) == Some(name) && bar.contains(t.rect.center()));
+        match found {
+            Some(target) => {
+                self.fx.click(&target);
+                self.settle();
+            }
+            None => self.click(name),
+        }
+    }
+
     /// The runs of text the latest frame painted, with their rects.
     fn texts(&mut self) -> Vec<(String, Rect)> {
         self.settle().texts().iter().map(|t| (t.text.clone(), t.rect)).collect()
@@ -120,10 +146,21 @@ impl Rig {
             .center()
     }
 
-    /// Types `value` into the field painting `field` and presses Enter.
+    /// Types `value` into the field painting `field` and presses Enter. A run of the same text inside the
+    /// Contextual Task Bar's own rect wins: the floating cards paint their fields' values too, and a test of
+    /// the bar's field must press the bar's, wherever the cards stand.
     fn type_into(&mut self, field: &str, value: &str) {
+        let bar = {
+            let app = self.app();
+            app.ui.task_bar_rect.map(|b| Rect::from_min_max(egui::pos2(b[0], b[1]), egui::pos2(b[2], b[3])))
+        };
+        let mut runs = self.painted(field);
+        let in_bar: Vec<Rect> = runs.iter().copied().filter(|r| bar.is_some_and(|b| b.contains(r.center()))).collect();
+        if !in_bar.is_empty() {
+            runs = in_bar;
+        }
         // The first in reading order: the frame paints the fields in an order of its own.
-        let first = self.painted(field).into_iter().min_by(|a, b| a.top().total_cmp(&b.top()).then(a.left().total_cmp(&b.left())));
+        let first = runs.into_iter().min_by(|a, b| a.top().total_cmp(&b.top()).then(a.left().total_cmp(&b.left())));
         let at = first.unwrap_or_else(|| panic!("no `{field}` painted")).center();
         self.enter_value(at, value);
     }
@@ -1289,9 +1326,18 @@ fn a_basic_shape_shows_its_properties_in_place_of_lock() {
     for (shape, heading) in shapes {
         select(&mut app, &[shape]);
         on_canvas(&mut app, |rig| {
-            assert!(!rig.has_text(heading), "{heading}: the popup starts closed");
+            // An ellipse's heading is always drawn (its rows would be ambiguous without one), so the
+            // Properties card already paints it: the popup is the second one, not the first.
+            let card = rig.count_text(heading);
+            let button = rig.target("Shape Properties").map(|t| t.rect);
             rig.click("Shape Properties");
-            assert!(rig.has_text(heading), "{heading}");
+            let (open, bar) = {
+                let app = rig.app();
+                (app.ui.shape_props_open, app.ui.task_bar_rect)
+            };
+            let heads = rig.count_text(heading);
+            println!("{heading} card={card} button={button:?} bar={bar:?} open={open} headings={heads}");
+            assert_eq!(heads, card + 1, "{heading}: the popup adds its own heading");
         });
         assert!(!locked(&app, shape), "the button doesn't lock the shape");
     }
@@ -1730,7 +1776,7 @@ fn the_task_bar_shows_a_stroke_chip_beside_fill() {
         app.run("window.panel.close", json!({"panel": "swatches"})).unwrap();
         assert!(!crate::panel_docking::showing(&app.ui, "swatches"));
         app.session.fill_active = !fill_active;
-        click(&mut app, chip);
+        on_canvas(&mut app, |rig| rig.click_in_bar(chip));
         assert_eq!(app.session.fill_active, fill_active, "the {chip} proxy is in front");
         assert!(crate::panel_docking::showing(&app.ui, "swatches"), "{chip} shows Swatches");
     }

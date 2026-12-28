@@ -534,6 +534,12 @@ pub(super) fn task_bar(app: &mut VectorcraftApp, ui: &mut Ui, space: &CanvasSpac
                             Popover::new(tl!("Shape Properties"), Bind::bound(&mut open))
                                 .opened_by(&props.response)
                                 .show(ui, |ui, _| crate::panels::transform::live_shape_rows(app, ui, shape, live, true));
+                            // The button opens it, whatever the popover's own memory of the last
+                            // shape says: another shape's open state would otherwise turn the first
+                            // press on this one into a close.
+                            if props.clicks > 0 {
+                                open = true;
+                            }
                             app.ui.shape_props_open = open;
                         } else {
                             // No live shape to show: the popover would have nothing to say.
