@@ -168,4 +168,10 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          cargo test -p vectorcraft-ui-egui --lib ${{ inputs.filter }} --no-fail-fast -- --nocapture 2>&1 | tail -400
+          cargo test -p vectorcraft-ui-egui --lib ${{ inputs.filter }} --no-fail-fast -- --nocapture > ui-tests.log 2>&1 || true
+          # The failure's message comes first and the tree dump after it: keep the head as well as the tail.
+          head -c 60000 ui-tests.log
+          echo "----- last 400 lines -----"
+          tail -400 ui-tests.log
+          grep -E "^test result:" ui-tests.log || true
+          ! grep -q "^test result: FAILED" ui-tests.log
