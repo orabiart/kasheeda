@@ -2176,3 +2176,34 @@ fn probe_shape_properties_popover() {
         println!("PROBE TARGET AFTER: {:?}", rig.target("Shape Properties").map(|t| (t.rect.min.x, t.rect.min.y, t.rect.max.x, t.rect.max.y)));
     });
 }
+
+#[test]
+fn probe_shape_properties_popover_2() {
+    let mut app = app();
+    app.run("tool.select", json!({"tool": "selection"})).unwrap();
+    let rect = id(app.run("shape.rectangle", json!({"x": 40, "y": 40, "width": 80, "height": 60})).unwrap());
+    select(&mut app, &[rect]);
+    on_canvas(&mut app, |rig| {
+        let count = |rig: &mut Rig, t: &str| rig.settle().texts().iter().filter(|x| x.text == t).count();
+        let line = |rig: &mut Rig, when: &str| {
+            println!(
+                "PROBE2 {when}: Corner Radius={} Corner={} Rectangle={} Properties={} Angle={}",
+                count(rig, "Corner Radius"),
+                count(rig, "Corner"),
+                count(rig, "Rectangle"),
+                count(rig, "Properties"),
+                count(rig, "Angle")
+            );
+        };
+        line(rig, "before");
+        rig.click("Shape Properties");
+        line(rig, "after one click");
+        rig.click("Shape Properties");
+        line(rig, "after two clicks");
+        // The button's own rect, clicked straight: the label lookup's rect may be the wrong one.
+        let target = rig.target("Shape Properties").unwrap();
+        rig.fx.click_at(target.center());
+        rig.settle();
+        line(rig, "after a direct click");
+    });
+}
