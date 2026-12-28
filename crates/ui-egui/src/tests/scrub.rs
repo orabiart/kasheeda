@@ -46,9 +46,14 @@ fn objects(doc: &DocState) -> usize {
 /// Drag the W label by `dx` in four moves (`escape`: Escape before the release).
 // The Transform panel's W field scrubs by its label, "W".
 fn drag_w(app: &mut VectorcraftApp, ctx: &egui::Context, dx: f32, escape: bool) {
+    // The window paints its panels over a pass or two, and a frame the host paces can leave the
+    // panel for the next one: wait for the label rather than count a fixed four frames.
     let mut w = None;
-    for _ in 0..4 {
+    for _ in 0..16 {
         w = app_frame(app, ctx, vec![], "W");
+        if w.is_some() {
+            break;
+        }
     }
     let at = w.expect("the W label is shown").center();
     let button = |pos, pressed| Event::PointerButton { pos, button: PointerButton::Primary, pressed, modifiers: Modifiers::NONE };
