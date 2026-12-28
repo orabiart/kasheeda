@@ -802,6 +802,33 @@ fn save_changes_answers_for_its_own_document() {
     assert!(!open_dialogs(&app).is_empty(), "Save Changes asks about C next");
 }
 
+/// A name typed in a Save panel carries one document extension: `.kashida` and the other names a
+/// document has had are its own, so `.ka` is not added to them, while a name that ends in anything
+/// else, or in nothing, gets `.ka`.
+#[test]
+fn a_saved_name_carries_one_document_extension() {
+    for (typed, written) in [
+        ("/art/logo.kashida", "/art/logo.kashida"),
+        ("/art/logo.vectorcraft", "/art/logo.vectorcraft"),
+        ("/art/logo.drawcraft", "/art/logo.drawcraft"),
+        ("/art/logo.ka", "/art/logo.ka"),
+        ("/art/v1.2", "/art/v1.2.ka"),
+        ("/art/logo", "/art/logo.ka"),
+    ] {
+        let mut app = app();
+        let picker = scripted_sheets(&mut app, false);
+        app.run("file.new", json!({"width": 100, "height": 80})).unwrap();
+        app.run("shape.rectangle", json!({"x": 0, "y": 0, "width": 10, "height": 10})).unwrap();
+        // A modified document closed: Save Changes asks, and the Save panel answers with the name.
+        app.run("file.closeAll", json!({})).unwrap();
+        let id = top(&app);
+        answer_dialog(&mut app, id, &[], true);
+        picker.answer_saved(typed, None);
+        settle(&mut app);
+        assert_eq!(picker.written(), [written], "typed {typed}: {}", app.ui.status);
+    }
+}
+
 /// Closing a modified background tab whose Save opens a Save panel: once the panel answers, the
 /// document closes and the document that was in front before the question is in front again.
 #[test]

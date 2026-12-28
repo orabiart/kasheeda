@@ -503,11 +503,19 @@ fn replaces_unasked(
 /// `keeps` takes, else with `.ext` added.
 fn with_extension(path: &str, ext: &str, keeps: impl Fn(&Format) -> bool) -> String {
     let has = fileio::extension(path);
-    if ext.is_empty() || has.eq_ignore_ascii_case(ext) || fileio::format_for_name(path).is_some_and(keeps) {
+    let native = ext.eq_ignore_ascii_case(vectorcraft_format::EXTENSION) && vectorcraft_format::is_native_ext(&has);
+    if ext.is_empty() || has.eq_ignore_ascii_case(ext) || native || fileio::format_for_name(path).is_some_and(keeps) {
         path.to_string()
     } else {
         format!("{path}.{ext}")
     }
+}
+
+/// Whether `path` already ends in an extension the format `f` writes documents as, in any of the
+/// names a document has had: `logo.kashida` for a `.ka` file.
+fn keeps_native_name(path: &str, f: &Format) -> bool {
+    f.extensions.iter().any(|e| e.eq_ignore_ascii_case(vectorcraft_format::EXTENSION))
+        && vectorcraft_format::is_native_ext(&fileio::extension(path))
 }
 
 /// The active document's file name with extension `ext`, and its folder.
@@ -617,7 +625,10 @@ pub fn remember_active_artboard(app: &mut VectorcraftApp) {
 /// added to any other path (`notes.v2` becomes `notes.v2.kashida`).
 fn with_save_extension(path: &str, f: &Format, mode: SaveMode) -> String {
     let formats = if mode == SaveMode::Template { TEMPLATE_FORMATS } else { SAVE_FORMATS };
-    if fileio::format_for_name(path).is_some_and(|g| !formats.contains(&g.id)) {
+    // A document name typed with one of the document's own former extensions (`logo.kashida`) keeps
+    // its extension: it is already this file's, and the format table names only the extension a
+    // document is written as, so the lookups below would not know it.
+    if !keeps_native_name(path, f) && fileio::format_for_name(path).is_some_and(|g| !formats.contains(&g.id)) {
         return std::path::Path::new(path).with_extension(f.extensions[0]).to_string_lossy().into_owned();
     }
     with_extension(path, f.extensions[0], |g| formats.contains(&g.id))
