@@ -89,11 +89,6 @@ impl VectorcraftApp {
         // A `prefs.reset` that ran straight on the session applies before this command can switch workspaces.
         crate::prefs_dialog::apply_prefs_resets(self);
         let result = self.run_now(id, params);
-        if let Err(e) = &result
-            && e.contains("unknown command")
-        {
-            eprintln!("PROBE9 {id}: {e}\n{:?}", std::backtrace::Backtrace::force_capture());
-        }
         crate::prefs_dialog::apply_prefs_resets(self);
         if id == "prefs.import" && result.is_ok() {
             crate::prefs_dialog::imported(self, touch_workspace);

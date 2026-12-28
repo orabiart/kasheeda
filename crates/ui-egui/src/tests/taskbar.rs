@@ -2159,25 +2159,3 @@ fn every_action_the_bar_offers_can_be_turned_off() {
         assert!(more, "{case}: the bar still shows its More options");
     }
 }
-
-#[test]
-fn probe_bar_field_takes_typing() {
-    let mut app = app();
-    let t = edited_type(&mut app, "type");
-    app.session.set_tool_option("select", &json!({"start": 0, "end": 2}));
-    on_canvas(&mut app, |rig| {
-        let rects = rig.painted("20 pt");
-        println!("PROBE8 field rects = {:?}", rects);
-        if let Some(rect) = rects.first() {
-            let p = rect.center();
-            let at = rig.app().ui_ctx.clone().map(|c| c.layer_id_at(p));
-            println!("PROBE8 pointer {p:?} at_layer = {at:?}");
-        }
-        rig.type_into("20 pt", "30");
-        let shown: Vec<String> = rig.settle().texts().iter().map(|x| x.text.clone()).filter(|x| x.contains('0')).collect();
-        println!("PROBE8 numbers painted after typing = {shown:?}");
-        println!("PROBE8 sizes after typing = {:?}", sizes(&rig.app(), t));
-        println!("PROBE8 status = {:?}", rig.app().ui.status);
-    });
-    println!("PROBE8 sizes after = {:?}", sizes(&app, t));
-}
