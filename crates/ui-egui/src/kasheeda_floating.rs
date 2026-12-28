@@ -105,6 +105,9 @@ fn frame(ui: &Ui) -> Frame {
         .inner_margin(Margin::same(10))
 }
 
+/// How far above the Contextual Task Bar's own rect a floating card stops: its fields sit a row above it.
+const BAR_CLEAR: f32 = 44.0;
+
 /// The Properties card, beside the selection.
 ///
 /// It stands outside the selection's box on the side with the most room, clear of the objects
@@ -175,7 +178,8 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
     {
         // However little room that leaves: a short card that scrolls still beats a bar that cannot be
         // clicked, and the body scrolls from 120 points up.
-        limit = limit.min((bar.min.y - GAP).max(at.y + HEAD + 120.0));
+        // A clearance, not just the bar's own top: the bar's fields sit a row above the rect it reports.
+        limit = limit.min((bar.min.y - BAR_CLEAR).max(at.y + HEAD + 120.0));
     }
     let room = (limit - at.y - HEAD).max(120.0);
     let id = Id::new("kasheeda-properties-card");
