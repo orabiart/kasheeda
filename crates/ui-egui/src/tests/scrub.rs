@@ -50,6 +50,13 @@ fn drag_w(app: &mut VectorcraftApp, ctx: &egui::Context, dx: f32, escape: bool) 
     for _ in 0..4 {
         w = app_frame(app, ctx, vec![], "W");
     }
+    if w.is_none() {
+        // What the frame actually holds, so a missing label is read rather than guessed at.
+        let out = crate::testing::app_frame(app, ctx, egui::RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1600.0, 900.0))), ..Default::default() });
+        let texts: Vec<String> = crate::tests_labels::text_shapes(&out).into_iter().map(|(t, _)| t.galley.text().to_owned()).collect();
+        eprintln!("PANEL texts={texts:?}");
+        eprintln!("PANEL card={:?} bar={:?} panels={:?}", app.ui.floating_cards.properties.rect, app.ui.task_bar_rect, crate::panel_docking::showing(&app.ui, "transform"));
+    }
     let at = w.expect("the W label is shown").center();
     let button = |pos, pressed| Event::PointerButton { pos, button: PointerButton::Primary, pressed, modifiers: Modifiers::NONE };
     app_frame(app, ctx, vec![Event::PointerMoved(at)], "");
