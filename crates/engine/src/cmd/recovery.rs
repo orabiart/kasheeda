@@ -768,7 +768,7 @@ fn drop_left_done(s: &mut Session) {
 /// this session's, and a later heartbeat removes it.
 fn drop_left(s: &mut Session, uid: u64) {
     let Some((store, file)) = s.recovery.left.get(&uid) else { return };
-    let doc = remove_document_checked(store, file);
+    let doc = remove_document_checked(store.as_ref(), file);
     let meta = store.remove(&format!("{file}{META_EXT}"));
     if doc.is_ok() && meta.is_ok() {
         s.recovery.left.remove(&uid);
@@ -1640,7 +1640,7 @@ fn discard(s: &mut Session, p: &Value) -> Result<Value> {
     let mut discarded = vec![];
     for (area, files, hold) in targets(s, store.as_ref(), C, p)? {
         for f in files {
-            remove_document_checked(store.as_ref(), f).map_err(EngineError::Other)?;
+            remove_document_checked(store.as_ref(), &f).map_err(EngineError::Other)?;
             store.remove(&format!("{f}{META_EXT}")).map_err(EngineError::Other)?;
             discarded.push(f);
         }
