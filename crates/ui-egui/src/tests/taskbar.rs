@@ -2196,9 +2196,12 @@ fn probe_shape_properties_popover_2() {
             );
         };
         line(rig, "before");
+        println!("PROBE7 open before = {}", rig.app().ui.shape_props_open);
         rig.click("Shape Properties");
+        println!("PROBE7 open after one click = {}", rig.app().ui.shape_props_open);
         line(rig, "after one click");
         rig.click("Shape Properties");
+        println!("PROBE7 open after two clicks = {}", rig.app().ui.shape_props_open);
         line(rig, "after two clicks");
         // The button's own rect, clicked straight: the label lookup's rect may be the wrong one.
         let target = rig.target("Shape Properties").unwrap();
