@@ -517,9 +517,11 @@ pub(super) fn task_bar(app: &mut VectorcraftApp, ui: &mut Ui, space: &CanvasSpac
                             // The shape's properties in a popover that stays open while its fields and its
                             // Corner dropdown are used; the popover keeps its own open state.
                             let props = IconButton::new(IconSpec::svg(IconId::new("shapes"))).label(tl!("Shape Properties")).show(ui);
-                            let _ = Popover::new(tl!("Shape Properties"), Bind::kept())
+                            eprintln!("PROBE3 button clicked={} rect={:?}", props.response.clicked(), props.response.rect);
+                            let out = Popover::new(tl!("Shape Properties"), Bind::kept())
                                 .overlay(|overlay| overlay.opened_by(&props.response, Trigger::Click))
                                 .show(ui, |ui, _| crate::panels::transform::live_shape_rows(app, ui, shape, live, true));
+                            eprintln!("PROBE3 popover open={} closed={:?}", out.open, out.closed);
                         } else {
                             // The Lock button is off in isolation mode, as Object › Lock › Selection is.
                             let lock = IconButton::new(IconSpec::svg(IconId::new("lock")))
