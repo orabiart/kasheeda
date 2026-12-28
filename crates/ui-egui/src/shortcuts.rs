@@ -45,6 +45,11 @@ pub(crate) fn run_fired(app: &mut VectorcraftApp, ctx: &egui::Context, fired: &F
         ctx.input_mut(|i| i.events.push(event));
         return;
     }
+    // A bar's own commands: the framework's bar fires them for itself (a field's Enter), and the app
+    // has nothing to run — forwarding one ran an unknown command and put its error in the status bar.
+    if matches!(fired.command.id.as_str(), "bar.commit" | "bar.cancel") {
+        return;
+    }
     let renamed;
     let command = match engine_id(&fired.command.id) {
         Some(id) => {

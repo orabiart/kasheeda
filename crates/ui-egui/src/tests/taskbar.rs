@@ -2174,6 +2174,8 @@ fn probe_bar_field_takes_typing() {
             println!("PROBE8 pointer {p:?} at_layer = {at:?}");
         }
         rig.type_into("20 pt", "30");
+        let shown: Vec<String> = rig.settle().texts().iter().map(|x| x.text.clone()).filter(|x| x.contains('0')).collect();
+        println!("PROBE8 numbers painted after typing = {shown:?}");
         println!("PROBE8 sizes after typing = {:?}", sizes(&rig.app(), t));
         println!("PROBE8 status = {:?}", rig.app().ui.status);
     });
