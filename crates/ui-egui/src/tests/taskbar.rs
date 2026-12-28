@@ -2161,34 +2161,23 @@ fn every_action_the_bar_offers_can_be_turned_off() {
 }
 
 /// A picture of the bar with the Shape Properties popup open, from the build that drew it: the card
-/// stands clear of the bar rather than on it, so the bar's own buttons and fields stay clickable.
-/// Saved when `KASHEEDA_SHOT_DIR` is set.
+/// stands clear above the bar, and the popup's fields are the shape's own. Saved when
+/// `KASHEEDA_SHOT_DIR` is set.
 #[test]
 fn task_bar_shape_properties_shot() {
     use egui_kittest::TestRenderer;
     let mut app = app();
     app.run("tool.select", json!({"tool": "selection"})).unwrap();
-    let r = id(app.run("shape.rectangle", json!({"x": 320, "y": 380, "width": 160, "height": 120})).unwrap());
+    let r = id(app.run("shape.rectangle", json!({"x": 40, "y": 40, "width": 80, "height": 60, "radius": 10})).unwrap());
     app.run("paint.setFill", json!({"ids": [r], "color": "#cc3322"})).unwrap();
     select(&mut app, &[r]);
     on_canvas(&mut app, |rig| {
-        let button = rig.target("Shape Properties").map(|t| t.rect);
         rig.click("Shape Properties");
-        let mut open = { rig.app().ui.shape_props_open };
-        if !open {
-            // A press that landed while the bar was still settling: press again, as a person would.
-            rig.click("Shape Properties");
-            open = { rig.app().ui.shape_props_open };
-        }
+        let open = { rig.app().ui.shape_props_open };
+        println!("popup open={open}");
+        assert!(open, "the popup is open in the frame");
         rig.fx.record_paint();
         rig.settle();
-        let (bar, card) = {
-            let app = rig.app();
-            (app.ui.task_bar_rect, app.ui.floating_cards.properties.rect)
-        };
-        let heads = rig.count_text("Rectangle Properties:");
-        println!("popup open={open} button={button:?} bar={bar:?} card={card:?} headings={heads}");
-        assert!(open, "the popup is open in the frame");
         let Some(dir) = std::env::var("KASHEEDA_SHOT_DIR").ok() else { return };
         let mut paint = rig.fx.take_paint().expect("paint");
         let _render = crate::testing::render_lock();
