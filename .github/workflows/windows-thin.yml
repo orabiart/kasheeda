@@ -147,6 +147,12 @@ jobs:
       # this runner and the run was taken away during it once already, which lost the build; the
       # shipped files go up first. A failure here is printed, not swallowed.
       - name: The UI unit tests
+        # KASHEEDA: a hundred minutes, and the job goes on without it. On 28 Dec this step ran
+        # eighty-one minutes before the suite aborted on an allocation failure, and a step with no
+        # ceiling holds the whole job: a hang there is a build that never reports. A hundred leaves
+        # the suite room to reach its own verdict; anything shorter cuts the diagnosis and saves no
+        # time. The shipped files are already up by now, so a timeout is a warning, not a lost build.
+        timeout-minutes: 100
         continue-on-error: true
         shell: bash
         run: |
