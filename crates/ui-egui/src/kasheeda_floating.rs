@@ -167,6 +167,18 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
             limit = above;
         }
     }
+    // The Contextual Task Bar's own room: a card standing on it takes the clicks of its actions, so
+    // the card stops above the bar where it has the room to.
+    if let Some(bar) = bar
+        && at.x < bar.max.x
+        && at.x + CARD_OUT > bar.min.x
+        && bar.min.y > at.y
+    {
+        let above = bar.min.y - GAP;
+        if above - at.y >= LEAST_ROOM {
+            limit = limit.min(above);
+        }
+    }
     let room = (limit - at.y - HEAD).max(120.0);
     let id = Id::new("kasheeda-properties-card");
     let pressed = ui.input(|i| i.pointer.any_pressed() && i.pointer.interact_pos().is_some());
