@@ -518,13 +518,17 @@ pub(super) fn task_bar(app: &mut VectorcraftApp, ui: &mut Ui, space: &CanvasSpac
                             // Corner dropdown are used; the popover keeps its own open state.
                             let props = IconButton::new(IconSpec::svg(IconId::new("shapes"))).label(tl!("Shape Properties")).show(ui);
                             let pointer = ui.ctx().input(|i| i.pointer.latest_pos());
+                            let at_layer = pointer.and_then(|p| ui.ctx().layer_id_at(p));
                             eprintln!(
-                                "PROBE3 clicked={} hovered={} down={} rect={:?} pointer={:?}",
+                                "PROBE3 clicked={} hovered={} down={} rect={:?} pointer={:?} layer={:?} at_layer={:?} visible={}",
                                 props.response.clicked(),
                                 props.response.hovered(),
                                 props.response.is_pointer_button_down_on(),
                                 props.response.rect,
-                                pointer
+                                pointer,
+                                ui.layer_id(),
+                                at_layer,
+                                ui.is_rect_visible(props.response.rect)
                             );
                             let out = Popover::new(tl!("Shape Properties"), Bind::kept())
                                 .overlay(|overlay| overlay.opened_by(&props.response, Trigger::Click))
