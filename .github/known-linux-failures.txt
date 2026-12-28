@@ -1,5 +1,5 @@
-# Linux debt, 28 December 2026: 170 trials fail on the Linux runners and nowhere else.
-#   9 were on this list before, 161 were found when the gate started reading every step.
+# Linux debt, 28 December 2026: 158 trials fail on the Linux runners and nowhere else.
+#   9 were on this list before, 149 were found when the gate started reading every step.
 #   Every run's summary says the total, how many did not fail, and how many are new;
 #   a new name fails the job.
 
@@ -37,7 +37,7 @@ i18n::tests::menu_items_side_by_side_have_different_labels
 
 # ---------------------------------------------------------------------------
 # LINUX DEBT, registered 28 December 2026 from run 52198587551 on df1e764.
-# 161 names in this section, 161 of them from the library suite and 0 from the
+# 149 names in this section, 111 of them from the library suite and 47 from the
 # integration files. They failed on the Linux runner and were compared with nothing:
 # the gate before the long steps read only the panels and dialogs logs, and the steps
 # after it are continue-on-error, so their failures were counted by nobody. The gate
@@ -48,7 +48,7 @@ i18n::tests::menu_items_side_by_side_have_different_labels
 # it belongs to as its heading. Fix a trial and take its line out: the next run reports
 # it as fixed rather than known.
 
-# THE LIBRARY (161)
+# THE LIBRARY (111)
 #   canvas::tests (17)
 # each frame of the drag renders FAILED
 canvas::tests::a_drag_on_the_canvas_draws_raster_effects_at_a_lower_resolution
@@ -84,31 +84,6 @@ canvas::tests::the_task_bar_traces_an_image_then_expands_the_trace
 canvas::tests::two_finger_tap_in_touch_switches_selection_and_drawing_modes
 # Dropped TexturesDelta with 17 unapplied deltas. Deltas need to be handled. If you want to drop this intentionally cal...
 canvas::tests::web_partial_redraws_skip_unchanged_view_sensitive_art
-#   tests::recovery (12)
-# left != right: left: "Saved recovery data for Untitled-1" right: "Saving recovery data for Untitled-1 failed: the sto...
-tests::recovery::a_copy_that_fails_in_a_host_store_names_the_document
-# unwrap on Os { code: 2, kind: NotFound, message: "No such file or directory" } FAILED
-tests::recovery::a_copy_that_fails_in_the_background_names_the_folder_and_what_to_do
-# unwrap on Os { code: 2, kind: NotFound, message: "No such file or directory" } FAILED
-tests::recovery::a_copy_that_fails_later_keeps_a_newer_status
-# left != right: left: 0 right: 1 FAILED
-tests::recovery::a_copy_that_finishes_later_keeps_a_newer_status_and_its_notes
-# left != right: left: 0 right: 2 FAILED
-tests::recovery::a_copy_that_finishes_leaves_the_line_of_a_copy_started_after_it
-# left != right: left: 2 right: 1 FAILED
-tests::recovery::a_failed_restore_keeps_the_notes_of_the_documents_restored_before_it
-# left != right: left: 0 right: 1 FAILED
-tests::recovery::a_resumed_tab_writes_again_the_copies_another_tab_discarded
-# left != right: left: 0 right: 1 FAILED
-tests::recovery::a_second_app_never_asks_about_a_running_apps_copies
-# left != right: left: 0 right: 1 FAILED
-tests::recovery::copies_are_written_in_the_background_and_go_on_save
-# left != right: left: 0 right: 1 FAILED
-tests::recovery::discard_at_launch_deletes_the_copies_and_cancel_keeps_them
-# left != right: left: 0 right: 1 FAILED
-tests::recovery::quitting_with_nothing_unsaved_leaves_no_copies
-# left != right: left: 0 right: 1 FAILED
-tests::recovery::the_timer_writes_modified_documents_every_interval
 #   tests::taskbar (10)
 # Rectangle Properties: FAILED
 tests::taskbar::a_basic_shape_shows_its_properties_in_place_of_lock
@@ -314,6 +289,7 @@ theme::user_theme_tests::the_users_theme_loads_from_the_themes_folder
 #   workspaces::tests (48)
 # left != right: Essentials starts with one column left: (Some(2), Some(true)) right: (Some(1), Some(false)) FAILED
 workspaces::tests::painting_shows_tools_in_two_columns_and_essentials_keeps_its_own
+# THE INTEGRATION FILES (47)
 # missing accessible Image Trace control: Ignore Color
 a_consumed_stale_sampler_press_does_not_complete_a_double_click
 # missing accessible Image Trace control: Ignore Color note: run with `RUST_BACKTRACE=1` environment variable to displa...
