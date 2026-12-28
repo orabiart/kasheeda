@@ -125,6 +125,10 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
     let height = app.ui.floating_cards.properties.rect.map_or(SCROLL_BELOW + HEAD, |r| (r[3] - r[1]).max(120.0));
     // What it must not stand on: the bottom cards' column, and the objects beside the selection.
     let mut obstacles = vec![Rect::from_min_max(pos2(bottom_x(canvas), bottom_top(canvas)), canvas.max)];
+    // The Contextual Task Bar's own room: a card on it takes the clicks of the bar's actions.
+    if let Some(bar) = app.ui.task_bar_rect {
+        obstacles.push(Rect::from_min_max(pos2(bar[0], bar[1]), pos2(bar[2], bar[3])));
+    }
     if sel.is_some() {
         obstacles.extend(app.neighbour_bounds().into_iter().map(|b| screen_box(view, b)));
     }
