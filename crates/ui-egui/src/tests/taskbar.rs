@@ -120,10 +120,21 @@ impl Rig {
             .center()
     }
 
-    /// Types `value` into the field painting `field` and presses Enter.
+    /// Types `value` into the field painting `field` and presses Enter. A run of the same text inside the
+    /// Contextual Task Bar's own rect wins: the floating cards paint their fields' values too, and a test of
+    /// the bar's field must press the bar's, wherever the cards stand.
     fn type_into(&mut self, field: &str, value: &str) {
+        let bar = {
+            let app = self.app();
+            app.ui.task_bar_rect.map(|b| Rect::from_min_max(pos2(b[0], b[1]), pos2(b[2], b[3])))
+        };
+        let mut runs = self.painted(field);
+        let in_bar: Vec<Rect> = runs.iter().copied().filter(|r| bar.is_some_and(|b| b.contains(r.center()))).collect();
+        if !in_bar.is_empty() {
+            runs = in_bar;
+        }
         // The first in reading order: the frame paints the fields in an order of its own.
-        let first = self.painted(field).into_iter().min_by(|a, b| a.top().total_cmp(&b.top()).then(a.left().total_cmp(&b.left())));
+        let first = runs.into_iter().min_by(|a, b| a.top().total_cmp(&b.top()).then(a.left().total_cmp(&b.left())));
         let at = first.unwrap_or_else(|| panic!("no `{field}` painted")).center();
         self.enter_value(at, value);
     }
