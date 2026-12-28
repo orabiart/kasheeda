@@ -2159,3 +2159,29 @@ fn every_action_the_bar_offers_can_be_turned_off() {
         assert!(more, "{case}: the bar still shows its More options");
     }
 }
+
+/// A picture of the bar with the Shape Properties popup open, from the build that drew it: the card
+/// stands clear of the bar rather than on it, so the bar's own buttons and fields stay clickable.
+/// Saved when `KASHEEDA_SHOT_DIR` is set.
+#[test]
+fn task_bar_shape_properties_shot() {
+    use egui_kittest::TestRenderer;
+    let mut app = app();
+    app.run("tool.select", json!({"tool": "selection"})).unwrap();
+    let r = id(app.run("shape.rectangle", json!({"x": 320, "y": 380, "width": 160, "height": 120})).unwrap());
+    app.run("paint.setFill", json!({"ids": [r], "color": "#cc3322"})).unwrap();
+    select(&mut app, &[r]);
+    on_canvas(&mut app, |rig| {
+        rig.fx.record_paint();
+        rig.click("Shape Properties");
+        assert!(rig.has_text("Rectangle Properties:"), "the popup is open in the frame");
+        let Some(dir) = std::env::var("KASHEEDA_SHOT_DIR").ok() else { return };
+        let mut paint = rig.fx.take_paint().expect("paint");
+        let _render = crate::testing::render_lock();
+        let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(rig.fx.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/task-bar-properties.png")).expect("save");
+        println!("saved task-bar-properties {}x{}", img.width(), img.height());
+    });
+}
