@@ -336,6 +336,56 @@ jobs:
             echo "-- $f"
             grep -h "test result" "$f" || echo "   no verdict (the file did not finish)"
           done
+      # KASHEEDA: every step's failures, not only the two modules that ran before the first gate. The
+      # steps after it are continue-on-error so a known failure cannot stop the run, which left their
+      # failures out of every comparison: on 28 Dec the rest of the library failed 116 trials and
+      # nothing looked at their names, and two of them were a real bug (a document typed logo.kashida
+      # was written logo.kashida.ka). This step reads every log the job wrote, names each failure in
+      # the log and the run's summary, and fails on any name the known list does not carry.
+      - name: Every failure, against the list
+        if: always()
+        shell: bash
+        run: |
+          set -o pipefail
+          # The failures block a cargo test run prints at the end, one indented name a line.
+          # A library's failures are named module::tests::name; an integration file's are bare names,
+          # so both shapes are taken.
+          names() { { grep -a -A 400 '^failures:$' "$1" 2>/dev/null | grep -a -oE '^    [a-zA-Z_0-9:]+$' | sed 's/^ *//'; } || true; }
+          : > /tmp/all-failed.txt
+          for f in shots/shot-rest-a.log shots/integration-*.log shot-panels.log shot-dialogs.log shot-sixteen-serial.log shot-interaction.log shot-brush.log shot-window.log shot-app.log shot-alternates.log shot-sides.log shot-kashida.log shot-kashida-drag.log shot-pointer.log; do
+            [ -e "$f" ] || continue
+            n=$(names "$f" | wc -l)
+            echo "== $f: $n failed"
+            names "$f" >> /tmp/all-failed.txt
+          done
+          sort -u /tmp/all-failed.txt -o /tmp/all-failed.txt || true
+          grep -v '^#' .github/known-linux-failures.txt | grep -v '^$' | tr -d '\r' | sed 's/ *$//' | sort -u > /tmp/known.txt || true
+          comm -13 /tmp/known.txt /tmp/all-failed.txt > /tmp/new.txt || true
+          named=$(wc -l < /tmp/all-failed.txt); known=$(wc -l < /tmp/known.txt); new=$(wc -l < /tmp/new.txt)
+          {
+            echo "### Failures in this run"
+            echo ""
+            echo "| | count |"
+            echo "|---|---|"
+            echo "| trials that failed | $named |"
+            echo "| on the known list | $known |"
+            echo "| **not on the known list** | **$new** |"
+            echo ""
+            if [ "$new" -gt 0 ]; then
+              echo "Not on \`.github/known-linux-failures.txt\`:"
+              echo ""
+              echo '```'
+              cat /tmp/new.txt
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "trials that failed: $named; on the known list: $known; not on it: $new"
+          cat /tmp/new.txt
+          if [ "$new" -gt 0 ]; then
+            echo "::error::$new failures are not on .github/known-linux-failures.txt (listed in this step's log and the run summary)"
+            exit 1
+          fi
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
