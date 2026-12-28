@@ -136,12 +136,21 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
     let fresh = sel.map(|sel| beside(sel, height, canvas, &obstacles, pointer));
     let home = pos2(canvas.min.x + EDGE, canvas.min.y + EDGE);
     let placed = app.ui.floating_cards.placed;
+    let bar = app.ui.task_bar_rect.map(|b| Rect::from_min_max(pos2(b[0], b[1]), pos2(b[2], b[3])));
     let mut at = match (pinned, placed, sel) {
         (true, _, _) => app.ui.floating_cards.properties.pos.map_or_else(|| fresh.unwrap_or(home), |p| pos2(p[0], p[1])),
         // The same selection as the card was placed for: it keeps the side it chose, so it follows
-        // the art as the view moves instead of jumping around it.
+        // the art as the view moves instead of jumping around it — unless the bar has come to stand
+        // where it was put, which would take the bar's own clicks.
         (false, Some((box_, off, used)), Some(sel)) if box_ == box_of(sel) && (used - height).abs() < 2.0 => {
-            sel.min + vec2(off[0], off[1])
+            let kept = sel.min + vec2(off[0], off[1]);
+            let under = bar.is_some_and(|bar| bar.intersects(Rect::from_min_size(kept, vec2(CARD_OUT, height))));
+            if under {
+                app.ui.floating_cards.placed = None;
+                fresh.unwrap_or(home)
+            } else {
+                kept
+            }
         }
         _ => fresh.unwrap_or(home),
     };
