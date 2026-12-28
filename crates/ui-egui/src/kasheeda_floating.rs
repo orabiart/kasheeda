@@ -154,7 +154,6 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
         }
         _ => fresh.unwrap_or(home),
     };
-    eprintln!("PROBE6 pinned={pinned} bar={bar:?} at={at:?} placed={placed:?} obstacles={obstacles:?}");
     at.x = at.x.clamp(canvas.min.x + EDGE, (canvas.max.x - EDGE - CARD_OUT).max(canvas.min.x + EDGE));
     at.y = at.y.clamp(canvas.min.y + EDGE, (canvas.max.y - EDGE - 120.0).max(canvas.min.y + EDGE));
     // Over the bottom cards the card stops above them so all three stay reachable. Where that
@@ -210,7 +209,6 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
         card = Some(shown.rect);
     });
     if let Some(rect) = card {
-        eprintln!("PROBE6 card={rect:?}");
         let cards = &mut app.ui.floating_cards;
         cards.properties.rect = Some([rect.min.x, rect.min.y, rect.max.x, rect.max.y]);
         if let Some(want) = pin {
