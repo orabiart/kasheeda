@@ -2159,3 +2159,20 @@ fn every_action_the_bar_offers_can_be_turned_off() {
         assert!(more, "{case}: the bar still shows its More options");
     }
 }
+
+#[test]
+fn probe_shape_properties_popover() {
+    let mut app = app();
+    app.run("tool.select", json!({"tool": "selection"})).unwrap();
+    let rect = id(app.run("shape.rectangle", json!({"x": 40, "y": 40, "width": 80, "height": 60})).unwrap());
+    select(&mut app, &[rect]);
+    on_canvas(&mut app, |rig| {
+        let painted = |rig: &mut Rig| -> Vec<String> { rig.settle().texts().iter().map(|t| t.text.clone()).collect() };
+        println!("PROBE BEFORE: {:?}", painted(rig));
+        let target = rig.target("Shape Properties");
+        println!("PROBE TARGET: {:?}", target.as_ref().map(|t| (t.rect.min.x, t.rect.min.y, t.rect.max.x, t.rect.max.y)));
+        rig.click("Shape Properties");
+        println!("PROBE AFTER: {:?}", painted(rig));
+        println!("PROBE TARGET AFTER: {:?}", rig.target("Shape Properties").map(|t| (t.rect.min.x, t.rect.min.y, t.rect.max.x, t.rect.max.y)));
+    });
+}
