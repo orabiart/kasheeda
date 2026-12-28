@@ -2207,3 +2207,28 @@ fn probe_shape_properties_popover_2() {
         line(rig, "after a direct click");
     });
 }
+
+#[test]
+fn probe_taskbar_which_items_take_a_click() {
+    let names = ["Duplicate", "Simplify", "Offset Path", "Recolor", "Lock", "Fill", "Stroke", "Align", "Expand Shape", "Edit Path"];
+    for name in names {
+        let mut app = app();
+        app.run("tool.select", json!({"tool": "selection"})).unwrap();
+        let r = id(app.run("shape.rectangle", json!({"x": 40, "y": 40, "width": 80, "height": 60})).unwrap());
+        select(&mut app, &[r]);
+        let state = |app: &VectorcraftApp| {
+            let d = app.session.active().unwrap();
+            (d.history.undo.len(), d.doc.node_count(), app.session.fill_active, app.ui.status.clone())
+        };
+        let before = state(&app);
+        let mut found = false;
+        on_canvas(&mut app, |rig| {
+            found = rig.target(name).is_some();
+            if found {
+                rig.click(name);
+            }
+        });
+        let after = state(&app);
+        println!("PROBE5 {name}: node={found} before={before:?} after={after:?} changed={}", before != after);
+    }
+}
