@@ -105,6 +105,9 @@ fn frame(ui: &Ui) -> Frame {
         .inner_margin(Margin::same(10))
 }
 
+/// How far above the Contextual Task Bar's own rect a floating card stops: its fields sit a row above it.
+const BAR_CLEAR: f32 = 44.0;
+
 /// The Properties card, beside the selection.
 ///
 /// It stands outside the selection's box on the side with the most room, clear of the objects
@@ -125,6 +128,10 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
     let height = app.ui.floating_cards.properties.rect.map_or(SCROLL_BELOW + HEAD, |r| (r[3] - r[1]).max(120.0));
     // What it must not stand on: the bottom cards' column, and the objects beside the selection.
     let mut obstacles = vec![Rect::from_min_max(pos2(bottom_x(canvas), bottom_top(canvas)), canvas.max)];
+    // The Contextual Task Bar's own room: a card on it takes the clicks of the bar's actions.
+    if let Some(bar) = app.ui.task_bar_rect {
+        obstacles.push(Rect::from_min_max(pos2(bar[0], bar[1]), pos2(bar[2], bar[3])));
+    }
     if sel.is_some() {
         obstacles.extend(app.neighbour_bounds().into_iter().map(|b| screen_box(view, b)));
     }
@@ -132,12 +139,21 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
     let fresh = sel.map(|sel| beside(sel, height, canvas, &obstacles, pointer));
     let home = pos2(canvas.min.x + EDGE, canvas.min.y + EDGE);
     let placed = app.ui.floating_cards.placed;
+    let bar = app.ui.task_bar_rect.map(|b| Rect::from_min_max(pos2(b[0], b[1]), pos2(b[2], b[3])));
     let mut at = match (pinned, placed, sel) {
         (true, _, _) => app.ui.floating_cards.properties.pos.map_or_else(|| fresh.unwrap_or(home), |p| pos2(p[0], p[1])),
         // The same selection as the card was placed for: it keeps the side it chose, so it follows
-        // the art as the view moves instead of jumping around it.
+        // the art as the view moves instead of jumping around it — unless the bar has come to stand
+        // where it was put, which would take the bar's own clicks.
         (false, Some((box_, off, used)), Some(sel)) if box_ == box_of(sel) && (used - height).abs() < 2.0 => {
-            sel.min + vec2(off[0], off[1])
+            let kept = sel.min + vec2(off[0], off[1]);
+            let under = bar.is_some_and(|bar| bar.intersects(Rect::from_min_size(kept, vec2(CARD_OUT, height))));
+            if under {
+                app.ui.floating_cards.placed = None;
+                fresh.unwrap_or(home)
+            } else {
+                kept
+            }
         }
         _ => fresh.unwrap_or(home),
     };
@@ -152,6 +168,18 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
         if above - at.y >= LEAST_ROOM {
             limit = above;
         }
+    }
+    // The Contextual Task Bar's own room: a card standing on it takes the clicks of its actions, so
+    // the card stops above the bar where it has the room to.
+    if let Some(bar) = bar
+        && at.x < bar.max.x
+        && at.x + CARD_OUT > bar.min.x
+        && bar.min.y > at.y
+    {
+        // However little room that leaves: a short card that scrolls still beats a bar that cannot be
+        // clicked, and the body scrolls from 120 points up.
+        // A clearance, not just the bar's own top: the bar's fields sit a row above the rect it reports.
+        limit = limit.min((bar.min.y - BAR_CLEAR).max(at.y + HEAD + 120.0));
     }
     let room = (limit - at.y - HEAD).max(120.0);
     let id = Id::new("kasheeda-properties-card");
