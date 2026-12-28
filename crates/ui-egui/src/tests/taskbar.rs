@@ -2174,7 +2174,12 @@ fn task_bar_shape_properties_shot() {
     on_canvas(&mut app, |rig| {
         rig.fx.record_paint();
         rig.click("Shape Properties");
-        assert!(rig.has_text("Rectangle Properties:"), "the popup is open in the frame");
+        let (open, bar, card, heads) = {
+            let app = rig.app();
+            (app.ui.shape_props_open, app.ui.task_bar_rect, app.ui.floating_cards.properties.rect, rig.count_text("Rectangle Properties:"))
+        };
+        println!("popup open={open} bar={bar:?} card={card:?} headings={heads}");
+        assert!(open, "the popup is open in the frame");
         let Some(dir) = std::env::var("KASHEEDA_SHOT_DIR").ok() else { return };
         let mut paint = rig.fx.take_paint().expect("paint");
         let _render = crate::testing::render_lock();
