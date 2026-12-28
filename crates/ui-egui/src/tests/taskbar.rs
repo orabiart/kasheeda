@@ -2172,12 +2172,13 @@ fn task_bar_shape_properties_shot() {
     app.run("paint.setFill", json!({"ids": [r], "color": "#cc3322"})).unwrap();
     select(&mut app, &[r]);
     on_canvas(&mut app, |rig| {
+        // Recording starts before the frames that draw the bar: what is recorded is the frames run
+        // while it is on, and a frame drawn before it is not in the picture.
+        rig.fx.record_paint();
         rig.click("Shape Properties");
         let open = { rig.app().ui.shape_props_open };
         println!("popup open={open}");
         assert!(open, "the popup is open in the frame");
-        rig.fx.record_paint();
-        rig.settle();
         let Some(dir) = std::env::var("KASHEEDA_SHOT_DIR").ok() else { return };
         let mut paint = rig.fx.take_paint().expect("paint");
         let _render = crate::testing::render_lock();
