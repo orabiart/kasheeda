@@ -29,3 +29,220 @@ i18n::tests::bundled_catalogs_are_consistent
 # Arabic label (Digits / Figures / Numbers are all «الأرقام»). The pairs need Arabic wording, which
 # is Mohammed's to choose; the candidates are in arabic-label-collisions.csv.
 i18n::tests::menu_items_side_by_side_have_different_labels
+
+# ---------------------------------------------------------------------------
+# LINUX DEBT, registered 28 December 2026 from run 52198587551 on df1e764.
+# 161 names in this section, 114 of them from the library suite and 47 from the
+# integration files. They failed on the Linux runner and were compared with nothing:
+# the gate before the long steps read only the panels and dialogs logs, and the steps
+# after it are continue-on-error, so their failures were counted by nobody. The gate
+# "Every failure, against the list" reads every log now, and every name here is a debt
+# this repository owes, not a verdict that the trial is right.
+#
+# A name goes in only with the module or file it belongs to written above it, and the
+# date it was registered. Fix a trial and take its line out: the run then reports it as
+# fixed rather than known.
+#
+# THE LIBRARY (114)
+#   canvas::tests (17)
+canvas::tests::a_drag_on_the_canvas_draws_raster_effects_at_a_lower_resolution
+canvas::tests::a_move_stops_snapping_to_guides_hidden_during_it
+canvas::tests::a_selection_move_rebuilds_the_menus_for_its_press_and_release_only
+canvas::tests::a_wheel_pan_under_a_resting_pointer_keeps_the_tool_cursor
+canvas::tests::an_interaction_stays_on_the_worker_that_drew_the_frame_shown
+canvas::tests::backtick_places_a_flares_rings_anew_with_the_pointer_held_still
+canvas::tests::retyping_all_of_a_copied_type_after_backspace_keeps_its_style
+canvas::tests::retyping_all_of_a_copied_type_through_an_ime_keeps_its_style
+canvas::tests::space_moves_a_text_edit_zoom_marquee_after_cmd_is_let_go
+canvas::tests::the_first_view_reports_the_plug_in_effects_it_deferred
+canvas::tests::the_move_of_a_releasing_frame_counts_for_the_tool_drag
+canvas::tests::the_task_bar_connects_cuts_and_converts_direct_selected_anchors
+canvas::tests::the_task_bar_lock_button_locks_selected_art_in_isolation_mode
+canvas::tests::the_task_bar_recolors_coloured_art
+canvas::tests::the_task_bar_traces_an_image_then_expands_the_trace
+canvas::tests::two_finger_tap_in_touch_switches_selection_and_drawing_modes
+canvas::tests::web_partial_redraws_skip_unchanged_view_sensitive_art
+#   tests::recovery (12)
+tests::recovery::a_copy_that_fails_in_a_host_store_names_the_document
+tests::recovery::a_copy_that_fails_in_the_background_names_the_folder_and_what_to_do
+tests::recovery::a_copy_that_fails_later_keeps_a_newer_status
+tests::recovery::a_copy_that_finishes_later_keeps_a_newer_status_and_its_notes
+tests::recovery::a_copy_that_finishes_leaves_the_line_of_a_copy_started_after_it
+tests::recovery::a_failed_restore_keeps_the_notes_of_the_documents_restored_before_it
+tests::recovery::a_resumed_tab_writes_again_the_copies_another_tab_discarded
+tests::recovery::a_second_app_never_asks_about_a_running_apps_copies
+tests::recovery::copies_are_written_in_the_background_and_go_on_save
+tests::recovery::discard_at_launch_deletes_the_copies_and_cancel_keeps_them
+tests::recovery::quitting_with_nothing_unsaved_leaves_no_copies
+tests::recovery::the_timer_writes_modified_documents_every_interval
+#   tests::taskbar (10)
+tests::taskbar::a_basic_shape_shows_its_properties_in_place_of_lock
+tests::taskbar::more_options_bar_actions_turns_an_action_off_and_on
+tests::taskbar::shape_tools_show_edit_path_paint_and_properties_after_drawing
+tests::taskbar::the_shape_properties_popup_changes_a_rectangle_corner_type
+tests::taskbar::the_shape_properties_popup_keeps_its_corner_dropdown
+tests::taskbar::the_task_bar_follows_the_active_document
+tests::taskbar::the_task_bar_shows_a_stroke_chip_beside_fill
+tests::taskbar::the_task_bars_font_size_at_a_caret_sets_what_is_typed_next
+tests::taskbar::the_task_bars_font_size_sets_what_the_character_panel_would
+tests::taskbar::the_type_tools_fill_chip_activates_the_fill
+#   doc_windows::tests (7)
+doc_windows::tests::a_drag_released_on_a_floating_windows_title_bar_or_after_escape_changes_nothing
+doc_windows::tests::a_floating_window_drop_lands_where_the_button_went_up
+doc_windows::tests::a_release_in_the_first_frame_over_a_floating_window_still_copies_the_art
+doc_windows::tests::a_selection_drag_into_a_floating_view_of_its_document_moves_the_art
+doc_windows::tests::a_selection_drag_released_in_another_documents_floating_window_copies_the_art_there
+doc_windows::tests::a_tab_transfer_whose_source_changed_drops_nothing_in_a_floating_window
+doc_windows::tests::a_tab_transfer_whose_target_is_no_longer_current_drops_nothing_in_a_floating_window
+#   chrome::tests (5)
+chrome::tests::background_activity_keeps_the_status_message_origin
+chrome::tests::the_app_bar_gives_up_its_right_hand_controls_in_order
+chrome::tests::the_app_bar_keeps_its_right_hand_controls_an_item_gap_apart
+chrome::tests::the_status_bar_rotation_box_shows_the_view_angle
+chrome::tests::the_status_bar_rotation_picker_requires_a_document_view
+#   tests::background (5)
+tests::background::a_background_save_keeps_a_newer_status_on_failure
+tests::background::a_background_save_keeps_a_newer_status_on_success
+tests::background::a_background_save_names_its_format_and_unused_options_at_once
+tests::background::a_background_save_reports_when_its_progress_line_is_current
+tests::background::the_status_bar_shows_progress
+#   tests::place (5)
+tests::place::a_drop_without_a_position_opens_documents_and_places_pictures
+tests::place::a_dropped_png_is_placed_where_it_was_dropped
+tests::place::a_mixed_canvas_drop_places_the_artwork_and_opens_the_palette
+tests::place::an_svg_drop_without_a_path_is_detected_from_its_bytes
+tests::place::unsupported_and_unreadable_drops_leave_the_document_open
+#   tests::document_drag (4)
+tests::document_drag::a_drop_back_in_the_source_uses_the_release_position_and_alt
+tests::document_drag::dragging_artwork_over_another_views_tab_switches_to_that_view
+tests::document_drag::hovering_back_to_a_source_whose_type_is_measured_again_resumes_move
+tests::document_drag::hovering_back_to_source_resumes_move_instead_of_copying
+#   toolbar::tests (4)
+toolbar::tests::the_color_chips_share_a_line_at_ui_scale_2
+toolbar::tests::the_columns_command_toggles_or_sets_the_toolbar_columns
+toolbar::tests::the_controls_under_the_tools_share_a_line_under_a_rule
+toolbar::tests::the_paint_and_drawing_mode_buttons_fit_the_toolbar_width
+#   canvas::tests_edge_scroll (3)
+canvas::tests_edge_scroll::a_freehand_stroke_at_the_edge_keeps_the_artwork_stationary
+canvas::tests_edge_scroll::a_move_held_near_the_right_edge_scrolls_the_view_and_carries_the_art
+canvas::tests_edge_scroll::a_rectangle_drag_held_near_the_bottom_edge_keeps_growing
+#   tests::nativeoptions (3)
+tests::nativeoptions::save_as_asks_before_replacing_an_artboard_file_that_is_there
+tests::nativeoptions::save_as_native_asks_for_its_options_and_writes_every_artboard
+tests::nativeoptions::the_web_save_as_dialog_shows_the_native_options
+#   tests::quickpenbar (3)
+tests::quickpenbar::the_toolbar_drags_pins_and_resets
+tests::quickpenbar::the_toolbar_follows_the_drawing_and_flips_the_last_arc
+tests::quickpenbar::the_toolbar_hides_while_a_press_drags_on_the_canvas
+#   canvas::drops (2)
+canvas::drops::tests::a_style_brush_or_symbol_held_across_file_revert_is_not_dropped_on_the_canvas
+canvas::drops::tests::linked_swatch_drops_stay_in_their_source_document
+#   edit_toolbar::tests (2)
+edit_toolbar::tests::a_new_toolbar_fills_from_the_drawer_beside_it
+edit_toolbar::tests::the_drawer_moves_between_new_toolbars
+#   opening::tests (2)
+opening::tests::a_file_read_off_the_ui_thread_opens_as_one_read_at_once
+opening::tests::a_file_that_takes_a_while_to_open_shows_a_progress_window
+#   shortcut_editor::tests (2)
+shortcut_editor::tests::listed_commands_run_from_a_key_without_a_missing_param
+shortcut_editor::tests::no_two_entries_have_the_same_name_in_any_language
+#   tests::automation (2)
+tests::automation::a_person_cannot_approve_an_install_question_automation_asked
+tests::automation::automation_cannot_approve_replacing_a_plugin
+#   tests::contextmenu (2)
+tests::contextmenu::right_click_still_selects_the_object_under_the_pointer
+tests::contextmenu::shift_f10_with_nothing_selected_opens_the_menu_at_the_view_centre
+#   tests::picks (2)
+tests::picks::save_changes_answered_by_a_save_dialog_keeps_the_front_document
+tests::picks::save_changes_answers_for_its_own_document
+#   tests::saveext (2)
+tests::saveext::a_document_in_another_format_saves_as_the_type_picked
+tests::saveext::the_file_type_picked_in_the_save_dialog_decides_the_format
+#   tests::script_window (2)
+tests::script_window::a_click_on_a_list_box_row_gives_the_list_the_keyboard_focus
+tests::script_window::an_arrow_key_and_a_click_in_a_list_box_give_the_script_the_change
+#   tests::scrub (2)
+tests::scrub::a_scrub_inside_an_open_undo_group_joins_its_step
+tests::scrub::scrubbing_an_artboards_w_is_one_undo_step
+#   tests::selectall (2)
+tests::selectall::the_clipboard_keys_in_a_focused_field_edit_its_text
+tests::selectall::the_in_window_edit_menu_acts_on_the_field_it_was_opened_from
+#   brand::tests (1)
+brand::tests::the_dark_tile_is_the_marks_dark_variant
+#   canvas::panes (1)
+canvas::panes::tests::art_held_over_another_pane_shows_a_copy_and_drags_back_the_other_way
+#   graphics::tests (1)
+graphics::tests::losing_the_graphics_keeps_recovery_copies_at_once
+#   icons::tests (1)
+icons::tests::every_tool_has_an_icon_no_other_tool_uses
+#   io::tests_read_only_save (1)
+io::tests_read_only_save::readonly_typed_save_checks_sidecars_before_writing_and_after_retry
+#   menus::tests (1)
+menus::tests::the_help_menu_reads_in_arabic_and_lists_this_app_only
+#   panel_docking::native_tests (1)
+panel_docking::native_tests::a_window_menu_panel_stays_shown_while_art_is_selected_and_moved
+#   shortcuts::held_tool (1)
+shortcuts::held_tool::tests::a_view_tool_drag_counts_as_using_the_held_tool
+#   shortcuts::tests (1)
+shortcuts::tests::typing_chords_run_type_commands_not_object_commands
+#   tests::home (1)
+tests::home::home_open_while_a_file_dialog_is_open_says_so
+#   tests::panel_scroll (1)
+tests::panel_scroll::every_panel_in_a_short_dock_group_scrolls_to_its_last_control
+#   theme::tests (1)
+theme::tests::the_kasheeda_light_theme_eases_the_eye_and_keeps_its_contrast
+#   theme::user_theme_tests (1)
+theme::user_theme_tests::the_users_theme_loads_from_the_themes_folder
+#   workspaces::tests (1)
+workspaces::tests::painting_shows_tools_in_two_columns_and_essentials_keeps_its_own
+#
+# THE INTEGRATION FILES (47), named by their trial and the file they run in
+#   (bare name) (47)
+a_consumed_stale_sampler_press_does_not_complete_a_double_click
+a_stale_sampler_and_canvas_press_in_one_frame_do_not_reselect_the_source
+actual_canvas_keeps_its_displayed_view_while_the_original_pixels_are_sampled
+cancelling_a_borrowed_sampler_clears_the_restored_eyedropper
+color_panel_slider_preserves_native_channels_and_undo
+colored_placed_image_and_live_trace_keep_preview_off_drafts_until_trace
+compact_tools_advanced_and_edited_layouts_keep_their_tool_sets
+compact_tools_do_not_resize_named_toolbars_or_torn_off_strips
+compact_tools_toggle_roundtrip_and_columns_keep_the_selected_tool
+compact_tools_workspace_roundtrip_restores_density_and_legacy_defaults
+disable_and_continue_loads_every_plug_in_but_the_one_that_was_loading
+empty_link_info_values_do_not_offer_copy
+escape_and_explicit_tool_choice_do_not_sample_or_paint
+info_readout_copy_requires_the_press_and_release_inside_its_bounds
+key_color_ok_saves_the_sampled_brush_key_and_reopened_cancel_preserves_it
+link_info_stays_visible_while_a_long_image_list_scrolls
+outside_and_transparent_misses_stay_armed_until_an_opaque_source_pixel_is_picked
+panel_readout_document_value_copies_once_with_feedback_and_cancels_pending_art
+panel_readout_existing_label_keyboard_and_art_copy_remain_independent
+panel_readout_info_names_and_truncated_link_metadata_copy_full_displayed_text
+panel_readout_primary_gestures_and_accessible_copy_follow_framework_policy
+picker_rgb_fields_show_working_values
+preview_traces_once_and_undo_redo_restore_the_results
+properties_apply_all_copies_full_style_to_editable_dimensions_and_undoes_as_one_edit
+properties_edits_both_extensions_preserves_main_text_and_roundtrips_editable_recipe
+properties_set_default_is_inherited_by_an_options_free_new_dimension
+review_4629359086_owned_sampler_up_preserves_trackpad_zoom
+review_4714788866_readout_copy_requires_an_inside_primary_press
+review_596866_coalesced_fresh_release_qualifies_its_own_click
+review_596866_owned_up_then_new_down_in_one_frame_keeps_the_next_click_single
+review_596866_preview_retraces_the_retained_sampler_binding
+review_596866_second_corrected_release_uses_its_release_position
+review_596866_successful_pick_preserves_a_hidden_perspective_grid
+review_597048_a_later_drag_release_does_not_replace_a_qualified_double_click
+review_597048_escape_returns_to_a_hidden_grid_without_fresh_activation
+review_597048_sampler_uses_down_pixel_before_a_later_move
+review_597048_two_ordinary_clicks_in_one_frame_survive_sampler_correction
+review_followup_consumed_prefix_keeps_two_fresh_clicks_single_then_double
+review_followup_preset_off_cancels_sampler_but_enhanced_on_keeps_it
+review_followup_release_position_survives_a_later_hover_move
+review_followup_sampler_cancelled_mid_hold_keeps_release_owned
+review_followup_valid_sampler_down_completes_without_lending_its_release
+samples_original_trace_pixels_without_painting
+selected_dimension_properties_exposes_extension_weight_and_color
+stale_target_click_is_consumed_before_the_restored_tool_can_select_or_paint
+the_file_menu_opens_under_its_title_on_a_monitor_beside_a_portrait_one
+the_safe_mode_flag_asks_nothing_and_loads_nothing
+

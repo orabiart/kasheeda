@@ -361,14 +361,16 @@ jobs:
           sort -u /tmp/all-failed.txt -o /tmp/all-failed.txt || true
           grep -v '^#' .github/known-linux-failures.txt | grep -v '^$' | tr -d '\r' | sed 's/ *$//' | sort -u > /tmp/known.txt || true
           comm -13 /tmp/known.txt /tmp/all-failed.txt > /tmp/new.txt || true
-          named=$(wc -l < /tmp/all-failed.txt); known=$(wc -l < /tmp/known.txt); new=$(wc -l < /tmp/new.txt)
+          comm -23 /tmp/known.txt /tmp/all-failed.txt > /tmp/quiet.txt || true
+          named=$(wc -l < /tmp/all-failed.txt); known=$(wc -l < /tmp/known.txt); new=$(wc -l < /tmp/new.txt); quiet=$(wc -l < /tmp/quiet.txt)
           {
             echo "### Failures in this run"
             echo ""
             echo "| | count |"
             echo "|---|---|"
             echo "| trials that failed | $named |"
-            echo "| on the known list | $known |"
+            echo "| Linux debt on the list | $known |"
+            echo "| debt that did not fail this run | $quiet |"
             echo "| **not on the known list** | **$new** |"
             echo ""
             if [ "$new" -gt 0 ]; then
@@ -379,6 +381,7 @@ jobs:
               echo '```'
             fi
           } >> "$GITHUB_STEP_SUMMARY"
+          echo "Linux debt: $known — $quiet did not fail this run, $new are new"
           echo "trials that failed: $named; on the known list: $known; not on it: $new"
           cat /tmp/new.txt
           if [ "$new" -gt 0 ]; then
