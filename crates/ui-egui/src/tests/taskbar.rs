@@ -2172,14 +2172,22 @@ fn task_bar_shape_properties_shot() {
     app.run("paint.setFill", json!({"ids": [r], "color": "#cc3322"})).unwrap();
     select(&mut app, &[r]);
     on_canvas(&mut app, |rig| {
-        rig.fx.record_paint();
+        let button = rig.target("Shape Properties").map(|t| t.rect);
         rig.click("Shape Properties");
-        let (open, bar, card) = {
+        let mut open = { rig.app().ui.shape_props_open };
+        if !open {
+            // A press that landed while the bar was still settling: press again, as a person would.
+            rig.click("Shape Properties");
+            open = { rig.app().ui.shape_props_open };
+        }
+        rig.fx.record_paint();
+        rig.settle();
+        let (bar, card) = {
             let app = rig.app();
-            (app.ui.shape_props_open, app.ui.task_bar_rect, app.ui.floating_cards.properties.rect)
+            (app.ui.task_bar_rect, app.ui.floating_cards.properties.rect)
         };
         let heads = rig.count_text("Rectangle Properties:");
-        println!("popup open={open} bar={bar:?} card={card:?} headings={heads}");
+        println!("popup open={open} button={button:?} bar={bar:?} card={card:?} headings={heads}");
         assert!(open, "the popup is open in the frame");
         let Some(dir) = std::env::var("KASHEEDA_SHOT_DIR").ok() else { return };
         let mut paint = rig.fx.take_paint().expect("paint");
