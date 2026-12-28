@@ -120,6 +120,8 @@ fn a_scrub_leaves_another_documents_undo_group_open() {
     app.session.execute("shape.rectangle", &json!({"x": 200, "y": 10, "width": 100, "height": 50})).unwrap();
     app.session.execute("document.activate", &json!({"index": 1})).unwrap();
     app.session.execute("shape.rectangle", &json!({"x": 10, "y": 10, "width": 100, "height": 50})).unwrap();
+    // The Transform panel's W label is what the drag takes hold of, and no panel is on screen until it is asked for.
+    app.run("window.panel", json!({"panel": "transform"})).unwrap();
     let ctx = crate::testing::ui_context();
     let other = |app: &VectorcraftApp| (app.session.documents()[0].undo_group.is_some(), objects(&app.session.documents()[0]));
     drag_w(&mut app, &ctx, 40.0, true);
@@ -166,6 +168,8 @@ fn a_scrub_closes_its_group_in_its_own_document_after_a_switch() {
     app.session.execute("edit.undoGroup.begin", &json!({})).unwrap();
     app.session.execute("document.activate", &json!({"index": 1})).unwrap();
     app.session.execute("shape.rectangle", &json!({"x": 10, "y": 10, "width": 100, "height": 50})).unwrap();
+    // The Transform panel's W label is what the drag takes hold of, and no panel is on screen until it is asked for.
+    app.run("window.panel", json!({"panel": "transform"})).unwrap();
     let ctx = crate::testing::ui_context();
     let undo = undo_len(&app);
     let mut w = None;

@@ -39,6 +39,9 @@ impl App {
     fn over(mut app: VectorcraftApp) -> Self {
         app.run("shape.rectangle", json!({"x": 200, "y": 150, "width": 20, "height": 20})).unwrap();
         app.run("shape.rectangle", json!({"x": 20, "y": 20, "width": 37, "height": 40})).unwrap();
+        // The field these tests type into and copy from is the Transform panel's W, and no panel is on screen until
+        // it is asked for: Show on Shape Creation only fires for a shape drawn inside a frame, and these are not.
+        app.run("window.panel", json!({"panel": "transform"})).unwrap();
         let mut a = Self::bare(app);
         for _ in 0..3 {
             a.frame(vec![]);
