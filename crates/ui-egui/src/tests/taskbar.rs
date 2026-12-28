@@ -126,7 +126,7 @@ impl Rig {
     fn type_into(&mut self, field: &str, value: &str) {
         let bar = {
             let app = self.app();
-            app.ui.task_bar_rect.map(|b| Rect::from_min_max(pos2(b[0], b[1]), pos2(b[2], b[3])))
+            app.ui.task_bar_rect.map(|b| Rect::from_min_max(egui::pos2(b[0], b[1]), egui::pos2(b[2], b[3])))
         };
         let mut runs = self.painted(field);
         let in_bar: Vec<Rect> = runs.iter().copied().filter(|r| bar.is_some_and(|b| b.contains(r.center()))).collect();
