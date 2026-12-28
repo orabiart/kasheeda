@@ -5,7 +5,7 @@ use craft::theme::{Srgba, Variant};
 use craft::ui::buttons::{Button, IconButton};
 use craft::ui::canvas::CanvasSpace;
 use craft::ui::canvas_controls::{TaskBar, TaskBarGrip, TaskBarHang};
-use craft::ui::contract::{Bind, Gap, Props as _, Show as _, ShowContainer as _, Trigger};
+use craft::ui::contract::{Bind, Gap, Props as _, Show as _, ShowContainer as _};
 use craft::ui::display::Text;
 use craft::ui::menu::PanelRow;
 use craft::ui::popover::Popover;
@@ -515,26 +515,18 @@ pub(super) fn task_bar(app: &mut VectorcraftApp, ui: &mut Ui, space: &CanvasSpac
                             && let NodeKind::Path { live: Some(live), .. } = &shape.kind
                         {
                             // The shape's properties in a popover that stays open while its fields and its
-                            // Corner dropdown are used; the popover keeps its own open state.
+                            // Corner dropdown are used; its open state is the app's, so it survives the pass.
                             let props = IconButton::new(IconSpec::svg(IconId::new("shapes"))).label(tl!("Shape Properties")).show(ui);
-                            let pointer = ui.ctx().input(|i| i.pointer.latest_pos());
-                            let at_layer = pointer.and_then(|p| ui.ctx().layer_id_at(p));
-                            eprintln!(
-                                "PROBE3 clicked={} hovered={} down={} rect={:?} pointer={:?} layer={:?} at_layer={:?} visible={}",
-                                props.response.clicked(),
-                                props.response.hovered(),
-                                props.response.is_pointer_button_down_on(),
-                                props.response.rect,
-                                pointer,
-                                ui.layer_id(),
-                                at_layer,
-                                ui.is_rect_visible(props.response.rect)
-                            );
-                            let out = Popover::new(tl!("Shape Properties"), Bind::kept())
-                                .overlay(|overlay| overlay.opened_by(&props.response, Trigger::Click))
+                            // The open state is the app's, written by the opener: a kept binding was never
+                            // written, so the button answered a click and nothing showed.
+                            let mut open = app.ui.shape_props_open;
+                            Popover::new(tl!("Shape Properties"), Bind::bound(&mut open))
+                                .opened_by(&props.response)
                                 .show(ui, |ui, _| crate::panels::transform::live_shape_rows(app, ui, shape, live, true));
-                            eprintln!("PROBE3 popover open={} closed={:?}", out.open, out.closed);
+                            app.ui.shape_props_open = open;
                         } else {
+                            // No live shape to show: the popover would have nothing to say.
+                            app.ui.shape_props_open = false;
                             // The Lock button is off in isolation mode, as Object › Lock › Selection is.
                             let lock = IconButton::new(IconSpec::svg(IconId::new("lock")))
                                 .label(tl!("Lock (⌘2)"))
