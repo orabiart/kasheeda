@@ -526,8 +526,9 @@ pub(super) fn task_bar(app: &mut VectorcraftApp, ui: &mut Ui, space: &CanvasSpac
                             }
                             // The button's own click opens it: the overlay's opener fired nowhere in the
                             // bar, so the click is read here and the app holds the open state.
+                            // A press on the button opens it; a press outside, or Escape, closes it.
                             if props.clicks > 0 {
-                                app.ui.shape_props_open = !app.ui.shape_props_open;
+                                app.ui.shape_props_open = true;
                             }
                             let mut open = app.ui.shape_props_open;
                             Popover::new(tl!("Shape Properties"), Bind::bound(&mut open))
