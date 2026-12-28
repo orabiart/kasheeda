@@ -174,10 +174,9 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
         && at.x + CARD_OUT > bar.min.x
         && bar.min.y > at.y
     {
-        let above = bar.min.y - GAP;
-        if above - at.y >= LEAST_ROOM {
-            limit = limit.min(above);
-        }
+        // However little room that leaves: a short card that scrolls still beats a bar that cannot be
+        // clicked, and the body scrolls from 120 points up.
+        limit = limit.min((bar.min.y - GAP).max(at.y + HEAD + 120.0));
     }
     let room = (limit - at.y - HEAD).max(120.0);
     let id = Id::new("kasheeda-properties-card");
