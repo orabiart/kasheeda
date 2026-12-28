@@ -70,6 +70,7 @@ impl Rig {
     /// floating cards name the same rows ("Stroke", "Fill"), and a trial of the bar's chip must press
     /// the bar's.
     fn click_in_bar(&mut self, name: &str) {
+        self.settle();
         let bar = {
             let app = self.app();
             app.ui.task_bar_rect.map(|b| Rect::from_min_max(egui::pos2(b[0], b[1]), egui::pos2(b[2], b[3])))
@@ -1328,8 +1329,15 @@ fn a_basic_shape_shows_its_properties_in_place_of_lock() {
             // An ellipse's heading is always drawn (its rows would be ambiguous without one), so the
             // Properties card already paints it: the popup is the second one, not the first.
             let card = rig.count_text(heading);
+            let button = rig.target("Shape Properties").map(|t| t.rect);
             rig.click("Shape Properties");
-            assert_eq!(rig.count_text(heading), card + 1, "{heading}: the popup adds its own heading");
+            let (open, bar) = {
+                let app = rig.app();
+                (app.ui.shape_props_open, app.ui.task_bar_rect)
+            };
+            let heads = rig.count_text(heading);
+            println!("{heading} card={card} button={button:?} bar={bar:?} open={open} headings={heads}");
+            assert_eq!(heads, card + 1, "{heading}: the popup adds its own heading");
         });
         assert!(!locked(&app, shape), "the button doesn't lock the shape");
     }
