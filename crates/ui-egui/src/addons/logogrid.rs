@@ -9,6 +9,7 @@ use craft::ui::buttons::Button;
 use craft::ui::choice::Checkbox;
 use craft::ui::contract::{Bind, Entry, Props as _, Show as _, ShowContainer as _};
 use craft::ui::display::{Shade, Text};
+use craft::ui::form::Field;
 use craft::ui::layout_components::Row;
 use craft::ui::pickers::Select;
 use craft::ui::style::Variant;
@@ -161,57 +162,86 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
     let selected = app.session.active().is_some_and(|d| !d.selection.is_empty());
     let mut form = std::mem::take(&mut app.addon_panels.logogrid);
 
-    let presets = [
-        Entry::new("presentation".to_owned(), tl!("Presentation")),
-        Entry::new("geometry".to_owned(), tl!("Geometry")),
-        Entry::new("arabic".to_owned(), tl!("Arabic logo")),
-        Entry::new("kufi".to_owned(), tl!("Square Kufic")),
-        Entry::new("qa".to_owned(), tl!("Quality check")),
-        Entry::new("all".to_owned(), tl!("Everything")),
-    ];
-    let picked = Select::new(tl!("Preset"), Bind::given(Mixed::Same(form.preset.clone())), &presets).show(ui);
-    if let Some(preset) = picked.events.committed() {
-        form.preset = preset.clone();
-        form.apply_preset();
-    }
+    // The controls scroll and the buttons stay at the panel's foot: at the dock's width the panel is
+    // taller than the room it is given, and a button below the fold is a button that is not there.
+    let room = (ui.available_height() - 104.0).max(160.0);
+    egui::ScrollArea::vertical().max_height(room).auto_shrink([false, false]).show(ui, |ui| {
+        let presets = [
+            Entry::new("presentation".to_owned(), tl!("Presentation")),
+            Entry::new("geometry".to_owned(), tl!("Geometry")),
+            Entry::new("arabic".to_owned(), tl!("Arabic logo")),
+            Entry::new("kufi".to_owned(), tl!("Square Kufic")),
+            Entry::new("qa".to_owned(), tl!("Quality check")),
+            Entry::new("all".to_owned(), tl!("Everything")),
+        ];
+        let picked = Select::new(tl!("Preset"), Bind::given(Mixed::Same(form.preset.clone())), &presets).show(ui);
+        if let Some(preset) = picked.events.committed() {
+            form.preset = preset.clone();
+            form.apply_preset();
+        }
 
-    section(tl!("Grids")).show(ui, |ui, _| {
-        Checkbox::new(Bind::bound(&mut form.bounds)).label(tl!("Bounds and centre lines")).show(ui);
-        Checkbox::new(Bind::bound(&mut form.clearspace)).label(tl!("Clear space")).show(ui);
-        Checkbox::new(Bind::bound(&mut form.modular)).label(tl!("Modular grid")).show(ui);
-        Checkbox::new(Bind::bound(&mut form.align)).label(tl!("Anchor alignment")).show(ui);
-        Checkbox::new(Bind::bound(&mut form.straight)).label(tl!("Straight edge extensions")).show(ui);
-        Checkbox::new(Bind::bound(&mut form.symmetry)).label(tl!("Symmetry axis")).show(ui);
+        section(tl!("Grids")).show(ui, |ui, _| {
+            Checkbox::new(Bind::bound(&mut form.bounds)).label(tl!("Bounds and centre lines")).show(ui);
+            Checkbox::new(Bind::bound(&mut form.clearspace)).label(tl!("Clear space")).show(ui);
+            Checkbox::new(Bind::bound(&mut form.modular)).label(tl!("Modular grid")).show(ui);
+            Checkbox::new(Bind::bound(&mut form.align)).label(tl!("Anchor alignment")).show(ui);
+            Checkbox::new(Bind::bound(&mut form.straight)).label(tl!("Straight edge extensions")).show(ui);
+            Checkbox::new(Bind::bound(&mut form.symmetry)).label(tl!("Symmetry axis")).show(ui);
+        });
+
+        // Each measurement is a field with its own name beside it, so a number is never left to guess
+        // at.
+        section(tl!("Measurements")).show(ui, |ui, _| {
+            Field::new(tl!("Clear space %")).show(ui, |ui, _| {
+                let clear = NumberField::new(tl!("Clear space %"), Bind::given(Some(form.clear_pct)))
+                    .id_salt("logogrid-clear")
+                    .range(5.0..=100.0)
+                    .show(ui);
+                if let Some(n) = clear.value().copied().flatten() {
+                    form.clear_pct = n;
+                }
+            });
+            Field::new(tl!("Grid divisions")).show(ui, |ui, _| {
+                let divisions = NumberField::new(tl!("Grid divisions"), Bind::given(Some(form.divisions)))
+                    .id_salt("logogrid-divisions")
+                    .range(2.0..=200.0)
+                    .show(ui);
+                if let Some(n) = divisions.value().copied().flatten() {
+                    form.divisions = n;
+                }
+            });
+            Field::new(tl!("Line margin %")).show(ui, |ui, _| {
+                let margin = NumberField::new(tl!("Line margin %"), Bind::given(Some(form.margin)))
+                    .id_salt("logogrid-margin")
+                    .range(0.0..=100.0)
+                    .show(ui);
+                if let Some(n) = margin.value().copied().flatten() {
+                    form.margin = n;
+                }
+            });
+            Field::new(tl!("Line weight")).show(ui, |ui, _| {
+                let stroke = NumberField::new(tl!("Line weight"), Bind::given(Some(form.stroke)))
+                    .id_salt("logogrid-stroke")
+                    .range(0.0..=1000.0)
+                    .show(ui);
+                if let Some(n) = stroke.value().copied().flatten() {
+                    form.stroke = n;
+                }
+            });
+        });
+
+        let themes =
+            [Entry::new("color".to_owned(), tl!("Color")), Entry::new("mono".to_owned(), tl!("Grey")), Entry::new("white".to_owned(), tl!("White"))];
+        let theme = Select::new(tl!("Colors"), Bind::given(Mixed::Same(form.theme.clone())), &themes).show(ui);
+        if let Some(theme) = theme.events.committed() {
+            form.theme = theme.clone();
+        }
+        Checkbox::new(Bind::bound(&mut form.replace)).label(tl!("Replace the last grid")).show(ui);
     });
 
-    section(tl!("Measurements")).show(ui, |ui, _| {
-        let clear = NumberField::new(tl!("Clear space %"), Bind::given(Some(form.clear_pct))).id_salt("logogrid-clear").range(5.0..=100.0).show(ui);
-        if let Some(n) = clear.value().copied().flatten() {
-            form.clear_pct = n;
-        }
-        let divisions =
-            NumberField::new(tl!("Divisions"), Bind::given(Some(form.divisions))).id_salt("logogrid-divisions").range(2.0..=200.0).show(ui);
-        if let Some(n) = divisions.value().copied().flatten() {
-            form.divisions = n;
-        }
-        let margin = NumberField::new(tl!("Line margin %"), Bind::given(Some(form.margin))).id_salt("logogrid-margin").range(0.0..=100.0).show(ui);
-        if let Some(n) = margin.value().copied().flatten() {
-            form.margin = n;
-        }
-        let stroke = NumberField::new(tl!("Line weight"), Bind::given(Some(form.stroke))).id_salt("logogrid-stroke").range(0.0..=1000.0).show(ui);
-        if let Some(n) = stroke.value().copied().flatten() {
-            form.stroke = n;
-        }
-    });
-
-    let themes =
-        [Entry::new("color".to_owned(), tl!("Color")), Entry::new("mono".to_owned(), tl!("Grey")), Entry::new("white".to_owned(), tl!("White"))];
-    let theme = Select::new(tl!("Colors"), Bind::given(Mixed::Same(form.theme.clone())), &themes).show(ui);
-    if let Some(theme) = theme.events.committed() {
-        form.theme = theme.clone();
-    }
-    Checkbox::new(Bind::bound(&mut form.replace)).label(tl!("Replace the last grid")).show(ui);
-
+    // The foot: the two buttons, what they say about the last draw, and the hint while nothing is
+    // selected.
+    ui.separator();
     let (mut drew, mut cleared) = (false, false);
     Row::new().show(ui, |ui, _| {
         drew = Button::new(tl!("Draw Grid")).variant(Variant::PRIMARY).enabled(selected).show(ui).clicked();
