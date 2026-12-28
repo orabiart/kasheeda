@@ -169,17 +169,15 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
             limit = above;
         }
     }
-    // The Contextual Task Bar's own room: a card standing on it takes the clicks of its actions, so
-    // the card stops above the bar where it has the room to.
-    if let Some(bar) = bar
-        && at.x < bar.max.x
-        && at.x + CARD_OUT > bar.min.x
-        && bar.min.y > at.y
-    {
-        // However little room that leaves: a short card that scrolls still beats a bar that cannot be
-        // clicked, and the body scrolls from 120 points up.
-        // A clearance, not just the bar's own top: the bar's fields sit a row above the rect it reports.
-        limit = limit.min((bar.min.y - BAR_CLEAR).max(at.y + HEAD + 120.0));
+    // The Contextual Task Bar's own room: a card standing on it takes the clicks of its actions and
+    // of the fields it draws a row above its own rect, so the card moves above the bar rather than
+    // shrinking onto it.
+    if let Some(bar) = bar {
+        let clear = Rect::from_min_max(pos2(bar.min.x, bar.min.y - BAR_CLEAR), pos2(bar.max.x, bar.max.y));
+        let card = Rect::from_min_size(at, vec2(CARD_OUT, height));
+        if card.intersects(clear) {
+            at.y = (clear.min.y - height - GAP).max(canvas.min.y + EDGE);
+        }
     }
     let room = (limit - at.y - HEAD).max(120.0);
     let id = Id::new("kasheeda-properties-card");
