@@ -28,6 +28,10 @@ fn app_with_rect() -> (VectorcraftApp, egui::Context) {
     let mut app = VectorcraftApp::new(Session::new(), Default::default());
     app.session.execute("file.new", &json!({"width": 400, "height": 300})).unwrap();
     app.session.execute("shape.rectangle", &json!({"x": 10, "y": 10, "width": 100, "height": 50})).unwrap();
+    // The Transform panel's W field is what these tests drag, and the panel is not on screen until it is
+    // asked for: Show on Shape Creation only fires for a shape drawn inside a frame, and this rectangle is
+    // made before the first one. Open it here, as Window › Transform does.
+    app.run("window.panel", json!({"panel": "transform"})).unwrap();
     (app, crate::testing::ui_context())
 }
 
