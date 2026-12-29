@@ -1549,3 +1549,71 @@ fn a_kashida_drag_writes_tatweels_into_the_text() {
     let NodeKind::Text(t) = &st.doc.node(id).expect("the type").kind else { panic!("the object is type") };
     assert_eq!(t.plain_text(), "بـــت", "three tatweels in the text itself");
 }
+
+/// The pointer itself stretches a join of type: the canvas handle over a selected type object is
+/// pressed, pulled left over six frames and let go, and the type's own text takes the tatweels. This
+/// is the path a hand drives, which `a_kashida_drag_writes_tatweels_into_the_text` skips: it calls
+/// `drag_handle` and so proves only that the command writes, never that the handle is reachable.
+#[test]
+fn the_pointer_stretches_a_join_of_type() {
+    use egui::{Event, Modifiers, PointerButton, vec2};
+    use vectorcraft_doc::{NodeId, NodeKind};
+    use vectorcraft_text::FontDb;
+    use vectorcraft_text::test_fonts::{ArabicFont, arabic_font};
+
+    let kind = ArabicFont::PresentationForms;
+    FontDb::global().add_font(arabic_font(kind).expect("the test font builds"));
+    let mut app = app_with_a_document();
+    let ctx = crate::testing::ui_context();
+    crate::testing::install(&ctx);
+    app.ui_ctx = Some(ctx.clone());
+    let id = app.run("text.create", json!({"x": 120, "y": 300, "text": "بت", "size": 140})).expect("a type object")["id"]
+        .as_u64()
+        .expect("the new type's id");
+    let id = NodeId(id);
+    app.run("text.setRangeStyle", json!({"id": id.0, "font": kind.family(), "style": "Regular"}))
+        .expect("the test face is in the font database");
+    app.run("select.set", json!({"ids": [id.0]})).expect("the type is selected");
+    let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(1200.0, 800.0));
+    let mut frame = |app: &mut VectorcraftApp, events: Vec<Event>| {
+        let raw = egui::RawInput { screen_rect: Some(screen), events, ..Default::default() };
+        let mut out = ctx.run_ui(raw, |ui| app.ui(ui));
+        out.textures_delta.clear();
+    };
+    frame(&mut app, Vec::new());
+    frame(&mut app, Vec::new());
+    let handles = crate::kashida_text::handles(&ctx);
+    println!("the type's handles: {handles:?}");
+    assert!(!handles.is_empty(), "the selected type has a join the pen can stretch: {:?}", app.ui.status);
+    let at = handles[0].1;
+    let button = |pressed, pos| Event::PointerButton { pos, button: PointerButton::Primary, pressed, modifiers: Modifiers::NONE };
+    frame(&mut app, vec![Event::PointerMoved(at)]);
+    frame(&mut app, vec![button(true, at)]);
+    for step in 1..=6 {
+        frame(&mut app, vec![Event::PointerMoved(at - vec2(10.0 * step as f32, 0.0))]);
+    }
+    frame(&mut app, vec![button(false, at - vec2(60.0, 0.0))]);
+    frame(&mut app, Vec::new());
+    let plain = {
+        let st = app.session.active().expect("a document");
+        let NodeKind::Text(t) = &st.doc.node(id).expect("the type").kind else { panic!("the object is type") };
+        t.plain_text()
+    };
+    println!("the text after the drag: {plain:?}; the status bar: {:?}", app.ui.status);
+    assert!(plain.contains('\u{0640}'), "the pointer wrote tatweels into the text: {plain:?} (status {:?})", app.ui.status);
+    // A click on the dot adds one more tatweel where it stands: a hand that presses and lets go
+    // expects the join to grow, and a pull that is shorter than one tatweel is no pull at all.
+    let again = crate::kashida_text::handles(&ctx).first().map(|(_, p)| *p).unwrap_or(at);
+    frame(&mut app, vec![Event::PointerMoved(again)]);
+    frame(&mut app, vec![button(true, again)]);
+    frame(&mut app, vec![button(false, again)]);
+    frame(&mut app, Vec::new());
+    let clicked = {
+        let st = app.session.active().expect("a document");
+        let NodeKind::Text(t) = &st.doc.node(id).expect("the type").kind else { panic!("the object is type") };
+        t.plain_text()
+    };
+    let tatweels = |s: &str| s.chars().filter(|c| *c == '\u{0640}').count();
+    println!("the text after a click on the dot: {clicked:?}; the status bar: {:?}", app.ui.status);
+    assert!(tatweels(&clicked) > tatweels(&plain), "the click added a tatweel: {plain:?} then {clicked:?} (status {:?})", app.ui.status);
+}
