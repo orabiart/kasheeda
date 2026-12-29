@@ -20,6 +20,7 @@ pub mod bullets_numbering;
 pub mod char_style_options;
 pub mod check_spelling;
 pub mod circle_options;
+pub mod pen_options;
 pub mod color_balance;
 pub mod color_group_options;
 pub mod color_guide_options;

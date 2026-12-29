@@ -633,6 +633,10 @@ pub fn open_options(app: &mut VectorcraftApp, tool: &str) -> Result<serde_json::
         // The Line Segment, Arc and grid tools: their Tool Options, the options of their next
         // drag and click.
         _ if crate::dialogs::shapes::OPTION_TOOLS.contains(&tool) => crate::dialogs::shapes::open_options(app, tool),
+        // The Pen and the anchor tools: the three settings the Pen keeps, which are preferences
+        // (the rubber band, add/delete on a path and the constrain angle) rather than options of
+        // the tool, so this dialog is a view of them.
+        "pen" | "addAnchor" | "deleteAnchor" | "anchorPoint" => Ok(crate::dialogs::pen_options::open(app)),
         // The Circle tool: what it shows while a circle is drawn, where its anchors go and how
         // the third point is placed.
         vectorcraft_tools::circle::ID => Ok(crate::dialogs::circle_options::open(app)),
@@ -798,6 +802,10 @@ pub fn control_bar_options(app: &mut VectorcraftApp, ui: &mut Ui) {
         arabic_pen_options(app, ui);
         return;
     }
+    if matches!(app.session.tool_id(), "pen" | "addAnchor" | "deleteAnchor" | "anchorPoint") {
+        pen_options(app, ui);
+        return;
+    }
     if app.session.tool_id() != "mirrorCut" {
         return;
     }
@@ -814,6 +822,33 @@ pub fn control_bar_options(app: &mut VectorcraftApp, ui: &mut Ui) {
         if let Some(value) = picked {
             app.run("tool.setOption", json!({ "key": key, "value": value })).ok();
         }
+    }
+}
+
+/// The Pen and anchor tools' Control bar: the three settings the Pen keeps. They are preferences
+/// (Enable Rubber Band for the Pen Tool, Disable Auto Add/Delete and the Constrain Angle), so the
+/// bar, the Preferences dialog and Pen Tool Options always agree; the Pen holds no copy of them.
+fn pen_options(app: &mut VectorcraftApp, ui: &mut Ui) {
+    let p = &app.session.prefs;
+    let (band, auto, angle) = (p.pen_rubber_band, !p.disable_auto_add_delete, p.constrain_angle);
+    let mut edits: Vec<(&str, Value)> = Vec::new();
+    let band_picked = Checkbox::new(Bind::given(band)).label(tl!("Rubber Band")).id_salt("penRubberBand").show(ui).value().copied();
+    if let Some(value) = band_picked.filter(|value| *value != band) {
+        edits.push(("penRubberBand", json!(value)));
+    }
+    let auto_picked = Checkbox::new(Bind::given(auto)).label(tl!("Add/Delete Anchor Points on Path")).id_salt("penAutoAddDelete").show(ui).value().copied();
+    if let Some(value) = auto_picked.filter(|value| *value != auto) {
+        edits.push(("disableAutoAddDelete", json!(!value)));
+    }
+    Divider::vertical().show(ui);
+    Field::new(tl!("Constrain Angle")).show(ui, |ui, _| {
+        let field = NumberField::new(tl!("Constrain Angle"), Bind::given(Some(angle))).range(-360.0..=360.0).fixed_decimals(1);
+        if let Some(v) = field.show(ui).value().copied().flatten().filter(|v| (*v - angle).abs() > 1e-9) {
+            edits.push(("constrainAngle", json!(v)));
+        }
+    });
+    for (key, value) in edits {
+        app.run("prefs.set", json!({ "key": key, "value": value })).ok();
     }
 }
 
