@@ -5,6 +5,8 @@
 //! has a tatweel glyph. So a face with no tatweel, or letters that do not join, show no handle at
 //! all. Dragging a handle along the line sets that join's tatweels through `text.setKashida` live —
 //! the type re-lays out under the hand — and the whole drag commits as one undo step named Kashida.
+//! A click on a handle adds one tatweel where it stands (Shift-click takes one away): a hand that
+//! presses and lets go should see the join grow, and a pull shorter than one tatweel is no pull.
 
 use craft::behavior::CanvasView;
 use egui::{Id, Rect, Sense, Stroke, Ui, vec2};
@@ -86,10 +88,10 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
             continue;
         }
         let lay = vectorcraft_text::layout(FontDb::global(), t);
-        // One tatweel's length in document points, for the drag: its advance at the type's size,
-        // through the object's own transform.
-        let per_tatweel = tatweel_advance(t);
         for &at in joins {
+            // One tatweel's length in document points, for the drag: its advance in the face and at the
+            // size of the run that holds this join, through the object's own transform.
+            let per_tatweel = tatweel_advance_at(t, at);
             let (top, _bottom) = vectorcraft_text::caret_position(&lay, at);
             let doc = t.xf * top;
             let screen = screen_point(view, doc);
@@ -113,7 +115,15 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
                 d.insert_temp(Id::new(HANDLES), list);
             });
             let hit = Rect::from_center_size(drawn.screen, vec2(HANDLE * 2.0, HANDLE * 2.0));
-            let resp = ui.interact(hit, handle_id, Sense::drag());
+            let resp = ui.interact(hit, handle_id, Sense::click_and_drag());
+            // A click lengthens the join by one tatweel where the dot stands (Shift-click takes one
+            // away): a hand that presses and lets go expects the join to grow, not to wait for a pull.
+            if resp.clicked() {
+                let start = current_count(app, *id, at);
+                let back = ui.ctx().input(|i| i.modifiers.shift);
+                let count = if back { start.saturating_sub(1) } else { (start + 1).min(MAX_TATWEELS as usize) };
+                live_run(app, "Kashida", "text.setKashida", json!({ "id": id.0, "at": at, "count": count }), Live::Released);
+            }
             if resp.drag_started() {
                 let start = current_count(app, *id, at);
                 let from = resp.interact_pointer_pos().unwrap_or(drawn.screen);
@@ -198,17 +208,29 @@ fn current_count(app: &mut VectorcraftApp, id: NodeId, at: usize) -> usize {
         .unwrap_or(0) as usize
 }
 
-/// One tatweel's advance in document points: the face's advance at the type's size, through the
-/// object's transform. Zero when the face has no tatweel, which shows no handle anyway.
-fn tatweel_advance(t: &TextObject) -> f64 {
-    let Some(run) = t.runs.first() else { return 0.0 };
-    let Some(face) = FontDb::global().face(&run.style.font_family, &run.style.font_style) else { return 0.0 };
+/// One tatweel's advance in document points at the join `at`: the advance in the face and at the size
+/// of the run that holds that byte, through the object's transform — the same face `text.setKashida`
+/// measures the join in. The first run's face is not it: a type of several runs took every pull for
+/// nothing when the first run's face had no tatweel of its own. Zero when the face has no tatweel.
+fn tatweel_advance_at(t: &TextObject, at: usize) -> f64 {
+    let mut start = 0;
+    let mut style = t.runs.last().map(|r| &r.style);
+    for run in &t.runs {
+        let end = start + run.text.len();
+        if at < end {
+            style = Some(&run.style);
+            break;
+        }
+        start = end;
+    }
+    let Some(style) = style else { return 0.0 };
+    let Some(face) = FontDb::global().face(&style.font_family, &style.font_style) else { return 0.0 };
     let gid = face.glyph_for('\u{0640}');
     let upem = face.units_per_em();
     if gid == 0 || upem <= 0.0 {
         return 0.0;
     }
-    let scale = run.style.size / upem;
+    let scale = style.size / upem;
     let (a, b) = (t.xf * vectorcraft_geom::Point::new(0.0, 0.0), t.xf * vectorcraft_geom::Point::new(face.advance(gid) * scale, 0.0));
     (b - a).hypot()
 }
@@ -223,6 +245,7 @@ fn screen_point(view: &CanvasView, p: vectorcraft_geom::Point) -> egui::Pos2 {
 mod tests {
     use super::*;
     use vectorcraft_doc::CharStyle;
+    use vectorcraft_doc::{TextObject, TextRun};
     use vectorcraft_text::test_fonts::{ArabicFont, arabic_font};
 
     fn style(kind: ArabicFont) -> CharStyle {
@@ -270,5 +293,18 @@ mod tests {
         assert_eq!(drag_count(2, 10_000.0, 10.0), 0, "no fewer than none");
         assert_eq!(drag_count(0, -10_000.0, 10.0), MAX_TATWEELS as usize, "no more than the command takes");
         assert_eq!(drag_count(2, -20.0, 0.0), 2, "a tatweel that takes no room changes nothing");
+    }
+
+    /// The drag measures a join in the face and at the size of the run that holds it, not the first
+    /// run's: a type of several runs took every pull for nothing when its first run's face had no
+    /// tatweel of its own.
+    #[test]
+    fn the_drag_measures_the_join_in_the_face_that_draws_it() {
+        let kind = joining_face();
+        let elsewhere = CharStyle { font_family: "no face of this name".into(), ..style(kind) };
+        let mut t = TextObject::point(vectorcraft_geom::Point::ZERO, "بت", style(kind));
+        t.runs = vec![TextRun::new("ب".to_owned(), elsewhere), TextRun::new("ت".to_owned(), style(kind))];
+        assert_eq!(tatweel_advance_at(&t, 0), 0.0, "the first run's face is not there");
+        assert!(tatweel_advance_at(&t, 2) > 0.0, "the join's own face has a tatweel");
     }
 }

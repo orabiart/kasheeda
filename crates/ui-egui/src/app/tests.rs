@@ -1594,9 +1594,26 @@ fn the_pointer_stretches_a_join_of_type() {
     }
     frame(&mut app, vec![button(false, at - vec2(60.0, 0.0))]);
     frame(&mut app, Vec::new());
-    let st = app.session.active().expect("a document");
-    let NodeKind::Text(t) = &st.doc.node(id).expect("the type").kind else { panic!("the object is type") };
-    let plain = t.plain_text();
+    let plain = {
+        let st = app.session.active().expect("a document");
+        let NodeKind::Text(t) = &st.doc.node(id).expect("the type").kind else { panic!("the object is type") };
+        t.plain_text()
+    };
     println!("the text after the drag: {plain:?}; the status bar: {:?}", app.ui.status);
     assert!(plain.contains('\u{0640}'), "the pointer wrote tatweels into the text: {plain:?} (status {:?})", app.ui.status);
+    // A click on the dot adds one more tatweel where it stands: a hand that presses and lets go
+    // expects the join to grow, and a pull that is shorter than one tatweel is no pull at all.
+    let again = crate::kashida_text::handles(&ctx).first().map(|(_, p)| *p).unwrap_or(at);
+    frame(&mut app, vec![Event::PointerMoved(again)]);
+    frame(&mut app, vec![button(true, again)]);
+    frame(&mut app, vec![button(false, again)]);
+    frame(&mut app, Vec::new());
+    let clicked = {
+        let st = app.session.active().expect("a document");
+        let NodeKind::Text(t) = &st.doc.node(id).expect("the type").kind else { panic!("the object is type") };
+        t.plain_text()
+    };
+    let tatweels = |s: &str| s.chars().filter(|c| *c == '\u{0640}').count();
+    println!("the text after a click on the dot: {clicked:?}; the status bar: {:?}", app.ui.status);
+    assert!(tatweels(&clicked) > tatweels(&plain), "the click added a tatweel: {plain:?} then {clicked:?} (status {:?})", app.ui.status);
 }
