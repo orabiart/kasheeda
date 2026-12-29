@@ -52,16 +52,34 @@ question is not "why are we not 9 MB" but "what is in our 134 MB that does not h
 
 ## Per crate
 
-**Pending.** It needs `cargo bloat` on a build with debug info:
+**Not obtained yet, and a GitHub-hosted runner has not managed it.**
+
+The command is:
 
 ```
 CARGO_PROFILE_RELEASE_STRIP=none CARGO_PROFILE_RELEASE_DEBUG=1 \
   cargo bloat --release -p kasheeda --crates -n 40
 ```
 
-`workflow_dispatch` of `.github/workflows/size-once.yml` produces it and uploads the output; paste
-the table here with the run id. Update this file when the dependency tree changes materially, not on
-every push.
+Three attempts, three different ways to lose the runner before the table exists:
+
+| Attempt | What happened |
+|---|---|
+| `measure.yml` job, run 52543304867 | the weighing step came back green and every step after it was skipped — the runner was gone |
+| `measure.yml` job, run 52549914651 | same shape: step 8 green, steps 9-12 skipped, job failed |
+| `size-once.yml`, run 52567104621 | the build ran 48 minutes and ended with `The runner has received a shutdown signal` / exit code 143 |
+
+A second full build with debug info is simply more than a hosted runner gives this project. To get the
+table, one of these has to change:
+
+- **a lighter debug level** — `CARGO_PROFILE_RELEASE_DEBUG=line-tables-only` (untried: less debug
+  info, so less memory and disk, but a smaller table too);
+- **a machine with more room** — a self-hosted runner or a workstation, running `size-once.yml`'s
+  two commands by hand;
+- **accept the section split above as the answer** and attribute the 103 MB of `.text` from the
+  dependency tree instead of from symbols.
+
+Update this file when the dependency tree changes materially, not on every push.
 
 ## Where the time goes (measured, for the same build)
 
