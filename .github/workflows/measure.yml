@@ -257,12 +257,16 @@ jobs:
           export KASHEEDA_STARTUP_TIMING=1
           export XDG_CONFIG_HOME="$PWD/.bench-config" XDG_DATA_HOME="$PWD/.bench-data"
           : > startup.txt
+          # KASHEEDA: every line here is a note, never the measurement. `grep` finding nothing and
+          # `head` closing a pipe both exit non-zero, and under `pipefail` either would fail the
+          # step after the launch it was measuring had already succeeded.
           for i in 1 2 3; do
-            echo "== launch $i" | tee -a startup.txt
+            echo "== launch $i" >> startup.txt
             xvfb-run -a -s "-screen 0 1440x900x24" timeout 45 ./target/release/kasheeda > "launch-$i.log" 2>&1 || true
-            grep -E "\[startup\]" "launch-$i.log" | tee -a startup.txt || echo "no startup line" | tee -a startup.txt
-            find "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" -name "*.log" 2>/dev/null | head -5 | while read -r f; do echo "($f)"; grep -E "\[startup\]" "$f" || true; done | tee -a startup.txt
+            grep -E "\[startup\]" "launch-$i.log" >> startup.txt 2>/dev/null || true
+            tail -20 "launch-$i.log" >> startup.txt 2>/dev/null || true
           done
+          cat startup.txt
       - name: Summary
         shell: bash
         run: |
