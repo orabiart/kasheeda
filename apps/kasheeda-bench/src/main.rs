@@ -107,7 +107,7 @@ fn run_once(dir: &std::path::Path) -> Vec<Step> {
     {
         let st = s.doc();
         match st {
-            Some(st) => {
+            Ok(st) => {
                 let total = st.history.bytes();
                 let mut rows = 0usize;
                 while st.history.state(&st.doc, rows).is_some() {
@@ -120,7 +120,7 @@ fn run_once(dir: &std::path::Path) -> Vec<Step> {
                     format!("{:.1} MB over {rows} rows (newest step serial {undo_len})", total as f64 / 1_048_576.0),
                 ));
             }
-            None => steps.push(Step::failed("history: bytes kept (10k objects)", "no document")),
+            Err(e) => steps.push(Step::failed("history: bytes kept (10k objects)", e)),
         }
         let start = Instant::now();
         let mut undone = 0usize;
