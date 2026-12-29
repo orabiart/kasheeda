@@ -17,10 +17,13 @@ jobs:
   bloat:
     name: per crate
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 300
     env:
+      # KASHEEDA: line tables only. A full `debug = 1` build is what lost the runner three times;
+      # this keeps the symbols cargo-bloat reads and drops the rest. LTO, opt-level and the rest of
+      # the shipping profile stay as they are — a size table from a different profile is a lie.
       CARGO_PROFILE_RELEASE_STRIP: none
-      CARGO_PROFILE_RELEASE_DEBUG: "1"
+      CARGO_PROFILE_RELEASE_DEBUG: line-tables-only
       CARGO_INCREMENTAL: 0
     steps:
       - uses: actions/checkout@v4
@@ -41,12 +44,15 @@ jobs:
         run: cargo install cargo-bloat --locked
       # KASHEEDA: one build, then two reads of it. `--release` here carries the debug info set in the
       # job environment, so both commands read the same binary.
+      # KASHEEDA: the log is written as the build goes, not at the end, so a runner taken away
+      # mid-build still leaves what it reached behind — that is the evidence the next decision
+      # needs. Only the package is built; the workspace's tests and tools are not.
       - name: Build with symbols
         shell: bash
         run: |
           set -o pipefail
-          cargo build --release -p kasheeda 2>&1 | tail -20
-          ls -l target/release/kasheeda
+          ( cargo build --release -p kasheeda 2>&1; echo "exit=$?" ) | tee build.log | tail -20
+          ls -l target/release/kasheeda | tee -a build.log || true
       - name: Per crate
         shell: bash
         run: |
@@ -80,6 +86,7 @@ jobs:
         with:
           name: size-once
           path: |
+            build.log
             bloat-crates.txt
             bloat-functions.txt
           if-no-files-found: warn
