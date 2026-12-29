@@ -1,6 +1,9 @@
 name: measure
 # KASHEEDA: the numbers, on every push to main. Nothing here changes the program: it builds it,
-# weighs it, times it and prints the result. Two things come out of it —
+# weighs it, times it and prints the result. The per-crate breakdown is NOT here: it needs a second
+# full build with debug info, and the runner was taken away during it every time. It lives in
+# docs/size-breakdown.md, produced once on a long runner. What this workflow watches is the total:
+# the binary's own size, against the run before. Two things come out of it —
 #   * the job summary, which is the table to read;
 #   * an artifact per run, so a number today has a number from last week beside it.
 # A metric that grew is a ::warning::, never a failure: bench numbers on this repository vary by up
@@ -22,87 +25,6 @@ env:
   CARGO_INCREMENTAL: 0
 
 jobs:
-  bloat:
-    name: what the code weighs
-    runs-on: ubuntu-latest
-    timeout-minutes: 300
-    steps:
-      - uses: actions/checkout@v4
-      - name: Free disk and add swap on the big volume
-        run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift || true
-          sudo swapoff -a || true
-          sudo fallocate -l 8G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile
-          free -m; df -h /
-      - name: System libraries
-        run: (sudo apt-get update || echo "apt update reported an error") && sudo apt-get install -y libxkbcommon-dev libwayland-dev libxcb1-dev libgtk-3-dev libssl-dev pkg-config mesa-vulkan-drivers libvulkan1
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-        with:
-          key: measure
-          cache-on-failure: true
-      - name: Install cargo-bloat
-        run: cargo install cargo-bloat --locked
-      # KASHEEDA: weighing every crate needs debug info, which the shipped profile strips. The
-      # variables below turn it back on for this build only; the product's profile is untouched.
-      - name: Per-crate size
-        continue-on-error: true
-        shell: bash
-        env:
-          CARGO_PROFILE_RELEASE_STRIP: none
-          CARGO_PROFILE_RELEASE_DEBUG: "1"
-        run: |
-          set -o pipefail
-          cargo bloat --release -p kasheeda --crates -n 40 2>&1 | tail -60 | tee bloat-crates.txt
-      - name: Biggest functions
-        continue-on-error: true
-        shell: bash
-        env:
-          CARGO_PROFILE_RELEASE_STRIP: none
-          CARGO_PROFILE_RELEASE_DEBUG: "1"
-        run: |
-          set -o pipefail
-          cargo bloat --release -p kasheeda -n 40 2>&1 | tail -60 | tee bloat-functions.txt
-      - name: The program's own sections
-        continue-on-error: true
-        shell: bash
-        run: |
-          set -o pipefail
-          f=target/release/kasheeda
-          [ -f "$f" ] || { echo "no binary was built"; exit 0; }
-          stat -c '%s bytes  %n' "$f" | tee sections.txt
-          size "$f" | tee -a sections.txt
-          readelf -SW "$f" | awk '$2 ~ /^\./ {print $2, $6, $7}' | sort -k3 -n -r | head -12 | tee -a sections.txt
-      - name: Summary
-        shell: bash
-        run: |
-          {
-            echo "## what the code weighs"
-            echo
-            echo '```'
-            cat sections.txt 2>/dev/null || echo "no section listing"
-            echo '```'
-            echo
-            echo "### per crate"
-            echo '```'
-            cat bloat-crates.txt 2>/dev/null || echo "cargo bloat printed nothing"
-            echo '```'
-            echo
-            echo "### biggest functions"
-            echo '```'
-            cat bloat-functions.txt 2>/dev/null || echo "cargo bloat printed nothing"
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: bloat
-          path: |
-            bloat-crates.txt
-            bloat-functions.txt
-            sections.txt
-          if-no-files-found: warn
-
   bench:
     name: the engine's numbers
     runs-on: ubuntu-latest
@@ -250,6 +172,18 @@ jobs:
           set -o pipefail
           cargo build --release -p kasheeda 2>&1 | tail -20
           ls -l target/release/kasheeda
+      # KASHEEDA: the total is what a build can move without anyone noticing. It costs no extra
+      # build — the binary is the one the launch below runs.
+      - name: The binary's own size
+        shell: bash
+        run: |
+          set -o pipefail
+          f=target/release/kasheeda
+          bytes=$(stat -c %s "$f")
+          echo "$bytes" > size.txt
+          echo "$(du -b "$f" | cut -f1) bytes  $f" | tee size-note.txt
+          size "$f" | tee -a size-note.txt
+          readelf -SW "$f" | awk '$2 ~ /^\./ {print $2, $6, $7}' | sort -k3 -n -r | head -8 | tee -a size-note.txt
       - name: Time a launch to the first frame
         shell: bash
         run: |
@@ -271,6 +205,12 @@ jobs:
         shell: bash
         run: |
           {
+            echo "## the binary"
+            echo
+            echo '```'
+            cat size-note.txt 2>/dev/null || echo "no size listing"
+            echo '```'
+            echo
             echo "## launch to the first frame (xvfb, $(nproc) vCPU)"
             echo
             echo '```'
@@ -283,5 +223,45 @@ jobs:
           name: startup
           path: |
             startup.txt
+            size.txt
+            size-note.txt
             launch-*.log
           if-no-files-found: warn
+      # KASHEEDA: 5% of a 134 MB binary is 6.7 MB — a dependency that arrives, a second copy of
+      # something, an asset nobody noticed. A warning, never a failure: a big jump is a reason to
+      # look at docs/size-breakdown.md, and the run that made it is the one to look at.
+      - name: The run before this one
+        continue-on-error: true
+        uses: dawidd6/action-download-artifact@v6
+        with:
+          workflow: measure.yml
+          branch: main
+          name: startup
+          path: previous
+          search_artifacts: true
+          if_no_artifact_found: ignore
+      - name: Size against the last run
+        shell: bash
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import os
+          def read(p):
+              try:
+                  return int(open(p).read().strip())
+              except Exception:
+                  return None
+          now = read("size.txt")
+          was = read("previous/size.txt")
+          print("## size against the last run on main\n")
+          if now is None:
+              print("No size was read this run.")
+          elif was is None:
+              print(f"No earlier size to compare with — this run is the baseline: {now:,} bytes.")
+          else:
+              pct = (now - was) / was * 100.0
+              print(f"| before | now | change |")
+              print("|---|---:|---:|")
+              print(f"| {was:,} bytes | {now:,} bytes | {pct:+.2f}% |")
+              if pct >= 5.0:
+                  print(f"\n::warning title=binary grew::{now:,} bytes, {pct:+.1f}% on {was:,} — check docs/size-breakdown.md")
+          PY

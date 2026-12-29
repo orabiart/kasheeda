@@ -1,0 +1,85 @@
+name: size-once
+# KASHEEDA: the per-crate size table, produced deliberately and pasted into docs/size-breakdown.md.
+#
+# It is not in the periodic workflow because it needs a second full build with debug info (a
+# different profile, so the cache does not carry over), and the runner was taken away during that
+# build every time the periodic workflow tried it. Run this by hand when the dependency tree
+# changes materially, then paste the table into the doc with the run id.
+on:
+  workflow_dispatch:
+concurrency:
+  group: size-once
+  cancel-in-progress: false
+permissions:
+  contents: read
+
+jobs:
+  bloat:
+    name: per crate
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      CARGO_PROFILE_RELEASE_STRIP: none
+      CARGO_PROFILE_RELEASE_DEBUG: "1"
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk and add swap on the big volume
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift || true
+          sudo swapoff -a || true
+          sudo fallocate -l 8G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile
+          free -m; df -h /
+      - name: System libraries
+        run: (sudo apt-get update || echo "apt update reported an error") && sudo apt-get install -y libxkbcommon-dev libwayland-dev libxcb1-dev libgtk-3-dev libssl-dev pkg-config mesa-vulkan-drivers libvulkan1
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: size-once
+          cache-on-failure: true
+      - name: Install cargo-bloat
+        run: cargo install cargo-bloat --locked
+      # KASHEEDA: one build, then two reads of it. `--release` here carries the debug info set in the
+      # job environment, so both commands read the same binary.
+      - name: Build with symbols
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo build --release -p kasheeda 2>&1 | tail -20
+          ls -l target/release/kasheeda
+      - name: Per crate
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo bloat --release -p kasheeda --crates -n 40 2>&1 | tail -60 | tee bloat-crates.txt
+      - name: Biggest functions
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo bloat --release -p kasheeda -n 40 2>&1 | tail -60 | tee bloat-functions.txt
+      - name: Summary
+        shell: bash
+        run: |
+          {
+            echo "## what the code weighs"
+            echo
+            echo "Paste this into docs/size-breakdown.md with this run's id: $GITHUB_RUN_ID"
+            echo
+            echo "### per crate"
+            echo '```'
+            cat bloat-crates.txt
+            echo '```'
+            echo
+            echo "### biggest functions"
+            echo '```'
+            cat bloat-functions.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: size-once
+          path: |
+            bloat-crates.txt
+            bloat-functions.txt
+          if-no-files-found: warn
