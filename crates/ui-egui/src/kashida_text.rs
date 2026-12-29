@@ -9,6 +9,9 @@
 //! presses and lets go should see the join grow, and a pull shorter than one tatweel is no pull.
 
 use craft::behavior::CanvasView;
+use craft::theme::variant::Tone;
+use craft::ui::runtime::env::WindowKey;
+use craft::ui::runtime::toast::{self, Toast};
 use egui::{Id, Rect, Sense, Stroke, Ui, vec2};
 use serde_json::json;
 use vectorcraft_doc::{NodeId, NodeKind, TextObject};
@@ -122,7 +125,7 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
                 let start = current_count(app, *id, at);
                 let back = ui.ctx().input(|i| i.modifiers.shift);
                 let count = if back { start.saturating_sub(1) } else { (start + 1).min(MAX_TATWEELS as usize) };
-                live_run(app, "Kashida", "text.setKashida", json!({ "id": id.0, "at": at, "count": count }), Live::Released);
+                set_kashida(app, ui, *id, at, count, Live::Released);
             }
             if resp.drag_started() {
                 let start = current_count(app, *id, at);
@@ -138,12 +141,30 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
                 let travel = (now.x - drag.from.x) as f64 / zoom;
                 let count = drag_count(drag.start, travel, drag.per_tatweel);
                 let phase = if resp.drag_stopped() { Live::Released } else { Live::Dragging };
-                live_run(app, "Kashida", "text.setKashida", json!({ "id": id.0, "at": at, "count": count }), phase);
+                set_kashida(app, ui, *id, at, count, phase);
             }
+            // Three states a hand reads without being told: at rest a small disc on the edge colour, under
+            // the pointer a bigger one in the ink colour, and held a bigger one again filled with the
+            // accent — so a press that is about to stretch a join looks like one before it moves.
             let hot = resp.hovered() || resp.dragged();
-            painter.circle_filled(drawn.screen, if hot { HANDLE * 0.62 } else { HANDLE * 0.5 }, if hot { ink } else { edge });
-            painter.circle_stroke(drawn.screen, if hot { HANDLE * 0.62 } else { HANDLE * 0.5 }, Stroke::new(1.5, ink));
+            let held = resp.is_pointer_button_down_on() || resp.dragged();
+            let radius = if held { HANDLE * 0.74 } else if hot { HANDLE * 0.62 } else { HANDLE * 0.5 };
+            let fill = if held { ui.visuals().selection.bg_fill } else if hot { ink } else { edge };
+            painter.circle_filled(drawn.screen, radius, fill);
+            painter.circle_stroke(drawn.screen, radius, Stroke::new(if held { 2.5 } else { 1.5 }, ink));
         }
+    }
+}
+
+/// Sets join `at` of type `id` to `count` tatweels. A refusal is a toast over the canvas as well as the
+/// status bar's line: a message where the hand is looking is the difference between a tool that says
+/// why it will not stretch a join and one that looks broken.
+fn set_kashida(app: &mut VectorcraftApp, ui: &Ui, id: NodeId, at: usize, count: usize, phase: Live) {
+    let was = app.ui.status.clone();
+    live_run(app, "Kashida", "text.setKashida", json!({ "id": id.0, "at": at, "count": count }), phase);
+    if phase == Live::Released && app.ui.status != was && !app.ui.status.is_empty() {
+        let message = app.ui.status.clone();
+        toast::post(ui.ctx(), &WindowKey::main(), Toast::new(message).tone(Tone::Bad).timeout(Some(8.0)));
     }
 }
 
