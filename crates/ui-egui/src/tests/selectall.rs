@@ -270,32 +270,42 @@ fn copied(out: &egui::FullOutput) -> Vec<String> {
 }
 
 /// #516: Ctrl/Cmd+C, X and V in a focused field (the window's own clipboard keys, which egui sends
-/// as Copy, Cut and Paste events) edit the field's text, never the art.
+/// as Copy, Cut and Paste events) edit the field's text, never the art. The Transform panel's W field
+/// and the Color panel's hex share a tab group, so each is reached with its own panel in front, as a
+/// person reaches them; both go through the same trial.
 #[test]
 fn the_clipboard_keys_in_a_focused_field_edit_its_text() {
     let mut a = App::new();
+    for _ in 0..3 {
+        a.frame(vec![]);
+    }
+    clipboard_keys_in(&mut a, "37 pt");
+    // Activating Color brings its tab in front, which takes the Transform panel off screen.
     a.app.run("window.panel", json!({"panel": "color"})).unwrap();
     for _ in 0..3 {
         a.frame(vec![]);
     }
-    for text in ["37 pt", "FFFFFF"] {
-        let (id, rect) = a.field(text);
-        a.frame(vec![Event::PointerMoved(rect.center()), click(rect.center(), true)]);
-        a.frame(vec![click(rect.center(), false)]);
-        a.frame(vec![press(Key::A, Modifiers::COMMAND)]);
-        assert!(a.has_keyboard(id), "{text}: the field has the keyboard");
-        let out = a.frame(vec![Event::Copy]);
-        assert_eq!(copied(&out), [text], "Copy copies the field's text");
-        assert!(a.app.session.clipboard.is_empty(), "{text}: no art copied");
-        let out = a.frame(vec![Event::Cut]);
-        assert_eq!(copied(&out), [text], "Cut cuts the field's text");
-        a.frame(vec![Event::Paste("12".into())]);
-        // A number field's value is its text and the unit painted after it.
-        let text = a.field_text(id).unwrap_or_default();
-        assert!(text.strip_prefix("12").is_some_and(|unit| unit.is_empty() || unit.starts_with(' ')), "Paste pastes into the field: {text:?}");
-        assert_eq!(a.selected(), 1, "{text}: the art stays");
-        a.frame(vec![press(Key::Escape, Modifiers::NONE)]);
-    }
+    clipboard_keys_in(&mut a, "FFFFFF");
+}
+
+/// Cmd+A, Copy, Cut and Paste on the field showing `text`: they edit its text and never the art.
+fn clipboard_keys_in(a: &mut App, text: &str) {
+    let (id, rect) = a.field(text);
+    a.frame(vec![Event::PointerMoved(rect.center()), click(rect.center(), true)]);
+    a.frame(vec![click(rect.center(), false)]);
+    a.frame(vec![press(Key::A, Modifiers::COMMAND)]);
+    assert!(a.has_keyboard(id), "{text}: the field has the keyboard");
+    let out = a.frame(vec![Event::Copy]);
+    assert_eq!(copied(&out), [text], "Copy copies the field's text");
+    assert!(a.app.session.clipboard.is_empty(), "{text}: no art copied");
+    let out = a.frame(vec![Event::Cut]);
+    assert_eq!(copied(&out), [text], "Cut cuts the field's text");
+    a.frame(vec![Event::Paste("12".into())]);
+    // A number field's value is its text and the unit painted after it.
+    let shown = a.field_text(id).unwrap_or_default();
+    assert!(shown.strip_prefix("12").is_some_and(|unit| unit.is_empty() || unit.starts_with(' ')), "{text}: Paste pastes into the field: {shown:?}");
+    assert_eq!(a.selected(), 1, "{text}: the art stays");
+    a.frame(vec![press(Key::Escape, Modifiers::NONE)]);
 }
 
 /// The rectangle of the text `text` painted last in a frame's output.
