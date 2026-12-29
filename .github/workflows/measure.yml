@@ -10,7 +10,7 @@ name: measure
 # to 60% between runners (see bench.yml), so a hard gate would fail on the runner, not on the code.
 on:
   push:
-    branches: [main, kasheeda/measure-ci]
+    branches: [main, kasheeda/undo-measure]
   workflow_dispatch:
 concurrency:
   group: measure-${{ github.ref }}
