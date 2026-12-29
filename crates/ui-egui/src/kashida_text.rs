@@ -20,6 +20,16 @@ const HANDLE: f32 = 11.0;
 /// The most tatweels one join takes, as `text.setKashida` allows.
 const MAX_TATWEELS: f64 = 64.0;
 
+/// KASHEEDA (test): where this pass put the handles, for a trial that drags one of them.
+#[cfg(test)]
+const HANDLES: &str = "kashida-text-handles";
+
+/// KASHEEDA (test): the handles the last pass drew, each with the byte of its join.
+#[cfg(test)]
+pub(crate) fn handles(ctx: &egui::Context) -> Vec<(usize, egui::Pos2)> {
+    ctx.data(|d| d.get_temp::<Vec<(usize, egui::Pos2)>>(Id::new(HANDLES))).unwrap_or_default()
+}
+
 /// A join of the selected type where a kashida may go: its first byte, the tatweels it holds now,
 /// and where its handle sits on screen.
 #[derive(Clone, Copy, Debug)]
@@ -40,6 +50,8 @@ struct Drag {
 }
 
 pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: Rect) {
+    #[cfg(test)]
+    ui.ctx().data_mut(|d| d.insert_temp(Id::new(HANDLES), Vec::<(usize, egui::Pos2)>::new()));
     if app.ui.screen_mode >= 3 || app.any_dialog_open() {
         return;
     }
@@ -94,6 +106,12 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, can
             {
                 drawn.screen = drag.from;
             }
+            #[cfg(test)]
+            ui.ctx().data_mut(|d| {
+                let mut list = d.get_temp::<Vec<(usize, egui::Pos2)>>(Id::new(HANDLES)).unwrap_or_default();
+                list.push((at, drawn.screen));
+                d.insert_temp(Id::new(HANDLES), list);
+            });
             let hit = Rect::from_center_size(drawn.screen, vec2(HANDLE * 2.0, HANDLE * 2.0));
             let resp = ui.interact(hit, handle_id, Sense::drag());
             if resp.drag_started() {
