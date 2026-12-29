@@ -286,9 +286,10 @@ impl<'a, T: Value + MemoProps + PlainData + 'static> ToolRail<'a, T> {
 
     /// The Edit Toolbar button as the rail's last cell, named `label`: the cell whose click the host turns
     /// into its drawer ([`ToolRailOutput::edit_toolbar`]). A rail without it lays out its slots alone, and a
-    /// rail with an odd number of slots ends on a row with one empty cell beside the last tool.
+    /// rail with an odd number of slots ends on a row with one empty cell beside the last tool. (The
+    /// component's derive already gives a setter the field's name, so this one is `edit_cell`.)
     #[must_use]
-    pub fn edit_toolbar(mut self, label: impl Into<Label>) -> Self {
+    pub fn edit_cell(mut self, label: impl Into<Label>) -> Self {
         self.edit_toolbar = Some(label.into());
         self
     }

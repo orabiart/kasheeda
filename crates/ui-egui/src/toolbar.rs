@@ -470,7 +470,7 @@ fn show_rail(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, m
         rail = rail.footer_scrolls();
         // KASHEEDA: Edit Toolbar is the grid's last cell, as the reference app has it, so a rail of an
         // odd number of slots ends on a full row instead of on one tool and an empty cell.
-        rail = rail.edit_toolbar(tl!("Edit Toolbar"));
+        rail = rail.edit_cell(tl!("Edit Toolbar"));
     }
     // KASHEEDA: the comp's bottom button names the drawer and how many tools it holds; it spans the
     // rail's whole width under the grid, so the footer draws it rather than a grid cell.
