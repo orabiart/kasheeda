@@ -100,6 +100,56 @@ fn run_once(dir: &std::path::Path) -> Vec<Step> {
     let build = start.elapsed();
     steps.push(Step::done("create 10 000 objects", build, format!("{:.0} objects/s, {made} made", made as f64 / build.as_secs_f64())));
 
+    // KASHEEDA: what the undo history keeps of a 10 000-object document. The number the size of a
+    // step is compared against: `HistoryEntry::bytes` is the unshared part of the document a step
+    // holds, and the sum is what the budget pays for. Undo and redo are timed on the same document
+    // so a step's cost is a measurement, not a guess.
+    {
+        let st = s.doc();
+        match st {
+            Some(st) => {
+                let total = st.history.bytes();
+                let mut rows = 0usize;
+                while st.history.state(&st.doc, rows).is_some() {
+                    rows += 1;
+                }
+                let undo_len = st.history.step().0;
+                steps.push(Step::done(
+                    "history: bytes kept (10k objects)",
+                    Duration::ZERO,
+                    format!("{:.1} MB over {rows} rows (newest step serial {undo_len})", total as f64 / 1_048_576.0),
+                ));
+            }
+            None => steps.push(Step::failed("history: bytes kept (10k objects)", "no document")),
+        }
+        let start = Instant::now();
+        let mut undone = 0usize;
+        for _ in 0..100 {
+            if s.execute("edit.undo", &json!({})).is_ok() {
+                undone += 1;
+            }
+        }
+        let took = start.elapsed();
+        steps.push(Step::done(
+            "undo ×100 (10k objects)",
+            took,
+            format!("{undone} undone, {:.3} ms each", took.as_secs_f64() * 1000.0 / undone.max(1) as f64),
+        ));
+        let start = Instant::now();
+        let mut redone = 0usize;
+        for _ in 0..100 {
+            if s.execute("edit.redo", &json!({})).is_ok() {
+                redone += 1;
+            }
+        }
+        let took = start.elapsed();
+        steps.push(Step::done(
+            "redo ×100 (10k objects)",
+            took,
+            format!("{redone} redone, {:.3} ms each", took.as_secs_f64() * 1000.0 / redone.max(1) as f64),
+        ));
+    }
+
     // KASHEEDA: is the per-call cost constant, or does it grow with the document? Three sizes in
     // fresh sessions answer that with numbers: a flat ms/call is the command layer's own price, a
     // rising one is the document being read or copied on every call.
