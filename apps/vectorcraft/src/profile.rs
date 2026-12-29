@@ -82,11 +82,43 @@ fn prefs_dir_with(
 
 /// The platform's settings folder of Kasheeda, or of DrawCraft (`legacy`).
 fn platform_dir(os: &str, legacy: bool, env: &impl Fn(&str) -> Option<OsString>) -> Option<PathBuf> {
-    let (name, lower) = if legacy { ("DrawCraft", "drawcraft") } else { ("Kasheeda", "vectorcraft") };
+    // KASHEEDA: the folder carries the program's name on every platform. It was `vectorcraft`
+    // under the XDG folders until this version, and Mohammed's rule is that the old name is gone;
+    // `migrate_xdg_folder` moves a folder left under it rather than starting the user empty.
+    let (name, lower) = if legacy { ("DrawCraft", "drawcraft") } else { ("Kasheeda", "kasheeda") };
     match os {
         "macos" => env("HOME").map(|p| PathBuf::from(p).join("Library/Application Support").join(name)),
         "windows" => env("APPDATA").map(|p| PathBuf::from(p).join(name)),
-        _ => env("XDG_CONFIG_HOME").map(PathBuf::from).or_else(|| env("HOME").map(|p| PathBuf::from(p).join(".config"))).map(|p| p.join(lower)),
+        _ => {
+            let dir = env("XDG_CONFIG_HOME").map(PathBuf::from).or_else(|| env("HOME").map(|p| PathBuf::from(p).join(".config"))).map(|p| p.join(lower))?;
+            migrate_xdg_folder(&dir);
+            Some(dir)
+        }
+    }
+}
+
+/// Moves a settings folder left under the old name (`vectorcraft`) to `dir`, once per process, and
+/// only when `dir` itself does not exist: a profile that has already been made is never touched,
+/// and a folder that cannot be moved is logged and left where it is rather than lost.
+fn migrate_xdg_folder(dir: &Path) {
+    // The folder this process has already looked at: the settings path is asked for many times in
+    // a run, and the answer cannot change after the first move. Keyed by the path so a test that
+    // asks about another folder still gets its own move.
+    static SEEN: OnceLock<std::sync::Mutex<Option<PathBuf>>> = OnceLock::new();
+    let seen = SEEN.get_or_init(|| std::sync::Mutex::new(None));
+    let mut last = seen.lock().unwrap_or_else(|e| e.into_inner());
+    if last.as_deref() == Some(dir) {
+        return;
+    }
+    *last = Some(dir.to_path_buf());
+    let Some(parent) = dir.parent() else { return };
+    let old = parent.join("vectorcraft");
+    if dir.exists() || !old.exists() {
+        return;
+    }
+    match std::fs::rename(&old, dir) {
+        Ok(()) => log::info!("the settings folder moved from {} to {}", old.display(), dir.display()),
+        Err(e) => log::warn!("the settings folder {} could not be moved to {}: {e}", old.display(), dir.display()),
     }
 }
 
@@ -282,7 +314,7 @@ mod tests {
         assert_eq!(prefs_dir_with("macos", false, environment, installed, None), Some("/user/Library/Application Support/Kasheeda".into()));
         assert_eq!(prefs_dir_with("macos", true, environment, installed, None), Some("/user/Library/Application Support/DrawCraft".into()));
         assert_eq!(prefs_dir_with("windows", false, environment, installed, None), Some("/roaming/Kasheeda".into()));
-        assert_eq!(prefs_dir_with("linux", false, environment, installed, None), Some("/xdg-config/vectorcraft".into()));
+        assert_eq!(prefs_dir_with("linux", false, environment, installed, None), Some("/xdg-config/kasheeda".into()));
         assert_eq!(
             prefs_dir_with("linux", true, |key| if key == "HOME" { environment(key) } else { None }, installed, None),
             Some("/user/.config/drawcraft".into())
