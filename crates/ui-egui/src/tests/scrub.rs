@@ -199,6 +199,8 @@ fn scrubbing_an_artboards_w_is_one_undo_step() {
     let mut app = VectorcraftApp::new(Session::new(), Default::default());
     app.session.execute("file.new", &json!({"width": 400, "height": 300})).unwrap();
     app.select_tool("artboard");
+    // The Transform panel's W label is what the drag takes hold of, and no panel is on screen until it is asked for.
+    app.run("window.panel", json!({"panel": "transform"})).unwrap();
     let ctx = crate::testing::ui_context();
     let board = |app: &VectorcraftApp| app.session.doc().unwrap().doc.artboards[0].rect.width();
     let undo = undo_len(&app);
