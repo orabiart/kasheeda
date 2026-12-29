@@ -203,6 +203,40 @@ jobs:
           set -o pipefail
           cargo test -p vectorcraft-brush --lib --no-fail-fast 2>&1 | tail -200 | tee shot-brush.log
 
+      # KASHEEDA: the tools crate is the one this work changes every day, and its trials ran
+      # nowhere: the full run tested ui-egui and engine only, so a broken tool test read as green
+      # (51d7759's Backspace trial failed while the full run on the same commit was green). It runs
+      # here, through the same known list as the rest, and only when the crate itself changed: a UI
+      # run should not wait for 1504 trials that cannot be about it.
+      - name: Did the tools crate change
+        id: tools
+        shell: bash
+        run: |
+          set -o pipefail
+          changed=false
+          # A push says what it brought; a dispatch says what its branch has that main does not. A
+          # dispatch on main itself has no range to read, and it is asked for when main is what
+          # needs checking, so it runs the crate: a manual full run on main is the moment the gate
+          # is wanted, not the moment to save its trials.
+          if [ -n "${{ github.event.before }}" ] && git fetch -q --depth=1 origin "${{ github.event.before }}" 2>/dev/null; then
+            if git diff --name-only FETCH_HEAD HEAD | grep -q '^crates/tools/'; then changed=true; fi
+          elif [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            changed=true
+          elif git fetch -q --depth=1 origin main 2>/dev/null && git diff --name-only FETCH_HEAD HEAD | grep -q '^crates/tools/'; then
+            changed=true
+          fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          echo "crates/tools changed: $changed"
+
+      - name: The tools crate's tests
+        if: steps.tools.outputs.changed == 'true'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p shots
+          KASHEEDA_SHOT_DIR=$PWD/shots timeout 1800 cargo test -p vectorcraft-tools --lib --no-fail-fast -- --nocapture 2>&1 | tee shots/shot-tools.log | tail -20
+
       - name: "Window screenshot test: the panels"
         continue-on-error: true
         shell: bash
@@ -352,7 +386,7 @@ jobs:
           # so both shapes are taken.
           names() { { grep -a -A 400 '^failures:$' "$1" 2>/dev/null | grep -a -oE '^    [a-zA-Z_0-9:]+$' | sed 's/^ *//'; } || true; }
           : > /tmp/all-failed.txt
-          for f in shots/shot-rest-a.log shots/integration-*.log shot-panels.log shot-dialogs.log shot-sixteen-serial.log shot-interaction.log shot-brush.log shot-window.log shot-app.log shot-alternates.log shot-sides.log shot-kashida.log shot-kashida-drag.log shot-pointer.log; do
+          for f in shots/shot-rest-a.log shots/integration-*.log shot-panels.log shot-dialogs.log shot-sixteen-serial.log shot-interaction.log shot-brush.log shot-tools.log shot-window.log shot-app.log shot-alternates.log shot-sides.log shot-kashida.log shot-kashida-drag.log shot-pointer.log; do
             [ -e "$f" ] || continue
             n=$(names "$f" | wc -l)
             echo "== $f: $n failed"
@@ -381,6 +415,12 @@ jobs:
               echo '```'
             fi
           } >> "$GITHUB_STEP_SUMMARY"
+          # A log with no verdict did not run: a compile error in the crate's tests would otherwise
+          # read as no failures at all.
+          if [ -e shots/shot-tools.log ] && ! grep -qa "test result" shots/shot-tools.log; then
+            echo "::error::the tools crate's tests did not run (no verdict in shot-tools.log)"
+            exit 1
+          fi
           echo "Linux debt: $known — $quiet did not fail this run, $new are new"
           echo "trials that failed: $named; on the known list: $known; not on it: $new"
           cat /tmp/new.txt
