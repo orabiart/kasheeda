@@ -439,20 +439,52 @@ fn the_columns_command_toggles_or_sets_the_toolbar_columns() {
         let nodes = settled(app, &ctx, t0, 700.0);
         cells(app, &nodes)
     };
-    assert_eq!(app.run("window.toolbarColumns", json!({})).unwrap(), json!(true));
-    let two = laid_out(&mut app, 0.0);
+    // The default workspace lays the Tools panel out in two columns, so the first toggle takes it to
+    // one and the command reports the state it leaves.
+    assert_eq!(crate::menus::checked(&app, "window.toolbarColumns", &json!({})), Some(true), "the default workspace shows the tools in two columns");
+    assert_eq!(app.run("window.toolbarColumns", json!({})).unwrap(), json!(false));
+    assert_eq!(columns(&laid_out(&mut app, 1.0)), 1);
+    assert_eq!(app.run("window.toolbarColumns", json!({"double": true})).unwrap(), json!(true));
+    let two = laid_out(&mut app, 2.0);
     assert_eq!(columns(&two), 2);
     let rows = row_sizes(&two);
     assert_eq!(rows.iter().sum::<usize>(), two.len());
     assert!(rows[..rows.len() - 1].iter().all(|n| *n == 2), "every row but the last is full: {rows:?}");
-    assert_eq!(app.run("window.toolbarColumns", json!({"double": true})).unwrap(), json!(true));
-    assert_eq!(app.run("window.toolbarColumns", json!({})).unwrap(), json!(false));
-    assert_eq!(crate::menus::checked(&app, "window.toolbarColumns", &json!({})), Some(false));
-    assert_eq!(columns(&laid_out(&mut app, 1.0)), 1);
+    assert_eq!(crate::menus::checked(&app, "window.toolbarColumns", &json!({})), Some(true));
+    assert_eq!(app.run("window.toolbarColumns", json!({"double": false})).unwrap(), json!(false));
+    assert_eq!(columns(&laid_out(&mut app, 3.0)), 1);
     assert!(app.run("window.toolbarColumns", json!({"double": "yes"})).is_err());
     // Advanced (every tool group) is taller still and keeps the column the user chose too.
     app.run("window.toolbarAdvanced", json!({})).unwrap();
-    assert_eq!(columns(&laid_out(&mut app, 2.0)), 1);
+    assert_eq!(columns(&laid_out(&mut app, 4.0)), 1);
+}
+
+/// The Tools rail at two columns, the layout the default workspace gives it, is what Mohammed reads
+/// first: no row may be short, because a short row is an empty cell between the tools. The picture is
+/// taken too, when `KASHEEDA_SHOT_DIR` is set: a row the numbers call full can still look wrong.
+#[test]
+fn the_two_column_tools_rail_has_no_empty_cell() {
+    let mut app = app_with(200, 200);
+    let ctx = reader();
+    app.run("window.toolbarColumns", json!({"double": true})).unwrap();
+    let nodes = settled(&mut app, &ctx, 0.0, 900.0);
+    let cells = cells(&app, &nodes);
+    let rows = row_sizes(&cells);
+    println!("the rail's rows, top to bottom: {rows:?}");
+    // The Tools panel has 23 slots and no Edit Toolbar cell in the grid (its Search and Edit buttons are
+    // in the footer), so the last row is the only short one: a group that ends mid-row no longer leaves
+    // an empty cell under it.
+    assert!(rows[..rows.len() - 1].iter().all(|n| *n == 2), "no row but the last is short at two columns: {rows:?}");
+    let Some(dir) = std::env::var("KASHEEDA_SHOT_DIR").ok() else { return };
+    let screen_rect = Some(egui::Rect::from_min_size(Pos2::ZERO, egui::vec2(1200.0, 900.0)));
+    let mut paint = crate::testing::app_frame(&mut app, &ctx, egui::RawInput { time: Some(2.0), screen_rect, ..Default::default() });
+    use egui_kittest::TestRenderer as _;
+    let _render = crate::testing::render_lock();
+    let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+    renderer.handle_delta(&mut paint.textures_delta);
+    let img = renderer.render(&ctx, &paint).expect("render");
+    img.save(format!("{dir}/tools-rail-two-columns.png")).expect("save");
+    println!("saved tools-rail-two-columns.png {}x{}", img.width(), img.height());
 }
 
 /// The Tools group of `first`'s strip panel, with the rect of its floating window.

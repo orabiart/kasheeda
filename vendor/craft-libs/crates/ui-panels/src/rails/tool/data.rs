@@ -133,14 +133,15 @@ pub fn visible_slots<'a, T: PartialEq>(slots: &'a [ToolSlot<T>], hidden: &[T]) -
 }
 
 /// The rows of a rail of `cells` cells in `columns` columns, as each row's first cell and its end
-/// (exclusive), split into groups: a row ends its group when one of its visible slots (`visible`, the
-/// slot indices in order) ends a group, or a hidden slot after it and before the next visible one
-/// does. Cells past the visible slots (the Edit Toolbar button) end nothing.
+/// (exclusive), split into groups: a group ends after the row that holds its last slot (one of the
+/// visible slots, `visible`, the slot indices in order, that ends a group — or a hidden slot after it
+/// and before the next visible one). Cells past the visible slots (the Edit Toolbar button) end
+/// nothing.
 ///
-/// A row never crosses a group: a slot that ends a group ends its row, and the next slot starts the
-/// next one. With more than one column a group of an odd number of slots therefore leaves its last
-/// row half full, and every group's gap falls between rows rather than through the middle of the
-/// group after it.
+/// Every row but the last is full: a row carries the slots that follow a group end, and the gap falls
+/// between rows, under the row that holds the end. Ending a row at a group end instead leaves a
+/// group of an odd number of slots with a row half full, which reads as an empty cell between the
+/// tools.
 pub(crate) fn row_groups<T>(slots: &[ToolSlot<T>], visible: &[usize], cells: usize, columns: usize) -> Vec<Vec<(usize, usize)>> {
     let columns = columns.max(1);
     let ends = |k: usize| {
@@ -152,16 +153,9 @@ pub(crate) fn row_groups<T>(slots: &[ToolSlot<T>], visible: &[usize], cells: usi
     let mut group: Vec<(usize, usize)> = Vec::new();
     let mut first = 0;
     while first < cells {
-        let mut end = first + 1;
-        while end < (first + columns).min(cells) {
-            if ends(end - 1) {
-                break;
-            }
-            end += 1;
-        }
-        let closes = ends(end - 1);
+        let end = (first + columns).min(cells);
         group.push((first, end));
-        if closes {
+        if (first..end).any(ends) {
             groups.push(std::mem::take(&mut group));
         }
         first = end;
