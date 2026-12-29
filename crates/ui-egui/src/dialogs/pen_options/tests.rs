@@ -36,3 +36,21 @@ fn add_delete_and_constrain_angle_are_the_other_two_preferences() {
     assert_eq!(app.session.prefs.constrain_angle, 30.0, "the untouched row is left as it was");
     assert!(app.session.prefs.pen_rubber_band, "and so is the rubber band");
 }
+
+/// The dialog as it stands, in an Arabic interface: the three rows, their labels and the values the
+/// preferences hold, saved to `KASHEEDA_SHOT_DIR` as `pen-options.png` with the other shots.
+#[test]
+fn pen_options_dialog_shot() {
+    use crate::tests::panel_harness::Panel;
+    let mut app = app();
+    app.session.prefs.interface_language = "ar".to_owned();
+    // The harness draws the dialog without the app's per-frame language setup, so the Arabic labels
+    // come from setting the interface language here.
+    crate::i18n::set_current(crate::i18n::Lang::from_pref("ar"));
+    let mut panel = Panel::new(app, crate::tests::picks::dialogs);
+    panel.room(egui::vec2(1440.0, 900.0));
+    open(&mut panel.app());
+    panel.frame();
+    panel.frame();
+    panel.shot("pen-options");
+}
