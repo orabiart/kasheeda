@@ -1208,3 +1208,44 @@ fn info_readout_clears_on_a_dropped_press_and_deactivate() {
     t.deactivate(&cx);
     assert_eq!(t.readout(&cx), None, "deactivated");
 }
+
+/// Backspace takes back the anchor placed last while a path is being drawn: the path goes on from
+/// the anchor before it, and the Pen claims the key so Clear (`edit.clear`, bound to Backspace)
+/// does not take the art instead.
+#[test]
+fn backspace_takes_back_the_anchor_placed_last() {
+    let (d, id, s) = drawing(vectorcraft_geom::SubPath::polyline(&[Point::new(100.0, 300.0), Point::new(200.0, 300.0), Point::new(300.0, 300.0)], false));
+    let paint = paint();
+    let cx = cx(&d, &s, &paint);
+    let mut t = PenTool { drawing: true, path: Some(id), subpath: Some(0), ..PenTool::default() };
+    assert!(t.claims_key(&cx, ToolKey::Backspace), "the Pen takes Backspace while it draws");
+    assert!(t.claims_key(&cx, ToolKey::Delete), "and Delete");
+    assert_eq!(t.key(&cx, ToolKey::Backspace, Mods::default()), vec![crate::draw2::remove_anchor((id, 0, 2))]);
+    assert!(t.drawing && t.path == Some(id), "the path goes on being drawn");
+    assert_eq!(t.key(&cx, ToolKey::Delete, Mods::default()), vec![crate::draw2::remove_anchor((id, 0, 1))]);
+}
+
+/// Taking back the only anchor leaves nothing to draw on: the path goes and the Pen stops drawing
+/// it, so the next click starts a new path.
+#[test]
+fn backspace_on_the_only_anchor_ends_the_drawing() {
+    let (d, id, s) = drawing(vectorcraft_geom::SubPath::polyline(&[Point::new(100.0, 300.0)], false));
+    let paint = paint();
+    let cx = cx(&d, &s, &paint);
+    let mut t = PenTool { drawing: true, path: Some(id), subpath: Some(0), ..PenTool::default() };
+    assert_eq!(t.key(&cx, ToolKey::Delete, Mods::default()), vec![crate::draw2::remove_anchor((id, 0, 0))]);
+    assert!(!t.drawing && t.path.is_none() && t.subpath.is_none(), "nothing is left to draw on");
+}
+
+/// With no path being drawn the Pen leaves Backspace and Delete to the shortcuts.
+#[test]
+fn backspace_with_nothing_being_drawn_is_left_to_the_shortcuts() {
+    let (d, s) = (vectorcraft_doc::Document::new(500.0, 500.0), Selection::default());
+    let paint = paint();
+    let cx = cx(&d, &s, &paint);
+    let mut t = PenTool::default();
+    for key in [ToolKey::Backspace, ToolKey::Delete] {
+        assert!(!t.claims_key(&cx, key));
+        assert!(t.key(&cx, key, Mods::default()).is_empty());
+    }
+}

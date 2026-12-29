@@ -479,8 +479,16 @@ impl Tool for PenTool {
     fn key(&mut self, cx: &ToolContext, key: ToolKey, _m: Mods) -> Vec<Action> {
         match key {
             ToolKey::Enter | ToolKey::Escape => self.deactivate(cx),
+            // Backspace or Delete takes back the anchor placed last, as Illustrator does: the path
+            // goes on being drawn, and the anchor before it is the one the next click extends.
+            ToolKey::Backspace | ToolKey::Delete => self.take_back(cx),
             _ => vec![],
         }
+    }
+    /// While a path is being drawn, Backspace and Delete take back its last anchor instead of
+    /// reaching Clear (`edit.clear`, bound to Backspace), which would delete the art.
+    fn claims_key(&self, _cx: &ToolContext, key: ToolKey) -> bool {
+        self.drawing && matches!(key, ToolKey::Backspace | ToolKey::Delete)
     }
     /// Choosing the Pen again (P, its toolbar button, `tool.select`) ends the path being drawn as
     /// Escape does: the path stays open, the Pen stays chosen, and the next click starts a new
@@ -628,6 +636,30 @@ impl PenTool {
     }
 
     /// The path is finished.
+    /// Take back the anchor placed last on the path being drawn: a gesture in progress drops first
+    /// (its anchor is the one taken back), and the path goes on from the anchor before it. Taking
+    /// back the only anchor leaves nothing to draw on, so the path goes and the Pen stops drawing.
+    fn take_back(&mut self, cx: &ToolContext) -> Vec<Action> {
+        self.drag = None;
+        self.vector = None;
+        self.handle = None;
+        self.first = None;
+        self.convert = None;
+        if !self.drawing {
+            return vec![];
+        }
+        let (Some(id), Some(si)) = (self.path, self.subpath) else { return vec![] };
+        let Some(n) = cx.doc.node(id).and_then(|n| n.path_data()).map(|p| p.subpaths.get(si).map_or(0, |sp| sp.anchors.len())) else {
+            return vec![];
+        };
+        if n == 0 {
+            return vec![];
+        }
+        if n == 1 {
+            self.stop();
+        }
+        vec![crate::draw2::remove_anchor((id, si, n - 1))]
+    }
     fn stop(&mut self) {
         (self.drawing, self.path, self.subpath) = (false, None, None);
     }
