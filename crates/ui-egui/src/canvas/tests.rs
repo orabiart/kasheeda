@@ -822,7 +822,7 @@ fn drawn_paths(app: &VectorcraftApp) -> Vec<Rect> {
 fn assert_rect_near(got: Vec<Rect>, want: Vec<Rect>, what: &str) {
     assert_eq!(got.len(), want.len(), "{what}: {} rectangles, not {}", got.len(), want.len());
     for (g, w) in got.iter().zip(&want) {
-        let off = (g.min.x - w.min.x).abs().max((g.min.y - w.min.y).abs()).max((g.max.x - w.max.x).abs()).max((g.max.y - w.max.y).abs());
+        let off = (g.x0 - w.x0).abs().max((g.y0 - w.y0).abs()).max((g.x1 - w.x1).abs()).max((g.y1 - w.y1).abs());
         assert!(off < 1e-3, "{what}: {g:?} is not {w:?} (off by {off})");
     }
 }
