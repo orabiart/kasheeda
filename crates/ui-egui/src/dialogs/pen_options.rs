@@ -67,3 +67,6 @@ pub fn open(app: &mut VectorcraftApp) -> Value {
     }
     json!({ "dialog": KIND })
 }
+
+#[cfg(test)]
+mod tests;
