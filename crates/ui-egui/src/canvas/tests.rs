@@ -815,6 +815,39 @@ fn drawn_paths(app: &VectorcraftApp) -> Vec<Rect> {
     found
 }
 
+/// KASHEEDA (probe): why a Selection tool move leaves the art where it was on a Linux runner, which is
+/// what `a_selection_move_rebuilds_the_menus_for_its_press_and_release_only` and fourteen trials beside
+/// it say. Drives the same drag and prints, for every frame, what the pointer held and what the art did,
+/// so one run says whether the press reached the canvas at all.
+#[test]
+fn selection_move_probe() {
+    let (mut app, ctx, xf) = rectangle_tool();
+    let id = app.session.execute("shape.rectangle", &json!({"x": 100, "y": 100, "width": 60, "height": 30})).unwrap()["id"].as_u64().unwrap();
+    app.select_tool("selection");
+    app.session.execute("select.set", &json!({"ids": [id]})).unwrap();
+    let (from, to) = (xf.to_screen(Point::new(130.0, 115.0)), xf.to_screen(Point::new(170.0, 135.0)));
+    println!("from {from:?} to {to:?} canvas {:?} zoom {}", app.canvas.windows.area, xf.zoom);
+    let none = egui::Modifiers::NONE;
+    let mut steps: Vec<(&str, Vec<egui::Event>)> =
+        vec![("move", vec![egui::Event::PointerMoved(from)]), ("idle", vec![]), ("idle", vec![]), ("press", vec![primary(from, true, none)])];
+    for i in 1..=8 {
+        steps.push(("drag", vec![egui::Event::PointerMoved(from.lerp(to, i as f32 / 8.0))]));
+    }
+    steps.push(("release", vec![primary(to, false, none)]));
+    steps.extend([("idle", vec![]), ("idle", vec![]), ("idle", vec![])]);
+    for (name, events) in steps {
+        let before = drawn_paths(&app);
+        app_step(&mut app, &ctx, events);
+        let after = drawn_paths(&app);
+        let (down, pos, origin, delta) = ctx.input(|i| (i.pointer.any_down(), i.pointer.latest_pos(), i.pointer.press_origin(), i.pointer.delta()));
+        println!(
+            "{name:8} down={down} pos={pos:?} origin={origin:?} delta={delta:?} last_drag={} tool={} art={before:?} -> {after:?}",
+            app.canvas.last_drag.is_some(),
+            app.session.tool_id(),
+        );
+    }
+}
+
 /// A primary button event at `pos` with `modifiers` held.
 fn primary(pos: Pos2, pressed: bool, modifiers: egui::Modifiers) -> egui::Event {
     egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers }
