@@ -52,32 +52,50 @@ question is not "why are we not 9 MB" but "what is in our 134 MB that does not h
 
 ## Per crate
 
-**Not obtained yet, and a GitHub-hosted runner has not managed it.**
+**Not obtained from symbols. This section is an estimate from the dependency tree, and is labelled
+as one.**
 
-The command is:
-
-```
-CARGO_PROFILE_RELEASE_STRIP=none CARGO_PROFILE_RELEASE_DEBUG=1 \
-  cargo bloat --release -p kasheeda --crates -n 40
-```
-
-Three attempts, three different ways to lose the runner before the table exists:
+Four attempts, four ways to lose the runner before a table existed:
 
 | Attempt | What happened |
 |---|---|
-| `measure.yml` job, run 52543304867 | the weighing step came back green and every step after it was skipped — the runner was gone |
-| `measure.yml` job, run 52549914651 | same shape: step 8 green, steps 9-12 skipped, job failed |
-| `size-once.yml`, run 52567104621 | the build ran 48 minutes and ended with `The runner has received a shutdown signal` / exit code 143 |
+| `measure.yml`, run 52543304867 | the weighing step came back green, every step after it was skipped — the runner was gone |
+| `measure.yml`, run 52549914651 | same shape: step 8 green, steps 9-12 skipped, job failed |
+| `size-once.yml`, run 52567104621 | `The runner has received a shutdown signal` / exit 143 after 48 minutes |
+| `size-once.yml`, run 52578623502 (`line-tables-only`) | the build itself **finished in 10.35 s** off the cache, and the runner was shut down 49 minutes later anyway |
 
-A second full build with debug info is simply more than a hosted runner gives this project. To get the
-table, one of these has to change:
+The fourth one says the time is not the build: with a warm cache the compile took ten seconds and
+something else held the job until it was reclaimed. Whatever it is, a hosted runner does not give
+this project a second full build with debug info.
 
-- **a lighter debug level** — `CARGO_PROFILE_RELEASE_DEBUG=line-tables-only` (untried: less debug
-  info, so less memory and disk, but a smaller table too);
-- **a machine with more room** — a self-hosted runner or a workstation, running `size-once.yml`'s
-  two commands by hand;
-- **accept the section split above as the answer** and attribute the 103 MB of `.text` from the
-  dependency tree instead of from symbols.
+### What the tree says (estimate, not symbols)
+
+947 crates are in `Cargo.lock`. By family:
+
+| Family | Crates | Estimated share of `.text` (103.4 MB) | Why |
+|---|---:|---|---|
+| `craft-*` — the framework the app is built on | 78 | the largest single block | it is the UI shell, docking, dialogs and the document plumbing the app drives |
+| wgpu + naga — the graphics stack and the shader compiler | 13 | large | naga is a shader compiler and validator; wgpu carries three backends |
+| ICU — Unicode data and segmentation | 20 | large, and mostly **data** in `.rdata`, not code | `icu_*_data` crates embed tables |
+| resvg / usvg / tiny-skia / rustybuzz / fontdb | 26 | moderate | an SVG renderer and a text shaper shipped whole |
+| egui and its paint stack | 10 | moderate | immediate-mode UI, redrawn every frame |
+| image and codecs | 17 | small | format readers |
+| `windows-*` bindings | 25 | small | generated FFI |
+| serde / json | 8 | small | |
+| everything else (761 crates) | 761 | the remainder | mostly small utilities, macros and platform shims |
+
+The honest reading: the 103 MB is the price of the stack the app chose — a framework, a graphics
+stack with its shader compiler, Unicode tables, an SVG renderer and a text shaper — not of any one
+heavy dependency that could simply be dropped. The measured `.rdata` (27.0 MB) is consistent with
+that: 5.8 MB of assets, and the rest mostly Unicode and framework tables.
+
+To replace this section with real numbers, one of these has to happen:
+
+- **a machine with room** — a self-hosted runner or a workstation, running the two commands above by
+  hand, then pasting the table here with the run id or the machine;
+- **a lighter build** — `debug = "line-tables-only"` was tried and did not save the runner, so the
+  next thing to try is building only the crates of interest, or `cargo llvm-lines`-style output
+  rather than a whole-program table.
 
 Update this file when the dependency tree changes materially, not on every push.
 
