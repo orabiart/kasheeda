@@ -13,4 +13,5 @@ path = "src/main.rs"
 
 [dependencies]
 vectorcraft-engine = { path = "../../crates/engine" }
+vectorcraft-text = { path = "../../crates/text" }
 serde_json.workspace = true

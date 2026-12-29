@@ -1,0 +1,283 @@
+name: measure
+# KASHEEDA: the numbers, on every push to main. Nothing here changes the program: it builds it,
+# weighs it, times it and prints the result. Two things come out of it —
+#   * the job summary, which is the table to read;
+#   * an artifact per run, so a number today has a number from last week beside it.
+# A metric that grew is a ::warning::, never a failure: bench numbers on this repository vary by up
+# to 60% between runners (see bench.yml), so a hard gate would fail on the runner, not on the code.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: measure-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: read
+
+env:
+  # The build is the expensive part; one shared cache key keeps the three jobs from building the
+  # world three times.
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  bloat:
+    name: what the code weighs
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk and add swap on the big volume
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift || true
+          sudo swapoff -a || true
+          sudo fallocate -l 8G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile
+          free -m; df -h /
+      - name: System libraries
+        run: (sudo apt-get update || echo "apt update reported an error") && sudo apt-get install -y libxkbcommon-dev libwayland-dev libxcb1-dev libgtk-3-dev libssl-dev pkg-config mesa-vulkan-drivers libvulkan1
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: measure
+          cache-on-failure: true
+      - name: Install cargo-bloat
+        run: cargo install cargo-bloat --locked
+      # KASHEEDA: weighing every crate needs debug info, which the shipped profile strips. The
+      # variables below turn it back on for this build only; the product's profile is untouched.
+      - name: Per-crate size
+        continue-on-error: true
+        shell: bash
+        env:
+          CARGO_PROFILE_RELEASE_STRIP: none
+          CARGO_PROFILE_RELEASE_DEBUG: "1"
+        run: |
+          set -o pipefail
+          cargo bloat --release -p kasheeda --crates -n 40 2>&1 | tail -60 | tee bloat-crates.txt
+      - name: Biggest functions
+        continue-on-error: true
+        shell: bash
+        env:
+          CARGO_PROFILE_RELEASE_STRIP: none
+          CARGO_PROFILE_RELEASE_DEBUG: "1"
+        run: |
+          set -o pipefail
+          cargo bloat --release -p kasheeda -n 40 2>&1 | tail -60 | tee bloat-functions.txt
+      - name: The program's own sections
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          f=target/release/kasheeda
+          [ -f "$f" ] || { echo "no binary was built"; exit 0; }
+          stat -c '%s bytes  %n' "$f" | tee sections.txt
+          size "$f" | tee -a sections.txt
+          readelf -SW "$f" | awk '$2 ~ /^\./ {print $2, $6, $7}' | sort -k3 -n -r | head -12 | tee -a sections.txt
+      - name: Summary
+        shell: bash
+        run: |
+          {
+            echo "## what the code weighs"
+            echo
+            echo '```'
+            cat sections.txt 2>/dev/null || echo "no section listing"
+            echo '```'
+            echo
+            echo "### per crate"
+            echo '```'
+            cat bloat-crates.txt 2>/dev/null || echo "cargo bloat printed nothing"
+            echo '```'
+            echo
+            echo "### biggest functions"
+            echo '```'
+            cat bloat-functions.txt 2>/dev/null || echo "cargo bloat printed nothing"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bloat
+          path: |
+            bloat-crates.txt
+            bloat-functions.txt
+            sections.txt
+          if-no-files-found: warn
+
+  bench:
+    name: the engine's numbers
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk and add swap on the big volume
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift || true
+          sudo swapoff -a || true
+          sudo fallocate -l 8G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile
+          free -m; df -h /
+      - name: System libraries
+        run: (sudo apt-get update || echo "apt update reported an error") && sudo apt-get install -y libxkbcommon-dev libwayland-dev libxcb1-dev libgtk-3-dev libssl-dev pkg-config mesa-vulkan-drivers libvulkan1 fonts-noto-core
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: measure
+          cache-on-failure: true
+      - name: What this runner is
+        shell: bash
+        run: |
+          nproc; grep -m1 'model name' /proc/cpuinfo || true; free -g | head -2
+      - name: Build and run the bench
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo build --release -p kasheeda-bench 2>&1 | tail -20
+          ./target/release/kasheeda-bench | tee bench.txt
+      - name: The numbers as JSON
+        shell: bash
+        run: |
+          # The mean lines are the table: "<name><spaces><mean> ms   <note>". Anything else in the
+          # log is context, not a number to compare.
+          python3 - <<'PY' | tee bench.json
+          import json, re, sys
+          rows = {}
+          for line in open("bench.txt", encoding="utf-8", errors="replace"):
+              m = re.match(r"^(?P<name>\S.*?)\s{2,}(?P<ms>\d+\.\d+) ms\s+(?P<note>.*)$", line.rstrip())
+              if m:
+                  rows[m.group("name").strip()] = round(float(m.group("ms")), 2)
+          print(json.dumps({"runner": {"cpus": __import__("os").cpu_count()}, "ms": rows}, indent=1, sort_keys=True))
+          PY
+      - name: Summary
+        shell: bash
+        run: |
+          {
+            echo "## the engine's numbers"
+            echo
+            echo "Runner: $(nproc) vCPU, $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
+            echo
+            echo '```'
+            sed -n '/-- startup: fonts/,$p' bench.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench
+          path: |
+            bench.txt
+            bench.json
+          if-no-files-found: warn
+
+  regression:
+    name: against the last run on main
+    needs: [bench]
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: bench
+      - name: The run before this one
+        continue-on-error: true
+        uses: dawidd6/action-download-artifact@v6
+        with:
+          workflow: measure.yml
+          branch: main
+          name: bench
+          path: previous
+          search_artifacts: true
+          if_no_artifact_found: ignore
+      - name: Compare
+        shell: bash
+        run: |
+          # KASHEEDA: a warning, never a failure. Bench numbers on this repository differ by up to
+          # 60% between runners of one kind, so the threshold is wide and the wording says so: a
+          # line here is a reason to look, not a verdict.
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, os
+          def load(p):
+              try:
+                  return json.load(open(p))["ms"]
+              except Exception:
+                  return None
+          now, was = load("bench.json"), load("previous/bench.json")
+          if not was:
+              print("## against the last run on main\n\nNo earlier artifact to compare with — this run is the baseline.")
+              raise SystemExit(0)
+          rows, warned = [], 0
+          for k in sorted(set(now) & set(was)):
+              a, b = was[k], now[k]
+              if b <= 0:
+                  continue
+              pct = (a - b) / b * 100.0
+              rows.append((k, b, a, pct))
+              if pct >= 25.0:
+                  warned += 1
+                  print(f"::warning title=slower::{k} went from {b:.2f} ms to {a:.2f} ms ({pct:+.0f}%)")
+          print("## against the last run on main\n")
+          print("| step | before (ms) | now (ms) | change |")
+          print("|---|---:|---:|---:|")
+          for k, b, a, pct in sorted(rows, key=lambda r: -abs(r[3]))[:20]:
+              print(f"| {k} | {b:.2f} | {a:.2f} | {pct:+.0f}% |")
+          print()
+          print(f"{warned} step(s) at or over +25%. Runner variance on this repository reaches 60%: read a single line as a reason to look, and a trend across runs as the finding.")
+          PY
+
+  startup:
+    name: launch under xvfb
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk and add swap on the big volume
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift || true
+          sudo swapoff -a || true
+          sudo fallocate -l 8G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile
+          free -m; df -h /
+      - name: System libraries
+        run: |
+          sudo apt-get update || echo "apt update reported an error; the Ubuntu lists are loaded"
+          sudo apt-get install -y xvfb libxkbcommon-dev libxkbcommon-x11-0 libwayland-dev libxcb1-dev libgtk-3-dev libssl-dev pkg-config mesa-vulkan-drivers libvulkan1 fonts-noto-core
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: measure
+          cache-on-failure: true
+      - name: Build the program
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo build --release -p kasheeda 2>&1 | tail -20
+          ls -l target/release/kasheeda
+      - name: Time a launch to the first frame
+        shell: bash
+        run: |
+          set -o pipefail
+          export KASHEEDA_STARTUP_TIMING=1
+          export XDG_CONFIG_HOME="$PWD/.bench-config" XDG_DATA_HOME="$PWD/.bench-data"
+          : > startup.txt
+          for i in 1 2 3; do
+            echo "== launch $i" | tee -a startup.txt
+            xvfb-run -a -s "-screen 0 1440x900x24" timeout 45 ./target/release/kasheeda > "launch-$i.log" 2>&1 || true
+            grep -E "\[startup\]" "launch-$i.log" | tee -a startup.txt || echo "no startup line" | tee -a startup.txt
+            find "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" -name "*.log" 2>/dev/null | head -5 | while read -r f; do echo "($f)"; grep -E "\[startup\]" "$f" || true; done | tee -a startup.txt
+          done
+      - name: Summary
+        shell: bash
+        run: |
+          {
+            echo "## launch to the first frame (xvfb, $(nproc) vCPU)"
+            echo
+            echo '```'
+            cat startup.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: startup
+          path: |
+            startup.txt
+            launch-*.log
+          if-no-files-found: warn

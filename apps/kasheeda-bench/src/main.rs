@@ -221,6 +221,20 @@ fn main() {
     }
     println!("== kasheeda bench: {} — {RUNS} runs, then the mean", dir.display());
 
+    // KASHEEDA: the font catalog a launch pays for — the bundled faces registered, then the
+    // installed ones cataloged. Measured once, here: the database is process-wide, so a second
+    // pass would time a scan that has already happened.
+    println!("-- startup: fonts");
+    let start = Instant::now();
+    let fonts = vectorcraft_text::FontDb::global();
+    let bundled = fonts.families().len();
+    let t_bundled = start.elapsed();
+    let start = Instant::now();
+    let installed = fonts.load_system_fonts();
+    let t_scan = start.elapsed();
+    println!("{:<46}{:>10.2} ms   {bundled} bundled families", "fonts: bundled catalog", t_bundled.as_secs_f64() * 1000.0);
+    println!("{:<46}{:>10.2} ms   {installed} installed faces", "fonts: system scan", t_scan.as_secs_f64() * 1000.0);
+
     let mut passes: Vec<Vec<Step>> = Vec::new();
     for run in 1..=RUNS {
         println!("-- run {run}");
