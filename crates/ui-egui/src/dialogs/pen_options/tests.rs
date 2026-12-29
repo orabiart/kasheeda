@@ -41,6 +41,7 @@ fn add_delete_and_constrain_angle_are_the_other_two_preferences() {
 /// preferences hold, saved to `KASHEEDA_SHOT_DIR` as `pen-options.png` with the other shots.
 #[test]
 fn pen_options_dialog_shot() {
+    use crate::i18n::LangExt as _;
     use crate::tests::panel_harness::Panel;
     let mut app = app();
     app.session.prefs.interface_language = "ar".to_owned();
