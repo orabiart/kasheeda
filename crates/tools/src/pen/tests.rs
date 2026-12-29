@@ -1222,7 +1222,11 @@ fn backspace_takes_back_the_anchor_placed_last() {
     assert!(t.claims_key(&cx, ToolKey::Delete), "and Delete");
     assert_eq!(t.key(&cx, ToolKey::Backspace, Mods::default()), vec![crate::draw2::remove_anchor((id, 0, 2))]);
     assert!(t.drawing && t.path == Some(id), "the path goes on being drawn");
-    assert_eq!(t.key(&cx, ToolKey::Delete, Mods::default()), vec![crate::draw2::remove_anchor((id, 0, 1))]);
+    // Delete takes back that same anchor: the last one the path has, not a fixed index.
+    let (d1, id1, s1) = drawing(vectorcraft_geom::SubPath::polyline(&[Point::new(100.0, 300.0), Point::new(200.0, 300.0)], false));
+    let cx1 = cx(&d1, &s1, &paint);
+    let mut t1 = PenTool { drawing: true, path: Some(id1), subpath: Some(0), ..PenTool::default() };
+    assert_eq!(t1.key(&cx1, ToolKey::Delete, Mods::default()), vec![crate::draw2::remove_anchor((id1, 0, 1))]);
 }
 
 /// Taking back the only anchor leaves nothing to draw on: the path goes and the Pen stops drawing
