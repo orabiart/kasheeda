@@ -4153,3 +4153,26 @@ fn a_tip_reads_the_wheel_only_with_a_value_on_stylus_wheel() {
     t.set_option("sizeVariation", &json!(4));
     assert!(t.reads_wheel(&cx), "the Blob Brush's size on Stylus Wheel");
 }
+
+/// The Arabic Pen takes every option it reports, each with the range `set_option` keeps: the nib's
+/// size, its roundness (a reed pen is flat, 0.15), its two angles and `nibAngle` (degrees on the
+/// page, finite and otherwise unconstrained), the two tapers, its cut by name and how dry it runs.
+/// `nibTurns` is not one of them: it is computed from the stroke.
+#[test]
+fn the_arabic_pen_takes_the_options_it_reports() {
+    let tool = crate::create("arabicPen");
+    let reported = tool.options();
+    let reported = reported.as_object().expect("the Arabic Pen reports its options");
+    for (key, value) in reported {
+        if key == "nibTurns" {
+            continue;
+        }
+        tool.check_option(key, value).unwrap_or_else(|e| panic!("`{key}` = {value}: {e}"));
+    }
+    assert!(tool.check_option("nibShape", &json!("rect")).is_ok(), "a reed cut flat");
+    assert!(tool.check_option("nibShape", &json!("triangle")).is_err(), "no such cut");
+    assert!(tool.check_option("roundness", &json!(0.15)).is_ok(), "a reed pen's flat nib");
+    assert!(tool.check_option("roundness", &json!(2.0)).is_err(), "past a full nib");
+    assert!(tool.check_option("angleStart", &json!(-1e9)).is_ok(), "an angle is degrees on the page, with no invented limit");
+    assert!(tool.check_option("dryness", &json!(101.0)).is_err(), "drier than a dry pen");
+}

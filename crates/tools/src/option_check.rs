@@ -172,6 +172,8 @@ mod tests {
             (&["puppetWarp"], &["pins", "selected"]),
             // With nothing queued, `current` (0) is no file's index either.
             (&["place"], &["count", "current", "sourceIndex", "name", "width", "height", "names"]),
+            // The Arabic Pen's nib turns are computed from the stroke it draws, not an input.
+            (&["arabicPen"], &["nibTurns"]),
         ];
         let read_only = |id: &str, k: &str| READ_ONLY.iter().any(|(ids, keys)| ids.contains(&id) && keys.contains(&k));
         // Tools that `create` makes and the catalog doesn't list.

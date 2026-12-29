@@ -2282,6 +2282,9 @@ impl Tool for GestureTool {
             // roundness and its two tapers. They are not the Blob Brush's tip settings.
             "size" if self.id == "arabicPen" => self.pen.size = v.as_f64().unwrap_or(self.pen.size).clamp(0.05, 10000.0),
             "angleStart" if self.id == "arabicPen" => self.pen.angle_start = v.as_f64().unwrap_or(self.pen.angle_start),
+            // `nibAngle` is the nib's angle where the stroke starts under the name `path.arabicPen`
+            // gives it, and the name `options` reports it by: the same option.
+            "nibAngle" if self.id == "arabicPen" => self.pen.angle_start = v.as_f64().unwrap_or(self.pen.angle_start),
             "angleEnd" if self.id == "arabicPen" => self.pen.angle_end = v.as_f64().unwrap_or(self.pen.angle_end),
             "roundness" if self.id == "arabicPen" => self.pen.roundness = v.as_f64().unwrap_or(self.pen.roundness).clamp(0.01, 1.0),
             "entryTaper" if self.id == "arabicPen" => self.pen.entry_taper = v.as_f64().unwrap_or(self.pen.entry_taper).clamp(0.0, 0.5),
@@ -2340,6 +2343,16 @@ impl Tool for GestureTool {
             return Err(c::unknown(key));
         }
         match key {
+            // The Arabic Pen's own options, each with the range `set_option` keeps for it: the nib's
+            // size and roundness (a reed pen is flat, about 0.15), its two angles and `nibAngle`
+            // (degrees on the page: finite, and otherwise unconstrained, as `set_option` leaves
+            // them), the two tapers, the nib's cut and how dry the pen runs.
+            "size" if self.id == "arabicPen" => c::number(key, v, 0.05, 10000.0),
+            "roundness" if self.id == "arabicPen" => c::number(key, v, 0.01, 1.0),
+            "angleStart" | "angleEnd" | "nibAngle" if self.id == "arabicPen" => c::finite(key, v),
+            "entryTaper" | "exitTaper" if self.id == "arabicPen" => c::number(key, v, 0.0, 0.5),
+            "dryness" if self.id == "arabicPen" => c::number(key, v, 0.0, 100.0),
+            "nibShape" if self.id == "arabicPen" => c::one_of(key, v, &["ellipse", "rect"]),
             "fidelity" => c::number(key, v, super::min_fidelity(self.id), 100.0),
             "smoothFidelity" => c::number(key, v, super::min_fidelity("smooth"), 100.0),
             "smoothness" | "smoothSmoothness" => c::number(key, v, 0.0, 100.0),
