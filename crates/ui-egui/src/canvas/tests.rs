@@ -815,6 +815,18 @@ fn drawn_paths(app: &VectorcraftApp) -> Vec<Rect> {
     found
 }
 
+/// `got` is `want` to a thousandth of a point. A drag is driven through the screen: the view's zoom is
+/// not exactly invertible, so the art lands a few millionths of a point off the number the hand asked
+/// for (140.00000185 for 140). The rectangles are the same rectangle; the last bits are the transform's.
+#[track_caller]
+fn assert_rect_near(got: Vec<Rect>, want: Vec<Rect>, what: &str) {
+    assert_eq!(got.len(), want.len(), "{what}: {} rectangles, not {}", got.len(), want.len());
+    for (g, w) in got.iter().zip(&want) {
+        let off = (g.min.x - w.min.x).abs().max((g.min.y - w.min.y).abs()).max((g.max.x - w.max.x).abs()).max((g.max.y - w.max.y).abs());
+        assert!(off < 1e-3, "{what}: {g:?} is not {w:?} (off by {off})");
+    }
+}
+
 /// A primary button event at `pos` with `modifiers` held.
 fn primary(pos: Pos2, pressed: bool, modifiers: egui::Modifiers) -> egui::Event {
     egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers }
@@ -893,8 +905,8 @@ fn the_move_of_a_releasing_frame_counts_for_the_tool_drag() {
         assert_eq!(paths.len(), 1, "the drag draws one rectangle");
         paths[0]
     };
-    assert_eq!(draw(false), Rect::new(100.0, 100.0, 160.0, 130.0), "the last move sizes the rectangle");
-    assert_eq!(draw(true), Rect::new(130.0, 115.0, 160.0, 130.0), "with Space held through the release the last move moves it");
+    assert_rect_near(vec![draw(false)], vec![Rect::new(100.0, 100.0, 160.0, 130.0)], "the last move sizes the rectangle");
+    assert_rect_near(vec![draw(true)], vec![Rect::new(130.0, 115.0, 160.0, 130.0)], "with Space held through the release the last move moves it");
 }
 
 /// A Selection tool move builds the menus' states again twice, in the frame of its press and in the frame of its
@@ -945,7 +957,7 @@ fn a_selection_move_rebuilds_the_menus_for_its_press_and_release_only() {
             (catalogs() == before).then_some(out)
         })
         .unwrap_or_else(|| panic!("tests running alongside kept changing the font and plug-in catalogs"));
-    assert_eq!(drawn_paths(&app), vec![Rect::new(140.0, 120.0, 200.0, 150.0)], "the drag moves the rectangle");
+    assert_rect_near(drawn_paths(&app), vec![Rect::new(140.0, 120.0, 200.0, 150.0)], "the drag moves the rectangle");
     assert_eq!(rebuilt, [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], "rebuilds in each frame: press, 8 moves, release, 3 idle");
 }
 
@@ -6815,7 +6827,9 @@ fn a_move_stops_snapping_to_guides_hidden_during_it() {
         frame(&mut app, &ctx, vec![button(near, false)]);
         let b = app.session.active().unwrap().doc.art_bounds().unwrap();
         let centre = (b.x0 + b.x1) / 2.0;
-        assert_eq!((centre - 200.0).abs() < 1e-6, snaps, "{hide:?}: the grabbed centre at {centre}");
+        // A thousandth of a point: the pointer's screen points go through the view's zoom and back, and
+        // the round trip is off by millionths (200.0000018 for 200).
+        assert_eq!((centre - 200.0).abs() < 1e-3, snaps, "{hide:?}: the grabbed centre at {centre}");
         // Within the precision of the pointer's f32 screen points.
         assert!((centre - xf.to_doc(near).x).abs() < 1e-4 || snaps, "{hide:?}: unsnapped, it follows the pointer: {centre}");
     }
