@@ -1175,6 +1175,21 @@ fn grab(app: &mut VectorcraftApp, ctx: &egui::Context, at: vectorcraft_geom::Poi
     }
     app_frame(app, ctx, vec![egui::Event::PointerMoved(p), button(p, true)]);
     app_frame(app, ctx, vec![egui::Event::PointerMoved(p + vec2(10.0, 5.0))]);
+    if !app.session.in_interaction() {
+        // KASHEEDA (probe): the six trials that say the Selection tool does not move the art here say
+        // nothing about why. What the frame saw: the point, the canvas, the windows and the status.
+        let view = app.canvas_view();
+        println!(
+            "no interaction after a press at {at:?} -> {p:?}: canvas {:?} inside {} windows {} active {:?} floating {} tool {} status {:?}",
+            view.map(|v| v.rect),
+            view.is_some_and(|v| v.rect.contains(p)),
+            app.session.documents().len(),
+            app.session.active_index(),
+            is_floating(app, 1),
+            app.session.tool_id(),
+            app.ui.status,
+        );
+    }
     assert!(app.session.in_interaction(), "the Selection tool moves the art");
 }
 
