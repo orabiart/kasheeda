@@ -973,8 +973,9 @@ fn color_controls(app: &mut VectorcraftApp, ui: &mut Ui) {
         ];
         let fallback = crate::panels::srgba(&app.session.last_solid);
         let mut clicked = None;
-        // A tight gap apart, as the drawing modes, so the three share one line in a one-column rail.
-        Row::new().gap(Gap::Tight).wrap(true).show(ui, |ui, _| {
+        // No gap: three swatch chips and a tight gap between them are a hair wider than a one-column
+        // rail's cell, and the third chip then took a line of its own.
+        Row::new().gap(Gap::None).wrap(true).show(ui, |ui, _| {
             for (label, cmd, paint) in &chips {
                 let shown = Mixed::Same(well_paint(paint, &|_| None));
                 let out =
@@ -1023,8 +1024,9 @@ fn draw_mode_controls(app: &mut VectorcraftApp, ui: &mut Ui, footer: RailFooter)
     Row::new().wrap(true).show(ui, |ui, _| {
         if show.draw_mode {
             if two {
-                // Side by side, each one a click away, a tight gap apart to fit the rail's width.
-                Row::new().gap(Gap::Tight).show(ui, |ui, _| {
+                // Side by side, each one a click away, a tight gap apart; a rail too narrow for the three
+                // wraps the last one rather than drawing it past the rail's edge.
+                Row::new().gap(Gap::Tight).wrap(true).show(ui, |ui, _| {
                     for (mode, icon, name, id) in modes {
                         if mode_button(ui, icon, name, Some(app.session.draw_mode == mode)) {
                             run = Some(("view.drawMode", json!({ "mode": id })));
