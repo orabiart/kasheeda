@@ -100,6 +100,34 @@ fn run_once(dir: &std::path::Path) -> Vec<Step> {
     let build = start.elapsed();
     steps.push(Step::done("create 10 000 objects", build, format!("{:.0} objects/s, {made} made", made as f64 / build.as_secs_f64())));
 
+    // KASHEEDA: is the per-call cost constant, or does it grow with the document? Three sizes in
+    // fresh sessions answer that with numbers: a flat ms/call is the command layer's own price, a
+    // rising one is the document being read or copied on every call.
+    for n in [100usize, 1_000, 10_000] {
+        let mut fresh = Session::new();
+        let _ = fresh.execute("file.new", &json!({ "width": 1000.0, "height": 800.0 }));
+        let start = Instant::now();
+        let mut made = 0usize;
+        for i in 0..n {
+            let x = 20.0 + (i % 100) as f64 * 9.0;
+            let y = 20.0 + (i / 100) as f64 * 7.0;
+            if fresh.execute("shape.rectangle", &json!({ "x": x, "y": y, "width": 8.0, "height": 6.0 })).is_ok() {
+                made += 1;
+            }
+        }
+        let took = start.elapsed();
+        let per = took.as_secs_f64() * 1000.0 / n as f64;
+        steps.push(Step::done(
+            match n {
+                100 => "per call at 100 objects",
+                1_000 => "per call at 1 000 objects",
+                _ => "per call at 10 000 objects",
+            },
+            took,
+            format!("{per:.3} ms per call, {made} made"),
+        ));
+    }
+
     // KASHEEDA: where that time goes. A fresh document, so the build above is not measured twice:
     // first the params the caller builds, then the same call with one param object reused. What is
     // left between the two totals is the command layer and the work itself.
