@@ -37,21 +37,39 @@ fn add_delete_and_constrain_angle_are_the_other_two_preferences() {
     assert!(app.session.prefs.pen_rubber_band, "and so is the rubber band");
 }
 
-/// The dialog as it stands, in an Arabic interface: the three rows, their labels and the values the
-/// preferences hold, saved to `KASHEEDA_SHOT_DIR` as `pen-options.png` with the other shots.
+/// The dialog as it stands, in an Arabic interface, over the window: the three rows, their labels
+/// and the values the preferences hold, saved to `KASHEEDA_SHOT_DIR` as `pen-options.png`.
 #[test]
 fn pen_options_dialog_shot() {
-    use crate::i18n::LangExt as _;
-    use crate::tests::panel_harness::Panel;
-    let mut app = app();
-    app.session.prefs.interface_language = "ar".to_owned();
-    // The harness draws the dialog without the app's per-frame language setup, so the Arabic labels
-    // come from setting the interface language here.
-    crate::i18n::set_current(crate::i18n::Lang::from_pref("ar"));
-    let mut panel = Panel::new(app, crate::tests::picks::dialogs);
-    panel.room(egui::vec2(1440.0, 900.0));
-    open(&mut panel.app());
-    panel.frame();
-    panel.frame();
-    panel.shot("pen-options");
+    use craft::ui::testing::Fixture;
+    use egui_kittest::TestRenderer;
+    use std::cell::RefCell;
+    use std::rc::Rc;
+    let app = Rc::new(RefCell::new(app()));
+    app.borrow_mut().session.prefs.interface_language = "ar".to_owned();
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    fixture.direction(craft::ui::runtime::env::Direction::Rtl);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    // The recording starts before the first frame, so the shot has the font's textures.
+    fixture.record_paint();
+    for _ in 0..4 {
+        crate::testing::arabic_frame(&app, &mut fixture);
+    }
+    open(&mut app.borrow_mut());
+    for _ in 0..6 {
+        crate::testing::arabic_frame(&app, &mut fixture);
+    }
+    let mut paint = fixture.take_paint().expect("paint");
+    let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") else { return };
+    let _render = crate::testing::render_lock();
+    let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+    renderer.handle_delta(&mut paint.textures_delta);
+    let img = renderer.render(fixture.ctx(), &paint).expect("render");
+    img.save(format!("{dir}/pen-options.png")).expect("save");
+    println!("saved pen-options {}x{}", img.width(), img.height());
 }
