@@ -61,6 +61,7 @@ impl Default for ArabicPen {
             entry_floor: 0.6,
             nib_shape: NibShape::Ellipse,
             dryness: 0.0,
+            pressure: 0.0,
         }
     }
 }
