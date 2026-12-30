@@ -106,7 +106,12 @@ pub(crate) fn open_held_with<D: HoldsOk>(
     ok: impl FnMut(&mut VectorcraftApp, &D::Answer) -> Result<(), String> + 'static,
     options: HeldOptions,
 ) -> Option<DialogId> {
-    let host = app.dialogs()?;
+    let Some(host) = app.dialogs() else {
+        // The window has no dialog host yet (it has not drawn a frame), so the dialog cannot open. Saying nothing
+        // leaves the user with a command that does nothing at all; the message waits where the window's messages go.
+        app.told.0.push(("This window can't open yet: the main window is not ready.".to_string(), String::new()));
+        return None;
+    };
     let dialog = dialog.held_ok();
     let (id, serial) = host.with(|h| {
         let id = match options.parent {
