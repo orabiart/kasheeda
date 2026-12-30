@@ -1583,6 +1583,9 @@ impl Default for UiState {
             tools_last_used: Default::default(),
             strips_hidden_with: Default::default(),
             floating_cards: FloatingCards::first_start(),
+            // A first start's cards are folded already; false keeps the field's own default (`false`,
+            // what a state saved before the fold reads) and lets `sanitize` record that it folded.
+            cards_folded_once: false,
             workspaces: Default::default(),
             legacy: LegacyDock::default(),
             open_panel: None,
