@@ -384,7 +384,7 @@ fn the_status_bar_shows_progress() {
     app.run("file.save", json!({"path": "/docs/p.kashida"})).unwrap();
     io::export(&mut app, Some("svg"), Some("/out/p.svg".into()), &json!({})).unwrap();
     let busy = status_bar_texts(&mut app);
-    assert!(busy.iter().any(|t| t == "Saving p.vectorcraft… (+1)"), "{busy:?}");
+    assert!(busy.iter().any(|t| t == "Saving p.kashida… · 1 more file waiting"), "{busy:?}");
     gate.open();
     background::wait_all(&mut app);
     let done = status_bar_texts(&mut app);
@@ -412,7 +412,7 @@ fn a_background_save_keeps_a_newer_status_on_success() {
     let (mut app, files) = app(gate.clone());
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
     app.run("file.save", json!({"path": "/docs/n.kashida"})).unwrap();
-    assert_eq!(app.ui.status, "Saving n.vectorcraft…");
+    assert_eq!(app.ui.status, "Saving n.kashida…");
     io::show_with_notes(&mut app, "Newer".into(), vec!["a note".into()]);
     gate.open();
     background::wait_all(&mut app);
@@ -441,7 +441,7 @@ fn a_background_save_keeps_a_newer_status_on_failure() {
     let st = app.session.doc().unwrap();
     assert!(st.is_dirty() && st.path.is_none(), "not saved");
     let (message, detail) = app.told.0.last().expect("the write error's message");
-    assert_eq!(message, "Can't save “f.vectorcraft”.");
+    assert_eq!(message, "Can't save “f.kashida”.");
     assert!(detail.contains("disk full"), "{detail}");
 }
 
@@ -461,7 +461,7 @@ fn a_background_save_reports_when_its_progress_line_is_current() {
     bad.run("file.save", json!({"path": "/docs/f.kashida"})).unwrap();
     gate.open();
     background::wait_all(&mut bad);
-    assert!(bad.ui.status.starts_with("Saving f.vectorcraft failed: ") && bad.ui.status.contains("disk full"), "{}", bad.ui.status);
+    assert!(bad.ui.status.starts_with("Saving f.kashida failed: ") && bad.ui.status.contains("disk full"), "{}", bad.ui.status);
     // Another line, then one with the same text as the save's: the later line is not the save's.
     for ok in [true, false] {
         let gate = Gate::default();
@@ -469,10 +469,10 @@ fn a_background_save_reports_when_its_progress_line_is_current() {
         app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
         app.run("file.save", json!({"path": "/docs/s.kashida"})).unwrap();
         app.status("Other");
-        app.status("Saving s.vectorcraft…");
+        app.status("Saving s.kashida…");
         gate.open();
         background::wait_all(&mut app);
-        assert_eq!(app.ui.status, "Saving s.vectorcraft…", "ok: {ok}");
+        assert_eq!(app.ui.status, "Saving s.kashida…", "ok: {ok}");
     }
 }
 
