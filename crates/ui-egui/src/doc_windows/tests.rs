@@ -1673,3 +1673,46 @@ fn probe_drag_alone_then_with_a_floating_window() {
     attempt(&mut app, "with-float-1");
     attempt(&mut app, "with-float-2");
 }
+
+#[test]
+fn probe_where_the_press_lands() {
+    let ctx = crate::testing::ui_context();
+    let mut app = app_with(0);
+    app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
+    app.run("shape.rectangle", json!({"x": 300, "y": 230, "width": 50, "height": 50})).unwrap();
+    app.select_tool("selection");
+    app.ui.task_bar = false;
+    app_frame(&mut app, &ctx, vec![]);
+    app_frame(&mut app, &ctx, vec![]);
+    let at = vectorcraft_geom::Point::new(325.0, 255.0);
+    let v = *app.view().unwrap();
+    eprintln!(
+        "PROBE5 view zoom={} rect={:?} scaling={} active={:?} docs={}",
+        v.zoom,
+        v.rect,
+        app.ui_scaling(),
+        app.session.active_index(),
+        app.session.documents().len()
+    );
+    let p1 = app.canvas_view().unwrap().to_screen(at);
+    let p2 = v.canvas(1.0, v.rect).to_screen(at);
+    eprintln!("PROBE5 p_canvas_view={p1:?} p_scaling_one={p2:?} at={at:?}");
+    let mut attempt = |app: &mut VectorcraftApp, label: &str, p: Pos2, d: egui::Vec2| {
+        let sel_before = app.session.active().map(|s| s.selection.objects.len());
+        app_frame(app, &ctx, vec![egui::Event::PointerMoved(p), button(p, true)]);
+        let ii_press = app.session.in_interaction();
+        let sel_after = app.session.active().map(|s| s.selection.objects.len());
+        app_frame(app, &ctx, vec![egui::Event::PointerMoved(p + d)]);
+        let ii_move = app.session.in_interaction();
+        eprintln!("PROBE5 {label}: p={p:?} d={d:?} sel_before={sel_before:?} sel_after={sel_after:?} ii_press={ii_press} ii_move={ii_move}");
+        app_frame(app, &ctx, vec![button(p + d, false)]);
+        app_frame(app, &ctx, vec![]);
+        app_frame(app, &ctx, vec![]);
+        if app.session.in_interaction() {
+            let _ = app.session.cancel_interaction();
+        }
+    };
+    attempt(&mut app, "A-canvas_view-move10", p1, vec2(10.0, 5.0));
+    attempt(&mut app, "B-canvas_view-move40", p1, vec2(40.0, 20.0));
+    attempt(&mut app, "C-scaling-one-move10", p2, vec2(10.0, 5.0));
+}
