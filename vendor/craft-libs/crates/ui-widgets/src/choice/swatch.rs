@@ -421,8 +421,10 @@ impl CellMarks {
     }
 }
 
-/// The share of a ring well's shorter side its band of colour takes.
-pub const RING_SHARE: f32 = 0.3;
+/// The share of a ring well's shorter side its band of colour takes. A tenth and a half reads as a stroke round a
+/// square at the sizes the app draws: at 0.3 the band of a 26-point well was eight points of black, which read as a
+/// blot beside the fill rather than as a stroke (Mohammed, 30 December 2026: the pair's ring is not to look like a blob).
+pub const RING_SHARE: f32 = 0.15;
 
 /// The thickness of a ring well's band of colour: [`RING_SHARE`] of the well's shorter side, the same on every side.
 #[must_use]

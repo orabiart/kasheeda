@@ -420,7 +420,9 @@ impl<P: Clone + Send + Sync + 'static> Component for SwatchPair<'_, P> {
             metrics: Metrics::new(),
             focus: cx.focus_look(),
             well,
-            step: cx.tokens.size.icon.sm,
+            // The stroke well sits a tight gap down and right of the fill, not an icon's width: the two squares
+            // read as one pair, and the fill covers the ring's hole.
+            step: cx.tokens.space.gap.tight,
             radius,
             round,
             gap: cx.tokens.space.gap.tight,
