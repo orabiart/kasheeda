@@ -36,6 +36,26 @@ fn settled(app: &mut VectorcraftApp, ctx: &egui::Context, t0: f64, height: f32) 
     frame(app, ctx, t0 + 0.1, vec![], height)
 }
 
+/// [`settled`] with every frame's texture uploads kept, so a test can render the last frame as a picture: the
+/// font atlas is allocated in the first frame, and a later frame's delta alone cannot be applied to a renderer
+/// that never saw that first frame.
+fn settled_uploads(app: &mut VectorcraftApp, ctx: &egui::Context, t0: f64, height: f32) -> (Vec<Node>, egui::FullOutput) {
+    let screen_rect = Some(egui::Rect::from_min_size(Pos2::ZERO, egui::vec2(1200.0, height)));
+    let mut deltas = egui::TexturesDelta::default();
+    let mut nodes = Vec::new();
+    let mut last = None;
+    for time in [t0, t0 + 0.05, t0 + 0.1] {
+        let mut out = crate::testing::app_frame_uploads(app, ctx, egui::RawInput { time: Some(time), screen_rect, ..Default::default() });
+        deltas.set.append(&mut out.textures_delta.set);
+        deltas.free.append(&mut out.textures_delta.free);
+        nodes = out.platform_output.accesskit_update.take().map(|update| update.nodes.into_iter().map(|(_, node)| node).collect()).unwrap_or_default();
+        last = Some(out);
+    }
+    let mut last = last.expect("three frames");
+    last.textures_delta = deltas;
+    (nodes, last)
+}
+
 /// A click at `at`, then a settled frame; returns that frame's nodes.
 fn click(app: &mut VectorcraftApp, ctx: &egui::Context, time: f64, at: Pos2, height: f32) -> Vec<Node> {
     let button = |pressed| Event::PointerButton { pos: at, button: PointerButton::Primary, pressed, modifiers: Default::default() };
@@ -473,7 +493,7 @@ fn the_two_column_tools_rail_has_no_empty_cell() {
     let mut app = app_with(200, 200);
     let ctx = reader();
     app.run("window.toolbarColumns", json!({"double": true})).unwrap();
-    let nodes = settled(&mut app, &ctx, 0.0, 900.0);
+    let (nodes, mut paint) = settled_uploads(&mut app, &ctx, 0.0, 900.0);
     let cells = cells(&app, &nodes);
     let rows = row_sizes(&cells);
     println!("the rail's rows, top to bottom: {rows:?}");
@@ -482,8 +502,6 @@ fn the_two_column_tools_rail_has_no_empty_cell() {
     // an empty cell under it.
     assert!(rows[..rows.len() - 1].iter().all(|n| *n == 2), "no row but the last is short at two columns: {rows:?}");
     let Some(dir) = std::env::var("KASHEEDA_SHOT_DIR").ok() else { return };
-    let screen_rect = Some(egui::Rect::from_min_size(Pos2::ZERO, egui::vec2(1200.0, 900.0)));
-    let mut paint = crate::testing::app_frame_uploads(&mut app, &ctx, egui::RawInput { time: Some(2.0), screen_rect, ..Default::default() });
     use egui_kittest::TestRenderer as _;
     let _render = crate::testing::render_lock();
     let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
