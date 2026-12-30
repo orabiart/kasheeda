@@ -625,6 +625,13 @@ fn arabic_interface_mirrors_and_reads_in_arabic() {
         }
     };
     frames(&mut fixture, 4);
+    // The Properties card is the selection's card: with nothing selected `kasheeda_floating::properties`
+    // returns before it paints, so the panel checks below run with one word on the page and that word
+    // selected — the state the panel reads in. (30 December 2026: the checks used to run on an empty
+    // page and read `الخصائص at x=None`, which was the empty page's answer, not a card on the wrong side.)
+    app.borrow_mut().run("shape.arabicWord", serde_json::json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "naskh", "size": 240, "x": 150, "y": 430})).unwrap();
+    app.borrow_mut().run("select.all", serde_json::json!({})).unwrap();
+    frames(&mut fixture, 4);
     // The window's title bar (the brand mark and the menu bar in it) is the host's, not the app's
     // `ui`: the fixture paints the panels, the canvas chrome and the status bar. Those read Arabic.
     let painted: Vec<(String, f32)> = fixture.texts().iter().map(|t| (t.text.clone(), t.rect.center().x)).collect();
@@ -658,11 +665,12 @@ fn arabic_interface_mirrors_and_reads_in_arabic() {
     for english in ["Properties", "Layers", "Libraries", "No Selection", "Document Setup"] {
         assert!(!runs.contains(&english), "{english} still reads English: {runs:?}");
     }
-    app.borrow_mut().run("window.panel", serde_json::json!({"panel": "arabicWord"})).unwrap();
-    frames(&mut fixture, 4);
-    app.borrow_mut().run("shape.arabicWord", serde_json::json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "naskh", "size": 240, "x": 150, "y": 430})).unwrap();
-    app.borrow_mut().run("select.none", serde_json::json!({})).unwrap();
-    frames(&mut fixture, 4);
+    // The picture: the word stays selected, so the Properties card stands beside it and the shot shows
+    // which side of the canvas the card takes in an Arabic window. The Arabic Word panel stays closed:
+    // it floats over that side of the canvas and would cover the card the picture is about.
+    let closed = app.borrow_mut().run("window.panel.close", serde_json::json!({"panel": "arabicWord"}));
+    println!("arabic word panel closed: {closed:?}");
+    frames(&mut fixture, 6);
     let mut paint = fixture.take_paint().expect("paint");
     if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
         let _render = crate::testing::render_lock();
