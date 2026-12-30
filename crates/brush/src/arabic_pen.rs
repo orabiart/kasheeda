@@ -88,13 +88,27 @@ impl ArabicPen {
         self.angle_start
     }
 
+    /// How much of a stroke of length `len` a terminal taper of `taper` nib widths covers, as the
+    /// fraction of the length the sweep thins over. A taper is a property of the nib — how far the
+    /// reed has to travel to lift off — so it is measured in nib widths: a wide pen thins over a
+    /// longer stretch than a narrow one, and the same pen thins over the same stretch whether the
+    /// stroke is short or long. (It used to be a share of the stroke's own length, which made every
+    /// long stroke a leaf and every short one a stub.)
+    pub fn taper_fraction(taper: f64, width: f64, len: f64) -> f64 {
+        if len <= 1e-12 {
+            return 0.0;
+        }
+        (taper.clamp(0.0, 8.0) * width.max(0.05) / len).clamp(0.0, 0.5)
+    }
+
     /// The width scale at fraction `f`: blunt (`entry_floor`) at the start, full in the body,
-    /// down to the `hairline` at the end.
-    pub fn width_scale(&self, f: f64) -> f64 {
+    /// down to the `hairline` at the end, with the tapers covering the fractions `entry` and `exit`
+    /// of the stroke's length ([`Self::taper_fraction`] turns the pen's nib widths into those).
+    pub fn width_scale_in(&self, f: f64, entry: f64, exit: f64) -> f64 {
         let f = f.clamp(0.0, 1.0);
         let hair = self.hairline.clamp(0.02, 1.0);
         let floor = self.entry_floor.clamp(0.02, 1.0);
-        let (a, b) = (self.entry_taper.clamp(0.0, 0.5), self.exit_taper.clamp(0.0, 0.5));
+        let (a, b) = (entry.clamp(0.0, 0.5), exit.clamp(0.0, 0.5));
         let mut s = 1.0;
         if a > 0.0 && f < a {
             s = floor + (1.0 - floor) * smooth(f / a);
@@ -105,11 +119,21 @@ impl ArabicPen {
         s
     }
 
+    /// [`Self::width_scale_in`] for a stroke of length `len`: the tapers measured in nib widths.
+    pub fn width_scale(&self, f: f64, len: f64, weight: f64) -> f64 {
+        let width = self.size.max(0.05) * weight;
+        let entry = Self::taper_fraction(self.entry_taper, width, len);
+        let exit = Self::taper_fraction(self.exit_taper, width, len);
+        self.width_scale_in(f, entry, exit)
+    }
+
     /// The nib at fraction `f` of a stroke whose hand turned it at `turns`: the angle through the
-    /// turns, the width from the pen's own size and tapers. No turns is the plain two-angle pen.
-    fn nib_turned(&self, turns: &[NibTurn], f: f64, weight: f64) -> Nib {
+    /// turns, the width from the pen's own size and tapers. No turns is the plain one-angle pen.
+    /// `entry` and `exit` are the tapers as fractions of the stroke's length.
+    fn nib_turned(&self, turns: &[NibTurn], f: f64, weight: f64, entry: f64, exit: f64) -> Nib {
         let angle = if turns.is_empty() { self.angle_at(f) } else { angle_with_turns(self, turns, f) };
-        Nib::new(angle, self.roundness.clamp(0.01, 1.0), self.size.max(0.05) * weight * self.width_scale(f)).shaped(self.nib_shape)
+        let scale = self.width_scale_in(f, entry, exit);
+        Nib::new(angle, self.roundness.clamp(0.01, 1.0), self.size.max(0.05) * weight * scale).shaped(self.nib_shape)
     }
 
     /// The nib's ribs when the pen runs dry: each rib's place across the nib's short axis (−1 at one
@@ -243,10 +267,13 @@ pub fn arabic_pen_tagged(pen: &ArabicPen, bp: &BezPath, weight: f64, stroke: &St
 /// same stroke as [`arabic_pen_tagged`].
 pub fn arabic_pen_tagged_turned(pen: &ArabicPen, turns: &[NibTurn], bp: &BezPath, weight: f64, stroke: &StrokeLayer) -> Vec<TaggedContour> {
     let size = pen.size.max(0.05) * weight;
-    let nib = |f: f64| pen.nib_turned(turns, f, weight);
     let ribs = pen.ribs();
     let mut out = Vec::new();
     for t in tracks(bp, tolerance(size)).iter() {
+        // The terminals thin over the same stretch whatever the stroke's length: a taper is how far
+        // the reed lifts, in nib widths, so it is the nib and not the stroke that sets it.
+        let (entry, exit) = (ArabicPen::taper_fraction(pen.entry_taper, size, t.len()), ArabicPen::taper_fraction(pen.exit_taper, size, t.len()));
+        let nib = |f: f64| pen.nib_turned(turns, f, weight, entry, exit);
         let step = Some((t.len() / 1024.0).max(0.25));
         if ribs.is_empty() {
             out.extend(sweep_tagged(t, &nib, step));
@@ -333,10 +360,27 @@ mod tests {
     #[test]
     fn terminals_are_thinner_than_the_body() {
         let p = ArabicPen::default();
-        assert!((p.width_scale(0.0) - p.entry_floor).abs() < 1e-9);
-        assert!(p.width_scale(1.0) < 0.2);
-        assert!((p.width_scale(0.5) - 1.0).abs() < 1e-9);
-        assert!(p.width_scale(0.9) < p.width_scale(0.5));
+        let (len, w) = (200.0, 1.0);
+        assert!((p.width_scale(0.0, len, w) - p.entry_floor).abs() < 1e-9);
+        assert!(p.width_scale(1.0, len, w) < 0.2);
+        assert!((p.width_scale(0.5, len, w) - 1.0).abs() < 1e-9);
+        assert!(p.width_scale(0.999, len, w) < p.width_scale(0.5, len, w), "the last of the stroke is the thinnest");
+    }
+
+    /// A taper is the reed lifting off: it covers the same distance along the stroke for a short
+    /// stroke and a long one, because it is measured in nib widths, not in shares of the length.
+    #[test]
+    fn a_taper_is_the_same_length_on_a_short_stroke_and_a_long_one() {
+        let p = ArabicPen { size: 20.0, exit_taper: 0.5, entry_taper: 0.25, ..Default::default() };
+        let (short, long) = (60.0, 600.0);
+        let (a, b) = (ArabicPen::taper_fraction(p.exit_taper, p.size, short) * short, ArabicPen::taper_fraction(p.exit_taper, p.size, long) * long);
+        assert!((a - b).abs() < 1e-9, "the exit taper covers the same distance either way: {a} vs {b}");
+        assert!((a - p.exit_taper * p.size).abs() < 1e-9, "a quarter of a nib's width: {a}");
+        let (c, d) = (ArabicPen::taper_fraction(p.entry_taper, p.size, short) * short, ArabicPen::taper_fraction(p.entry_taper, p.size, long) * long);
+        assert!((c - d).abs() < 1e-9, "the entry taper too: {c} vs {d}");
+        assert!((c - p.entry_taper * p.size).abs() < 1e-9, "{c}");
+        // A taper longer than the stroke is held to half of it, so the body never disappears.
+        assert!((ArabicPen::taper_fraction(8.0, 100.0, 50.0) - 0.5).abs() < 1e-12);
     }
 
     #[test]
@@ -345,7 +389,7 @@ mod tests {
         let mut last = f64::MAX;
         for i in 0..=20 {
             let f = 0.75 + 0.25 * i as f64 / 20.0;
-            let s = p.width_scale(f);
+            let s = p.width_scale(f, 200.0, 1.0);
             assert!(s <= last + 1e-12, "width grew at {f}");
             last = s;
         }
