@@ -81,7 +81,8 @@ pub enum DropSpot {
 /// Does a file named `name` open as a document of its own (vector art: native, SVG, PDF, `.ai`,
 /// EPS, DXF, metafiles) rather than being a picture or text to place?
 pub fn is_document(name: &str) -> bool {
-    fileio::format_for_name(name).is_some_and(|f| f.read && !f.raster)
+    // By the names File > Open reads, its aliases too: `.kashida` and `.ka` are the app's own document.
+    fileio::readable_format_for_name(name).is_some_and(|f| f.read && !f.raster)
 }
 
 /// The app's Place state (not saved with the preferences).

@@ -815,8 +815,11 @@ impl VectorcraftApp {
             .screen_mode(Bind::given(given))
             .allow_reveal(!self.ui.presenting())
             .body(|ui, cx, app: &mut VectorcraftApp| {
-                panel_docking::show(app, ui, cx.shell().is_some_and(|shell| shell.panels_hidden()));
+                // The window's catcher of dropped files goes under the canvas's and the panels': a drop target
+                // registered later is the one on top, and this one takes whatever a canvas does not, so a file
+                // dropped on a canvas is placed instead of opened.
                 crate::place::window_files(app, ui);
+                panel_docking::show(app, ui, cx.shell().is_some_and(|shell| shell.panels_hidden()));
             })
             .show(ui, self);
         chrome::set_control_bar_place(&mut self.ui, control_bar_place);
