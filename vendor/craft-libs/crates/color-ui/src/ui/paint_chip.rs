@@ -336,8 +336,12 @@ pub(crate) struct WellLook {
 /// is filled with the surface the well sits on.
 pub(crate) fn paint_well(ui: &mut PaintUi<'_>, cx: &Cx<'_, impl craft_ui::contract::ContentPainter>, well: Rect, paint: &Paint, style: &WellLook) {
     if let (true, Paint::Solid(color)) = (style.ring, paint) {
-        let state = StateSet::new(State::Rest, Flags::empty(), StateMix::new(0.0, 0.0, 0.0));
-        paint_ring(&ui.draw(), well, *color, &style.swatch, &state, style.radius);
+        // KASHEEDA: the band as a fill of the well with the hole painted over it, not a stroke centred on the well's
+        // edge: half of a centred stroke falls outside the well, so the band showed thinner than `ring_band` says.
+        let ground =
+            ui.with_style(cx.resolved.variant, |scope| SurfaceStyle { edge: SurfaceEdge::None, shadow: None, ..scope.surface(cx.env.surface()) });
+        ui.draw().data_fill(&PaintShape::Rect(well, style.radius), DataColor::new(Color32::from(*color)));
+        ui.draw().surface_styled(well.shrink(ring_band(well)), &ground);
         return;
     }
     let shape = PaintShape::Rect(well, style.radius);
