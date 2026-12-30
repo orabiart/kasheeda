@@ -20,7 +20,13 @@ dialogs::bullets_numbering::tests::a_highlighted_alignment_applies_only_once_it_
 dialogs::new_document::tests::canceled_new_document_preview_preserves_preset
 dialogs::new_document::tests::new_document_choice_enter_commits_before_create
 # screen_formats: a typed name does not enable Save until the field loses focus, and a cancelled
-# field keeps its opening value.
+# field keeps its opening value. Probed on 30 December (run 52787171618): the click lands on the
+# Name field (its rect does not move) and the text never reaches it, because the dock's tab strip
+# holds the keyboard focus. The chain: area.rs:1559 takes the focus for the group when the host's
+# scene.focus names one of its panels, and group.rs:1034 hands it to the strip. The click point
+# (587.2, 737.0) is not inside the strip's rect (122..457 x 250..274), so the focus is requested in
+# code, not taken by the pointer. Not yet a confirmed product bug; documented here rather than
+# chased further.
 dialogs::screen_formats::tests::a_new_preset_name_can_be_saved_by_a_direct_click_without_tab
 dialogs::screen_formats::tests::cancelled_scale_suffix_and_preset_name_typing_keep_the_opening_values
 # text_import: the Replace checkbox never toggles, so the dialog keeps its opening options.

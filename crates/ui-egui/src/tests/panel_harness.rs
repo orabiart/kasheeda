@@ -196,6 +196,13 @@ impl Panel {
                     println!("  the click point {:?} is inside it: {}", target.center(), rect.contains(target.center()));
                 }
             }
+            // The two frames after it: a focus request that is never cleared takes the focus again in each
+            // one, so the same control keeps it; one that was carried out leaves the focus where it landed.
+            for pass in 1..=2 {
+                self.frame();
+                let after = self.fixture.ctx().memory(|m| m.focused());
+                println!("  focused {pass} frame(s) later: {after:?} (same as the click's: {})", after == focused);
+            }
         }
     }
 
