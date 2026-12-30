@@ -563,6 +563,46 @@ mod tests {
         }
     }
 
+    /// A counter that sits in a path of its own fills solid: that is the "مطمسة" defect Mohammed has
+    /// reported since November, and 29 of the 152 forms carried it (every ص and ط of the thuluth, ص and
+    /// ط of the naskh, ج f/m, ع f, ه, و, ف, ق, لا, م, ا). Every nested outline that winds the other way
+    /// is now a subpath of the path that holds it, so the loader's nonzero fill leaves it open, and the
+    /// data carries the same 224 subpaths it did before the merge.
+    #[test]
+    fn no_counter_sits_in_a_path_of_its_own() {
+        use kurbo::Shape;
+        let data = data().expect("the letterform data");
+        let mut subpaths = 0usize;
+        for style in ["naskh", "thuluth"] {
+            let Some(letters) = data.get(style).and_then(|v| v.as_object()) else { continue };
+            for (letter, forms) in letters {
+                let Some(forms) = forms.as_object() else { continue };
+                for (form, g) in forms {
+                    let Some(list) = g.get("d").and_then(|d| d.as_array()) else { continue };
+                    let paths: Vec<BezPath> = list.iter().filter_map(|d| d.as_str()).map(parse_path).collect();
+                    subpaths += paths.iter().map(|p| p.elements().iter().filter(|e| matches!(e, kurbo::PathEl::MoveTo(_))).count()).sum::<usize>();
+                    for (i, a) in paths.iter().enumerate() {
+                        for (j, b) in paths.iter().enumerate() {
+                            if i == j {
+                                continue;
+                            }
+                            let (ba, bb) = (a.bounding_box(), b.bounding_box());
+                            let nested = ba.x0() >= bb.x0() - 0.01
+                                && ba.y0() >= bb.y0() - 0.01
+                                && ba.x1() <= bb.x1() + 0.01
+                                && ba.y1() <= bb.y1() + 0.01;
+                            assert!(
+                                !nested || a.area() * b.area() >= 0.0,
+                                "{style} {letter} {form}: path {i} is a counter of path {j} in a path of its own, so it fills solid"
+                            );
+                        }
+                    }
+                }
+            }
+        }
+        assert_eq!(subpaths, 224, "the merge kept every subpath");
+    }
+
     #[test]
     fn data_loads_both_styles() {
         for style in ["naskh", "thuluth"] {
