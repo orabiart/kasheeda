@@ -1801,3 +1801,41 @@ fn probe_where_the_art_is_drawn() {
     }
     eprintln!("PROBE7 as doc point of the expected mapping: art at {at:?}");
 }
+
+#[test]
+fn probe_the_arts_edges_on_screen() {
+    let ctx = crate::testing::ui_context();
+    let mut app = app_with(0);
+    app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
+    app.run("shape.rectangle", json!({"x": 300, "y": 230, "width": 50, "height": 50})).unwrap();
+    app.select_tool("selection");
+    app.ui.task_bar = false;
+    app_frame(&mut app, &ctx, vec![]);
+    app_frame(&mut app, &ctx, vec![]);
+    let at = vectorcraft_geom::Point::new(325.0, 255.0);
+    let expected = app.canvas_view().unwrap().to_screen(at);
+    eprintln!("PROBE8 expected centre p={expected:?} zoom={} view={:?}", app.view().unwrap().zoom, app.view().unwrap().rect);
+    let mut probe = |app: &mut VectorcraftApp, p: Pos2| -> bool {
+        app.session.active_mut().map(|s| s.selection.objects.clear());
+        app_frame(app, &ctx, vec![egui::Event::PointerMoved(p), button(p, true)]);
+        app_frame(app, &ctx, vec![button(p, false)]);
+        app_frame(app, &ctx, vec![]);
+        app.session.active().map(|s| s.selection.objects.len()).unwrap_or(0) > 0
+    };
+    let mut xs = vec![];
+    let mut x = 740.0_f32;
+    while x <= 1000.0 {
+        if probe(&mut app, pos2(x, 650.0)) { xs.push(x); }
+        x += 8.0;
+    }
+    let mut ys = vec![];
+    let mut y = 560.0_f32;
+    while y <= 740.0 {
+        if probe(&mut app, pos2(850.0, y)) { ys.push(y); }
+        y += 8.0;
+    }
+    eprintln!("PROBE8 x hits at y=650: {xs:?}");
+    eprintln!("PROBE8 y hits at x=850: {ys:?}");
+    if let (Some(a), Some(b)) = (xs.first(), xs.last()) { eprintln!("PROBE8 x span {}..{} centre {}", a, b, (a + b) / 2.0); }
+    if let (Some(a), Some(b)) = (ys.first(), ys.last()) { eprintln!("PROBE8 y span {}..{} centre {}", a, b, (a + b) / 2.0); }
+}
