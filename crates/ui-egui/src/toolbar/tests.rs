@@ -935,16 +935,19 @@ fn the_tools_panel_controls_scroll_with_the_tools_in_a_short_window() {
     assert!(last.bottom() <= proxy.top(), "the last tool {last:?} stands above Fill and Stroke {proxy:?}");
 }
 
-/// The Arabic Pen's six parameters are the Control bar's tool options while it is the active tool.
+/// The Arabic Pen's parameters are the Control bar's tool options while it is the active tool: the nib
+/// holds one angle on the page, so the bar gives that angle once and not a start and an end.
 #[test]
-fn the_arabic_pen_shows_its_six_parameters_in_the_control_bar() {
+fn the_arabic_pen_shows_its_five_parameters_in_the_control_bar() {
     use crate::tests::panel_harness::Panel;
     let mut app = app_with(300, 300);
     app.run("tool.select", json!({ "tool": "arabicPen" })).unwrap();
     assert_eq!(app.session.tool_id(), "arabicPen");
     let mut panel = Panel::new(app, control_bar_options);
     panel.frame();
-    for label in ["Size:", "Start Angle:", "End Angle:", "Roundness:", "Entry Taper:", "Exit Taper:"] {
+    for label in ["Size:", "Nib Angle:", "Roundness:", "Entry Taper:", "Exit Taper:"] {
         assert!(panel.shows(label), "the Control bar shows {label}");
     }
+    // The turn is recorded on the stroke, not set here: the bar offers no second angle.
+    assert!(!panel.shows("End Angle:"), "the Control bar shows no End Angle");
 }
