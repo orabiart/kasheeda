@@ -627,7 +627,9 @@ impl<P: Clone + Send + Sync + 'static> Component for SwatchPair<'_, P> {
                 let at = rects[well.index() as usize];
                 let shown = &self.wells[well.index() as usize];
                 if well == front {
-                    ui.draw().surface_styled(at.expand(style.gap), &ground);
+                    // Half a tight gap: the patch keeps the front well's edge off the back one's, and at the pair's
+                    // offset (a tight gap) a whole gap of it hid the stroke well's band behind the fill entirely.
+                    ui.draw().surface_styled(at.expand(style.gap * 0.5), &ground);
                 }
                 match shown.paint.same() {
                     Some(paint) => {
