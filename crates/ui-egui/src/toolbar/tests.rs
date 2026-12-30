@@ -945,7 +945,7 @@ fn the_arabic_pen_shows_its_five_parameters_in_the_control_bar() {
     assert_eq!(app.session.tool_id(), "arabicPen");
     let mut panel = Panel::new(app, control_bar_options);
     panel.frame();
-    for label in ["Size:", "Nib Angle:", "Roundness:", "Entry Taper:", "Exit Taper:"] {
+    for label in ["Nib Width:", "Nib Angle:", "Roundness:", "Entry Taper:", "Exit Taper:"] {
         assert!(panel.shows(label), "the Control bar shows {label}");
     }
     // The turn is recorded on the stroke, not set here: the bar offers no second angle.
