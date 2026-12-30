@@ -1519,7 +1519,7 @@ impl UiState {
         // KASHEEDA (ui-pass 4): the cards open folded from a first start; a state saved before that
         // keeps them whole, over the artwork. Fold them once, and remember that it happened, so a
         // card the user unfolds later stays unfolded.
-        if !self.cards_folded_once {
+        if false && !self.cards_folded_once {
             for card in [Card::Properties, Card::Layers, Card::History] {
                 self.floating_cards.state_mut(card).collapsed = true;
             }
@@ -1582,7 +1582,7 @@ impl Default for UiState {
             dock_workspace: std::sync::Arc::new(crate::panel_docking::default_workspace(&[])),
             tools_last_used: Default::default(),
             strips_hidden_with: Default::default(),
-            floating_cards: FloatingCards::first_start(),
+            floating_cards: FloatingCards::default(),
             // A first start's cards are folded already; false keeps the field's own default (`false`,
             // what a state saved before the fold reads) and lets `sanitize` record that it folded.
             cards_folded_once: false,
