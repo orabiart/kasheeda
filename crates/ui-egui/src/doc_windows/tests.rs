@@ -1173,10 +1173,13 @@ fn grab(app: &mut VectorcraftApp, ctx: &egui::Context, at: vectorcraft_geom::Poi
     if app.session.documents().len() > 1 && app.session.active_index() != Some(1) && is_floating(app, 1) {
         assert!(!window_of(app, ctx, 1).contains(p), "the art is clear of the floating window");
     }
+    let moved = p + vec2(10.0, 5.0);
+    let win1 = window_of(app, ctx, 1);
     eprintln!(
-        "PROBE grab at={at:?} p={p:?} view={:?} floating1={} tool={:?} active={:?} windows={}",
+        "PROBE grab at={at:?} p={p:?} moved={moved:?} win1={win1:?} p_in_win1={} moved_in_win1={} view={:?} tool={:?} active={:?} windows={}",
+        win1.contains(p),
+        win1.contains(moved),
         app.canvas_view().map(|v| v.rect),
-        is_floating(app, 1),
         app.session.tool_id(),
         app.session.active_index(),
         app.session.documents().len()
