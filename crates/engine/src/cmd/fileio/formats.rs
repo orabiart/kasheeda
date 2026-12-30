@@ -382,17 +382,7 @@ pub const FORMATS: &[Format] = &[
     Format {
         id: "vectorcraft",
         label: "Kasheeda",
-        // Every name a native file goes by, the one a save suggests first. A path's extension names the
-        // format a save writes (see `save_format`), so a name that is missing here does not name the
-        // format at all: a save to `x.kashida` kept whatever format the document already had (SVG after
-        // an SVG save, which wrote SVG bytes into a `.kashida` file) and a save of it in another format
-        // appended the extension instead of replacing it (`x.kashida.ka`).
-        extensions: &[
-            vectorcraft_format::EXTENSION,
-            vectorcraft_format::FORMER_EXTENSION,
-            vectorcraft_format::FORMER_EXTENSION_LONG,
-            vectorcraft_format::LEGACY_EXTENSION,
-        ],
+        extensions: &[vectorcraft_format::EXTENSION, vectorcraft_format::LEGACY_EXTENSION],
         mime: "application/json",
         read: true,
         write: true,
@@ -752,6 +742,7 @@ pub const PLACE_EXTS: &[&str] = &[
 /// then the other names its files have (`.pns`, `.dib` and `.rle`, `.pdd`). Exports write only
 /// the format's own extension.
 const READ_ALIASES: &[(&str, &[&str])] = &[
+    ("vectorcraft", &["ka", "kashida", "vectorcraft", "drawcraft"]),
     ("png", &["png", "pns"]),
     ("bmp", &["bmp", "dib", "rle"]),
     ("psd", &["psd", "pdd"]),
