@@ -1012,6 +1012,9 @@ fn the_status_bar_show_choice_is_checked_and_saved() {
 #[test]
 fn the_status_bar_rotation_box_shows_the_view_angle() {
     let mut bar = status_readout_app();
+    // The angle list is a dropdown, and a dropdown is capped at 40% of the window's height: the twelve presets need a
+    // window as tall as the app's own, not the 300 points a status bar alone is shown in.
+    bar.room(egui::vec2(1400.0, 900.0));
     let rotation = |bar: &mut Shown, angle: f64| {
         bar.app().run("view.rotate", json!({ "angle": angle })).unwrap();
         let rotation = bar.settle().find("Rotation").unwrap_or_else(|| panic!("the status bar has the Rotation box"));
@@ -1037,6 +1040,8 @@ fn the_status_bar_rotation_box_shows_the_view_angle() {
 #[test]
 fn the_status_bar_rotation_picker_requires_a_document_view() {
     let mut bar = status_readout_app();
+    // As above: the list needs the room a real window gives it to show every preset.
+    bar.room(egui::vec2(1400.0, 900.0));
     bar.app().run("file.close", json!({})).unwrap();
     assert!(bar.app().view().is_none());
     bar.settle().click("Rotation").settle();
