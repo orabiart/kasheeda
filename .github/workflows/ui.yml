@@ -527,7 +527,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p shots
-          KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p "${{ inputs.crate }}" --lib ${{ inputs.filter }} -- --nocapture 2>&1 | tail -200
+          KASHEEDA_CLICK_DEBUG=1 KASHEEDA_SHOT_DIR=$PWD/shots cargo test -p "${{ inputs.crate }}" --lib ${{ inputs.filter }} -- --nocapture 2>&1 | tail -200
       # A filtered run takes the pictures its own trial makes, so a panel can be looked at without
       # paying for the whole suite.
       - uses: actions/upload-artifact@v4

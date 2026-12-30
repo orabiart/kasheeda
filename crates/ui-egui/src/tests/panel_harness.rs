@@ -172,8 +172,19 @@ impl Panel {
     pub(crate) fn click_role_with(&mut self, name: &str, role: craft::ui::contract::Role, mods: Modifiers) {
         self.frame();
         let target = self.aim(name, self.look_role(name, role));
+        // KASHEEDA_CLICK_DEBUG: where the click is aimed, and where the control stands once it has landed, so a
+        // control that moved between the two frames shows as a miss instead of as a control that ignores input.
+        let debug = std::env::var_os("KASHEEDA_CLICK_DEBUG").is_some();
+        if debug {
+            println!("click {name:?} {role:?}: rect {:?} center {:?} window {:?}", target.rect, target.center(), self.window());
+        }
         self.fixture.hold(mods).click(&target).hold(Modifiers::NONE);
         self.after();
+        if debug {
+            let tree = self.fixture.tree();
+            let now = self.fixture.by_role(role).into_iter().find(|t| tree.name_of(t.node) == Some(name)).map(|t| t.rect);
+            println!("  after the click {name:?} {role:?} stands at {now:?}");
+        }
     }
 
     /// [`Panel::click_role`] on the zero-based `index`th control of `role` named `name`, where controls of one role share
