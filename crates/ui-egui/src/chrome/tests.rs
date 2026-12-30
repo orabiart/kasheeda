@@ -443,7 +443,7 @@ fn hints_name_keys_as_the_menus_do() {
 }
 
 /// As the window narrows, the app bar gives up its right-hand controls one at a time, each before the one after it:
-/// Discord, the search and last the workspace switcher; each keeps its whole width until it goes. Whatever shows lies inside the window. Safe Mode's rows are in `tests/safe_mode.rs`, whose
+/// the search, and last the workspace switcher; each keeps its whole width until it goes. Whatever shows lies inside the window. Safe Mode's rows are in `tests/safe_mode.rs`, whose
 /// process owns the Safe Mode switch.
 #[test]
 fn the_app_bar_gives_up_its_right_hand_controls_in_order() {
@@ -452,7 +452,8 @@ fn the_app_bar_gives_up_its_right_hand_controls_in_order() {
     // The bar is the shell's title bar, which only the whole window's frame draws.
     let mut bar = Shown::new(app, egui::vec2(1600.0, 600.0), |app, ui| app.ui(ui));
     // In the order the bar gives them up; the search's name goes on with its chord.
-    let controls = ["Discord", "Search commands", "Choose a workspace"];
+    // The bar has no community button: Kasheeda leaves ArtCraft's out of it (`chrome.rs`, `Trailing::SHOWN`).
+    let controls = ["Search commands", "Choose a workspace"];
     let mut before: Option<Vec<bool>> = None;
     let mut search_widths = vec![];
     for width in (30..=160).rev().map(|w| w as f32 * 10.0) {
@@ -546,7 +547,8 @@ fn the_app_bar_keeps_its_right_hand_controls_an_item_gap_apart() {
     });
     bar.frame(Vec::new()).frame(Vec::new());
     assert!(gap.get() > 0.0, "the item gap is read from the theme");
-    let controls = ["Discord", "Search commands", "Choose a workspace"];
+    // The bar has no community button: Kasheeda leaves ArtCraft's out of it (`chrome.rs`, `Trailing::SHOWN`).
+    let controls = ["Search commands", "Choose a workspace"];
     let rects: Vec<egui::Rect> = controls.iter().map(|c| bar.app_bar_control(c).unwrap_or_else(|| panic!("{c} shows")).rect).collect();
     for pair in rects.windows(2) {
         let between = pair[1].left() - pair[0].right();
@@ -1010,6 +1012,9 @@ fn the_status_bar_show_choice_is_checked_and_saved() {
 #[test]
 fn the_status_bar_rotation_box_shows_the_view_angle() {
     let mut bar = status_readout_app();
+    // The angle list is a dropdown, and a dropdown is capped at 40% of the window's height: the twelve presets need a
+    // window as tall as the app's own, not the 300 points a status bar alone is shown in.
+    bar.room(egui::vec2(1400.0, 900.0));
     let rotation = |bar: &mut Shown, angle: f64| {
         bar.app().run("view.rotate", json!({ "angle": angle })).unwrap();
         let rotation = bar.settle().find("Rotation").unwrap_or_else(|| panic!("the status bar has the Rotation box"));
@@ -1035,6 +1040,8 @@ fn the_status_bar_rotation_box_shows_the_view_angle() {
 #[test]
 fn the_status_bar_rotation_picker_requires_a_document_view() {
     let mut bar = status_readout_app();
+    // As above: the list needs the room a real window gives it to show every preset.
+    bar.room(egui::vec2(1400.0, 900.0));
     bar.app().run("file.close", json!({})).unwrap();
     assert!(bar.app().view().is_none());
     bar.settle().click("Rotation").settle();
@@ -1077,7 +1084,9 @@ fn background_activity_keeps_the_status_message_origin() {
     crate::background::run(&mut bar.app(), true, "Exporting test.svg".to_owned(), None, |_| Ok(json!({})), |_, result| result).unwrap();
     let several = status_readout_frame(&mut bar);
     let message = status_text(&several, "Saving test.kashida");
-    assert!(message.text.ends_with("(+1)"), "{message:?}");
+    // The count of the jobs after the first is words, not a symbol: Mohammed asked for a line anyone reads at a
+    // glance (30 December 2026).
+    assert!(message.text.ends_with("1 more file waiting"), "{message:?}");
     assert_eq!(message.at.x, before);
     assert!(!bar.fixture.by_role(Role::PROGRESS_INDICATOR).is_empty(), "the busy progress stays accessible: {:?}", bar.names());
     tx.send(()).unwrap();
