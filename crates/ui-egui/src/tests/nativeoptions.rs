@@ -262,3 +262,35 @@ fn the_web_save_as_dialog_shows_the_native_options() {
     let names: Vec<String> = written.borrow().iter().map(|(p, _)| p.clone()).collect();
     assert_eq!(names, ["Untitled-1.ka", "Untitled-1-Artboard-1.ka", "Untitled-1-B.ka", "Untitled-1-C.ka"]);
 }
+
+/// What format a save to a `.kashida` path actually writes: printed, so a run answers it rather than
+/// a reading of the format table.
+#[test]
+fn probe_what_a_kashida_path_saves_as() {
+    let written = crate::tests_svg::Written::default();
+    let w = written.clone();
+    let services = crate::Services {
+        download: Some(Box::new(move |name: &str, b: &[u8]| {
+            w.borrow_mut().push((name.to_string(), b.to_vec()));
+            Ok(())
+        })),
+        ..Default::default()
+    };
+    let mut app = VectorcraftApp::new(vectorcraft_engine::Session::new(), services);
+    host(&mut app);
+    app.run("file.new", json!({"width": 100, "height": 80})).unwrap();
+    let r = app.run("file.save", json!({"path": "/docs/probe.kashida"})).unwrap();
+    eprintln!("PROBE-FMT new doc -> .kashida: format={:?} warnings={:?}", r["format"], r["warnings"]);
+    pass(&mut app);
+    let r = app.run("file.save", Value::Null).unwrap();
+    eprintln!("PROBE-FMT save again (its own .kashida file): format={:?} warnings={:?}", r["format"], r["warnings"]);
+    pass(&mut app);
+    let r = app.run("file.save", json!({"path": "/docs/other.svg"})).unwrap();
+    eprintln!("PROBE-FMT doc saved to .svg: format={:?}", r["format"]);
+    pass(&mut app);
+    let r = app.run("file.saveAs", json!({"path": "/docs/again.kashida"})).unwrap();
+    eprintln!("PROBE-FMT svg doc -> Save As .kashida: format={:?} warnings={:?}", r["format"], r["warnings"]);
+    pass(&mut app);
+    let names: Vec<String> = written.borrow().iter().map(|(p, _)| p.clone()).collect();
+    eprintln!("PROBE-FMT files written: {names:?}");
+}
