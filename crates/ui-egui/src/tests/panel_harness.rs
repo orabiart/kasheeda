@@ -174,7 +174,9 @@ impl Panel {
         let target = self.aim(name, self.look_role(name, role));
         // KASHEEDA_CLICK_DEBUG: where the click is aimed, and where the control stands once it has landed, so a
         // control that moved between the two frames shows as a miss instead of as a control that ignores input.
-        let debug = std::env::var_os("KASHEEDA_CLICK_DEBUG").is_some();
+        // The light job sets the variable; a trial turns it on itself with a marker file, because the crate
+        // forbids `unsafe` and `std::env::set_var` is unsafe in edition 2024.
+        let debug = std::env::var_os("KASHEEDA_CLICK_DEBUG").is_some() || std::path::Path::new("/tmp/kasheeda-click-debug").exists();
         if debug {
             println!("click {name:?} {role:?}: rect {:?} center {:?} window {:?}", target.rect, target.center(), self.window());
         }
@@ -200,18 +202,15 @@ impl Panel {
             // one, so the same control keeps it; one that was carried out leaves the focus where it landed.
             // KASHEEDA_PROBE_TAKE_FOCUS makes the dock's tab strip say whether it asks for the focus in that
             // pass, so "the strip keeps it" is read from the request and not only from where the focus ends up.
-            unsafe {
-                std::env::set_var("KASHEEDA_PROBE_TAKE_FOCUS", "1");
-            }
+            let marker = std::path::Path::new("/tmp/kasheeda-take-focus-probe");
+            let _ = std::fs::write(marker, b"");
             for pass in 1..=3 {
                 println!("  frame {pass} after the click:");
                 self.frame();
                 let after = self.fixture.ctx().memory(|m| m.focused());
                 println!("  focused {pass} frame(s) later: {after:?} (same as the click's: {})", after == focused);
             }
-            unsafe {
-                std::env::remove_var("KASHEEDA_PROBE_TAKE_FOCUS");
-            }
+            let _ = std::fs::remove_file(marker);
         }
     }
 
