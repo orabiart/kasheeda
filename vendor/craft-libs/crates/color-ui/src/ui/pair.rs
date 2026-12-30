@@ -610,27 +610,16 @@ impl<P: Clone + Send + Sync + 'static> Component for SwatchPair<'_, P> {
         let style = cx.style;
         let rects = self.placed(style, cx.rect, cx.flow.is_rtl());
         let active = cx.value().copied().unwrap_or_default();
-        // The back well first, then the front one with a gap round it: being in front, or the frame, shows the active well.
-        // The gap is a patch of the surface the pair sits on (a panel, a tool rail's chrome), fill only. The back well's
-        // frame is painted before the front well, which covers it where they overlap. A room too narrow for the wells'
-        // edges leaves no wells, so their outlines, frame and gap are not drawn either.
+        // The back well first, then the front one over it: being in front, or the frame, shows the active well. The back
+        // well's frame is painted before the front well, which covers it where they overlap. A room too narrow for the
+        // wells' edges leaves no wells, so their outlines and frame are not drawn either.
         if self.scale(style, cx.rect.width()) > 0.0 {
-            let halo = UiTokens::corner(f32::from(style.radius.nw) + style.gap);
-            let ground = ui.with_style(cx.resolved.variant, |scope| SurfaceStyle {
-                radius: halo,
-                edge: SurfaceEdge::None,
-                shadow: None,
-                ..scope.surface(cx.env.surface())
-            });
             let front = self.front(active);
             for well in [front.other(), front] {
                 let at = rects[well.index() as usize];
                 let shown = &self.wells[well.index() as usize];
-                if well == front {
-                    // Half a tight gap: the patch keeps the front well's edge off the back one's, and at the pair's
-                    // offset (a tight gap) a whole gap of it hid the stroke well's band behind the fill entirely.
-                    ui.draw().surface_styled(at.expand(style.gap * 0.5), &ground);
-                }
+                // KASHEEDA: no patch of surface round the front well. It sat between the two wells and covered the
+                // stroke well's band, so the ring read as a hairline; the front well's own edge parts them.
                 match shown.paint.same() {
                     Some(paint) => {
                         let look = WellLook {
