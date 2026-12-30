@@ -81,7 +81,8 @@ pub enum DropSpot {
 /// Does a file named `name` open as a document of its own (vector art: native, SVG, PDF, `.ai`,
 /// EPS, DXF, metafiles) rather than being a picture or text to place?
 pub fn is_document(name: &str) -> bool {
-    fileio::format_for_name(name).is_some_and(|f| f.read && !f.raster)
+    // By the names File > Open reads, its aliases too: `.kashida` and `.ka` are the app's own document.
+    fileio::readable_format_for_name(name).is_some_and(|f| f.read && !f.raster)
 }
 
 /// The app's Place state (not saved with the preferences).
@@ -1039,7 +1040,10 @@ pub(crate) fn window_files(app: &mut VectorcraftApp, ui: &mut egui::Ui) {
     WindowFiles { common: Common::new(), out: &out }.id_salt("window-files").show_at(ui, ui.max_rect());
     if let Some(dropped) = out.take() {
         let shift = ui.ctx().input(|i| i.modifiers.shift);
-        os_drop(app, dropped.files, DropSpot::Elsewhere, shift);
+        // Where the pointer was when the files landed: this catcher is the window's, so it takes what a canvas does
+        // not, and a file dropped over a canvas is placed there instead of opened as if it had left the canvas.
+        let spot = app.drop_spot(ui.ctx().input(|i| i.pointer.hover_pos()));
+        os_drop(app, dropped.files, spot, shift);
     }
 }
 
