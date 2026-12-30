@@ -257,9 +257,39 @@ fn shown_segments(segments: &[(&'static str, bool)]) -> Vec<(Cow<'static, str>, 
         .collect()
 }
 
+/// The most hints the bar carries. A tool's line holds up to five, and past two the Arabic line ran
+/// past the bar's end, where it was cut mid-phrase ("...Shift+انقر لتحديد عدة كائنات"): a reader sees
+/// a broken string, not a shortened hint. Two hints read whole in either language; the rest are in
+/// the menus.
+const MOST_HINTS: usize = 2;
+
+/// Keeps the first `most` hints of `segments`, with the separator the line no longer ends on: the
+/// fragments after the last kept hint go, and the "  |  " it left behind with them.
+fn keep_hints(segments: &mut Vec<(Cow<'static, str>, bool)>, most: usize) {
+    let mut seen = 0;
+    let mut cut = None;
+    for (i, (_, bold)) in segments.iter().enumerate() {
+        if *bold {
+            if seen == most {
+                cut = Some(i);
+                break;
+            }
+            seen += 1;
+        }
+    }
+    let Some(cut) = cut else { return };
+    segments.truncate(cut);
+    if let Some((text, bold)) = segments.last_mut() {
+        if !*bold {
+            let trimmed = text.trim_end().trim_end_matches('|').trim_end().to_owned();
+            *text = Cow::Owned(trimmed);
+        }
+    }
+}
+
 /// Shows the hint bar: the help icon and one line of the active tool's hint, bold segments in the strong face.
 pub fn hint_bar(app: &mut VectorcraftApp, ui: &mut Ui) {
-    let segments: Vec<(Cow<'static, str>, bool)> = match crate::dialogs::three_d::hint(app) {
+    let mut segments: Vec<(Cow<'static, str>, bool)> = match crate::dialogs::three_d::hint(app) {
         Some(hint) => vec![(Cow::Borrowed(hint), false)],
         None => {
             // While Cmd is held, the hints of the selection tool it lends.
@@ -269,6 +299,7 @@ pub fn hint_bar(app: &mut VectorcraftApp, ui: &mut Ui) {
             hint_segments(app, hint)
         }
     };
+    keep_hints(&mut segments, MOST_HINTS);
     Bar::new(tl!("Help Bar"), BarKind::Status).show(ui, |ui, _| {
         Icon::new(IconSpec::svg(IconId::new("dc-help"))).size(ControlSize::Md).show(ui);
         let spans = segments

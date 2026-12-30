@@ -9,6 +9,19 @@ use vectorcraft_engine::Session;
 
 use crate::{Services, VectorcraftApp};
 
+/// KASHEEDA (ui-pass 2): every menu row as the program lists it, written to
+/// `KASHEEDA_SHOT_DIR/menu-rows.json` for the audit. `ui.menu.list` is the same flattening the
+/// Automation panel's Insert Menu Item… reads, so a row it leaves out is a row that is not there.
+#[test]
+fn menu_rows_dump() {
+    let mut app = app_with_a_document();
+    let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") else { return };
+    let rows = app.run("ui.menu.list", json!({})).expect("the menu list");
+    let count = rows.as_array().map_or(0, Vec::len);
+    std::fs::write(format!("{dir}/menu-rows.json"), serde_json::to_vec_pretty(&rows).expect("json")).expect("write");
+    println!("menu rows: {count}");
+}
+
 /// An app with one Letter document open.
 fn app_with_a_document() -> VectorcraftApp {
     let mut app = VectorcraftApp::new(Session::new(), Services::default());
