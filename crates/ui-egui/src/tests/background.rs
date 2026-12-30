@@ -663,3 +663,23 @@ fn bad_options_fail_before_going_to_the_background() {
     }
     assert!(app.background.jobs.is_empty() && written(&files).is_empty());
 }
+
+/// Prints the format a save to `.kashida` writes once the document has been written as SVG: the case
+/// where an SVG file used to land under a `.kashida` name.
+#[test]
+fn probe_a_svg_document_saved_to_a_kashida_path() {
+    use vectorcraft_engine::cmd::fileio::{SaveMode, save_plan};
+    let gate = Gate::default();
+    let (mut app, files) = app(gate.clone());
+    app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
+    let r = app.run("file.save", json!({"path": "/docs/a.svg"})).unwrap();
+    eprintln!("PROBE-SVG first save to a.svg: format={:?}", r["format"]);
+    gate.open();
+    background::wait_all(&mut app);
+    let plan = save_plan(&app.session, SaveMode::Save, &json!({"path": "/docs/b.kashida"})).unwrap();
+    eprintln!("PROBE-SVG plan for b.kashida: format={} path={:?}", plan.format.id, plan.path);
+    let r = app.run("file.save", json!({"path": "/docs/b.kashida"})).unwrap();
+    eprintln!("PROBE-SVG save to b.kashida: format={:?}", r["format"]);
+    background::wait_all(&mut app);
+    eprintln!("PROBE-SVG written: {:?}", written(&files));
+}
