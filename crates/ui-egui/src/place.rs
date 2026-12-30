@@ -857,6 +857,13 @@ impl VectorcraftApp {
     /// plug-in reads opens wherever it is dropped, as File → Open opens it ([`io::opens_as`],
     /// [`fileio::opens_with_importer`]).
     pub fn drop_target(&self, name: &str, spot: DropSpot, shift: bool) -> DropTarget {
+        eprintln!(
+            "PROBE drop_target name={:?} opens_as={:?} importer={} is_document={}",
+            name,
+            io::opens_as(name).is_some(),
+            fileio::opens_with_importer(name),
+            is_document(name)
+        );
         if io::opens_as(name).is_some() || fileio::opens_with_importer(name) {
             return DropTarget::Open;
         }
@@ -960,7 +967,9 @@ pub(crate) fn os_drop(app: &mut VectorcraftApp, files: Vec<OsFile>, spot: DropSp
                 };
                 return Some((target, (name, path, bytes)));
             }
-            Some((app.drop_target(&f.name, spot, shift), (f.name, path, bytes)))
+            let target = app.drop_target(&f.name, spot, shift);
+            eprintln!("PROBE os_drop name={:?} spot={:?} shift={} -> {:?}", f.name, spot, shift, target);
+            Some((target, (f.name, path, bytes)))
         })
         .collect();
     drop_files(app, files);
