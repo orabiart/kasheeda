@@ -184,6 +184,9 @@ impl Panel {
             let tree = self.fixture.tree();
             let now = self.fixture.by_role(role).into_iter().find(|t| tree.name_of(t.node) == Some(name)).map(|t| t.rect);
             println!("  after the click {name:?} {role:?} stands at {now:?}");
+            // Whether the click gave the control the keyboard focus: a field takes the text only when it has it.
+            let focused = self.fixture.ctx().memory(|m| m.focused());
+            println!("  focused after the click: {focused:?} (the control's node is {:?})", target.node);
         }
     }
 
