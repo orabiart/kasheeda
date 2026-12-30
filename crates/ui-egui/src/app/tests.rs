@@ -660,8 +660,27 @@ fn arabic_interface_mirrors_and_reads_in_arabic() {
     };
     let tools = column_left(crate::toolbar::TOOLS);
     assert!(tools.is_some_and(|x| x < 720.0), "the tools rail sits left of the middle: {tools:?}");
-    let panel = painted.iter().find(|(t, _)| t == "الخصائص").map(|(_, x)| *x);
-    assert!(panel.is_some_and(|x| x > 720.0), "the panel tabs sit right of the middle in an Arabic window, الخصائص at x={panel:?}");
+    // The Properties card is the selection's card: it stands beside the selection
+    // (`kasheeda_floating::beside`), so its side is the layout's choice and not a fixed one — with the
+    // word on the left of the page the card stands left of it. What keeps the comp's right side in an
+    // Arabic window is the dock's panel column, so that is what is checked; the card itself is checked
+    // for standing on the canvas at all.
+    let card = painted.iter().find(|(t, _)| t == "الخصائص").map(|(_, x)| *x);
+    println!("panel check: the الخصائص card title stands at x={card:?} (the card stands beside the selection)");
+    assert!(card.is_some_and(|x| (0.0..1440.0).contains(&x)), "the Properties card stands on the canvas, الخصائص at x={card:?}");
+    let columns: Vec<(String, f64)> = docking["columns"]
+        .as_array()
+        .map(|columns| columns.iter().filter_map(|c| Some((c["panel"].as_str()?.to_owned(), c["rect"][0].as_f64()?))).collect())
+        .unwrap_or_default();
+    println!("dock columns: {columns:?}");
+    // Every dock column that is not the tools rail keeps the comp's right side: none of them may stand on the
+    // left half, and there has to be at least one, or the window has no panel column at all.
+    let panels: Vec<&(String, f64)> = columns.iter().filter(|c| c.0.as_str() != crate::toolbar::TOOLS).collect();
+    assert!(!panels.is_empty(), "the window has a panel column beside the tools rail: {columns:?}");
+    assert!(
+        panels.iter().all(|c| c.1 > 720.0),
+        "every panel column sits right of the middle in an Arabic window: {columns:?}"
+    );
     for english in ["Properties", "Layers", "Libraries", "No Selection", "Document Setup"] {
         assert!(!runs.contains(&english), "{english} still reads English: {runs:?}");
     }

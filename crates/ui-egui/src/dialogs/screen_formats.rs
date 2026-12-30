@@ -699,6 +699,12 @@ mod tests {
 
     #[test]
     fn a_new_preset_name_can_be_saved_by_a_direct_click_without_tab() {
+        // The trial turns the click probe on itself: it prints where the click lands, which control took the
+        // focus, and whether the dock's tab strip asks for it again in each of the three frames after it. The
+        // light job sets the same switch, so the numbers are in the log of a full run too.
+        unsafe {
+            std::env::set_var("KASHEEDA_CLICK_DEBUG", "1");
+        }
         let mut panel = export_panel();
         set(&panel, "__savePreset", json!(""));
         panel.click_role("Name:", Role::TEXT_INPUT);

@@ -196,12 +196,21 @@ impl Panel {
                     println!("  the click point {:?} is inside it: {}", target.center(), rect.contains(target.center()));
                 }
             }
-            // The two frames after it: a focus request that is never cleared takes the focus again in each
+            // The three frames after it: a focus request that is never cleared takes the focus again in each
             // one, so the same control keeps it; one that was carried out leaves the focus where it landed.
-            for pass in 1..=2 {
+            // KASHEEDA_PROBE_TAKE_FOCUS makes the dock's tab strip say whether it asks for the focus in that
+            // pass, so "the strip keeps it" is read from the request and not only from where the focus ends up.
+            unsafe {
+                std::env::set_var("KASHEEDA_PROBE_TAKE_FOCUS", "1");
+            }
+            for pass in 1..=3 {
+                println!("  frame {pass} after the click:");
                 self.frame();
                 let after = self.fixture.ctx().memory(|m| m.focused());
                 println!("  focused {pass} frame(s) later: {after:?} (same as the click's: {})", after == focused);
+            }
+            unsafe {
+                std::env::remove_var("KASHEEDA_PROBE_TAKE_FOCUS");
             }
         }
     }
