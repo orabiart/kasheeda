@@ -672,7 +672,7 @@ fn the_help_menu_reads_in_arabic_and_lists_this_app_only() {
     for (id, arabic) in [
         ("help.commandPalette", "بحث في الأوامر…"),
         ("help.discover", "مساعدة كشيدة…"),
-        ("help.copyTroubleshootingInfo", "نسخ معلومات استكشاف الأخطاء"),
+        ("help.copyTroubleshootingInfo", "انسخ معلومات استكشاف الأخطاء"),
         ("help.github", "كشيدة على GitHub"),
         ("help.about", "عن كشيدة"),
     ] {
