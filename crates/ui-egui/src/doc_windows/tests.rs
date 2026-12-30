@@ -1173,8 +1173,18 @@ fn grab(app: &mut VectorcraftApp, ctx: &egui::Context, at: vectorcraft_geom::Poi
     if app.session.documents().len() > 1 && app.session.active_index() != Some(1) && is_floating(app, 1) {
         assert!(!window_of(app, ctx, 1).contains(p), "the art is clear of the floating window");
     }
+    eprintln!(
+        "PROBE grab at={at:?} p={p:?} view={:?} floating1={} tool={:?} active={:?} windows={}",
+        app.canvas_view().map(|v| v.rect),
+        is_floating(app, 1),
+        app.session.tool_id(),
+        app.session.active_index(),
+        app.session.documents().len()
+    );
     app_frame(app, ctx, vec![egui::Event::PointerMoved(p), button(p, true)]);
+    eprintln!("PROBE after press: in_interaction={} selection={:?}", app.session.in_interaction(), app.session.active().map(|s| s.selection.objects.len()));
     app_frame(app, ctx, vec![egui::Event::PointerMoved(p + vec2(10.0, 5.0))]);
+    eprintln!("PROBE after move: in_interaction={}", app.session.in_interaction());
     assert!(app.session.in_interaction(), "the Selection tool moves the art");
 }
 
