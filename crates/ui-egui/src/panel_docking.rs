@@ -490,6 +490,13 @@ fn show_panel(app: &mut VectorcraftApp, params: &Value) -> Result<Value, String>
     if app.ui.screen_mode >= 3 {
         return Err("panels can't be shown in Presentation Mode".into());
     }
+    // KASHEEDA (ui-pass 5): asking for a panel a floating card holds brings the card back. A card
+    // closed with its × had no way back at all, and the Window menu's own row for Properties, Layers
+    // or History is the row a person would try. No new command and no new label: the same row now
+    // also un-closes the card it names.
+    if let Some(card) = crate::state::Card::of_panel(panel) {
+        app.ui.floating_cards.state_mut(card).closed = false;
+    }
     place_panel(app, panel)
 }
 

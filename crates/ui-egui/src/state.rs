@@ -1419,6 +1419,18 @@ pub enum Card {
     History,
 }
 
+impl Card {
+    /// The card the dock panel `panel` is drawn as, when the comp draws it as a card at all.
+    pub fn of_panel(panel: &str) -> Option<Card> {
+        match panel {
+            "properties" => Some(Card::Properties),
+            "layers" => Some(Card::Layers),
+            "history" => Some(Card::History),
+            _ => None,
+        }
+    }
+}
+
 /// KASHEEDA: where a floating card stands: closed, folded to its title, and the corner the user
 /// dragged it to (none until then, so a fresh card keeps its home corner as the canvas resizes).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
