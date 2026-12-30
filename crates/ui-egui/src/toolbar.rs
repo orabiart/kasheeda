@@ -468,6 +468,9 @@ fn show_rail(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, m
     // The Tools panel's controls under the tools scroll with them, so a short window shows more tools.
     if tools_panel {
         rail = rail.footer_scrolls();
+        // KASHEEDA: Edit Toolbar is the grid's last cell, as the reference app has it, so a rail of an
+        // odd number of slots ends on a full row instead of on one tool and an empty cell.
+        rail = rail.edit_cell(tl!("Edit Toolbar"));
     }
     // KASHEEDA: the comp's bottom button names the drawer and how many tools it holds; it spans the
     // rail's whole width under the grid, so the footer draws it rather than a grid cell.
@@ -484,7 +487,6 @@ fn show_rail(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, m
         _ => None,
     };
     let measured = matches!(at, GroupAt::Measure(_));
-    let mut tools_edit = None;
     // KASHEEDA: where the footer drew, so a press on its buttons is the buttons' and not the rail's.
     let mut footer_at = None;
     let footer = |ui: &mut Ui, footer: RailFooter| {
@@ -493,7 +495,7 @@ fn show_rail(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, m
             // search/Edit Toolbar buttons come first, then the fill and stroke the next stroke
             // takes, which is the last thing in the rail.
             draw_mode_controls(app, ui, footer);
-            tools_edit = search_and_edit_buttons(app, ui, footer);
+            search_button(app, ui, footer);
             ui.add_space(4.0);
             color_controls(app, ui);
             footer_at = Some(ui.min_rect());
@@ -517,10 +519,6 @@ fn show_rail(app: &mut VectorcraftApp, ui: &mut Ui, owner: Owner, at: GroupAt, m
     let mut out = rail.show_rail(ui, footer);
     if tools_panel && let Some(drop) = rail_grip(ui, rect, &out, footer_at) {
         rail_dropped(app, ui, drop, &owner.panel());
-    }
-    if tools_panel {
-        // The native footer opener follows the same drawer, focus and customization path.
-        out.edit_toolbar = tools_edit;
     }
     if let Some(tool) = out.select.as_deref().filter(|tool| *tool != app.session.tool_id()) {
         // Not an error to report: a tool the command refuses stays unselected.
@@ -975,8 +973,9 @@ fn color_controls(app: &mut VectorcraftApp, ui: &mut Ui) {
         ];
         let fallback = crate::panels::srgba(&app.session.last_solid);
         let mut clicked = None;
-        // A tight gap apart, as the drawing modes, so the three share one line in a one-column rail.
-        Row::new().gap(Gap::Tight).wrap(true).show(ui, |ui, _| {
+        // No gap: three swatch chips and a tight gap between them are a hair wider than a one-column
+        // rail's cell, and the third chip then took a line of its own.
+        Row::new().gap(Gap::None).wrap(true).show(ui, |ui, _| {
             for (label, cmd, paint) in &chips {
                 let shown = Mixed::Same(well_paint(paint, &|_| None));
                 let out =
@@ -1025,8 +1024,9 @@ fn draw_mode_controls(app: &mut VectorcraftApp, ui: &mut Ui, footer: RailFooter)
     Row::new().wrap(true).show(ui, |ui, _| {
         if show.draw_mode {
             if two {
-                // Side by side, each one a click away, a tight gap apart to fit the rail's width.
-                Row::new().gap(Gap::Tight).show(ui, |ui, _| {
+                // Side by side, each one a click away, a tight gap apart; a rail too narrow for the three
+                // wraps the last one rather than drawing it past the rail's edge.
+                Row::new().gap(Gap::Tight).wrap(true).show(ui, |ui, _| {
                     for (mode, icon, name, id) in modes {
                         if mode_button(ui, icon, name, Some(app.session.draw_mode == mode)) {
                             run = Some(("view.drawMode", json!({ "mode": id })));
@@ -1078,32 +1078,17 @@ fn puppet_warp_options(app: &mut VectorcraftApp, ui: &mut Ui) {
 }
 
 pub(crate) mod card;
-/// Search and Edit Toolbar share a row in a wide rail; a narrow rail keeps Edit Toolbar last.
-fn search_and_edit_buttons(app: &VectorcraftApp, ui: &mut Ui, footer: RailFooter) -> Option<egui::Response> {
+/// The Search button under the tools: the command palette. Edit Toolbar is the rail's own last cell
+/// ([`ToolRail::edit_toolbar`]), so the footer carries Search alone.
+fn search_button(app: &VectorcraftApp, ui: &mut Ui, footer: RailFooter) {
     let enabled = !crate::panel_docking::modal_window_up(app);
-    let mut edit = None;
-    let buttons = |ui: &mut Ui, _: &mut BodyCx<'_>| {
-        IconButton::command(IconId::new("search"), "help.commandPalette")
-            .label(tl!("Search commands"))
-            .tooltip(tl!("Search commands, tools, panels and effects"))
-            .selected(app.ui.palette_open)
-            .enabled(enabled)
-            .show(ui);
-        edit = Some(
-            IconButton::new(IconId::new("more"))
-                .label(tl!("Edit Toolbar"))
-                .selected(editing(app, &Owner::Tools))
-                .enabled(crate::menus::enabled(app, "window.editToolbar"))
-                .show(ui)
-                .response,
-        );
-    };
-    if footer.columns > 1 {
-        Row::new().gap(Gap::Tight).id_salt("tools-footer-actions").show(ui, buttons);
-    } else {
-        Stack::new().gap(Gap::Tight).id_salt("tools-footer-actions").show(ui, buttons);
-    }
-    edit
+    IconButton::command(IconId::new("search"), "help.commandPalette")
+        .label(tl!("Search commands"))
+        .tooltip(tl!("Search commands, tools, panels and effects"))
+        .selected(app.ui.palette_open)
+        .enabled(enabled)
+        .show(ui);
+    let _ = footer;
 }
 
 #[cfg(test)]

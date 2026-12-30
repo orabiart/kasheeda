@@ -36,6 +36,31 @@ fn settled(app: &mut VectorcraftApp, ctx: &egui::Context, t0: f64, height: f32) 
     frame(app, ctx, t0 + 0.1, vec![], height)
 }
 
+/// [`settled`] with the frames' texture uploads handed to `renderer` as they come, so a test can render the last
+/// frame as a picture: the font atlas is allocated in the first frame, and a later frame's delta alone cannot be
+/// applied to a renderer that never saw that frame.
+fn settled_uploads(
+    app: &mut VectorcraftApp,
+    ctx: &egui::Context,
+    t0: f64,
+    height: f32,
+    mut renderer: Option<&mut egui_kittest::wgpu::WgpuTestRenderer>,
+) -> (Vec<Node>, egui::FullOutput) {
+    use egui_kittest::TestRenderer as _;
+    let screen_rect = Some(egui::Rect::from_min_size(Pos2::ZERO, egui::vec2(1200.0, height)));
+    let mut nodes = Vec::new();
+    let mut last = None;
+    for time in [t0, t0 + 0.05, t0 + 0.1] {
+        let mut out = crate::testing::app_frame_uploads(app, ctx, egui::RawInput { time: Some(time), screen_rect, ..Default::default() });
+        if let Some(renderer) = renderer.as_deref_mut() {
+            renderer.handle_delta(&mut out.textures_delta);
+        }
+        nodes = out.platform_output.accesskit_update.take().map(|update| update.nodes.into_iter().map(|(_, node)| node).collect()).unwrap_or_default();
+        last = Some(out);
+    }
+    (nodes, last.expect("three frames"))
+}
+
 /// A click at `at`, then a settled frame; returns that frame's nodes.
 fn click(app: &mut VectorcraftApp, ctx: &egui::Context, time: f64, at: Pos2, height: f32) -> Vec<Node> {
     let button = |pressed| Event::PointerButton { pos: at, button: PointerButton::Primary, pressed, modifiers: Default::default() };
@@ -291,18 +316,24 @@ fn the_paint_and_drawing_mode_buttons_fit_the_toolbar_width() {
     let footer =
         ["Color (, or Shift+,)", "Gradient (. or Shift+.)", "None (/)", "Draw Normal (Shift+D)", "Draw Behind (Shift+D)", "Draw Inside (Shift+D)"];
     let mut nodes = vec![];
+    let mut last_rail = None;
     for (k, double) in [false, true].into_iter().enumerate() {
         app.run("window.toolbarColumns", json!({ "double": double })).unwrap();
         nodes = settled(&mut app, &ctx, k as f64 * 10.0, height);
         // The rail itself, not its dock grip, which is named for the pane too.
         let rail = nodes.iter().find(|n| n.role() == Role::Toolbar && n.label() == Some("Tools")).and_then(bounds).expect("the rail is drawn");
+        last_rail = Some(rail);
         for label in &footer[..if double { 6 } else { 4 }] {
             let r = named_rect(&nodes, label);
             assert!(rail.expand(0.5).contains_rect(r), "double {double}: {label} {r:?} in {rail:?}");
         }
     }
+    // KASHEEDA: a two-column rail is about 77 pt wide and three buttons and their gaps are more than
+    // that, so the last mode wraps to a second line. What matters is that every mode is inside the
+    // rail: one drawn past its edge is a button the hand cannot reach.
+    let rail = last_rail.expect("the rail is drawn");
     let modes = ["Draw Normal (Shift+D)", "Draw Behind (Shift+D)", "Draw Inside (Shift+D)"].map(|label| named_rect(&nodes, label));
-    assert!(modes.iter().all(|r| (r.top() - modes[0].top()).abs() < 0.5), "side by side: {modes:?}");
+    assert!(modes.iter().all(|r| rail.expand(0.5).contains_rect(*r)), "every drawing mode is inside the rail: {modes:?} in {rail:?}");
     click(&mut app, &ctx, 20.0, modes[1].center(), height);
     assert_eq!(app.session.draw_mode, vectorcraft_engine::DrawMode::Behind);
 }
@@ -439,20 +470,50 @@ fn the_columns_command_toggles_or_sets_the_toolbar_columns() {
         let nodes = settled(app, &ctx, t0, 700.0);
         cells(app, &nodes)
     };
-    assert_eq!(app.run("window.toolbarColumns", json!({})).unwrap(), json!(true));
-    let two = laid_out(&mut app, 0.0);
+    // The default workspace lays the Tools panel out in two columns, so the first toggle takes it to
+    // one and the command reports the state it leaves.
+    assert_eq!(crate::menus::checked(&app, "window.toolbarColumns", &json!({})), Some(true), "the default workspace shows the tools in two columns");
+    assert_eq!(app.run("window.toolbarColumns", json!({})).unwrap(), json!(false));
+    assert_eq!(columns(&laid_out(&mut app, 1.0)), 1);
+    assert_eq!(app.run("window.toolbarColumns", json!({"double": true})).unwrap(), json!(true));
+    let two = laid_out(&mut app, 2.0);
     assert_eq!(columns(&two), 2);
     let rows = row_sizes(&two);
     assert_eq!(rows.iter().sum::<usize>(), two.len());
     assert!(rows[..rows.len() - 1].iter().all(|n| *n == 2), "every row but the last is full: {rows:?}");
-    assert_eq!(app.run("window.toolbarColumns", json!({"double": true})).unwrap(), json!(true));
-    assert_eq!(app.run("window.toolbarColumns", json!({})).unwrap(), json!(false));
-    assert_eq!(crate::menus::checked(&app, "window.toolbarColumns", &json!({})), Some(false));
-    assert_eq!(columns(&laid_out(&mut app, 1.0)), 1);
+    assert_eq!(crate::menus::checked(&app, "window.toolbarColumns", &json!({})), Some(true));
+    assert_eq!(app.run("window.toolbarColumns", json!({"double": false})).unwrap(), json!(false));
+    assert_eq!(columns(&laid_out(&mut app, 3.0)), 1);
     assert!(app.run("window.toolbarColumns", json!({"double": "yes"})).is_err());
     // Advanced (every tool group) is taller still and keeps the column the user chose too.
     app.run("window.toolbarAdvanced", json!({})).unwrap();
-    assert_eq!(columns(&laid_out(&mut app, 2.0)), 1);
+    assert_eq!(columns(&laid_out(&mut app, 4.0)), 1);
+}
+
+/// The Tools rail at two columns, the layout the default workspace gives it, is what Mohammed reads
+/// first: no row may be short, because a short row is an empty cell between the tools. The picture is
+/// taken too, when `KASHEEDA_SHOT_DIR` is set: a row the numbers call full can still look wrong.
+#[test]
+fn the_two_column_tools_rail_has_no_empty_cell() {
+    let mut app = app_with(200, 200);
+    let ctx = reader();
+    app.run("window.toolbarColumns", json!({"double": true})).unwrap();
+    let dir = std::env::var("KASHEEDA_SHOT_DIR").ok();
+    let _render = dir.as_ref().map(|_| crate::testing::render_lock());
+    let mut renderer = dir.as_ref().map(|_| egui_kittest::wgpu::WgpuTestRenderer::new());
+    let (nodes, paint) = settled_uploads(&mut app, &ctx, 0.0, 900.0, renderer.as_mut());
+    let cells = cells(&app, &nodes);
+    let rows = row_sizes(&cells);
+    println!("the rail's rows, top to bottom: {rows:?}");
+    // The Tools panel has 23 slots and no Edit Toolbar cell in the grid (its Search and Edit buttons are
+    // in the footer), so the last row is the only short one: a group that ends mid-row no longer leaves
+    // an empty cell under it.
+    assert!(rows[..rows.len() - 1].iter().all(|n| *n == 2), "no row but the last is short at two columns: {rows:?}");
+    let (Some(dir), Some(renderer)) = (dir.as_deref(), renderer.as_mut()) else { return };
+    use egui_kittest::TestRenderer as _;
+    let img = renderer.render(&ctx, &paint).expect("render");
+    img.save(format!("{dir}/tools-rail-two-columns.png")).expect("save");
+    println!("saved tools-rail-two-columns.png {}x{}", img.width(), img.height());
 }
 
 /// The Tools group of `first`'s strip panel, with the rect of its floating window.
@@ -732,14 +793,9 @@ fn review_8758_layout(double: bool) {
     let panel = review_8758_panel(&app, &ctx);
     assert!(panel.contains_rect(search) && panel.contains_rect(edit), "both controls fit the actual Tools panel");
     assert!(search.bottom() <= 1400.0 && edit.bottom() <= 1400.0, "both controls fit the window");
-    if double {
-        assert!(search.right() <= edit.left() && (search.center().y - edit.center().y).abs() < 0.01, "Search left of Edit on one row");
-    } else {
-        assert!(
-            search.bottom() <= edit.top() && (search.center().x - edit.center().x).abs() < 0.01,
-            "one column keeps both controls in a fitted stack"
-        );
-    }
+    // KASHEEDA: Edit Toolbar is the grid's last cell now, not a footer button beside Search, so it
+    // stands above the footer in either column count and the last tool sits beside it.
+    assert!(edit.bottom() <= search.top() + 0.01, "Edit Toolbar is the grid's cell, above the footer's Search: {edit:?} {search:?}");
     let chord = crate::menus::shortcut_of(&app, "help.commandPalette").expect("the native Search command has its current shortcut");
     let expected = craft::ui::contract::tooltip::with_chord("Search commands, tools, panels and effects", &chord, crate::keymap::platform());
     let tips = review_8758_hovered_texts(&mut app, &ctx, 4.0, search.center());
