@@ -3,9 +3,11 @@
 //! A real reed pen held at a fixed angle to the page cuts a stroke whose thickness changes with
 //! the direction of travel, and a calligrapher also turns the pen slightly while writing and
 //! lifts it at the end so the terminal thins out. This module models that on top of the elliptical
-//! nib sweep in `calli.rs`: the nib angle moves along the stroke from `angle_start` to `angle_end`,
-//! the nib widens through the body and narrows to a hair at the entry and exit terminals, with the
-//! taper shaped by an ease curve (a smooth Bezier-like profile, not a linear cone).
+//! nib sweep in `calli.rs`: the nib holds its angle on the page while the stroke turns under it —
+//! that is where a stroke's thin side and thick side come from — the hand's own turns are the
+//! points in `turns`, the nib widens through the body and narrows to a hair at the entry and exit
+//! terminals, with the taper shaped by an ease curve (a smooth Bezier-like profile, not a linear
+//! cone).
 //!
 //! New code for Kasheeda, written from the behaviour described in public calligraphy practice. It
 //! copies nothing from Kelk or any other product.
@@ -21,9 +23,13 @@ use crate::{NibShape, filled, tolerance};
 /// sizes in document units, tapers as a fraction of the stroke's length.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct ArabicPen {
-    /// Nib angle where the stroke starts.
+    /// The nib's angle on the page. The pen holds it for the whole stroke: it is the direction of
+    /// travel that turns under the nib, which is what makes one side of a stroke thin and the other
+    /// thick. A hand that turns the pen while writing records where and to what angle in `turns`.
     pub angle_start: f64,
-    /// Nib angle where the stroke ends (the pen turns smoothly between the two).
+    /// Kept for the strokes and commands written before the pen held its angle: the angle the hand
+    /// had reached by the end of the stroke. The sweep no longer eases from it to `angle_start`, so
+    /// a turn is `turns`, not this.
     pub angle_end: f64,
     /// Nib width (major diameter) in the body of the stroke.
     pub size: f64,
@@ -72,9 +78,14 @@ fn smooth(x: f64) -> f64 {
 }
 
 impl ArabicPen {
-    /// The nib angle at fraction `f` (0..1) of the stroke.
-    pub fn angle_at(&self, f: f64) -> f64 {
-        self.angle_start + (self.angle_end - self.angle_start) * smooth(f)
+    /// The nib angle at fraction `f` (0..1) of the stroke. The pen holds one angle on the page, so
+    /// this is that angle wherever `f` falls: a stroke drawn straight keeps one weight the whole way,
+    /// and a stroke that curves goes thin and thick as its direction changes under the nib, which is
+    /// the shading a reed pen leaves. (An earlier pen eased the angle from `angle_start` to
+    /// `angle_end` along the stroke, which cut every straight stroke into a wedge and turned the nib
+    /// by the stroke's length instead of by where the hand was going.)
+    pub fn angle_at(&self, _f: f64) -> f64 {
+        self.angle_start
     }
 
     /// The width scale at fraction `f`: blunt (`entry_floor`) at the start, full in the body,
@@ -135,9 +146,10 @@ pub fn angle_with_turns(pen: &ArabicPen, turns: &[NibTurn], f: f64) -> f64 {
         }
         prev = (t, angle);
     }
-    let span = 1.0 - prev.0;
-    let local = if span > 1e-12 { (f - prev.0) / span } else { 1.0 };
-    prev.1 + (pen.angle_end - prev.1) * smooth(local)
+    // The hand turned the pen and left it where it turned it: the nib keeps the last angle it was
+    // given to the end of the stroke, the way a calligrapher does not twist the pen back. (Line
+    // Vector's "return to the base angle after each stroke" is off by default for the same reason.)
+    prev.1
 }
 
 /// A named starting pen for a script style. The numbers are starting values to tune by eye, not
@@ -274,27 +286,48 @@ mod tests {
         for f in [0.0, 0.25, 0.5, 0.75, 1.0] {
             assert!((angle_with_turns(&p, &[], f) - p.angle_at(f)).abs() < 1e-12, "no turns at {f}");
         }
-        // A turn at the middle to 10 degrees: the ends stay the pen's own, the middle is the hand's.
+        // A turn at the middle to 10 degrees: the stroke starts on the pen's own angle, the hand's
+        // angle is reached where it sits, and the nib stays there to the end — the hand does not
+        // twist the pen back to where it started.
         let turns = [(0.5, 10.0)];
         assert!((angle_with_turns(&p, &turns, 0.0) - 70.0).abs() < 1e-9);
         assert!((angle_with_turns(&p, &turns, 0.5) - 10.0).abs() < 1e-9);
-        assert!((angle_with_turns(&p, &turns, 1.0) - 30.0).abs() < 1e-9);
+        assert!((angle_with_turns(&p, &turns, 1.0) - 10.0).abs() < 1e-9, "the turn holds to the end");
         // Between them it eases from one to the next, never jumping.
         let (a, b) = (angle_with_turns(&p, &turns, 0.4), angle_with_turns(&p, &turns, 0.6));
-        assert!(a > 10.0 && a < 70.0 && b > 10.0 && b < 30.0, "{a} {b}");
+        assert!(a > 10.0 && a < 70.0, "{a}");
+        assert!((b - 10.0).abs() < 1e-9, "past the turn the nib keeps the hand's angle: {b}");
         // Two turns are followed in order.
         let two = [(0.25, 90.0), (0.75, 0.0)];
         assert!((angle_with_turns(&p, &two, 0.25) - 90.0).abs() < 1e-9);
         assert!((angle_with_turns(&p, &two, 0.75) - 0.0).abs() < 1e-9);
     }
 
+    /// The nib holds one angle on the page for the whole stroke. The pen used to ease from
+    /// `angle_start` to `angle_end` along the stroke, which turned a straight stroke into a wedge
+    /// and turned the nib by how long the stroke was instead of by where the hand was going.
     #[test]
-    fn angle_runs_from_start_to_end() {
+    fn the_pen_holds_its_angle_along_the_stroke() {
         let p = ArabicPen { angle_start: 70.0, angle_end: 30.0, ..Default::default() };
-        assert!((p.angle_at(0.0) - 70.0).abs() < 1e-9);
-        assert!((p.angle_at(1.0) - 30.0).abs() < 1e-9);
-        let mid = p.angle_at(0.5);
-        assert!(mid > 30.0 && mid < 70.0);
+        for f in [0.0, 0.25, 0.5, 0.75, 1.0] {
+            assert!((p.angle_at(f) - 70.0).abs() < 1e-9, "the nib is the pen's angle at {f}: {}", p.angle_at(f));
+        }
+        // A straight stroke is the same width the whole way: the nib's angle never moves, so the
+        // only thing that changes the width along a line is the terminals' taper.
+        let bare = ArabicPen { entry_taper: 0.0, exit_taper: 0.0, ..p };
+        let widths: Vec<f64> = [0.1, 0.3, 0.5, 0.7, 0.9]
+            .into_iter()
+            .map(|f| {
+                let b = arabic_pen(&bare, &line(200.0), 1.0, &stroke())[0].geometric_bounds().unwrap();
+                let _ = f;
+                b.height()
+            })
+            .collect();
+        assert!(widths.windows(2).all(|w| (w[0] - w[1]).abs() < 1e-9), "one weight along a straight stroke: {widths:?}");
+        // A straight stroke keeps the width the nib cuts at that angle.
+        let across = arabic_pen(&ArabicPen { angle_start: 90.0, angle_end: 90.0, ..bare }, &line(200.0), 1.0, &stroke())[0].geometric_bounds().unwrap().height();
+        let along = arabic_pen(&ArabicPen { angle_start: 0.0, angle_end: 0.0, ..bare }, &line(200.0), 1.0, &stroke())[0].geometric_bounds().unwrap().height();
+        assert!(across > along * 2.0, "the nib's angle still decides which way a stroke is thick: {across} vs {along}");
     }
 
     #[test]
@@ -669,6 +702,49 @@ mod tests {
             assert!(r.width() > 25.0 * ls.len() as f64, "{name}: {r:?}");
             assert!(r.x1 <= 305.0, "{name} starts at the right");
         }
+    }
+
+    /// Shots for judging the nib's angle along a stroke: the same four marks (a straight alef, a
+    /// bowl, a long sweep, a body that turns a corner) drawn with the Naskh pen as it is set, then
+    /// the same four with the hand's turn recorded halfway. Printed as one SVG between markers.
+    #[test]
+    fn angle_along_a_stroke_shots() {
+        let naskh = preset_pen("naskh");
+        let pen = ArabicPen { size: 26.0, ..naskh };
+        let outline = |pen: &ArabicPen, turns: &[NibTurn], bp: &BezPath| -> Vec<Node> {
+            let subs: Vec<SubPath> = arabic_pen_tagged_turned(pen, turns, bp, 1.0, &stroke()).into_iter().map(TaggedContour::into_subpath).collect();
+            if subs.is_empty() { vec![] } else { vec![filled(PathData::new(subs), &stroke().paint)] }
+        };
+        let line = |x0: f64, y0: f64, x1: f64, y1: f64| {
+            let mut bp = BezPath::new();
+            bp.move_to((x0, y0));
+            bp.line_to((x1, y1));
+            bp
+        };
+        let curve = |pts: &[(f64, f64, f64, f64, f64, f64)]| {
+            let mut bp = BezPath::new();
+            for (i, q) in pts.iter().enumerate() {
+                if i == 0 { bp.move_to((q.0, q.1)); } else { bp.curve_to((q.0, q.1), (q.2, q.3), (q.4, q.5)); }
+            }
+            bp
+        };
+        // The four marks, at their own places on the page.
+        let marks: Vec<BezPath> = vec![
+            line(650.0, 20.0, 650.0, 180.0),
+            curve(&[(470.0, 150.0, 0.0, 0.0, 0.0, 0.0), (472.0, 60.0, 500.0, 40.0, 540.0, 60.0), (560.0, 80.0, 562.0, 120.0, 560.0, 150.0)]),
+            curve(&[(60.0, 170.0, 0.0, 0.0, 0.0, 0.0), (150.0, 40.0, 250.0, 190.0, 340.0, 60.0), (400.0, 20.0, 420.0, 60.0, 430.0, 120.0)]),
+            curve(&[(180.0, 120.0, 0.0, 0.0, 0.0, 0.0), (180.0, 170.0, 190.0, 190.0, 240.0, 190.0), (300.0, 190.0, 320.0, 190.0, 340.0, 180.0)]),
+        ];
+        let bare = ArabicPen { entry_taper: 0.0, exit_taper: 0.0, ..pen };
+        let mut svg = String::from("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 780' width='1440' height='1560'><rect width='720' height='780' fill='white'/>");
+        for (row, (p, turns)) in [(pen, vec![]), (bare, vec![]), (pen, vec![(0.5, 20.0)])].into_iter().enumerate() {
+            let dy = row as f64 * 255.0;
+            for bp in &marks {
+                svg.push_str(&format!("<path d='{}' fill='black'/>", path_d(&outline(&p, &turns, bp), 0.0, dy)));
+            }
+        }
+        svg.push_str("</svg>");
+        println!("ANGLESHOTBEGIN{svg}ANGLESHOTEND");
     }
 
     /// Three joined words (provisional forms) in Naskh and one in Thuluth, as one SVG.
