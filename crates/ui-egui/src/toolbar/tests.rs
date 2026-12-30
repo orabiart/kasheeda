@@ -483,7 +483,7 @@ fn the_two_column_tools_rail_has_no_empty_cell() {
     assert!(rows[..rows.len() - 1].iter().all(|n| *n == 2), "no row but the last is short at two columns: {rows:?}");
     let Some(dir) = std::env::var("KASHEEDA_SHOT_DIR").ok() else { return };
     let screen_rect = Some(egui::Rect::from_min_size(Pos2::ZERO, egui::vec2(1200.0, 900.0)));
-    let mut paint = crate::testing::app_frame(&mut app, &ctx, egui::RawInput { time: Some(2.0), screen_rect, ..Default::default() });
+    let mut paint = crate::testing::app_frame_uploads(&mut app, &ctx, egui::RawInput { time: Some(2.0), screen_rect, ..Default::default() });
     use egui_kittest::TestRenderer as _;
     let _render = crate::testing::render_lock();
     let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();

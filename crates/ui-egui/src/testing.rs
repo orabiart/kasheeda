@@ -78,6 +78,15 @@ pub(crate) fn app_frame(app: &mut crate::VectorcraftApp, ctx: &egui::Context, ra
     })
 }
 
+/// [`app_frame`] with the frame's texture uploads kept in the output, for a test that saves a picture of the frame:
+/// `part_frame` clears them, and a picture rendered without the font atlas comes out blank.
+pub(crate) fn app_frame_uploads(app: &mut crate::VectorcraftApp, ctx: &egui::Context, raw: egui::RawInput) -> egui::FullOutput {
+    part_frame_uploads(app, ctx, raw, |app, ui| {
+        app.tick(ui.ctx());
+        app.ui(ui);
+    })
+}
+
 /// [`app_frame`] with `draw` showing part of the window in place of the whole app.
 pub(crate) fn part_frame(
     app: &mut crate::VectorcraftApp,
