@@ -669,7 +669,7 @@ fn bad_options_fail_before_going_to_the_background() {
 /// changes instead of a reading of the save path.
 #[test]
 fn probe_what_a_save_to_a_kashida_path_names() {
-    use vectorcraft_engine::fileio::{SaveMode, save_plan};
+    use vectorcraft_engine::cmd::fileio::{SaveMode, save_plan};
     let gate = Gate::default();
     let (mut app, files) = app(gate.clone());
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
