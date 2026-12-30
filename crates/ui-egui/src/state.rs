@@ -528,6 +528,11 @@ pub struct UiState {
     pub strips_hidden_with: std::collections::BTreeMap<String, Vec<String>>,
     /// KASHEEDA: the comp's floating cards (phase 2).
     pub floating_cards: FloatingCards,
+    /// KASHEEDA (ui-pass 4): the folded cards have been handed to this state once. A state saved
+    /// before the cards opened folded keeps them whole over the artwork; the first build that reads
+    /// it folds them and sets this, so the card's own state is the user's from then on.
+    #[serde(default)]
+    pub cards_folded_once: bool,
     /// The saved workspaces, the current one and the changes made in each since it was saved.
     pub workspaces: crate::workspaces::Workspaces,
     /// The panel fields of files from before the shared dock: read once to build
@@ -1499,6 +1504,15 @@ impl UiState {
         }
         sanitize_toolbar_pos(&mut self.control_bar_float_pos);
         crate::edit_toolbar::sanitize(&mut self.toolbar_edits);
+        // KASHEEDA (ui-pass 4): the cards open folded from a first start; a state saved before that
+        // keeps them whole, over the artwork. Fold them once, and remember that it happened, so a
+        // card the user unfolds later stays unfolded.
+        if !self.cards_folded_once {
+            for card in [Card::Properties, Card::Layers, Card::History] {
+                self.floating_cards.state_mut(card).collapsed = true;
+            }
+            self.cards_folded_once = true;
+        }
         // `read_preferences` converted the file's older layouts already; this covers a state read
         // any other way. What it reports lost was dropped there.
         let _ = crate::layout_migration::migrate_ui(&mut self);
