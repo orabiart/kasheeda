@@ -1716,3 +1716,56 @@ fn probe_where_the_press_lands() {
     attempt(&mut app, "B-canvas_view-move40", p1, vec2(40.0, 20.0));
     attempt(&mut app, "C-scaling-one-move10", p2, vec2(10.0, 5.0));
 }
+
+#[test]
+fn probe_does_the_canvas_take_a_click_at_all() {
+    let ctx = crate::testing::ui_context();
+    let mut app = app_with(0);
+    app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
+    app.run("shape.rectangle", json!({"x": 300, "y": 230, "width": 50, "height": 50})).unwrap();
+    app.select_tool("selection");
+    app.ui.task_bar = false;
+    app_frame(&mut app, &ctx, vec![]);
+    app_frame(&mut app, &ctx, vec![]);
+    eprintln!("PROBE6 selected_center={:?} sel={:?}", selected_center(&app), app.session.active().map(|s| s.selection.objects.len()));
+    let empty = vectorcraft_geom::Point::new(60.0, 60.0);
+    let pe = app.canvas_view().unwrap().to_screen(empty);
+    // A click on empty canvas with the Selection tool clears the selection, if the canvas takes the click.
+    app_frame(&mut app, &ctx, vec![egui::Event::PointerMoved(pe), button(pe, true)]);
+    app_frame(&mut app, &ctx, vec![button(pe, false)]);
+    app_frame(&mut app, &ctx, vec![]);
+    eprintln!("PROBE6 after_empty_click sel={:?}", app.session.active().map(|s| s.selection.objects.len()));
+    // The art's own click selects it back.
+    let at = vectorcraft_geom::Point::new(325.0, 255.0);
+    let pa = app.canvas_view().unwrap().to_screen(at);
+    app_frame(&mut app, &ctx, vec![egui::Event::PointerMoved(pa), button(pa, true)]);
+    app_frame(&mut app, &ctx, vec![button(pa, false)]);
+    app_frame(&mut app, &ctx, vec![]);
+    eprintln!("PROBE6 after_art_click sel={:?}", app.session.active().map(|s| s.selection.objects.len()));
+    // The same grab at 100% and at 50%, the art centred in the window.
+    for zoom in [1.0_f64, 0.5, 2.0] {
+        if let Some(v) = app.view_mut() {
+            v.zoom = zoom;
+            v.center = vectorcraft_geom::Point::new(200.0, 150.0);
+            v.fitted = false;
+        }
+        app_frame(&mut app, &ctx, vec![]);
+        app_frame(&mut app, &ctx, vec![]);
+        let p = app.canvas_view().unwrap().to_screen(at);
+        app_frame(&mut app, &ctx, vec![egui::Event::PointerMoved(p), button(p, true)]);
+        let ii_press = app.session.in_interaction();
+        app_frame(&mut app, &ctx, vec![egui::Event::PointerMoved(p + vec2(20.0, 10.0))]);
+        let ii_move = app.session.in_interaction();
+        eprintln!(
+            "PROBE6 zoom={zoom}: view={:?} p={p:?} sel={:?} ii_press={ii_press} ii_move={ii_move}",
+            app.canvas_view().map(|v| v.rect),
+            app.session.active().map(|s| s.selection.objects.len())
+        );
+        app_frame(&mut app, &ctx, vec![button(p + vec2(20.0, 10.0), false)]);
+        app_frame(&mut app, &ctx, vec![]);
+        if app.session.in_interaction() {
+            let _ = app.session.cancel_interaction();
+        }
+        app.session.active_mut().unwrap().selection.objects = vec![app.session.active().unwrap().selection.objects.first().copied().unwrap_or(vectorcraft_doc::NodeId(1))];
+    }
+}
