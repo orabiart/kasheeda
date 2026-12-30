@@ -192,6 +192,36 @@ fn export_asks_before_replacing_artboard_files_that_are_there() {
     assert_eq!(app.session.active().map(|d| d.uid), Some(uid));
 }
 
+/// A document opened from an old `.kashida` file keeps that name when Save As writes it again with
+/// separate artboards: the extension is replaced, never doubled (`doc.ka`, not `doc.kashida.ka`).
+#[test]
+fn a_document_opened_from_kashida_saves_as_ka_without_doubling_the_extension() {
+    let written = crate::tests_svg::Written::default();
+    let w = written.clone();
+    let services = crate::Services {
+        download: Some(Box::new(move |name: &str, b: &[u8]| {
+            w.borrow_mut().push((name.to_string(), b.to_vec()));
+            Ok(())
+        })),
+        ..Default::default()
+    };
+    let mut app = VectorcraftApp::new(vectorcraft_engine::Session::new(), services);
+    host(&mut app);
+    app.run("file.new", json!({"width": 100, "height": 80})).unwrap();
+    three_boards(&mut app);
+    // The document's own file is an old one, written by a build that named the format .kashida.
+    app.run("file.save", json!({"path": "/docs/doc.kashida"})).unwrap();
+    pass(&mut app);
+    let opened = names(&written);
+    app.run("file.saveAs", json!({"path": "/docs/doc.kashida"})).unwrap();
+    pass(&mut app);
+    if !open_dialogs(&app).is_empty() {
+        answer(&mut app, &[("separateArtboards", json!(true))], true);
+    }
+    let after: Vec<String> = written.borrow().iter().skip(opened.len()).map(|(p, _)| p.clone()).collect();
+    assert!(!after.iter().any(|n| n.contains(".kashida.")), "{after:?} doubles the old extension");
+}
+
 #[test]
 fn save_a_copy_and_save_dont_ask_and_options_reach_the_file() {
     let (mut app, written) = app("/tmp/plain.kashida");
@@ -230,5 +260,5 @@ fn the_web_save_as_dialog_shows_the_native_options() {
     assert!(f.get("__pick").is_some() && f.get("separateArtboards").is_some());
     answer(&mut app, &[("separateArtboards", json!(true))], true);
     let names: Vec<String> = written.borrow().iter().map(|(p, _)| p.clone()).collect();
-    assert_eq!(names, ["Untitled-1.kashida", "Untitled-1-Artboard-1.kashida", "Untitled-1-B.kashida", "Untitled-1-C.kashida"]);
+    assert_eq!(names, ["Untitled-1.ka", "Untitled-1-Artboard-1.ka", "Untitled-1-B.ka", "Untitled-1-C.ka"]);
 }
