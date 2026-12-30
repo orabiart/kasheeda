@@ -1175,6 +1175,21 @@ fn grab(app: &mut VectorcraftApp, ctx: &egui::Context, at: vectorcraft_geom::Poi
     }
     let moved = p + vec2(10.0, 5.0);
     let win1 = window_of(app, ctx, 1);
+    let dock = crate::panel_docking::inspect(app, ctx)["columns"].clone();
+    let covered: Vec<String> = dock
+        .as_array()
+        .map(|cols| {
+            cols.iter()
+                .filter(|c| {
+                    let r = &c["rect"];
+                    let (l, t, w, h) = (r[0].as_f64().unwrap(), r[1].as_f64().unwrap(), r[2].as_f64().unwrap(), r[3].as_f64().unwrap());
+                    p.x >= l as f32 && p.x <= (l + w) as f32 && p.y >= t as f32 && p.y <= (t + h) as f32
+                })
+                .map(|c| c["panel"].as_str().unwrap_or("?").to_owned())
+                .collect()
+        })
+        .unwrap_or_default();
+    eprintln!("PROBE dock_columns={dock} p_under={covered:?}");
     eprintln!(
         "PROBE grab at={at:?} p={p:?} moved={moved:?} win1={win1:?} p_in_win1={} moved_in_win1={} view={:?} tool={:?} active={:?} windows={}",
         win1.contains(p),
