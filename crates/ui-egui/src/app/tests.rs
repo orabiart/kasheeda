@@ -1647,7 +1647,7 @@ fn probe_the_folded_cards_on_a_first_start() {
     app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
     fixture.record_paint();
     for _ in 0..3 {
-        crate::testing::arabic_frame(&app, fixture);
+        crate::testing::arabic_frame(&app, &mut fixture);
     }
     let cards = app.borrow().ui.floating_cards.clone();
     for (name, state) in [("properties", cards.properties.clone()), ("layers", cards.layers.clone()), ("history", cards.history.clone())] {
