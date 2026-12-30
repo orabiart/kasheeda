@@ -1083,7 +1083,16 @@ pub fn titled_for_export(doc: &vectorcraft_doc::Document, path: Option<&str>, fo
 
 /// The format a file name's extension names.
 pub fn format_for_name(name: &str) -> Option<&'static Format> {
-    Some(extension(name)).filter(|e| !e.is_empty()).and_then(|e| format(&e))
+    // A format's own extensions first, then the other names its files go by ([`READ_ALIASES`]): a
+    // `.kashida` or `.vectorcraft` path names the native format, so a save to it writes native and
+    // not whatever format the document already had (an SVG document saved to `x.kashida` wrote SVG).
+    // Only the format a path names is decided here; the name a save writes is left as typed.
+    Some(extension(name)).filter(|e| !e.is_empty()).and_then(|e| format(&e).or_else(|| alias_format(&e)))
+}
+
+/// The format [`READ_ALIASES`] gives extension `ext`, if any.
+fn alias_format(ext: &str) -> Option<&'static Format> {
+    READ_ALIASES.iter().find(|(_, exts)| exts.iter().any(|e| e.eq_ignore_ascii_case(ext))).and_then(|(id, _)| format(id))
 }
 
 /// The format to write: `format` (an id or extension), else the path's extension, else PNG. For a
