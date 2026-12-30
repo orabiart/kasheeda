@@ -1633,3 +1633,43 @@ fn a_fitted_floating_window_moved_to_another_density_keeps_fitting() {
     assert_ne!(v.zoom, zoom, "the move to a denser display keeps the zoom percentage");
     assert_eq!(crate::canvas::panes::fit_of(&app, win), Some((body, v.zoom, v.center)), "and the fit kept is the settled zoom");
 }
+
+#[test]
+fn probe_drag_alone_then_with_a_floating_window() {
+    let ctx = crate::testing::ui_context();
+    let mut app = app_with(0);
+    app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
+    app.run("shape.rectangle", json!({"x": 300, "y": 230, "width": 50, "height": 50})).unwrap();
+    app.select_tool("selection");
+    app.ui.task_bar = false;
+    app_frame(&mut app, &ctx, vec![]);
+    app_frame(&mut app, &ctx, vec![]);
+    let at = vectorcraft_geom::Point::new(325.0, 255.0);
+    let mut attempt = |app: &mut VectorcraftApp, label: &str| {
+        let p = app.canvas_view().unwrap().to_screen(at);
+        let sel_before = app.session.active().map(|s| s.selection.objects.len());
+        app_frame(app, &ctx, vec![egui::Event::PointerMoved(p), button(p, true)]);
+        let sel_after = app.session.active().map(|s| s.selection.objects.len());
+        let ii_press = app.session.in_interaction();
+        app_frame(app, &ctx, vec![egui::Event::PointerMoved(p + vec2(10.0, 5.0))]);
+        let ii_move = app.session.in_interaction();
+        eprintln!(
+            "PROBE4 {label}: p={p:?} view={:?} docs={} sel_before={sel_before:?} sel_after={sel_after:?} ii_press={ii_press} ii_move={ii_move}",
+            app.canvas_view().map(|v| v.rect),
+            app.session.documents().len()
+        );
+        app_frame(app, &ctx, vec![button(p + vec2(10.0, 5.0), false)]);
+        app_frame(app, &ctx, vec![]);
+    };
+    attempt(&mut app, "one-doc-1");
+    attempt(&mut app, "one-doc-2");
+    app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
+    app.run("window.arrange.floatInWindow", json!({})).unwrap();
+    app.run("document.activate", json!({"index": 0})).unwrap();
+    app.select_tool("selection");
+    app_frame(&mut app, &ctx, vec![]);
+    app_frame(&mut app, &ctx, vec![]);
+    eprintln!("PROBE4 floated win1={:?} active={:?}", window_of(&app, &ctx, 1), app.session.active_index());
+    attempt(&mut app, "with-float-1");
+    attempt(&mut app, "with-float-2");
+}
