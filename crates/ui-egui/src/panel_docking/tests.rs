@@ -214,9 +214,10 @@ fn the_default_layout_is_the_canvas_beside_the_main_column_and_the_icon_column()
     let columns = dock_columns(&layout);
     assert_eq!(main_panels(&layout), ["properties", "layers", "libraries"]);
     let icons = columns.get(1).expect("an icon column");
-    assert!(icons.iconic && !columns[0].iconic);
+    // KASHEEDA (ui-pass 1): the main column starts collapsed too, so it costs the canvas no width.
+    assert!(icons.iconic && columns[0].iconic, "both columns are collapsed");
     assert_eq!(icons.groups.len(), ICON_PANEL_GROUPS.len());
-    let properties = h.tab("properties").expect("the main column's tabs are drawn");
+    let properties = h.icon("properties").expect("the main column's icons are drawn");
     let swatches = h.icon("swatches").expect("the icon column is drawn");
     assert!(swatches.right() <= properties.left(), "the icon column is inside the main column");
     // The canvas takes the rest and gets the pointer: the Rectangle tool draws on it.
@@ -304,14 +305,15 @@ fn panel_commands_give_the_placement_the_old_tests_checked() {
             h.app.ui.screen_mode = 0;
             assert!(visible(&h.app, "character"), "the panel stays in place");
         }),
-        ("the dock collapses to icons and back", |h| {
-            assert!(!first_column_iconic(h));
-            h.app.run("window.collapseDock", json!({"collapsed": true})).unwrap();
-            h.frames(1);
-            assert!(first_column_iconic(h) && h.icon("properties").is_some());
+        ("the dock expands from its icons and collapses back", |h| {
+            // The default layout starts collapsed (ui-pass 1), so the toggle opens it first.
+            assert!(first_column_iconic(h));
             h.app.run("window.collapseDock", json!({"collapsed": false})).unwrap();
             h.frames(1);
             assert!(!first_column_iconic(h) && h.tab("properties").is_some());
+            h.app.run("window.collapseDock", json!({"collapsed": true})).unwrap();
+            h.frames(1);
+            assert!(first_column_iconic(h) && h.icon("properties").is_some());
         }),
         ("float onto, above and below stack with a floating group", |h| {
             h.app.run("window.panel.float", json!({"panel": "swatches"})).unwrap();
