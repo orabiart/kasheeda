@@ -36,24 +36,29 @@ fn settled(app: &mut VectorcraftApp, ctx: &egui::Context, t0: f64, height: f32) 
     frame(app, ctx, t0 + 0.1, vec![], height)
 }
 
-/// [`settled`] with every frame's texture uploads kept, so a test can render the last frame as a picture: the
-/// font atlas is allocated in the first frame, and a later frame's delta alone cannot be applied to a renderer
-/// that never saw that first frame.
-fn settled_uploads(app: &mut VectorcraftApp, ctx: &egui::Context, t0: f64, height: f32) -> (Vec<Node>, egui::FullOutput) {
+/// [`settled`] with the frames' texture uploads handed to `renderer` as they come, so a test can render the last
+/// frame as a picture: the font atlas is allocated in the first frame, and a later frame's delta alone cannot be
+/// applied to a renderer that never saw that frame.
+fn settled_uploads(
+    app: &mut VectorcraftApp,
+    ctx: &egui::Context,
+    t0: f64,
+    height: f32,
+    mut renderer: Option<&mut egui_kittest::wgpu::WgpuTestRenderer>,
+) -> (Vec<Node>, egui::FullOutput) {
+    use egui_kittest::TestRenderer as _;
     let screen_rect = Some(egui::Rect::from_min_size(Pos2::ZERO, egui::vec2(1200.0, height)));
-    let mut deltas = egui::TexturesDelta::default();
     let mut nodes = Vec::new();
     let mut last = None;
     for time in [t0, t0 + 0.05, t0 + 0.1] {
         let mut out = crate::testing::app_frame_uploads(app, ctx, egui::RawInput { time: Some(time), screen_rect, ..Default::default() });
-        deltas.set.append(&mut out.textures_delta.set);
-        deltas.free.append(&mut out.textures_delta.free);
+        if let Some(renderer) = renderer.as_deref_mut() {
+            renderer.handle_delta(&mut out.textures_delta);
+        }
         nodes = out.platform_output.accesskit_update.take().map(|update| update.nodes.into_iter().map(|(_, node)| node).collect()).unwrap_or_default();
         last = Some(out);
     }
-    let mut last = last.expect("three frames");
-    last.textures_delta = deltas;
-    (nodes, last)
+    (nodes, last.expect("three frames"))
 }
 
 /// A click at `at`, then a settled frame; returns that frame's nodes.
@@ -493,7 +498,10 @@ fn the_two_column_tools_rail_has_no_empty_cell() {
     let mut app = app_with(200, 200);
     let ctx = reader();
     app.run("window.toolbarColumns", json!({"double": true})).unwrap();
-    let (nodes, mut paint) = settled_uploads(&mut app, &ctx, 0.0, 900.0);
+    let dir = std::env::var("KASHEEDA_SHOT_DIR").ok();
+    let _render = dir.as_ref().map(|_| crate::testing::render_lock());
+    let mut renderer = dir.as_ref().map(|_| egui_kittest::wgpu::WgpuTestRenderer::new());
+    let (nodes, paint) = settled_uploads(&mut app, &ctx, 0.0, 900.0, renderer.as_mut());
     let cells = cells(&app, &nodes);
     let rows = row_sizes(&cells);
     println!("the rail's rows, top to bottom: {rows:?}");
@@ -501,11 +509,8 @@ fn the_two_column_tools_rail_has_no_empty_cell() {
     // in the footer), so the last row is the only short one: a group that ends mid-row no longer leaves
     // an empty cell under it.
     assert!(rows[..rows.len() - 1].iter().all(|n| *n == 2), "no row but the last is short at two columns: {rows:?}");
-    let Some(dir) = std::env::var("KASHEEDA_SHOT_DIR").ok() else { return };
+    let (Some(dir), Some(renderer)) = (dir.as_deref(), renderer.as_mut()) else { return };
     use egui_kittest::TestRenderer as _;
-    let _render = crate::testing::render_lock();
-    let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
-    renderer.handle_delta(&mut paint.textures_delta);
     let img = renderer.render(&ctx, &paint).expect("render");
     img.save(format!("{dir}/tools-rail-two-columns.png")).expect("save");
     println!("saved tools-rail-two-columns.png {}x{}", img.width(), img.height());
