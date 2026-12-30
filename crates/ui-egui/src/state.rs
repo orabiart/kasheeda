@@ -1448,6 +1448,16 @@ pub struct FloatingCards {
 }
 
 impl FloatingCards {
+    /// KASHEEDA (ui-pass 3): the cards a first start opens — folded to their titles. Unfolded they
+    /// stand over the artwork (Properties 264 pt beside the selection, Layers and History 300 pt at
+    /// the canvas's bottom end), and the canvas they cover is what the window is for. Folded, each
+    /// is a title strip at its home corner: the artwork stays clear, the card is one click from
+    /// whole, and nothing the comp Mohammed approved is taken away.
+    pub fn first_start() -> Self {
+        let folded = CardState { collapsed: true, ..CardState::default() };
+        Self { properties: folded.clone(), layers: folded.clone(), history: folded, ..Self::default() }
+    }
+
     /// Card `card`'s state.
     pub fn state(&self, card: Card) -> &CardState {
         match card {
@@ -1546,7 +1556,7 @@ impl Default for UiState {
             dock_workspace: std::sync::Arc::new(crate::panel_docking::default_workspace(&[])),
             tools_last_used: Default::default(),
             strips_hidden_with: Default::default(),
-            floating_cards: FloatingCards::default(),
+            floating_cards: FloatingCards::first_start(),
             workspaces: Default::default(),
             legacy: LegacyDock::default(),
             open_panel: None,
