@@ -137,7 +137,10 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
     }
     let pointer = ui.input(|i| i.pointer.hover_pos());
     let fresh = sel.map(|sel| beside(sel, height, canvas, &obstacles, pointer));
-    let home = pos2(canvas.min.x + EDGE, canvas.min.y + EDGE);
+    // KASHEEDA: Mohammed's own rule, from years of Illustrator — the tools stand on the left and
+    // Properties on the right — so the card's home corner is the canvas's top right, not its top left.
+    // Only the default moves: a card someone dragged keeps the place they put it.
+    let home = pos2((canvas.max.x - EDGE - CARD_OUT).max(canvas.min.x + EDGE), canvas.min.y + EDGE);
     let placed = app.ui.floating_cards.placed;
     let bar = app.ui.task_bar_rect.map(|b| Rect::from_min_max(pos2(b[0], b[1]), pos2(b[2], b[3])));
     let mut at = match (pinned, placed, sel) {
