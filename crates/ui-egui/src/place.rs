@@ -1040,7 +1040,10 @@ pub(crate) fn window_files(app: &mut VectorcraftApp, ui: &mut egui::Ui) {
     WindowFiles { common: Common::new(), out: &out }.id_salt("window-files").show_at(ui, ui.max_rect());
     if let Some(dropped) = out.take() {
         let shift = ui.ctx().input(|i| i.modifiers.shift);
-        os_drop(app, dropped.files, DropSpot::Elsewhere, shift);
+        // Where the pointer was when the files landed: this catcher is the window's, so it takes what a canvas does
+        // not, and a file dropped over a canvas is placed there instead of opened as if it had left the canvas.
+        let spot = app.drop_spot(ui.ctx().input(|i| i.pointer.hover_pos()));
+        os_drop(app, dropped.files, spot, shift);
     }
 }
 
