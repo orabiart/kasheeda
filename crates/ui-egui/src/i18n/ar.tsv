@@ -2790,8 +2790,8 @@
 	Dimension	القياس
 	Dimension Lines	خطوط القياس
 	Dimension Text	نص القياس
-	Dimension Tool	أداة القياس
-	Dimension Tool Options	خيارات أداة القياس
+	Dimension Tool	أداة الأبعاد
+	Dimension Tool Options	خيارات أداة الأبعاد
 	Dimension Type	نوع القياس
 	Drawing : real size — 1:10 labels 1 unit on the page as 10.	الرسم: الحجم الحقيقي — 1:10 يعني أن وحدة على الصفحة = 10.
 	Extension Lines	خطوط الامتداد
