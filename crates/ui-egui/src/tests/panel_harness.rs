@@ -187,6 +187,15 @@ impl Panel {
             // Whether the click gave the control the keyboard focus: a field takes the text only when it has it.
             let focused = self.fixture.ctx().memory(|m| m.focused());
             println!("  focused after the click: {focused:?} (the control's node is {:?})", target.node);
+            // Where the control that took the focus stands, and whether the click was inside it: a click
+            // outside it means the focus was handed over by code, not taken by the pointer.
+            if let Some(id) = focused {
+                let rect = self.fixture.ctx().read_response(id).map(|r| r.rect);
+                println!("  the focused control's rect: {rect:?}");
+                if let Some(rect) = rect {
+                    println!("  the click point {:?} is inside it: {}", target.center(), rect.contains(target.center()));
+                }
+            }
         }
     }
 
