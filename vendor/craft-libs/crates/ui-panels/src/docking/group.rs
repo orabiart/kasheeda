@@ -1035,7 +1035,7 @@ fn tab_row<P: Clone + PartialEq + Debug + Hash + Send + Sync + 'static>(row: &mu
         // KASHEEDA_PROBE_TAKE_FOCUS: a trial asks whether the request is renewed in each frame after a click that
         // landed on a field. A request renewed every pass keeps the field from ever taking the focus.
         if std::env::var_os("KASHEEDA_PROBE_TAKE_FOCUS").is_some() {
-            eprintln!("PROBE-TAKE-FOCUS the strip asks for the focus this pass (titled={})", row.titled);
+            eprintln!("PROBE-TAKE-FOCUS the strip asks for the focus this pass");
         }
         strip = strip.request_focus(FocusRequest::Take);
     }
