@@ -587,10 +587,10 @@ mod tests {
                                 continue;
                             }
                             let (ba, bb) = (a.bounding_box(), b.bounding_box());
-                            let nested = ba.x0() >= bb.x0() - 0.01
-                                && ba.y0() >= bb.y0() - 0.01
-                                && ba.x1() <= bb.x1() + 0.01
-                                && ba.y1() <= bb.y1() + 0.01;
+                            let nested = ba.x0 >= bb.x0 - 0.01
+                                && ba.y0 >= bb.y0 - 0.01
+                                && ba.x1 <= bb.x1 + 0.01
+                                && ba.y1 <= bb.y1 + 0.01;
                             assert!(
                                 !nested || a.area() * b.area() >= 0.0,
                                 "{style} {letter} {form}: path {i} is a counter of path {j} in a path of its own, so it fills solid"
