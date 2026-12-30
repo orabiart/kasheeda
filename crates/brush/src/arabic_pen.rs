@@ -191,24 +191,24 @@ pub struct ArabicPenPreset {
 pub fn arabic_pen_presets() -> Vec<ArabicPenPreset> {
     let base = ArabicPen::default();
     let mut list = vec![
-        ArabicPenPreset { id: "naskh", name_ar: "نسخ", name_en: "Naskh", pen: ArabicPen { angle_start: 65.0, angle_end: 55.0, size: 10.0, roundness: 0.14, ..base } },
+        ArabicPenPreset { id: "naskh", name_ar: "نسخ", name_en: "Naskh", pen: ArabicPen { angle_start: 80.0, angle_end: 80.0, size: 10.0, roundness: 0.16, ..base } },
         ArabicPenPreset {
             id: "thuluth",
             name_ar: "ثلث",
             name_en: "Thuluth",
-            pen: ArabicPen { angle_start: 55.0, angle_end: 40.0, size: 18.0, roundness: 0.10, exit_taper: 0.32, hairline: 0.06, ..base },
+            pen: ArabicPen { angle_start: 80.0, angle_end: 80.0, size: 16.4, roundness: 0.14, exit_taper: 0.32, hairline: 0.06, ..base },
         },
         ArabicPenPreset {
             id: "ruqaa",
             name_ar: "رقعة",
             name_en: "Ruqaa",
-            pen: ArabicPen { angle_start: 35.0, angle_end: 35.0, size: 8.0, roundness: 0.22, entry_taper: 0.05, exit_taper: 0.15, hairline: 0.25, ..base },
+            pen: ArabicPen { angle_start: 65.0, angle_end: 65.0, size: 10.0, roundness: 0.22, entry_taper: 0.05, exit_taper: 0.15, hairline: 0.25, ..base },
         },
         ArabicPenPreset {
             id: "kufi",
             name_ar: "كوفي",
             name_en: "Kufi",
-            pen: ArabicPen { angle_start: 0.0, angle_end: 0.0, size: 14.0, roundness: 0.12, entry_taper: 0.0, exit_taper: 0.0, hairline: 1.0, entry_floor: 1.0, ..base },
+            pen: ArabicPen { angle_start: 0.0, angle_end: 0.0, size: 9.1, roundness: 1.0, entry_taper: 0.0, exit_taper: 0.0, hairline: 1.0, entry_floor: 1.0, nib_shape: NibShape::Rect, ..base },
         },
         ArabicPenPreset {
             id: "dot",
@@ -218,9 +218,9 @@ pub fn arabic_pen_presets() -> Vec<ArabicPenPreset> {
         },
         // The Arabic pens our five did not have, at the numbers Line Vector's catalogue gives them
         // (size, roundness, nib angle). Each is held at one angle, as that catalogue's pens are.
-        ArabicPenPreset { id: "farsi", name_ar: "فارسي", name_en: "Farsi", pen: ArabicPen { angle_start: 50.0, angle_end: 50.0, size: 13.0, roundness: 0.15, ..base } },
-        ArabicPenPreset { id: "diwani", name_ar: "ديواني", name_en: "Diwani", pen: ArabicPen { angle_start: 90.0, angle_end: 90.0, size: 13.0, roundness: 0.18, ..base } },
-        ArabicPenPreset { id: "maghribi", name_ar: "مغربي", name_en: "Maghrebi", pen: ArabicPen { angle_start: 20.0, angle_end: 20.0, size: 8.0, roundness: 0.7, ..base } },
+        ArabicPenPreset { id: "farsi", name_ar: "فارسي", name_en: "Farsi", pen: ArabicPen { angle_start: 50.0, angle_end: 50.0, size: 11.8, roundness: 0.15, ..base } },
+        ArabicPenPreset { id: "diwani", name_ar: "ديواني", name_en: "Diwani", pen: ArabicPen { angle_start: 90.0, angle_end: 90.0, size: 11.8, roundness: 0.18, ..base } },
+        ArabicPenPreset { id: "maghribi", name_ar: "مغربي", name_en: "Maghrebi", pen: ArabicPen { angle_start: 20.0, angle_end: 20.0, size: 7.3, roundness: 0.7, ..base } },
         ArabicPenPreset {
             id: "naskh-rect",
             name_ar: "نسخ مستطيل",
@@ -517,10 +517,13 @@ mod tests {
             assert_eq!(dry.pen.nib_shape, wet.pen.nib_shape, "{id}-dry keeps its pen's nib");
             assert_eq!(wet.pen.dryness, 0.0, "{id} is wet");
         }
-        // The rectangular naskh is the one pen cut flat, and the dot is round.
+        // The rectangular naskh and the kufi are cut flat, and the dot is round.
         let rect = ps.iter().find(|p| p.id == "naskh-rect").unwrap();
         assert_eq!(rect.pen.nib_shape, NibShape::Rect);
-        assert_eq!(ps.iter().filter(|p| p.pen.nib_shape == NibShape::Rect).count(), 1);
+        assert_eq!(ps.iter().find(|p| p.id == "kufi").unwrap().pen.nib_shape, NibShape::Rect, "the kufi is a square nib");
+        let mut flat: Vec<&str> = ps.iter().filter(|p| p.pen.nib_shape == NibShape::Rect).map(|p| p.id).collect();
+        flat.sort();
+        assert_eq!(flat, ["kufi", "kufi-dry", "naskh-rect"], "only the pens the catalogue cuts flat are flat");
         assert_eq!(ps.iter().find(|p| p.id == "dot").unwrap().pen.roundness, 1.0);
     }
 
