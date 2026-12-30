@@ -663,3 +663,22 @@ fn bad_options_fail_before_going_to_the_background() {
     }
     assert!(app.background.jobs.is_empty() && written(&files).is_empty());
 }
+
+/// Prints what a save to a `.kashida` path decides: the plan's path and suggested name, the format,
+/// the status line it sets, and the file actually written. Printed, so a run answers where the name
+/// changes instead of a reading of the save path.
+#[test]
+fn probe_what_a_save_to_a_kashida_path_names() {
+    use vectorcraft_engine::fileio::{SaveMode, save_plan};
+    let gate = Gate::default();
+    let (mut app, files) = app(gate.clone());
+    app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
+    let plan = save_plan(&app.session, SaveMode::Save, &json!({"path": "/docs/n.kashida"})).unwrap();
+    eprintln!("PROBE-NAME plan.path={:?} plan.name={:?} format={} ext0={:?}", plan.path, plan.name, plan.format.id, plan.format.extensions.first());
+    app.run("file.save", json!({"path": "/docs/n.kashida"})).unwrap();
+    eprintln!("PROBE-NAME status after save: {:?}", app.ui.status);
+    gate.open();
+    background::wait_all(&mut app);
+    eprintln!("PROBE-NAME written: {:?}", written(&files));
+    eprintln!("PROBE-NAME doc path: {:?}", app.session.doc().map(|d| d.path.clone()));
+}
