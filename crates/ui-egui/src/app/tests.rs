@@ -1630,3 +1630,41 @@ fn the_pointer_stretches_a_join_of_type() {
     println!("the text after a click on the dot: {clicked:?}; the status bar: {:?}", app.ui.status);
     assert!(tatweels(&clicked) > tatweels(&plain), "the click added a tatweel: {plain:?} then {clicked:?} (status {:?})", app.ui.status);
 }
+
+/// Prints the floating cards' state on a first start, and the rects their titles are painted at: what
+/// a window shows before any test opens or moves a card.
+#[test]
+fn probe_the_folded_cards_on_a_first_start() {
+    use egui_kittest::TestRenderer;
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    for _ in 0..3 {
+        crate::testing::arabic_frame(&app, fixture);
+    }
+    let cards = app.borrow().ui.floating_cards.clone();
+    for (name, state) in [("properties", cards.properties.clone()), ("layers", cards.layers.clone()), ("history", cards.history.clone())] {
+        eprintln!("PROBE-CARDS {name}: pos={:?} collapsed={} closed={}", state.pos, state.collapsed, state.closed);
+    }
+    let painted: Vec<(String, [f32; 4])> = fixture.texts().iter().map(|t| (t.text.clone(), [t.rect.min.x, t.rect.min.y, t.rect.max.x, t.rect.max.y])).collect();
+    for (text, rect) in &painted {
+        if ["الخصائص", "الطبقات", "السجل", "Properties", "Layers", "History"].contains(&text.as_str()) {
+            eprintln!("PROBE-CARDS title {text:?} at x {:.1}..{:.1} y {:.1}..{:.1}", rect[0], rect[2], rect[1], rect[3]);
+        }
+    }
+    if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+        let _render = crate::testing::render_lock();
+        let mut paint = fixture.take_paint().expect("paint");
+        let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/first_start_cards.png")).expect("save");
+        eprintln!("PROBE-CARDS saved first_start_cards.png {}x{}", img.width(), img.height());
+    }
+}
