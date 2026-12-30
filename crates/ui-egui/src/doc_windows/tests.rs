@@ -1768,3 +1768,36 @@ fn probe_does_the_canvas_take_a_click_at_all() {
         }
     }
 }
+
+#[test]
+fn probe_where_the_art_is_drawn() {
+    let ctx = crate::testing::ui_context();
+    let mut app = app_with(0);
+    app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
+    app.run("shape.rectangle", json!({"x": 300, "y": 230, "width": 50, "height": 50})).unwrap();
+    app.select_tool("selection");
+    app.ui.task_bar = false;
+    app_frame(&mut app, &ctx, vec![]);
+    app_frame(&mut app, &ctx, vec![]);
+    let at = vectorcraft_geom::Point::new(325.0, 255.0);
+    eprintln!("PROBE7 expected p={:?} view={:?}", app.canvas_view().unwrap().to_screen(at), app.canvas_view().map(|v| v.rect));
+    let mut hits = vec![];
+    for xi in 0..9 {
+        for yi in 0..8 {
+            let p = pos2(120.0 + xi as f32 * 120.0, 70.0 + yi as f32 * 95.0);
+            app.session.active_mut().map(|s| s.selection.objects.clear());
+            app_frame(&mut app, &ctx, vec![egui::Event::PointerMoved(p), button(p, true)]);
+            app_frame(&mut app, &ctx, vec![button(p, false)]);
+            app_frame(&mut app, &ctx, vec![]);
+            let n = app.session.active().map(|s| s.selection.objects.len()).unwrap_or(0);
+            if n > 0 {
+                hits.push((p, n));
+            }
+        }
+    }
+    eprintln!("PROBE7 hits={} of 72", hits.len());
+    for (p, n) in &hits {
+        eprintln!("PROBE7 hit p={p:?} sel={n}");
+    }
+    eprintln!("PROBE7 as doc point of the expected mapping: art at {at:?}");
+}
