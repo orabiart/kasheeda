@@ -173,12 +173,15 @@ where
 /// The Type row: Linear, Radial, Conic, Diamond and Freeform for the paint behind the active
 /// proxy (one of them lit when it is a gradient). The Gradient panel's and the Properties panel's.
 pub(crate) fn type_row(app: &mut VectorcraftApp, ui: &mut Ui) {
-    type_row_in(app, ui, true);
+    type_row_in(app, ui, true, true);
 }
 
 /// [`type_row`], wrapping onto a second line when the row is narrow (`wrap`) or keeping its five segments on the
-/// row's one line, beside the thumbnail, where the header holds them.
-fn type_row_in(app: &mut VectorcraftApp, ui: &mut Ui, wrap: bool) {
+/// row's one line, beside the thumbnail, where the header holds them (`label` draws the "Type:" text before them).
+/// Beside the thumbnail the label goes: the five segments and it did not fit the column the header gives them at
+/// 400 pt, and the row laid its segments on a second line, 36 pt below the thumbnail's top. The segments carry
+/// "Type" as their own name, so the row still reads as the type row to a screen reader.
+fn type_row_in(app: &mut VectorcraftApp, ui: &mut Ui, wrap: bool, label: bool) {
     let kind = current(app).map(|g| g.gradient.kind);
     let entries = icon_entries([
         (GradientKind::Linear, "dc-grad-linear", tl!("Linear Gradient")),
@@ -188,7 +191,9 @@ fn type_row_in(app: &mut VectorcraftApp, ui: &mut Ui, wrap: bool) {
         (GradientKind::Freeform, "dc-grad-freeform", tl!("Freeform Gradient")),
     ]);
     Row::new().wrap(wrap).show(ui, |ui, _| {
-        Text::new(tl!("Type:")).shade(Shade::Muted).show(ui);
+        if label {
+            Text::new(tl!("Type:")).shade(Shade::Muted).show(ui);
+        }
         let pick = Segmented::new(tl!("Type"), lit(kind), &entries).show(ui);
         if let Some(k) = pick.events.committed() {
             edit(app, json!({"kind": k.label().to_lowercase()}), Live::Released);
@@ -340,7 +345,7 @@ fn body(app: &mut VectorcraftApp, ui: &mut Ui) {
         Grid::new(&BESIDE).cells(CellAlign::Top).show(ui, |ui, _| {
             Row::new().show(ui, |ui, _| fill_box(app, ui, &g, is_grad));
             Stack::new().show(ui, |ui, _| {
-                type_row_in(app, ui, false);
+                type_row_in(app, ui, false, false);
                 if Button::new(tl!("Edit Gradient")).show(ui).clicked() {
                     app.select_tool("gradient");
                 }
