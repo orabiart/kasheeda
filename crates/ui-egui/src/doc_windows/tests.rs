@@ -1766,6 +1766,5 @@ fn probe_does_the_canvas_take_a_click_at_all() {
         if app.session.in_interaction() {
             let _ = app.session.cancel_interaction();
         }
-        app.session.active_mut().unwrap().selection.objects = vec![app.session.active().unwrap().selection.objects.first().copied().unwrap_or(vectorcraft_doc::NodeId(1))];
     }
 }
