@@ -1032,12 +1032,6 @@ fn tab_row<P: Clone + PartialEq + Debug + Hash + Send + Sync + 'static>(row: &mu
     }
     // The strip takes the focus while it runs, so it runs focused and the keys of the next pass route through it.
     if row.take_focus {
-        // KASHEEDA_PROBE_TAKE_FOCUS: a trial leaves a marker file while it watches the frames after a click that
-        // landed on a field, and the strip says whether it asks for the focus in each of them. A request renewed
-        // every pass is what keeps the field from ever taking the focus.
-        if std::path::Path::new("/tmp/kasheeda-take-focus-probe").exists() {
-            eprintln!("PROBE-TAKE-FOCUS the strip asks for the focus this pass");
-        }
         strip = strip.request_focus(FocusRequest::Take);
     }
     let marks = &row.marks;
