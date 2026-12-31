@@ -457,6 +457,10 @@ fn panel_commands_give_the_placement_the_old_tests_checked() {
             assert_eq!(group_of(&h.layout(), &"layers".into()), before);
         }),
         ("F7 hides and restores the whole expanded group", |h| {
+            // The whole expanded group, as its name says: the default column opens folded to its icons
+            // (ui-pass 1, 31 December), where F7 toggles the flyout and hides no group.
+            h.app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::builtin_workspace(&["properties", "layers"], 2));
+            h.frames(3);
             h.f7();
             h.f7();
             assert!(group_hidden_all(h));
