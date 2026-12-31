@@ -626,7 +626,14 @@ fn panel_commands_give_the_placement_the_old_tests_checked() {
     ];
     for (name, case) in cases {
         eprintln!("case: {name}");
-        case(&mut Harness::new());
+        let mut h = Harness::new();
+        // Every case here is about a docked tab (their names say so: «F7 hides and restores the expanded Layers
+        // tab», «the whole expanded group»). The default column opens folded to its icons (ui-pass 1, 31 December),
+        // where a panel opens in a flyout and F7 toggles that flyout, so each case asks for the expanded column it
+        // is written for.
+        h.app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::builtin_workspace(&["properties", "layers"], 2));
+        h.frames(3);
+        case(&mut h);
     }
 }
 
