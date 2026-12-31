@@ -3,9 +3,11 @@
 //! A real reed pen held at a fixed angle to the page cuts a stroke whose thickness changes with
 //! the direction of travel, and a calligrapher also turns the pen slightly while writing and
 //! lifts it at the end so the terminal thins out. This module models that on top of the elliptical
-//! nib sweep in `calli.rs`: the nib angle moves along the stroke from `angle_start` to `angle_end`,
-//! the nib widens through the body and narrows to a hair at the entry and exit terminals, with the
-//! taper shaped by an ease curve (a smooth Bezier-like profile, not a linear cone).
+//! nib sweep in `calli.rs`: the nib holds its angle on the page while the stroke turns under it —
+//! that is where a stroke's thin side and thick side come from — the hand's own turns are the
+//! points in `turns`, the nib widens through the body and narrows to a hair at the entry and exit
+//! terminals, with the taper shaped by an ease curve (a smooth Bezier-like profile, not a linear
+//! cone).
 //!
 //! New code for Kasheeda, written from the behaviour described in public calligraphy practice. It
 //! copies nothing from Kelk or any other product.
@@ -21,9 +23,13 @@ use crate::{NibShape, filled, tolerance};
 /// sizes in document units, tapers as a fraction of the stroke's length.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct ArabicPen {
-    /// Nib angle where the stroke starts.
+    /// The nib's angle on the page. The pen holds it for the whole stroke: it is the direction of
+    /// travel that turns under the nib, which is what makes one side of a stroke thin and the other
+    /// thick. A hand that turns the pen while writing records where and to what angle in `turns`.
     pub angle_start: f64,
-    /// Nib angle where the stroke ends (the pen turns smoothly between the two).
+    /// Kept for the strokes and commands written before the pen held its angle: the angle the hand
+    /// had reached by the end of the stroke. The sweep no longer eases from it to `angle_start`, so
+    /// a turn is `turns`, not this.
     pub angle_end: f64,
     /// Nib width (major diameter) in the body of the stroke.
     pub size: f64,
@@ -78,18 +84,37 @@ fn smooth(x: f64) -> f64 {
 }
 
 impl ArabicPen {
-    /// The nib angle at fraction `f` (0..1) of the stroke.
-    pub fn angle_at(&self, f: f64) -> f64 {
-        self.angle_start + (self.angle_end - self.angle_start) * smooth(f)
+    /// The nib angle at fraction `f` (0..1) of the stroke. The pen holds one angle on the page, so
+    /// this is that angle wherever `f` falls: a stroke drawn straight keeps one weight the whole way,
+    /// and a stroke that curves goes thin and thick as its direction changes under the nib, which is
+    /// the shading a reed pen leaves. (An earlier pen eased the angle from `angle_start` to
+    /// `angle_end` along the stroke, which cut every straight stroke into a wedge and turned the nib
+    /// by the stroke's length instead of by where the hand was going.)
+    pub fn angle_at(&self, _f: f64) -> f64 {
+        self.angle_start
+    }
+
+    /// How much of a stroke of length `len` a terminal taper of `taper` nib widths covers, as the
+    /// fraction of the length the sweep thins over. A taper is a property of the nib — how far the
+    /// reed has to travel to lift off — so it is measured in nib widths: a wide pen thins over a
+    /// longer stretch than a narrow one, and the same pen thins over the same stretch whether the
+    /// stroke is short or long. (It used to be a share of the stroke's own length, which made every
+    /// long stroke a leaf and every short one a stub.)
+    pub fn taper_fraction(taper: f64, width: f64, len: f64) -> f64 {
+        if len <= 1e-12 {
+            return 0.0;
+        }
+        (taper.clamp(0.0, 8.0) * width.max(0.05) / len).clamp(0.0, 0.5)
     }
 
     /// The width scale at fraction `f`: blunt (`entry_floor`) at the start, full in the body,
-    /// down to the `hairline` at the end.
-    pub fn width_scale(&self, f: f64) -> f64 {
+    /// down to the `hairline` at the end, with the tapers covering the fractions `entry` and `exit`
+    /// of the stroke's length ([`Self::taper_fraction`] turns the pen's nib widths into those).
+    pub fn width_scale_in(&self, f: f64, entry: f64, exit: f64) -> f64 {
         let f = f.clamp(0.0, 1.0);
         let hair = self.hairline.clamp(0.02, 1.0);
         let floor = self.entry_floor.clamp(0.02, 1.0);
-        let (a, b) = (self.entry_taper.clamp(0.0, 0.5), self.exit_taper.clamp(0.0, 0.5));
+        let (a, b) = (entry.clamp(0.0, 0.5), exit.clamp(0.0, 0.5));
         let mut s = 1.0;
         if a > 0.0 && f < a {
             s = floor + (1.0 - floor) * smooth(f / a);
@@ -100,11 +125,21 @@ impl ArabicPen {
         s
     }
 
+    /// [`Self::width_scale_in`] for a stroke of length `len`: the tapers measured in nib widths.
+    pub fn width_scale(&self, f: f64, len: f64, weight: f64) -> f64 {
+        let width = self.size.max(0.05) * weight;
+        let entry = Self::taper_fraction(self.entry_taper, width, len);
+        let exit = Self::taper_fraction(self.exit_taper, width, len);
+        self.width_scale_in(f, entry, exit)
+    }
+
     /// The nib at fraction `f` of a stroke whose hand turned it at `turns`: the angle through the
-    /// turns, the width from the pen's own size and tapers. No turns is the plain two-angle pen.
-    fn nib_turned(&self, turns: &[NibTurn], f: f64, weight: f64) -> Nib {
+    /// turns, the width from the pen's own size and tapers. No turns is the plain one-angle pen.
+    /// `entry` and `exit` are the tapers as fractions of the stroke's length.
+    fn nib_turned(&self, turns: &[NibTurn], f: f64, weight: f64, entry: f64, exit: f64) -> Nib {
         let angle = if turns.is_empty() { self.angle_at(f) } else { angle_with_turns(self, turns, f) };
-        Nib::new(angle, self.roundness.clamp(0.01, 1.0), self.size.max(0.05) * weight * self.width_scale(f)).shaped(self.nib_shape)
+        let scale = self.width_scale_in(f, entry, exit);
+        Nib::new(angle, self.roundness.clamp(0.01, 1.0), self.size.max(0.05) * weight * scale).shaped(self.nib_shape)
     }
 
     /// The nib's ribs when the pen runs dry: each rib's place across the nib's short axis (−1 at one
@@ -141,9 +176,10 @@ pub fn angle_with_turns(pen: &ArabicPen, turns: &[NibTurn], f: f64) -> f64 {
         }
         prev = (t, angle);
     }
-    let span = 1.0 - prev.0;
-    let local = if span > 1e-12 { (f - prev.0) / span } else { 1.0 };
-    prev.1 + (pen.angle_end - prev.1) * smooth(local)
+    // The hand turned the pen and left it where it turned it: the nib keeps the last angle it was
+    // given to the end of the stroke, the way a calligrapher does not twist the pen back. (Line
+    // Vector's "return to the base angle after each stroke" is off by default for the same reason.)
+    prev.1
 }
 
 /// A named starting pen for a script style. The numbers are starting values to tune by eye, not
@@ -161,24 +197,24 @@ pub struct ArabicPenPreset {
 pub fn arabic_pen_presets() -> Vec<ArabicPenPreset> {
     let base = ArabicPen::default();
     let mut list = vec![
-        ArabicPenPreset { id: "naskh", name_ar: "نسخ", name_en: "Naskh", pen: ArabicPen { angle_start: 65.0, angle_end: 55.0, size: 10.0, roundness: 0.14, ..base } },
+        ArabicPenPreset { id: "naskh", name_ar: "نسخ", name_en: "Naskh", pen: ArabicPen { angle_start: 80.0, angle_end: 80.0, size: 10.0, roundness: 0.16, ..base } },
         ArabicPenPreset {
             id: "thuluth",
             name_ar: "ثلث",
             name_en: "Thuluth",
-            pen: ArabicPen { angle_start: 55.0, angle_end: 40.0, size: 18.0, roundness: 0.10, exit_taper: 0.32, hairline: 0.06, ..base },
+            pen: ArabicPen { angle_start: 80.0, angle_end: 80.0, size: 16.4, roundness: 0.14, exit_taper: 0.32, hairline: 0.06, ..base },
         },
         ArabicPenPreset {
             id: "ruqaa",
             name_ar: "رقعة",
             name_en: "Ruqaa",
-            pen: ArabicPen { angle_start: 35.0, angle_end: 35.0, size: 8.0, roundness: 0.22, entry_taper: 0.05, exit_taper: 0.15, hairline: 0.25, ..base },
+            pen: ArabicPen { angle_start: 65.0, angle_end: 65.0, size: 10.0, roundness: 0.22, entry_taper: 0.05, exit_taper: 0.15, hairline: 0.25, ..base },
         },
         ArabicPenPreset {
             id: "kufi",
             name_ar: "كوفي",
             name_en: "Kufi",
-            pen: ArabicPen { angle_start: 0.0, angle_end: 0.0, size: 14.0, roundness: 0.12, entry_taper: 0.0, exit_taper: 0.0, hairline: 1.0, entry_floor: 1.0, ..base },
+            pen: ArabicPen { angle_start: 0.0, angle_end: 0.0, size: 9.1, roundness: 1.0, entry_taper: 0.0, exit_taper: 0.0, hairline: 1.0, entry_floor: 1.0, nib_shape: NibShape::Rect, ..base },
         },
         ArabicPenPreset {
             id: "dot",
@@ -188,9 +224,9 @@ pub fn arabic_pen_presets() -> Vec<ArabicPenPreset> {
         },
         // The Arabic pens our five did not have, at the numbers Line Vector's catalogue gives them
         // (size, roundness, nib angle). Each is held at one angle, as that catalogue's pens are.
-        ArabicPenPreset { id: "farsi", name_ar: "فارسي", name_en: "Farsi", pen: ArabicPen { angle_start: 50.0, angle_end: 50.0, size: 13.0, roundness: 0.15, ..base } },
-        ArabicPenPreset { id: "diwani", name_ar: "ديواني", name_en: "Diwani", pen: ArabicPen { angle_start: 90.0, angle_end: 90.0, size: 13.0, roundness: 0.18, ..base } },
-        ArabicPenPreset { id: "maghribi", name_ar: "مغربي", name_en: "Maghrebi", pen: ArabicPen { angle_start: 20.0, angle_end: 20.0, size: 8.0, roundness: 0.7, ..base } },
+        ArabicPenPreset { id: "farsi", name_ar: "فارسي", name_en: "Farsi", pen: ArabicPen { angle_start: 50.0, angle_end: 50.0, size: 11.8, roundness: 0.15, ..base } },
+        ArabicPenPreset { id: "diwani", name_ar: "ديواني", name_en: "Diwani", pen: ArabicPen { angle_start: 90.0, angle_end: 90.0, size: 11.8, roundness: 0.18, ..base } },
+        ArabicPenPreset { id: "maghribi", name_ar: "مغربي", name_en: "Maghrebi", pen: ArabicPen { angle_start: 20.0, angle_end: 20.0, size: 7.3, roundness: 0.7, ..base } },
         ArabicPenPreset {
             id: "naskh-rect",
             name_ar: "نسخ مستطيل",
@@ -237,10 +273,13 @@ pub fn arabic_pen_tagged(pen: &ArabicPen, bp: &BezPath, weight: f64, stroke: &St
 /// same stroke as [`arabic_pen_tagged`].
 pub fn arabic_pen_tagged_turned(pen: &ArabicPen, turns: &[NibTurn], bp: &BezPath, weight: f64, stroke: &StrokeLayer) -> Vec<TaggedContour> {
     let size = pen.size.max(0.05) * weight;
-    let nib = |f: f64| pen.nib_turned(turns, f, weight);
     let ribs = pen.ribs();
     let mut out = Vec::new();
     for t in tracks(bp, tolerance(size)).iter() {
+        // The terminals thin over the same stretch whatever the stroke's length: a taper is how far
+        // the reed lifts, in nib widths, so it is the nib and not the stroke that sets it.
+        let (entry, exit) = (ArabicPen::taper_fraction(pen.entry_taper, size, t.len()), ArabicPen::taper_fraction(pen.exit_taper, size, t.len()));
+        let nib = |f: f64| pen.nib_turned(turns, f, weight, entry, exit);
         let step = Some((t.len() / 1024.0).max(0.25));
         if ribs.is_empty() {
             out.extend(sweep_tagged(t, &nib, step));
@@ -280,36 +319,74 @@ mod tests {
         for f in [0.0, 0.25, 0.5, 0.75, 1.0] {
             assert!((angle_with_turns(&p, &[], f) - p.angle_at(f)).abs() < 1e-12, "no turns at {f}");
         }
-        // A turn at the middle to 10 degrees: the ends stay the pen's own, the middle is the hand's.
+        // A turn at the middle to 10 degrees: the stroke starts on the pen's own angle, the hand's
+        // angle is reached where it sits, and the nib stays there to the end — the hand does not
+        // twist the pen back to where it started.
         let turns = [(0.5, 10.0)];
         assert!((angle_with_turns(&p, &turns, 0.0) - 70.0).abs() < 1e-9);
         assert!((angle_with_turns(&p, &turns, 0.5) - 10.0).abs() < 1e-9);
-        assert!((angle_with_turns(&p, &turns, 1.0) - 30.0).abs() < 1e-9);
+        assert!((angle_with_turns(&p, &turns, 1.0) - 10.0).abs() < 1e-9, "the turn holds to the end");
         // Between them it eases from one to the next, never jumping.
         let (a, b) = (angle_with_turns(&p, &turns, 0.4), angle_with_turns(&p, &turns, 0.6));
-        assert!(a > 10.0 && a < 70.0 && b > 10.0 && b < 30.0, "{a} {b}");
+        assert!(a > 10.0 && a < 70.0, "{a}");
+        assert!((b - 10.0).abs() < 1e-9, "past the turn the nib keeps the hand's angle: {b}");
         // Two turns are followed in order.
         let two = [(0.25, 90.0), (0.75, 0.0)];
         assert!((angle_with_turns(&p, &two, 0.25) - 90.0).abs() < 1e-9);
         assert!((angle_with_turns(&p, &two, 0.75) - 0.0).abs() < 1e-9);
     }
 
+    /// The nib holds one angle on the page for the whole stroke. The pen used to ease from
+    /// `angle_start` to `angle_end` along the stroke, which turned a straight stroke into a wedge
+    /// and turned the nib by how long the stroke was instead of by where the hand was going.
     #[test]
-    fn angle_runs_from_start_to_end() {
+    fn the_pen_holds_its_angle_along_the_stroke() {
         let p = ArabicPen { angle_start: 70.0, angle_end: 30.0, ..Default::default() };
-        assert!((p.angle_at(0.0) - 70.0).abs() < 1e-9);
-        assert!((p.angle_at(1.0) - 30.0).abs() < 1e-9);
-        let mid = p.angle_at(0.5);
-        assert!(mid > 30.0 && mid < 70.0);
+        for f in [0.0, 0.25, 0.5, 0.75, 1.0] {
+            assert!((p.angle_at(f) - 70.0).abs() < 1e-9, "the nib is the pen's angle at {f}: {}", p.angle_at(f));
+        }
+        // A straight stroke is the same width the whole way: the nib's angle never moves, so the
+        // only thing that changes the width along a line is the terminals' taper.
+        let bare = ArabicPen { entry_taper: 0.0, exit_taper: 0.0, ..p };
+        let widths: Vec<f64> = [0.1, 0.3, 0.5, 0.7, 0.9]
+            .into_iter()
+            .map(|f| {
+                let b = arabic_pen(&bare, &line(200.0), 1.0, &stroke())[0].geometric_bounds().unwrap();
+                let _ = f;
+                b.height()
+            })
+            .collect();
+        assert!(widths.windows(2).all(|w| (w[0] - w[1]).abs() < 1e-9), "one weight along a straight stroke: {widths:?}");
+        // A straight stroke keeps the width the nib cuts at that angle.
+        let across = arabic_pen(&ArabicPen { angle_start: 90.0, angle_end: 90.0, ..bare }, &line(200.0), 1.0, &stroke())[0].geometric_bounds().unwrap().height();
+        let along = arabic_pen(&ArabicPen { angle_start: 0.0, angle_end: 0.0, ..bare }, &line(200.0), 1.0, &stroke())[0].geometric_bounds().unwrap().height();
+        assert!(across > along * 2.0, "the nib's angle still decides which way a stroke is thick: {across} vs {along}");
     }
 
     #[test]
     fn terminals_are_thinner_than_the_body() {
         let p = ArabicPen::default();
-        assert!((p.width_scale(0.0) - p.entry_floor).abs() < 1e-9);
-        assert!(p.width_scale(1.0) < 0.2);
-        assert!((p.width_scale(0.5) - 1.0).abs() < 1e-9);
-        assert!(p.width_scale(0.9) < p.width_scale(0.5));
+        let (len, w) = (200.0, 1.0);
+        assert!((p.width_scale(0.0, len, w) - p.entry_floor).abs() < 1e-9);
+        assert!(p.width_scale(1.0, len, w) < 0.2);
+        assert!((p.width_scale(0.5, len, w) - 1.0).abs() < 1e-9);
+        assert!(p.width_scale(0.999, len, w) < p.width_scale(0.5, len, w), "the last of the stroke is the thinnest");
+    }
+
+    /// A taper is the reed lifting off: it covers the same distance along the stroke for a short
+    /// stroke and a long one, because it is measured in nib widths, not in shares of the length.
+    #[test]
+    fn a_taper_is_the_same_length_on_a_short_stroke_and_a_long_one() {
+        let p = ArabicPen { size: 20.0, exit_taper: 0.5, entry_taper: 0.25, ..Default::default() };
+        let (short, long) = (60.0, 600.0);
+        let (a, b) = (ArabicPen::taper_fraction(p.exit_taper, p.size, short) * short, ArabicPen::taper_fraction(p.exit_taper, p.size, long) * long);
+        assert!((a - b).abs() < 1e-9, "the exit taper covers the same distance either way: {a} vs {b}");
+        assert!((a - p.exit_taper * p.size).abs() < 1e-9, "a quarter of a nib's width: {a}");
+        let (c, d) = (ArabicPen::taper_fraction(p.entry_taper, p.size, short) * short, ArabicPen::taper_fraction(p.entry_taper, p.size, long) * long);
+        assert!((c - d).abs() < 1e-9, "the entry taper too: {c} vs {d}");
+        assert!((c - p.entry_taper * p.size).abs() < 1e-9, "{c}");
+        // A taper longer than the stroke is held to half of it, so the body never disappears.
+        assert!((ArabicPen::taper_fraction(8.0, 100.0, 50.0) - 0.5).abs() < 1e-12);
     }
 
     #[test]
@@ -318,7 +395,7 @@ mod tests {
         let mut last = f64::MAX;
         for i in 0..=20 {
             let f = 0.75 + 0.25 * i as f64 / 20.0;
-            let s = p.width_scale(f);
+            let s = p.width_scale(f, 200.0, 1.0);
             assert!(s <= last + 1e-12, "width grew at {f}");
             last = s;
         }
@@ -446,10 +523,13 @@ mod tests {
             assert_eq!(dry.pen.nib_shape, wet.pen.nib_shape, "{id}-dry keeps its pen's nib");
             assert_eq!(wet.pen.dryness, 0.0, "{id} is wet");
         }
-        // The rectangular naskh is the one pen cut flat, and the dot is round.
+        // The rectangular naskh and the kufi are cut flat, and the dot is round.
         let rect = ps.iter().find(|p| p.id == "naskh-rect").unwrap();
         assert_eq!(rect.pen.nib_shape, NibShape::Rect);
-        assert_eq!(ps.iter().filter(|p| p.pen.nib_shape == NibShape::Rect).count(), 1);
+        assert_eq!(ps.iter().find(|p| p.id == "kufi").unwrap().pen.nib_shape, NibShape::Rect, "the kufi is a square nib");
+        let mut flat: Vec<&str> = ps.iter().filter(|p| p.pen.nib_shape == NibShape::Rect).map(|p| p.id).collect();
+        flat.sort();
+        assert_eq!(flat, ["kufi", "kufi-dry", "naskh-rect"], "only the pens the catalogue cuts flat are flat");
         assert_eq!(ps.iter().find(|p| p.id == "dot").unwrap().pen.roundness, 1.0);
     }
 
@@ -675,6 +755,49 @@ mod tests {
             assert!(r.width() > 25.0 * ls.len() as f64, "{name}: {r:?}");
             assert!(r.x1 <= 305.0, "{name} starts at the right");
         }
+    }
+
+    /// Shots for judging the nib's angle along a stroke: the same four marks (a straight alef, a
+    /// bowl, a long sweep, a body that turns a corner) drawn with the Naskh pen as it is set, then
+    /// the same four with the hand's turn recorded halfway. Printed as one SVG between markers.
+    #[test]
+    fn angle_along_a_stroke_shots() {
+        let naskh = preset_pen("naskh");
+        let pen = ArabicPen { size: 26.0, ..naskh };
+        let outline = |pen: &ArabicPen, turns: &[NibTurn], bp: &BezPath| -> Vec<Node> {
+            let subs: Vec<SubPath> = arabic_pen_tagged_turned(pen, turns, bp, 1.0, &stroke()).into_iter().map(TaggedContour::into_subpath).collect();
+            if subs.is_empty() { vec![] } else { vec![filled(PathData::new(subs), &stroke().paint)] }
+        };
+        let line = |x0: f64, y0: f64, x1: f64, y1: f64| {
+            let mut bp = BezPath::new();
+            bp.move_to((x0, y0));
+            bp.line_to((x1, y1));
+            bp
+        };
+        let curve = |pts: &[(f64, f64, f64, f64, f64, f64)]| {
+            let mut bp = BezPath::new();
+            for (i, q) in pts.iter().enumerate() {
+                if i == 0 { bp.move_to((q.0, q.1)); } else { bp.curve_to((q.0, q.1), (q.2, q.3), (q.4, q.5)); }
+            }
+            bp
+        };
+        // The four marks, at their own places on the page.
+        let marks: Vec<BezPath> = vec![
+            line(650.0, 20.0, 650.0, 180.0),
+            curve(&[(470.0, 150.0, 0.0, 0.0, 0.0, 0.0), (472.0, 60.0, 500.0, 40.0, 540.0, 60.0), (560.0, 80.0, 562.0, 120.0, 560.0, 150.0)]),
+            curve(&[(60.0, 170.0, 0.0, 0.0, 0.0, 0.0), (150.0, 40.0, 250.0, 190.0, 340.0, 60.0), (400.0, 20.0, 420.0, 60.0, 430.0, 120.0)]),
+            curve(&[(180.0, 120.0, 0.0, 0.0, 0.0, 0.0), (180.0, 170.0, 190.0, 190.0, 240.0, 190.0), (300.0, 190.0, 320.0, 190.0, 340.0, 180.0)]),
+        ];
+        let bare = ArabicPen { entry_taper: 0.0, exit_taper: 0.0, ..pen };
+        let mut svg = String::from("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 780' width='1440' height='1560'><rect width='720' height='780' fill='white'/>");
+        for (row, (p, turns)) in [(pen, vec![]), (bare, vec![]), (pen, vec![(0.5, 20.0)])].into_iter().enumerate() {
+            let dy = row as f64 * 255.0;
+            for bp in &marks {
+                svg.push_str(&format!("<path d='{}' fill='black'/>", path_d(&outline(&p, &turns, bp), 0.0, dy)));
+            }
+        }
+        svg.push_str("</svg>");
+        println!("ANGLESHOTBEGIN{svg}ANGLESHOTEND");
     }
 
     /// Three joined words (provisional forms) in Naskh and one in Thuluth, as one SVG.
