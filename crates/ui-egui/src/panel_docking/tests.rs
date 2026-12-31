@@ -444,6 +444,10 @@ fn panel_commands_give_the_placement_the_old_tests_checked() {
             assert!(!showing(&h.app.ui, "layers"), "the following press hides the expanded group");
         }),
         ("F7 activates a background tab before hiding it", |h| {
+            // A docked tab, as the case beside it: the default column opens folded to its icons (ui-pass 1,
+            // 31 December), where F7 toggles the flyout and hides no group.
+            h.app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::builtin_workspace(&["properties", "layers"], 2));
+            h.frames(3);
             h.app.run("window.panel.move", json!({"panel": "layers", "anchor": "properties"})).unwrap();
             h.app.run("window.panel.activate", json!({"panel": "properties"})).unwrap();
             let before = group_of(&h.layout(), &"layers".into());
@@ -626,14 +630,7 @@ fn panel_commands_give_the_placement_the_old_tests_checked() {
     ];
     for (name, case) in cases {
         eprintln!("case: {name}");
-        let mut h = Harness::new();
-        // Every case here is about a docked tab (their names say so: «F7 hides and restores the expanded Layers
-        // tab», «the whole expanded group»). The default column opens folded to its icons (ui-pass 1, 31 December),
-        // where a panel opens in a flyout and F7 toggles that flyout, so each case asks for the expanded column it
-        // is written for.
-        h.app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::builtin_workspace(&["properties", "layers"], 2));
-        h.frames(3);
-        case(&mut h);
+        case(&mut Harness::new());
     }
 }
 
