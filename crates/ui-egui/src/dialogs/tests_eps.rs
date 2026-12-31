@@ -211,3 +211,71 @@ fn opening_an_eps_that_reads_partly_says_why() {
     assert!(app.ui.status.contains("Opened with 1 note:") && app.ui.status.contains("frobnicate"), "{}", app.ui.status);
     std::fs::remove_dir_all(dir).ok();
 }
+
+/// KASHEEDA measurement (31 December 2026): what a `.ai` costs to open, and what its colours read as
+/// afterwards. Prints STORED (the colour the document holds, with its variant), DISPLAY (the rgb it
+/// shows as) and the time split, so a colour whose value moved is told apart from a colour that only
+/// displays differently. Not a verdict: a measurement, on a file made here.
+#[test]
+fn measure_ai_colours_and_open_time() {
+    use std::time::Instant;
+    // One square per ink, each stating its colour the way the file states it.
+    let inks: [(&str, &str); 7] = [
+        ("black", "0 0 0 1 setcmykcolor"),
+        ("white", "0 0 0 0 setcmykcolor"),
+        ("gray50", "0.5 setgray"),
+        ("cmyk_red", "0 0.91 0.88 0 setcmykcolor"),
+        ("cmyk_green", "0.75 0 1 0 setcmykcolor"),
+        ("cmyk_blue", "1 0.7 0 0 setcmykcolor"),
+        ("rgb_red", "1 0 0 setrgbcolor"),
+    ];
+    let mut content = String::new();
+    for (i, (_, op)) in inks.iter().enumerate() {
+        let x = 20 + i * 40;
+        content.push_str(&format!("{op} {x} 20 30 30 rectfill\n"));
+    }
+    let empty: &[u8] = &[];
+    let bytes = vectorcraft_testkit::ai::ai_with_content(empty, vectorcraft_testkit::ai::page_ps(), &content);
+    let dir = std::env::temp_dir().join(format!("vc-ai-measure-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("measure.ai");
+    std::fs::write(&path, &bytes).unwrap();
+    println!("the file: {} bytes, {} inks", bytes.len(), inks.len());
+
+    let t = Instant::now();
+    let read = std::fs::read(&path).unwrap();
+    let read_ms = t.elapsed();
+
+    let t = Instant::now();
+    let imported = vectorcraft_eps::import(&read).expect("the file reads");
+    let import_ms = t.elapsed();
+
+    let doc = &imported.document;
+    let nodes: Vec<std::sync::Arc<vectorcraft_doc::Node>> = doc.layers[0].children().cloned().unwrap_or_default();
+    println!("document: colour mode {:?}, {} objects on the first layer", doc.color_mode, nodes.len());
+    for (i, node) in nodes.iter().enumerate() {
+        let paint = node.appearance.items.iter().find_map(|item| match item {
+            vectorcraft_doc::AppearanceItem::Fill(f) => Some(&f.paint),
+            _ => None,
+        });
+        let Some(color) = paint.and_then(|p| p.color()) else { continue };
+        let name = inks.get(i).map(|(n, _)| *n).unwrap_or("?");
+        let stored = match color {
+            vectorcraft_color::Color::Cmyk { c, m, y, k } => format!("Cmyk c={c:.4} m={m:.4} y={y:.4} k={k:.4}"),
+            vectorcraft_color::Color::Rgb { r, g, b } => format!("Rgb r={r:.4} g={g:.4} b={b:.4}"),
+            other => format!("{other:?}"),
+        };
+        let [r, g, b] = color.to_rgb();
+        println!("STORED {name}: {stored}");
+        println!("DISPLAY {name}: r={r:.4} g={g:.4} b={b:.4}");
+    }
+
+    let mut app = VectorcraftApp::new(vectorcraft_engine::Session::new(), Default::default());
+    app.services.read = Some(Box::new(|p: &str| std::fs::read(p).map_err(|e| e.to_string())));
+    let t = Instant::now();
+    let opened = app.run("file.open", json!({"path": path.to_string_lossy()})).unwrap();
+    let open_ms = t.elapsed();
+    println!("TIME read {read_ms:?} import {import_ms:?} open {open_ms:?} the app's own work {:?}", open_ms.saturating_sub(import_ms));
+    println!("open result: {opened}");
+    std::fs::remove_dir_all(dir).ok();
+}
