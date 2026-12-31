@@ -9,6 +9,20 @@ use vectorcraft_engine::Session;
 
 use crate::{Services, VectorcraftApp};
 
+/// KASHEEDA (ui-pass 2): every menu row as the program lists it, written to
+/// `KASHEEDA_SHOT_DIR/menu-rows.json` for the audit. The rows come from `menus::menu_entries`, the
+/// same flattening the control channel's `ui.menu.list` answers with (`control.rs`), so the file is
+/// the menu the program draws and not a hand count. `ui.menu.list` is a control-channel method, not
+/// a command: `app.run` answers "unknown command" for it.
+#[test]
+fn menu_rows_dump() {
+    let app = app_with_a_document();
+    let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") else { return };
+    let rows = crate::menus::menu_entries(&app);
+    println!("menu rows: {}", rows.len());
+    std::fs::write(format!("{dir}/menu-rows.json"), serde_json::to_vec_pretty(&rows).expect("json")).expect("write");
+}
+
 /// An app with one Letter document open.
 fn app_with_a_document() -> VectorcraftApp {
     let mut app = VectorcraftApp::new(Session::new(), Services::default());
@@ -611,6 +625,13 @@ fn arabic_interface_mirrors_and_reads_in_arabic() {
         }
     };
     frames(&mut fixture, 4);
+    // The Properties card is the selection's card: with nothing selected `kasheeda_floating::properties`
+    // returns before it paints, so the panel checks below run with one word on the page and that word
+    // selected — the state the panel reads in. (30 December 2026: the checks used to run on an empty
+    // page and read `الخصائص at x=None`, which was the empty page's answer, not a card on the wrong side.)
+    app.borrow_mut().run("shape.arabicWord", serde_json::json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "naskh", "size": 240, "x": 150, "y": 430})).unwrap();
+    app.borrow_mut().run("select.all", serde_json::json!({})).unwrap();
+    frames(&mut fixture, 4);
     // The window's title bar (the brand mark and the menu bar in it) is the host's, not the app's
     // `ui`: the fixture paints the panels, the canvas chrome and the status bar. Those read Arabic.
     let painted: Vec<(String, f32)> = fixture.texts().iter().map(|t| (t.text.clone(), t.rect.center().x)).collect();
@@ -639,16 +660,36 @@ fn arabic_interface_mirrors_and_reads_in_arabic() {
     };
     let tools = column_left(crate::toolbar::TOOLS);
     assert!(tools.is_some_and(|x| x < 720.0), "the tools rail sits left of the middle: {tools:?}");
-    let panel = painted.iter().find(|(t, _)| t == "الخصائص").map(|(_, x)| *x);
-    assert!(panel.is_some_and(|x| x > 720.0), "the panel tabs sit right of the middle in an Arabic window, الخصائص at x={panel:?}");
+    // The Properties card is the selection's card: it stands beside the selection
+    // (`kasheeda_floating::beside`), so its side is the layout's choice and not a fixed one — with the
+    // word on the left of the page the card stands left of it. What keeps the comp's right side in an
+    // Arabic window is the dock's panel column, so that is what is checked; the card itself is checked
+    // for standing on the canvas at all.
+    let card = painted.iter().find(|(t, _)| t == "الخصائص").map(|(_, x)| *x);
+    println!("panel check: the الخصائص card title stands at x={card:?} (the card stands beside the selection)");
+    assert!(card.is_some_and(|x| (0.0..1440.0).contains(&x)), "the Properties card stands on the canvas, الخصائص at x={card:?}");
+    let columns: Vec<(String, f64)> = docking["columns"]
+        .as_array()
+        .map(|columns| columns.iter().filter_map(|c| Some((c["panel"].as_str()?.to_owned(), c["rect"][0].as_f64()?))).collect())
+        .unwrap_or_default();
+    println!("dock columns: {columns:?}");
+    // Every dock column that is not the tools rail keeps the comp's right side: none of them may stand on the
+    // left half, and there has to be at least one, or the window has no panel column at all.
+    let panels: Vec<&(String, f64)> = columns.iter().filter(|c| c.0.as_str() != crate::toolbar::TOOLS).collect();
+    assert!(!panels.is_empty(), "the window has a panel column beside the tools rail: {columns:?}");
+    assert!(
+        panels.iter().all(|c| c.1 > 720.0),
+        "every panel column sits right of the middle in an Arabic window: {columns:?}"
+    );
     for english in ["Properties", "Layers", "Libraries", "No Selection", "Document Setup"] {
         assert!(!runs.contains(&english), "{english} still reads English: {runs:?}");
     }
-    app.borrow_mut().run("window.panel", serde_json::json!({"panel": "arabicWord"})).unwrap();
-    frames(&mut fixture, 4);
-    app.borrow_mut().run("shape.arabicWord", serde_json::json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "naskh", "size": 240, "x": 150, "y": 430})).unwrap();
-    app.borrow_mut().run("select.none", serde_json::json!({})).unwrap();
-    frames(&mut fixture, 4);
+    // The picture: the word stays selected, so the Properties card stands beside it and the shot shows
+    // which side of the canvas the card takes in an Arabic window. The Arabic Word panel stays closed:
+    // it floats over that side of the canvas and would cover the card the picture is about.
+    let closed = app.borrow_mut().run("window.panel.close", serde_json::json!({"panel": "arabicWord"}));
+    println!("arabic word panel closed: {closed:?}");
+    frames(&mut fixture, 6);
     let mut paint = fixture.take_paint().expect("paint");
     if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
         let _render = crate::testing::render_lock();
@@ -1617,3 +1658,4 @@ fn the_pointer_stretches_a_join_of_type() {
     println!("the text after a click on the dot: {clicked:?}; the status bar: {:?}", app.ui.status);
     assert!(tatweels(&clicked) > tatweels(&plain), "the click added a tatweel: {plain:?} then {clicked:?} (status {:?})", app.ui.status);
 }
+

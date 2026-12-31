@@ -214,9 +214,10 @@ fn the_default_layout_is_the_canvas_beside_the_main_column_and_the_icon_column()
     let columns = dock_columns(&layout);
     assert_eq!(main_panels(&layout), ["properties", "layers", "libraries"]);
     let icons = columns.get(1).expect("an icon column");
-    assert!(icons.iconic && !columns[0].iconic);
+    // KASHEEDA (ui-pass 1): the main column starts collapsed too, so it costs the canvas no width.
+    assert!(icons.iconic && columns[0].iconic, "both columns are collapsed");
     assert_eq!(icons.groups.len(), ICON_PANEL_GROUPS.len());
-    let properties = h.tab("properties").expect("the main column's tabs are drawn");
+    let properties = h.icon("properties").expect("the main column's icons are drawn");
     let swatches = h.icon("swatches").expect("the icon column is drawn");
     assert!(swatches.right() <= properties.left(), "the icon column is inside the main column");
     // The canvas takes the rest and gets the pointer: the Rectangle tool draws on it.
@@ -304,14 +305,19 @@ fn panel_commands_give_the_placement_the_old_tests_checked() {
             h.app.ui.screen_mode = 0;
             assert!(visible(&h.app, "character"), "the panel stays in place");
         }),
-        ("the dock collapses to icons and back", |h| {
-            assert!(!first_column_iconic(h));
-            h.app.run("window.collapseDock", json!({"collapsed": true})).unwrap();
-            h.frames(1);
-            assert!(first_column_iconic(h) && h.icon("properties").is_some());
+        ("the dock expands from its icons and collapses back", |h| {
+            // The one case about the folded column: it asks for the default layout back, since the table runs on the
+            // expanded one.
+            h.app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::default_workspace(&[]));
+            h.frames(3);
+            // The default layout starts collapsed (ui-pass 1), so the toggle opens it first.
+            assert!(first_column_iconic(h));
             h.app.run("window.collapseDock", json!({"collapsed": false})).unwrap();
             h.frames(1);
             assert!(!first_column_iconic(h) && h.tab("properties").is_some());
+            h.app.run("window.collapseDock", json!({"collapsed": true})).unwrap();
+            h.frames(1);
+            assert!(first_column_iconic(h) && h.icon("properties").is_some());
         }),
         ("float onto, above and below stack with a floating group", |h| {
             h.app.run("window.panel.float", json!({"panel": "swatches"})).unwrap();
@@ -417,6 +423,10 @@ fn panel_commands_give_the_placement_the_old_tests_checked() {
             assert!(icon_column(end_columns(&layout)).is_none_or(|k| column_panels(&layout)[k].contains(&"properties".to_string())));
         }),
         ("F7 hides and restores the expanded Layers tab", |h| {
+            // The case is about an expanded tab: the default column opens folded to its icons (ui-pass 1,
+            // 31 December), where F7 toggles the flyout instead of hiding the tab.
+            h.app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::builtin_workspace(&["properties", "layers"], 2));
+            h.frames(3);
             h.f7();
             assert!(showing(&h.app.ui, "layers"), "the first press activates the tab");
             h.f7();
@@ -438,6 +448,10 @@ fn panel_commands_give_the_placement_the_old_tests_checked() {
             assert!(!showing(&h.app.ui, "layers"), "the following press hides the expanded group");
         }),
         ("F7 activates a background tab before hiding it", |h| {
+            // A docked tab, as the case beside it: the default column opens folded to its icons (ui-pass 1,
+            // 31 December), where F7 toggles the flyout and hides no group.
+            h.app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::builtin_workspace(&["properties", "layers"], 2));
+            h.frames(3);
             h.app.run("window.panel.move", json!({"panel": "layers", "anchor": "properties"})).unwrap();
             h.app.run("window.panel.activate", json!({"panel": "properties"})).unwrap();
             let before = group_of(&h.layout(), &"layers".into());
@@ -451,6 +465,10 @@ fn panel_commands_give_the_placement_the_old_tests_checked() {
             assert_eq!(group_of(&h.layout(), &"layers".into()), before);
         }),
         ("F7 hides and restores the whole expanded group", |h| {
+            // The whole expanded group, as its name says: the default column opens folded to its icons
+            // (ui-pass 1, 31 December), where F7 toggles the flyout and hides no group.
+            h.app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::builtin_workspace(&["properties", "layers"], 2));
+            h.frames(3);
             h.f7();
             h.f7();
             assert!(group_hidden_all(h));
@@ -616,7 +634,14 @@ fn panel_commands_give_the_placement_the_old_tests_checked() {
     ];
     for (name, case) in cases {
         eprintln!("case: {name}");
-        case(&mut Harness::new());
+        let mut h = Harness::new();
+        // Almost every case here is about a docked tab («F7 hides and restores the expanded Layers tab», «Window >
+        // Layers from a Tab-hidden dock reveals the named front tab»). The default column opens folded to its icons
+        // (ui-pass 1, 31 December), where a panel opens in a flyout and F7 toggles that flyout, so the table runs on
+        // the expanded column; the one case about the folded column asks for it back.
+        h.app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::builtin_workspace(&["properties", "layers"], 2));
+        h.frames(3);
+        case(&mut h);
     }
 }
 
@@ -697,6 +722,10 @@ fn invalid_docking_parameters_change_nothing() {
 #[test]
 fn ui_docking_reports_the_layout_and_the_dock_state() {
     let mut h = Harness::new();
+    // A folded column draws icons, not tabs (ui-pass 1, 31 December), so the trial asks for the workspace whose
+    // column is expanded: it is about what a click on a tab leaves the focus on.
+    h.app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::builtin_workspace(&["properties", "layers"], 2));
+    h.frames(3);
     h.app.run("window.panel.float", json!({"panel": "swatches"})).unwrap();
     h.frame(vec![]);
     let tab = h.tab("layers").unwrap();
@@ -776,6 +805,10 @@ fn a_panel_that_opens_floating_leaves_the_docked_tabs_as_they_were() {
 #[test]
 fn f7_restores_only_tabs_hidden_with_the_group() {
     let mut h = Harness::new();
+    // A folded column opens its panels in a flyout (ui-pass 1, 31 December), where F7 toggles the flyout instead of
+    // hiding a tab: the trial asks for the expanded column it is about.
+    h.app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::builtin_workspace(&["properties", "layers"], 2));
+    h.frames(3);
     // Written for Properties in front, which the default column no longer opens on: pin it.
     h.app.run("window.panel.activate", json!({"panel": "properties"})).unwrap();
     h.frames(1);
@@ -793,6 +826,9 @@ fn f7_restores_only_tabs_hidden_with_the_group() {
 #[test]
 fn independently_reopened_tab_is_not_restored_by_the_group_key() {
     let mut h = Harness::new();
+    // The expanded column, for the same reason as f7_restores_only_tabs_hidden_with_the_group.
+    h.app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::builtin_workspace(&["properties", "layers"], 2));
+    h.frames(3);
     // Written for Properties in front, which the default column no longer opens on: pin it.
     h.app.run("window.panel.activate", json!({"panel": "properties"})).unwrap();
     h.frames(1);
@@ -1127,6 +1163,11 @@ fn footer_strip_shows_no_rows(h: &mut Harness, case: &str) {
 #[test]
 fn a_docked_column_is_never_narrower_than_the_panel_minimum() {
     let mut h = Harness::new();
+    // The default column opens folded to its icons (ui-pass 1, 31 December): a folded column draws no panel body,
+    // so the trial asks for the workspace whose column is expanded with Libraries in front — the state it is about
+    // — and then squeezes that column's width.
+    h.app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::builtin_workspace(&["libraries"], 2));
+    h.frames(3);
     let mut layout = h.layout();
     let columns = end_dock_mut(&mut layout).expect("the default layout has an end dock");
     for column in columns.iter_mut().filter(|column| !column.iconic) {

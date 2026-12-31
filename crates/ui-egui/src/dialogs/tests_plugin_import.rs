@@ -238,11 +238,12 @@ fn a_dropped_file_only_an_importer_reads_opens() {
 }
 
 /// A file only an importer that places its files reads, dropped on the canvas, is placed there as
-/// one group by that importer, as one undo step; dropped where the platform gives no position, it
-/// opens as its own document, as a vector file does.
+/// one group by that importer, as one undo step; dropped where the platform gives no position, it is
+/// placed in the middle of the view, as a picture or text is (`place::drop_target`'s own rule: with
+/// no position a document opens as a tab of its own, and what is placed is placed in the middle).
 #[test]
 fn a_dropped_file_a_placing_importer_reads_is_placed_on_the_canvas() {
-    use crate::place::{DropSpot, DropTarget, drop_files};
+    use crate::place::{DropAt, DropSpot, DropTarget, drop_files};
     let mut app = app();
     app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
     app.view_mut().unwrap().rect = egui::Rect::from_min_size(egui::pos2(0.0, 0.0), egui::vec2(800.0, 600.0));
@@ -253,7 +254,10 @@ fn a_dropped_file_a_placing_importer_reads_is_placed_on_the_canvas() {
 
     let target = app.drop_target("Drawing.tdp", on_canvas, false);
     assert!(matches!(target, DropTarget::Place(_)), "{target:?}");
-    assert_eq!(app.drop_target("Drawing.tdp", DropSpot::Unknown, false), DropTarget::Open);
+    // No position from the platform: a placing importer still places, in the middle of the view.
+    let centre = app.view().unwrap().center;
+    let no_position = app.drop_target("Drawing.tdp", DropSpot::Unknown, false);
+    assert!(matches!(no_position, DropTarget::Place(DropAt { at, .. }) if at == centre), "{no_position:?}");
     let steps = app.session.active().unwrap().history.undo.len();
     drop_files(&mut app, vec![(target, ("Drawing.tdp".into(), None, b"?".to_vec()))]);
     let st = app.session.active().unwrap();

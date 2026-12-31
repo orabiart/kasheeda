@@ -89,10 +89,37 @@ fn drag(h: &mut ThreeD, from: Pos2, end: Pos2, modifiers: Modifiers) {
 fn ring_drag(h: &mut ThreeD, axis: usize, modifiers: Modifiers) {
     let g = geometry(h);
     let ring = g.rings[axis];
-    let phase = (0..SAMPLES)
-        .map(|i| i as f32 * std::f32::consts::TAU / SAMPLES as f32)
-        .find(|a| g.hit(g.center + ring.point(*a)).is_some_and(|hit| hit.0 == axis) && ring.tangent(*a).length() > 40.0)
-        .unwrap();
+    // The press point is the sample of the ring that stands farthest from every other ring, not the first
+    // one the model calls a hit. A first hit can sit a point or two from a crossing, and the dock column's
+    // width decides the canvas's, which decides the zoom, which decides the rings' radius: on 31 December
+    // the column folded to its icons (ui-pass 1) and the first hit moved onto a crossing, so the press
+    // started the neighbouring ring and the trial read "axis 1, 0". The point is derived from the same
+    // geometry the gizmo draws from (`revolve_gizmo.rs`), so a layout change moves it with the ring.
+    let mut phase = None;
+    let mut best = f32::NEG_INFINITY;
+    for i in 0..SAMPLES {
+        let a = i as f32 * std::f32::consts::TAU / SAMPLES as f32;
+        let p = g.center + ring.point(a);
+        if !g.hit(p).is_some_and(|hit| hit.0 == axis) || ring.tangent(a).length() <= 40.0 {
+            continue;
+        }
+        let mut clear = f32::INFINITY;
+        for (j, other) in g.rings.iter().enumerate() {
+            if j == axis {
+                continue;
+            }
+            for k in 0..SAMPLES {
+                let b = k as f32 * std::f32::consts::TAU / SAMPLES as f32;
+                clear = clear.min(p.distance(g.center + other.point(b)));
+            }
+        }
+        if clear > best {
+            best = clear;
+            phase = Some(a);
+        }
+    }
+    let phase = phase.unwrap();
+    println!("ring {axis}: press at phase {phase:.3}, {best:.1} pt clear of the other rings");
     let from = g.center + ring.point(phase);
     start(h, from, modifiers);
     let mut p = from;

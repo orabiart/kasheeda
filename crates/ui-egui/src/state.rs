@@ -528,6 +528,11 @@ pub struct UiState {
     pub strips_hidden_with: std::collections::BTreeMap<String, Vec<String>>,
     /// KASHEEDA: the comp's floating cards (phase 2).
     pub floating_cards: FloatingCards,
+    /// KASHEEDA (ui-pass 4): the folded cards have been handed to this state once. A state saved
+    /// before the cards opened folded keeps them whole over the artwork; the first build that reads
+    /// it folds them and sets this, so the card's own state is the user's from then on.
+    #[serde(default)]
+    pub cards_folded_once: bool,
     /// The saved workspaces, the current one and the changes made in each since it was saved.
     pub workspaces: crate::workspaces::Workspaces,
     /// The panel fields of files from before the shared dock: read once to build
@@ -1414,6 +1419,18 @@ pub enum Card {
     History,
 }
 
+impl Card {
+    /// The card the dock panel `panel` is drawn as, when the comp draws it as a card at all.
+    pub fn of_panel(panel: &str) -> Option<Card> {
+        match panel {
+            "properties" => Some(Card::Properties),
+            "layers" => Some(Card::Layers),
+            "history" => Some(Card::History),
+            _ => None,
+        }
+    }
+}
+
 /// KASHEEDA: where a floating card stands: closed, folded to its title, and the corner the user
 /// dragged it to (none until then, so a fresh card keeps its home corner as the canvas resizes).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -1448,6 +1465,16 @@ pub struct FloatingCards {
 }
 
 impl FloatingCards {
+    /// KASHEEDA (ui-pass 3): the cards a first start opens — folded to their titles. Unfolded they
+    /// stand over the artwork (Properties 264 pt beside the selection, Layers and History 300 pt at
+    /// the canvas's bottom end), and the canvas they cover is what the window is for. Folded, each
+    /// is a title strip at its home corner: the artwork stays clear, the card is one click from
+    /// whole, and nothing the comp Mohammed approved is taken away.
+    pub fn first_start() -> Self {
+        let folded = CardState { collapsed: true, ..CardState::default() };
+        Self { properties: folded.clone(), layers: folded.clone(), history: folded, ..Self::default() }
+    }
+
     /// Card `card`'s state.
     pub fn state(&self, card: Card) -> &CardState {
         match card {
@@ -1489,6 +1516,15 @@ impl UiState {
         }
         sanitize_toolbar_pos(&mut self.control_bar_float_pos);
         crate::edit_toolbar::sanitize(&mut self.toolbar_edits);
+        // KASHEEDA (ui-pass 4): the cards open folded from a first start; a state saved before that
+        // keeps them whole, over the artwork. Fold them once, and remember that it happened, so a
+        // card the user unfolds later stays unfolded.
+        if !self.cards_folded_once {
+            for card in [Card::Properties, Card::Layers, Card::History] {
+                self.floating_cards.state_mut(card).collapsed = true;
+            }
+            self.cards_folded_once = true;
+        }
         // `read_preferences` converted the file's older layouts already; this covers a state read
         // any other way. What it reports lost was dropped there.
         let _ = crate::layout_migration::migrate_ui(&mut self);
@@ -1546,7 +1582,10 @@ impl Default for UiState {
             dock_workspace: std::sync::Arc::new(crate::panel_docking::default_workspace(&[])),
             tools_last_used: Default::default(),
             strips_hidden_with: Default::default(),
-            floating_cards: FloatingCards::default(),
+            floating_cards: FloatingCards::first_start(),
+            // A first start's cards are folded already; false keeps the field's own default (`false`,
+            // what a state saved before the fold reads) and lets `sanitize` record that it folded.
+            cards_folded_once: false,
             workspaces: Default::default(),
             legacy: LegacyDock::default(),
             open_panel: None,

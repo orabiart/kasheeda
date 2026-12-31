@@ -45,8 +45,6 @@ pub fn status_bar(app: &mut VectorcraftApp, ui: &mut Ui) {
     let shows: Vec<Entry<StatusBarShow>> =
         StatusBarShow::ALL.into_iter().map(|s| Entry::new(s, s.label()).checked(app.ui.status_bar_show == s)).collect();
     let unit = app.session.general_unit();
-    let render = crate::i18n::tr_ctx(lang, "diagnostics", "render");
-    let ui_name = crate::i18n::tr_ctx(lang, "diagnostics", "ui");
     let busy = busy_labels(app);
     let shown_zoom = view.map(|v| crate::state::zoom_display_percent(v.zoom, print));
 
@@ -63,14 +61,10 @@ pub fn status_bar(app: &mut VectorcraftApp, ui: &mut Ui) {
                 Text::new(text).role(TypeRole::Mono).shade(Shade::Muted).sample(format!("{axis}: -8888.88 {}", unit.suffix())).show(ui);
             }
         });
-        let readout = |text: String, sample: String| Text::new(text).shade(Shade::Faint).sample(sample);
-        Row::new().gap(Gap::Item).fit_rank(3).show(ui, |ui, _| {
-            readout(format!("{render} {:.1} ms", app.perf.render_ms), format!("{render} 8888.8 ms")).show(ui);
-            readout(format!("{ui_name} {:.1} ms", app.perf.frame_ms), format!("{ui_name} 8888.8 ms")).show(ui);
-            // No rate until the window has drawn continuously for a moment (`frame_rate`).
-            let fps = if app.perf.fps > 0.0 { format!("{:.0} fps", app.perf.fps) } else { "\u{2013} fps".into() };
-            readout(fps, "8888 fps".into()).show(ui);
-        });
+        // KASHEEDA (ui-pass 2): the bar carries no timing readouts. `render ms`, `ui ms` and `fps` are
+        // the program's own diagnostics, not a designer's numbers, and three of them sat in the row a
+        // person reads all day. They stay reachable: `ui.inspect` returns the same three
+        // (`perf.frameMs`, `perf.renderMs`, `perf.fps`), and the frame rate keeps its own module.
         Row::new().gap(Gap::Item).fit_rank(1).show(ui, |ui, _| {
             for (icon, label, command, on) in [
                 ("sparkles", tl!("Smart Guides"), "view.smartGuides", app.ui.view.smart_guides),
