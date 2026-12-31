@@ -229,13 +229,21 @@ fn measure_ai_colours_and_open_time() {
         ("cmyk_blue", "1 0.7 0 0 k"),
         ("rgb_red", "1 0 0 rg"),
     ];
-    let mut content = String::new();
+    // A `.ai` in the legacy PostScript form: a prolog naming the colour operators, one layer, one square
+    // per ink. The form `crates/eps/src/import/tests_illustrator.rs` builds for its own trials.
+    let mut art = String::new();
     for (i, (_, op)) in inks.iter().enumerate() {
         let x = 20 + i * 40;
-        content.push_str(&format!("{op} {x} 20 30 30 re f\n"));
+        art.push_str(&format!("{op}\n{x} 20 m\n{} 20 L\n{} 50 L\n{x} 50 L\nf\n", x + 30, x + 30));
     }
-    let empty: &[u8] = &[];
-    let bytes = vectorcraft_testkit::ai::ai_with_content(empty, vectorcraft_testkit::ai::page_pdf(), &content);
+    let prolog = "/m {moveto} def /L {lineto} def /f {closepath fill} def /A {pop} def /k {setcmykcolor} def /g {setgray} def /rg {setrgbcolor} def";
+    let body = vectorcraft_testkit::ai::layer("Inks", &art);
+    let file = format!(
+        "%!PS-Adobe-2.0 EPSF-1.2\n%%Creator: Kasheeda tests\n%%BoundingBox: 0 0 320 100\n%%HiResBoundingBox: 0 0 320 100\n\
+         %AI5_FileFormat 4.0\n%%EndComments\n%%BeginProlog\n{prolog}\n%%EndProlog\n%%BeginSetup\n%%EndSetup\n{body}\n\
+         %%PageTrailer\nshowpage\n%%Trailer\n%%EOF\n"
+    );
+    let bytes = file.into_bytes();
     let dir = std::env::temp_dir().join(format!("vc-ai-measure-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("measure.ai");
