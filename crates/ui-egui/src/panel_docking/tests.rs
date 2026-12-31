@@ -419,6 +419,10 @@ fn panel_commands_give_the_placement_the_old_tests_checked() {
             assert!(icon_column(end_columns(&layout)).is_none_or(|k| column_panels(&layout)[k].contains(&"properties".to_string())));
         }),
         ("F7 hides and restores the expanded Layers tab", |h| {
+            // The case is about an expanded tab: the default column opens folded to its icons (ui-pass 1,
+            // 31 December), where F7 toggles the flyout instead of hiding the tab.
+            h.app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::builtin_workspace(&["properties", "layers"], 2));
+            h.frames(3);
             h.f7();
             assert!(showing(&h.app.ui, "layers"), "the first press activates the tab");
             h.f7();
@@ -782,6 +786,10 @@ fn a_panel_that_opens_floating_leaves_the_docked_tabs_as_they_were() {
 #[test]
 fn f7_restores_only_tabs_hidden_with_the_group() {
     let mut h = Harness::new();
+    // A folded column opens its panels in a flyout (ui-pass 1, 31 December), where F7 toggles the flyout instead of
+    // hiding a tab: the trial asks for the expanded column it is about.
+    h.app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::builtin_workspace(&["properties", "layers"], 2));
+    h.frames(3);
     // Written for Properties in front, which the default column no longer opens on: pin it.
     h.app.run("window.panel.activate", json!({"panel": "properties"})).unwrap();
     h.frames(1);
@@ -799,6 +807,9 @@ fn f7_restores_only_tabs_hidden_with_the_group() {
 #[test]
 fn independently_reopened_tab_is_not_restored_by_the_group_key() {
     let mut h = Harness::new();
+    // The expanded column, for the same reason as f7_restores_only_tabs_hidden_with_the_group.
+    h.app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::builtin_workspace(&["properties", "layers"], 2));
+    h.frames(3);
     // Written for Properties in front, which the default column no longer opens on: pin it.
     h.app.run("window.panel.activate", json!({"panel": "properties"})).unwrap();
     h.frames(1);

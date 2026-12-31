@@ -320,6 +320,10 @@ fn a_window_menu_click_toggles_its_panel() {
 fn the_task_bar_show_properties_row_keeps_properties_showing() {
     use craft::ui::runtime::commands::{FirePhase, FireSource, Fired};
     let mut app = new_app();
+    // The default column opens folded to its icons (ui-pass 1, 31 December), where a panel opens in a flyout and
+    // `window.panel` toggles that flyout. The trial is about a docked panel already showing, so it asks for the
+    // expanded column it was written for.
+    app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::builtin_workspace(&["properties", "layers"], 2));
     let ctx = ready(&mut app);
     let row = craft::keymap::CommandRef::with_params("window.panel", json!({ "panel": "properties" }));
     let click = |app: &mut VectorcraftApp| {
@@ -345,6 +349,9 @@ fn other_panel_shortcuts_keep_plain_panel_params() {
 #[test]
 fn rebound_layers_chord_toggles_and_plain_panel_command_reveals() {
     let mut app = new_app();
+    // The expanded column, for the same reason as the_task_bar_show_properties_row_keeps_properties_showing: in a
+    // folded column Layers opens in a flyout and a plain `window.panel` toggles it, which is the flyout's design.
+    app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::builtin_workspace(&["properties", "layers"], 2));
     bind(&mut app, "panel:layers", "Cmd+Alt+Shift+F7");
     let ctx = ready(&mut app);
     app.run("window.panel", json!({"panel": "layers"})).unwrap();
