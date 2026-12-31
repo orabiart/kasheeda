@@ -46,6 +46,11 @@ pub struct ArabicPen {
     /// pen runs drier, so the stroke leaves streaks. 0 is a wet pen, and a pen written before there
     /// was a dryness is wet.
     pub dryness: f64,
+    /// How hard the hand presses, 0..=100: the nib is pressed into the page and lays down more
+    /// ink, so a pressed stroke is wider and darker than a light one. 0 is a light hand, and a pen
+    /// written before there was a pressure is light. The stroke carries the pressure it was drawn
+    /// with; nothing in the sweep reads it yet.
+    pub pressure: f64,
 }
 
 impl Default for ArabicPen {
@@ -61,6 +66,7 @@ impl Default for ArabicPen {
             entry_floor: 0.6,
             nib_shape: NibShape::Ellipse,
             dryness: 0.0,
+            pressure: 0.0,
         }
     }
 }

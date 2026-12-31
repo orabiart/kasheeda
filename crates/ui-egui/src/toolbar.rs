@@ -694,16 +694,28 @@ fn selected_pen_size(app: &VectorcraftApp) -> Option<f64> {
 /// with, or `path.arabicPen.restroke`, which sweeps the selected stroke again.
 fn arabic_pen_options(app: &mut VectorcraftApp, ui: &mut Ui) {
     /// (option key, label, lowest, highest, step) in the order the bar shows them.
-    const FIELDS: [(&str, &str, f64, f64, f64); 6] = [
-        ("size", "Size:", 0.05, 200.0, 0.5),
-        ("angleStart", "Start Angle:", -180.0, 180.0, 1.0),
-        ("angleEnd", "End Angle:", -180.0, 180.0, 1.0),
+    // The nib holds one angle on the page for the whole stroke (a hand's turn while writing is
+    // recorded on the stroke, not set here), so the bar gives that one angle and no second one:
+    // "End Angle" was the end of a turn the pen no longer makes by itself.
+    const FIELDS: [(&str, &str, f64, f64, f64); 4] = [
+        ("angleStart", "Nib Angle:", -180.0, 180.0, 1.0),
         ("roundness", "Roundness:", 0.01, 1.0, 0.01),
         ("entryTaper", "Entry Taper:", 0.0, 0.5, 0.01),
         ("exitTaper", "Exit Taper:", 0.0, 0.5, 0.01),
     ];
     let opts = app.session.tool_options();
     let mut set: Vec<(&'static str, f64)> = Vec::new();
+    // The nib's width is a length in points — the unit the pens are measured in, the way a 11 pt pen
+    // in the reference is 11 pt — shown in the unit the document is in, so 11 pt reads 11 pt (or
+    // 3.88 mm, or 0.15 in) and the number means the same thing on any page. A bare number is points.
+    let widths = crate::canvas::stroke_lengths(app);
+    let size = opts["size"].as_f64();
+    let shown = NumberField::length(tl!("Nib Width:"), Bind::given(size), widths).id_salt("size").range(0.05..=2000.0).show(ui);
+    if let Some(v) = shown.value().copied().flatten()
+        && size.is_none_or(|c| (c - v).abs() > 1e-9)
+    {
+        set.push(("size", v));
+    }
     for (key, label, lo, hi, _step) in FIELDS {
         let current = opts[key].as_f64();
         let shown = NumberField::new(tl!(label), Bind::given(current)).id_salt(key).range(lo..=hi).show(ui);
@@ -723,7 +735,6 @@ fn arabic_pen_options(app: &mut VectorcraftApp, ui: &mut Ui) {
         .find(|p| {
             same(opts["size"].as_f64(), p.pen.size)
                 && same(opts["angleStart"].as_f64(), p.pen.angle_start)
-                && same(opts["angleEnd"].as_f64(), p.pen.angle_end)
                 && same(opts["roundness"].as_f64(), p.pen.roundness)
                 && same(opts["entryTaper"].as_f64(), p.pen.entry_taper)
                 && same(opts["exitTaper"].as_f64(), p.pen.exit_taper)
@@ -739,14 +750,13 @@ fn arabic_pen_options(app: &mut VectorcraftApp, ui: &mut Ui) {
         for (key, value) in [
             ("size", p.pen.size),
             ("angleStart", p.pen.angle_start),
-            ("angleEnd", p.pen.angle_end),
             ("roundness", p.pen.roundness),
             ("entryTaper", p.pen.entry_taper),
             ("exitTaper", p.pen.exit_taper),
         ] {
             set.push((key, value));
         }
-        // A pen cut flat, and how dry it runs, are the two a preset carries beyond the six numbers.
+        // A pen cut flat, and how dry it runs, are the two a preset carries beyond those five numbers.
         shape = Some(p.pen.nib_shape.id());
         set.push(("dryness", p.pen.dryness));
     }

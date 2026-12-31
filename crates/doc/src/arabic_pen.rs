@@ -50,6 +50,10 @@ pub struct NibPen {
     /// end, rising. Empty for a stroke written with the pen held at one angle.
     #[serde(default)]
     pub turns: Vec<(f64, f64)>,
+    /// How hard the hand pressed, 0..=100: a press widens the nib, and 0 is a stroke written before
+    /// the pressure was kept.
+    #[serde(default)]
+    pub pressure: f64,
 }
 
 /// An Arabic reed pen stroke: the spine it was swept along and the pen that swept it.
@@ -81,6 +85,7 @@ mod tests {
             nib_rect: true,
             dryness: 65.0,
             turns: vec![(0.5, 15.0)],
+            pressure: 0.0,
         };
         let text = serde_json::to_string(&pen).unwrap();
         assert_eq!(serde_json::from_str::<NibPen>(&text).unwrap(), pen);

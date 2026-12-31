@@ -66,6 +66,7 @@ fn pen_param(p: &Value, c: &str) -> Result<ArabicPen> {
     within("hairline", 0.02, 1.0, &mut pen.hairline)?;
     within("entryFloor", 0.02, 1.0, &mut pen.entry_floor)?;
     within("dryness", 0.0, 100.0, &mut pen.dryness)?;
+    within("pressure", 0.0, 100.0, &mut pen.pressure)?;
     if let Some(shape) = nib_shape_param(p, c)? {
         pen.nib_shape = shape;
     }
@@ -94,6 +95,7 @@ fn nib_pen(pen: &ArabicPen, turns: &[NibTurn]) -> NibPen {
         nib_rect: pen.nib_shape == NibShape::Rect,
         dryness: pen.dryness,
         turns: turns.to_vec(),
+        pressure: pen.pressure,
     }
 }
 
@@ -365,5 +367,6 @@ fn arabic_pen_of(pen: &NibPen) -> ArabicPen {
         entry_floor: pen.entry_floor,
         nib_shape: if pen.nib_rect { NibShape::Rect } else { NibShape::Ellipse },
         dryness: pen.dryness,
+        pressure: pen.pressure,
     }
 }
