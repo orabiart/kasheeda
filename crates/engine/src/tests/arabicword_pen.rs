@@ -162,6 +162,8 @@ fn a_stroke_is_restroked_at_a_new_pressure() {
     let id = NodeId(r["id"].as_u64().unwrap());
     let light = bounds(&s, &r).height();
     let kept = |s: &Session, id: NodeId| s.doc().unwrap().doc.node(id).unwrap().extras().arabic_pen.as_ref().unwrap().pen.pressure;
+    let spine = |s: &Session, id: NodeId| s.doc().unwrap().doc.node(id).unwrap().extras().arabic_pen.as_ref().unwrap().spine.clone();
+    let drawn = spine(&s, id);
     assert_eq!(kept(&s, id), 0.0, "a pen that sets no pressure is light");
     s.execute("select.all", &json!({})).unwrap();
     s.execute("path.arabicPen.restroke", &json!({"pressure": 100})).unwrap();
@@ -170,8 +172,12 @@ fn a_stroke_is_restroked_at_a_new_pressure() {
     let pressed = s.doc().unwrap().doc.bounds_of(&[id], false).unwrap();
     let wider = pressed.height() / light;
     assert!((wider - (1.0 + vectorcraft_brush::PRESSURE_WIDTH)).abs() < 1e-3, "a pressed nib is wider by the pen's share: {light} then {}", pressed.height());
-    // The spine is the one it was drawn along, so the stroke widens about it instead of moving.
-    assert!(((pressed.x0 + pressed.x1) - 300.0).abs() < 1.0, "the pressed stroke stays on its path: {pressed:?}");
+    // The spine is the one it was drawn along, so the stroke widens about it instead of moving: the
+    // centre line is the one kept with the stroke, unchanged, and the outline still sits on the
+    // stroke's line. (The two ends are not the same width: the entry lands with its blunt cut and
+    // the exit thins to the hairline, so the bounds are not symmetric about the middle.)
+    assert_eq!(spine(&s, id), drawn, "the pressed stroke keeps the spine it was drawn along");
+    assert!(((pressed.y0 + pressed.y1) / 2.0 - 150.0).abs() < 1e-3, "the pressed stroke stays on its path: {pressed:?}");
     // Back to a light hand, and the width comes back with it.
     s.execute("path.arabicPen.restroke", &json!({"pressure": 0})).unwrap();
     let id = s.doc().unwrap().selection.objects[0];
