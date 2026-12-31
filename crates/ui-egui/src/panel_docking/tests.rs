@@ -306,6 +306,10 @@ fn panel_commands_give_the_placement_the_old_tests_checked() {
             assert!(visible(&h.app, "character"), "the panel stays in place");
         }),
         ("the dock expands from its icons and collapses back", |h| {
+            // The one case about the folded column: it asks for the default layout back, since the table runs on the
+            // expanded one.
+            h.app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::default_workspace(&[]));
+            h.frames(3);
             // The default layout starts collapsed (ui-pass 1), so the toggle opens it first.
             assert!(first_column_iconic(h));
             h.app.run("window.collapseDock", json!({"collapsed": false})).unwrap();
@@ -630,7 +634,14 @@ fn panel_commands_give_the_placement_the_old_tests_checked() {
     ];
     for (name, case) in cases {
         eprintln!("case: {name}");
-        case(&mut Harness::new());
+        let mut h = Harness::new();
+        // Almost every case here is about a docked tab («F7 hides and restores the expanded Layers tab», «Window >
+        // Layers from a Tab-hidden dock reveals the named front tab»). The default column opens folded to its icons
+        // (ui-pass 1, 31 December), where a panel opens in a flyout and F7 toggles that flyout, so the table runs on
+        // the expanded column; the one case about the folded column asks for it back.
+        h.app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::builtin_workspace(&["properties", "layers"], 2));
+        h.frames(3);
+        case(&mut h);
     }
 }
 
