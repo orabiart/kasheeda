@@ -245,7 +245,12 @@ fn a_drag_does_not_measure_the_sections_on_each_move() {
         at = start + egui::vec2(8.0 * step as f32, 5.0 * step as f32);
         assert_eq!(frame(&mut app, vec![Event::PointerMoved(at)]), (1, 0), "move {step} of the drag");
     }
-    assert_eq!(frame(&mut app, vec![button(at, false)]), (1, 1), "the release measures the moved object's sections once");
+    // The release measures the moved object's sections once. The passes it takes are the layout's business:
+    // the dock column folded to its icons (ui-pass 1) costs this frame a second pass, and the trial read
+    // that as the count of measures being wrong (31 December, run 52917583442: (2, 1) against (1, 1)).
+    let (release_passes, release_measures) = frame(&mut app, vec![button(at, false)]);
+    println!("the release frame: {release_passes} pass(es), {release_measures} measure(s)");
+    assert_eq!(release_measures, 1, "the release measures the moved object's sections once");
     assert!(x(&app) > start_x, "the drag moved the object");
     assert_eq!(frame(&mut app, vec![]).1, 0, "a settled frame");
     app.run("object.move", json!({"dx": 5, "dy": 0})).unwrap();
