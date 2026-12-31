@@ -1647,6 +1647,7 @@ impl GestureTool {
             v["exitTaper"] = json!(self.pen.exit_taper);
             v["nibShape"] = json!(self.pen.nib_shape.id());
             v["dryness"] = json!(self.pen.dryness);
+            v["pressure"] = json!(self.pen.pressure);
             return v;
         }
         if let Some((id, start)) = self.extend {
@@ -2246,7 +2247,8 @@ impl Tool for GestureTool {
                     "entryTaper": self.pen.entry_taper,
                     "exitTaper": self.pen.exit_taper,
                     "nibShape": self.pen.nib_shape.id(),
-                    "dryness": self.pen.dryness
+                    "dryness": self.pen.dryness,
+                    "pressure": self.pen.pressure
                 })
             }
             "smooth" => json!({"fidelity": self.fidelity, "smoothness": self.smoothness}),
@@ -2297,6 +2299,9 @@ impl Tool for GestureTool {
                 }
             }
             "dryness" if self.id == "arabicPen" => self.pen.dryness = v.as_f64().unwrap_or(self.pen.dryness).clamp(0.0, 100.0),
+            // How hard the hand presses, 0..=100: the sweep spreads the nib by it and leaves its
+            // angle alone, so a pressed stroke is the same shape, wider.
+            "pressure" if self.id == "arabicPen" => self.pen.pressure = v.as_f64().unwrap_or(self.pen.pressure).clamp(0.0, 100.0),
             "fidelity" => self.fidelity = v.as_f64().unwrap_or(self.fidelity).clamp(super::min_fidelity(self.id), 100.0),
             "size" => self.size = v.as_f64().unwrap_or(self.size).clamp(0.1, 1000.0),
             // The Blob Brush's Size is Fixed, Pressure or Stylus Wheel; the Eraser's Angle,
@@ -2352,6 +2357,7 @@ impl Tool for GestureTool {
             "angleStart" | "angleEnd" | "nibAngle" if self.id == "arabicPen" => c::finite(key, v),
             "entryTaper" | "exitTaper" if self.id == "arabicPen" => c::number(key, v, 0.0, 0.5),
             "dryness" if self.id == "arabicPen" => c::number(key, v, 0.0, 100.0),
+            "pressure" if self.id == "arabicPen" => c::number(key, v, 0.0, 100.0),
             "nibShape" if self.id == "arabicPen" => c::one_of(key, v, &["ellipse", "rect"]),
             "fidelity" => c::number(key, v, super::min_fidelity(self.id), 100.0),
             "smoothFidelity" => c::number(key, v, super::min_fidelity("smooth"), 100.0),
