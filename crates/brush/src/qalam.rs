@@ -323,7 +323,10 @@ fn dot_spec(c: char) -> Option<(char, usize)> {
         'ب' => ('b', 1),
         'ت' | 'ق' | 'ة' => ('a', 2),
         'ث' | 'ش' => ('a', 3),
-        'ن' | 'خ' | 'ذ' | 'ز' | 'ض' | 'ظ' | 'غ' | 'ف' | 'ح' => ('a', 1),
+        // ح is the dotless root of خ: its own entry with no dots, so a letter that carries none is a
+        // decision here and not an omission, and the one dot the pair has sits on خ alone.
+        'ح' => ('a', 0),
+        'ن' | 'خ' | 'ذ' | 'ز' | 'ض' | 'ظ' | 'غ' | 'ف' => ('a', 1),
         'ي' => ('b', 2),
         'ج' => ('c', 1),
         _ => return None,
@@ -343,6 +346,9 @@ fn is_data_dot(p: &BezPath) -> bool {
 /// Diamond dots like Qalam's (simple; the shapes are not a pen).
 pub fn dots(p: &PlacedGlyph, r: f64) -> Vec<BezPath> {
     let Some((kind, n)) = dot_spec(p.ch) else { return Vec::new() };
+    if n == 0 {
+        return Vec::new();
+    }
     let g = &p.glyph;
     let (w, t, b) = (g.width, g.top, g.bottom);
     let edge = (p.key == 'n' || p.key == 'f') && (p.ch == 'ف' || p.ch == 'ق');
@@ -639,7 +645,7 @@ mod tests {
             ('ت', 2, 'a'),
             ('ث', 3, 'a'),
             ('ج', 1, 'c'),
-            ('ح', 1, 'a'),
+            ('ح', 0, 'a'),
             ('خ', 1, 'a'),
             ('د', 0, 'a'),
             ('ذ', 1, 'a'),
@@ -686,6 +692,25 @@ mod tests {
                 }
             }
         }
+    }
+
+    /// ح is the dotless root of خ: drawn together, the pair carries the one dot the pair has, it
+    /// stands above the baseline where خ's dot belongs, and each letter on its own draws what its
+    /// own count says. The table gave both a dot, and the trial above asserted the wrong number.
+    #[test]
+    fn the_dotless_root_and_its_dotted_brother() {
+        use kurbo::Shape;
+        let dots_of = |word: &str| -> Vec<kurbo::Rect> {
+            word_outlines("naskh", word).iter().filter(|p| is_data_dot(p)).map(|p| p.bounding_box()).collect()
+        };
+        assert_eq!(dots_of("ح").len(), 0, "ح carries no dot");
+        assert_eq!(dots_of("خ").len(), 1, "خ carries one");
+        let pair = dots_of("حخ");
+        assert_eq!(pair.len(), 1, "the pair carries the one dot between them: {}", pair.len());
+        assert!(pair[0].center().y < -6.0, "the dot stands above the baseline, where خ's belongs: {:?}", pair[0]);
+        // A word of ح's carries none at all, whatever form the join gives them.
+        assert_eq!(dots_of("حح").len(), 0, "two ح's carry no dot");
+        assert_eq!(dots_of("خخ").len(), 2, "two خ's carry one each");
     }
 
     #[test]
