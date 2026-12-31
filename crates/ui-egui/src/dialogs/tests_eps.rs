@@ -221,21 +221,21 @@ fn measure_ai_colours_and_open_time() {
     use std::time::Instant;
     // One square per ink, each stating its colour the way the file states it.
     let inks: [(&str, &str); 7] = [
-        ("black", "0 0 0 1 setcmykcolor"),
-        ("white", "0 0 0 0 setcmykcolor"),
-        ("gray50", "0.5 setgray"),
-        ("cmyk_red", "0 0.91 0.88 0 setcmykcolor"),
-        ("cmyk_green", "0.75 0 1 0 setcmykcolor"),
-        ("cmyk_blue", "1 0.7 0 0 setcmykcolor"),
-        ("rgb_red", "1 0 0 setrgbcolor"),
+        ("black", "0 0 0 1 k"),
+        ("white", "0 0 0 0 k"),
+        ("gray50", "0.5 g"),
+        ("cmyk_red", "0 0.91 0.88 0 k"),
+        ("cmyk_green", "0.75 0 1 0 k"),
+        ("cmyk_blue", "1 0.7 0 0 k"),
+        ("rgb_red", "1 0 0 rg"),
     ];
     let mut content = String::new();
     for (i, (_, op)) in inks.iter().enumerate() {
         let x = 20 + i * 40;
-        content.push_str(&format!("{op} {x} 20 30 30 rectfill\n"));
+        content.push_str(&format!("{op} {x} 20 30 30 re f\n"));
     }
     let empty: &[u8] = &[];
-    let bytes = vectorcraft_testkit::ai::ai_with_content(empty, vectorcraft_testkit::ai::page_ps(), &content);
+    let bytes = vectorcraft_testkit::ai::ai_with_content(empty, vectorcraft_testkit::ai::page_pdf(), &content);
     let dir = std::env::temp_dir().join(format!("vc-ai-measure-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("measure.ai");
@@ -247,7 +247,7 @@ fn measure_ai_colours_and_open_time() {
     let read_ms = t.elapsed();
 
     let t = Instant::now();
-    let imported = vectorcraft_eps::import(&read).expect("the file reads");
+    let imported = vectorcraft_eps::import_ai(&read, true, true, vectorcraft_eps::NameEncoding::default()).expect("the file reads");
     let import_ms = t.elapsed();
 
     let doc = &imported.document;
