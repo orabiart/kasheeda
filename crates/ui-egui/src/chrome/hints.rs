@@ -263,6 +263,12 @@ fn shown_segments(segments: &[(&'static str, bool)]) -> Vec<(Cow<'static, str>, 
 /// the menus.
 const MOST_HINTS: usize = 2;
 
+/// The zoom tool's hints, three of them. Its third hint is the one that names the mode it is in
+/// ("to zoom into an area", or Animated Zoom's "right or left to zoom in or out"), and with two the
+/// bar read the same whether the preference was on or off: a documented preference with no visible
+/// effect. The two gestures ahead of it stay, so nothing is lost; the line elides at the bar's end.
+const ZOOM_HINTS: usize = 3;
+
 /// Keeps the first `most` hints of `segments`, with the separator the line no longer ends on: the
 /// fragments after the last kept hint go, and the "  |  " it left behind with them.
 fn keep_hints(segments: &mut Vec<(Cow<'static, str>, bool)>, most: usize) {
@@ -289,6 +295,7 @@ fn keep_hints(segments: &mut Vec<(Cow<'static, str>, bool)>, most: usize) {
 
 /// Shows the hint bar: the help icon and one line of the active tool's hint, bold segments in the strong face.
 pub fn hint_bar(app: &mut VectorcraftApp, ui: &mut Ui) {
+    let mut most = MOST_HINTS;
     let mut segments: Vec<(Cow<'static, str>, bool)> = match crate::dialogs::three_d::hint(app) {
         Some(hint) => vec![(Cow::Borrowed(hint), false)],
         None => {
@@ -296,10 +303,13 @@ pub fn hint_bar(app: &mut VectorcraftApp, ui: &mut Ui) {
             let held = crate::canvas::held_mods(ui.ctx());
             let tool = app.session.shown_tool_id(&held);
             let hint = if tool == "zoom" && crate::canvas::animated_zoom(&app.session.prefs) { ANIMATED_ZOOM_HINT } else { tool };
+            if tool == "zoom" {
+                most = ZOOM_HINTS;
+            }
             hint_segments(app, hint)
         }
     };
-    keep_hints(&mut segments, MOST_HINTS);
+    keep_hints(&mut segments, most);
     Bar::new(tl!("Help Bar"), BarKind::Status).show(ui, |ui, _| {
         Icon::new(IconSpec::svg(IconId::new("dc-help"))).size(ControlSize::Md).show(ui);
         let spans = segments
