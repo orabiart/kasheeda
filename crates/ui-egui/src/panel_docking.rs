@@ -2,9 +2,8 @@
 //!
 //! `ui.dock_workspace` holds the layout and where closed and floated panels go back. Its default
 //! ([`default_workspace`]) is the Tools rail docked at the window's start edge, the canvas, and a
-//! dock at the end edge: the Properties · Layers · Libraries column, collapsed to its icons so it
-//! takes no canvas width until a panel is asked for, then the icon column (one group per row of
-//! [`ICON_PANEL_GROUPS`]). Floating panels open in OS windows of their own where
+//! dock at the end edge: the Properties · Layers · Libraries column, then the icon column (one
+//! group per row of [`ICON_PANEL_GROUPS`]). Floating panels open in OS windows of their own where
 //! the platform has them and inside the main window elsewhere; the framework decides.
 //!
 //! The dock area draws the workspace and applies the user's gestures to it ([`show`]). Commands
@@ -181,24 +180,12 @@ pub(crate) fn default_workspace(fronts: &[&str]) -> Workspace<String> {
     if !fronts.iter().any(|f| DockTab::ALL.iter().any(|t| t.info().0 == *f)) {
         fronts.push("libraries");
     }
-    // KASHEEDA (ui-pass 1): the default column starts collapsed to its icons. Expanded it took the
-    // theme's column width (~300 pt of a 1440-wide window) to show Libraries, whose whole body is a
-    // "Create New Library" empty state, and the canvas paid for it. Collapsed, the three panels keep
-    // their icons and open in a flyout on a click, and the canvas keeps the width. Properties and
-    // Layers could not front the column expanded instead: both are drawn as floating cards, and an
-    // expanded tab draws the same panel body a second time.
-    builtin_workspace_with(&fronts, 2, true)
+    builtin_workspace(&fronts, 2)
 }
 
 /// [`default_workspace`] with the Tools panel laying its tools out in `tools_steps` columns, as a
-/// built-in workspace defines it. A named workspace's own column starts expanded: its `fronts` are
-/// the panel it is for, and it shows that panel when it is switched to.
+/// built-in workspace defines it.
 pub(crate) fn builtin_workspace(fronts: &[&str], tools_steps: u16) -> Workspace<String> {
-    builtin_workspace_with(fronts, tools_steps, false)
-}
-
-/// [`builtin_workspace`], with the tab column collapsed to its icons when `collapsed`.
-fn builtin_workspace_with(fronts: &[&str], tools_steps: u16, collapsed: bool) -> Workspace<String> {
     let mut placed: Vec<String> = Vec::new();
     let mut group = |ids: &[&str]| {
         let fresh: Vec<String> = ids.iter().filter(|id| registered(id) && !placed.iter().any(|p| p == *id)).map(|id| (*id).to_owned()).collect();
@@ -207,7 +194,7 @@ fn builtin_workspace_with(fronts: &[&str], tools_steps: u16, collapsed: bool) ->
         (!fresh.is_empty()).then(|| Group::new(fresh, active))
     };
     let main: Vec<&str> = DockTab::ALL.iter().map(|tab| tab.info().0).collect();
-    let mut columns: Vec<Column<String>> = group(main.as_slice()).into_iter().map(|g| Column::new(vec![g]).with_iconic(collapsed)).collect();
+    let mut columns: Vec<Column<String>> = group(main.as_slice()).into_iter().map(|g| Column::new(vec![g])).collect();
     let icons: Vec<Group<String>> = ICON_PANEL_GROUPS.iter().filter_map(|row| group(row)).collect();
     if !icons.is_empty() {
         columns.push(Column::new(icons).with_iconic(true));
@@ -489,13 +476,6 @@ fn show_panel(app: &mut VectorcraftApp, params: &Value) -> Result<Value, String>
     let panel = normalize(raw).ok_or_else(|| format!("unknown panel `{raw}`"))?;
     if app.ui.screen_mode >= 3 {
         return Err("panels can't be shown in Presentation Mode".into());
-    }
-    // KASHEEDA (ui-pass 5): asking for a panel a floating card holds brings the card back. A card
-    // closed with its × had no way back at all, and the Window menu's own row for Properties, Layers
-    // or History is the row a person would try. No new command and no new label: the same row now
-    // also un-closes the card it names.
-    if let Some(card) = crate::state::Card::of_panel(panel) {
-        app.ui.floating_cards.state_mut(card).closed = false;
     }
     place_panel(app, panel)
 }
