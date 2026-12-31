@@ -19,6 +19,11 @@ use crate::calli::{Nib, TaggedContour, sweep_tagged};
 use crate::track::tracks;
 use crate::{NibShape, filled, tolerance};
 
+/// How much wider a nib pressed all the way into the page is than a light one, as a share of its
+/// own width: a reed pushed into the paper spreads across it, and at the hardest press the cut is
+/// 1.6 times the light hand's width. That is what makes a pressed stroke read as a heavy one.
+pub const PRESSURE_WIDTH: f64 = 0.6;
+
 /// How the pen behaves along one stroke. Angles in degrees (counter-clockwise on the page),
 /// sizes in document units, tapers as a fraction of the stroke's length.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -54,8 +59,9 @@ pub struct ArabicPen {
     pub dryness: f64,
     /// How hard the hand presses, 0..=100: the nib is pressed into the page and lays down more
     /// ink, so a pressed stroke is wider and darker than a light one. 0 is a light hand, and a pen
-    /// written before there was a pressure is light. The stroke carries the pressure it was drawn
-    /// with; nothing in the sweep reads it yet.
+    /// written before there was a pressure is light. The sweep widens the nib by it
+    /// ([`Self::pressure_scale`]): the nib's angle, the shape of its cut and the stroke's path stay
+    /// as they are, and only the width changes.
     pub pressure: f64,
 }
 
@@ -107,6 +113,20 @@ impl ArabicPen {
         (taper.clamp(0.0, 8.0) * width.max(0.05) / len).clamp(0.0, 0.5)
     }
 
+    /// How much wider the nib is at the pen's `pressure` (0..=100), as a multiplier on `size`:
+    /// 1.0 at 0, so a pen that never sets a pressure draws exactly the width it drew before there
+    /// was one, up to `1 + PRESSURE_WIDTH` at a hand pressing all the way.
+    pub fn pressure_scale(&self) -> f64 {
+        1.0 + (self.pressure.clamp(0.0, 100.0) / 100.0) * PRESSURE_WIDTH
+    }
+
+    /// The nib's width in the body of the stroke: `size` at the stroke's `weight`, spread by how
+    /// hard the hand presses. The terminals thin over a share of this width, so a pressed pen also
+    /// lifts off over a longer stretch, as the same reed would.
+    pub fn width(&self, weight: f64) -> f64 {
+        self.size.max(0.05) * weight * self.pressure_scale()
+    }
+
     /// The width scale at fraction `f`: blunt (`entry_floor`) at the start, full in the body,
     /// down to the `hairline` at the end, with the tapers covering the fractions `entry` and `exit`
     /// of the stroke's length ([`Self::taper_fraction`] turns the pen's nib widths into those).
@@ -127,7 +147,7 @@ impl ArabicPen {
 
     /// [`Self::width_scale_in`] for a stroke of length `len`: the tapers measured in nib widths.
     pub fn width_scale(&self, f: f64, len: f64, weight: f64) -> f64 {
-        let width = self.size.max(0.05) * weight;
+        let width = self.width(weight);
         let entry = Self::taper_fraction(self.entry_taper, width, len);
         let exit = Self::taper_fraction(self.exit_taper, width, len);
         self.width_scale_in(f, entry, exit)
@@ -139,7 +159,7 @@ impl ArabicPen {
     fn nib_turned(&self, turns: &[NibTurn], f: f64, weight: f64, entry: f64, exit: f64) -> Nib {
         let angle = if turns.is_empty() { self.angle_at(f) } else { angle_with_turns(self, turns, f) };
         let scale = self.width_scale_in(f, entry, exit);
-        Nib::new(angle, self.roundness.clamp(0.01, 1.0), self.size.max(0.05) * weight * scale).shaped(self.nib_shape)
+        Nib::new(angle, self.roundness.clamp(0.01, 1.0), self.width(weight) * scale).shaped(self.nib_shape)
     }
 
     /// The nib's ribs when the pen runs dry: each rib's place across the nib's short axis (−1 at one
@@ -272,7 +292,7 @@ pub fn arabic_pen_tagged(pen: &ArabicPen, bp: &BezPath, weight: f64, stroke: &St
 /// `turns` (see [`angle_with_turns`]), its width and tapers as the pen's own. No turns draws the
 /// same stroke as [`arabic_pen_tagged`].
 pub fn arabic_pen_tagged_turned(pen: &ArabicPen, turns: &[NibTurn], bp: &BezPath, weight: f64, stroke: &StrokeLayer) -> Vec<TaggedContour> {
-    let size = pen.size.max(0.05) * weight;
+    let size = pen.width(weight);
     let ribs = pen.ribs();
     let mut out = Vec::new();
     for t in tracks(bp, tolerance(size)).iter() {
@@ -814,5 +834,77 @@ mod tests {
         }
         svg.push_str("</svg>");
         println!("JOINEDBEGIN{svg}JOINEDEND");
+    }
+
+    /// A hand that presses widens the nib and nothing else: the pen holds its angle on the page,
+    /// so a pressed stroke is the same shape, wider — not tilted, and not slid along its path.
+    #[test]
+    fn pressure_widens_the_nib_and_leaves_the_angle_alone() {
+        let light = ArabicPen { angle_start: 65.0, size: 20.0, roundness: 0.14, ..Default::default() };
+        let half = ArabicPen { pressure: 50.0, ..light };
+        let full = ArabicPen { pressure: 100.0, ..light };
+        // 0 is no effect at all: the pen draws the width it always drew.
+        assert!((light.pressure_scale() - 1.0).abs() < 1e-12, "a light hand is the pen's own width");
+        assert!((light.width(1.0) - 20.0).abs() < 1e-12);
+        assert!((half.pressure_scale() - (1.0 + PRESSURE_WIDTH / 2.0)).abs() < 1e-12);
+        assert!((full.pressure_scale() - (1.0 + PRESSURE_WIDTH)).abs() < 1e-12);
+        // The nib's angle is the pen's angle at any pressure, and a hand's turn stays the hand's.
+        for f in [0.0, 0.5, 1.0] {
+            assert!((full.angle_at(f) - light.angle_at(f)).abs() < 1e-12);
+        }
+        let turns = [(0.5, 20.0)];
+        assert!((angle_with_turns(&full, &turns, 1.0) - angle_with_turns(&light, &turns, 1.0)).abs() < 1e-12);
+        // A straight stroke cut across the nib's short side is as thick as the nib is wide, so the
+        // pressed one is exactly PRESSURE_WIDTH wider and the half-pressed one half of that.
+        let bare = |p: &ArabicPen| ArabicPen { entry_taper: 0.0, exit_taper: 0.0, ..*p };
+        let bounds = |p: &ArabicPen| arabic_pen(&bare(p), &line(200.0), 1.0, &stroke())[0].geometric_bounds().unwrap();
+        let (t0, th, t100) = (bounds(&light).height(), bounds(&half).height(), bounds(&full).height());
+        assert!((t100 / t0 - (1.0 + PRESSURE_WIDTH)).abs() < 1e-9, "the pressed nib is wider by the pen's share: {t0} vs {t100}");
+        assert!((th / t0 - (1.0 + PRESSURE_WIDTH / 2.0)).abs() < 1e-9, "half way: {t0} vs {th}");
+        // It widens about the stroke: the outline's middle stays where it was, so a pressed stroke
+        // sits on the same path rather than sliding off it.
+        let middle = |p: &ArabicPen| { let b = bounds(p); (b.x0 + b.x1) / 2.0 };
+        assert!((middle(&light) - middle(&full)).abs() < 1e-9, "the pressed stroke stays on its path");
+        // A reed lifts off over a stretch of its own width, so a pressed nib thins over a longer
+        // stretch of the same stroke: the taper is still a share of the nib, and the nib is wider.
+        let taper = |p: &ArabicPen| ArabicPen::taper_fraction(0.25, p.width(1.0), 200.0) * 200.0;
+        assert!(taper(&full) > taper(&light) * 1.5, "the taper is measured in the pressed nib's widths: {} vs {}", taper(&light), taper(&full));
+    }
+
+    /// Shots for judging the pressure: the same four marks (a straight alef, a bowl, a long sweep
+    /// and a body that turns a corner) with the Naskh pen at a light hand, half pressed, and pressed
+    /// all the way. The nib's angle is the same in all three rows. One SVG between markers.
+    #[test]
+    fn pressure_shots() {
+        let pen = ArabicPen { size: 26.0, ..preset_pen("naskh") };
+        let line_to = |x0: f64, y0: f64, x1: f64, y1: f64| {
+            let mut bp = BezPath::new();
+            bp.move_to((x0, y0));
+            bp.line_to((x1, y1));
+            bp
+        };
+        let curve = |pts: &[(f64, f64, f64, f64, f64, f64)]| {
+            let mut bp = BezPath::new();
+            for (i, q) in pts.iter().enumerate() {
+                if i == 0 { bp.move_to((q.0, q.1)); } else { bp.curve_to((q.0, q.1), (q.2, q.3), (q.4, q.5)); }
+            }
+            bp
+        };
+        let marks: Vec<BezPath> = vec![
+            line_to(650.0, 20.0, 650.0, 180.0),
+            curve(&[(470.0, 150.0, 0.0, 0.0, 0.0, 0.0), (472.0, 60.0, 500.0, 40.0, 540.0, 60.0), (560.0, 80.0, 562.0, 120.0, 560.0, 150.0)]),
+            curve(&[(60.0, 170.0, 0.0, 0.0, 0.0, 0.0), (150.0, 40.0, 250.0, 190.0, 340.0, 60.0), (400.0, 20.0, 420.0, 60.0, 430.0, 120.0)]),
+            curve(&[(180.0, 120.0, 0.0, 0.0, 0.0, 0.0), (180.0, 170.0, 190.0, 190.0, 240.0, 190.0), (300.0, 190.0, 320.0, 190.0, 340.0, 180.0)]),
+        ];
+        let mut svg = String::from("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 780' width='1440' height='1560'><rect width='720' height='780' fill='white'/>");
+        for (row, pressure) in [0.0, 50.0, 100.0].into_iter().enumerate() {
+            let p = ArabicPen { pressure, ..pen };
+            let dy = row as f64 * 255.0;
+            for bp in &marks {
+                svg.push_str(&format!("<path d='{}' fill='black'/>", path_d(&arabic_pen(&p, bp, 1.0, &stroke()), 0.0, dy)));
+            }
+        }
+        svg.push_str("</svg>");
+        println!("PRESSURESHOTBEGIN{svg}PRESSURESHOTEND");
     }
 }
