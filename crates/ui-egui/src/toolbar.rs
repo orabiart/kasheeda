@@ -697,11 +697,15 @@ fn arabic_pen_options(app: &mut VectorcraftApp, ui: &mut Ui) {
     // The nib holds one angle on the page for the whole stroke (a hand's turn while writing is
     // recorded on the stroke, not set here), so the bar gives that one angle and no second one:
     // "End Angle" was the end of a turn the pen no longer makes by itself.
-    const FIELDS: [(&str, &str, f64, f64, f64); 4] = [
+    // The hand's press is a width, not a turn: it spreads the nib (the sweep widens the cut and
+    // leaves the angle alone), so it sits with the nib's numbers rather than with its angle. 0 is a
+    // light hand, the pen exactly as its own size cuts it.
+    const FIELDS: [(&str, &str, f64, f64, f64); 5] = [
         ("angleStart", "Nib Angle:", -180.0, 180.0, 1.0),
         ("roundness", "Roundness:", 0.01, 1.0, 0.01),
         ("entryTaper", "Entry Taper:", 0.0, 0.5, 0.01),
         ("exitTaper", "Exit Taper:", 0.0, 0.5, 0.01),
+        ("pressure", "Pressure:", 0.0, 100.0, 1.0),
     ];
     let opts = app.session.tool_options();
     let mut set: Vec<(&'static str, f64)> = Vec::new();
@@ -738,6 +742,7 @@ fn arabic_pen_options(app: &mut VectorcraftApp, ui: &mut Ui) {
                 && same(opts["roundness"].as_f64(), p.pen.roundness)
                 && same(opts["entryTaper"].as_f64(), p.pen.entry_taper)
                 && same(opts["exitTaper"].as_f64(), p.pen.exit_taper)
+                && same(opts["pressure"].as_f64(), p.pen.pressure)
         })
         .map(|p| p.id);
     let entries: Vec<Entry<&'static str>> = presets.iter().map(|p| Entry::new(p.id, p.name_ar)).collect();
@@ -753,10 +758,11 @@ fn arabic_pen_options(app: &mut VectorcraftApp, ui: &mut Ui) {
             ("roundness", p.pen.roundness),
             ("entryTaper", p.pen.entry_taper),
             ("exitTaper", p.pen.exit_taper),
+            ("pressure", p.pen.pressure),
         ] {
             set.push((key, value));
         }
-        // A pen cut flat, and how dry it runs, are the two a preset carries beyond those five numbers.
+        // A pen cut flat, and how dry it runs, are the two a preset carries beyond those six numbers.
         shape = Some(p.pen.nib_shape.id());
         set.push(("dryness", p.pen.dryness));
     }
