@@ -149,7 +149,11 @@ fn answer(app: &mut VectorcraftApp, ok: bool) {
 fn shift_tab_hides_the_panels_and_keeps_the_tools() {
     let mut app = app_with(300, 200);
     let ctx = reader();
-    let properties = |nodes: &[Node]| nodes.iter().any(|n| n.role() == Role::Tab && n.label().is_some_and(|l| l.eq_ignore_ascii_case("properties")));
+    // The dock column opens folded to its icons (ui-pass 1, 31 December), where a panel is a button and not a tab:
+    // the trial asks whether Properties is on screen, not which widget it is.
+    let properties = |nodes: &[Node]| {
+        nodes.iter().any(|n| matches!(n.role(), Role::Tab | Role::Button) && n.label().is_some_and(|l| l.eq_ignore_ascii_case("properties")))
+    };
     let shift = egui::Modifiers::SHIFT;
     let key = |pressed| Event::Key { key: egui::Key::Tab, physical_key: None, pressed, repeat: false, modifiers: shift };
     let nodes = settled(&mut app, &ctx, 0.0, 800.0);

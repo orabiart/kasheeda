@@ -699,6 +699,10 @@ fn invalid_docking_parameters_change_nothing() {
 #[test]
 fn ui_docking_reports_the_layout_and_the_dock_state() {
     let mut h = Harness::new();
+    // A folded column draws icons, not tabs (ui-pass 1, 31 December), so the trial asks for the workspace whose
+    // column is expanded: it is about what a click on a tab leaves the focus on.
+    h.app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::builtin_workspace(&["properties", "layers"], 2));
+    h.frames(3);
     h.app.run("window.panel.float", json!({"panel": "swatches"})).unwrap();
     h.frame(vec![]);
     let tab = h.tab("layers").unwrap();
@@ -1129,6 +1133,11 @@ fn footer_strip_shows_no_rows(h: &mut Harness, case: &str) {
 #[test]
 fn a_docked_column_is_never_narrower_than_the_panel_minimum() {
     let mut h = Harness::new();
+    // The default column opens folded to its icons (ui-pass 1, 31 December): a folded column draws no panel body,
+    // so the trial asks for the workspace whose column is expanded with Libraries in front — the state it is about
+    // — and then squeezes that column's width.
+    h.app.ui.dock_workspace = std::sync::Arc::new(crate::panel_docking::builtin_workspace(&["libraries"], 2));
+    h.frames(3);
     let mut layout = h.layout();
     let columns = end_dock_mut(&mut layout).expect("the default layout has an end dock");
     for column in columns.iter_mut().filter(|column| !column.iconic) {
