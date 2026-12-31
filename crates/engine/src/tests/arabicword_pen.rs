@@ -150,3 +150,33 @@ fn the_pen_can_be_restroked_thicker_after_the_stroke_is_drawn() {
     s.execute("select.all", &json!({})).unwrap();
     assert!(s.execute("path.arabicPen.restroke", &json!({"size": 12})).is_err(), "no pen stroke in the selection");
 }
+
+/// A stroke drawn with a light hand is restroked as a pressed one: the same spine and the same nib
+/// angle, a wider nib, and the pen the stroke keeps carries the pressure, so the next restroke
+/// starts from it. Pressure is the one number `restroke` used to leave out.
+#[test]
+fn a_stroke_is_restroked_at_a_new_pressure() {
+    let mut s = session();
+    let p = json!({"points": [[40, 150], [260, 150]], "angleStart": 0, "angleEnd": 0, "size": 10});
+    let r = s.execute("path.arabicPen", &p).unwrap();
+    let id = NodeId(r["id"].as_u64().unwrap());
+    let light = bounds(&s, &r).height();
+    let kept = |s: &Session, id: NodeId| s.doc().unwrap().doc.node(id).unwrap().extras().arabic_pen.as_ref().unwrap().pen.pressure;
+    assert_eq!(kept(&s, id), 0.0, "a pen that sets no pressure is light");
+    s.execute("select.all", &json!({})).unwrap();
+    s.execute("path.arabicPen.restroke", &json!({"pressure": 100})).unwrap();
+    let id = s.doc().unwrap().selection.objects[0];
+    assert_eq!(kept(&s, id), 100.0, "the stroke keeps the pressure it was restroked at");
+    let pressed = s.doc().unwrap().doc.bounds_of(&[id], false).unwrap();
+    let wider = pressed.height() / light;
+    assert!((wider - (1.0 + vectorcraft_brush::PRESSURE_WIDTH)).abs() < 1e-3, "a pressed nib is wider by the pen's share: {light} then {}", pressed.height());
+    // The spine is the one it was drawn along, so the stroke widens about it instead of moving.
+    assert!(((pressed.x0 + pressed.x1) - 300.0).abs() < 1.0, "the pressed stroke stays on its path: {pressed:?}");
+    // Back to a light hand, and the width comes back with it.
+    s.execute("path.arabicPen.restroke", &json!({"pressure": 0})).unwrap();
+    let id = s.doc().unwrap().selection.objects[0];
+    let back = s.doc().unwrap().doc.bounds_of(&[id], false).unwrap().height();
+    assert!((back / light - 1.0).abs() < 1e-3, "a light hand draws the width it drew before: {light} then {back}");
+    // Pressure past 100 is an error, as every other value outside its range is.
+    assert!(s.execute("path.arabicPen.restroke", &json!({"pressure": 120})).is_err(), "pressure past 100");
+}

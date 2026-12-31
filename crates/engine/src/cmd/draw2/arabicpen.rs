@@ -262,8 +262,9 @@ pub(crate) fn arabic_pen_turn(s: &mut Session, p: &Value) -> Result<Value> {
 }
 
 /// `path.arabicPen.restroke`: change the pen the selected Arabic pen strokes were swept with —
-/// their thickness (`size`) and the rest of the nib's numbers, its shape and how dry it runs — and
-/// sweep each stroke again from the spine it kept. This is how a stroke drawn too thin or too thick
+/// their thickness (`size`) and the rest of the nib's numbers, its shape, how dry it runs and how
+/// hard the hand presses (`pressure`, which spreads the nib across the page) — and sweep each
+/// stroke again from the spine it kept. This is how a stroke drawn too thin or too thick
 /// is put right after the hand has lifted: the spine stays where it was drawn and the outline is
 /// drawn again around it, in one undo step. The nib's angles and its turns are the stroke's own and
 /// are left as they are (`path.arabicPen.turn` changes those).
@@ -291,9 +292,10 @@ pub(crate) fn arabic_pen_restroke(s: &mut Session, p: &Value) -> Result<Value> {
     let hairline = number("hairline", 0.02, 1.0)?;
     let entry_floor = number("entryFloor", 0.02, 1.0)?;
     let dryness = number("dryness", 0.0, 100.0)?;
+    let pressure = number("pressure", 0.0, 100.0)?;
     let shape = nib_shape_param(p, C)?;
-    if size.is_none() && roundness.is_none() && entry_taper.is_none() && exit_taper.is_none() && hairline.is_none() && entry_floor.is_none() && dryness.is_none() && shape.is_none() {
-        return Err(bad(C, "give `size`, `roundness`, `entryTaper`, `exitTaper`, `hairline`, `entryFloor`, `dryness` or `nibShape` to change"));
+    if size.is_none() && roundness.is_none() && entry_taper.is_none() && exit_taper.is_none() && hairline.is_none() && entry_floor.is_none() && dryness.is_none() && pressure.is_none() && shape.is_none() {
+        return Err(bad(C, "give `size`, `roundness`, `entryTaper`, `exitTaper`, `hairline`, `entryFloor`, `dryness`, `pressure` or `nibShape` to change"));
     }
     let mut restroked = 0;
     s.edit("Restroke the Pen", |d, sel| {
@@ -324,6 +326,9 @@ pub(crate) fn arabic_pen_restroke(s: &mut Session, p: &Value) -> Result<Value> {
                 }
                 if let Some(v) = dryness {
                     pen.dryness = v;
+                }
+                if let Some(v) = pressure {
+                    pen.pressure = v;
                 }
                 if let Some(s) = shape {
                     pen.nib_rect = s == NibShape::Rect;
