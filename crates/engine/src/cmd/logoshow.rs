@@ -11,12 +11,12 @@
 use serde_json::{Value, json};
 use vectorcraft_color::Paint;
 use vectorcraft_doc::logo_show::LogoShow;
-use vectorcraft_doc::{NodeId, NodeKind};
+use vectorcraft_doc::dimension::Dimension;
+use vectorcraft_doc::{Node, NodeId, NodeKind};
 use vectorcraft_geom::{Anchor, FillRule, PathData, Point, SubPath, shapes::circle_with_anchors_at};
 use vectorcraft_logoshow::{Circle, Options, Parts, Rect, Segment};
 
 use super::{CommandSpec, Result, Session, bad, cmd, has_doc, number_or, switch_or};
-use crate::cmd::create::insert_look;
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
@@ -129,9 +129,8 @@ fn sheet(show: &vectorcraft_logoshow::Show) -> Vec<SubPath> {
     if let Some(unit) = show.unit {
         subs.push(rect(unit));
     }
-    for d in &show.dimensions {
-        subs.push(line(Point::new(d.a.x, d.a.y), Point::new(d.b.x, d.b.y)));
-    }
+    // The dimensions are not drawn here: they are the app's own measured dimensions, made beside
+    // the sheet so their numbers read and stay editable (`measured`).
     subs
 }
 
@@ -174,6 +173,20 @@ fn counts(show: &vectorcraft_logoshow::Show, id: Value) -> Value {
     })
 }
 
+
+/// The two measured dimensions the sheet carries: the mark's width under it and its height beside
+/// it, each with its arrowheads and the number in the document's unit. They are the app's own
+/// dimension objects, so the numbers stay readable and follow the Dimension options.
+fn measured(s: &Session, show: &vectorcraft_logoshow::Show) -> Result<Vec<Dimension>> {
+    let b = show.bounds;
+    // Outside the clear band, so the line never runs through the mark.
+    let band = show.clear_space.map_or(0.0, |c| ((c.w - b.w) / 2.0).max(0.0));
+    let gap = band + 14.0;
+    let width = json!({"a": [b.x, b.y + b.h], "b": [b.x + b.w, b.y + b.h], "orientation": "horizontal", "offset": gap});
+    let height = json!({"a": [b.x, b.y], "b": [b.x, b.y + b.h], "orientation": "vertical", "offset": gap});
+    Ok(vec![super::dimension::recipe(s, &width)?, super::dimension::recipe(s, &height)?])
+}
+
 fn create(s: &mut Session, p: &Value) -> Result<Value> {
     const C: &str = "logo.show";
     let outlines = selection_outlines(s)?;
@@ -189,6 +202,7 @@ fn create(s: &mut Session, p: &Value) -> Result<Value> {
         clear_fraction: Options::default().clear_space,
         weight: 0.5,
         outlines: outlines.iter().map(|l| l.iter().map(|q| [q.x, q.y]).collect()).collect(),
+        dimension_ids: Vec::new(),
     };
     let (options, record) = options_from(p, &base, C)?;
     let points: Vec<Vec<vectorcraft_logoshow::Point>> = record
@@ -204,14 +218,28 @@ fn create(s: &mut Session, p: &Value) -> Result<Value> {
         return Err(bad(C, "the show named no part to draw"));
     }
     let look = s.new_art_look(Paint::None, s.paint.stroke.clone(), record.weight);
-    let made = insert_look(s, "Logo Construction", path_kind(PathData::new(subs)), look, None, true)?;
-    if let Some(id) = made.get("id").and_then(Value::as_u64)
-        && let Ok(mut st) = s.doc_mut()
-        && let Some(node) = std::sync::Arc::make_mut(&mut st.doc).node_mut(NodeId(id))
-    {
-        node.extras_mut().logo_show = Some(Box::new(record));
-    }
-    Ok(counts(&show, made.get("id").cloned().unwrap_or(Value::Null)))
+    let mut record = record;
+    let dims = if record.dimensions { measured(s, &show)? } else { Vec::new() };
+    let parent = s.doc()?.target_parent()?;
+    let id = s.edit("Logo Construction", |d, sel| {
+        let id = d.alloc_id();
+        let mut n = Node::new(id, path_kind(PathData::new(subs)));
+        look.apply(d, &mut n);
+        super::object::align_new_object(d, &mut n);
+        n.name = Some("Logo Construction".to_owned());
+        d.insert(parent, usize::MAX, n)?;
+        let mut ids = Vec::new();
+        for dim in dims {
+            ids.push(super::dimension::insert(d, parent, dim)?.0);
+        }
+        record.dimension_ids = ids;
+        if let Some(node) = d.node_mut(id) {
+            node.extras_mut().logo_show = Some(Box::new(record));
+        }
+        sel.set([id]);
+        Ok(id)
+    })?;
+    Ok(counts(&show, json!(id.0)))
 }
 
 fn update(s: &mut Session, p: &Value) -> Result<Value> {
@@ -232,8 +260,22 @@ fn update(s: &mut Session, p: &Value) -> Result<Value> {
         clear_fraction: Options::default().clear_space,
         weight: 0.5,
         outlines: Vec::new(),
+        dimension_ids: Vec::new(),
     };
     options_from(p, &sample, C)?;
+    // Each show's dimensions, built before the edit: the numbers depend on the numbers the panel
+    // sent, and the old ones go with the same edit that draws the new.
+    let mut plans: Vec<(NodeId, Vec<NodeId>, Vec<Dimension>)> = Vec::new();
+    for root in &roots {
+        let Some(record) = s.doc().ok().and_then(|st| st.doc.node(*root).and_then(|n| n.extras().logo_show.clone())) else { continue };
+        let (options, next) = options_from(p, &record, C)?;
+        let points: Vec<Vec<vectorcraft_logoshow::Point>> =
+            next.outlines.iter().map(|l| l.iter().map(|&[x, y]| vectorcraft_logoshow::Point::new(x, y)).collect()).collect();
+        let Some(show) = vectorcraft_logoshow::build(&points, &options) else { continue };
+        let dims = if next.dimensions { measured(s, &show)? } else { Vec::new() };
+        plans.push((*root, record.dimension_ids.iter().map(|id| NodeId(*id)).collect(), dims));
+    }
+    let parent = s.doc()?.target_parent()?;
     let mut changed = 0;
     let mut last = None;
     s.edit("Update Logo Construction", |d, sel| {
@@ -260,6 +302,23 @@ fn update(s: &mut Session, p: &Value) -> Result<Value> {
                 Some(node)
             })?;
             if n > 0 {
+                // The old dimensions go and the new ones are drawn, in the same undo step.
+                if let Some((_, old, dims)) = plans.iter().find(|(plan_root, _, _)| plan_root == root) {
+                    for old in old {
+                        if d.node(*old).is_some() {
+                            let _ = d.remove(*old);
+                        }
+                    }
+                    let mut ids = Vec::new();
+                    for dim in dims.clone() {
+                        ids.push(super::dimension::insert(d, parent, dim)?.0);
+                    }
+                    if let Some(node) = d.node_mut(id)
+                        && let Some(record) = node.extras_mut().logo_show.as_mut()
+                    {
+                        record.dimension_ids = ids;
+                    }
+                }
                 new_sel.push(id);
                 last = Some(id);
             }

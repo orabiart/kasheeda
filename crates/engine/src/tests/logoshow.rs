@@ -115,3 +115,67 @@ fn a_show_needs_a_path_and_sane_numbers() {
     // An update on the mark alone, which no show was drawn around, is refused too.
     assert!(s.execute("logo.update", &json!({"grid": false})).is_err(), "the mark is not a show");
 }
+
+/// The dimensions are measured objects beside the sheet, not two lines in it: each carries the
+/// mark's size in the document's unit, and one undo takes the sheet and them together.
+#[test]
+fn the_dimensions_are_measured_objects_with_their_numbers() {
+    let mut s = session();
+    mark(&mut s);
+    let out = s.execute("logo.show", &json!({})).unwrap();
+    assert_eq!(out["dimensions"], json!(2), "a width and a height: {out}");
+    let id = NodeId(out["id"].as_u64().unwrap());
+    let doc = s.doc().unwrap();
+    let mut measured: Vec<(String, String)> = Vec::new();
+    doc.doc.walk(|n| {
+        if let Some(d) = n.extras().dimension.as_ref() {
+            measured.push((n.name.clone().unwrap_or_default(), d.label().unwrap_or_default()));
+        }
+    });
+    assert_eq!(measured.len(), 2, "the width and the height: {measured:?}");
+    assert!(measured.iter().any(|(_, label)| label.starts_with("200")), "the mark is 200 pt wide: {measured:?}");
+    assert!(measured.iter().all(|(name, _)| name.starts_with("Dimension")), "named as dimensions: {measured:?}");
+    // One undo takes the sheet and both dimensions.
+    s.execute("edit.undo", &json!({})).unwrap();
+    let doc = s.doc().unwrap();
+    assert!(doc.doc.node(id).is_none(), "the sheet is gone");
+    let mut left = 0;
+    doc.doc.walk(|n| {
+        if n.extras().dimension.is_some() {
+            left += 1;
+        }
+    });
+    assert_eq!(left, 0, "and so are its dimensions");
+}
+
+/// A redraw takes the old dimensions away and draws the new ones, in the same undo step.
+#[test]
+fn an_update_redraws_the_dimensions_with_the_sheet() {
+    let mut s = session();
+    mark(&mut s);
+    let out = s.execute("logo.show", &json!({})).unwrap();
+    let id = NodeId(out["id"].as_u64().unwrap());
+    let before = dimension_ids(&s);
+    assert_eq!(before.len(), 2);
+    s.execute("select.set", &json!({"ids": [id.0]})).unwrap();
+    s.execute("logo.update", &json!({"clearFraction": 0.6})).unwrap();
+    let after = dimension_ids(&s);
+    assert_eq!(after.len(), 2, "still a width and a height: {after:?}");
+    assert!(after.iter().all(|id| !before.contains(id)), "the old ones went: before {before:?}, after {after:?}");
+    // One undo puts the earlier dimensions back and takes the new ones away.
+    s.execute("edit.undo", &json!({})).unwrap();
+    let undone = dimension_ids(&s);
+    assert_eq!(undone, before, "the earlier dimensions are back");
+}
+
+/// The ids of the document's dimensions, in paint order.
+fn dimension_ids(s: &Session) -> Vec<u64> {
+    let doc = s.doc().unwrap();
+    let mut ids = Vec::new();
+    doc.doc.walk(|n| {
+        if n.extras().dimension.is_some() {
+            ids.push(n.id.0);
+        }
+    });
+    ids
+}

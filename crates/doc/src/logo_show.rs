@@ -26,4 +26,8 @@ pub struct LogoShow {
     pub weight: f64,
     /// The mark's outlines the sheet was built from, one point list per subpath, as `[x, y]`.
     pub outlines: Vec<Vec<[f64; 2]>>,
+    /// The measured dimensions drawn beside the mark, so a redraw can take them away and draw them
+    /// again on the new numbers. Empty when the sheet has none.
+    #[serde(default)]
+    pub dimension_ids: Vec<u64>,
 }

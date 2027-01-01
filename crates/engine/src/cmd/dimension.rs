@@ -63,7 +63,7 @@ fn distance(p: &Value, fallback: f64) -> Result<f64> {
     }
 }
 
-fn recipe(s: &Session, p: &Value) -> Result<Dimension> {
+pub(super) fn recipe(s: &Session, p: &Value) -> Result<Dimension> {
     let mode: DimensionMode =
         p.get("mode").map(|v| serde_json::from_value(v.clone()).map_err(|_| error("Unknown dimension mode"))).transpose()?.unwrap_or_default();
     let source: Option<DimensionSource> = p.get("source").map(|v| serde_json::from_value(v.clone()).map_err(error)).transpose()?;
@@ -125,7 +125,7 @@ fn orientation(p: &Value, mode: DimensionMode) -> Result<Option<Orientation>> {
     Ok(Some(orientation))
 }
 
-fn insert(doc: &mut Document, parent: Option<NodeId>, dim: Dimension) -> Result<NodeId> {
+pub(super) fn insert(doc: &mut Document, parent: Option<NodeId>, dim: Dimension) -> Result<NodeId> {
     let id = doc.alloc_id();
     let mut group = Node::new(id, NodeKind::Group { children: vec![], clip: false });
     group.name = Some(format!("Dimension · {}", dim.label().map_err(error)?));
