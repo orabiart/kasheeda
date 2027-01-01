@@ -1728,3 +1728,99 @@ fn logo_show_panel_shot() {
     frames(&mut fixture, 4);
     picture(&mut fixture, "logo-show-after");
 }
+
+/// The frame times on a document we ship, not on a stress file: the art a designer opens, scrolls
+/// and moves. Each file under the repository's `examples/` is measured in its own window, and the
+/// paths in it are printed beside the times, because a frame's price is the paths in view.
+///
+/// Printed, never asserted: the number is the point, and a gate on a shared runner fails on the
+/// neighbour's load rather than on our work. The same runner and the same files before and after is
+/// what makes "faster" mean anything.
+#[test]
+fn shipped_document_frame_times() {
+    for name in ["dusk-poster.vectorcraft", "neon-drive.vectorcraft", "perspective-city.vectorcraft"] {
+        measure_shipped_document(name);
+    }
+}
+
+/// One shipped document: the frame an unchanged window costs, a scroll, and a move of everything.
+fn measure_shipped_document(name: &str) {
+    use egui::Event;
+    let path = format!("{}/../../examples/{name}", env!("CARGO_MANIFEST_DIR"));
+    let bytes = std::fs::read(&path).expect("the document is in the repository");
+    let paths = saved_path_count(&bytes);
+    let mut app = VectorcraftApp::new(Session::new(), Services::default());
+    app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|err| err.to_string())));
+    app.run("file.open", json!({"path": path})).expect("the document opens");
+    app.sync_views();
+    let app = Rc::new(RefCell::new(app));
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    fixture.room(egui::vec2(1440.0, 900.0));
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    let mut frame = |fixture: &mut Fixture, events: Vec<Event>| -> f64 {
+        crate::testing::fixture_input(&mut app.borrow_mut(), fixture);
+        let started = std::time::Instant::now();
+        fixture.frame(events);
+        started.elapsed().as_secs_f64() * 1000.0
+    };
+    for _ in 0..8 {
+        frame(&mut fixture, Vec::new());
+    }
+    let mut idle = Vec::new();
+    for _ in 0..60 {
+        idle.push(frame(&mut fixture, Vec::new()));
+    }
+    let view = app.borrow().canvas_view().expect("a canvas view");
+    let on_canvas = view.to_screen(vectorcraft_geom::Point::new(10.0, 10.0));
+    let mut scroll = Vec::new();
+    for _ in 0..60 {
+        scroll.push(frame(&mut fixture, vec![Event::PointerMoved(on_canvas), craft::ui::testing::pointer::wheel(-40.0)]));
+    }
+    app.borrow_mut().run("select.all", json!({})).expect("everything selected");
+    let mut moves = Vec::new();
+    for _ in 0..60 {
+        app.borrow_mut().run("object.move", json!({"dx": 0.5, "dy": 0.5})).expect("a move of everything");
+        moves.push(frame(&mut fixture, Vec::new()));
+    }
+    let stat = |times: &mut Vec<f64>| {
+        times.sort_by(|a, b| a.partial_cmp(b).expect("a real duration"));
+        (times[times.len() / 2], times[times.len() * 95 / 100])
+    };
+    let (idle50, idle95) = stat(&mut idle);
+    let (scroll50, scroll95) = stat(&mut scroll);
+    let (move50, move95) = stat(&mut moves);
+    println!("shipped document {name}: {paths} paths, 1440x900, zoom {:.4}", view.zoom);
+    println!("  an unchanged frame ms: p50 {idle50:.2} p95 {idle95:.2}");
+    println!("  scroll frame ms: p50 {scroll50:.2} p95 {scroll95:.2}");
+    println!("  move everything+frame ms: p50 {move50:.2} p95 {move95:.2}");
+}
+
+/// The paths a saved document holds, read from its own JSON rather than from the loaded document, so
+/// the count is the file's.
+fn saved_path_count(bytes: &[u8]) -> usize {
+    fn walk(value: &serde_json::Value, count: &mut usize) {
+        match value {
+            serde_json::Value::Object(map) => {
+                if map.get("kind").and_then(|k| k.get("type")).and_then(|t| t.as_str()) == Some("path") {
+                    *count += 1;
+                }
+                for v in map.values() {
+                    walk(v, count);
+                }
+            }
+            serde_json::Value::Array(list) => {
+                for v in list {
+                    walk(v, count);
+                }
+            }
+            _ => {}
+        }
+    }
+    let mut count = 0;
+    if let Ok(value) = serde_json::from_slice::<serde_json::Value>(bytes) {
+        walk(&value, &mut count);
+    }
+    count
+}
