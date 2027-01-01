@@ -890,6 +890,7 @@ pub const DESKTOP_MENU_ITEMS: &[(&[&str], &str)] = &[
     (&["Object"], "Intertwine"),
     (&["Object"], "Objects on Path"),
     (&["Object"], "Blend"),
+    (&["Object"], "Logo Construction"),
     (&["Object"], "Envelope Distort"),
     (&["Object"], "Perspective"),
     (&["Object"], "Live Paint"),
