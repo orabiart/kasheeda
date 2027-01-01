@@ -1916,3 +1916,70 @@ fn a_copy_without_readable_details_restores_as_a_scripts_document() {
         }
     }
 }
+
+// ---- a real crash: a process killed with SIGKILL, not a session dropped ----
+
+/// The crash trial's child. It keeps its copies in the folder `KASHEEDA_CRASH_STORE` names, modifies
+/// a document, writes a recovery copy, says it is ready, and then waits to be killed: nothing of it
+/// runs after the signal, so the document is never saved and its area's lock is the system's to
+/// release. The parent starts it by name; it is ignored so an ordinary run does not sit here.
+#[test]
+#[ignore = "the crash trial's child: started by a_crash_kills_the_process_and_the_next_one_restores_the_copy"]
+fn crash_trial_child() {
+    let Some(folder) = std::env::var_os("KASHEEDA_CRASH_STORE") else { return };
+    let mut s = Session::new();
+    s.recovery.set_store(Arc::new(FolderStore::new(folder)));
+    s.execute("file.new", &json!({"width": 200, "height": 100})).unwrap();
+    s.execute("shape.rectangle", &json!({"x": 10, "y": 10, "width": 50, "height": 20})).unwrap();
+    let made = s.execute("file.recovery.save", &json!({})).unwrap();
+    assert_eq!(made["saved"].as_array().map(Vec::len), Some(1), "the child wrote its copy: {made}");
+    println!("CRASH-CHILD-READY");
+    let _ = std::io::Write::flush(&mut std::io::stdout());
+    // The edit after the copy is the work a crash would lose if the copy were not offered back.
+    s.execute("shape.ellipse", &json!({"x": 100, "y": 40, "width": 20, "height": 20})).unwrap();
+    std::thread::sleep(std::time::Duration::from_secs(120));
+}
+
+/// A crash, for real: a child process opens a document in a folder store, draws, writes a recovery
+/// copy and is then killed where it stands (SIGKILL on Unix, TerminateProcess on Windows). The next
+/// app over the same folder must offer that copy — the killed app's area is not "running" any more —
+/// and restoring it must bring back what the copy held.
+#[test]
+fn a_crash_kills_the_process_and_the_next_one_restores_the_copy() {
+    let dir = std::env::temp_dir().join(format!("vc-recovery-crash-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let mut child = std::process::Command::new(std::env::current_exe().expect("the test binary"))
+        .args(["--exact", "tests::recovery::crash_trial_child", "--ignored", "--nocapture"])
+        .env("KASHEEDA_CRASH_STORE", &dir)
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::inherit())
+        .spawn()
+        .expect("the child process starts");
+    let mut out = std::io::BufReader::new(child.stdout.take().expect("the child's output"));
+    let mut ready = false;
+    loop {
+        let mut line = String::new();
+        match std::io::BufRead::read_line(&mut out, &mut line) {
+            Ok(0) | Err(_) => break,
+            Ok(_) => {}
+        }
+        if line.contains("CRASH-CHILD-READY") {
+            ready = true;
+            break;
+        }
+    }
+    assert!(ready, "the child wrote its copy before it was killed");
+    child.kill().expect("the child is killed where it stands");
+    let _ = child.wait();
+    // The next app: a new process's store over the same folder. The killed app holds nothing.
+    let mut next = Session::new();
+    next.recovery.set_store(Arc::new(FolderStore::new(&dir)));
+    assert_eq!(offered(&mut next), ["Untitled-1"], "the killed app's copy is offered");
+    assert_eq!(restored(next.execute("file.recovery.restore", &json!({})).unwrap()), 1, "it restores");
+    let mut fresh = Session::new();
+    fresh.execute("file.new", &json!({"width": 200, "height": 100})).unwrap();
+    let one = fresh.doc().unwrap().doc.node_count();
+    assert_eq!(next.doc().unwrap().doc.node_count(), one + 1, "the rectangle the killed app drew came back");
+    let _ = std::fs::remove_dir_all(&dir);
+}
