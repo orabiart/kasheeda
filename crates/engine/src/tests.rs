@@ -13,6 +13,7 @@ mod areafit;
 mod arabicword;
 // The Arabic Pen's tests sit under this name so the ui workflow's `arabicword` filter runs them.
 mod arabicword_pen;
+mod logoshow;
 mod arrowheads;
 mod assets;
 mod assets_3d;

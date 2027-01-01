@@ -8658,6 +8658,7 @@ dependencies = [
  "vectorcraft-format",
  "vectorcraft-geom 0.1.3",
  "vectorcraft-js",
+ "vectorcraft-logoshow",
  "vectorcraft-metafile",
  "vectorcraft-pathops 0.1.3",
  "vectorcraft-pdf",

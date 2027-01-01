@@ -37,6 +37,8 @@ vectorcraft-pathops = { workspace = true }
 # The panels and hinges of a packaging blank (Packaging Tools' Check Fold Lines).
 vectorcraft-three-d = { workspace = true }
 vectorcraft-brush = { workspace = true }
+# The construction sheet drawn around a logo (Logo Show).
+vectorcraft-logoshow = { workspace = true }
 vectorcraft-trace = { workspace = true }
 vectorcraft-svg = { workspace = true }
 vectorcraft-format = { workspace = true }

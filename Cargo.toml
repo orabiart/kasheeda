@@ -63,6 +63,8 @@ vectorcraft-color = { path = "crates/color" }
 vectorcraft-doc = { path = "crates/doc" }
 vectorcraft-pathops = { path = "crates/pathops" }
 vectorcraft-brush = { path = "crates/brush" }
+# The construction sheet drawn around a logo (Logo Show).
+vectorcraft-logoshow = { path = "crates/logoshow" }
 vectorcraft-trace = { path = "crates/trace" }
 # Without its default `bundled-fonts`: a crate that wants the fonts asks for them (the apps and
 # vectorcraft-testkit through the engine's `bundled-fonts`), so a library crate never forces them on

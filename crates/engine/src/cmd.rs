@@ -42,6 +42,7 @@ mod fonts;
 pub(crate) mod freeform;
 pub mod globaledit;
 pub(crate) mod gradient;
+pub(crate) mod logoshow;
 pub mod gradpresets;
 pub(crate) mod graph;
 mod halftone;
@@ -328,6 +329,7 @@ pub fn command_specs() -> &'static [CommandSpec] {
         v.extend(gradpresets::specs());
         v.extend(opacitymask::specs());
         v.extend(layer::specs());
+        v.extend(logoshow::specs());
         v.extend(layerpanel::specs());
         v.extend(draw2::specs());
         v.extend(xform::specs());
