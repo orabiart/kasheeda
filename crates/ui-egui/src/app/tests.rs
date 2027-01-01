@@ -1695,10 +1695,18 @@ fn logo_show_panel_shot() {
         println!("saved {name} {}x{}", img.width(), img.height());
     };
     frames(&mut fixture, 3);
-    app.borrow_mut().run("shape.rectangle", json!({"x": 100, "y": 100, "width": 200, "height": 200})).unwrap();
+    app.borrow_mut().run("shape.rectangle", json!({"x": 80, "y": 80, "width": 450, "height": 450})).unwrap();
     app.borrow_mut().run("select.all", json!({})).unwrap();
     let made = app.borrow_mut().run("logo.show", json!({})).unwrap();
     assert!(made["grid"].as_u64().unwrap_or(0) > 0, "the sheet is drawn: {made}");
+    // Numbers that are not the defaults, so the picture shows the panel reading the object and not
+    // its own opening values.
+    app.borrow_mut()
+        .run("logo.update", json!({"divisions": [0.5, 0.25], "clearFraction": 0.35, "weight": 1.5}))
+        .unwrap();
+    let kept = app.borrow_mut().session.execute("logo.info", &json!({})).unwrap();
+    assert_eq!(kept["clearFraction"].as_f64(), Some(0.35), "the sheet kept the width: {kept}");
+    assert_eq!(kept["weight"].as_f64(), Some(1.5), "and the weight: {kept}");
     frames(&mut fixture, 3);
     // The panel, opened the way the menu item opens it, on the numbers the sheet was drawn with.
     app.borrow_mut().run("ui.menuDialog", json!({"command": "logo.update"})).unwrap();
