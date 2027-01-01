@@ -10449,3 +10449,15 @@ Theme	الثيم
 @msg	the font {family} {style} has no tatweel glyph (U+0640): it does not support kashidas	الخط {family} {style} لا يحتوي على علامة التطويل (U+0640): لا يدعم الكشيدة
 @msg	no kashida at byte {at} of the text: the characters' Kashidas is off (Character panel)	لا كشيدة عند البايت {at}: خيار «كشيدة» مغلق لهذين الحرفين (لوحة المحرف)
 @msg	no kashida at byte {at} of the text to take away: the join there holds none	لا كشيدة عند البايت {at} لإزالتها: الوصلة هناك لا تحتوي على تطويل
+	Draw Logo Show…	ارسم عرض الشعار…
+	Logo Show Options…	خيارات عرض الشعار…
+	Logo Show	عرض الشعار
+	Logo Show Options	خيارات عرض الشعار
+	Parts	الأجزاء
+	Circles	الدوائر
+	Clear Space	المساحة الحرة
+	Lines at:	الخطوط عند:
+	Grid lines are fractions like 1/3 or numbers like 0.618	خطوط الشبكة كسور مثل 1/3 أو أرقام مثل 0.618
+	A grid line divides by zero	خط شبكة يقسم على صفر
+	A grid line must be from 0 to 1	خط الشبكة لازم يكون من 0 إلى 1
+	Give at least one grid line, or turn the grid off.	اكتب خط شبكة واحدًا على الأقل، أو أطفئ الشبكة.
