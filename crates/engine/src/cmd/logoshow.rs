@@ -22,7 +22,7 @@ pub fn specs() -> Vec<CommandSpec> {
     vec![
         cmd!(
             "logo.show",
-            "Logo Show",
+            "Logo Construction",
             [],
             None,
             "{grid?: bool (true; the grid the mark was drawn on), divisions?: [0..1…] (where the grid's lines fall across and down, as fractions of the mark's box; default thirds and the golden section), circles?: bool (true; the chain of circles that measures the mark, each the one before over 1.618, the first as tall as the mark), clearSpace?: bool (true; the empty band kept around the mark), clearFraction?: 0..=2 (0.25; the band's width as a fraction of the mark's height), dimensions?: bool (true; the mark's width and height, drawn beside it), weight?: pt (0.5; the construction lines' width)} draw the construction sheet around the selected artwork → {id, grid, circles, dimensions}: one path holding the sheet's lines in the current stroke's colour, in one undo step, with the numbers and the mark kept on it so logo.update can draw it again. A selection with no path in it, a division outside 0 to 1, and a band or weight outside its range are errors, and nothing is drawn",
@@ -31,7 +31,7 @@ pub fn specs() -> Vec<CommandSpec> {
         ),
         cmd!(
             "logo.update",
-            "Update Logo Show",
+            "Update Logo Construction",
             [],
             None,
             "{grid?, circles?, clearSpace?, dimensions?: bool, divisions?: [0..1…], clearFraction?: 0..=2, weight?: pt} draw the selected logo show again with these numbers changed → {id, grid, circles, dimensions}. The sheet is drawn from the mark it was built around, so the mark does not have to be selected, and the object stays where it is: one undo step. A selection with no logo show in it, and a value outside its range, are errors, and nothing changes",
@@ -40,7 +40,7 @@ pub fn specs() -> Vec<CommandSpec> {
         ),
         cmd!(
             "logo.info",
-            "Logo Show Info",
+            "Logo Construction Info",
             [],
             None,
             "{} → {show: bool, id?, grid?, circles?, dimensions?, clearSpace?: bool, clearFraction?, weight?, divisions?: [number…]} the numbers the selected logo show was drawn with, so a panel can open on them, or {show: false} when the selection holds none. Read only",
@@ -204,7 +204,7 @@ fn create(s: &mut Session, p: &Value) -> Result<Value> {
         return Err(bad(C, "the show named no part to draw"));
     }
     let look = s.new_art_look(Paint::None, s.paint.stroke.clone(), record.weight);
-    let made = insert_look(s, "Logo Show", path_kind(PathData::new(subs)), look, None, true)?;
+    let made = insert_look(s, "Logo Construction", path_kind(PathData::new(subs)), look, None, true)?;
     if let Some(id) = made.get("id").and_then(Value::as_u64)
         && let Ok(mut st) = s.doc_mut()
         && let Some(node) = std::sync::Arc::make_mut(&mut st.doc).node_mut(NodeId(id))
@@ -236,7 +236,7 @@ fn update(s: &mut Session, p: &Value) -> Result<Value> {
     options_from(p, &sample, C)?;
     let mut changed = 0;
     let mut last = None;
-    s.edit("Update Logo Show", |d, sel| {
+    s.edit("Update Logo Construction", |d, sel| {
         let mut new_sel = Vec::new();
         for root in &roots {
             let (id, n) = super::pathops::replace_leaves(d, *root, |_, l| {

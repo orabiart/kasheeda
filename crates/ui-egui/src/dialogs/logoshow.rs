@@ -1,4 +1,4 @@
-//! Logo Show's dialog: Object › Logo Show › Draw Logo Show… and Logo Show Options….
+//! Logo Construction's dialog: Object › Logo Construction › Draw… and Options….
 //!
 //! The show is the construction sheet `logo.show` draws around a mark: the grid it was drawn on, the
 //! circle chain that measures it, the space that must stay clear around it and its dimensions. The
@@ -103,7 +103,7 @@ pub fn open(app: &mut VectorcraftApp, id: &str) -> Result<Value, String> {
     values.insert("weight".into(), json!(info["weight"].as_f64().unwrap_or(0.5)));
     let params = params();
     let fields = form::fields_of(&params, &values);
-    let heading = if id == UPDATE { tl!("Logo Show Options") } else { tl!("Logo Show") };
+    let heading = if id == UPDATE { tl!("Logo Construction Options") } else { tl!("Logo Construction") };
     let shown = params.clone();
     let ok = move |app: &mut VectorcraftApp, result: &ParamResult| {
         let command = result.fields.text("__want").unwrap_or(UPDATE).to_string();

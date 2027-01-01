@@ -10449,10 +10449,6 @@ Theme	الثيم
 @msg	the font {family} {style} has no tatweel glyph (U+0640): it does not support kashidas	الخط {family} {style} لا يحتوي على علامة التطويل (U+0640): لا يدعم الكشيدة
 @msg	no kashida at byte {at} of the text: the characters' Kashidas is off (Character panel)	لا كشيدة عند البايت {at}: خيار «كشيدة» مغلق لهذين الحرفين (لوحة المحرف)
 @msg	no kashida at byte {at} of the text to take away: the join there holds none	لا كشيدة عند البايت {at} لإزالتها: الوصلة هناك لا تحتوي على تطويل
-	Draw Logo Show…	ارسم عرض الشعار…
-	Logo Show Options…	خيارات عرض الشعار…
-	Logo Show	عرض الشعار
-	Logo Show Options	خيارات عرض الشعار
 	Parts	الأجزاء
 	Circles	الدوائر
 	Clear Space	المساحة الحرة
@@ -10461,3 +10457,7 @@ Theme	الثيم
 	A grid line divides by zero	خط شبكة يقسم على صفر
 	A grid line must be from 0 to 1	خط الشبكة لازم يكون من 0 إلى 1
 	Give at least one grid line, or turn the grid off.	اكتب خط شبكة واحدًا على الأقل، أو أطفئ الشبكة.
+	Logo Construction	إنشاء الشعار
+	Logo Construction Options	خيارات إنشاء الشعار
+	Draw Logo Construction…	ارسم إنشاء الشعار…
+	Logo Construction Options…	خيارات إنشاء الشعار…

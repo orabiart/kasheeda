@@ -350,8 +350,8 @@ fn built_in_tree(english_names: bool, listed: &Listed) -> Vec<(&'static str, Vec
                     ],
                 ),
                 sub(
-                    "Logo Show",
-                    vec![c("Draw Logo Show…", "logo.show"), c("Logo Show Options…", "logo.update")],
+                    "Logo Construction",
+                    vec![c("Draw Logo Construction…", "logo.show"), c("Logo Construction Options…", "logo.update")],
                 ),
                 sub(
                     "Envelope Distort",
