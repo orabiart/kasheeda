@@ -350,6 +350,10 @@ fn built_in_tree(english_names: bool, listed: &Listed) -> Vec<(&'static str, Vec
                     ],
                 ),
                 sub(
+                    "Logo Show",
+                    vec![c("Draw Logo Show…", "logo.show"), c("Logo Show Options…", "logo.update")],
+                ),
+                sub(
                     "Envelope Distort",
                     vec![
                         // While an envelope is selected, Reset takes Make's place (`swapped_out`).

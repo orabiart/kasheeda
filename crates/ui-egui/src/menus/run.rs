@@ -1089,6 +1089,7 @@ fn run_ui_part10(app: &mut VectorcraftApp, id: &str, p: &Value) -> Option<Result
             crate::canvas::apply_requests(app, r);
             match s("command").as_deref() {
                 Some(c) if crate::dialogs::envelope::opens(c) => crate::dialogs::envelope::open(app, c),
+                Some(c) if crate::dialogs::logoshow::opens(c) => crate::dialogs::logoshow::open(app, c),
                 c => c
                     .and_then(|c| open_menu_dialog(app, c))
                     .unwrap_or_else(|| Err("`command` must be a command whose menu item opens a dialog (see ui.menuDialog)".into())),

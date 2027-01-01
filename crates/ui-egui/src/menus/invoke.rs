@@ -187,6 +187,13 @@ fn open_view_dialog(app: &mut VectorcraftApp, id: &str, p: &Value) -> bool {
         }
         return true;
     }
+    // Logo Show: Draw makes a new sheet from the selection, Options redraws the selected one on new numbers.
+    if crate::dialogs::logoshow::opens(id) && p.as_object().is_none_or(|o| o.is_empty()) {
+        if let Err(e) = crate::dialogs::logoshow::open(app, id) {
+            app.status(e);
+        }
+        return true;
+    }
     // Variables (data merge): a name and a kind, a name and a row of values.
     if crate::dialogs::variables::opens(id) && p.as_object().is_none_or(|o| o.is_empty()) {
         crate::dialogs::variables::open(app, id, None);

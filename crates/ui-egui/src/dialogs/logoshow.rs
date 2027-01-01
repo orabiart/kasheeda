@@ -44,9 +44,9 @@ fn params() -> Vec<Param> {
         Param::section(tl!("Clear Space")),
         Param::new("clearFraction", tl!("Width:"), ParamKind::number(Some(0.0), Some(200.0), 25.0, 1.0, 0))
             .enabled_when("clearSpace", true)
-            .unit("%"),
+            .unit_label("%"),
         Param::section(tl!("Lines")),
-        Param::new("weight", tl!("Weight:"), ParamKind::number(Some(0.0), Some(100.0), 0.5, 0.1, 2)).unit("pt"),
+        Param::new("weight", tl!("Weight:"), ParamKind::number(Some(0.0), Some(100.0), 0.5, 0.1, 2)).unit_label("pt"),
     ]
 }
 

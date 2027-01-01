@@ -1666,7 +1666,6 @@ fn the_pointer_stretches_a_join_of_type() {
 /// says the change reached the document, so a picture of nothing fails here first.
 #[test]
 fn logo_show_panel_shot() {
-    use craft::ui::contract::Role;
     use egui_kittest::TestRenderer;
     let app = Rc::new(RefCell::new(app_with_a_document()));
     let shown = Rc::clone(&app);
@@ -1704,16 +1703,10 @@ fn logo_show_panel_shot() {
     fixture.record_paint();
     frames(&mut fixture, 4);
     picture(&mut fixture, "logo-show-before");
-    let tree = fixture.tree();
-    let circles = fixture
-        .by_role(Role::CHECK_BOX)
-        .into_iter()
-        .find(|t| tree.name_of(t.node) == Some("Circles"))
-        .expect("the Circles box in the Logo Show panel");
+    let circles = fixture.by_label("Circles").expect("the Circles box in the Logo Show panel");
     fixture.click(&circles);
     frames(&mut fixture, 2);
-    let tree = fixture.tree();
-    let ok = fixture.by_role(Role::BUTTON).into_iter().find(|t| tree.name_of(t.node) == Some("OK")).expect("the dialog's OK");
+    let ok = fixture.by_label("OK").expect("the dialog's OK");
     fixture.click(&ok);
     frames(&mut fixture, 4);
     let info = app.borrow_mut().session.execute("logo.info", &json!({})).unwrap();

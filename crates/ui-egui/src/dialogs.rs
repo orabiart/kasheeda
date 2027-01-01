@@ -81,6 +81,7 @@ pub mod liquify;
 pub mod live_paint_bucket;
 pub mod live_paint_gaps;
 pub mod live_paint_selection;
+pub mod logoshow;
 pub mod missing_fonts;
 pub mod missing_links;
 pub mod navigator_panel_options;
