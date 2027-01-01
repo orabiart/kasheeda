@@ -7,6 +7,7 @@
 
 pub mod appearance;
 pub mod arabic_pen;
+pub mod logo_show;
 pub mod assets;
 pub mod blend;
 pub mod cancel;

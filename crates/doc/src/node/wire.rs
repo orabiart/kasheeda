@@ -66,6 +66,7 @@ impl Serialize for Node {
             e.image_quad.is_none(),
             e.outlined_stroke.is_none(),
             e.arabic_pen.is_none(),
+            e.logo_show.is_none(),
             generated.is_none(),
         ];
         let mut st = s.serialize_struct("Node", skips.iter().filter(|s| !**s).count())?;
@@ -121,6 +122,7 @@ impl Serialize for Node {
         field!("image_quad", &e.image_quad);
         field!("outlined_stroke", &e.outlined_stroke);
         field!("arabic_pen", &e.arabic_pen);
+        field!("logo_show", &e.logo_show);
         field!("generated", &generated.map(|g| crate::generated::Wire::of(g, self)));
         st.end()
     }
@@ -283,6 +285,8 @@ pub(super) struct NodeWire {
     outlined_stroke: Option<Box<OutlinedStroke>>,
     #[serde(default)]
     arabic_pen: Option<Box<crate::arabic_pen::ArabicPenStroke>>,
+    #[serde(default)]
+    logo_show: Option<Box<crate::logo_show::LogoShow>>,
     /// Read as it is and checked against the node's kind and art ([`crate::generated`]).
     #[serde(default, deserialize_with = "present_value")]
     generated: Option<serde_json::Value>,
@@ -520,6 +524,7 @@ impl From<NodeWire> for Node {
             image_quad,
             outlined_stroke: w.outlined_stroke,
             arabic_pen: w.arabic_pen,
+            logo_show: w.logo_show,
             generated: w.generated.and_then(|g| crate::generated::read(g, &mut w.kind)),
         };
         Node {

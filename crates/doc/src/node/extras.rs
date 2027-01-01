@@ -109,6 +109,9 @@ pub struct NodeExtras {
     /// An Arabic reed pen stroke: the spine and the pen it was swept with, kept so the stroke can
     /// be drawn again from a changed nib angle (`path.arabicPen.turn`).
     pub arabic_pen: Option<Box<crate::arabic_pen::ArabicPenStroke>>,
+    /// A logo show: the numbers it was drawn with and the mark it was drawn around, kept so the
+    /// panel can show them and `logo.update` can draw the sheet again (`crate::logo_show`).
+    pub logo_show: Option<Box<crate::logo_show::LogoShow>>,
 }
 
 /// No extras: what [`Node::extras`] gives for a node without any.
@@ -146,6 +149,7 @@ pub(super) static NO_EXTRAS: NodeExtras = NodeExtras {
     generated: None,
     outlined_stroke: None,
     arabic_pen: None,
+    logo_show: None,
 };
 
 /// A node's [`NodeExtras`], if it has any ([`Node::extras`]). Extras that are all unset equal

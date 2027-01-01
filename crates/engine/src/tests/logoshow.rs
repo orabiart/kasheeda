@@ -1,4 +1,5 @@
-//! `logo.show`: the construction sheet drawn around a selected logo.
+//! `logo.show`: the construction sheet drawn around a selected logo, and `logo.update`: the same
+//! sheet drawn again when the panel changes one of its numbers.
 
 use serde_json::json;
 
@@ -18,6 +19,12 @@ fn mark(s: &mut Session) -> NodeId {
     id
 }
 
+/// The sheet's subpath count, for a show drawn on the square.
+fn subpaths(s: &Session, id: NodeId) -> usize {
+    let doc = s.doc().unwrap();
+    doc.doc.node(id).expect("the show is in the document").path_data().expect("the show is a path").subpaths.len()
+}
+
 /// The sheet is one path with the parts the call names, and the lines fall where the mark is.
 #[test]
 fn the_show_draws_the_grid_the_circles_and_the_clear_space_around_the_mark() {
@@ -28,11 +35,9 @@ fn the_show_draws_the_grid_the_circles_and_the_clear_space_around_the_mark() {
     assert!(out["circles"].as_u64().unwrap() > 0, "the circle chain is drawn: {out}");
     assert!(out["dimensions"].as_u64().unwrap() > 0, "the dimensions are drawn: {out}");
     let id = NodeId(out["id"].as_u64().unwrap());
-    let doc = s.doc().unwrap();
-    let node = doc.doc.node(id).unwrap();
-    let path = node.path_data().expect("the show is a path");
-    assert!(path.subpaths.len() >= 4, "the grid's lines, the circles and the clear space: {}", path.subpaths.len());
+    assert!(subpaths(&s, id) >= 4, "the grid's lines, the circles and the clear space: {}", subpaths(&s, id));
     // Every line falls in or around the mark's box, not across the page.
+    let doc = s.doc().unwrap();
     let b = doc.doc.bounds_of(&[id], false).unwrap();
     assert!(b.x0 < 100.0 && b.x1 > 300.0, "the sheet reaches past the mark's sides: {b:?}");
     assert!(b.height() > 200.0, "the sheet reaches past the mark's top and bottom: {b:?}");
@@ -47,24 +52,66 @@ fn the_show_draws_the_grid_the_circles_and_the_clear_space_around_the_mark() {
 fn a_part_that_is_off_is_not_drawn() {
     let mut s = session();
     mark(&mut s);
-    let out = s.execute("logo.show", &json!({"grid": false, "circles": false, "dimensions": false})).unwrap();
+    let out =
+        s.execute("logo.show", &json!({"grid": false, "circles": false, "dimensions": false})).unwrap();
     assert_eq!(out["grid"], json!(0));
     assert_eq!(out["circles"], json!(0));
     assert_eq!(out["dimensions"], json!(0));
     let id = NodeId(out["id"].as_u64().unwrap());
-    let doc = s.doc().unwrap();
-    let path = doc.doc.node(id).unwrap().path_data().expect("the show is a path");
     // What is left is the clear space and its unit square.
-    assert_eq!(path.subpaths.len(), 2, "the clear space and the unit square alone: {}", path.subpaths.len());
+    assert_eq!(subpaths(&s, id), 2, "the clear space and the unit square alone: {}", subpaths(&s, id));
 }
 
-/// A selection with nothing to draw around, and a value outside its range, are errors.
+/// The panel changes one number: the sheet is drawn again in place, from the mark it kept, and one
+/// undo puts the earlier sheet back.
+#[test]
+fn an_update_redraws_the_sheet_in_place_from_the_mark_it_kept() {
+    let mut s = session();
+    mark(&mut s);
+    let out = s.execute("logo.show", &json!({})).unwrap();
+    let id = NodeId(out["id"].as_u64().unwrap());
+    let before = subpaths(&s, id);
+    // Only the sheet is selected, not the mark: it is drawn from the outlines it kept.
+    s.execute("select.set", &json!({"ids": [id.0]})).unwrap();
+    let out = s.execute("logo.update", &json!({"divisions": [0.5]})).unwrap();
+    assert_eq!(NodeId(out["id"].as_u64().unwrap()), id, "the same object, drawn again: {out}");
+    assert_eq!(out["grid"], json!(2), "one division across and one down: {out}");
+    let after = subpaths(&s, id);
+    assert!(after < before, "fewer grid lines than the default four divisions: {before} then {after}");
+    // One undo puts the earlier sheet back, and the object is still there.
+    s.execute("edit.undo", &json!({})).unwrap();
+    assert_eq!(subpaths(&s, id), before, "one undo restores the sheet as it was");
+}
+
+/// The numbers are kept on the object, so they survive saving and opening the file.
+#[test]
+fn the_numbers_are_kept_on_the_object_and_saved_with_it() {
+    let mut s = session();
+    mark(&mut s);
+    let out = s.execute("logo.show", &json!({"clearFraction": 0.5, "weight": 0.8})).unwrap();
+    let id = NodeId(out["id"].as_u64().unwrap());
+    let kept = s.doc().unwrap().doc.node(id).unwrap().extras().logo_show.clone().expect("the show keeps its numbers");
+    assert_eq!(kept.clear_fraction, 0.5);
+    assert_eq!(kept.weight, 0.8);
+    assert_eq!(kept.outlines.len(), 1, "the mark it was drawn around: one outline");
+    let doc = &s.doc().unwrap().doc;
+    let back = vectorcraft_format::load(&vectorcraft_format::save(doc, false)).unwrap();
+    let kept = back.node(id).unwrap().extras().logo_show.clone().expect("the numbers came back with the file");
+    assert_eq!(kept.clear_fraction, 0.5);
+    assert_eq!(kept.divisions, doc.node(id).unwrap().extras().logo_show.clone().unwrap().divisions);
+    assert_eq!(kept.outlines, doc.node(id).unwrap().extras().logo_show.clone().unwrap().outlines);
+}
+
+/// A selection with nothing to draw around, a selection with no show in it, and a value outside its
+/// range, are errors.
 #[test]
 fn a_show_needs_a_path_and_sane_numbers() {
     let mut s = session();
     assert!(s.execute("logo.show", &json!({})).is_err(), "no selection");
     mark(&mut s);
-    assert!(s.execute("logo.show", &json!({"clearSpace": 3})).is_err(), "a clear space past 2");
+    assert!(s.execute("logo.show", &json!({"clearFraction": 3})).is_err(), "a clear space past 2");
     assert!(s.execute("logo.show", &json!({"divisions": [1.5]})).is_err(), "a division past 1");
     assert!(s.execute("logo.show", &json!({"weight": 200})).is_err(), "a weight past 100");
+    // An update on the mark alone, which no show was drawn around, is refused too.
+    assert!(s.execute("logo.update", &json!({"grid": false})).is_err(), "the mark is not a show");
 }
