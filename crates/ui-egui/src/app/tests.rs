@@ -1682,11 +1682,13 @@ fn logo_show_panel_shot() {
         }
     };
     let dir = std::env::var("KASHEEDA_SHOT_DIR").ok();
+    // One renderer for both pictures: the first frame's textures are what the second frame's
+    // partial uploads are updates to, and a fresh renderer meets them as updates to nothing.
+    let mut renderer = dir.as_ref().map(|_| egui_kittest::wgpu::WgpuTestRenderer::new());
     let mut picture = |fixture: &mut Fixture, name: &str| {
-        let Some(dir) = dir.as_deref() else { return };
+        let (Some(dir), Some(renderer)) = (dir.as_deref(), renderer.as_mut()) else { return };
         let mut paint = fixture.take_paint().expect("paint");
         let _render = crate::testing::render_lock();
-        let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
         renderer.handle_delta(&mut paint.textures_delta);
         let img = renderer.render(fixture.ctx(), &paint).expect("render");
         img.save(format!("{dir}/{name}.png")).expect("save");
