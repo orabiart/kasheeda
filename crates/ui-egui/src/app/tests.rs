@@ -1730,8 +1730,8 @@ fn logo_show_panel_shot() {
 }
 
 /// The construction sheet on a mark, on its own: the grid the mark was drawn on, the golden circle
-/// chain that measures it, the clear space and the dimensions, at 100%, with nothing selected and no
-/// panel over it. This is the picture a designer is shown; the panel pictures belong to
+/// chain that measures it, the clear space and its unit square, and the two dimensions, fitted whole
+/// into the window with a margin, nothing selected and no panel over it. This is the picture a designer is shown; the panel pictures belong to
 /// `logo_show_panel_shot` and are the trial's.
 #[test]
 fn logo_construction_sheet_shot() {
@@ -1750,14 +1750,11 @@ fn logo_construction_sheet_shot() {
     let made = app.run("logo.show", json!({"clearFraction": 0.2, "weight": 0.6})).unwrap();
     assert!(made["circles"].as_u64().unwrap_or(0) > 0, "the chain is drawn: {made}");
     assert!(made["dimensions"].as_u64().unwrap_or(0) > 0, "the dimensions are drawn: {made}");
-    // The sheet alone: no selection handles, no floating card over the artwork, and a zoom that
-    // puts the page's corner out of frame so the picture holds the construction and nothing else.
+    // The sheet alone: no selection handles and no floating card over the artwork.
     app.run("select.none", json!({})).unwrap();
     app.ui.floating_cards.layers.closed = true;
     app.ui.floating_cards.history.closed = true;
     app.ui.floating_cards.properties.closed = true;
-    let _ = app.run("view.actualSize", json!({}));
-    let _ = app.run("view.zoomIn", json!({}));
     let shown = Rc::new(RefCell::new(app));
     let drawn = Rc::clone(&shown);
     let mut fixture = Fixture::new(move |ui| drawn.borrow_mut().ui(ui));
@@ -1767,7 +1764,16 @@ fn logo_construction_sheet_shot() {
     fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
     shown.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
     fixture.record_paint();
-    for _ in 0..4 {
+    // The canvas has to be laid out before it can be fitted to, so two frames come first.
+    for _ in 0..2 {
+        crate::testing::arabic_frame(&shown, &mut fixture);
+    }
+    // The whole sheet in the window with a margin on every side: the mark, the unit square, the
+    // construction and both dimensions, none of them running off an edge or touching the frame.
+    shown.borrow_mut().run("select.all", json!({})).unwrap();
+    shown.borrow_mut().run(crate::addons::arrange::ZOOM, json!({})).unwrap();
+    shown.borrow_mut().run("select.none", json!({})).unwrap();
+    for _ in 0..6 {
         crate::testing::arabic_frame(&shown, &mut fixture);
     }
     let Some(dir) = std::env::var("KASHEEDA_SHOT_DIR").ok() else { return };
