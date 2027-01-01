@@ -1659,3 +1659,69 @@ fn the_pointer_stretches_a_join_of_type() {
     assert!(tatweels(&clicked) > tatweels(&plain), "the click added a tatweel: {plain:?} then {clicked:?} (status {:?})", app.ui.status);
 }
 
+
+/// The Logo Show panel in the window: the sheet on the canvas with the panel open on the numbers it
+/// was drawn with, and the same panel after one part is turned off — so the panel is seen reading the
+/// object back, not only running the command. Saved when `KASHEEDA_SHOT_DIR` is set; the trial also
+/// says the change reached the document, so a picture of nothing fails here first.
+#[test]
+fn logo_show_panel_shot() {
+    use craft::ui::contract::Role;
+    use egui_kittest::TestRenderer;
+    let app = Rc::new(RefCell::new(app_with_a_document()));
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = app.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    let mut frames = |fixture: &mut Fixture, n: usize| {
+        for _ in 0..n {
+            crate::testing::arabic_frame(&app, fixture);
+        }
+    };
+    let dir = std::env::var("KASHEEDA_SHOT_DIR").ok();
+    let mut picture = |fixture: &mut Fixture, name: &str| {
+        let Some(dir) = dir.as_deref() else { return };
+        let mut paint = fixture.take_paint().expect("paint");
+        let _render = crate::testing::render_lock();
+        let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/{name}.png")).expect("save");
+        println!("saved {name} {}x{}", img.width(), img.height());
+    };
+    frames(&mut fixture, 3);
+    app.borrow_mut().run("shape.rectangle", json!({"x": 100, "y": 100, "width": 200, "height": 200})).unwrap();
+    app.borrow_mut().run("select.all", json!({})).unwrap();
+    let made = app.borrow_mut().run("logo.show", json!({})).unwrap();
+    assert!(made["grid"].as_u64().unwrap_or(0) > 0, "the sheet is drawn: {made}");
+    frames(&mut fixture, 3);
+    // The panel, opened the way the menu item opens it, on the numbers the sheet was drawn with.
+    app.borrow_mut().run("ui.menuDialog", json!({"command": "logo.update"})).unwrap();
+    fixture.record_paint();
+    frames(&mut fixture, 4);
+    picture(&mut fixture, "logo-show-before");
+    let tree = fixture.tree();
+    let circles = fixture
+        .by_role(Role::CHECK_BOX)
+        .into_iter()
+        .find(|t| tree.name_of(t.node) == Some("Circles"))
+        .expect("the Circles box in the Logo Show panel");
+    fixture.click(&circles);
+    frames(&mut fixture, 2);
+    let tree = fixture.tree();
+    let ok = fixture.by_role(Role::BUTTON).into_iter().find(|t| tree.name_of(t.node) == Some("OK")).expect("the dialog's OK");
+    fixture.click(&ok);
+    frames(&mut fixture, 4);
+    let info = app.borrow_mut().session.execute("logo.info", &json!({})).unwrap();
+    assert_eq!(info["circles"], json!(false), "the panel's change reached the sheet: {info}");
+    assert_eq!(info["grid"], json!(true), "and the other parts stay as they were: {info}");
+    // Reopened on the sheet it just redrew: the panel reads the object back.
+    app.borrow_mut().run("ui.menuDialog", json!({"command": "logo.update"})).unwrap();
+    fixture.record_paint();
+    frames(&mut fixture, 4);
+    picture(&mut fixture, "logo-show-after");
+}

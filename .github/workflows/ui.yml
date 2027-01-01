@@ -115,6 +115,19 @@ jobs:
           # KASHEEDA: the kashida dragged under the pointer, before and after, in a trial of its own.
           KASHEEDA_SHOT_DIR=$PWD/shots timeout 420 cargo test -p vectorcraft-ui-egui arabic_word_kashida_drag_shot -- --nocapture 2>&1 | tail -40 | tee shot-kashida-drag.log
           ls -la shots
+      # KASHEEDA: the Logo Show panel, the first of the three Madad tools: the sheet on the canvas
+      # with the panel open on the numbers it was drawn with, and the same panel after one part is
+      # turned off. Its own step under a timeout, as the Arabic pictures are, so a renderer that hangs
+      # on it costs no other picture.
+      - name: The Logo Show panel, before and after
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p shots
+          KASHEEDA_SHOT_DIR=$PWD/shots timeout 600 cargo test -p vectorcraft-ui-egui --lib logo_show_panel_shot -- --nocapture 2>&1 | tail -60 | tee shots/shot-logoshow.log
+          ls -la shots
+
       - name: Publish the rail screenshot
         continue-on-error: true
         shell: bash

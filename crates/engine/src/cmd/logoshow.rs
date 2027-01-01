@@ -38,6 +38,15 @@ pub fn specs() -> Vec<CommandSpec> {
             has_doc,
             update
         ),
+        cmd!(
+            "logo.info",
+            "Logo Show Info",
+            [],
+            None,
+            "{} → {show: bool, id?, grid?, circles?, dimensions?, clearSpace?: bool, clearFraction?, weight?, divisions?: [number…]} the numbers the selected logo show was drawn with, so a panel can open on them, or {show: false} when the selection holds none. Read only",
+            has_doc,
+            info
+        ),
     ]
 }
 
@@ -283,4 +292,26 @@ fn update(s: &mut Session, p: &Value) -> Result<Value> {
         "circles": circles,
         "dimensions": dimensions,
     }))
+}
+
+/// The numbers the selected show was drawn with, for the panel to open on.
+fn info(s: &mut Session, _p: &Value) -> Result<Value> {
+    let roots = super::edit::selected_roots(s)?;
+    let doc = s.doc()?;
+    for id in roots {
+        let Some(node) = doc.doc.node(id) else { continue };
+        let Some(rec) = node.extras().logo_show.as_deref() else { continue };
+        return Ok(json!({
+            "show": true,
+            "id": id.0,
+            "grid": rec.grid,
+            "circles": rec.circles,
+            "dimensions": rec.dimensions,
+            "clearSpace": rec.clear_space,
+            "clearFraction": rec.clear_fraction,
+            "weight": rec.weight,
+            "divisions": rec.divisions,
+        }));
+    }
+    Ok(json!({ "show": false }))
 }
