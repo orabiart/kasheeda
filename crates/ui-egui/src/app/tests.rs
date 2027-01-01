@@ -1731,47 +1731,46 @@ fn logo_show_panel_shot() {
 
 /// The construction sheet on a mark, on its own: the grid the mark was drawn on, the golden circle
 /// chain that measures it, the clear space and the dimensions, at 100%, with nothing selected and no
-/// panel over it. This is the picture a designer is shown; the two panel pictures belong to
-/// `logo_show_panel_shot` and are for the trial.
+/// panel over it. This is the picture a designer is shown; the panel pictures belong to
+/// `logo_show_panel_shot` and are the trial's.
 #[test]
 fn logo_construction_sheet_shot() {
+    use egui_kittest::TestRenderer;
     let mut app = app_with_a_document();
-    // A mark of two paths, so the sheet is drawn around the art: a ring, and a dot at its lower right.
+    // A mark of two paths: a ring with a dot at its lower right. The ring is drawn thick and the
+    // sheet thin, so the artwork and the construction around it read apart at a glance.
     app.run("shape.ellipse", json!({"x": 150, "y": 150, "width": 300, "height": 300})).unwrap();
     app.run("shape.ellipse", json!({"x": 405, "y": 405, "width": 70, "height": 70})).unwrap();
     app.run("select.all", json!({})).unwrap();
-    let made = app.run("logo.show", json!({"clearFraction": 0.2, "weight": 0.75})).unwrap();
+    app.run("stroke.set", json!({"weight": 9})).unwrap();
+    // The sheet takes the weight new art is drawn with, and it is a construction line.
+    app.run("select.none", json!({})).unwrap();
+    app.run("stroke.set", json!({"weight": 0.6})).unwrap();
+    app.run("select.all", json!({})).unwrap();
+    let made = app.run("logo.show", json!({"clearFraction": 0.2, "weight": 0.6})).unwrap();
     assert!(made["circles"].as_u64().unwrap_or(0) > 0, "the chain is drawn: {made}");
     assert!(made["dimensions"].as_u64().unwrap_or(0) > 0, "the dimensions are drawn: {made}");
     // The sheet alone: no selection handles, and the zoom a designer reads a construction at.
     app.run("select.none", json!({})).unwrap();
     let _ = app.run("view.actualSize", json!({}));
-    let ctx = crate::testing::ui_context();
-    crate::testing::install(&ctx);
-    app.ui_ctx = Some(ctx.clone());
-    let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200.0, 800.0));
-    let shots = std::env::var("KASHEEDA_SHOT_DIR").ok();
-    let renderer = std::cell::RefCell::new(shots.as_ref().map(|_| egui_kittest::wgpu::WgpuTestRenderer::new()));
-    let mut frame = |events: Vec<egui::Event>| {
-        let raw = egui::RawInput { screen_rect: Some(screen), events, ..Default::default() };
-        let mut out = ctx.run_ui(raw, |ui| app.ui(ui));
-        match renderer.borrow_mut().as_mut() {
-            Some(renderer) => {
-                use egui_kittest::TestRenderer;
-                renderer.handle_delta(&mut out.textures_delta);
-            }
-            None => out.textures_delta.clear(),
-        }
-        out
-    };
-    frame(Vec::new());
-    frame(Vec::new());
-    let paint = frame(Vec::new());
-    let mut held = renderer.borrow_mut();
-    let (Some(dir), Some(renderer)) = (shots.as_deref(), held.as_mut()) else { return };
-    use egui_kittest::TestRenderer;
+    let shown = Rc::new(RefCell::new(app));
+    let drawn = Rc::clone(&shown);
+    let mut fixture = Fixture::new(move |ui| drawn.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = shown.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    shown.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    for _ in 0..4 {
+        crate::testing::arabic_frame(&shown, &mut fixture);
+    }
+    let Some(dir) = std::env::var("KASHEEDA_SHOT_DIR").ok() else { return };
+    let mut paint = fixture.take_paint().expect("paint");
     let _render = crate::testing::render_lock();
-    let img = renderer.render(&ctx, &paint).expect("render");
+    let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+    renderer.handle_delta(&mut paint.textures_delta);
+    let img = renderer.render(fixture.ctx(), &paint).expect("render");
     img.save(format!("{dir}/logo-construction.png")).expect("save");
     println!("saved logo-construction {}x{}", img.width(), img.height());
 }
