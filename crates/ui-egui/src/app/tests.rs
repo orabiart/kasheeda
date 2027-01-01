@@ -1750,9 +1750,14 @@ fn logo_construction_sheet_shot() {
     let made = app.run("logo.show", json!({"clearFraction": 0.2, "weight": 0.6})).unwrap();
     assert!(made["circles"].as_u64().unwrap_or(0) > 0, "the chain is drawn: {made}");
     assert!(made["dimensions"].as_u64().unwrap_or(0) > 0, "the dimensions are drawn: {made}");
-    // The sheet alone: no selection handles, and the zoom a designer reads a construction at.
+    // The sheet alone: no selection handles, no floating card over the artwork, and a zoom that
+    // puts the page's corner out of frame so the picture holds the construction and nothing else.
     app.run("select.none", json!({})).unwrap();
+    app.ui.floating_cards.layers.closed = true;
+    app.ui.floating_cards.history.closed = true;
+    app.ui.floating_cards.properties.closed = true;
     let _ = app.run("view.actualSize", json!({}));
+    let _ = app.run("view.zoomIn", json!({}));
     let shown = Rc::new(RefCell::new(app));
     let drawn = Rc::clone(&shown);
     let mut fixture = Fixture::new(move |ui| drawn.borrow_mut().ui(ui));
