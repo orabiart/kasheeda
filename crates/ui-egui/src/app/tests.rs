@@ -982,6 +982,67 @@ fn arabic_light_theme_shots() {
     }
 }
 
+/// The dark interface over the same scene as the light shots, saving a window and a panel picture in
+/// `KASHEEDA_SHOT_DIR`:
+/// - `dark_dark_*`: Interface Brightness Dark, the new palette.
+/// - `dark_system_*`: Brightness System with the system reported dark, the same palette reached the
+///   way a Windows user in dark mode reaches it.
+/// The light shots beside this one must stay byte-for-byte what they were: the light palette is not
+/// touched by the dark one.
+#[test]
+fn arabic_dark_theme_shots() {
+    use egui_kittest::TestRenderer;
+    for (name, brightness, system) in [("dark_dark", "dark", None), ("dark_system", "system", Some(true))] {
+        for float in [false, true] {
+            crate::theme::note_system_dark(system);
+            let app = Rc::new(RefCell::new(app_with_a_document()));
+            {
+                let mut a = app.borrow_mut();
+                a.session.prefs.interface_language = "ar".to_owned();
+                a.session.prefs.ui_color_scheme = "modern".to_owned();
+                a.session.prefs.ui_brightness = brightness.to_owned();
+            }
+            let shown = Rc::clone(&app);
+            let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+            crate::testing::install(fixture.ctx());
+            let host = app.borrow().host.clone();
+            fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+            fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+            fixture.direction(craft::ui::runtime::env::Direction::Rtl);
+            app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+            fixture.record_paint();
+            let frames = |fixture: &mut Fixture, n: usize| {
+                for _ in 0..n {
+                    crate::testing::arabic_frame(&app, fixture);
+                }
+            };
+            frames(&mut fixture, 4);
+            if float {
+                app.borrow_mut().run("window.panel.float", json!({"panel": "arabicWord"})).expect("float the panel");
+            } else {
+                app.borrow_mut().run("window.panel", json!({"panel": "arabicWord"})).expect("open the panel");
+                frames(&mut fixture, 2);
+                app.borrow_mut().run("shape.arabicWord", json!({"text": "\u{645}\u{639}\u{644}\u{645}", "style": "naskh", "size": 240, "x": 150, "y": 430})).expect("place the word");
+                app.borrow_mut().run("select.none", json!({})).expect("deselect");
+            }
+            frames(&mut fixture, 4);
+            let (theme, mode, _) = crate::theme::root_theme(&app.borrow().session.prefs);
+            println!("DARK {name}: brightness {brightness} system {system:?} → theme {theme:?}, mode {mode:?}");
+            let mut paint = fixture.take_paint().expect("paint");
+            if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
+                let _render = crate::testing::render_lock();
+                let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+                renderer.handle_delta(&mut paint.textures_delta);
+                let img = renderer.render(fixture.ctx(), &paint).expect("render");
+                let which = if float { "panel" } else { "window" };
+                img.save(format!("{dir}/{name}_{which}.png")).expect("save");
+                println!("saved {name}_{which} {}x{}", img.width(), img.height());
+            }
+        }
+    }
+    crate::theme::note_system_dark(None);
+}
+
 /// The Arabic Pen in the Arabic interface: the tool is chosen, the Control bar carries its six
 /// parameters, and two strokes of the reed pen land on the page — the shape the pen sweeps, not a
 /// ribbon of one width. Saves `arabic_pen_window.png` in `KASHEEDA_SHOT_DIR`.
