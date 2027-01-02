@@ -31,7 +31,30 @@ concurrency:
   group: windows-thin-${{ github.run_id }}
   cancel-in-progress: false
 jobs:
+  # KASHEEDA: a compile verdict in minutes, before the hour the build takes. On 2 Jan 2027 three
+  # builds in a row were started on trees that did not compile, and each one was found out only
+  # when the release had waited for it. This job is the same check the light run does, and the
+  # build does not start until it passes.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+      - name: The workspace compiles
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo check --workspace --lib --bins --exclude kasheeda --exclude xtask -j 2 2>&1 | tail -200
+          cargo check -p kasheeda --bins -j 2 2>&1 | tail -200
+
   portable:
+    needs: check
     runs-on: windows-latest
     # KASHEEDA: fat LTO over the whole program took this build to four hours and the job was
     # cancelled on its old 240-minute limit at the moment it reached the tests. The cap is six
