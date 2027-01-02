@@ -1824,3 +1824,43 @@ fn floating_cards_shot() {
     img.save(format!("{dir}/kasheeda-cards.png")).expect("save");
     println!("saved kasheeda-cards {}x{}", img.width(), img.height());
 }
+
+/// The Arabic Word panel with the pen's numbers in it and the nib drawn at them: the angle the pen
+/// holds on the page, the width it cuts and how round its cut is, so the pen is tuned in a panel
+/// that stays open instead of only in the Control bar.
+#[test]
+fn pen_panel_shot() {
+    use egui_kittest::TestRenderer;
+    let mut app = app_with_a_document();
+    app.session.prefs.interface_language = "ar".to_owned();
+    app.run("window.panel", json!({"panel": "arabicWord"})).expect("the Arabic Word panel");
+    let word = "\u{645}\u{639}\u{644}\u{645}";
+    let placed = app.run("shape.arabicWord", json!({"text": word, "style": "naskh", "size": 100, "x": 215, "y": 230})).expect("the word");
+    let id = placed["id"].as_u64().expect("the word's id");
+    app.run("select.set", json!({"ids": []})).unwrap();
+    let shown = Rc::new(RefCell::new(app));
+    let drawn = Rc::clone(&shown);
+    let mut fixture = Fixture::new(move |ui| drawn.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = shown.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    fixture.direction(craft::ui::runtime::env::Direction::Rtl);
+    shown.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    crate::panels::arabic_word::set_placed(
+        fixture.ctx(),
+        crate::panels::arabic_word::Placed { id, text: word.to_owned(), style: "naskh".to_owned(), size: 100.0, x: 215.0, y: 230.0, kashidas: Vec::new(), alternates: Vec::new() },
+    );
+    fixture.record_paint();
+    for _ in 0..10 {
+        crate::testing::arabic_frame(&shown, &mut fixture);
+    }
+    let Some(dir) = std::env::var("KASHEEDA_SHOT_DIR").ok() else { return };
+    let mut paint = fixture.take_paint().expect("paint");
+    let _render = crate::testing::render_lock();
+    let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+    renderer.handle_delta(&mut paint.textures_delta);
+    let img = renderer.render(fixture.ctx(), &paint).expect("render");
+    img.save(format!("{dir}/pen-panel.png")).expect("save");
+    println!("saved pen-panel {}x{}", img.width(), img.height());
+}

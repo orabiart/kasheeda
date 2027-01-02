@@ -177,6 +177,9 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
             }
         }
     }
+    // KASHEEDA: the pen's own numbers, in the panel and not only in the Control bar, with the nib
+    // drawn at them: the angle it holds on the page, how wide it cuts and how round the cut is.
+    pen_numbers(app, ui);
     if !has_text {
         Text::new(tl!("Type a word, choose a pen, then Place Word.")).shade(Shade::Muted).show(ui);
     }
@@ -348,4 +351,69 @@ mod tests {
         assert!(panel.app().session.active().unwrap().doc == before, "one undo puts the word back as it was");
         assert_eq!(undo_depth(&panel), undo);
     }
+}
+
+/// The Arabic pen's numbers in the panel, each one written with `tool.setOption` as the Control
+/// bar writes it, and the nib drawn at them.
+fn pen_numbers(app: &mut VectorcraftApp, ui: &mut Ui) {
+    Text::new(tl!("Pen")).show(ui);
+    let opts = app.session.tool_options();
+    let mut set: Vec<(&'static str, f64)> = Vec::new();
+    let widths = crate::canvas::stroke_lengths(app);
+    let size = opts["size"].as_f64();
+    let width = NumberField::length(tl!("Nib Width:"), Bind::given(size), widths)
+        .id_salt("pen-nib-width")
+        .range(0.05..=2000.0)
+        .show(ui);
+    if let Some(v) = width.value().copied().flatten()
+        && size.is_none_or(|c| (c - v).abs() > 1e-9)
+    {
+        set.push(("size", v));
+    }
+    for (key, label, lo, hi) in [
+        ("angleStart", tl!("Nib Angle:"), -180.0, 180.0),
+        ("roundness", tl!("Roundness:"), 0.01, 1.0),
+        ("entryTaper", tl!("Entry Taper:"), 0.0, 0.5),
+        ("exitTaper", tl!("Exit Taper:"), 0.0, 0.5),
+        ("pressure", tl!("Pressure:"), 0.0, 100.0),
+    ] {
+        let current = opts[key].as_f64();
+        let field = NumberField::new(label, Bind::given(current)).id_salt(key).range(lo..=hi).show(ui);
+        if let Some(v) = field.value().copied().flatten()
+            && current.is_none_or(|c| (c - v).abs() > 1e-9)
+        {
+            set.push((key, v));
+        }
+    }
+    for (key, value) in set {
+        let _ = app.run("tool.setOption", json!({"key": key, "value": value}));
+    }
+    let after = app.session.tool_options();
+    let angle = after["angleStart"].as_f64().unwrap_or(60.0);
+    let width = after["size"].as_f64().unwrap_or(11.0);
+    let roundness = after["roundness"].as_f64().unwrap_or(0.15);
+    nib_sample(ui, angle, width, roundness);
+}
+
+/// The nib at its numbers: an ellipse turned to the angle the pen holds on the page, as long as the
+/// nib cuts and as round as its cut is, so the panel shows the pen and not only its figures.
+fn nib_sample(ui: &mut Ui, angle: f64, width: f64, roundness: f64) {
+    let height = 72.0;
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(ui.available_width().min(240.0), height), egui::Sense::hover());
+    let centre = rect.center();
+    let half = (width as f32 * 0.5).clamp(1.5, height * 0.45);
+    let thin = (half * roundness as f32).clamp(0.5, half);
+    let (sin, cos) = (angle.to_radians() as f32).sin_cos();
+    // The page's y runs down, so an angle counted counter-clockwise on the page is (cos, -sin).
+    let along = egui::vec2(cos, -sin);
+    let across = egui::vec2(sin, cos);
+    let points: Vec<egui::Pos2> = (0..32)
+        .map(|i| {
+            let t = i as f32 / 32.0 * std::f32::consts::TAU;
+            centre + along * (half * t.cos()) + across * (thin * t.sin())
+        })
+        .collect();
+    let ink = ui.visuals().text_color();
+    let fill = ui.visuals().weak_text_color();
+    ui.painter().add(egui::Shape::convex_polygon(points, fill, egui::Stroke::new(1.0, ink)));
 }
