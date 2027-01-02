@@ -4,7 +4,8 @@
 
 use craft::behavior::Mixed;
 use craft::ui::buttons::Button;
-use craft::ui::contract::{Bind, Entry, Props as _, Show as _};
+use craft::ui::contract::{Bind, Entry, LabelScheme, Props as _, Show as _, ShowContainer as _};
+use craft::ui::layout_components::Stack;
 use craft::ui::display::{Shade, Text};
 use craft::ui::pickers::Select;
 use craft::ui::style::Variant;
@@ -64,6 +65,13 @@ impl Default for Form {
 }
 
 pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
+    // The fields are named beside them, as the Properties panel's are: a number field shows its
+    // number, and the name it is of comes from the form's label column.
+    Stack::new().fill_width().labels(LabelScheme::Form).show(ui, |ui, _| body(app, ui));
+}
+
+/// The panel's controls, in the form [`show`] lays out.
+fn body(app: &mut VectorcraftApp, ui: &mut Ui) {
     let ctx = ui.ctx().clone();
     let mut form: Form = pstate(&ctx, ID);
     let before = form.clone();
