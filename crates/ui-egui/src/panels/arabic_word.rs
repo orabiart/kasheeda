@@ -466,6 +466,27 @@ fn pen_section(app: &mut VectorcraftApp, ui: &mut Ui) {
     if let Some(shape) = shape {
         let _ = app.run("tool.setOption", json!({"key": "nibShape", "value": shape}));
     }
+    // The pen as a brush of its own, written into the user's brush library: a pen set today is a
+    // pen again next week, in the Brushes panel, instead of a morning of setting it again.
+    if Button::new(tl!("Save Pen…")).show(ui).clicked() {
+        let name = current.and_then(|id| PENS.iter().find(|(i, _)| *i == id)).map_or("قلم", |(_, n)| *n);
+        let params = json!({
+            "angle": angle,
+            "roundness": round * 100.0,
+            "size": size.unwrap_or(11.0),
+        });
+        let made = app.run("brush.new", json!({"type": "calligraphic", "name": name, "params": params}));
+        match made {
+            Ok(made) => {
+                let saved = made["name"].as_str().unwrap_or(name).to_owned();
+                match app.run("brush.saveLibrary", json!({"user": true, "names": [saved.clone()]})) {
+                    Ok(_) => app.status(format!("{saved} ✓")),
+                    Err(e) => app.status(e),
+                }
+            }
+            Err(e) => app.status(e),
+        }
+    }
     let after = app.session.tool_options();
     nib_sample(ui, after["angleStart"].as_f64().unwrap_or(60.0), after["size"].as_f64().unwrap_or(11.0), after["roundness"].as_f64().unwrap_or(0.15));
 }
