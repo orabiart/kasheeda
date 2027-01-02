@@ -16,7 +16,7 @@ use vectorcraft_doc::{Node, StrokeLayer};
 use vectorcraft_geom::{BezPath, PathData, SubPath};
 
 use crate::calli::{Nib, TaggedContour, sweep_tagged};
-use crate::track::tracks;
+use crate::track::{Track, tracks};
 use crate::{NibShape, filled, tolerance};
 
 /// How much wider a nib pressed all the way into the page is than a light one, as a share of its
@@ -63,6 +63,13 @@ pub struct ArabicPen {
     /// ([`Self::pressure_scale`]): the nib's angle, the shape of its cut and the stroke's path stay
     /// as they are, and only the width changes.
     pub pressure: f64,
+    /// How far the nib turns with the way the stroke travels, 0..=100: 0 is the nib held at one
+    /// angle on the page, which is the classical reed pen — a straight stroke keeps one weight and
+    /// a curve goes thin and thick as its direction turns under the nib. 100 turns the nib by the
+    /// whole of the stroke's own turn, so it keeps one angle to the way it is going and the stroke
+    /// is one weight all along. Between the two the nib leans into the turn. A stroke written
+    /// before there was a follow holds its angle, as every pen did.
+    pub follow: f64,
 }
 
 impl Default for ArabicPen {
@@ -79,6 +86,7 @@ impl Default for ArabicPen {
             nib_shape: NibShape::Ellipse,
             dryness: 0.0,
             pressure: 0.0,
+            follow: 0.0,
         }
     }
 }
@@ -120,6 +128,12 @@ impl ArabicPen {
         1.0 + (self.pressure.clamp(0.0, 100.0) / 100.0) * PRESSURE_WIDTH
     }
 
+    /// How much of the stroke's own turn the nib takes, 0..=1: 0 holds the nib on the page, 1 turns
+    /// it by the whole of the turn.
+    pub fn follow_share(&self) -> f64 {
+        (self.follow / 100.0).clamp(0.0, 1.0)
+    }
+
     /// The nib's width in the body of the stroke: `size` at the stroke's `weight`, spread by how
     /// hard the hand presses. The terminals thin over a share of this width, so a pressed pen also
     /// lifts off over a longer stretch, as the same reed would.
@@ -156,8 +170,16 @@ impl ArabicPen {
     /// The nib at fraction `f` of a stroke whose hand turned it at `turns`: the angle through the
     /// turns, the width from the pen's own size and tapers. No turns is the plain one-angle pen.
     /// `entry` and `exit` are the tapers as fractions of the stroke's length.
-    fn nib_turned(&self, turns: &[NibTurn], f: f64, weight: f64, entry: f64, exit: f64) -> Nib {
-        let angle = if turns.is_empty() { self.angle_at(f) } else { angle_with_turns(self, turns, f) };
+    fn nib_turned(&self, turns: &[NibTurn], travel: &[(f64, f64)], f: f64, weight: f64, entry: f64, exit: f64) -> Nib {
+        let angle = if !turns.is_empty() {
+            // A hand's turn is the calligrapher's own: it is where they put the nib, so it holds
+            // over the follow rather than being added to it.
+            angle_with_turns(self, turns, f)
+        } else if travel.is_empty() {
+            self.angle_at(f)
+        } else {
+            self.angle_start + self.follow_share() * travel_at(travel, f)
+        };
         let scale = self.width_scale_in(f, entry, exit);
         Nib::new(angle, self.roundness.clamp(0.01, 1.0), self.width(weight) * scale).shaped(self.nib_shape)
     }
@@ -200,6 +222,63 @@ pub fn angle_with_turns(pen: &ArabicPen, turns: &[NibTurn], f: f64) -> f64 {
     // given to the end of the stroke, the way a calligrapher does not twist the pen back. (Line
     // Vector's "return to the base angle after each stroke" is off by default for the same reason.)
     prev.1
+}
+
+/// How far the stroke's own direction has turned by fraction `f`, in degrees: `angles` holds
+/// `(f, degrees)` at the track's vertices, counted from the way the stroke started.
+fn travel_at(angles: &[(f64, f64)], f: f64) -> f64 {
+    let f = f.clamp(0.0, 1.0);
+    let Some(&(first_f, first)) = angles.first() else { return 0.0 };
+    if f <= first_f {
+        return first;
+    }
+    for pair in angles.windows(2) {
+        let ((a_f, a), (b_f, b)) = (pair[0], pair[1]);
+        if f <= b_f {
+            let span = b_f - a_f;
+            let local = if span > 1e-12 { (f - a_f) / span } else { 1.0 };
+            return a + (b - a) * local;
+        }
+    }
+    angles.last().map_or(0.0, |&(_, a)| a)
+}
+
+/// The stroke's own turn along `t`: at each vertex, how far the direction of travel has turned from
+/// the way the stroke started, in degrees, unwrapped so a stroke that goes round keeps turning one
+/// way instead of jumping where the angle passes ±180°. Empty for a track with no length.
+pub fn travel_turns(t: &Track) -> Vec<(f64, f64)> {
+    let len = t.len();
+    if len <= 1e-12 || t.tangents.is_empty() {
+        return Vec::new();
+    }
+    let mut out = Vec::with_capacity(t.tangents.len());
+    let mut acc = 0.0;
+    let mut prev: Option<f64> = None;
+    for (i, tg) in t.tangents.iter().enumerate() {
+        // The pen's angles run counter-clockwise on a page whose y runs down, as `Nib::new` reads
+        // them, so the direction of travel is measured the same way.
+        let a = (-tg.y).atan2(tg.x).to_degrees();
+        if let Some(prev) = prev {
+            let mut d = a - prev;
+            while d > 180.0 {
+                d -= 360.0;
+            }
+            while d < -180.0 {
+                d += 360.0;
+            }
+            acc += d;
+        }
+        prev = Some(a);
+        let f = t.cum.get(i).copied().unwrap_or(0.0) / len;
+        out.push((f, acc));
+    }
+    // The first vertex is the stroke's start: the turn is counted from it.
+    if let Some(&(_, first)) = out.first() {
+        for entry in &mut out {
+            entry.1 -= first;
+        }
+    }
+    out
 }
 
 /// A named starting pen for a script style. The numbers are starting values to tune by eye, not
@@ -299,7 +378,11 @@ pub fn arabic_pen_tagged_turned(pen: &ArabicPen, turns: &[NibTurn], bp: &BezPath
         // The terminals thin over the same stretch whatever the stroke's length: a taper is how far
         // the reed lifts, in nib widths, so it is the nib and not the stroke that sets it.
         let (entry, exit) = (ArabicPen::taper_fraction(pen.entry_taper, size, t.len()), ArabicPen::taper_fraction(pen.exit_taper, size, t.len()));
-        let nib = |f: f64| pen.nib_turned(turns, f, weight, entry, exit);
+        // The stroke's own turn along this track, when the nib follows it: a hand's turns are the
+        // calligrapher's own and are taken as they are, so a stroke that carries one is not turned
+        // by the path as well.
+        let travel = if turns.is_empty() && pen.follow_share() > 0.0 { travel_turns(t) } else { Vec::new() };
+        let nib = |f: f64| pen.nib_turned(turns, &travel, f, weight, entry, exit);
         let step = Some((t.len() / 1024.0).max(0.25));
         if ribs.is_empty() {
             out.extend(sweep_tagged(t, &nib, step));
