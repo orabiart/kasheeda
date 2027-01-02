@@ -1137,6 +1137,17 @@ fn cards_demo(app: &mut VectorcraftApp) {
     if let Some(id) = id {
         let _ = app.run("select.set", serde_json::json!({ "ids": [id] }));
     }
+    // The picture is of the cards' bodies: a first start opens them folded to their titles, and
+    // three bare title strips over the artwork read as panels that did not draw.
+    for card in [
+        vectorcraft_ui_egui::state::Card::Properties,
+        vectorcraft_ui_egui::state::Card::Layers,
+        vectorcraft_ui_egui::state::Card::History,
+    ] {
+        let state = app.ui.floating_cards.state_mut(card);
+        state.closed = false;
+        state.collapsed = false;
+    }
 }
 
 #[cfg(all(test, feature = "wgpu"))]

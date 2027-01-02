@@ -420,6 +420,15 @@ fn body_scrolled(app: &mut VectorcraftApp, ui: &mut Ui, size: Vec2, body: fn(&mu
     let rect = Rect::from_min_size(ui.cursor().min, size);
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(rect));
     child.set_clip_rect(rect.intersect(ui.clip_rect()));
+    // KASHEEDA: the card's scroll bar floats and keeps out of sight until the pointer is over the
+    // card. A solid one draws a dark dash down the card's edge at rest — the left edge in a
+    // right-to-left window — and it reads as a mark that belongs to nothing.
+    {
+        let scroll = &mut child.style_mut().spacing.scroll;
+        scroll.floating = true;
+        scroll.dormant_handle_opacity = 0.0;
+        scroll.dormant_background_opacity = 0.0;
+    }
     egui::ScrollArea::vertical()
         .id_salt("kasheeda-properties-scroll")
         .max_height(rect.height())

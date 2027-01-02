@@ -1785,3 +1785,42 @@ fn logo_construction_sheet_shot() {
     img.save(format!("{dir}/logo-construction.png")).expect("save");
     println!("saved logo-construction {}x{}", img.width(), img.height());
 }
+
+/// The three floating cards whole: the Properties card reading the selection, the Layers tree with
+/// the page's own layer and objects, and the History with the steps that made them. A first start
+/// opens them folded to their titles, so this is the picture of what a click on each title gives —
+/// and of a card's scroll bar, which must not draw as a dark dash at rest.
+#[test]
+fn floating_cards_shot() {
+    use egui_kittest::TestRenderer;
+    let mut app = app_with_a_document();
+    app.run("shape.rectangle", json!({"x": 60, "y": 60, "width": 120, "height": 80})).unwrap();
+    app.run("text.create", json!({"x": 90, "y": 220, "text": "كشيدة", "size": 64})).unwrap();
+    app.run("select.all", json!({})).unwrap();
+    for card in [crate::state::Card::Properties, crate::state::Card::Layers, crate::state::Card::History] {
+        let state = app.ui.floating_cards.state_mut(card);
+        state.closed = false;
+        state.collapsed = false;
+    }
+    let shown = Rc::new(RefCell::new(app));
+    let drawn = Rc::clone(&shown);
+    let mut fixture = Fixture::new(move |ui| drawn.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = shown.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    fixture.direction(craft::ui::runtime::env::Direction::Rtl);
+    shown.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    for _ in 0..10 {
+        crate::testing::arabic_frame(&shown, &mut fixture);
+    }
+    let Some(dir) = std::env::var("KASHEEDA_SHOT_DIR").ok() else { return };
+    let mut paint = fixture.take_paint().expect("paint");
+    let _render = crate::testing::render_lock();
+    let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+    renderer.handle_delta(&mut paint.textures_delta);
+    let img = renderer.render(fixture.ctx(), &paint).expect("render");
+    img.save(format!("{dir}/kasheeda-cards.png")).expect("save");
+    println!("saved kasheeda-cards {}x{}", img.width(), img.height());
+}
