@@ -1,7 +1,7 @@
 //! Panel bodies: what the dock area ([`crate::panel_docking`]) draws inside a docked, floating or
 //! flyout panel.
 
-use craft::ui::contract::{Props as _, Scroll, Show as _, ShowContainer as _};
+use craft::ui::contract::{Props as _, Scroll, ShowContainer as _};
 use craft::ui::display::{Shade, Text};
 use craft::ui::layout_components::Stack;
 use egui::Ui;

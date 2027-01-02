@@ -58,7 +58,7 @@ const CARD_OUT: f32 = CARD_W + INNER + 2.0;
 /// key is left for the canvas, as before.
 /// Whether the Properties card draws this frame: open, and either something is selected or the card
 /// is pinned, which is the condition [`properties`] itself returns early on.
-pub(crate) fn properties_shown(app: &mut VectorcraftApp) -> bool {
+pub(crate) fn properties_shown(app: &VectorcraftApp) -> bool {
     let cards = &app.ui.floating_cards;
     !cards.properties.closed && (cards.properties.pinned || app.selection_bounds().is_some())
 }
