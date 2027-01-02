@@ -1794,8 +1794,11 @@ fn logo_construction_sheet_shot() {
 fn floating_cards_shot() {
     use egui_kittest::TestRenderer;
     let mut app = app_with_a_document();
+    // The word is drawn by the Arabic word command, not by type in the system font: the runners have
+    // no Arabic type to shape with, and a fallback font draws the dots apart from the letters.
+    app.session.prefs.interface_language = "ar".to_owned();
     app.run("shape.rectangle", json!({"x": 60, "y": 60, "width": 120, "height": 80})).unwrap();
-    app.run("text.create", json!({"x": 90, "y": 220, "text": "كشيدة", "size": 64})).unwrap();
+    app.run("shape.arabicWord", json!({"text": "كشيدة", "style": "naskh", "size": 64, "x": 90, "y": 220})).unwrap();
     app.run("select.all", json!({})).unwrap();
     for card in [crate::state::Card::Properties, crate::state::Card::Layers, crate::state::Card::History] {
         let state = app.ui.floating_cards.state_mut(card);
