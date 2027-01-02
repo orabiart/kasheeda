@@ -4,8 +4,7 @@
 
 use craft::behavior::Mixed;
 use craft::ui::buttons::Button;
-use craft::ui::contract::{Bind, Entry, LabelScheme, Props as _, Show as _, ShowContainer as _};
-use craft::ui::layout_components::Stack;
+use craft::ui::contract::{Bind, Entry, Props as _, Show as _};
 use craft::ui::display::{Shade, Text};
 use craft::ui::pickers::Select;
 use craft::ui::style::Variant;
@@ -65,13 +64,6 @@ impl Default for Form {
 }
 
 pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
-    // The fields are named beside them, as the Properties panel's are: a number field shows its
-    // number, and the name it is of comes from the form's label column.
-    Stack::new().fill_width().labels(LabelScheme::Form).show(ui, |ui, _| body(app, ui));
-}
-
-/// The panel's controls, in the form [`show`] lays out.
-fn body(app: &mut VectorcraftApp, ui: &mut Ui) {
     let ctx = ui.ctx().clone();
     let mut form: Form = pstate(&ctx, ID);
     let before = form.clone();
@@ -91,17 +83,23 @@ fn body(app: &mut VectorcraftApp, ui: &mut Ui) {
         form.style = style.clone();
     }
 
-    let size = NumberField::new(tl!("Size:"), Bind::given(Some(form.size))).id_salt("arabic-word-size").range(8.0..=2000.0).show(ui);
+    let size = named(ui, tl!("Size:"), |ui| {
+        NumberField::new(tl!("Size:"), Bind::given(Some(form.size))).id_salt("arabic-word-size").range(8.0..=2000.0).show(ui)
+    });
     if let Some(n) = size.value().copied().flatten() {
         form.size = n;
     }
 
     // The kashida: which join stretches, and by how much. 0 leaves every join as the pen drew it.
-    let join = NumberField::new(tl!("Kashida Join"), Bind::given(Some(form.join))).id_salt("arabic-word-join").range(0.0..=20.0).show(ui);
+    let join = named(ui, tl!("Kashida Join"), |ui| {
+        NumberField::new(tl!("Kashida Join"), Bind::given(Some(form.join))).id_salt("arabic-word-join").range(0.0..=20.0).show(ui)
+    });
     if let Some(n) = join.value().copied().flatten() {
         form.join = n;
     }
-    let stretch = NumberField::new(tl!("Kashida Length"), Bind::given(Some(form.stretch))).id_salt("arabic-word-stretch").range(0.0..=400.0).show(ui);
+    let stretch = named(ui, tl!("Kashida Length"), |ui| {
+        NumberField::new(tl!("Kashida Length"), Bind::given(Some(form.stretch))).id_salt("arabic-word-stretch").range(0.0..=400.0).show(ui)
+    });
     if let Some(n) = stretch.value().copied().flatten() {
         form.stretch = n;
     }
@@ -368,6 +366,16 @@ const PENS: [(&str, &str); 3] = [("thuluth", "قلم ثلث"), ("naskh", "قلم
 /// The pen, whole: the pen it is, its nib's numbers with the nib drawn at them, and the angle it
 /// holds on the page as a dial and a field. Each number is written with `tool.setOption`, the call
 /// the Control bar makes, so the panel and the bar are one pen and not two.
+/// One named field: the name, then the field beside it. A number field draws only its number, so the
+/// name it is of is drawn here, in the row.
+fn named<R>(ui: &mut Ui, label: &str, field: impl FnOnce(&mut Ui) -> R) -> R {
+    ui.horizontal(|ui| {
+        Text::new(label).shade(Shade::Muted).show(ui);
+        field(ui)
+    })
+    .inner
+}
+
 fn pen_section(app: &mut VectorcraftApp, ui: &mut Ui) {
     // The pen the panel is of, by the name a calligrapher reads: قلم ثلث، قلم نسخ، قلم ديواني.
     let presets = vectorcraft_brush::arabic_pen_presets();
@@ -419,10 +427,12 @@ fn pen_section(app: &mut VectorcraftApp, ui: &mut Ui) {
     // it: 11 pt reads 11 pt on a page in points and 3.88 mm on one in millimetres.
     let widths = crate::canvas::stroke_lengths(app);
     let size = opts["size"].as_f64();
-    let width = NumberField::length(tl!("Nib Width:"), Bind::given(size), widths)
-        .id_salt("pen-nib-width")
-        .range(0.05..=2000.0)
-        .show(ui);
+    let width = named(ui, tl!("Nib Width:"), |ui| {
+        NumberField::length(tl!("Nib Width:"), Bind::given(size), widths)
+            .id_salt("pen-nib-width")
+            .range(0.05..=2000.0)
+            .show(ui)
+    });
     if let Some(v) = width.value().copied().flatten()
         && size.is_none_or(|c| (c - v).abs() > 1e-9)
     {
@@ -430,10 +440,12 @@ fn pen_section(app: &mut VectorcraftApp, ui: &mut Ui) {
     }
     // The nib's thickness as a share of its width: a flat reed cuts at 100%, a fine one near 10%.
     let round = opts["roundness"].as_f64().unwrap_or(0.15);
-    let thick = NumberField::new(tl!("Nib Thickness:"), Bind::given(Some(round * 100.0)))
-        .id_salt("pen-nib-thickness")
-        .range(1.0..=100.0)
-        .show(ui);
+    let thick = named(ui, tl!("Nib Thickness:"), |ui| {
+        NumberField::new(tl!("Nib Thickness:"), Bind::given(Some(round * 100.0)))
+            .id_salt("pen-nib-thickness")
+            .range(1.0..=100.0)
+            .show(ui)
+    });
     if let Some(v) = thick.value().copied().flatten()
         && (v / 100.0 - round).abs() > 1e-9
     {
@@ -446,7 +458,7 @@ fn pen_section(app: &mut VectorcraftApp, ui: &mut Ui) {
         ("exitTaper", tl!("Exit Taper:"), 0.0, 0.5),
     ] {
         let current = opts[key].as_f64();
-        let field = NumberField::new(label, Bind::given(current)).id_salt(key).range(lo..=hi).show(ui);
+        let field = named(ui, label, |ui| NumberField::new(label, Bind::given(current)).id_salt(key).range(lo..=hi).show(ui));
         if let Some(v) = field.value().copied().flatten()
             && current.is_none_or(|c| (c - v).abs() > 1e-9)
         {
@@ -460,10 +472,12 @@ fn pen_section(app: &mut VectorcraftApp, ui: &mut Ui) {
     if let Some(turned) = angle_dial(ui, angle, base) {
         set.push(("angleStart", turned));
     }
-    let field = NumberField::new(tl!("Nib Angle:"), Bind::given(Some(angle)))
-        .id_salt("pen-angle")
-        .range(-180.0..=180.0)
-        .show(ui);
+    let field = named(ui, tl!("Nib Angle:"), |ui| {
+        NumberField::new(tl!("Nib Angle:"), Bind::given(Some(angle)))
+            .id_salt("pen-angle")
+            .range(-180.0..=180.0)
+            .show(ui)
+    });
     if let Some(v) = field.value().copied().flatten()
         && (v - angle).abs() > 1e-9
     {
