@@ -226,15 +226,22 @@ jobs:
           # The meter must not move with the thing it measures: the bench's own files are never
           # swapped, so both sides run the same measurement. They are listed, not hidden.
           git diff --name-only HEAD "$sha" > all-changed.txt
-          grep -E '^(crates/ui-egui/src/app/tests\.rs|apps/kasheeda-bench/|\.github/workflows/bench-lite\.yml)$' all-changed.txt > bench-owned.txt || true
-          grep -vE '^(crates/ui-egui/src/app/tests\.rs|apps/kasheeda-bench/|\.github/workflows/bench-lite\.yml)$' all-changed.txt > changed.txt || true
-          echo "== swapped (the program):"; cat changed.txt
-          echo "== kept as this branch has them (the meter):"; cat bench-owned.txt
+          # The meter, never swapped: the bench's own files are copied aside and put back on top of
+          # the compared tree, so both sides run the same measurement of their own program.
+          mkdir -p /tmp/bench-own
+          for f in crates/ui-egui/src/app/tests.rs apps/kasheeda-bench/src/main.rs .github/workflows/bench-lite.yml; do
+            mkdir -p "/tmp/bench-own/$(dirname "$f")"
+            cp "$f" "/tmp/bench-own/$f"
+          done
+          grep -E '^(crates/ui-egui/src/app/tests\.rs|apps/kasheeda-bench/.*|\.github/workflows/bench-lite\.yml)$' all-changed.txt > bench-owned.txt || true
+          grep -vE '^(crates/ui-egui/src/app/tests\.rs|apps/kasheeda-bench/.*|\.github/workflows/bench-lite\.yml)$' all-changed.txt > changed.txt || true
+          echo "== the program, differing between the two:"; cat changed.txt
+          echo "== the meter, kept as this branch has it:"; cat bench-owned.txt
       - name: Build once
         shell: bash
         run: |
           set -o pipefail
-          cargo test -p vectorcraft-ui-egui --no-run -j 2 2>&1 | tail -40
+          cargo test -p vectorcraft-ui-egui --no-run -j 2 2>&1 | tee build-a.log | tail -40
           free -m; df -h /
       - name: The tree as it is, first run
         shell: bash
@@ -250,27 +257,25 @@ jobs:
         run: |
           set -o pipefail
           cargo test -p vectorcraft-ui-egui --lib app::tests::lite_bench -- --exact --nocapture --test-threads=1 2>&1 | tail -60 | tee bench-a2.log
-      - name: Swap in the compared ref's files
+      - name: Check out the compared ref, with the meter put back on top
         shell: bash
         run: |
           set -o pipefail
           sha=$(cat compare-sha.txt)
-          while IFS= read -r f; do
-            [ -z "$f" ] && continue
-            mkdir -p "$(dirname "$f")"
-            if git cat-file -e "$sha:$f" 2>/dev/null; then
-              git show "$sha:$f" > "$f"
-              echo "took $f from $COMPARE_WITH"
-            else
-              rm -f "$f"
-              echo "removed $f (gone in $COMPARE_WITH)"
-            fi
-          done < changed.txt
+          # The whole commit, not a hand-picked set of files: the compared tree is exactly that
+          # commit, so nothing of ours but the meter can leak into it.
+          git checkout --detach "$sha"
+          echo "now at $(git rev-parse --short HEAD) ($COMPARE_WITH)"
+          for f in crates/ui-egui/src/app/tests.rs apps/kasheeda-bench/src/main.rs .github/workflows/bench-lite.yml; do
+            cp "/tmp/bench-own/$f" "$f"
+            echo "the meter's $f kept"
+          done
+          git status --short | head -20
       - name: Rebuild with the compared ref's files
         shell: bash
         run: |
           set -o pipefail
-          cargo test -p vectorcraft-ui-egui --no-run -j 2 2>&1 | tail -20
+          cargo test -p vectorcraft-ui-egui --no-run -j 2 2>&1 | tee build-b.log | tail -80
       - name: The compared ref, first run
         shell: bash
         env:
@@ -377,4 +382,6 @@ jobs:
             bench-a2.log
             bench-b1.log
             bench-b2.log
+            build-a.log
+            build-b.log
           if-no-files-found: warn
