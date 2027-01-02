@@ -353,34 +353,37 @@ mod tests {
     }
 }
 
+/// The three pens the panel offers, in the order a calligrapher names them, with the name the
+/// header shows: the engine's own presets carry the same ids.
+const PENS: [(&str, &str); 3] = [("thuluth", "قلم ثلث"), ("naskh", "قلم نسخ"), ("diwani", "قلم ديواني")];
+
 /// The pen, whole: the pen it is, its nib's numbers with the nib drawn at them, and the angle it
 /// holds on the page as a dial and a field. Each number is written with `tool.setOption`, the call
 /// the Control bar makes, so the panel and the bar are one pen and not two.
 fn pen_section(app: &mut VectorcraftApp, ui: &mut Ui) {
-    Text::new(tl!("Pen")).show(ui);
-    // The kinds a brush comes in. Only the pen is drawn here: the scattered, art and pattern brushes
-    // are not what this pen is, so their tabs stand closed rather than pretending to open.
+    // The pen the panel is of, by the name a calligrapher reads: قلم ثلث، قلم نسخ، قلم ديواني.
+    let presets = vectorcraft_brush::arabic_pen_presets();
+    let opts = app.session.tool_options();
+    let same = |a: Option<f64>, b: f64| a.is_some_and(|a| (a - b).abs() < 1e-9);
+    let numbers = |p: &vectorcraft_brush::ArabicPenPreset| {
+        same(opts["size"].as_f64(), p.pen.size)
+            && same(opts["angleStart"].as_f64(), p.pen.angle_start)
+            && same(opts["roundness"].as_f64(), p.pen.roundness)
+            && same(opts["entryTaper"].as_f64(), p.pen.entry_taper)
+            && same(opts["exitTaper"].as_f64(), p.pen.exit_taper)
+            && same(opts["pressure"].as_f64(), p.pen.pressure)
+    };
+    let current = PENS.iter().find(|(id, _)| presets.iter().find(|p| p.id == *id).is_some_and(&numbers)).map(|(id, _)| *id);
+    // The header: the pen's own name, then the kinds a brush comes in. Only the pen is drawn here:
+    // the scattered, art and pattern brushes are not what this pen is, so their tabs stand closed.
+    Text::new(current.and_then(|id| PENS.iter().find(|(i, _)| *i == id)).map_or("القلم", |(_, name)| *name)).show(ui);
     ui.horizontal_wrapped(|ui| {
         let _ = Button::new(tl!("Pen")).variant(Variant::PRIMARY).show(ui);
         let _ = Button::new(tl!("Scatter")).enabled(false).show(ui);
         let _ = Button::new(tl!("Art")).enabled(false).show(ui);
         let _ = Button::new(tl!("Pattern")).enabled(false).show(ui);
     });
-    let presets = vectorcraft_brush::arabic_pen_presets();
-    let opts = app.session.tool_options();
-    let same = |a: Option<f64>, b: f64| a.is_some_and(|a| (a - b).abs() < 1e-9);
-    let current = presets
-        .iter()
-        .find(|p| {
-            same(opts["size"].as_f64(), p.pen.size)
-                && same(opts["angleStart"].as_f64(), p.pen.angle_start)
-                && same(opts["roundness"].as_f64(), p.pen.roundness)
-                && same(opts["entryTaper"].as_f64(), p.pen.entry_taper)
-                && same(opts["exitTaper"].as_f64(), p.pen.exit_taper)
-                && same(opts["pressure"].as_f64(), p.pen.pressure)
-        })
-        .map(|p| p.id);
-    let entries: Vec<Entry<&'static str>> = presets.iter().map(|p| Entry::new(p.id, p.name_ar)).collect();
+    let entries: Vec<Entry<&'static str>> = PENS.iter().map(|(id, name)| Entry::new(*id, *name)).collect();
     let picked = Select::new(tl!("Pen:"), Bind::given(current.map_or(Mixed::Mixed, Mixed::Same)), &entries)
         .show(ui)
         .events
