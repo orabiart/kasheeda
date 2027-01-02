@@ -522,7 +522,11 @@ fn pen_section(app: &mut VectorcraftApp, ui: &mut Ui) {
 /// the angle a stroke is drawn with is the pen's, not the pointer's.
 fn angle_dial(ui: &mut Ui, angle: f64, base: f64) -> Option<f64> {
     let side = 104.0;
-    let (rect, response) = ui.allocate_exact_size(egui::vec2(side, side), egui::Sense::click());
+    // A name of its own: the dial is a bare allocated rect, and with the pen drawn before the word's
+    // fields its automatic id met the angle field's and egui painted "second use of widget id" over
+    // both. The picture of the panel is where that showed.
+    let (rect, response) =
+        ui.push_id("pen-angle-dial", |ui| ui.allocate_exact_size(egui::vec2(side, side), egui::Sense::click())).inner;
     let centre = rect.center();
     let radius = side * 0.42;
     let ink = ui.visuals().text_color();
