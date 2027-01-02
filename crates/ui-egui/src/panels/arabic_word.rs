@@ -179,7 +179,7 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
     }
     // KASHEEDA: the pen's own numbers, in the panel and not only in the Control bar, with the nib
     // drawn at them: the angle it holds on the page, how wide it cuts and how round the cut is.
-    pen_numbers(app, ui);
+    pen_section(app, ui);
     if !has_text {
         Text::new(tl!("Type a word, choose a pen, then Place Word.")).shade(Shade::Muted).show(ui);
     }
@@ -353,12 +353,59 @@ mod tests {
     }
 }
 
-/// The Arabic pen's numbers in the panel, each one written with `tool.setOption` as the Control
-/// bar writes it, and the nib drawn at them.
-fn pen_numbers(app: &mut VectorcraftApp, ui: &mut Ui) {
+/// The pen, whole: the pen it is, its nib's numbers with the nib drawn at them, and the angle it
+/// holds on the page as a dial and a field. Each number is written with `tool.setOption`, the call
+/// the Control bar makes, so the panel and the bar are one pen and not two.
+fn pen_section(app: &mut VectorcraftApp, ui: &mut Ui) {
     Text::new(tl!("Pen")).show(ui);
+    // The kinds a brush comes in. Only the pen is drawn here: the scattered, art and pattern brushes
+    // are not what this pen is, so their tabs stand closed rather than pretending to open.
+    ui.horizontal_wrapped(|ui| {
+        let _ = Button::new(tl!("Pen")).variant(Variant::PRIMARY).show(ui);
+        let _ = Button::new(tl!("Scatter")).enabled(false).show(ui);
+        let _ = Button::new(tl!("Art")).enabled(false).show(ui);
+        let _ = Button::new(tl!("Pattern")).enabled(false).show(ui);
+    });
+    let presets = vectorcraft_brush::arabic_pen_presets();
     let opts = app.session.tool_options();
+    let same = |a: Option<f64>, b: f64| a.is_some_and(|a| (a - b).abs() < 1e-9);
+    let current = presets
+        .iter()
+        .find(|p| {
+            same(opts["size"].as_f64(), p.pen.size)
+                && same(opts["angleStart"].as_f64(), p.pen.angle_start)
+                && same(opts["roundness"].as_f64(), p.pen.roundness)
+                && same(opts["entryTaper"].as_f64(), p.pen.entry_taper)
+                && same(opts["exitTaper"].as_f64(), p.pen.exit_taper)
+                && same(opts["pressure"].as_f64(), p.pen.pressure)
+        })
+        .map(|p| p.id);
+    let entries: Vec<Entry<&'static str>> = presets.iter().map(|p| Entry::new(p.id, p.name_ar)).collect();
+    let picked = Select::new(tl!("Pen:"), Bind::given(current.map_or(Mixed::Mixed, Mixed::Same)), &entries)
+        .show(ui)
+        .events
+        .committed()
+        .copied();
     let mut set: Vec<(&'static str, f64)> = Vec::new();
+    let mut shape: Option<&'static str> = None;
+    if let Some(id) = picked
+        && let Some(p) = presets.iter().find(|p| p.id == id)
+    {
+        for (key, value) in [
+            ("size", p.pen.size),
+            ("angleStart", p.pen.angle_start),
+            ("roundness", p.pen.roundness),
+            ("entryTaper", p.pen.entry_taper),
+            ("exitTaper", p.pen.exit_taper),
+            ("pressure", p.pen.pressure),
+        ] {
+            set.push((key, value));
+        }
+        shape = Some(p.pen.nib_shape.id());
+        set.push(("dryness", p.pen.dryness));
+    }
+    // The nib's width is a length in points, shown in the unit the document is in, as the bar shows
+    // it: 11 pt reads 11 pt on a page in points and 3.88 mm on one in millimetres.
     let widths = crate::canvas::stroke_lengths(app);
     let size = opts["size"].as_f64();
     let width = NumberField::length(tl!("Nib Width:"), Bind::given(size), widths)
@@ -370,12 +417,21 @@ fn pen_numbers(app: &mut VectorcraftApp, ui: &mut Ui) {
     {
         set.push(("size", v));
     }
+    // The nib's thickness as a share of its width: a flat reed cuts at 100%, a fine one near 10%.
+    let round = opts["roundness"].as_f64().unwrap_or(0.15);
+    let thick = NumberField::new(tl!("Nib Thickness:"), Bind::given(Some(round * 100.0)))
+        .id_salt("pen-nib-thickness")
+        .range(1.0..=100.0)
+        .show(ui);
+    if let Some(v) = thick.value().copied().flatten()
+        && (v / 100.0 - round).abs() > 1e-9
+    {
+        set.push(("roundness", v / 100.0));
+    }
     for (key, label, lo, hi) in [
-        ("angleStart", tl!("Nib Angle:"), -180.0, 180.0),
-        ("roundness", tl!("Roundness:"), 0.01, 1.0),
+        ("pressure", tl!("Pressure:"), 0.0, 100.0),
         ("entryTaper", tl!("Entry Taper:"), 0.0, 0.5),
         ("exitTaper", tl!("Exit Taper:"), 0.0, 0.5),
-        ("pressure", tl!("Pressure:"), 0.0, 100.0),
     ] {
         let current = opts[key].as_f64();
         let field = NumberField::new(label, Bind::given(current)).id_salt(key).range(lo..=hi).show(ui);
@@ -385,14 +441,55 @@ fn pen_numbers(app: &mut VectorcraftApp, ui: &mut Ui) {
             set.push((key, v));
         }
     }
+    // The angle the pen holds on the page: the dial and the field write the same number.
+    let angle = opts["angleStart"].as_f64().unwrap_or(60.0);
+    if let Some(turned) = angle_dial(ui, angle) {
+        set.push(("angleStart", turned));
+    }
+    let field = NumberField::new(tl!("Nib Angle:"), Bind::given(Some(angle)))
+        .id_salt("pen-angle")
+        .range(-180.0..=180.0)
+        .show(ui);
+    if let Some(v) = field.value().copied().flatten()
+        && (v - angle).abs() > 1e-9
+    {
+        set.push(("angleStart", v));
+    }
     for (key, value) in set {
         let _ = app.run("tool.setOption", json!({"key": key, "value": value}));
     }
+    if let Some(shape) = shape {
+        let _ = app.run("tool.setOption", json!({"key": "nibShape", "value": shape}));
+    }
     let after = app.session.tool_options();
-    let angle = after["angleStart"].as_f64().unwrap_or(60.0);
-    let width = after["size"].as_f64().unwrap_or(11.0);
-    let roundness = after["roundness"].as_f64().unwrap_or(0.15);
-    nib_sample(ui, angle, width, roundness);
+    nib_sample(ui, after["angleStart"].as_f64().unwrap_or(60.0), after["size"].as_f64().unwrap_or(11.0), after["roundness"].as_f64().unwrap_or(0.15));
+}
+
+/// The angle the pen holds on the page, as a dial: a ring, a red hand at the angle, and the number
+/// in the middle. Dragging or clicking the ring turns the hand and gives the angle it names,
+/// counted counter-clockwise from the page's x axis as the pen's own angle is.
+fn angle_dial(ui: &mut Ui, angle: f64) -> Option<f64> {
+    let side = 104.0;
+    let (rect, response) = ui.allocate_exact_size(egui::vec2(side, side), egui::Sense::click_and_drag());
+    let centre = rect.center();
+    let radius = side * 0.42;
+    let ink = ui.visuals().text_color();
+    let faint = ui.visuals().weak_text_color();
+    let painter = ui.painter();
+    painter.circle_stroke(centre, radius, egui::Stroke::new(1.0, faint));
+    let (sin, cos) = (angle.to_radians() as f32).sin_cos();
+    let tip = centre + egui::vec2(cos, -sin) * radius;
+    painter.line_segment([centre, tip], egui::Stroke::new(2.0, egui::Color32::from_rgb(0xC2, 0x41, 0x0C)));
+    painter.text(centre, egui::Align2::CENTER_CENTER, format!("{angle:.0}°"), egui::FontId::proportional(15.0), ink);
+    if response.clicked() || response.dragged() {
+        if let Some(p) = response.interact_pointer_pos() {
+            let d = p - centre;
+            if d.length() > 4.0 {
+                return Some(((-d.y).atan2(d.x).to_degrees() as f64).round());
+            }
+        }
+    }
+    None
 }
 
 /// The nib at its numbers: an ellipse turned to the angle the pen holds on the page, as long as the
