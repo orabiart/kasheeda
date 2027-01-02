@@ -1648,3 +1648,34 @@ fn an_open_row_shows_its_adjustment_rows() {
     let rows = tree.sub_rows(&RowId::Node(rect), SubRowGroup::Effects).expect("an effects header and one row");
     assert_eq!(rows.items.len(), 1, "one adjustment, one row");
 }
+
+/// The picture a layer row shows of a text object beside the picture the canvas shows of the same
+/// object, written to `KASHEEDA_SHOT_DIR` for a person to look at. The two go through the same
+/// renderer ([`crate::panels::layers::thumbs::render`] calls `render_node_thumbnail_with`), so a
+/// difference between them is a difference in the node or in the size it is drawn at, not in which
+/// code draws it.
+#[test]
+fn a_text_objects_thumbnail_beside_its_canvas_picture() {
+    let mut app = VectorcraftApp::new(Session::new(), Default::default());
+    let run = |app: &mut VectorcraftApp, id: &str, p: serde_json::Value| app.session.execute(id, &p).unwrap();
+    run(&mut app, "file.new", json!({"width": 560, "height": 400}));
+    let word = run(&mut app, "text.create", json!({"x": 90, "y": 150, "text": "كشيدة", "size": 110}));
+    let id = NodeId(word["id"].as_u64().expect("the word's id"));
+    let Some(dir) = std::env::var("KASHEEDA_SHOT_DIR").ok() else { return };
+    let st = app.session.active().expect("a document");
+    let node = st.doc.node(id).expect("the node").clone();
+    let mut r = vectorcraft_render::Renderer::new();
+    for (name, size) in [("text-thumb", 64u32), ("text-canvas", 512u32)] {
+        let got = r
+            .render_node_thumbnail_with(&st.doc, &node, size, None, &super::thumbs::thumb_options())
+            .expect("a rendered node");
+        // A PPM rather than a PNG: no encoder is needed to look at it, and the tool that reads it
+        // converts it.
+        let mut out = format!("P6\n{} {}\n255\n", got.width, got.height).into_bytes();
+        for px in got.pixels.chunks_exact(4) {
+            out.extend_from_slice(&[px[0], px[1], px[2]]);
+        }
+        std::fs::write(format!("{dir}/{name}.ppm"), &out).expect("write");
+        println!("saved {name} {}x{}", got.width, got.height);
+    }
+}
