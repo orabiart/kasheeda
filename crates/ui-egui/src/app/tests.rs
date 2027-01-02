@@ -2100,3 +2100,35 @@ fn lite_bench() {
     // The table, once, at the end of the log: the workflow builds the same thing from the TSV.
     println!("BENCH\tdone");
 }
+
+/// The Brushes panel as it opens: the library itself, each brush drawn as the stroke it makes.
+/// Mohammed asked for a brush library while holding a build that has one. Saves `brushes-panel.png`
+/// in `KASHEEDA_SHOT_DIR`.
+#[test]
+fn brushes_panel_shot() {
+    use egui_kittest::TestRenderer;
+    let mut app = app_with_a_document();
+    app.session.prefs.interface_language = "ar".to_owned();
+    app.run("window.panel", json!({"panel": "brushes"})).expect("the Brushes panel");
+    let shown = Rc::new(RefCell::new(app));
+    let drawn = Rc::clone(&shown);
+    let mut fixture = Fixture::new(move |ui| drawn.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    let host = shown.borrow().host.clone();
+    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
+    fixture.direction(craft::ui::runtime::env::Direction::Rtl);
+    shown.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    fixture.record_paint();
+    for _ in 0..10 {
+        crate::testing::arabic_frame(&shown, &mut fixture);
+    }
+    let Some(dir) = std::env::var("KASHEEDA_SHOT_DIR").ok() else { return };
+    let mut paint = fixture.take_paint().expect("paint");
+    let _render = crate::testing::render_lock();
+    let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+    renderer.handle_delta(&mut paint.textures_delta);
+    let img = renderer.render(fixture.ctx(), &paint).expect("render");
+    img.save(format!("{dir}/brushes-panel.png")).expect("save");
+    println!("saved brushes-panel {}x{}", img.width(), img.height());
+}
