@@ -24,8 +24,10 @@ on:
 # question, not two builds racing for the same small machine. Nine full runs at once is what killed
 # runners mid-build and left no log behind.
 concurrency:
-  group: ci-${{ github.ref_name }}
-  cancel-in-progress: true
+  # KASHEEDA: as windows-thin, a run of its own per build, so a light run on a branch and a full one
+  # do not cancel each other. Standard runners in a public repository cost nothing.
+  group: ci-${{ github.ref_name }}-${{ github.run_id }}
+  cancel-in-progress: false
 jobs:
   build:
     # The whole suite: once a day, or on request. `light` below is what a path branch is checked

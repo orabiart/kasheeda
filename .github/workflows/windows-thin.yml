@@ -20,8 +20,11 @@ on:
     branches: [main]
     paths: [".github/workflows/windows.yml", "Cargo.lock"]
 concurrency:
-  group: windows-thin
-  cancel-in-progress: true
+  # KASHEEDA: a run of its own per build, so two builds of this branch can run side by side instead
+  # of cancelling one another. Standard runners in a public repository cost nothing, so a second
+  # build is a second runner, not a bill.
+  group: windows-thin-${{ github.run_id }}
+  cancel-in-progress: false
 jobs:
   portable:
     runs-on: windows-latest

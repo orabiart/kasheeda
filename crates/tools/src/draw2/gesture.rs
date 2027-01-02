@@ -157,6 +157,11 @@ pub struct GestureTool {
     /// Pencil and the Paintbrush, so a stroke keeps as many points at any zoom (#5729), and for the
     /// Smooth tool, so a drag smooths as much at any zoom; in points for the Blob Brush.
     pub fidelity: f64,
+    /// How steadily the Arabic Pen follows the hand, 0 to 100: each sample lands part of the way
+    /// from where the last one left the nib to where the hand is now, so a hand that shakes draws
+    /// a line that does not. 0 is the hand exactly, and a pen written before there was a
+    /// steadiness is 0.
+    pub steadiness: f64,
     /// Brush / eraser diameter in points (the Eraser's across its tip's long axis).
     pub size: f64,
     /// Blob Brush and Eraser Tool Options' Size mode: Fixed, Pressure or Stylus Wheel for the Blob
@@ -913,6 +918,7 @@ impl GestureTool {
             connect_to: vec![],
             redraw: None,
             fidelity,
+            steadiness: 0.0,
             size: 10.0,
             size_mode: Variation::Fixed,
             size_variation: 0.0,
@@ -1003,6 +1009,16 @@ impl GestureTool {
     /// Add a stroke sample, with the pen's pressure, tilt, rotation and wheel of the event `ev`
     /// there.
     fn push(&mut self, p: Point, ev: &PointerEvent) {
+        // Hand steadiness: the nib follows the hand less closely, each sample landing part of the
+        // way from the last one to where the hand is now. At 100 a tenth of the hand's move is
+        // taken, which steadies a shake and still lets a letter turn.
+        let p = match (self.id, self.steadiness, self.points.last()) {
+            ("arabicPen", s, Some(last)) if s > 0.0 => {
+                let k = 1.0 - (s / 100.0).clamp(0.0, 1.0) * 0.9;
+                Point::new(last.x + (p.x - last.x) * k, last.y + (p.y - last.y) * k)
+            }
+            _ => p,
+        };
         if let Some(last) = self.points.last() {
             self.length += last.distance(p);
         }
@@ -2248,7 +2264,8 @@ impl Tool for GestureTool {
                     "exitTaper": self.pen.exit_taper,
                     "nibShape": self.pen.nib_shape.id(),
                     "dryness": self.pen.dryness,
-                    "pressure": self.pen.pressure
+                    "pressure": self.pen.pressure,
+                    "steadiness": self.steadiness
                 })
             }
             "smooth" => json!({"fidelity": self.fidelity, "smoothness": self.smoothness}),
@@ -2302,6 +2319,7 @@ impl Tool for GestureTool {
             // How hard the hand presses, 0..=100: the sweep spreads the nib by it and leaves its
             // angle alone, so a pressed stroke is the same shape, wider.
             "pressure" if self.id == "arabicPen" => self.pen.pressure = v.as_f64().unwrap_or(self.pen.pressure).clamp(0.0, 100.0),
+            "steadiness" if self.id == "arabicPen" => self.steadiness = v.as_f64().unwrap_or(self.steadiness).clamp(0.0, 100.0),
             "fidelity" => self.fidelity = v.as_f64().unwrap_or(self.fidelity).clamp(super::min_fidelity(self.id), 100.0),
             "size" => self.size = v.as_f64().unwrap_or(self.size).clamp(0.1, 1000.0),
             // The Blob Brush's Size is Fixed, Pressure or Stylus Wheel; the Eraser's Angle,
@@ -2358,6 +2376,7 @@ impl Tool for GestureTool {
             "entryTaper" | "exitTaper" if self.id == "arabicPen" => c::number(key, v, 0.0, 0.5),
             "dryness" if self.id == "arabicPen" => c::number(key, v, 0.0, 100.0),
             "pressure" if self.id == "arabicPen" => c::number(key, v, 0.0, 100.0),
+            "steadiness" if self.id == "arabicPen" => c::number(key, v, 0.0, 100.0),
             "nibShape" if self.id == "arabicPen" => c::one_of(key, v, &["ellipse", "rect"]),
             "fidelity" => c::number(key, v, super::min_fidelity(self.id), 100.0),
             "smoothFidelity" => c::number(key, v, super::min_fidelity("smooth"), 100.0),

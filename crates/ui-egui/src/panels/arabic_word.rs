@@ -433,6 +433,7 @@ fn pen_section(app: &mut VectorcraftApp, ui: &mut Ui) {
     }
     for (key, label, lo, hi) in [
         ("pressure", tl!("Pressure in Width:"), 0.0, 100.0),
+        ("steadiness", tl!("Hand Steadiness:"), 0.0, 100.0),
         ("entryTaper", tl!("Entry Taper:"), 0.0, 0.5),
         ("exitTaper", tl!("Exit Taper:"), 0.0, 0.5),
     ] {
