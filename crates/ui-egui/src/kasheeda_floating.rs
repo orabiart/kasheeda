@@ -56,6 +56,13 @@ const CARD_OUT: f32 = CARD_W + INNER + 2.0;
 
 /// Escape closes the active card, before the canvas pass reads the key. Without an active card the
 /// key is left for the canvas, as before.
+/// Whether the Properties card draws this frame: open, and either something is selected or the card
+/// is pinned, which is the condition [`properties`] itself returns early on.
+pub(crate) fn properties_shown(app: &mut VectorcraftApp) -> bool {
+    let cards = &app.ui.floating_cards;
+    !cards.properties.closed && (cards.properties.pinned || app.selection_bounds().is_some())
+}
+
 pub(crate) fn escape(app: &mut VectorcraftApp, ctx: &egui::Context) {
     if app.ui.floating_cards.active.is_none() {
         return;
@@ -205,7 +212,13 @@ fn properties(app: &mut VectorcraftApp, ui: &mut Ui, view: &CanvasView, canvas: 
                 }
                 #[cfg(test)]
                 let body_from = craft::platform::clock::monotonic_ms();
-                if room < SCROLL_BELOW {
+                // While the art is being dragged the card draws the frame, its title and the numbers
+                // the selection is at now, and nothing else: the rest of the body is the 13.7 ms the
+                // frame cannot spare under a hand that is moving. The release draws it whole again.
+                let dragging = app.session.active().is_some_and(|st| st.interaction.is_some() || st.undo_group.is_some());
+                if dragging {
+                    body_box(app, ui, vec2(inner, room), crate::panels::properties::show_short);
+                } else if room < SCROLL_BELOW {
                     body_scrolled(app, ui, vec2(inner, room), crate::panels::properties::show);
                 } else {
                     body_box(app, ui, vec2(inner, room), crate::panels::properties::show);

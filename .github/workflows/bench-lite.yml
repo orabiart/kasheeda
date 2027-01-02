@@ -1,0 +1,372 @@
+name: bench-lite
+# KASHEEDA: the counter for "light to use" — one run, one runner, one document, one table.
+#
+# Mohammed's definition of light (29 Dec 2026): simple menus, fewer settings, a comfortable
+# workspace, fast in use, light in motion, commands that land at once. Four numbers follow from it,
+# and this workflow measures all four in ONE job on ONE runner, so a run's numbers can be compared
+# with the next run's:
+#
+#   1. a command's time      the call, to the document changed (ten commands a person uses all day)
+#   2. a frame's time        p50 and p95 while the canvas is dragged, the wheel zooms it and the
+#                            brush draws on it (the brush is the one that matters)
+#   3. a launch's time       the process's own start to its first frame (headless, Linux)
+#   4. the exposed controls  the menu rows the program draws, and the panel controls counted from
+#                            the code — a fixed number, not a timing
+#
+# Nothing here changes the program: it builds it, times it, counts it and prints the table. The
+# document is the same five thousand paths the frame work measured before (run 53118424595), built
+# by the test itself from fixed coordinates, so no file has to be carried along.
+#
+# The numbers are printed, never gated: bench numbers on this repository vary by up to 60% between
+# runners of one kind (see bench.yml), so a hard threshold would fail on the neighbour's load.
+on:
+  workflow_dispatch:
+    inputs:
+      compare_with:
+        description: "Optional ref (SHA, branch or tag) measured in the SAME run beside this one, e.g. kasheeda/perf-freeze-cards. Empty runs the bench alone."
+        type: string
+        default: ""
+  push:
+    branches: [kasheeda/bench]
+    paths:
+      - ".github/workflows/bench-lite.yml"
+      - "crates/ui-egui/src/app/tests.rs"
+concurrency:
+  # KASHEEDA: a run of its own per branch. The counter's own branch keeps pushing while a feature
+  # branch asks for a comparison, and one group made each cancel the other's measurement.
+  group: bench-lite-${{ github.ref_name }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: read
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_PROFILE_DEV_DEBUG: 0
+  CARGO_PROFILE_TEST_DEBUG: 0
+  CARGO_PROFILE_DEV_OPT_LEVEL: 0
+  CARGO_PROFILE_TEST_OPT_LEVEL: 0
+  CARGO_PROFILE_DEV_LTO: "false"
+jobs:
+  bench:
+    name: the light numbers
+    if: inputs.compare_with == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk and add swap on the big volume
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift || true
+          sudo swapoff -a || true
+          sudo fallocate -l 8G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile
+          free -m; df -h / /mnt
+      - name: System libraries
+        run: (sudo apt-get update || echo "apt update reported an error") && sudo apt-get install -y libxkbcommon-dev libwayland-dev libxcb1-dev libgtk-3-dev libssl-dev pkg-config mesa-vulkan-drivers libvulkan1 fonts-noto-core
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: bench-lite
+          cache-on-failure: true
+      - name: What this runner is
+        shell: bash
+        run: |
+          touch bench-rows.tsv
+          cpus=$(nproc)
+          model=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //' || true)
+          printf 'runner\tvCPU\t%s\tcount\n' "$cpus" >> bench-rows.tsv
+          echo "runner: $cpus vCPU, $model" | tee runner.txt
+      - name: Build the test binary
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo test -p vectorcraft-ui-egui --no-run -j 2 2>&1 | tail -80
+          free -m; df -h /
+      - name: The lite bench (frames, commands, launch, menu rows)
+        continue-on-error: true
+        shell: bash
+        env:
+          KASHEEDA_BENCH_TSV: ${{ github.workspace }}/bench-rows.tsv
+        run: |
+          set -o pipefail
+          cargo test -p vectorcraft-ui-egui --lib app::tests::lite_bench -- --exact --nocapture --test-threads=1 2>&1 | tail -150 | tee bench.log
+      - name: The command's price against the document (engine bench, release)
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          # A release build of the engine bench: the one number that says whether a command's cost
+          # grows with the document. `object.move` on two hundred selected objects, sixty times, at
+          # 1 000, 5 000 and 10 000 paths. A flat number is a command layer that does not care how
+          # much is around it; a rising one is the document read or copied on every call.
+          cargo build --release -p kasheeda-bench 2>&1 | tail -20
+          ./target/release/kasheeda-bench 2>&1 | tee bench-engine.log | grep -E 'object\.move a move' | while IFS= read -r line; do
+            name=$(printf '%s' "$line" | sed -E 's/ +[0-9]+\.[0-9]+ ms.*$//' | sed -E 's/ +$//')
+            ms=$(printf '%s' "$line" | sed -E 's/^.* ([0-9]+\.[0-9]+) ms.*$/\1/')
+            printf 'commands_doc\t%s\t%s\tms\n' "$name" "$ms" >> bench-rows.tsv
+          done
+          echo "== the engine bench's own table"
+          sed -n '/object.move a move/p' bench-engine.log || true
+      - name: The table
+        if: always()
+        shell: bash
+        run: |
+          set -o pipefail
+          touch bench-rows.tsv
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, os
+          rows = []
+          for line in open("bench-rows.tsv", encoding="utf-8", errors="replace"):
+              parts = line.rstrip("\n").split("\t")
+              if len(parts) == 4:
+                  group, name, value, unit = parts
+                  try:
+                      value = float(value)
+                  except ValueError:
+                      pass
+                  rows.append({"group": group, "name": name, "value": value, "unit": unit})
+          titles = {
+              "runner": "the runner (the same machine every run)",
+              "document": "the document (the same one every run)",
+              "startup": "3. the launch: process start to first frame",
+              "frames": "2. the frame (p50 and p95)",
+              "commands": "1. a command, from the call to the document",
+              "commands_doc": "1b. the same command as the document grows (engine bench, release build)",
+              "controls": "4. the exposed controls (a fixed count from the code)",
+          }
+          order = ["runner", "document", "startup", "frames", "commands", "commands_doc", "controls"]
+          print("\n## كشيدة — عدّاد الخفة / the lite bench\n")
+          print("> الأرقام من رانر CI ببناء opt-level 0 — مقارنة بين تشغيل وتشغيل، مش زمن المستخدم على جهازه.")
+          print("> Numbers from a CI runner built at opt-level 0: they compare one run with the next,")
+          print("> they are not a user's time on their own machine.\n")
+          if not rows:
+              print("**No rows**: the bench test printed nothing — read `bench.log` in this run's artifact.")
+          for group in order:
+              mine = [r for r in rows if r["group"] == group]
+              if not mine:
+                  continue
+              print(f"\n**{titles.get(group, group)}**\n")
+              print("| metric | value | unit |")
+              print("| --- | --- | --- |")
+              for r in mine:
+                  value = r["value"]
+                  shown = f"{value:.2f}" if isinstance(value, float) else str(value)
+                  print(f"| {r['name']} | {shown} | {r['unit']} |")
+          json.dump({"rows": rows}, open("bench.json", "w"), indent=1, sort_keys=True)
+          print("\n`bench.json` and `bench-rows.tsv` are in this run's artifacts.")
+          PY
+      - name: The log, on the summary too
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo
+            echo "### the bench log, as printed"
+            echo '```'
+            tail -60 bench.log 2>/dev/null || echo "no bench.log"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench-lite
+          path: |
+            bench-rows.tsv
+            bench.json
+            bench.log
+            bench-engine.log
+            runner.txt
+          if-no-files-found: warn
+
+  # KASHEEDA: before and after in ONE run. Bench numbers on this repository swing by more than half
+  # between runners and even between two runs on one runner, so two runs compared across time say
+  # nothing. This job measures one tree, twice, swaps in the files that differ in `compare_with`,
+  # rebuilds incrementally and measures twice more — same machine, same session, same document.
+  # It also prints the difference between the two runs of the same tree: that is the floor below
+  # which a difference is noise, not an improvement.
+  compare:
+    name: before and after, one runner
+    if: inputs.compare_with != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      CARGO_INCREMENTAL: 0
+      CARGO_PROFILE_DEV_DEBUG: 0
+      CARGO_PROFILE_TEST_DEBUG: 0
+      CARGO_PROFILE_DEV_OPT_LEVEL: 0
+      CARGO_PROFILE_TEST_OPT_LEVEL: 0
+      CARGO_PROFILE_DEV_LTO: "false"
+      COMPARE_WITH: ${{ inputs.compare_with }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk and add swap on the big volume
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift || true
+          sudo swapoff -a || true
+          sudo fallocate -l 8G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile
+          free -m; df -h / /mnt
+      - name: System libraries
+        run: (sudo apt-get update || echo "apt update reported an error") && sudo apt-get install -y libxkbcommon-dev libwayland-dev libxcb1-dev libgtk-3-dev libssl-dev pkg-config mesa-vulkan-drivers libvulkan1 fonts-noto-core
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: bench-lite
+          cache-on-failure: true
+      - name: What differs between the two
+        shell: bash
+        run: |
+          set -o pipefail
+          git fetch --depth=1 origin "$COMPARE_WITH"
+          echo "comparing $(git rev-parse --short HEAD) with $COMPARE_WITH ($(git rev-parse --short FETCH_HEAD))" | tee compare-head.txt
+          git diff --stat HEAD FETCH_HEAD | tee diff-stat.txt
+          git diff --name-only HEAD FETCH_HEAD > changed.txt
+          cat changed.txt
+          # The meter must not move with the thing it measures: a ref that changes the bench itself
+          # is not a comparison of the program.
+          if grep -qE '^(crates/ui-egui/src/app/tests\.rs|apps/kasheeda-bench/)' changed.txt; then
+            echo "::error::the compared ref changes the bench itself (tests.rs or kasheeda-bench); refusing to compare"
+            exit 1
+          fi
+      - name: Build once
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo test -p vectorcraft-ui-egui --no-run -j 2 2>&1 | tail -40
+          free -m; df -h /
+      - name: The tree as it is, first run
+        shell: bash
+        env:
+          KASHEEDA_BENCH_TSV: ${{ github.workspace }}/rows-a1.tsv
+        run: |
+          set -o pipefail
+          cargo test -p vectorcraft-ui-egui --lib app::tests::lite_bench -- --exact --nocapture --test-threads=1 2>&1 | tail -60 | tee bench-a1.log
+      - name: The tree as it is, second run (the noise floor)
+        shell: bash
+        env:
+          KASHEEDA_BENCH_TSV: ${{ github.workspace }}/rows-a2.tsv
+        run: |
+          set -o pipefail
+          cargo test -p vectorcraft-ui-egui --lib app::tests::lite_bench -- --exact --nocapture --test-threads=1 2>&1 | tail -60 | tee bench-a2.log
+      - name: Swap in the compared ref's files
+        shell: bash
+        run: |
+          set -o pipefail
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            mkdir -p "$(dirname "$f")"
+            if git cat-file -e "FETCH_HEAD:$f" 2>/dev/null; then
+              git show "FETCH_HEAD:$f" > "$f"
+              echo "took $f from $COMPARE_WITH"
+            else
+              rm -f "$f"
+              echo "removed $f (gone in $COMPARE_WITH)"
+            fi
+          done < changed.txt
+      - name: Rebuild with the compared ref's files
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo test -p vectorcraft-ui-egui --no-run -j 2 2>&1 | tail -20
+      - name: The compared ref, first run
+        shell: bash
+        env:
+          KASHEEDA_BENCH_TSV: ${{ github.workspace }}/rows-b1.tsv
+        run: |
+          set -o pipefail
+          cargo test -p vectorcraft-ui-egui --lib app::tests::lite_bench -- --exact --nocapture --test-threads=1 2>&1 | tail -60 | tee bench-b1.log
+      - name: The compared ref, second run
+        shell: bash
+        env:
+          KASHEEDA_BENCH_TSV: ${{ github.workspace }}/rows-b2.tsv
+        run: |
+          set -o pipefail
+          cargo test -p vectorcraft-ui-egui --lib app::tests::lite_bench -- --exact --nocapture --test-threads=1 2>&1 | tail -60 | tee bench-b2.log
+      - name: The table, two columns and the noise floor
+        if: always()
+        shell: bash
+        run: |
+          set -o pipefail
+          touch rows-a1.tsv rows-a2.tsv rows-b1.tsv rows-b2.tsv
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, os
+
+          def read(path):
+              rows = {}
+              try:
+                  for line in open(path, encoding="utf-8", errors="replace"):
+                      parts = line.rstrip("\n").split("\t")
+                      if len(parts) == 4:
+                          group, name, value, unit = parts
+                          try:
+                              rows[name] = (group, float(value), unit)
+                          except ValueError:
+                              pass
+              except FileNotFoundError:
+                  pass
+              return rows
+
+          a1, a2 = read("rows-a1.tsv"), read("rows-a2.tsv")
+          b1, b2 = read("rows-b1.tsv"), read("rows-b2.tsv")
+          head = open("compare-head.txt", encoding="utf-8").read().strip() if os.path.exists("compare-head.txt") else ""
+          order = [n for n in a1] + [n for n in a2 if n not in a1]
+          print("\n## قبل/بعد في نفس الرن — before and after, one runner\n")
+          print(f"`{head}`\n")
+          print("> الأرقام من رانر CI ببناء opt-level 0 — مقارنة بين تشغيل وتشغيل، مش زمن المستخدم على جهازه.")
+          print("> Numbers from one CI runner at opt-level 0, the same machine and session for both sides.\n")
+          print("| metric | before | after | diff | noise (same tree, two runs) | verdict |")
+          print("| --- | --- | --- | --- | --- | --- |")
+          out = []
+          noisy = []
+          for name in order:
+              ga = a1.get(name) or a2.get(name)
+              gb = b1.get(name) or b2.get(name)
+              if not ga or not gb:
+                  continue
+              group, unit = ga[0], ga[2]
+              if group not in ("frames", "commands"):
+                  continue
+              va = [v for v in (a1.get(name, (0, None, ""))[1], a2.get(name, (0, None, ""))[1]) if isinstance(v, float)]
+              vb = [v for v in (b1.get(name, (0, None, ""))[1], b2.get(name, (0, None, ""))[1]) if isinstance(v, float)]
+              if not va or not vb:
+                  continue
+              ma, mb = sum(va) / len(va), sum(vb) / len(vb)
+              noise = abs(va[0] - va[-1])
+              noise_b = abs(vb[0] - vb[-1])
+              floor = max(noise, noise_b)
+              diff = mb - ma
+              pct = (diff / ma * 100.0) if ma else 0.0
+              if abs(diff) <= floor:
+                  verdict = "within noise"
+                  noisy.append(name)
+              elif diff < 0:
+                  verdict = "faster"
+              else:
+                  verdict = "slower"
+              print(f"| {name} | {ma:.2f} {unit} | {mb:.2f} {unit} | {pct:+.1f}% | ±{floor:.2f} {unit} | {verdict} |")
+              out.append({"metric": name, "unit": unit, "before": round(ma, 3), "after": round(mb, 3),
+                          "diff_pct": round(pct, 2), "noise": round(floor, 3), "verdict": verdict})
+          if not out:
+              print("| — | — | — | — | — | **no rows: read the two bench logs** |")
+          if noisy:
+              print(f"\n**{len(noisy)} of {len(out)} rows moved less than the same tree moved between its own two runs — that is noise, not an improvement.**")
+              print("**الفرق داخل حدود التفاوت، مش دليل على تحسن.**")
+          json.dump({"head": head, "rows": out}, open("compare.json", "w"), indent=1, sort_keys=True)
+          print("\n`compare.json`, the four row files and both logs are in this run's artifacts.")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench-lite-compare
+          path: |
+            rows-a1.tsv
+            rows-a2.tsv
+            rows-b1.tsv
+            rows-b2.tsv
+            compare.json
+            compare-head.txt
+            diff-stat.txt
+            changed.txt
+            bench-a1.log
+            bench-a2.log
+            bench-b1.log
+            bench-b2.log
+          if-no-files-found: warn

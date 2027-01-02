@@ -167,6 +167,48 @@ fn run_once(dir: &std::path::Path) -> Vec<Step> {
         steps.push(Step::done("  10 000 calls that only read", start.elapsed(), String::new()));
     }
 
+    // KASHEEDA: does a command's cost grow with the document? `object.move` on two hundred
+    // selected objects, sixty times, at three document sizes. A flat number is a command layer
+    // whose price does not care how much is around it; a rising one is the document being read,
+    // copied or re-drawn on every call, which is what a differential edit would avoid. This is the
+    // number that decides whether differential execution is needed or a luxury.
+    for n in [1_000usize, 5_000, 10_000] {
+        let mut fresh = Session::new();
+        let _ = fresh.execute("file.new", &json!({ "width": 1000.0, "height": 800.0 }));
+        let mut ids = Vec::new();
+        for i in 0..n {
+            let x = 20.0 + (i % 100) as f64 * 9.0;
+            let y = 20.0 + (i / 100) as f64 * 7.0;
+            if let Ok(made) = fresh.execute("shape.rectangle", &json!({ "x": x, "y": y, "width": 8.0, "height": 6.0 })) {
+                if i < 200 {
+                    ids.push(made["id"].clone());
+                }
+            }
+        }
+        let _ = fresh.execute("select.set", &json!({ "ids": ids }));
+        let mut times = Vec::new();
+        let mut moved = 0usize;
+        for _ in 0..60 {
+            let start = Instant::now();
+            if fresh.execute("object.move", &json!({ "dx": 0.5, "dy": 0.5 })).is_ok() {
+                moved += 1;
+            }
+            times.push(start.elapsed().as_secs_f64() * 1000.0);
+        }
+        times.sort_by(|a, b| a.partial_cmp(b).expect("a real duration"));
+        let p50 = times[times.len() / 2];
+        let mean = times.iter().sum::<f64>() / times.len() as f64;
+        steps.push(Step::done(
+            match n {
+                1_000 => "object.move a move, 200 selected, 1 000 paths",
+                5_000 => "object.move a move, 200 selected, 5 000 paths",
+                _ => "object.move a move, 200 selected, 10 000 paths",
+            },
+            Duration::from_secs_f64(mean / 1000.0),
+            format!("p50 {p50:.2} ms, {moved} moved"),
+        ));
+    }
+
     // Saving and exporting the same document.
     for (name, file) in
         [("save .ka (10k objects)", "bench.ka"), ("export .svg (10k objects)", "bench.svg"), ("export .pdf (10k objects)", "bench.pdf")]

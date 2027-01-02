@@ -1,7 +1,8 @@
 //! Panel bodies: what the dock area ([`crate::panel_docking`]) draws inside a docked, floating or
 //! flyout panel.
 
-use craft::ui::contract::{Props as _, Scroll, ShowContainer as _};
+use craft::ui::contract::{Props as _, Scroll, Show as _, ShowContainer as _};
+use craft::ui::display::{Shade, Text};
 use craft::ui::layout_components::Stack;
 use egui::Ui;
 
@@ -22,6 +23,12 @@ pub(crate) fn panel_body(app: &mut VectorcraftApp, ui: &mut Ui, id: &str) {
 
 fn panel_body_inner(app: &mut VectorcraftApp, ui: &mut Ui, id: &str) {
     match DockTab::from_id(id) {
+        // The floating card is the one that draws the body while it is open: a docked tab beside it
+        // would draw the same sections a second time in the same frame for a panel that is already
+        // on screen.
+        Some(DockTab::Properties) if crate::kasheeda_floating::properties_shown(app) => {
+            Text::new(tl!("This panel is open as a card")).shade(Shade::Muted).show(ui);
+        }
         Some(DockTab::Properties) => panels::properties::show(app, ui),
         Some(DockTab::Layers) => panels::layers::show(app, ui),
         Some(DockTab::Libraries) => panels::libraries(app, ui),
