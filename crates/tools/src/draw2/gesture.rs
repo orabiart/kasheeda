@@ -84,6 +84,10 @@ const BAND_WORK_PER_CALL: usize = 20_000;
 /// a preview within half a pixel of the stroke looks the same. The release fits it at its Fidelity.
 const PREVIEW_FIDELITY_PX: f64 = 0.5;
 
+/// How far a new Arabic pen's nib turns with the way its stroke travels, 0..=100: a quarter of the
+/// way, so a curve leans into the hand's turn without losing the shading a reed pen leaves.
+pub const DEFAULT_NIB_FOLLOW: f64 = 25.0;
+
 /// How far `[` and `]` turn the Arabic Pen's nib, degrees: small enough to tune a stroke by hand,
 /// large enough that a few presses reach the next angle a letter needs.
 const NIB_TURN_STEP: f64 = 5.0;
@@ -903,7 +907,10 @@ impl GestureTool {
         let fidelity = if id == "smooth" { SMOOTH_FIDELITY } else { 1.5 };
         Self {
             id,
-            pen: vectorcraft_brush::ArabicPen::default(),
+            // A new pen starts with the nib turning a quarter of the way with the stroke: the
+            // slider in the pen panel moves it, and 0 is the nib held on the page, which is what
+            // every stroke written before the follow existed was drawn with.
+            pen: vectorcraft_brush::ArabicPen { follow: DEFAULT_NIB_FOLLOW, ..Default::default() },
             nib_turns: vec![],
             previewed: 0,
             points: vec![],
@@ -1664,6 +1671,7 @@ impl GestureTool {
             v["nibShape"] = json!(self.pen.nib_shape.id());
             v["dryness"] = json!(self.pen.dryness);
             v["pressure"] = json!(self.pen.pressure);
+            v["follow"] = json!(self.pen.follow);
             return v;
         }
         if let Some((id, start)) = self.extend {
@@ -2265,6 +2273,7 @@ impl Tool for GestureTool {
                     "nibShape": self.pen.nib_shape.id(),
                     "dryness": self.pen.dryness,
                     "pressure": self.pen.pressure,
+                    "follow": self.pen.follow,
                     "steadiness": self.steadiness
                 })
             }
@@ -2319,6 +2328,9 @@ impl Tool for GestureTool {
             // How hard the hand presses, 0..=100: the sweep spreads the nib by it and leaves its
             // angle alone, so a pressed stroke is the same shape, wider.
             "pressure" if self.id == "arabicPen" => self.pen.pressure = v.as_f64().unwrap_or(self.pen.pressure).clamp(0.0, 100.0),
+            // How far the nib turns with the way the stroke travels, 0..=100: 0 holds the nib on the
+            // page, 100 turns it by the whole of the stroke's own turn.
+            "follow" if self.id == "arabicPen" => self.pen.follow = v.as_f64().unwrap_or(self.pen.follow).clamp(0.0, 100.0),
             "steadiness" if self.id == "arabicPen" => self.steadiness = v.as_f64().unwrap_or(self.steadiness).clamp(0.0, 100.0),
             "fidelity" => self.fidelity = v.as_f64().unwrap_or(self.fidelity).clamp(super::min_fidelity(self.id), 100.0),
             "size" => self.size = v.as_f64().unwrap_or(self.size).clamp(0.1, 1000.0),
@@ -2376,6 +2388,7 @@ impl Tool for GestureTool {
             "entryTaper" | "exitTaper" if self.id == "arabicPen" => c::number(key, v, 0.0, 0.5),
             "dryness" if self.id == "arabicPen" => c::number(key, v, 0.0, 100.0),
             "pressure" if self.id == "arabicPen" => c::number(key, v, 0.0, 100.0),
+            "follow" if self.id == "arabicPen" => c::number(key, v, 0.0, 100.0),
             "steadiness" if self.id == "arabicPen" => c::number(key, v, 0.0, 100.0),
             "nibShape" if self.id == "arabicPen" => c::one_of(key, v, &["ellipse", "rect"]),
             "fidelity" => c::number(key, v, super::min_fidelity(self.id), 100.0),

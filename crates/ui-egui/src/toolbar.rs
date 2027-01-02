@@ -700,8 +700,9 @@ fn arabic_pen_options(app: &mut VectorcraftApp, ui: &mut Ui) {
     // The hand's press is a width, not a turn: it spreads the nib (the sweep widens the cut and
     // leaves the angle alone), so it sits with the nib's numbers rather than with its angle. 0 is a
     // light hand, the pen exactly as its own size cuts it.
-    const FIELDS: [(&str, &str, f64, f64, f64); 5] = [
+    const FIELDS: [(&str, &str, f64, f64, f64); 6] = [
         ("angleStart", "Nib Angle:", -180.0, 180.0, 1.0),
+        ("follow", "Nib Follow:", 0.0, 100.0, 1.0),
         ("roundness", "Roundness:", 0.01, 1.0, 0.01),
         ("entryTaper", "Entry Taper:", 0.0, 0.5, 0.01),
         ("exitTaper", "Exit Taper:", 0.0, 0.5, 0.01),

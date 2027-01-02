@@ -67,6 +67,7 @@ fn pen_param(p: &Value, c: &str) -> Result<ArabicPen> {
     within("entryFloor", 0.02, 1.0, &mut pen.entry_floor)?;
     within("dryness", 0.0, 100.0, &mut pen.dryness)?;
     within("pressure", 0.0, 100.0, &mut pen.pressure)?;
+    within("follow", 0.0, 100.0, &mut pen.follow)?;
     if let Some(shape) = nib_shape_param(p, c)? {
         pen.nib_shape = shape;
     }
@@ -96,6 +97,7 @@ fn nib_pen(pen: &ArabicPen, turns: &[NibTurn]) -> NibPen {
         dryness: pen.dryness,
         turns: turns.to_vec(),
         pressure: pen.pressure,
+        follow: pen.follow,
     }
 }
 
@@ -293,9 +295,10 @@ pub(crate) fn arabic_pen_restroke(s: &mut Session, p: &Value) -> Result<Value> {
     let entry_floor = number("entryFloor", 0.02, 1.0)?;
     let dryness = number("dryness", 0.0, 100.0)?;
     let pressure = number("pressure", 0.0, 100.0)?;
+    let follow = number("follow", 0.0, 100.0)?;
     let shape = nib_shape_param(p, C)?;
-    if size.is_none() && roundness.is_none() && entry_taper.is_none() && exit_taper.is_none() && hairline.is_none() && entry_floor.is_none() && dryness.is_none() && pressure.is_none() && shape.is_none() {
-        return Err(bad(C, "give `size`, `roundness`, `entryTaper`, `exitTaper`, `hairline`, `entryFloor`, `dryness`, `pressure` or `nibShape` to change"));
+    if size.is_none() && roundness.is_none() && entry_taper.is_none() && exit_taper.is_none() && hairline.is_none() && entry_floor.is_none() && dryness.is_none() && pressure.is_none() && follow.is_none() && shape.is_none() {
+        return Err(bad(C, "give `size`, `roundness`, `entryTaper`, `exitTaper`, `hairline`, `entryFloor`, `dryness`, `pressure`, `follow` or `nibShape` to change"));
     }
     let mut restroked = 0;
     s.edit("Restroke the Pen", |d, sel| {
@@ -329,6 +332,9 @@ pub(crate) fn arabic_pen_restroke(s: &mut Session, p: &Value) -> Result<Value> {
                 }
                 if let Some(v) = pressure {
                     pen.pressure = v;
+                }
+                if let Some(v) = follow {
+                    pen.follow = v;
                 }
                 if let Some(s) = shape {
                     pen.nib_rect = s == NibShape::Rect;
@@ -373,5 +379,6 @@ fn arabic_pen_of(pen: &NibPen) -> ArabicPen {
         nib_shape: if pen.nib_rect { NibShape::Rect } else { NibShape::Ellipse },
         dryness: pen.dryness,
         pressure: pen.pressure,
+        follow: pen.follow,
     }
 }
