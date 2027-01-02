@@ -346,7 +346,10 @@ pub const PREF_SPECS: &[PrefSpec] = &[
         "User Interface",
         "",
         "Brightness",
-        choice(&[("dark", "Dark"), ("mediumDark", "Medium Dark"), ("mediumLight", "Medium Light"), ("light", "Light")])
+        // KASHEEDA: three choices, and System is the default: the interface takes the mode
+        // Windows (or the host) reports and follows it while the app runs. The two medium levels
+        // stay readable in an old preferences file but are no longer offered.
+        choice(&[("system", "System"), ("light", "Light"), ("dark", "Dark")])
     ),
     p!("uiColorScheme", "User Interface", "", "Color Scheme", choice(&[("modern", "Modern"), ("classic", "Classic")])),
     // KASHEEDA: the stem of a `.katheme` file in the `Themes` folder beside the preferences; empty

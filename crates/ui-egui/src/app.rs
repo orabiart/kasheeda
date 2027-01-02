@@ -469,6 +469,9 @@ impl VectorcraftApp {
             self.host = Arc::new(self.host.with_lang(lang));
         }
         let native_ppp = self.ui_ctx.as_ref().map_or(1.0, |ctx| ctx.pixels_per_point() / ctx.zoom_factor());
+        // Interface Brightness › System reads what the window reports for the system's mode, every
+        // frame, so a change of the system setting while Kasheeda runs is followed.
+        crate::theme::note_system_dark(self.ui_ctx.as_ref().and_then(|ctx| ctx.input(|i| i.raw.system_theme)).map(|t| t == egui::Theme::Dark));
         // The canvas steps through the zoom stops of the current window's display.
         // An interface in a right-to-left language mirrors: menus, toolbars, docks and dialogs lay out from the
         // right, arrows point the other way, and labels take the paragraph direction of the language.

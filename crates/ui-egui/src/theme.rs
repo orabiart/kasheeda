@@ -8,18 +8,23 @@ use vectorcraft_engine::Prefs;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Brightness {
-    Dark,
-    MediumDark,
-    MediumLight,
-    /// The default: the Modern scheme's clean light interface.
+    /// The default: the mode the system reports, followed while the app runs.
     #[default]
+    System,
+    Dark,
+    /// Saved by older versions; read from their preferences files, no longer offered.
+    MediumDark,
+    /// Saved by older versions; read from their preferences files, no longer offered.
+    MediumLight,
+    /// The Modern scheme's clean light interface.
     Light,
 }
 
 impl Brightness {
-    pub const ALL: [Brightness; 4] = [Brightness::Dark, Brightness::MediumDark, Brightness::MediumLight, Brightness::Light];
+    pub const ALL: [Brightness; 3] = [Brightness::System, Brightness::Light, Brightness::Dark];
     pub fn label(self) -> &'static str {
         match self {
+            Brightness::System => "System",
             Brightness::Dark => "Dark",
             Brightness::MediumDark => "Medium Dark",
             Brightness::MediumLight => "Medium Light",
@@ -28,6 +33,7 @@ impl Brightness {
     }
     pub fn id(self) -> &'static str {
         match self {
+            Brightness::System => "system",
             Brightness::Dark => "dark",
             Brightness::MediumDark => "mediumDark",
             Brightness::MediumLight => "mediumLight",
@@ -117,6 +123,34 @@ pub fn density(prefs: &Prefs) -> Size {
     if prefs.ui_density.trim().eq_ignore_ascii_case("comfortable") { Size::Comfortable } else { Size::Compact }
 }
 
+/// Whether the system is in its dark mode, as the host last reported it (`None`: no answer, which
+/// reads as light). The app notes it every frame from what the window reports, so a system change
+/// while Kasheeda runs is followed without a restart.
+static SYSTEM_DARK: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
+
+const SYSTEM_UNKNOWN: u8 = 0;
+const SYSTEM_LIGHT: u8 = 1;
+const SYSTEM_DARK: u8 = 2;
+
+/// Records the system's mode for this frame; `None` when the host gives no answer.
+pub fn note_system_dark(dark: Option<bool>) {
+    let value = match dark {
+        None => SYSTEM_UNKNOWN,
+        Some(false) => SYSTEM_LIGHT,
+        Some(true) => SYSTEM_DARK,
+    };
+    SYSTEM_DARK.store(value, std::sync::atomic::Ordering::Relaxed);
+}
+
+/// The system's mode as last noted, `None` when no host reported one.
+pub fn system_dark() -> Option<bool> {
+    match SYSTEM_DARK.load(std::sync::atomic::Ordering::Relaxed) {
+        SYSTEM_LIGHT => Some(false),
+        SYSTEM_DARK => Some(true),
+        _ => None,
+    }
+}
+
 /// A built-in theme's id; the ids are constants, so the fallback never shows.
 fn theme_id(id: &str) -> ThemeId {
     ThemeId::parse(id).unwrap_or_else(|_| ThemeId::suite_default())
@@ -126,9 +160,14 @@ fn theme_id(id: &str) -> ThemeId {
 /// brightness levels decide light or dark, never the system) and the accent seed. Classic keeps its
 /// own blue and Modern's coral is in its theme files, so both return no seed there.
 pub fn root_theme(prefs: &Prefs) -> (ThemeId, ModeChoice, Option<Rgba>) {
-    let brightness = Brightness::parse(&prefs.ui_brightness).unwrap_or_default();
+    let mut brightness = Brightness::parse(&prefs.ui_brightness).unwrap_or_default();
     let accent = Accent::parse(&prefs.ui_accent).unwrap_or_default();
     let scheme = Scheme::parse(&prefs.ui_color_scheme).unwrap_or_default();
+    // System follows what the host reports, this frame, so the mode changes with the system's
+    // setting without a restart. No answer reads as light, the interface Kasheeda ships.
+    if brightness == Brightness::System {
+        brightness = if system_dark().unwrap_or(false) { Brightness::Dark } else { Brightness::Light };
+    }
     let dark = matches!(brightness, Brightness::Dark | Brightness::MediumDark);
     let mode = if dark { ModeChoice::Dark } else { ModeChoice::Light };
     match scheme {
@@ -204,6 +243,41 @@ pub fn kasheeda_theme(id: &ThemeId) -> Option<Arc<ThemeDef>> {
         (ColorToken::TextOnSelected, 0x2B2B2B),
     ] {
         light.insert(token, rgb(hex));
+    }
+    // Kasheeda's dark interface: the same identity at night. Cool near-black greys, never pure
+    // black, so a panel still reads as a surface and the window keeps its edges; the ink steps
+    // down from near-white to a quiet grey; the same orange is the one colour the interface adds,
+    // and the page stays paper white so the document looks the same in either mode.
+    let dark = &mut def.pins.dark.colors;
+    for (token, hex) in [
+        (ColorToken::SurfaceBackground, 0x1E2124),
+        (ColorToken::SurfacePanel, 0x1E2124),
+        (ColorToken::SurfaceChrome, 0x23272B),
+        (ColorToken::SurfaceRaised, 0x262A2E),
+        (ColorToken::SurfaceControl, 0x2A2F34),
+        (ColorToken::SurfaceSunken, 0x17191C),
+        // The work area around the page steps darker than the panels, as the light theme's does.
+        (ColorToken::SurfaceCanvas, 0x17191C),
+        // The page is the document: paper white in either mode.
+        (ColorToken::SurfacePage, 0xFFFFFF),
+        (ColorToken::TextNormal, 0xE6E8EA),
+        (ColorToken::TextMuted, 0xB4B9BE),
+        (ColorToken::TextFaint, 0x9AA0A6),
+        (ColorToken::TextDisabled, 0x6B7178),
+        (ColorToken::LineBorder, 0x34393F),
+        (ColorToken::LineDivider, 0x2A2E33),
+        (ColorToken::LineControlEdge, 0x3C4249),
+        (ColorToken::LineOutline, 0x4A5158),
+        (ColorToken::AccentSolid, 0xFF5C33),
+        // Dark on the brand orange reads at 6.3:1; white would read at 3.0:1.
+        (ColorToken::TextOnAccent, 0x1A0A06),
+        (ColorToken::StateHover, 0x2C3238),
+        (ColorToken::StatePressed, 0x343B42),
+        // A selected row is the orange's own wash over a dark panel, not a light one.
+        (ColorToken::StateSelected, 0x4A2A20),
+        (ColorToken::TextOnSelected, 0xFFD9CC),
+    ] {
+        dark.insert(token, rgb(hex));
     }
     Some(Arc::new(def))
 }
