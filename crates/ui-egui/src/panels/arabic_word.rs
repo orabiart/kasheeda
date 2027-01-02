@@ -368,7 +368,7 @@ const PENS: [(&str, &str); 3] = [("thuluth", "قلم ثلث"), ("naskh", "قلم
 /// the Control bar makes, so the panel and the bar are one pen and not two.
 /// One named field: the name, then the field beside it. A number field draws only its number, so the
 /// name it is of is drawn here, in the row.
-fn named<R>(ui: &mut Ui, label: &str, field: impl FnOnce(&mut Ui) -> R) -> R {
+fn named<R>(ui: &mut Ui, label: &'static str, field: impl FnOnce(&mut Ui) -> R) -> R {
     ui.horizontal(|ui| {
         Text::new(label).shade(Shade::Muted).show(ui);
         field(ui)
