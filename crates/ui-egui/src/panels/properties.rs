@@ -107,19 +107,6 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
     panel.show(ui, sections);
 }
 
-/// The card's short body while a drag is in progress: the Transform section alone, which reads the
-/// selection the frame has and draws its X, Y, width and height from it. Nothing here is remembered
-/// from before the drag, so no field can show a value the art no longer has; the rest of the body
-/// (the Appearance, the artboard and the effect sections) waits for the release.
-pub fn show_short(app: &mut VectorcraftApp, ui: &mut Ui) {
-    if app.session.active().is_none() {
-        return;
-    }
-    Stack::new().fill_width().labels(LabelScheme::Form).show(ui, |ui, _| {
-        super::transform::show(app, ui);
-    });
-}
-
 /// What the sections show besides the document's revision: the document, the selection, the tool and isolation mode.
 fn content_key(app: &VectorcraftApp) -> u64 {
     use std::hash::{Hash, Hasher};
