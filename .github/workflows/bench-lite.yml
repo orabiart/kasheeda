@@ -26,6 +26,10 @@ on:
         description: "Optional ref (SHA, branch or tag) measured in the SAME run beside this one, e.g. kasheeda/perf-freeze-cards. Empty runs the bench alone."
         type: string
         default: ""
+      label_current:
+        description: "Which side the tree this run starts from is: optimized or baseline. Empty decides it by ancestry, then by commit date, and says which in the log."
+        type: string
+        default: ""
   push:
     branches: [kasheeda/bench]
     paths:
@@ -194,6 +198,7 @@ jobs:
       CARGO_PROFILE_TEST_OPT_LEVEL: 0
       CARGO_PROFILE_DEV_LTO: "false"
       COMPARE_WITH: ${{ inputs.compare_with }}
+      LABEL_CURRENT: ${{ inputs.label_current }}
     steps:
       - uses: actions/checkout@v4
       - name: Free disk and add swap on the big volume
@@ -221,7 +226,32 @@ jobs:
           sha=$(git rev-parse --verify "${COMPARE_WITH}^{commit}" 2>/dev/null || git rev-parse --verify "origin/${COMPARE_WITH}^{commit}" 2>/dev/null || true)
           if [ -z "$sha" ]; then echo "::error::cannot resolve $COMPARE_WITH to a commit"; exit 1; fi
           echo "$sha" > compare-sha.txt
-          echo "comparing $(git rev-parse --short HEAD) with $COMPARE_WITH ($(git rev-parse --short "$sha"))" | tee compare-head.txt
+          # Which side is the optimized one? A positional label ("before" = the tree this run
+          # started from) is wrong the moment the run starts from the branch that carries the
+          # change, and an inverted sign is worse than no number at all. The role is decided here,
+          # by ancestry when the history allows it, else by commit date, and printed with the refs.
+          if [ -n "$LABEL_CURRENT" ]; then
+            cur_role="$LABEL_CURRENT"
+            rule="the label_current input"
+          elif git merge-base --is-ancestor "$sha" HEAD 2>/dev/null; then
+            cur_role="optimized"
+            rule="ancestry: this tree contains the compared ref"
+          elif git merge-base --is-ancestor HEAD "$sha" 2>/dev/null; then
+            cur_role="baseline"
+            rule="ancestry: the compared ref contains this tree"
+          else
+            cur_ct=$(git show -s --format=%ct HEAD)
+            ref_ct=$(git show -s --format=%ct "$sha")
+            if [ "$cur_ct" -gt "$ref_ct" ]; then cur_role="optimized"; else cur_role="baseline"; fi
+            rule="commit date (the newer one is the optimized one)"
+          fi
+          if [ "$cur_role" = "optimized" ]; then ref_role="baseline"; else ref_role="optimized"; fi
+          printf '%s\n%s\n%s\n' "$cur_role" "$ref_role" "$rule" > roles.txt
+          {
+            echo "this run started from ${GITHUB_REF_NAME:-?} at $(git rev-parse --short HEAD) — $cur_role"
+            echo "compared ref $COMPARE_WITH at $(git rev-parse --short "$sha") — $ref_role"
+            echo "roles decided by $rule"
+          } | tee compare-head.txt
           git diff --stat HEAD "$sha" | tee diff-stat.txt
           # The meter must not move with the thing it measures: the bench's own files are never
           # swapped, so both sides run the same measurement. They are listed, not hidden.
@@ -317,32 +347,46 @@ jobs:
               return out
 
           a_all, b_all = read_all("rows-a"), read_all("rows-b")
+          # roles.txt: which side is the optimized one. a-rows are the tree this run started from,
+          # b-rows the compared ref; the role says which of the two is which.
+          roles = ["baseline", "optimized", "unknown"]
+          if os.path.exists("roles.txt"):
+              got = [l.strip() for l in open("roles.txt", encoding="utf-8") if l.strip()]
+              roles = (got + roles)[:3]
+          cur_role, ref_role, rule = roles
+          if cur_role == "optimized":
+              opt_all, base_all = a_all, b_all
+          else:
+              opt_all, base_all = b_all, a_all
           head = open("compare-head.txt", encoding="utf-8").read().strip() if os.path.exists("compare-head.txt") else ""
           order = list(a_all) + [n for n in b_all if n not in a_all]
           print("\n## قبل/بعد في نفس الرن — before and after, one runner\n")
           print(f"`{head}`\n")
           print("> الأرقام من رانر CI ببناء opt-level 0 — مقارنة بين تشغيل وتشغيل، مش زمن المستخدم على جهازه.")
           print("> Numbers from one CI runner at opt-level 0, the same machine and session for both sides.\n")
-          print("| metric | before | after | diff | noise (same tree, two runs) | verdict |")
+          ref_name = os.environ.get("COMPARE_WITH", "the compared ref")
+          print(f"**optimized:** {'this tree' if cur_role == 'optimized' else ref_name} · "
+                f"**baseline:** {'this tree' if cur_role == 'baseline' else ref_name} · roles by {rule}\n")
+          print("| metric | baseline | optimized | change | noise floor | verdict |")
           print("| --- | --- | --- | --- | --- | --- |")
           out = []
           noisy = []
           for name in order:
-              ra, rb = a_all.get(name) or [], b_all.get(name) or []
-              if not ra or not rb:
+              rb_, ro_ = base_all.get(name) or [], opt_all.get(name) or []
+              if not rb_ or not ro_:
                   continue
-              group, unit = ra[0][0], ra[0][2]
+              group, unit = rb_[0][0], rb_[0][2]
               if group not in ("frames", "commands"):
                   continue
-              va = [r[1] for r in ra]
-              vb = [r[1] for r in rb]
-              ma, mb = sum(va) / len(va), sum(vb) / len(vb)
+              vb = [r[1] for r in rb_]
+              vo = [r[1] for r in ro_]
+              mb, mo = sum(vb) / len(vb), sum(vo) / len(vo)
               # The floor: the widest spread inside either side's own runs, and never less than
-              # 3% of the number — two runs can agree by luck, a machine's floor cannot be zero.
-              spread = max(max(va) - min(va), max(vb) - min(vb))
-              floor = max(spread, abs(ma) * 0.03)
-              diff = mb - ma
-              pct = (diff / ma * 100.0) if ma else 0.0
+              # 3% of the number — a machine's floor cannot be zero, and two runs can agree by luck.
+              spread = max(max(vb) - min(vb), max(vo) - min(vo))
+              floor = max(spread, abs(mb) * 0.03)
+              diff = mo - mb
+              pct = (diff / mb * 100.0) if mb else 0.0
               if abs(diff) <= floor:
                   verdict = "within noise"
                   noisy.append(name)
@@ -350,9 +394,11 @@ jobs:
                   verdict = "faster"
               else:
                   verdict = "slower"
-              print(f"| {name} | {ma:.2f} {unit} | {mb:.2f} {unit} | {pct:+.1f}% | ±{floor:.2f} {unit} | {verdict} |")
-              out.append({"metric": name, "unit": unit, "before": round(ma, 3), "after": round(mb, 3),
-                          "diff_pct": round(pct, 2), "noise": round(floor, 3), "verdict": verdict})
+              print(f"| {name} | {mb:.2f} {unit} | {mo:.2f} {unit} | {pct:+.1f}% | ±{floor:.2f} {unit} | {verdict} |")
+              out.append({"metric": name, "unit": unit, "baseline": round(mb, 3), "optimized": round(mo, 3),
+                          "diff_pct": round(pct, 2), "noise": round(floor, 3), "verdict": verdict,
+                          "optimized_role": ref_role if cur_role == "optimized" else "this tree",
+                          "baseline_role": "this tree" if cur_role == "optimized" else ref_role})
           if not out:
               # No comparison to make. Say why, and still hand over the numbers the first side
               # did produce: they are a real measurement of this tree, and the noise between its
@@ -397,6 +443,7 @@ jobs:
             all-changed.txt
             bench-owned.txt
             compare-sha.txt
+            roles.txt
             bench-a1.log
             bench-a2.log
             bench-a3.log
