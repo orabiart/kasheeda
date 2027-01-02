@@ -446,7 +446,9 @@ fn pen_section(app: &mut VectorcraftApp, ui: &mut Ui) {
     }
     // The angle the pen holds on the page: the dial and the field write the same number.
     let angle = opts["angleStart"].as_f64().unwrap_or(60.0);
-    if let Some(turned) = angle_dial(ui, angle) {
+    // The angle the pen is of, which Escape puts the dial back to.
+    let base = current.and_then(|id| presets.iter().find(|p| p.id == id)).map_or(angle, |p| p.pen.angle_start);
+    if let Some(turned) = angle_dial(ui, angle, base) {
         set.push(("angleStart", turned));
     }
     let field = NumberField::new(tl!("Nib Angle:"), Bind::given(Some(angle)))
@@ -469,11 +471,12 @@ fn pen_section(app: &mut VectorcraftApp, ui: &mut Ui) {
 }
 
 /// The angle the pen holds on the page, as a dial: a ring, a red hand at the angle, and the number
-/// in the middle. Dragging or clicking the ring turns the hand and gives the angle it names,
-/// counted counter-clockwise from the page's x axis as the pen's own angle is.
-fn angle_dial(ui: &mut Ui, angle: f64) -> Option<f64> {
+/// in the middle. The dial reads the angle; the hand's own keys turn it — the arrows step it, the
+/// wheel turns it — and Escape puts it back to the angle the pen is of (`base`). It is not dragged:
+/// the angle a stroke is drawn with is the pen's, not the pointer's.
+fn angle_dial(ui: &mut Ui, angle: f64, base: f64) -> Option<f64> {
     let side = 104.0;
-    let (rect, response) = ui.allocate_exact_size(egui::vec2(side, side), egui::Sense::click_and_drag());
+    let (rect, response) = ui.allocate_exact_size(egui::vec2(side, side), egui::Sense::click());
     let centre = rect.center();
     let radius = side * 0.42;
     let ink = ui.visuals().text_color();
@@ -484,15 +487,29 @@ fn angle_dial(ui: &mut Ui, angle: f64) -> Option<f64> {
     let tip = centre + egui::vec2(cos, -sin) * radius;
     painter.line_segment([centre, tip], egui::Stroke::new(2.0, egui::Color32::from_rgb(0xC2, 0x41, 0x0C)));
     painter.text(centre, egui::Align2::CENTER_CENTER, format!("{angle:.0}°"), egui::FontId::proportional(15.0), ink);
-    if response.clicked() || response.dragged() {
-        if let Some(p) = response.interact_pointer_pos() {
-            let d = p - centre;
-            if d.length() > 4.0 {
-                return Some(((-d.y).atan2(d.x).to_degrees() as f64).round());
-            }
+    if response.clicked() {
+        response.request_focus();
+    }
+    let mut next: Option<f64> = None;
+    if response.has_focus() {
+        let step = if ui.input(|i| i.modifiers.shift) { 10.0 } else { 1.0 };
+        if ui.input(|i| i.key_pressed(egui::Key::ArrowLeft) || i.key_pressed(egui::Key::ArrowUp)) {
+            next = Some(angle + step);
+        }
+        if ui.input(|i| i.key_pressed(egui::Key::ArrowRight) || i.key_pressed(egui::Key::ArrowDown)) {
+            next = Some(angle - step);
+        }
+        if ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+            next = Some(base);
         }
     }
-    None
+    if response.hovered() {
+        let wheel = ui.input(|i| i.raw_scroll_delta.y);
+        if wheel.abs() > 0.0 {
+            next = Some(angle + f64::from(wheel.signum()));
+        }
+    }
+    next.map(|a| ((a + 180.0).rem_euclid(360.0) - 180.0).round())
 }
 
 /// The nib at its numbers: an ellipse turned to the angle the pen holds on the page, as long as the

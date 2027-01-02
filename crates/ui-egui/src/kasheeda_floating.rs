@@ -431,6 +431,9 @@ fn body_scrolled(app: &mut VectorcraftApp, ui: &mut Ui, size: Vec2, body: fn(&mu
     }
     egui::ScrollArea::vertical()
         .id_salt("kasheeda-properties-scroll")
+        // KASHEEDA: the card shows no bar of its own. Its handle drew as a dark dash down the card's
+        // edge — a scroll bar is not what a small card needs to say — and the wheel still scrolls.
+        .scroll_bar_visibility(egui::containers::scroll_area::ScrollBarVisibility::AlwaysHidden)
         .max_height(rect.height())
         .auto_shrink([false, false])
         .show(&mut child, |ui| {
