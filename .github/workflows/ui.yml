@@ -59,6 +59,18 @@ jobs:
           free -m; df -h / /mnt
       - name: System libraries
         run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev libxcb1-dev libgtk-3-dev libssl-dev pkg-config mesa-vulkan-drivers libvulkan1 fonts-noto-core
+      # KASHEEDA: the document's own text needs an Arabic font of its own. Without one a word the
+      # shots draw with `text.create` comes out broken or blank on this runner, and a picture that
+      # lies is worse than no picture: the cards shot of 2 Jan was blamed on the product. Each
+      # package is tried on its own, so an image without one of them still installs the rest, and
+      # the list is printed so the log shows what the run actually had.
+      - name: An Arabic font for the document's text
+        shell: bash
+        run: |
+          for p in fonts-noto-naskh-arabic fonts-noto-arabic fonts-kacst fonts-hosny-amiri; do
+            sudo apt-get install -y "$p" || echo "no $p in this image"; done
+          fc-cache -f >/dev/null 2>&1 || true
+          fc-list :lang=ar | head -5
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
@@ -483,6 +495,18 @@ jobs:
       - uses: actions/checkout@v4
       - name: System libraries
         run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev libxcb1-dev libgtk-3-dev libssl-dev pkg-config
+      # KASHEEDA: the document's own text needs an Arabic font of its own. Without one a word the
+      # shots draw with `text.create` comes out broken or blank on this runner, and a picture that
+      # lies is worse than no picture: the cards shot of 2 Jan was blamed on the product. Each
+      # package is tried on its own, so an image without one of them still installs the rest, and
+      # the list is printed so the log shows what the run actually had.
+      - name: An Arabic font for the document's text
+        shell: bash
+        run: |
+          for p in fonts-noto-naskh-arabic fonts-noto-arabic fonts-kacst fonts-hosny-amiri; do
+            sudo apt-get install -y "$p" || echo "no $p in this image"; done
+          fc-cache -f >/dev/null 2>&1 || true
+          fc-list :lang=ar | head -5
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
@@ -518,6 +542,18 @@ jobs:
           free -m; df -h / /mnt
       - name: System libraries
         run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev libxcb1-dev libgtk-3-dev libssl-dev pkg-config mesa-vulkan-drivers libvulkan1 fonts-noto-core
+      # KASHEEDA: the document's own text needs an Arabic font of its own. Without one a word the
+      # shots draw with `text.create` comes out broken or blank on this runner, and a picture that
+      # lies is worse than no picture: the cards shot of 2 Jan was blamed on the product. Each
+      # package is tried on its own, so an image without one of them still installs the rest, and
+      # the list is printed so the log shows what the run actually had.
+      - name: An Arabic font for the document's text
+        shell: bash
+        run: |
+          for p in fonts-noto-naskh-arabic fonts-noto-arabic fonts-kacst fonts-hosny-amiri; do
+            sudo apt-get install -y "$p" || echo "no $p in this image"; done
+          fc-cache -f >/dev/null 2>&1 || true
+          fc-list :lang=ar | head -5
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
@@ -616,6 +652,18 @@ jobs:
           free -m; df -h / /mnt
       - name: System libraries
         run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev libxcb1-dev libgtk-3-dev libssl-dev pkg-config mesa-vulkan-drivers libvulkan1 fonts-noto-core
+      # KASHEEDA: the document's own text needs an Arabic font of its own. Without one a word the
+      # shots draw with `text.create` comes out broken or blank on this runner, and a picture that
+      # lies is worse than no picture: the cards shot of 2 Jan was blamed on the product. Each
+      # package is tried on its own, so an image without one of them still installs the rest, and
+      # the list is printed so the log shows what the run actually had.
+      - name: An Arabic font for the document's text
+        shell: bash
+        run: |
+          for p in fonts-noto-naskh-arabic fonts-noto-arabic fonts-kacst fonts-hosny-amiri; do
+            sudo apt-get install -y "$p" || echo "no $p in this image"; done
+          fc-cache -f >/dev/null 2>&1 || true
+          fc-list :lang=ar | head -5
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
