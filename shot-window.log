@@ -1,0 +1,40 @@
+     [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^[0m
+     [1m[94m|[0m         [1m[94m|[0m
+     [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m[1m: variable does not need to be mutable[0m
+    [1m[94m--> [0mcrates/ui-egui/src/app/tests.rs:1976:13
+     [1m[94m|[0m
+[1m[94m1976[0m [1m[94m|[0m     let mut frame = |fixture: &mut Fixture, events: Vec<Event>| -> f64 {
+     [1m[94m|[0m         [1m[94m----[0m[1m[33m^^^^^[0m
+     [1m[94m|[0m         [1m[94m|[0m
+     [1m[94m|[0m         [1m[94mhelp: remove this `mut`[0m
+
+[1m[33mwarning[0m: `vectorcraft-ui-egui` (lib test) generated 36 warnings (18 duplicates) (run `cargo fix --lib -p vectorcraft-ui-egui --tests` to apply 8 suggestions)
+[1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 0.48s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/vectorcraft-ui-egui/bafca9280cde07cf/out/vectorcraft_ui_egui-bafca9280cde07cf)
+
+running 3 tests
+saved stroke-panel 800x700
+saved stroke-panel-hidden 800x700
+test panels::tests_stroke_shot::stroke_panel_arabic_word_window_shot ... ok
+saved stroke-panel-closed 1440x900
+document json bytes before 777 after 777
+saved stroke-panel-open 1440x900
+saved 1440x900
+
+thread 'app::tests::arabic_word_window_shot' (7806) panicked at crates/ui-egui/src/app/tests.rs:412:5:
+Place Word added nothing
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test app::tests::arabic_word_window_shot ... FAILED
+saved stroke-panel-hidden 1440x900
+test app::tests::stroke_panel_window_arabic_word_window_shot ... ok
+
+failures:
+
+failures:
+    app::tests::arabic_word_window_shot
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 5485 filtered out; finished in 1.56s
+
+[1m[91merror[0m: test failed, to rerun pass `-p vectorcraft-ui-egui --lib`
