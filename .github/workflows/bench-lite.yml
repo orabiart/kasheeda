@@ -240,10 +240,12 @@ jobs:
             cur_role="baseline"
             rule="ancestry: the compared ref contains this tree"
           else
-            cur_ct=$(git show -s --format=%ct HEAD)
-            ref_ct=$(git show -s --format=%ct "$sha")
-            if [ "$cur_ct" -gt "$ref_ct" ]; then cur_role="optimized"; else cur_role="baseline"; fi
-            rule="commit date (the newer one is the optimized one)"
+            # Neither the history nor a label says which side carries the change. Guessing by
+            # commit date is what would turn a 14% win into a 16% loss the moment the bench branch
+            # is the newer one, so nothing is guessed: the columns are printed and the verdict is
+            # withheld until someone says which side is which.
+            cur_role="undecided"
+            rule="nothing: pass label_current=optimized or label_current=baseline"
           fi
           if [ "$cur_role" = "optimized" ]; then ref_role="baseline"; else ref_role="optimized"; fi
           printf '%s\n%s\n%s\n' "$cur_role" "$ref_role" "$rule" > roles.txt
@@ -354,6 +356,7 @@ jobs:
               got = [l.strip() for l in open("roles.txt", encoding="utf-8") if l.strip()]
               roles = (got + roles)[:3]
           cur_role, ref_role, rule = roles
+          decided = cur_role in ("optimized", "baseline")
           if cur_role == "optimized":
               opt_all, base_all = a_all, b_all
           else:
@@ -387,7 +390,9 @@ jobs:
               floor = max(spread, abs(mb) * 0.03)
               diff = mo - mb
               pct = (diff / mb * 100.0) if mb else 0.0
-              if abs(diff) <= floor:
+              if not decided:
+                  verdict = "undecided"
+              elif abs(diff) <= floor:
                   verdict = "within noise"
                   noisy.append(name)
               elif diff < 0:
@@ -419,6 +424,10 @@ jobs:
                   spread = max(vs) - min(vs)
                   pct = (spread / vs[0] * 100.0) if vs[0] else 0.0
                   print(f"| {name} | {min(vs):.2f} {unit} | {max(vs):.2f} {unit} | ±{spread:.2f} ({pct:.1f}%) |")
+          if not decided:
+              print("\n**No verdict: which side carries the change was not decided.** The columns above are")
+              print("**labelled by role only when that role is known; run it again with `label_current=optimized`**")
+              print("**or `label_current=baseline`, because an inverted sign is worse than no number.**\n")
           if noisy:
               print(f"\n**{len(noisy)} of {len(out)} rows moved less than the same tree moved between its own two runs — that is noise, not an improvement.**")
               print("**الفرق داخل حدود التفاوت، مش دليل على تحسن.**")
