@@ -1846,7 +1846,9 @@ fn pen_panel_shot() {
     let mut fixture = Fixture::new(move |ui| drawn.borrow_mut().ui(ui));
     crate::testing::install(fixture.ctx());
     let host = shown.borrow().host.clone();
-    fixture.room(egui::vec2(1440.0, 900.0)).host(host);
+    // Taller than the window the app runs in: the panel scrolls, and a room this tall draws all of
+    // it at once, so one picture is the whole pen and not its top third.
+    fixture.room(egui::vec2(1440.0, 2200.0)).host(host);
     fixture.os(craft::host::target::Os::Windows).chrome(craft::host::target::WindowChrome::Integrated);
     fixture.direction(craft::ui::runtime::env::Direction::Rtl);
     shown.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
@@ -1869,23 +1871,4 @@ fn pen_panel_shot() {
         println!("saved {name} {}x{}", img.width(), img.height());
     };
     shoot(&mut fixture, "pen-panel");
-    // The pen's own controls sit below the fold of a panel this short, so the first picture shows
-    // the word and the kinds only: the wheel scrolls them up the way a hand does, and the second
-    // picture is the pen.
-    for _ in 0..8 {
-        {
-            let mut held = shown.borrow_mut();
-            crate::testing::fixture_input(&mut held, &mut fixture);
-            held.tick(fixture.ctx());
-        }
-        fixture.frame(vec![
-            egui::Event::PointerMoved(egui::pos2(120.0, 250.0)),
-            craft::ui::testing::pointer::wheel(-120.0),
-        ]);
-    }
-    fixture.record_paint();
-    for _ in 0..4 {
-        crate::testing::arabic_frame(&shown, &mut fixture);
-    }
-    shoot(&mut fixture, "pen-panel-bottom");
 }
