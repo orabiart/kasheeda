@@ -11,6 +11,11 @@ name: windows-thin
 # does not (touch this file to rebuild after one).
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: "The version this build carries (X.Y.Z). Empty: the tag's, when the ref is a tag."
+        type: string
+        default: ""
   push:
     branches: [main]
     paths: [".github/workflows/windows.yml", "Cargo.lock"]
@@ -41,6 +46,21 @@ jobs:
         with:
           cache-on-failure: true
           key: thin-lto
+      # KASHEEDA: the number About shows, and the one the feed identity carries, come from the tag
+      # this build is of — not from Cargo.toml, which says the same 0.1.3 on every release.
+      - name: The version this build carries
+        shell: bash
+        run: |
+          set -euo pipefail
+          v="${{ inputs.version }}"
+          ref="${{ github.ref_name }}"
+          if [ -z "$v" ] && [[ "$ref" == v* ]]; then v="${ref#v}"; fi
+          if [ -n "$v" ]; then
+            echo "VECTORCRAFT_OVERRIDE_VERSION=$v" >> "$GITHUB_ENV"
+            echo "version: $v (from $ref)"
+          else
+            echo "version: none named, so the Cargo.toml one"
+          fi
       - name: Build the two programs
         shell: bash
         run: |
