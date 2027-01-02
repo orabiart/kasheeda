@@ -1,0 +1,160 @@
+name: bench-lite
+# KASHEEDA: the counter for "light to use" — one run, one runner, one document, one table.
+#
+# Mohammed's definition of light (29 Dec 2026): simple menus, fewer settings, a comfortable
+# workspace, fast in use, light in motion, commands that land at once. Four numbers follow from it,
+# and this workflow measures all four in ONE job on ONE runner, so a run's numbers can be compared
+# with the next run's:
+#
+#   1. a command's time      the call, to the document changed (ten commands a person uses all day)
+#   2. a frame's time        p50 and p95 while the canvas is dragged, the wheel zooms it and the
+#                            brush draws on it (the brush is the one that matters)
+#   3. a launch's time       the process's own start to its first frame (headless, Linux)
+#   4. the exposed controls  the menu rows the program draws, and the panel controls counted from
+#                            the code — a fixed number, not a timing
+#
+# Nothing here changes the program: it builds it, times it, counts it and prints the table. The
+# document is the same five thousand paths the frame work measured before (run 53118424595), built
+# by the test itself from fixed coordinates, so no file has to be carried along.
+#
+# The numbers are printed, never gated: bench numbers on this repository vary by up to 60% between
+# runners of one kind (see bench.yml), so a hard threshold would fail on the neighbour's load.
+on:
+  workflow_dispatch:
+  push:
+    branches: [kasheeda/bench]
+    paths:
+      - ".github/workflows/bench-lite.yml"
+      - "crates/ui-egui/src/app/tests.rs"
+concurrency:
+  group: bench-lite
+  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: read
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_PROFILE_DEV_DEBUG: 0
+  CARGO_PROFILE_TEST_DEBUG: 0
+  CARGO_PROFILE_DEV_OPT_LEVEL: 0
+  CARGO_PROFILE_TEST_OPT_LEVEL: 0
+  CARGO_PROFILE_DEV_LTO: "false"
+jobs:
+  bench:
+    name: the light numbers
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk and add swap on the big volume
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift || true
+          sudo swapoff -a || true
+          sudo fallocate -l 8G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile
+          free -m; df -h / /mnt
+      - name: System libraries
+        run: (sudo apt-get update || echo "apt update reported an error") && sudo apt-get install -y libxkbcommon-dev libwayland-dev libxcb1-dev libgtk-3-dev libssl-dev pkg-config mesa-vulkan-drivers libvulkan1 fonts-noto-core
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: bench-lite
+          cache-on-failure: true
+      - name: What this runner is
+        shell: bash
+        run: |
+          touch bench-rows.tsv
+          cpus=$(nproc)
+          model=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //' || true)
+          printf 'runner\tvCPU\t%s\tcount\n' "$cpus" >> bench-rows.tsv
+          echo "runner: $cpus vCPU, $model" | tee runner.txt
+      - name: Build the test binary
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo test -p vectorcraft-ui-egui --no-run -j 2 2>&1 | tail -80
+          free -m; df -h /
+      - name: The lite bench (frames, commands, launch, menu rows)
+        continue-on-error: true
+        shell: bash
+        env:
+          KASHEEDA_BENCH_TSV: ${{ github.workspace }}/bench-rows.tsv
+        run: |
+          set -o pipefail
+          cargo test -p vectorcraft-ui-egui --lib app::tests::lite_bench -- --exact --nocapture --test-threads=1 2>&1 | tail -150 | tee bench.log
+      - name: The panel controls, counted from the code
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          # A fixed number from the code, not a timing: every control constructor a panel calls.
+          # It moves only when a panel gains or loses a control, which is the point of counting it.
+          count=$(grep -rEo '\.(button|checkbox|slider|drag_value|combo_box|radio_value|selectable_label|color_edit_button[a-z_]*)\(' crates/ui-egui/src/panels | wc -l)
+          files=$(grep -rEo '\.(button|checkbox|slider|drag_value|combo_box|radio_value|selectable_label|color_edit_button[a-z_]*)\(' crates/ui-egui/src/panels | cut -d: -f1 | sort -u | wc -l)
+          printf 'controls\tpanel controls (counted from the code)\t%s\tcontrols\n' "$count" >> bench-rows.tsv
+          printf 'controls\tpanel files they live in\t%s\tfiles\n' "$files" >> bench-rows.tsv
+          echo "panel controls: $count in $files files"
+      - name: The table
+        if: always()
+        shell: bash
+        run: |
+          set -o pipefail
+          touch bench-rows.tsv
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, os
+          rows = []
+          for line in open("bench-rows.tsv", encoding="utf-8", errors="replace"):
+              parts = line.rstrip("\n").split("\t")
+              if len(parts) == 4:
+                  group, name, value, unit = parts
+                  try:
+                      value = float(value)
+                  except ValueError:
+                      pass
+                  rows.append({"group": group, "name": name, "value": value, "unit": unit})
+          titles = {
+              "runner": "the runner (the same machine every run)",
+              "document": "the document (the same one every run)",
+              "startup": "3. the launch: process start to first frame",
+              "frames": "2. the frame (p50 and p95)",
+              "commands": "1. a command, from the call to the document",
+              "controls": "4. the exposed controls (a fixed count from the code)",
+          }
+          order = ["runner", "document", "startup", "frames", "commands", "controls"]
+          print("\n## كشيدة — عدّاد الخفة / the lite bench\n")
+          if not rows:
+              print("**No rows**: the bench test printed nothing — read `bench.log` in this run's artifact.")
+          for group in order:
+              mine = [r for r in rows if r["group"] == group]
+              if not mine:
+                  continue
+              print(f"\n**{titles.get(group, group)}**\n")
+              print("| metric | value | unit |")
+              print("| --- | --- | --- |")
+              for r in mine:
+                  value = r["value"]
+                  shown = f"{value:.2f}" if isinstance(value, float) else str(value)
+                  print(f"| {r['name']} | {shown} | {r['unit']} |")
+          json.dump({"rows": rows}, open("bench.json", "w"), indent=1, sort_keys=True)
+          print("\n`bench.json` and `bench-rows.tsv` are in this run's artifacts.")
+          PY
+      - name: The log, on the summary too
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo
+            echo "### the bench log, as printed"
+            echo '```'
+            tail -60 bench.log 2>/dev/null || echo "no bench.log"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench-lite
+          path: |
+            bench-rows.tsv
+            bench.json
+            bench.log
+            runner.txt
+          if-no-files-found: warn
