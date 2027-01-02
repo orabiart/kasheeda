@@ -1859,11 +1859,33 @@ fn pen_panel_shot() {
         crate::testing::arabic_frame(&shown, &mut fixture);
     }
     let Some(dir) = std::env::var("KASHEEDA_SHOT_DIR").ok() else { return };
-    let mut paint = fixture.take_paint().expect("paint");
-    let _render = crate::testing::render_lock();
-    let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
-    renderer.handle_delta(&mut paint.textures_delta);
-    let img = renderer.render(fixture.ctx(), &paint).expect("render");
-    img.save(format!("{dir}/pen-panel.png")).expect("save");
-    println!("saved pen-panel {}x{}", img.width(), img.height());
+    let mut shoot = |fixture: &mut craft::ui::testing::Fixture, name: &str| {
+        let mut paint = fixture.take_paint().expect("paint");
+        let _render = crate::testing::render_lock();
+        let mut renderer = egui_kittest::wgpu::WgpuTestRenderer::new();
+        renderer.handle_delta(&mut paint.textures_delta);
+        let img = renderer.render(fixture.ctx(), &paint).expect("render");
+        img.save(format!("{dir}/{name}.png")).expect("save");
+        println!("saved {name} {}x{}", img.width(), img.height());
+    };
+    shoot(&mut fixture, "pen-panel");
+    // The pen's own controls sit below the fold of a panel this short, so the first picture shows
+    // the word and the kinds only: the wheel scrolls them up the way a hand does, and the second
+    // picture is the pen.
+    for _ in 0..8 {
+        {
+            let mut held = shown.borrow_mut();
+            crate::testing::fixture_input(&mut held, &mut fixture);
+            held.tick(fixture.ctx());
+        }
+        fixture.frame(vec![
+            egui::Event::PointerMoved(egui::pos2(120.0, 250.0)),
+            craft::ui::testing::pointer::wheel(-120.0),
+        ]);
+    }
+    fixture.record_paint();
+    for _ in 0..4 {
+        crate::testing::arabic_frame(&shown, &mut fixture);
+    }
+    shoot(&mut fixture, "pen-panel-bottom");
 }
