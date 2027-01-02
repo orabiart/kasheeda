@@ -213,17 +213,23 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          git fetch --depth=1 origin "$COMPARE_WITH"
-          echo "comparing $(git rev-parse --short HEAD) with $COMPARE_WITH ($(git rev-parse --short FETCH_HEAD))" | tee compare-head.txt
-          git diff --stat HEAD FETCH_HEAD | tee diff-stat.txt
-          git diff --name-only HEAD FETCH_HEAD > changed.txt
-          cat changed.txt
-          # The meter must not move with the thing it measures: a ref that changes the bench itself
-          # is not a comparison of the program.
-          if grep -qE '^(crates/ui-egui/src/app/tests\.rs|apps/kasheeda-bench/)' changed.txt; then
-            echo "::error::the compared ref changes the bench itself (tests.rs or kasheeda-bench); refusing to compare"
-            exit 1
+          # A branch or a tag fetches by name; a short SHA is not a ref, so fall back to every head
+          # and let git resolve it here.
+          if ! git fetch --depth=1 origin "$COMPARE_WITH"; then
+            git fetch --depth=1 origin '+refs/heads/*:refs/remotes/origin/*'
           fi
+          sha=$(git rev-parse --verify "${COMPARE_WITH}^{commit}" 2>/dev/null || git rev-parse --verify "origin/${COMPARE_WITH}^{commit}" 2>/dev/null || true)
+          if [ -z "$sha" ]; then echo "::error::cannot resolve $COMPARE_WITH to a commit"; exit 1; fi
+          echo "$sha" > compare-sha.txt
+          echo "comparing $(git rev-parse --short HEAD) with $COMPARE_WITH ($(git rev-parse --short "$sha"))" | tee compare-head.txt
+          git diff --stat HEAD "$sha" | tee diff-stat.txt
+          # The meter must not move with the thing it measures: the bench's own files are never
+          # swapped, so both sides run the same measurement. They are listed, not hidden.
+          git diff --name-only HEAD "$sha" > all-changed.txt
+          grep -E '^(crates/ui-egui/src/app/tests\.rs|apps/kasheeda-bench/|\.github/workflows/bench-lite\.yml)$' all-changed.txt > bench-owned.txt || true
+          grep -vE '^(crates/ui-egui/src/app/tests\.rs|apps/kasheeda-bench/|\.github/workflows/bench-lite\.yml)$' all-changed.txt > changed.txt || true
+          echo "== swapped (the program):"; cat changed.txt
+          echo "== kept as this branch has them (the meter):"; cat bench-owned.txt
       - name: Build once
         shell: bash
         run: |
@@ -248,11 +254,12 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
+          sha=$(cat compare-sha.txt)
           while IFS= read -r f; do
             [ -z "$f" ] && continue
             mkdir -p "$(dirname "$f")"
-            if git cat-file -e "FETCH_HEAD:$f" 2>/dev/null; then
-              git show "FETCH_HEAD:$f" > "$f"
+            if git cat-file -e "$sha:$f" 2>/dev/null; then
+              git show "$sha:$f" > "$f"
               echo "took $f from $COMPARE_WITH"
             else
               rm -f "$f"
@@ -363,6 +370,9 @@ jobs:
             compare-head.txt
             diff-stat.txt
             changed.txt
+            all-changed.txt
+            bench-owned.txt
+            compare-sha.txt
             bench-a1.log
             bench-a2.log
             bench-b1.log
