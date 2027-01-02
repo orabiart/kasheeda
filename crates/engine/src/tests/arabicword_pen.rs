@@ -186,3 +186,31 @@ fn a_stroke_is_restroked_at_a_new_pressure() {
     // Pressure past 100 is an error, as every other value outside its range is.
     assert!(s.execute("path.arabicPen.restroke", &json!({"pressure": 120})).is_err(), "pressure past 100");
 }
+
+/// The nib turns with the way the stroke travels: a bent stroke drawn with a follow is not the one
+/// the pen held on the page draws, the stroke keeps the follow it was drawn with, and `restroke`
+/// changes it where the stroke lies.
+#[test]
+fn the_nib_follows_the_way_the_stroke_travels() {
+    let mut s = session();
+    let bent = |follow: f64| json!({"points": [[60, 240], [160, 240], [160, 120]], "size": 20, "angleStart": 0, "angleEnd": 0, "follow": follow});
+    let held = s.execute("path.arabicPen", &bent(0.0)).unwrap();
+    let followed = s.execute("path.arabicPen", &bent(100.0)).unwrap();
+    let (a, b) = (bounds(&s, &held), bounds(&s, &followed));
+    assert!((a.width() - b.width()).abs() > 0.5 || (a.height() - b.height()).abs() > 0.5, "the follow turns the nib: {a:?} {b:?}");
+    // The stroke keeps the follow it was drawn with, as it keeps the rest of its pen.
+    let follow_of = |s: &Session, id: NodeId| s.doc().unwrap().doc.node(id).unwrap().extras().arabic_pen.as_ref().unwrap().pen.follow;
+    let id = NodeId(followed["id"].as_u64().unwrap());
+    assert_eq!(follow_of(&s, id), 100.0, "the stroke keeps the follow it was drawn with");
+    // `restroke` changes it where the stroke lies, and the spine stays where it was drawn.
+    s.execute("select.all", &json!({})).unwrap();
+    let out = s.execute("path.arabicPen.restroke", &json!({"follow": 0})).unwrap();
+    assert_eq!(out["restroked"], json!(2));
+    let id = s.doc().unwrap().selection.objects[0];
+    assert_eq!(follow_of(&s, id), 0.0, "the stroke keeps the follow it was restroked with");
+    let after = s.doc().unwrap().doc.bounds_of(&[id], false).unwrap();
+    assert!(after.x0 > 50.0 && after.x1 < 270.0, "the stroke stays where it was drawn: {after:?}");
+    // A follow outside 0..100 is an error rather than a clamp, in either call.
+    assert!(s.execute("path.arabicPen", &bent(101.0)).is_err(), "a follow past 100");
+    assert!(s.execute("path.arabicPen.restroke", &json!({"follow": -1})).is_err(), "a follow below 0");
+}

@@ -4176,3 +4176,35 @@ fn the_arabic_pen_takes_the_options_it_reports() {
     assert!(tool.check_option("angleStart", &json!(-1e9)).is_ok(), "an angle is degrees on the page, with no invented limit");
     assert!(tool.check_option("dryness", &json!(101.0)).is_err(), "drier than a dry pen");
 }
+
+/// The Arabic Pen's follow: a new pen turns its nib a quarter of the way with the stroke, the option
+/// takes 0..100, and the stroke the tool sends carries the number it was set to.
+#[test]
+fn the_arabic_pen_sends_its_follow() {
+    let (d, _) = doc_with_rect();
+    let s = Selection::default();
+    let p = paint();
+    let cx = cx(&d, &s, &p);
+    let stroke = [(0.0, 0.0), (20.0, 5.0), (40.0, 0.0), (60.0, 6.0)];
+    let sent = |t: &mut GestureTool| {
+        drag(t, &cx, &stroke, Mods::default())
+            .into_iter()
+            .flatten()
+            .filter_map(|a| if let Action::Preview(c, v) = a { Some((c, v)) } else { None })
+            .collect::<Vec<_>>()
+    };
+    let mut t = GestureTool::new("arabicPen");
+    assert_eq!(t.options()["follow"], json!(25.0), "a new pen follows a quarter of the way");
+    let out = sent(&mut t);
+    assert!(!out.is_empty(), "the stroke is previewed as it is drawn");
+    assert!(out.iter().all(|(c, v)| c == "path.arabicPen" && v["follow"] == json!(25.0)), "{out:?}");
+    t.set_option("follow", &json!(0.0));
+    assert_eq!(t.options()["follow"], json!(0.0));
+    let out = sent(&mut t);
+    assert!(out.iter().all(|(_, v)| v["follow"] == json!(0.0)), "{out:?}");
+    assert!(t.check_option("follow", &json!(101.0)).is_err(), "past 100");
+    assert!(t.check_option("follow", &json!(-1.0)).is_err(), "below 0");
+    assert!(t.check_option("follow", &json!(60.0)).is_ok());
+    // A tool whose pen does not follow does not report the option.
+    assert!(GestureTool::new("pencil").options().get("follow").is_none());
+}
