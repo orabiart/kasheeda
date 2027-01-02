@@ -432,7 +432,7 @@ fn pen_section(app: &mut VectorcraftApp, ui: &mut Ui) {
         set.push(("roundness", v / 100.0));
     }
     for (key, label, lo, hi) in [
-        ("pressure", tl!("Pressure:"), 0.0, 100.0),
+        ("pressure", tl!("Pressure in Width:"), 0.0, 100.0),
         ("entryTaper", tl!("Entry Taper:"), 0.0, 0.5),
         ("exitTaper", tl!("Exit Taper:"), 0.0, 0.5),
     ] {
