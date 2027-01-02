@@ -371,7 +371,7 @@ pub const ICON_PANEL_GROUPS: &[&[&str]] = &[
     &["appearance", "graphicStyles"],
     &["artboards"],
     &["transform", "align", "pathfinder"],
-    &["character", "paragraph", "glyphs", crate::panels::arabic_fixer::ID],
+    &["character", "paragraph", "glyphs", crate::panels::arabic_fixer::ID, crate::panels::arabic_word::ID],
     &["history", "actions", "info", "navigator"],
     &["variables"],
 ];
