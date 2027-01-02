@@ -1340,3 +1340,13 @@ trap, and the defaults (0.25 pt, 100%, 40%) are Kasheeda's own, the pages give n
 Ordinary Save and Save As keep EPS as EPS, with the chosen page frame, transparent margins and the complete editable Kasheeda document. Existing import-loss confirmation and transparency warnings remain; the Save TIFF preview is capped at 1024 pixels, while Export retains 2048. See [file-format-parity.md](file-format-parity.md#eps-save-and-source-protection) for limits and regression evidence. This narrows G9 save-back workflow coverage; native Illustrator editing-data fidelity, parity scores and hour estimates are unchanged. Since 2026-11-12 the EPS Options of Save As show Use Artboards, unchecked by default: unchecked, the bounding box fits the visible art; checked, Save keeps the chosen page frame and margins described here.
 
 > **Historical Swatches proof (2026-11-15):** Item context menus were implemented and covered by headless tests; all 13 CI gates passed on the integration tested then, including the updated panel-view harness. This is not validation of the current merge; parity scores and estimates are unchanged.
+
+## Interface gaps seen on the shipped 0.2.5 build (2026-01-02)
+
+Seen in the running `kasheeda.exe` photographed by run `53270869445` (commit `ad047c47`), not in a Linux shot. None of them stops the release; they are the next slice's work.
+
+1. **The layer thumbnails draw the layer's name broken.** The Layers card's thumbnail square holds a checkerboard with «كشيدة» drawn with the letters unjoined and the dots scattered and overlapping. This is on Windows with the app's own fonts, so it is not the fallback-font problem the Linux shots have: the thumbnail draws the name with a text call that has no Arabic shaping, where the canvas draws the same word joined.
+2. **A blue vertical rule cuts across the Layers card's rows**, from the top of the list through the last row.
+3. **A black vertical rule stands on the left edge of the Properties card.** `ScrollBarVisibility::AlwaysHidden` on the card body (commit `3a22a379`) did not remove it, so it is not the card body's scroll bar.
+
+Also open, unverified rather than broken: **Save Pen** runs `brush.new` and then `brush.saveLibrary {user: true}`, and whether the brush is still in the library after the app quits has not been tried on the Windows build yet.
