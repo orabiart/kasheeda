@@ -16,6 +16,11 @@ on:
         description: "The version this build carries (X.Y.Z). Empty: the tag's, when the ref is a tag."
         type: string
         default: ""
+      ui_tests:
+        description: "false: skip the two non-gating test steps (the Arabic catalog and the UI unit tests), for a build that is needed today. They never fail the build; this only stops them taking the runner."
+        type: choice
+        options: ["true", "false"]
+        default: "true"
   push:
     branches: [main]
     paths: [".github/workflows/windows.yml", "Cargo.lock"]
@@ -160,6 +165,7 @@ jobs:
       # minutes covers the build; continue-on-error keeps a hang or a failure from skipping the
       # suite behind it.
       - name: The Arabic catalog loads every row
+        if: inputs.ui_tests != 'false'
         timeout-minutes: 30
         continue-on-error: true
         shell: bash
@@ -170,6 +176,7 @@ jobs:
       # this runner and the run was taken away during it once already, which lost the build; the
       # shipped files go up first. A failure here is printed, not swallowed.
       - name: The UI unit tests
+        if: inputs.ui_tests != 'false'
         # KASHEEDA: a hundred minutes, and the job goes on without it. On 28 Dec this step ran
         # eighty-one minutes before the suite aborted on an allocation failure, and a step with no
         # ceiling holds the whole job: a hang there is a build that never reports. A hundred leaves
