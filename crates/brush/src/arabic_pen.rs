@@ -466,6 +466,78 @@ mod tests {
         assert!(across > along * 2.0, "the nib's angle still decides which way a stroke is thick: {across} vs {along}");
     }
 
+    /// A straight stroke does not turn, so the nib holds its angle whatever the follow is: the
+    /// follow is the stroke's own turn taken by the nib, and a line has none.
+    #[test]
+    fn a_follow_leaves_a_straight_stroke_alone() {
+        let held = ArabicPen { angle_start: 70.0, angle_end: 70.0, entry_taper: 0.0, exit_taper: 0.0, ..Default::default() };
+        let followed = ArabicPen { follow: 100.0, ..held };
+        let a = arabic_pen(&held, &line(200.0), 1.0, &stroke())[0].path_data().unwrap().subpaths[0].anchors.clone();
+        let b = arabic_pen(&followed, &line(200.0), 1.0, &stroke())[0].path_data().unwrap().subpaths[0].anchors.clone();
+        assert_eq!(a.len(), b.len());
+        for (a, b) in a.iter().zip(&b) {
+            assert!((a.p.x - b.p.x).abs() < 1e-12 && (a.p.y - b.p.y).abs() < 1e-12, "{a:?} vs {b:?}");
+        }
+    }
+
+    /// The track's own turn, unwrapped: a line does not turn, and a quarter circle turns a quarter
+    /// of a turn the one way, whichever way its points run.
+    #[test]
+    fn the_travel_turns_are_the_strokes_own_turn() {
+        let mut arc = BezPath::new();
+        arc.move_to((0.0, 0.0));
+        arc.curve_to((55.0, 0.0), (100.0, 45.0), (100.0, 100.0));
+        let turned = |bp: &BezPath| {
+            let t = tracks(bp, 0.05);
+            assert_eq!(t.len(), 1);
+            let turns = travel_turns(&t[0]);
+            assert!(turns.len() > 2, "one entry per vertex: {turns:?}");
+            // The stroke starts where it starts: the turn is counted from there.
+            assert!((turns[0].1).abs() < 1e-9, "{turns:?}");
+            assert!(turns.windows(2).all(|w| w[0].0 <= w[1].0), "the entries rise along the stroke: {turns:?}");
+            turns.last().unwrap().1
+        };
+        assert!(turned(&line(200.0)).abs() < 1e-6, "a line does not turn");
+        let quarter = turned(&arc);
+        assert!((quarter.abs() - 90.0).abs() < 2.0, "a quarter circle turns about a quarter turn: {quarter}");
+    }
+
+    /// The nib turns with the stroke when the pen follows it: the same arc drawn at 0 and at 100 is
+    /// two different strokes, and 0 is the pen held on the page, which is what every stroke drawn
+    /// before there was a follow is.
+    #[test]
+    fn a_follow_turns_the_nib_through_a_curve() {
+        let mut arc = BezPath::new();
+        arc.move_to((0.0, 0.0));
+        arc.curve_to((55.0, 0.0), (100.0, 45.0), (100.0, 100.0));
+        let held = ArabicPen { angle_start: 0.0, angle_end: 0.0, size: 20.0, roundness: 0.2, ..Default::default() };
+        let bounds = |p: &ArabicPen| arabic_pen(p, &arc, 1.0, &stroke())[0].geometric_bounds().unwrap();
+        let (a, b) = (bounds(&held), bounds(&ArabicPen { follow: 100.0, ..held }));
+        assert!((a.width() - b.width()).abs() > 0.5 || (a.height() - b.height()).abs() > 0.5, "the follow turns the nib: {a:?} vs {b:?}");
+        // The pen held on the page is exactly the pen the sweep drew before there was a follow.
+        let plain = ArabicPen { follow: 0.0, ..held };
+        assert_eq!(bounds(&plain), a);
+    }
+
+    /// A hand's own turn is the calligrapher's, and the follow leaves it as it is: a stroke that
+    /// carries a turn is drawn the same at any follow.
+    #[test]
+    fn a_hand_turn_is_not_turned_by_the_follow() {
+        let mut arc = BezPath::new();
+        arc.move_to((0.0, 0.0));
+        arc.curve_to((55.0, 0.0), (100.0, 45.0), (100.0, 100.0));
+        let held = ArabicPen { angle_start: 0.0, angle_end: 0.0, size: 20.0, roundness: 0.2, ..Default::default() };
+        let turns = [(0.5, 30.0)];
+        let at = |follow: f64| {
+            let pen = ArabicPen { follow, ..held };
+            let subs: Vec<SubPath> = arabic_pen_tagged_turned(&pen, &turns, &arc, 1.0, &stroke()).into_iter().map(TaggedContour::into_subpath).collect();
+            PathData::new(subs).to_bezpath()
+        };
+        let (a, b) = (at(0.0), at(100.0));
+        let pts = |bp: &BezPath| bp.elements().iter().map(|e| format!("{e:?}")).collect::<Vec<_>>();
+        assert_eq!(pts(&a), pts(&b), "the hand's turn is the stroke's own, follow or no follow");
+    }
+
     #[test]
     fn terminals_are_thinner_than_the_body() {
         let p = ArabicPen::default();
