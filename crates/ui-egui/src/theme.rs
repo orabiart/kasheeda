@@ -396,6 +396,23 @@ pub fn mono(size: f32) -> FontId {
 mod tests {
     use super::*;
 
+    /// Brightness System takes the mode the host reports this frame, and no answer reads as
+    /// light; a saved Light or Dark keeps its own answer whatever the system says.
+    #[test]
+    fn the_system_brightness_takes_the_reported_mode() {
+        let with = |brightness: &str| Prefs { ui_brightness: brightness.to_owned(), ..Prefs::default() };
+        note_system_dark(Some(true));
+        assert_eq!(root_theme(&with("system")).1, ModeChoice::Dark, "the system in dark mode");
+        note_system_dark(Some(false));
+        assert_eq!(root_theme(&with("system")).1, ModeChoice::Light, "the system in light mode");
+        note_system_dark(None);
+        assert_eq!(root_theme(&with("system")).1, ModeChoice::Light, "no answer reads as light");
+        note_system_dark(Some(true));
+        assert_eq!(root_theme(&with("light")).1, ModeChoice::Light, "Light ignores the system");
+        assert_eq!(root_theme(&with("dark")).1, ModeChoice::Dark, "Dark ignores the system");
+        note_system_dark(None);
+    }
+
     /// Preferences saves a brightness by its id, and old settings files hold its label, in any
     /// case; any other text is not a brightness.
     #[test]

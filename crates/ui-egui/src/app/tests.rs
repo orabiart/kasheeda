@@ -992,9 +992,11 @@ fn arabic_light_theme_shots() {
 #[test]
 fn arabic_dark_theme_shots() {
     use egui_kittest::TestRenderer;
-    for (name, brightness, system) in [("dark_dark", "dark", None), ("dark_system", "system", Some(true))] {
+    // Only Brightness Dark is pictured: a picture of System would show the mode the host reports,
+    // and the harness reports none, so `the_system_brightness_takes_the_reported_mode` is what
+    // holds that answer.
+    for (name, brightness) in [("dark_dark", "dark")] {
         for float in [false, true] {
-            crate::theme::note_system_dark(system);
             let app = Rc::new(RefCell::new(app_with_a_document()));
             {
                 let mut a = app.borrow_mut();
@@ -1027,7 +1029,7 @@ fn arabic_dark_theme_shots() {
             }
             frames(&mut fixture, 4);
             let (theme, mode, _) = crate::theme::root_theme(&app.borrow().session.prefs);
-            println!("DARK {name}: brightness {brightness} system {system:?} → theme {theme:?}, mode {mode:?}");
+            println!("DARK {name}: brightness {brightness} → theme {theme:?}, mode {mode:?}");
             let mut paint = fixture.take_paint().expect("paint");
             if let Ok(dir) = std::env::var("KASHEEDA_SHOT_DIR") {
                 let _render = crate::testing::render_lock();
@@ -1040,7 +1042,6 @@ fn arabic_dark_theme_shots() {
             }
         }
     }
-    crate::theme::note_system_dark(None);
 }
 
 /// The Arabic Pen in the Arabic interface: the tool is chosen, the Control bar carries its six
