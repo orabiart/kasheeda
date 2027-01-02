@@ -1173,7 +1173,7 @@ pub(crate) fn floating_size(panel: &str) -> egui::Vec2 {
         crate::addons::logogrid::ID => egui::vec2(320.0, 620.0),
         // Tall enough to show the letters of the word it placed and the forms they can take, last in
         // it, so the control is in sight instead of behind a scroll.
-        crate::panels::arabic_word::ID => egui::vec2(260.0, 470.0),
+        crate::panels::arabic_word::ID => egui::vec2(260.0, 1500.0),
         _ => egui::vec2(260.0, 360.0),
     }
 }
