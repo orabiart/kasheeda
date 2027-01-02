@@ -243,20 +243,18 @@ jobs:
           set -o pipefail
           cargo test -p vectorcraft-ui-egui --no-run -j 2 2>&1 | tee build-a.log | tail -40
           free -m; df -h /
-      - name: The tree as it is, first run
+      # KASHEEDA: three runs a side, not two. Two runs give one difference, and a lucky pair of
+      # runs makes the floor look far tighter than the machine is — so the floor is the widest
+      # spread seen inside either side, and never less than 3% of the number itself.
+      - name: The tree as it is, three runs (the noise floor)
         shell: bash
-        env:
-          KASHEEDA_BENCH_TSV: ${{ github.workspace }}/rows-a1.tsv
         run: |
           set -o pipefail
-          cargo test -p vectorcraft-ui-egui --lib app::tests::lite_bench -- --exact --nocapture --test-threads=1 2>&1 | tail -60 | tee bench-a1.log
-      - name: The tree as it is, second run (the noise floor)
-        shell: bash
-        env:
-          KASHEEDA_BENCH_TSV: ${{ github.workspace }}/rows-a2.tsv
-        run: |
-          set -o pipefail
-          cargo test -p vectorcraft-ui-egui --lib app::tests::lite_bench -- --exact --nocapture --test-threads=1 2>&1 | tail -60 | tee bench-a2.log
+          for i in 1 2 3; do
+            echo "== run $i"
+            KASHEEDA_BENCH_TSV="$GITHUB_WORKSPACE/rows-a$i.tsv" \
+              cargo test -p vectorcraft-ui-egui --lib app::tests::lite_bench -- --exact --nocapture --test-threads=1 2>&1 | tail -40 | tee "bench-a$i.log"
+          done
       - name: Check out the compared ref, with the meter put back on top
         shell: bash
         run: |
@@ -277,22 +275,16 @@ jobs:
         run: |
           set -o pipefail
           cargo test -p vectorcraft-ui-egui --no-run -j 2 2>&1 | tee build-b.log | tail -80
-      - name: The compared ref, first run
+      - name: The compared ref, three runs
         continue-on-error: true
         shell: bash
-        env:
-          KASHEEDA_BENCH_TSV: ${{ github.workspace }}/rows-b1.tsv
         run: |
           set -o pipefail
-          cargo test -p vectorcraft-ui-egui --lib app::tests::lite_bench -- --exact --nocapture --test-threads=1 2>&1 | tail -60 | tee bench-b1.log
-      - name: The compared ref, second run
-        continue-on-error: true
-        shell: bash
-        env:
-          KASHEEDA_BENCH_TSV: ${{ github.workspace }}/rows-b2.tsv
-        run: |
-          set -o pipefail
-          cargo test -p vectorcraft-ui-egui --lib app::tests::lite_bench -- --exact --nocapture --test-threads=1 2>&1 | tail -60 | tee bench-b2.log
+          for i in 1 2 3; do
+            echo "== run $i"
+            KASHEEDA_BENCH_TSV="$GITHUB_WORKSPACE/rows-b$i.tsv" \
+              cargo test -p vectorcraft-ui-egui --lib app::tests::lite_bench -- --exact --nocapture --test-threads=1 2>&1 | tail -40 | tee "bench-b$i.log"
+          done
       - name: The table, two columns and the noise floor
         if: always()
         shell: bash
@@ -317,10 +309,16 @@ jobs:
                   pass
               return rows
 
-          a1, a2 = read("rows-a1.tsv"), read("rows-a2.tsv")
-          b1, b2 = read("rows-b1.tsv"), read("rows-b2.tsv")
+          def read_all(prefix):
+              out = {}
+              for i in (1, 2, 3):
+                  for name, row in read(f"{prefix}{i}.tsv").items():
+                      out.setdefault(name, []).append(row)
+              return out
+
+          a_all, b_all = read_all("rows-a"), read_all("rows-b")
           head = open("compare-head.txt", encoding="utf-8").read().strip() if os.path.exists("compare-head.txt") else ""
-          order = [n for n in a1] + [n for n in a2 if n not in a1]
+          order = list(a_all) + [n for n in b_all if n not in a_all]
           print("\n## قبل/بعد في نفس الرن — before and after, one runner\n")
           print(f"`{head}`\n")
           print("> الأرقام من رانر CI ببناء opt-level 0 — مقارنة بين تشغيل وتشغيل، مش زمن المستخدم على جهازه.")
@@ -330,21 +328,19 @@ jobs:
           out = []
           noisy = []
           for name in order:
-              ga = a1.get(name) or a2.get(name)
-              gb = b1.get(name) or b2.get(name)
-              if not ga or not gb:
+              ra, rb = a_all.get(name) or [], b_all.get(name) or []
+              if not ra or not rb:
                   continue
-              group, unit = ga[0], ga[2]
+              group, unit = ra[0][0], ra[0][2]
               if group not in ("frames", "commands"):
                   continue
-              va = [v for v in (a1.get(name, (0, None, ""))[1], a2.get(name, (0, None, ""))[1]) if isinstance(v, float)]
-              vb = [v for v in (b1.get(name, (0, None, ""))[1], b2.get(name, (0, None, ""))[1]) if isinstance(v, float)]
-              if not va or not vb:
-                  continue
+              va = [r[1] for r in ra]
+              vb = [r[1] for r in rb]
               ma, mb = sum(va) / len(va), sum(vb) / len(vb)
-              noise = abs(va[0] - va[-1])
-              noise_b = abs(vb[0] - vb[-1])
-              floor = max(noise, noise_b)
+              # The floor: the widest spread inside either side's own runs, and never less than
+              # 3% of the number — two runs can agree by luck, a machine's floor cannot be zero.
+              spread = max(max(va) - min(va), max(vb) - min(vb))
+              floor = max(spread, abs(ma) * 0.03)
               diff = mb - ma
               pct = (diff / ma * 100.0) if ma else 0.0
               if abs(diff) <= floor:
@@ -367,14 +363,16 @@ jobs:
               print("| metric | run 1 | run 2 | difference |")
               print("| --- | --- | --- | --- |")
               for name in order:
-                  if name not in a1 or name not in a2:
+                  ra = a_all.get(name) or []
+                  if len(ra) < 2:
                       continue
-                  group, unit = a1[name][0], a1[name][2]
+                  group, unit = ra[0][0], ra[0][2]
                   if group not in ("frames", "commands"):
                       continue
-                  v1, v2 = a1[name][1], a2[name][1]
-                  pct = ((v2 - v1) / v1 * 100.0) if v1 else 0.0
-                  print(f"| {name} | {v1:.2f} {unit} | {v2:.2f} {unit} | {pct:+.1f}% |")
+                  vs = [r[1] for r in ra]
+                  spread = max(vs) - min(vs)
+                  pct = (spread / vs[0] * 100.0) if vs[0] else 0.0
+                  print(f"| {name} | {min(vs):.2f} {unit} | {max(vs):.2f} {unit} | ±{spread:.2f} ({pct:.1f}%) |")
           if noisy:
               print(f"\n**{len(noisy)} of {len(out)} rows moved less than the same tree moved between its own two runs — that is noise, not an improvement.**")
               print("**الفرق داخل حدود التفاوت، مش دليل على تحسن.**")
@@ -388,8 +386,10 @@ jobs:
           path: |
             rows-a1.tsv
             rows-a2.tsv
+            rows-a3.tsv
             rows-b1.tsv
             rows-b2.tsv
+            rows-b3.tsv
             compare.json
             compare-head.txt
             diff-stat.txt
@@ -399,8 +399,10 @@ jobs:
             compare-sha.txt
             bench-a1.log
             bench-a2.log
+            bench-a3.log
             bench-b1.log
             bench-b2.log
+            bench-b3.log
             build-a.log
             build-b.log
           if-no-files-found: warn
