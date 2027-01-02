@@ -294,6 +294,7 @@ impl Cursor {
             | Cursor::PencilClose
             | Cursor::PencilStraight
             | Cursor::PencilContinue
+            | Cursor::ArabicPen
             | Cursor::Paintbrush
             | Cursor::PaintbrushClose
             | Cursor::BlobBrush
