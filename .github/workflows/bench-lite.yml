@@ -272,11 +272,13 @@ jobs:
           done
           git status --short | head -20
       - name: Rebuild with the compared ref's files
+        continue-on-error: true
         shell: bash
         run: |
           set -o pipefail
           cargo test -p vectorcraft-ui-egui --no-run -j 2 2>&1 | tee build-b.log | tail -80
       - name: The compared ref, first run
+        continue-on-error: true
         shell: bash
         env:
           KASHEEDA_BENCH_TSV: ${{ github.workspace }}/rows-b1.tsv
@@ -284,6 +286,7 @@ jobs:
           set -o pipefail
           cargo test -p vectorcraft-ui-egui --lib app::tests::lite_bench -- --exact --nocapture --test-threads=1 2>&1 | tail -60 | tee bench-b1.log
       - name: The compared ref, second run
+        continue-on-error: true
         shell: bash
         env:
           KASHEEDA_BENCH_TSV: ${{ github.workspace }}/rows-b2.tsv
@@ -355,7 +358,23 @@ jobs:
               out.append({"metric": name, "unit": unit, "before": round(ma, 3), "after": round(mb, 3),
                           "diff_pct": round(pct, 2), "noise": round(floor, 3), "verdict": verdict})
           if not out:
-              print("| — | — | — | — | — | **no rows: read the two bench logs** |")
+              # No comparison to make. Say why, and still hand over the numbers the first side
+              # did produce: they are a real measurement of this tree, and the noise between its
+              # own two runs is the number every future comparison is judged against.
+              print("| — | — | — | — | — | **no comparison: read build-b.log and the two bench logs** |")
+              print("\n**The compared ref did not produce rows.** If it did not build, that is a fact about that commit, not about the meter: its compiler errors are in `build-b.log` in this run's artifacts.\n")
+              print("**This tree, measured twice in this same run (the noise floor):**\n")
+              print("| metric | run 1 | run 2 | difference |")
+              print("| --- | --- | --- | --- |")
+              for name in order:
+                  if name not in a1 or name not in a2:
+                      continue
+                  group, unit = a1[name][0], a1[name][2]
+                  if group not in ("frames", "commands"):
+                      continue
+                  v1, v2 = a1[name][1], a2[name][1]
+                  pct = ((v2 - v1) / v1 * 100.0) if v1 else 0.0
+                  print(f"| {name} | {v1:.2f} {unit} | {v2:.2f} {unit} | {pct:+.1f}% |")
           if noisy:
               print(f"\n**{len(noisy)} of {len(out)} rows moved less than the same tree moved between its own two runs — that is noise, not an improvement.**")
               print("**الفرق داخل حدود التفاوت، مش دليل على تحسن.**")
