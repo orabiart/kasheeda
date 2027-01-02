@@ -1785,3 +1785,231 @@ fn logo_construction_sheet_shot() {
     img.save(format!("{dir}/logo-construction.png")).expect("save");
     println!("saved logo-construction {}x{}", img.width(), img.height());
 }
+
+/// KASHEEDA: one row of the lite bench. Printed, and appended to `$KASHEEDA_BENCH_TSV`, which the
+/// workflow turns into one table: the number is the point, so nothing here asserts.
+fn bench_row(group: &str, name: &str, value: f64, unit: &str) {
+    let line = format!("{group}\t{name}\t{value:.2}\t{unit}");
+    println!("BENCH\t{line}");
+    if let Ok(path) = std::env::var("KASHEEDA_BENCH_TSV") {
+        use std::io::Write as _;
+        if let Ok(mut file) = std::fs::OpenOptions::new().create(true).append(true).open(path) {
+            let _ = writeln!(file, "{line}");
+        }
+    }
+}
+
+/// The 50th and 95th of a list of times in milliseconds.
+fn bench_p50_p95(times: &mut Vec<f64>) -> (f64, f64) {
+    times.sort_by(|a, b| a.partial_cmp(b).expect("a real duration"));
+    if times.is_empty() {
+        return (0.0, 0.0);
+    }
+    (times[times.len() / 2], times[(times.len() * 95 / 100).min(times.len() - 1)])
+}
+
+/// The age of this process in milliseconds, from `/proc`: a launch is measured from the process,
+/// not from the test that reports it.
+fn bench_process_age_ms() -> f64 {
+    let stat = std::fs::read_to_string("/proc/self/stat").unwrap_or_default();
+    let after = stat.rsplit(')').next().unwrap_or("").to_owned();
+    let fields: Vec<&str> = after.split_whitespace().collect();
+    // After `)`, index 0 is field 3 (state), so field 22 (starttime) is index 19.
+    let start_ticks: f64 = fields.get(19).and_then(|s| s.parse().ok()).unwrap_or(0.0);
+    let uptime: f64 = std::fs::read_to_string("/proc/uptime")
+        .ok()
+        .and_then(|s| s.split_whitespace().next().and_then(|v| v.parse().ok()))
+        .unwrap_or(0.0);
+    (uptime - start_ticks / 100.0) * 1000.0
+}
+
+/// KASHEEDA: the lite bench — the numbers behind "light to use": what a command costs from the call
+/// to the document, what a frame costs while the canvas is dragged, zoomed and drawn on, what a
+/// launch costs to its first frame, and how many rows the menus expose.
+///
+/// Printed, never asserted: a gate on a shared runner fails on the neighbour's load, not on our
+/// work. The same runner, the same document and the same test before and after is what makes
+/// "faster" mean anything. Every number goes out as `BENCH<TAB>group<TAB>name<TAB>value<TAB>unit`.
+#[test]
+fn lite_bench() {
+    use craft::ui::testing::pointer;
+    use egui::Event;
+
+    // ---- the launch: process start to the first frame, before the bench's own document exists.
+    {
+        let fresh = Rc::new(RefCell::new(app_with_a_document()));
+        let shown = Rc::clone(&fresh);
+        let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+        crate::testing::install(fixture.ctx());
+        fixture.room(egui::vec2(1440.0, 900.0));
+        fresh.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+        crate::testing::fixture_input(&mut fresh.borrow_mut(), &mut fixture);
+        fixture.frame(Vec::new());
+        bench_row("startup", "process to first frame (headless)", bench_process_age_ms(), "ms");
+    }
+
+    // ---- the fixed document: five thousand paths, the same ones every run.
+    let mut app = app_with_a_document();
+    let mut ids = Vec::new();
+    for i in 0..5000 {
+        let (x, y) = ((i % 100) as f64 * 30.0, (i / 100) as f64 * 30.0);
+        let made = app.run("shape.rectangle", json!({"x": x, "y": y, "width": 20.0, "height": 20.0})).expect("a rectangle");
+        if i < 200 {
+            ids.push(made["id"].clone());
+        }
+    }
+    app.run("select.set", json!({"ids": ids.clone()})).expect("a selection of the first two hundred");
+    // The controls a person can reach, counted from the program's own menu model rather than from
+    // a grep: every row the menus draw, the panels those rows open, and the distinct commands they
+    // run. A fixed number per commit, which is the point of counting it.
+    let entries = crate::menus::menu_entries(&app);
+    let mut panels: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
+    let mut commands_exposed: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
+    for entry in &entries {
+        if let Some(id) = &entry.command {
+            commands_exposed.insert(id.clone());
+            if id == "window.panel" {
+                if let Some(panel) = entry.params.get("panel").and_then(|v| v.as_str()) {
+                    panels.insert(panel.to_string());
+                }
+            }
+        }
+    }
+    bench_row("controls", "menu rows (the flattened menu the program draws)", entries.len() as f64, "rows");
+    bench_row("controls", "panels the menus open", panels.len() as f64, "panels");
+    bench_row("controls", "distinct commands the menus run", commands_exposed.len() as f64, "commands");
+    bench_row("document", "paths in the fixed document", 5000.0, "paths");
+
+    let app = Rc::new(RefCell::new(app));
+    let shown = Rc::clone(&app);
+    let mut fixture = Fixture::new(move |ui| shown.borrow_mut().ui(ui));
+    crate::testing::install(fixture.ctx());
+    fixture.room(egui::vec2(1440.0, 900.0));
+    app.borrow_mut().ui_ctx = Some(fixture.ctx().clone());
+    let mut frame = |fixture: &mut Fixture, events: Vec<Event>| -> f64 {
+        crate::testing::fixture_input(&mut app.borrow_mut(), fixture);
+        let started = std::time::Instant::now();
+        fixture.frame(events);
+        started.elapsed().as_secs_f64() * 1000.0
+    };
+    for _ in 0..8 {
+        frame(&mut fixture, Vec::new());
+    }
+    let view = app.borrow().canvas_view().expect("a canvas view");
+
+    // ---- a drag as a hand makes it: press on the selected object, pull, release.
+    let from = view.to_screen(vectorcraft_geom::Point::new(10.0, 10.0));
+    let mut dragged = Vec::new();
+    dragged.push(frame(&mut fixture, vec![pointer::moved(from)]));
+    dragged.push(frame(&mut fixture, vec![pointer::press(from)]));
+    for i in 1..=60 {
+        let to = from + egui::vec2(i as f32 * 2.0, 0.0);
+        dragged.push(frame(&mut fixture, vec![pointer::moved(to)]));
+    }
+    dragged.push(frame(&mut fixture, vec![pointer::release(from + egui::vec2(120.0, 0.0))]));
+    let (drag50, drag95) = bench_p50_p95(&mut dragged);
+    bench_row("frames", "canvas drag p50", drag50, "ms");
+    bench_row("frames", "canvas drag p95", drag95, "ms");
+
+    // ---- a stroke of the brush: press on the canvas, move as a hand does, release.
+    app.borrow_mut().select_tool("paintbrush");
+    frame(&mut fixture, Vec::new());
+    let pen_start = view.to_screen(vectorcraft_geom::Point::new(120.0, 140.0));
+    let mut pen = Vec::new();
+    pen.push(frame(&mut fixture, vec![pointer::moved(pen_start)]));
+    pen.push(frame(&mut fixture, vec![pointer::press(pen_start)]));
+    let revision_before = app.borrow().session.active().map(|st| st.revision);
+    let mut last = pen_start;
+    for i in 1..=60 {
+        let at = view.to_screen(vectorcraft_geom::Point::new(120.0 + i as f64 * 2.5, 140.0 + (i as f64 * 0.6).sin() * 12.0));
+        pen.push(frame(&mut fixture, vec![pointer::moved(at)]));
+        last = at;
+    }
+    pen.push(frame(&mut fixture, vec![pointer::release(last)]));
+    let revision_after = app.borrow().session.active().map(|st| st.revision);
+    let drew = revision_before != revision_after;
+    let (pen50, pen95) = bench_p50_p95(&mut pen);
+    bench_row("frames", "pen stroke p50", pen50, "ms");
+    bench_row("frames", "pen stroke p95", pen95, "ms");
+    println!("BENCH\tnote\tthe pen stroke changed the document: {drew}");
+    bench_row("frames", "pen stroke changed the document (1 = yes)", if drew { 1.0 } else { 0.0 }, "flag");
+
+    // ---- the wheel over the canvas: zoom, as a hand turns it.
+    let on_canvas = egui::pos2(700.0, 450.0);
+    let _ = frame(&mut fixture, vec![Event::PointerMoved(on_canvas)]);
+    let mut zoom = Vec::new();
+    for _ in 0..60 {
+        zoom.push(frame(&mut fixture, vec![Event::PointerMoved(on_canvas), pointer::wheel(-40.0)]));
+    }
+    let (zoom50, zoom95) = bench_p50_p95(&mut zoom);
+    bench_row("frames", "wheel zoom p50", zoom50, "ms");
+    bench_row("frames", "wheel zoom p95", zoom95, "ms");
+
+    // ---- moving a panel: the properties card dragged by its header, as a hand moves it.
+    app.borrow_mut().run("select.set", json!({"ids": ids.clone()})).expect("the selection back");
+    let _ = frame(&mut fixture, Vec::new());
+    let _ = frame(&mut fixture, Vec::new());
+    let card = app.borrow().ui.floating_cards.properties.rect;
+    match card {
+        Some(r) => {
+            let head = egui::pos2(r[0] + 80.0, r[1] + 10.0);
+            let mut moving = Vec::new();
+            moving.push(frame(&mut fixture, vec![pointer::moved(head)]));
+            moving.push(frame(&mut fixture, vec![pointer::press(head)]));
+            for i in 1..=60 {
+                moving.push(frame(&mut fixture, vec![pointer::moved(head + egui::vec2(-(i as f32) * 1.5, (i as f32) * 0.5))]));
+            }
+            moving.push(frame(&mut fixture, vec![pointer::release(head + egui::vec2(-90.0, 30.0))]));
+            let (panel50, panel95) = bench_p50_p95(&mut moving);
+            bench_row("frames", "panel move p50", panel50, "ms");
+            bench_row("frames", "panel move p95", panel95, "ms");
+            println!("BENCH\tnote\tthe properties card was at {r:?} and was dragged by its header");
+        }
+        None => {
+            println!("BENCH\tnote\tthe properties card had no rect: panel move not measured");
+            bench_row("frames", "panel move p50", -1.0, "no card to drag");
+        }
+    }
+
+    // ---- ten commands a person uses all day: from the call to the document, no frame between.
+    let commands: [(&str, serde_json::Value, bool); 10] = [
+        ("object.move", json!({"dx": 0.5, "dy": 0.5}), false),
+        ("object.group", json!({}), true),
+        ("object.rotate", json!({"angle": 15.0}), true),
+        ("object.hide", json!({}), true),
+        ("edit.duplicate", json!({}), true),
+        ("edit.copy", json!({}), false),
+        ("edit.paste", json!({}), true),
+        ("edit.undo", json!({}), false),
+        ("edit.redo", json!({}), false),
+        ("object.lock", json!({}), true),
+    ];
+    for (name, params, undo_after) in commands {
+        let mut times = Vec::new();
+        let mut error = String::new();
+        for _ in 0..10 {
+            let started = std::time::Instant::now();
+            match app.borrow_mut().run(name, params.clone()) {
+                Ok(_) => times.push(started.elapsed().as_secs_f64() * 1000.0),
+                Err(e) => {
+                    error = e.to_string();
+                    break;
+                }
+            }
+            if undo_after {
+                let _ = app.borrow_mut().run("edit.undo", json!({}));
+            }
+            let _ = app.borrow_mut().run("select.set", json!({"ids": ids.clone()}));
+        }
+        if error.is_empty() {
+            let (p50, _p95) = bench_p50_p95(&mut times);
+            bench_row("commands", name, p50, "ms");
+        } else {
+            println!("BENCH\tcommand\t{name}\tERR: {error}");
+            bench_row("commands", name, -1.0, "ERR");
+        }
+    }
+
+    // The table, once, at the end of the log: the workflow builds the same thing from the TSV.
+    println!("BENCH\tdone");
+}
