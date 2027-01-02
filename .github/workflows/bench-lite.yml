@@ -32,7 +32,9 @@ on:
       - ".github/workflows/bench-lite.yml"
       - "crates/ui-egui/src/app/tests.rs"
 concurrency:
-  group: bench-lite
+  # KASHEEDA: a run of its own per branch. The counter's own branch keeps pushing while a feature
+  # branch asks for a comparison, and one group made each cancel the other's measurement.
+  group: bench-lite-${{ github.ref_name }}
   cancel-in-progress: true
 permissions:
   contents: read
