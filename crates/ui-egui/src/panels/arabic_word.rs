@@ -526,7 +526,7 @@ fn angle_dial(ui: &mut Ui, angle: f64, base: f64) -> Option<f64> {
         }
     }
     if response.hovered() {
-        let wheel = ui.input(|i| i.raw_scroll_delta.y);
+        let wheel = ui.input(|i| i.smooth_scroll_delta.y);
         if wheel.abs() > 0.0 {
             next = Some(angle + f64::from(wheel.signum()));
         }
