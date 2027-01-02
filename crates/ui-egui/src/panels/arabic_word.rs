@@ -68,6 +68,10 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
     let mut form: Form = pstate(&ctx, ID);
     let before = form.clone();
 
+    // KASHEEDA: the pen comes first in the panel, not after the word's fields: a calligrapher
+    // opens this panel for the pen, and everything it holds was below the panel's edge.
+    pen_section(app, ui);
+
     let typed = TextField::new(tl!("Arabic text"), Bind::given(Mixed::Same(form.text.clone())))
         .placeholder(tl!("Type an Arabic word"))
         .keeps_on_escape()
@@ -183,9 +187,6 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
             }
         }
     }
-    // KASHEEDA: the pen's own numbers, in the panel and not only in the Control bar, with the nib
-    // drawn at them: the angle it holds on the page, how wide it cuts and how round the cut is.
-    pen_section(app, ui);
     if !has_text {
         Text::new(tl!("Type a word, choose a pen, then Place Word.")).shade(Shade::Muted).show(ui);
     }

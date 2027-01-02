@@ -1171,9 +1171,9 @@ pub(crate) fn floating_size(panel: &str) -> egui::Vec2 {
         crate::addons::packaging::preview::ID => egui::vec2(520.0, 440.0),
         // Tall enough to show the six grids and the measurements above Draw Grid.
         crate::addons::logogrid::ID => egui::vec2(320.0, 620.0),
-        // Tall enough to show the letters of the word it placed and the forms they can take, last in
-        // it, so the control is in sight instead of behind a scroll.
-        crate::panels::arabic_word::ID => egui::vec2(260.0, 470.0),
+        // Tall enough for the pen's numbers, which open the panel now, and the letters of the word it
+        // placed with the forms they can take, so the controls are in sight instead of behind a scroll.
+        crate::panels::arabic_word::ID => egui::vec2(260.0, 620.0),
         _ => egui::vec2(260.0, 360.0),
     }
 }
