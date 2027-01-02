@@ -1859,7 +1859,25 @@ fn lite_bench() {
         }
     }
     app.run("select.set", json!({"ids": ids.clone()})).expect("a selection of the first two hundred");
-    bench_row("controls", "menu rows (the flattened menu the program draws)", crate::menus::menu_entries(&app).len() as f64, "rows");
+    // The controls a person can reach, counted from the program's own menu model rather than from
+    // a grep: every row the menus draw, the panels those rows open, and the distinct commands they
+    // run. A fixed number per commit, which is the point of counting it.
+    let entries = crate::menus::menu_entries(&app);
+    let mut panels: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
+    let mut commands_exposed: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
+    for entry in &entries {
+        if let Some(id) = &entry.command {
+            commands_exposed.insert(id.clone());
+            if id == "window.panel" {
+                if let Some(panel) = entry.params.get("panel").and_then(|v| v.as_str()) {
+                    panels.insert(panel.to_string());
+                }
+            }
+        }
+    }
+    bench_row("controls", "menu rows (the flattened menu the program draws)", entries.len() as f64, "rows");
+    bench_row("controls", "panels the menus open", panels.len() as f64, "panels");
+    bench_row("controls", "distinct commands the menus run", commands_exposed.len() as f64, "commands");
     bench_row("document", "paths in the fixed document", 5000.0, "paths");
 
     let app = Rc::new(RefCell::new(app));

@@ -98,18 +98,6 @@ jobs:
           done
           echo "== the engine bench's own table"
           sed -n '/object.move a move/p' bench-engine.log || true
-      - name: The panel controls, counted from the code
-        continue-on-error: true
-        shell: bash
-        run: |
-          set -o pipefail
-          # A fixed number from the code, not a timing: every control constructor a panel calls.
-          # It moves only when a panel gains or loses a control, which is the point of counting it.
-          count=$(grep -rEo '\.(button|checkbox|slider|drag_value|combo_box|radio_value|selectable_label|color_edit_button[a-z_]*)\(' crates/ui-egui/src/panels | wc -l)
-          files=$(grep -rEo '\.(button|checkbox|slider|drag_value|combo_box|radio_value|selectable_label|color_edit_button[a-z_]*)\(' crates/ui-egui/src/panels | cut -d: -f1 | sort -u | wc -l)
-          printf 'controls\tpanel controls (counted from the code)\t%s\tcontrols\n' "$count" >> bench-rows.tsv
-          printf 'controls\tpanel files they live in\t%s\tfiles\n' "$files" >> bench-rows.tsv
-          echo "panel controls: $count in $files files"
       - name: The table
         if: always()
         shell: bash
