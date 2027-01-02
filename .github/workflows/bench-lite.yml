@@ -81,6 +81,23 @@ jobs:
         run: |
           set -o pipefail
           cargo test -p vectorcraft-ui-egui --lib app::tests::lite_bench -- --exact --nocapture --test-threads=1 2>&1 | tail -150 | tee bench.log
+      - name: The command's price against the document (engine bench, release)
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          # A release build of the engine bench: the one number that says whether a command's cost
+          # grows with the document. `object.move` on two hundred selected objects, sixty times, at
+          # 1 000, 5 000 and 10 000 paths. A flat number is a command layer that does not care how
+          # much is around it; a rising one is the document read or copied on every call.
+          cargo build --release -p kasheeda-bench 2>&1 | tail -20
+          ./target/release/kasheeda-bench 2>&1 | tee bench-engine.log | grep -E 'object\.move a move' | while IFS= read -r line; do
+            name=$(printf '%s' "$line" | sed -E 's/ +[0-9]+\.[0-9]+ ms.*$//' | sed -E 's/ +$//')
+            ms=$(printf '%s' "$line" | sed -E 's/^.* ([0-9]+\.[0-9]+) ms.*$/\1/')
+            printf 'commands_doc\t%s\t%s\tms\n' "$name" "$ms" >> bench-rows.tsv
+          done
+          echo "== the engine bench's own table"
+          sed -n '/object.move a move/p' bench-engine.log || true
       - name: The panel controls, counted from the code
         continue-on-error: true
         shell: bash
@@ -117,10 +134,14 @@ jobs:
               "startup": "3. the launch: process start to first frame",
               "frames": "2. the frame (p50 and p95)",
               "commands": "1. a command, from the call to the document",
+              "commands_doc": "1b. the same command as the document grows (engine bench, release build)",
               "controls": "4. the exposed controls (a fixed count from the code)",
           }
-          order = ["runner", "document", "startup", "frames", "commands", "controls"]
+          order = ["runner", "document", "startup", "frames", "commands", "commands_doc", "controls"]
           print("\n## كشيدة — عدّاد الخفة / the lite bench\n")
+          print("> الأرقام من رانر CI ببناء opt-level 0 — مقارنة بين تشغيل وتشغيل، مش زمن المستخدم على جهازه.")
+          print("> Numbers from a CI runner built at opt-level 0: they compare one run with the next,")
+          print("> they are not a user's time on their own machine.\n")
           if not rows:
               print("**No rows**: the bench test printed nothing — read `bench.log` in this run's artifact.")
           for group in order:
@@ -156,5 +177,6 @@ jobs:
             bench-rows.tsv
             bench.json
             bench.log
+            bench-engine.log
             runner.txt
           if-no-files-found: warn

@@ -1927,18 +1927,44 @@ fn lite_bench() {
     bench_row("frames", "wheel zoom p50", zoom50, "ms");
     bench_row("frames", "wheel zoom p95", zoom95, "ms");
 
+    // ---- moving a panel: the properties card dragged by its header, as a hand moves it.
+    app.borrow_mut().run("select.set", json!({"ids": ids.clone()})).expect("the selection back");
+    let _ = frame(&mut fixture, Vec::new());
+    let _ = frame(&mut fixture, Vec::new());
+    let card = app.borrow().ui.floating_cards.properties.rect;
+    match card {
+        Some(r) => {
+            let head = egui::pos2(r[0] + 80.0, r[1] + 10.0);
+            let mut moving = Vec::new();
+            moving.push(frame(&mut fixture, vec![pointer::moved(head)]));
+            moving.push(frame(&mut fixture, vec![pointer::press(head)]));
+            for i in 1..=60 {
+                moving.push(frame(&mut fixture, vec![pointer::moved(head + egui::vec2(-(i as f32) * 1.5, (i as f32) * 0.5))]));
+            }
+            moving.push(frame(&mut fixture, vec![pointer::release(head + egui::vec2(-90.0, 30.0))]));
+            let (panel50, panel95) = bench_p50_p95(&mut moving);
+            bench_row("frames", "panel move p50", panel50, "ms");
+            bench_row("frames", "panel move p95", panel95, "ms");
+            println!("BENCH\tnote\tthe properties card was at {r:?} and was dragged by its header");
+        }
+        None => {
+            println!("BENCH\tnote\tthe properties card had no rect: panel move not measured");
+            bench_row("frames", "panel move p50", -1.0, "no card to drag");
+        }
+    }
+
     // ---- ten commands a person uses all day: from the call to the document, no frame between.
     let commands: [(&str, serde_json::Value, bool); 10] = [
         ("object.move", json!({"dx": 0.5, "dy": 0.5}), false),
         ("object.group", json!({}), true),
         ("object.rotate", json!({"angle": 15.0}), true),
-        ("object.setStrokeWidth", json!({"width": 2.0}), true),
+        ("object.hide", json!({}), true),
         ("edit.duplicate", json!({}), true),
         ("edit.copy", json!({}), false),
         ("edit.paste", json!({}), true),
         ("edit.undo", json!({}), false),
         ("edit.redo", json!({}), false),
-        ("object.delete", json!({}), true),
+        ("object.lock", json!({}), true),
     ];
     for (name, params, undo_after) in commands {
         let mut times = Vec::new();
