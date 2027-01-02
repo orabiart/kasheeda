@@ -128,16 +128,16 @@ pub fn density(prefs: &Prefs) -> Size {
 /// while Kasheeda runs is followed without a restart.
 static SYSTEM_DARK: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
 
-const SYSTEM_UNKNOWN: u8 = 0;
-const SYSTEM_LIGHT: u8 = 1;
-const SYSTEM_DARK: u8 = 2;
+const OS_UNKNOWN: u8 = 0;
+const OS_LIGHT: u8 = 1;
+const OS_DARK: u8 = 2;
 
 /// Records the system's mode for this frame; `None` when the host gives no answer.
 pub fn note_system_dark(dark: Option<bool>) {
     let value = match dark {
-        None => SYSTEM_UNKNOWN,
-        Some(false) => SYSTEM_LIGHT,
-        Some(true) => SYSTEM_DARK,
+        None => OS_UNKNOWN,
+        Some(false) => OS_LIGHT,
+        Some(true) => OS_DARK,
     };
     SYSTEM_DARK.store(value, std::sync::atomic::Ordering::Relaxed);
 }
@@ -145,8 +145,8 @@ pub fn note_system_dark(dark: Option<bool>) {
 /// The system's mode as last noted, `None` when no host reported one.
 pub fn system_dark() -> Option<bool> {
     match SYSTEM_DARK.load(std::sync::atomic::Ordering::Relaxed) {
-        SYSTEM_LIGHT => Some(false),
-        SYSTEM_DARK => Some(true),
+        OS_LIGHT => Some(false),
+        OS_DARK => Some(true),
         _ => None,
     }
 }
@@ -175,13 +175,14 @@ pub fn root_theme(prefs: &Prefs) -> (ThemeId, ModeChoice, Option<Rgba>) {
             let id = match brightness {
                 Brightness::MediumDark => "craft.artcraft",
                 Brightness::MediumLight => "craft.pro-light-gray",
-                Brightness::Dark | Brightness::Light => "craft.pro",
+                // System is resolved to Light or Dark before either match.
+                Brightness::Dark | Brightness::Light | Brightness::System => "craft.pro",
             };
             (theme_id(id), mode, None)
         }
         Scheme::Modern => {
             let id = match brightness {
-                Brightness::Dark | Brightness::Light => "craft.vectorcraft-modern",
+                Brightness::Dark | Brightness::Light | Brightness::System => "craft.vectorcraft-modern",
                 Brightness::MediumDark | Brightness::MediumLight => "craft.vectorcraft-modern-medium",
             };
             let seed = (accent != Accent::Coral).then(|| {
